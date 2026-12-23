@@ -39,7 +39,9 @@ Use these settings with `style = "code"`.
 | `functions`, `types`, `variables` | Whitespace-separated declaration introducers |
 | `blocks` | `braces`, `end` or `indent` for lexical ranges |
 | `fold` | Lowercase declaration keywords before lookup |
-| `member_keywords` | Allow keywords as method and constant names in brace-delimited classes |
+| `member_keywords` | Allow keywords as method, field and constant names in brace-delimited classes |
+| `callable_members` | Set of declaration kinds whose functions can have their own members. See [call results](#call-results). |
+| `callable_bindings` | Additional symbol kinds that may hold a function. An untyped global of one of these kinds in an unrelated file may borrow an unambiguous library call result. Defaults to declarations with a signature only. |
 | `qualified_keywords` | Allow keywords as segments of qualified names and namespaces |
 | `receiver_list`, `trailing_types` | Receiver before the function name, and type after a variable or parameter list |
 | `receiver_group` | Opening delimiter, closing delimiter and receiver name for a separate receiver group |
@@ -1207,7 +1209,11 @@ Unmapped kinds retain the default classification. For example, Scala
 uses the default type lookup for its companion objects.
 
 `receiver_identifier` is a Lua pattern character class for a single
-identifier byte in member expressions and assignment targets. Include
+identifier byte in member expressions and assignment targets. Both the
+in-memory and SQLite indexes use it when extracting the owner name from
+a scope. Type decorations such as array dimensions still use the shared
+type parser, so `double[<2>]` and `double[<3>]` share the lookup key
+`double` and retain their distinct scopes. Include
 `$` when it belongs to the name, as in `$("a").find("span")` and
 `$items.addClass("active")`. Keep variable prefixes that are separate
 from the name in [sigils](#variable-completion-after-a-sigil).
@@ -1219,6 +1225,33 @@ text first, as in Ruby's `(Proc | nil)`. If exactly one alternative
 remains, SLP uses it for member lookup. Otherwise the usual type resolver
 receives the original text. The popup still shows the complete return
 type, including `null`, `None` or other possible results.
+
+### Call results
+
+In languages where a function itself can have properties, set
+`callable_members = { ["function"] = true, method = true }`. Then
+`build.` looks for members declared on the function, and `build().`
+follows its result. The same distinction applies to nested calls and
+assignments. Without this setting the usual type lookup applies.
+
+For a call with several result types, SLP compares up to 16 ranked
+declarations. Candidates must share the first declaration's language,
+file, owner, name and kind. The resolver counts arguments after
+[receiver adjustments](#member-operators-and-call-signatures) and scores
+known argument types against parameter types. A parameter marked in
+`tag.extra.optional` by name can be omitted even before a required input.
+An exact type match scores higher than membership in a
+`receiver_union`. An unknown argument contributes only to the count.
+Ties retain declaration order. This choice affects the result of the
+expression and leaves signature help and navigation unchanged.
+
+The shared resolver uses `literals`, `constructors` and `factories`.
+For additional syntax, `argument_type(text)` receives one trimmed argument.
+Return its type name, or nil to use the shared inference. For example,
+the JavaScript package recognizes template strings and arrow functions.
+The callback must treat source as text.
+
+### Receiver expressions
 
 Use `receiver_kind(part, query, receiver)` to override inference. Return
 `"type"`, `"instance"` or nil for the shared inference. The optional
@@ -1774,6 +1807,14 @@ declarations. Keep source line numbers and byte columns intact.
 - Both hooks are optional and apply only to ordinary source interfaces.
   When a hook is absent the corresponding step does nothing.
 
+JavaScript and TypeScript source interfaces can attach methods or properties
+to callable objects with top-level assignments. For example, a documented
+`build.load = function(path) {};` belongs to `build.`, while `build().`
+uses the return type of `function build() {}`. Give each overload its own
+JSDoc block. Mark optional inputs with `@param {boolean} [animate=false]`.
+The [call resolver](#call-results) uses this information to distinguish
+getters from chainable setters.
+
 Set `interface.explicit_constructors = true` when the SDK expresses
 constructibility with a public constructor declaration. The interface
 scanner then marks class containers as constructible only when a child
@@ -1996,6 +2037,7 @@ These optional hooks leave ordinary lookup unchanged when absent.
 | `receiver_annotation(prefix, query, stop)` | Return an asserted type for the whole receiver, or nil. The prefix ends just before the member operator at byte offset `stop`. Check the token before interpreting a comment. |
 | `resolve_annotation(index, query, tag, part, parent, lookup)` | Return a receiver name or nil for ordinary type lookup. The expression part can carry `call`, `position`, `indexes` and `operation`. The previous receiver's annotation state is passed as `parent`. |
 | `project_type(index, query, part, lookup)` | Apply subscripts or operations after inference, including the result of an assignment. Return a replacement name or nil to retain the current name. |
+| `argument_type(text)` | Return a type for a single argument during [overload resolution](#call-results), or nil to use shared expression inference. |
 | `overloads(tag)` | Return additional signature tags for call help or nil. Keep a single project declaration for source navigation. |
 | `accessors[operator].present(tag, query)` | Return the tag or a lookup-specific copy before adapting receiver arguments. Keep generic substitutions off the indexed symbol. |
 | `file_access` | Set of access labels visible only inside their declaring file. |

@@ -345,9 +345,20 @@ for (const filename of fs.readdirSync(dir).sort()) {
     for (const member of node.members) addMember(owner, member, node.name.text, shared);
   }
 }
+// The SDK lists only the methods specific to each primitive wrapper.
+// Property access also exposes the methods of Object.prototype.
+const primitives = new Map([
+  ["boolean", "A true or false value. Use `valueOf()` to unbox a Boolean object or `toString()` to format the value."],
+  ["number", "A numeric value. Use `toFixed(digits)` for decimal places or `toString(radix)` to change the base."],
+  ["string", "A text value. Use `includes(text)` to test for a substring or `slice(start, end)` to extract it."],
+]);
 // Variables and their interfaces can be declared in separate SDK files.
 for (const [name, owner] of globals) {
   if (objects.has(name)) owner.kind = "object";
+  if (primitives.has(name)) {
+    owner.inherits ??= ["Object"];
+    owner.description = primitives.get(name);
+  }
   if (owner.inherits) {
     owner.inherits = owner.inherits.join(owner.kind === "object" ? " & " : ",");
   }

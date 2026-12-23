@@ -166,7 +166,14 @@ function M.attach(tag, lines, params, doc_line, spec)
       description[#description + 1] = "**" .. entry.summary .. "** " .. value
     elseif field == "param" or field == "arg" then
       local typeref, key, detail =
-        value:match("^{([^}]+)}%s+%$?([%w_]+)%s*(.*)")
+        value:match("^{([^}]+)}%s+%[%$?([%w_]+)[^%]]*%]%s*(.*)")
+      if key then
+        tag.extra = tag.extra or {}
+        tag.extra.optional = tag.extra.optional or {}
+        tag.extra.optional[key] = true
+      else
+        typeref, key, detail = value:match("^{([^}]+)}%s+%$?([%w_]+)%s*(.*)")
+      end
       if not key then
         typeref, key, detail = value:match("^(%S+)%s+%$([%w_]+)%s*(.*)")
       end

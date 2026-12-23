@@ -747,6 +747,14 @@ test.describe("Language packages", function()
           first_missing or ""
         )
       )
+      if language == "C3" then
+        for _, scope in ipairs { "double[<2>]", "double[<3>]" } do
+          local query = { imports = {}, preferred = {}, qualified = scope }
+          local cross = index:complete("cross", nil, "double", query).cross
+          test.ok(cross, scope)
+          test.equal(cross.tag.scope, scope)
+        end
+      end
       if language == "AngelScript" then
         test.contains(overloads["()"], "entire array")
         test.contains(overloads["(uint startAt, uint count)"], "startAt")
@@ -778,7 +786,7 @@ test.describe("Language packages", function()
       local item = index:complete(
         example.name,
         nil,
-        Index.short_type(example.scope),
+        Index.short_type(example.scope, language),
         query
       )[example.name]
       test.ok(item, language .. " should offer " .. example.name)

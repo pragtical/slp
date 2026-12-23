@@ -6239,6 +6239,9 @@ new Extra
         { "JSON.par", "parse" },
         { "Atomics.ad", "add" },
         { "Array.", "isArray", "map" },
+        { "document.hasFocus().toS", "toString", "assign" },
+        { "JSON.stringify({}).hasO", "hasOwnProperty", "keys" },
+        { "Math.abs(-1).hasO", "hasOwnProperty", "assign" },
       }
       local lines = { "document." }
       for _, example in ipairs(examples) do
@@ -6293,16 +6296,69 @@ function show() {
         dir .. PATHSEP .. "jquery.js",
         [[/** @returns {JQuery} The matching elements. */
 function $(selector) {}
+/**
+ * Send a request.
+ * @param {string} [url] - The requested resource.
+ * @returns {Request} A pending request.
+ */
+$.ajax = function(url) {};
+/** @returns {Request} A request factory. */
+$.Animation = function() {};
+/** Install the prefilter. */
+$.Animation.prefilter = function(fn) {};
+/** @returns {JQuery} A long-form selector. */
+function selectElements(selector) {}
+/** @type {JQuery} */
+$.fn = undefined;
+class Request {
+  abort() {}
+  catch(handler) {}
+  async = undefined;
+}
 class JQuery {
   /**
    * Add a CSS class to each matched element.
    * @returns {JQuery} The same collection.
    */
   addClass(name) {}
+  /**
+   * Read one value.
+   * @param {string} key - The attribute name.
+   * @returns {Request} The request.
+   */
+  value(key) {}
+  /**
+   * Set all values.
+   * @param {Object} entries - A set of values.
+   * @returns {JQuery} This selection.
+   */
+  value(entries) {}
+  /**
+   * Apply a numeric value.
+   * @param {number|string} amount - The amount to apply.
+   * @param {boolean} [animated=false] - Enable the transition.
+   * @returns {JQuery} This selection.
+   */
+  value(amount, animated) {}
+  /**
+   * Invoke a callback on the selection.
+   * @param {string} [key] - The attribute to change.
+   * @param {Function} fn - The callback.
+   * @returns {JQuery} This selection.
+   */
+  value(key, fn) {}
+  /** @returns {JQuery} This selection. */
+  value(key, data) {}
   /** @returns {JQuery} The matching descendants. */
   find(selector) {}
 }
 ]]
+      )
+      -- An unrelated bundle can declare its own untyped functions named $.
+      local bundle = ctx.root .. PATHSEP .. "bundle.min." .. extension
+      write(
+        bundle,
+        "function $(e) {}\nfunction $(a) {}\nvar selectElements = (function() {})();\n"
       )
       local path = ctx.root .. PATHSEP .. "selector." .. extension
       write(
@@ -6311,12 +6367,30 @@ class JQuery {
 $(".items").find("a").ad
 const $items = $(".items");
 $items.ad
+$("fieldset").each(function(index, element) {
+  $(element)
+});
+$.
+$.ajax("/").ab
+$.fn.ad
+$("a").value("link").ab
+$("a").value({link: 1}).ad
+$("a").value("link", 1).ad
+selectElements("div").ad
+$.ajax("/").ca
+$.ajax("/").as
+$.Animation.pre
+$.Animation().ab
+$("a").value(42).ad
+$("a").value(item => item).ad
+$("a").value(`link`).ab
 ]]
       )
       local doc = core.open_doc(path)
       core.root_view:open_doc(doc)
       run("reload-definitions")
       ready_file(path, 20)
+      test.ok(workspace.index.files[bundle])
       for _, row in ipairs { 1, 2, 4 } do
         doc:set_selection(row, #doc.lines[row])
         run("complete")
@@ -6325,6 +6399,37 @@ $items.ad
         test.contains(items.addClass.desc, "Add a CSS class")
         test.is_nil(items.getElementById)
         slp.hints.autocomplete.close()
+      end
+      doc:set_selection(6, #doc.lines[6])
+      core.root_view:on_text_input(".")
+      test.ok(suggestions().find)
+      test.ok(suggestions().addClass)
+      test.is_nil(suggestions().ajax)
+      for _, item in ipairs {
+        { 8, "ajax", "addClass" },
+        { 9, "abort", "ajax" },
+        { 10, "addClass", "ajax" },
+        { 11, "abort", "addClass" },
+        { 12, "addClass", "abort" },
+        { 13, "addClass", "abort" },
+        { 14, "addClass", "abort" },
+        { 15, "catch", "async" },
+        { 16, "async", "catch" },
+        { 17, "prefilter", "abort" },
+        { 18, "abort", "prefilter" },
+        { 19, "addClass", "abort" },
+        { 20, "addClass", "abort" },
+        { 21, "abort", "addClass" },
+      } do
+        slp.hints.autocomplete.close()
+        doc:set_selection(item[1], #doc.lines[item[1]])
+        run("complete")
+        local matches = suggestions()
+        test.ok(matches[item[2]], doc.lines[item[1]])
+        test.is_nil(matches[item[3]])
+        if item[2] == "ajax" then
+          test.contains(matches.ajax.desc, "The requested resource")
+        end
       end
     end)
   end

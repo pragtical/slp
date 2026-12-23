@@ -888,6 +888,85 @@ test.describe("Project declarations", function()
   end)
 
   for _, mode in ipairs { "a buffer", "SQLite" } do
+    for _, case in ipairs {
+      { "C++", "::", "bool" },
+      { "Java", ".", "boolean" },
+      { "C#", ".", "bool" },
+    } do
+      local language, operator, boolean = table.unpack(case)
+      test.test(
+        language .. " follows overloaded results in " .. mode,
+        function(ctx)
+          local index = Index.new()
+          local code = [[
+class Item { public int item; }
+class Group { public int group; }
+class Source {
+  public static Item load() { return new Item(); }
+  public static Group load(int count) { return new Group(); }
+  public static Item load(boolean active) { return new Item(); }
+}
+]]
+          code = code:gsub("boolean", boolean)
+          if language == "C++" then
+            code =
+              code:gsub("public ", "public: "):gsub("return new ", "return ")
+            code = code:gsub("}\n", "};\n")
+          end
+          add(index, language, "library", code)
+          if mode == "SQLite" then persist(ctx, index, language) end
+          for _, example in ipairs {
+            { "()", "Item", "item", "group" },
+            { "(3)", "Group", "group", "item" },
+            { "(true)", "Item", "item", "group" },
+            { "(count(1, 2))", "Group", "group", "item" },
+          } do
+            local text = "Source" .. operator .. "load" .. example[1] .. "."
+            local doc = add(index, language, "client", text .. "\n")
+            local col = #doc.lines[1]
+            local query = Context.at(index, doc, 1, col)
+            local receiver = Context.receiver(index, doc, 1, col, nil, query)
+            test.equal(receiver, example[2], text)
+            local items = index:complete("", "client", receiver, query)
+            test.ok(items[example[3]], text)
+            test.is_nil(items[example[4]], text)
+          end
+        end
+      )
+    end
+
+    test.test(
+      "distinguishes a Python function from its result in " .. mode,
+      function(ctx)
+        local index = Index.new()
+        add(
+          index,
+          "Python",
+          "library",
+          [[
+class Result:
+    def unpack(self):
+        pass
+def fetch() -> Result:
+    return Result()
+]]
+        )
+        if mode == "SQLite" then persist(ctx, index, "Python") end
+        for _, text in ipairs { "fetch.", "fetch()." } do
+          local doc = add(index, "Python", "client", text .. "\n")
+          local col = #doc.lines[1]
+          local query = Context.at(index, doc, 1, col)
+          local receiver = Context.receiver(index, doc, 1, col, nil, query)
+          local items = index:complete("", "client", receiver, query)
+          if text == "fetch." then
+            test.is_nil(items.unpack)
+          else
+            test.ok(items.unpack)
+          end
+        end
+      end
+    )
+
     test.test(
       "C++ follows direct and forwarded initializers in " .. mode,
       function(ctx)

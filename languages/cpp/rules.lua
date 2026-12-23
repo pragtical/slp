@@ -195,6 +195,7 @@ return {
   end,
   doc_comments = comments,
   name = "C++ symbols",
+  literals = { integer = "int", float = "double", boolean = "bool" },
   patterns = patterns,
   reference_roles = c.reference_roles,
   reference_imports = c.reference_imports,

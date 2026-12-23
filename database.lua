@@ -431,7 +431,7 @@ function Database:add(key, record, checkpoint)
     end
     local write = tag.extra and next(tag.extra) and add_custom or add_symbol
     write(self, file, tag, {
-      owner = tag.scope and Symbol.short_type(tag.scope),
+      owner = Symbol.short_type(tag.scope, self.language),
       qualified = tag.kind == "namespace"
           and (tag.scope and tag.scope .. "." .. tag.name or tag.name)
         or nil,
@@ -444,7 +444,7 @@ function Database:add(key, record, checkpoint)
       end
       if tag.inherits then
         for base in Symbol.bases(tag.inherits) do
-          local name = Symbol.short_type(base)
+          local name = Symbol.short_type(base, self.language)
           inherit(id, name)
           for _, ref in ipairs(record.imports) do
             if ref.line > tag.line then break end

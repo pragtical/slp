@@ -1,8 +1,7 @@
 /**
- * Text value. Use the library’s comparison and slicing operations when working with
- * substrings.
+ * A text value. Use `includes(text)` to test for a substring or `slice(start, end)` to extract it.
  */
-declare class string {
+declare class string extends Object {
 
   /**
    * Returns a nonnegative integer Number less than 1114112 (0x110000) that is the code point value of the UTF-16 encoded code point starting at the string element at position pos in the String resulting from converting this object to a String. If there is no element at that position, the result is undefined. If a valid UTF-16 surrogate pair does not begin at pos, the result is the code unit at pos.

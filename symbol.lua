@@ -1,6 +1,8 @@
+local Languages = require "plugins.slp.languages"
+
 -- SLP can qualify a type or a scope with a namespace. Keep the final
 -- component for matching a receiver at a call site.
-local function short_type(text)
+local function short_type(text, language)
   if not text then return end
   text = text:gsub("%b[]", "")
   if text:match("^[%w_\128-\255]+$") then return text end
@@ -12,7 +14,13 @@ local function short_type(text)
   if last and first + last <= #text then
     reversed = reversed:sub(1, last - 1) .. text:sub(1, first - 1):reverse()
   end
-  local name = reversed:match("^[%s%*&%[%]?!]*([%w_\128-\255]+)")
+  -- Use the same identifier alphabet as expression lookup. Keep the
+  -- normal array, generic and pointer handling for decorated owners.
+  local identifier = language
+    and Languages.rules_for(language).receiver_identifier
+  local pattern = identifier and "^[%s%*&%[%]?!]*(" .. identifier .. "+)"
+    or "^[%s%*&%[%]?!]*([%w_\128-\255]+)"
+  local name = reversed:match(pattern)
   return name and name:reverse()
 end
 

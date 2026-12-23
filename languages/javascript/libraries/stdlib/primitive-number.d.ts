@@ -1,7 +1,7 @@
 /**
- * Number interface. Pass to `NavigatorBadge.setAppBadge()` and `Storage.key()`.
+ * A numeric value. Use `toFixed(digits)` for decimal places or `toString(radix)` to change the base.
  */
-declare class number {
+declare class number extends Object {
 
   /**
    * Converts a number to a string by using the current or specified locale.

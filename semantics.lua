@@ -2,26 +2,42 @@
 -- Only trusted language packages supply patterns. Never evaluate source.
 local Semantics = {}
 
+-- Share spelling, whitespace and wrapper handling between receiver
+-- inference and overload matching.
+local function union_parts(spec, text)
+  local separator = spec and spec.separator
+  if
+    not text
+    or not separator
+    or separator == ""
+    or not text:find(separator, 1, true)
+  then
+    return
+  end
+  local union = spec.unwrap and text:match(spec.unwrap) or text
+  local first = 1
+  return function()
+    if not first then return end
+    local pos, last = union:find(separator, first, true)
+    local arm = union:sub(first, pos and pos - 1 or -1):match("^%s*(%S.-)%s*$")
+    first = last and last + 1
+    return arm or ""
+  end
+end
+
 -- A member lookup can follow the only value-bearing arm of a nullable
 -- return type. Keep the original type for display and for ambiguous unions.
 function Semantics.receiver_type(spec, text)
-  if not spec or not text then return text end
-  local separator = spec.separator
-  if not separator or separator == "" or not text:find(separator, 1, true) then
-    return text
-  end
-  local union = spec.unwrap and text:match(spec.unwrap) or text
-  local first, value = 1
-  repeat
-    local pos, last = union:find(separator, first, true)
-    local arm = union:sub(first, pos and pos - 1 or -1):match("^%s*(%S.-)%s*$")
-    if not arm then return text end
+  local parts = union_parts(spec, text)
+  if not parts then return text end
+  local value
+  for arm in parts do
+    if arm == "" then return text end
     if not spec.skip[arm] then
       if value then return text end
       value = arm
     end
-    first = last and last + 1
-  until not first
+  end
   return value or text
 end
 
@@ -166,6 +182,52 @@ function Semantics.expression(rules, text)
   elseif text:match("^[Tt]rue%f[%W]") or text:match("^[Ff]alse%f[%W]") then
     return types.boolean or "boolean"
   end
+end
+
+-- An unknown expression contributes to arity but supplies no type evidence.
+local function argument_score(rules, param, actual)
+  local expected = param and param.typeref
+  if not actual or not expected then return 0 end
+  if actual == expected then return 3 end
+  local parts = union_parts(rules.receiver_union, expected)
+  if parts then
+    for arm in parts do
+      if arm == actual then return 2 end
+    end
+  end
+  return 0
+end
+
+function Semantics.call_rank(rules, tag, size, arguments)
+  local count = #arguments
+  local optional = tag.extra and tag.extra.optional
+  if size < count or size > count and not optional then return end
+  local params = tag.parameters or {}
+  if size == count then
+    -- Prefer an exact fit when there is no other evidence.
+    local score = 1
+    for i, actual in ipairs(arguments) do
+      score = score + argument_score(rules, params[i], actual)
+    end
+    return score
+  end
+
+  -- Optional inputs can precede required ones. Keep the best score for
+  -- each prefix of the call, without expanding every possible signature.
+  if size * count > 4096 then return end
+  local scores = { [0] = 0 }
+  for i = 1, size do
+    local param = params[i]
+    local skip = param and optional[param.name]
+    for n = math.min(i, count), 0, -1 do
+      local take = scores[n - 1]
+      if take then take = take + argument_score(rules, param, arguments[n]) end
+      if not skip or not scores[n] or take and take > scores[n] then
+        scores[n] = take
+      end
+    end
+  end
+  return scores[count]
 end
 
 local function result(s, spec, token, block)

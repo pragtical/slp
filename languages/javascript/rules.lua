@@ -165,6 +165,9 @@ rules.comment_types = {
   },
 }
 rules.static_modifiers = { static = true }
+rules.member_keywords = true
+rules.callable_members = { ["function"] = true, method = true }
+rules.callable_bindings = { variable = true, constant = true }
 rules.library_static = false
 -- A declared object is already a value. Its methods, including inherited
 -- ones, are available directly through both ordinary and optional access.
@@ -235,6 +238,49 @@ rules.factories =
 rules.returns = { keyword = "return", stop = "^(.-)%s*[;}]" }
 rules.literals = { array = "Array", object = "Object" }
 function rules.extract(s) braces.extract(s, { property_methods = true }) end
+
+-- Functions can also expose properties and methods on the function object.
+-- In interfaces, a top-level assignment declares a member of that object.
+function rules.declaration(s, token)
+  if not s.interface or #s.blocks > 0 or token.role ~= "name" then return end
+  local i = 1
+  while i < 16 and s:peek(i).text == "." do
+    local field = s:peek(i + 1)
+    if field.role ~= "name" and not s.rules.symbols[field.text] then return end
+    i = i + 2
+  end
+  if i == 1 or s:peek(i).text ~= "=" then return end
+  local value = s:peek(i + 1)
+  if value.text == "=" or value.text == ">" or value == s.eof then return end
+  local owner = token.text
+  for _ = 1, i - 3, 2 do
+    s:take()
+    owner = owner .. "." .. s:take().text
+  end
+  s:take()
+  local name = s:take()
+  s:take()
+  if value.role == "function" then
+    s:take()
+    if s:peek().role == "name" then s:take() end
+    s:signature(s:emit(name, "method", owner))
+  else
+    s:emit(name, "property", owner)
+  end
+end
+
+-- Template strings and function expressions have language-specific syntax.
+function rules.argument_type(text)
+  if text:sub(1, 1) == "`" then return "string" end
+  if
+    text:find("^function%f[%W]")
+    or text:find("^%b()%s*=>")
+    or text:find("^[%a_$][%w_$]*%s*=>")
+  then
+    return "Function"
+  end
+end
+
 rules.directory_modules = { index = true }
 rules.instance_fields = "."
 rules.receivers = { this = "owner", super = "base" }

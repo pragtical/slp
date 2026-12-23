@@ -252,6 +252,88 @@ local function definitions(index, query, name, receiver, alternatives)
 end
 Context.definitions = definitions
 
+-- Select the result of a call without changing navigation order or the
+-- signature shown to the user. Never compete across files or owners.
+local function call_result(tags, call, rules, query)
+  local first = tags[1]
+  if not call or not tags[2] or not first.signature or #call > 4096 then
+    return first
+  end
+  local limit = math.min(#tags, 16)
+  local function candidate(tag)
+    return tag.signature
+      and tag.path == first.path
+      and tag.scope == first.scope
+      and tag.name == first.name
+      and tag.kind == first.kind
+      and tag.language == first.language
+  end
+  -- Avoid loading parameter rows when all overloads have the same result.
+  local distinct
+  for i = 2, limit do
+    if candidate(tags[i]) and tags[i].typeref ~= first.typeref then
+      distinct = true
+      break
+    end
+  end
+  if not distinct then return first end
+
+  local arguments = {}
+  Locals.parameters(call, function(text)
+    local kind = rules.argument_type and rules.argument_type(text)
+    arguments[#arguments + 1] = kind
+      or Semantics.expression(rules, text)
+      or false
+  end)
+  local best, score = first, -1
+  for i = 1, limit do
+    local tag = tags[i]
+    if candidate(tag) then
+      local presented = Access.present(tag, query)
+      local size = 0
+      Locals.parameters(presented.signature, function() size = size + 1 end)
+      local rank = Semantics.call_rank(rules, presented, size, arguments)
+      if rank and rank > score then
+        best, score = tag, rank
+      end
+    end
+  end
+  return best
+end
+
+-- A project-wide name search can find unrelated, untyped functions in
+-- other files. Only borrow a return type for an otherwise unbound call.
+-- Keep the original project declarations for navigation and references.
+local function library_result(query, tag, rules)
+  local library = query.library
+  local bindings = rules.callable_bindings
+  if
+    not library
+    or tag.library
+    or not (tag.signature or bindings and bindings[tag.kind])
+    or tag.alias
+    or tag.typeref
+    or tag.scope
+    or tag.access == "local"
+    or tag.path == query.path
+    or query.preferred[tag.path]
+    or not library.names[tag.name]
+  then
+    return
+  end
+  local result
+  local lookup = Context.library_query(query)
+  for _, item in ipairs(library:definitions(tag.name, nil, nil, lookup)) do
+    if item.signature and not item.scope then
+      if not item.typeref or result and result.typeref ~= item.typeref then
+        return
+      end
+      result = item
+    end
+  end
+  return result
+end
+
 -- Walk a short expression backwards, skipping balanced argument lists. Only
 -- follow identifiers, calls and member operators, never evaluate source text.
 local function expression(text, language)
@@ -339,12 +421,22 @@ local function inferred(index, query, tag, depth, part, parent)
   -- A structural value can grow members in several source files. Its
   -- declaration path is independent of import aliases at the use site.
   local rules = Languages.rules_for(query.language)
+  if
+    part
+    and not part.call
+    and tag.signature
+    and rules.callable_members
+    and rules.callable_members[tag.kind]
+  then
+    query.qualified = Imports.qualified_name(tag)
+    return tag.name
+  end
   if rules.member_scope then
     local scope, private = rules.member_scope(tag)
     if scope then
       query.qualified = scope
       if private and tag.path then query.target = { [tag.path] = true } end
-      return Index.short_type(scope)
+      return Index.short_type(scope, query.language)
     end
   end
   -- A constructor pattern can capture the name of an imported module.
@@ -461,7 +553,7 @@ resolve = function(index, query, parts, depth, selected)
         and not Access.static(query.owner, rules)
       then
         receiver = type_name(index, query, query.scope)
-          or Index.short_type(query.scope)
+          or Index.short_type(query.scope, query.language)
       end
     else
       local tag = selected or query.visible[name]
@@ -524,7 +616,9 @@ resolve = function(index, query, parts, depth, selected)
     if role and query.scope and not local_tag then
       local scope = query.scope
       if role == "base" then
-        for parent in pairs(index.bases[Index.short_type(scope)] or {}) do
+        for parent in
+          pairs(index.bases[Index.short_type(scope, query.language)] or {})
+        do
           if
             parent.path == query.path
             and (
@@ -538,7 +632,8 @@ resolve = function(index, query, parts, depth, selected)
           end
         end
       end
-      receiver = type_name(index, query, scope) or Index.short_type(scope)
+      receiver = type_name(index, query, scope)
+        or Index.short_type(scope, query.language)
     elseif binding and not binding.name and next(binding.paths) then
       query.module = binding.paths
       receiver = name
@@ -548,7 +643,8 @@ resolve = function(index, query, parts, depth, selected)
         local imported =
           query.library:imported(binding, Context.library_query(query))
         if imported then
-          tag, local_tag = imported[1], nil
+          tag = call_result(imported, part.call, rules, query)
+          local_tag = nil
         end
       end
       if part.call and not local_tag and not binding then
@@ -603,7 +699,7 @@ resolve = function(index, query, parts, depth, selected)
           query.invalid_access = true
           return name
         end
-        tag = tags[1]
+        tag = call_result(tags, part.call, rules, lookup)
         if
           i == 1
           and not part.call
@@ -632,6 +728,19 @@ resolve = function(index, query, parts, depth, selected)
         query.annotation, query.members, query.structural = nil, nil, nil
         local typed = factory_type and type_name(index, query, factory_type)
           or inferred(index, query, local_tag or tag, depth, part, annotation)
+        if
+          not typed
+          and i == 1
+          and part.call
+          and tag
+          and not binding
+          and not local_tag
+        then
+          local result = library_result(query, tag, rules)
+          if result then
+            typed = inferred(index, query, result, depth, part, annotation)
+          end
+        end
         if rules.project_type and (part.indexes or part.operation) then
           typed = rules.project_type(index, query, part, type_name) or typed
         end
@@ -645,7 +754,9 @@ resolve = function(index, query, parts, depth, selected)
           -- The intermediate object may be external, with only its child
           -- assignments available to the project scanner.
           query.qualified = rules.member_scope(nil, parent, name)
-          if query.qualified then typed = Index.short_type(query.qualified) end
+          if query.qualified then
+            typed = Index.short_type(query.qualified, query.language)
+          end
         end
         if not typed and (not local_tag or binding) then
           typed = type_name(index, query, module and tag and tag.name or name)
@@ -1037,7 +1148,7 @@ function Context.symbol(index, doc, line, col, library)
     local _, operator = Languages.accessor(query.language, text, first - 1)
     if operator then
       query.declarator, query.operator = owner, operator
-      query.receiver = Index.short_type(owner.scope)
+      query.receiver = Index.short_type(owner.scope, query.language)
       query.qualified = owner.scope
       return name, first, last, query.receiver, nil, query
     end

@@ -2,6 +2,7 @@
 -- by another completion, the outline, or the SQLite reader cache.
 local Languages = require "plugins.slp.languages"
 local Locals = require "plugins.slp.locals"
+local Imports = require "plugins.slp.imports"
 
 local Access = {}
 
@@ -170,11 +171,17 @@ local function receiver_kind(index, query, part, receiver, rules)
   local function classify(source)
     local fallback
     for tag in pairs(source.names[receiver] or {}) do
-      local kind = rules.receiver_kinds and rules.receiver_kinds[tag.kind]
-      if kind then return kind end
-      if type_kinds[tag.kind] then
-        if not rules.receiver_kinds then return "type" end
-        fallback = "type"
+      -- A nested callable can share its short name with a global type.
+      -- Only declarations of the resolved owner can classify the receiver.
+      if
+        not query.qualified or query.qualified == Imports.qualified_name(tag)
+      then
+        local kind = rules.receiver_kinds and rules.receiver_kinds[tag.kind]
+        if kind then return kind end
+        if type_kinds[tag.kind] then
+          if not rules.receiver_kinds then return "type" end
+          fallback = "type"
+        end
       end
     end
     return fallback

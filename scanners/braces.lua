@@ -263,6 +263,24 @@ local function extract(s, options)
       and block.tag
       and not s.func
       and block.tag.kind ~= "namespace"
+    -- A contextual keyword can be the name of a field or method. Keep
+    -- its ordinary role as a modifier when followed by another name.
+    if
+      options.property_methods
+      and class
+      and s.rules.member_keywords
+      and s.rules.symbols[word]
+      and not pending
+    then
+      local next_text = s:peek().text
+      if
+        next_text == "("
+        or next_text == "="
+        or options.annotations and next_text == ":"
+      then
+        t = { role = "name", text = t.text, line = t.line, col = t.col }
+      end
+    end
     local action = conditionals
       and (t.text == conditionals.marker or t.role == "directive")
       and directive(s, t, conditionals)

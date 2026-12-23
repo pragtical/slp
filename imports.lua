@@ -7,6 +7,11 @@ function Imports.canonical(text)
   return (text:gsub("[:\\]+", "."):gsub("^%.", ""))
 end
 
+function Imports.qualified_name(tag)
+  return tag.scope and Imports.canonical(tag.scope) .. "." .. tag.name
+    or tag.name
+end
+
 -- A namespace is lexical. Imported paths alone cannot distinguish classes
 -- declared in separate namespace blocks in the same physical file.
 function Imports.namespace(file, line, col)

@@ -68,6 +68,7 @@ local rules = {
     end,
   },
   name = "Python symbols",
+  callable_members = { ["function"] = true, method = true },
   reference_imports = true,
   branches = {
     indent = true,

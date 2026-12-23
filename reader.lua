@@ -106,7 +106,9 @@ local function tag_for(reader, row, file)
       row.outline_scope = extra.outline_scope
       row.constructible = extra.constructible
       if row.values then row.values.examples = extra.examples end
-      row.extra = extra.annotation and { annotation = extra.annotation } or nil
+      row.extra = (extra.annotation or extra.optional)
+          and { annotation = extra.annotation, optional = extra.optional }
+        or nil
     end
     row.library, row.interface, row.user =
       file.library, file.interface, file.user

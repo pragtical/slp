@@ -45,6 +45,80 @@ local function declaration_doc(index, language, source)
 end
 
 test.describe("Member access policies", function()
+  test.test("matches optional inputs around required arguments", function()
+    local rules = { receiver_union = { separator = "|", skip = {} } }
+    local tag = {
+      name = "render",
+      extra = { optional = { target = true, options = true } },
+      parameters = {
+        { name = "target", typeref = "Window" },
+        { name = "image", typeref = "Photo | Drawing" },
+        { name = "options", typeref = "Options" },
+      },
+    }
+    local function rank(...) return Semantics.call_rank(rules, tag, 3, { ... }) end
+    test.is_nil(rank())
+    test.ok(rank("Drawing") > rank(false))
+    test.ok(rank("Photo", "Options") > rank("Options", "Photo"))
+    test.ok(rank("Window", "Photo") > rank("Photo", "Window"))
+    test.is_nil(rank("Window", "Photo", "Options", "Other"))
+  end)
+
+  for _, case in ipairs {
+    { "JavaScript", "function build(x) {}", "build(1)." },
+    { "PHP", "<?php\nfunction build($x) {}", "build(1)->" },
+  } do
+    local language, source, expression = table.unpack(case)
+    test.test("fills missing global call results in " .. language, function()
+      local index, library = Index.new(), Index.new()
+      add(index, language, "bundle", source)
+      local project = assert(next(index.names.build))
+      local doc = add(index, language, "main", expression .. "\n")
+      local function stub(path, result)
+        add(library, language, path, source .. "\nclass " .. result .. " {}")
+        for _, tag in ipairs(library.files[path].tags) do
+          tag.library = "personal"
+          if tag.name == "build" then tag.typeref = result end
+        end
+      end
+      stub("api", "Panel")
+      local function lookup(binding, preferred, import)
+        local col = #doc.lines[1]
+        local query = Context.at(index, doc, 1, col, library)
+        query.visible.build = binding
+        query.preferred.bundle = preferred
+        query.imports.build = import
+        return Context.receiver(index, doc, 1, col, library, query)
+      end
+      test.equal(lookup(), "Panel")
+      test.is_nil(project.typeref)
+      test.equal(index:definitions("build", "main")[1], project)
+      local shadowed = lookup({ name = "build", kind = "parameter" })
+      if language == "PHP" then
+        -- A parameter named $build cannot shadow the function build().
+        test.equal(shadowed, "Panel")
+      else
+        test.not_equal(shadowed, "Panel")
+      end
+      test.not_equal(lookup(nil, 1), "Panel")
+      local import = { name = "build", paths = { bundle = true } }
+      test.not_equal(lookup(nil, nil, import), "Panel")
+      local path = project.path
+      project.path = doc.abs_filename
+      test.not_equal(lookup(), "Panel")
+      project.path = path
+      project.alias = "localFactory"
+      test.not_equal(lookup(), "Panel")
+      project.alias = nil
+      project.typeref = "Other"
+      test.not_equal(lookup(), "Panel")
+      project.typeref = nil
+      stub("overload", "Other")
+      test.not_equal(lookup(), "Panel")
+      test.not_equal(lookup(), "Other")
+    end)
+  end
+
   test.test("classifies named objects through the active package", function()
     local object = { kind = "object", name = "Service" }
     local library = { names = { Service = { [object] = true } } }

@@ -70,8 +70,18 @@ their own identities.
 
 For display, `Context.definitions` can return a second list of library
 candidates. SLP selects overloads separately for each source so that a
-library provider cannot hide project signatures. Type inference,
-navigation and reference search keep using the source binding.
+library provider cannot hide project signatures. Navigation and reference
+search keep using the source binding. A global call can resolve to an
+untyped function or [callable binding](rules.md#call-results) in an unrelated file.
+In that case, member lookup can use the return type shared by matching
+library signatures. Local bindings, same-file declarations, imports and
+explicit return types take precedence.
+
+For chained expressions, [call results](rules.md#call-results) distinguish
+members on the function from members on the returned value. The resolver
+compares overloads using their signatures, parameter types and the optional
+names recorded in `extra.optional`. This information survives a cached
+library lookup and does not change the stored declaration order.
 
 While editing a documentation comment, SLP scans a short section of the live
 buffer immediately after it. The package's [documentation completion rules](rules.md#documentation-completion)

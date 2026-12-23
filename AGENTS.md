@@ -55,6 +55,11 @@ line lengths in a temporary file and commit with `git commit -F <file>`.
   Adapt the presentation on a per-lookup copy. Never rewrite stored
   signatures, parameter docs or the receiver to suit one completion site.
   Test positive and negative cases with the same symbol in both contexts.
+- Use [call results](docs/rules.md#call-results) for overloaded functions
+  and callable objects. Test the function and its return value separately.
+  Reuse the shared argument matcher and declare extra expression syntax
+  in the package. Check arity, optional parameters, typed arguments and
+  unrelated declarations in both buffer and SQLite lookups.
 - Use [qualified symbol labels](docs/rules.md#qualified-symbol-labels)
   for presentation and retain dotted scope keys for resolution. Configure
   `display` in the package for special spellings. Check the owner and final

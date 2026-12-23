@@ -207,12 +207,18 @@ local function index_tag(index, tag, add, file)
   end
   if tag.type_name then link(index.types, tag.type_name, tag, add) end
   if tag.scope then
-    link_name(index, index.members, short_type(tag.scope), tag, add)
+    link_name(
+      index,
+      index.members,
+      short_type(tag.scope, tag.language),
+      tag,
+      add
+    )
   end
   if tag.inherits then
     link(index.bases, tag.name, tag, add)
     for base in bases(tag.inherits) do
-      local name = short_type(base)
+      local name = short_type(base, tag.language)
       link(index.derived, name, tag, add)
       for _, ref in ipairs(file.imports or {}) do
         if ref.line > tag.line then break end
@@ -626,10 +632,7 @@ local function before(a, b)
 end
 
 local canonical = Imports.canonical
-
-local function qualified_name(tag)
-  return tag.scope and canonical(tag.scope) .. "." .. tag.name or tag.name
-end
+local qualified_name = Imports.qualified_name
 
 local nominal = {
   class = true,
@@ -753,7 +756,10 @@ function Index:base_scope(tag, base, library)
     local path = next(paths)
     local module = self.files[path]
     if module and module.export_scope and not next(paths, path) then
-      return short_type(module.export_scope), module.export_scope, paths, self
+      return short_type(module.export_scope, tag.language),
+        module.export_scope,
+        paths,
+        self
     end
   end
   if
@@ -778,7 +784,7 @@ function Index:can_access_protected(query, scope)
   if not query.ancestors then
     local names, queue = { [query.scope] = true }, { query.scope }
     for _, current in ipairs(queue) do
-      for tag in pairs(self.bases[short_type(current)] or {}) do
+      for tag in pairs(self.bases[short_type(current, query.language)] or {}) do
         if qualified_name(tag) == current then
           for base in bases(tag.inherits) do
             local name, full = self:base_scope(tag, base, query.library)
@@ -1038,7 +1044,7 @@ end
 
 function Index:type_of(name, path, library, local_tag, query)
   if local_tag then
-    local typename = short_type(local_tag.typeref)
+    local typename = short_type(local_tag.typeref, local_tag.language)
     if
       typename
       and (
@@ -1051,7 +1057,7 @@ function Index:type_of(name, path, library, local_tag, query)
     return
   end
   for _, tag in ipairs(self:definitions(name, path, nil, query)) do
-    local typename = short_type(tag.typeref)
+    local typename = short_type(tag.typeref, tag.language)
     if
       typename
       and (
@@ -1164,7 +1170,9 @@ function Index:member_names(qualifier, path, query, only, partial)
     local live = source.live or source
     local entries = only and live.names[only] or live.members[scope]
     for tag in pairs(entries or {}) do
-      if not only or short_type(tag.scope) == scope then visit(tag) end
+      if not only or short_type(tag.scope, tag.language) == scope then
+        visit(tag)
+      end
     end
     for _, reader in pairs(source.readers) do
       reader:members(nil, scope, partial, only, visit)
@@ -1218,7 +1226,7 @@ function Index:member_names(qualifier, path, query, only, partial)
         )
       end
     else
-      members(self, short_type(scope), function(tag)
+      members(self, short_type(scope, query.language), function(tag)
         if canonical(tag.scope) == scope then return offer(tag, 0) end
       end)
     end
@@ -1228,12 +1236,13 @@ function Index:member_names(qualifier, path, query, only, partial)
     for target in pairs(query.module) do
       local source = self.files[target]
       local scope = source and source.export_scope
-      if scope and self.bases[short_type(scope)] then
-        local methods = self:member_names(short_type(scope), path, {
-          qualified = scope,
-          target = { [target] = true },
-          library = query.library,
-        }, only, partial)
+      if scope and self.bases[short_type(scope, query.language)] then
+        local methods =
+          self:member_names(short_type(scope, query.language), path, {
+            qualified = scope,
+            target = { [target] = true },
+            library = query.library,
+          }, only, partial)
         for _, candidates in pairs(methods) do
           for method, depth in pairs(candidates) do
             offer(method, depth)
@@ -1548,7 +1557,7 @@ function Index:complete(partial, path, qualifier, query)
         then
           consider(tag.name)
           if not qualifier and not construction and tag.scope then
-            consider(short_type(tag.scope))
+            consider(short_type(tag.scope, tag.language))
           end
           if count >= 250 then return end
         end

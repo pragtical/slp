@@ -3,6 +3,11 @@ local braces = require "plugins.slp.scanners.braces"
 
 local rules = {
   import_search = require("plugins.slp.languages.javascript.search")(true),
+  declaration = js.declaration,
+  argument_type = js.argument_type,
+  member_keywords = js.member_keywords,
+  callable_bindings = js.callable_bindings,
+  callable_members = js.callable_members,
   receiver_kinds = js.receiver_kinds,
   receiver_identifier = js.receiver_identifier,
   receiver_union = js.receiver_union,

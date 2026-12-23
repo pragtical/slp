@@ -113,8 +113,31 @@ Run **SLP → Reload Language Definitions**. Type `$("select").` to see
 [`$()`](https://api.jquery.com/jQuery/) and
 [`find()`](https://api.jquery.com/find/) return a jQuery collection.
 The `@returns` annotations connect each call to its methods.
-This example covers two methods. Extend the class with the methods and
+This example covers two collection methods. Extend the class with the
 overloads you use, following the [jQuery API](https://api.jquery.com/).
+
+To provide methods on `$` itself, add assignments at the top level of
+the same personal file. In this example, `$.getJSON("/items").` offers
+`done` and `.done(render).` keeps the request as the receiver.
+
+```js
+/**
+ * Request JSON and return a request that can register callbacks.
+ * @param {string} url - The resource to fetch.
+ * @returns {JQueryXHR} The pending request.
+ */
+$.getJSON = function(url) {};
+
+/** A request returned by jQuery Ajax helpers. */
+class JQueryXHR {
+  /**
+   * Call the handler with the parsed data when the request succeeds.
+   * @param {Function} handler - Receives the data, status and request.
+   * @returns {JQueryXHR} The same request.
+   */
+  done(handler) {}
+}
+```
 
 ## Maintain bundled sources
 
