@@ -1,0 +1,4 @@
+--- contains version dependent configuration
+--- Module `mod_version`. Requires `AllowOverride All`.
+---@directive <IfVersion>
+---@syntax <IfVersion [[!]operator] version> ... </IfVersion>

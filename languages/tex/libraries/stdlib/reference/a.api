@@ -1,0 +1,159 @@
+--- Insert Å in text mode. Terminate the control word with `{}` before another letter.
+---@directive AA
+---@syntax \AA
+
+--- Insert Æ in text mode. Terminate the control word with `{}` before another letter.
+---@directive AE
+---@syntax \AE
+
+--- For a list of counter-labeling commands see \alph \Alph \arabic \roman \Roman \fnsymbol.
+---@directive Alph
+---@syntax \Alph
+
+--- Save code and execute it when \begin{document} is executed, at the very end of the preamble. The code is executed after the font selection tables have been set up, so the normal font for the document is the current font. However, the code is executed as part of the preamble so you cannot do any typesetting with it.
+---@directive AtBeginDocument
+---@syntax \AtBeginDocument{code}
+
+--- \AtBeginDvi saves, in a box register, code to be executed at the beginning of the shipout of the first page of the document. Despite the name, it applies to DVI, PDF, and XDV output. It fills the shipout/firstpage hook; new code should use that hook directly.
+---@directive AtBeginDvi
+---@syntax \AtBeginDvi{code}
+
+--- Save code and execute it near the end of the document. Specifically, it is executed when \end{document} is executed, before the final page is finished and before any leftover floating environments are processed. If you want some of the code to be executed after these two processes then include a \clearpage at the appropriate point in code.
+---@directive AtEndDocument
+---@syntax \AtEndDocument{code}
+
+--- \AtBeginDvi saves, in a box register, code to be executed at the beginning of the shipout of the first page of the document. Despite the name, it applies to DVI, PDF, and XDV output. It fills the shipout/firstpage hook; new code should use that hook directly.
+---@directive AtEndDvi
+---@syntax \AtEndDvi{code}
+
+--- Hooks to insert code to be executed when LaTeX finishes processing the current class resp. package.
+---@directive AtEndOfClass
+---@syntax \AtEndOfClass{code}
+
+--- Hooks to insert code to be executed when LaTeX finishes processing the current class resp. package.
+---@directive AtEndOfPackage
+---@syntax \AtEndOfPackage{code}
+
+--- In a tabbing environment, the commands \=, \' and \` do not produce accents as usual (Accents). Instead, use the commands \a=, \a' and \a`.
+---@directive a
+---@syntax \a
+
+--- Insert å in text mode. Terminate the control word with `{}` before another letter.
+---@directive aa
+---@syntax \aa
+
+--- A TeX primitive command used to generate accented characters from accent marks and letters. The accent mark is selected by number, a numeric argument, followed by a space and then a character argument to construct the accented character in the current font.
+---@directive accent
+---@syntax \accent number character
+
+--- Math acute accent
+---@directive acute
+---@syntax \acute
+
+--- Add an entry to the auxiliary file with extension ext.
+---@directive addcontentsline
+---@syntax \addcontentsline{ext}{unit}{text}
+
+--- Specify the return address, as it appears on the letter and on the envelope. Separate multiple lines in senders address with a double backslash, \\.
+---@directive address
+---@syntax \address{senders address}
+
+--- Add text, which may be text or formatting commands, directly to the auxiliary file with extension ext. This is most commonly used for the table of contents so that is the discussion here, but it also applies to the list of figures and list of tables.
+---@directive addtocontents
+---@syntax \addtocontents{ext}{text}
+
+--- Globally increment counter by the amount specified by the value argument, which may be negative.
+---@directive addtocounter
+---@syntax \addtocounter{counter}{value}
+
+--- Increment the length \len by amount. The length name \len has to be a control sequence (Control sequences), and as such must begin with a backslash, \ under normal circumstances. The amount is a rubber length (Lengths). It can be positive, negative or zero, and can be in any units that LaTeX understands (Units of length).
+---@directive addtolength
+---@syntax \addtolength{\len}{amount}
+
+--- Add a vertical space of vert-length. However, if there are two or more \addvspace's in a sequence then together they only add the space needed to make the natural length equal to the maximum of the vert-length's in that sequence. This command is fragile (\protect). The vert-length is a rubber length (Lengths).
+---@directive addvspace
+---@syntax \addvspace{vert-length}
+
+--- Insert æ in text mode. Terminate the control word with `{}` before another letter.
+---@directive ae
+---@syntax \ae
+
+--- Aleph, transfinite cardinal (ordinary).
+---@directive aleph
+---@syntax \aleph
+
+--- Print the value of counter in lowercase letters: a, b, If the counter's value is less than 1 or more than 26 then you get LaTeX Error: Counter too large.
+---@directive alph
+---@syntax \alph
+
+--- Lowercase Greek letter alpha (ordinary).
+---@directive alpha
+---@syntax \alpha
+
+--- babel polyglossia
+---@directive alsoname
+---@syntax \alsoname
+
+--- Disjoint union (binary)
+---@directive amalg
+---@syntax \amalg
+
+--- Required. Declare the document author or authors. The argument is a list of authors separated by \and commands. To separate lines within a single author's entry, for instance to give the author's institution or address, use a double backslash, \\. If you omit the \author declaration then you get LaTeX Warning: No \author given.
+---@directive and
+---@syntax \and
+
+--- Geometric angle (ordinary). Similar: less-than sign < and angle bracket \langle.
+---@directive angle
+---@syntax \angle
+
+--- This does not directly produce any output. But in a book or report document it declares that subsequent \chapter commands start an appendix. In an article it does the same for \section commands. It also resets the chapter and section counters to 0 in a book or report, and resets the section and subsection counters in an article.
+---@directive appendix
+---@syntax \appendix
+
+--- Almost equal to (relation).
+---@directive approx
+---@syntax \approx
+
+--- Print in Arabic numbers such as 5 or -2.
+---@directive arabic
+---@syntax \arabic
+
+--- Inverse cosine \arccos
+---@directive arccos
+---@syntax \arccos
+
+--- Inverse sine \arcsin
+---@directive arcsin
+---@syntax \arcsin
+
+--- Inverse tangent \arctan
+---@directive arctan
+---@syntax \arctan
+
+--- Angle between the real axis and a point in the complex plane \arg
+---@directive arg
+---@syntax \arg
+
+--- \arraycolsep, which gives half the width between columns. The default for this is 5pt so that between two columns comes 10pt of space.
+---@directive arraycolsep
+---@syntax \arraycolsep
+
+--- tabular arrayrulewidth A length that is the thickness of the rule created by |, \hline, and \vline in the tabular and array environments. The default is .4pt. Change it as in \setlength{\arrayrulewidth}{0.8pt}.
+---@directive arrayrulewidth
+---@syntax \arrayrulewidth
+
+--- tabular arraystrech A factor by which the spacing between rows in the tabular and array environments is multiplied. The default is 1, for no scaling. Change it as \renewcommand{\arraystretch}{1.2}.
+---@directive arraystretch
+---@syntax \arraystretch
+
+--- Asterisk operator, convolution, six-pointed (binary). Synonym: *, which is often a superscript or subscript, as in the Kleene star. Similar: \star, which is five-pointed, and is sometimes used as a general binary operation, and sometimes reserved for cross-correlation.
+---@directive ast
+---@syntax \ast
+
+--- Asymptotically equivalent (relation).
+---@directive asymp
+---@syntax \asymp
+
+--- Required. Declare the document author or authors. The argument is a list of authors separated by \and commands. To separate lines within a single author's entry, for instance to give the author's institution or address, use a double backslash, \\. If you omit the \author declaration then you get LaTeX Warning: No \author given.
+---@directive author
+---@syntax \author

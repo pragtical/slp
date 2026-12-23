@@ -1,0 +1,91 @@
+<*
+  Use `import std::encoding::base64;` for base64 support. The module provides `encode`, `encode_into`, `tencode` and `decode`.
+*>
+module std::encoding::base64;
+  <*
+    Standard constant used by `encoding/base64`. Pass to `std.encoding.base64.encode()` and `std.encoding.base64.encode_into()`.
+  *>
+  const Base64Alphabet STANDARD;
+  <*
+    URL constant used by `encoding/base64`. Refer to the named constant so the value follows the selected target.
+  *>
+  const Base64Alphabet URL;
+  <*
+    Std alphabet in `encoding/base64`, defined as `"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"`.
+  *>
+  const STD_ALPHABET;
+  <*
+    URL alphabet in `encoding/base64`, defined as `"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"`.
+  *>
+  const URL_ALPHABET;
+  <*
+    Default pad in `encoding/base64`, defined as `'='`.
+  *>
+  const char DEFAULT_PAD;
+  <*
+    No pad in `encoding/base64`, defined as `0`.
+  *>
+  const char NO_PAD;
+  <*
+    Encode the supplied data as base64. The allocator determines the lifetime of the returned storage.
+  *>
+  fn String encode(Allocator allocator, char[] src, char padding = DEFAULT_PAD, Base64Alphabet* alphabet = &STANDARD);
+
+  <*
+    Encode the content of src into dst, which must be properly sized.
+    @param src : "The input to be encoded."
+    @param dst : "The encoded input."
+    @param padding : "The padding character or 0 if none"
+    @param alphabet : "The alphabet to use"
+    @require padding < 0xFF : "Invalid padding character"
+    @return "The encoded size."
+  *>
+  fn String encode_into(char[] dst, char[] src, char padding = DEFAULT_PAD, Base64Alphabet* alphabet = &STANDARD);
+  <*
+    Encode the supplied data as base64. Keep the returned data within the temporary allocation scope.
+  *>
+  fn String tencode(char[] code, char padding = DEFAULT_PAD, Base64Alphabet* alphabet = &STANDARD);
+  <*
+    Decode the base64 input. Handle malformed input before consuming the result. The allocator determines the lifetime of the returned storage.
+  *>
+  fn char[]? decode(Allocator allocator, char[] src, char padding = DEFAULT_PAD, Base64Alphabet* alphabet = &STANDARD);
+
+  <*
+    Decode the content of src into dst, which must be properly sized.
+    @param src : "The input to be decoded."
+    @param dst : "The decoded input."
+    @param padding : "The padding character or 0 if none"
+    @param alphabet : "The alphabet to use"
+    @require (decode_len(src.len, padding) ?? 0) <= dst.len : "Destination buffer too small"
+    @require padding < 0xFF : "Invalid padding character"
+    @return "The decoded data."
+    @return? encoding::INVALID_CHARACTER, encoding::INVALID_PADDING
+  *>
+  fn char[]? decode_into(char[] dst, char[] src, char padding = DEFAULT_PAD, Base64Alphabet* alphabet = &STANDARD);
+  <*
+    Decode the base64 input. Keep the returned data within the temporary allocation scope. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn char[]? tdecode(char[] code, char padding = DEFAULT_PAD, Base64Alphabet* alphabet = &STANDARD);
+
+  <*
+    Calculate the size of the encoded data.
+    @param n : "Size of the input to be encoded."
+    @param padding : "The padding character or 0 if none"
+    @require padding < 0xFF : "Invalid padding character"
+    @return "The size of the input once encoded."
+  *>
+  fn sz encode_len(sz n, char padding);
+
+  <*
+    Calculate the size of the decoded data.
+    @param n : "Size of the input to be decoded."
+    @param padding : "The padding character or 0 if none"
+    @require padding < 0xFF : "Invalid padding character"
+    @return "The size of the input once decoded."
+    @return? encoding::INVALID_PADDING
+  *>
+  fn sz? decode_len(sz n, char padding);
+  <*
+    Represents base64 alphabet in `encoding/base64`. Pass to `std.encoding.base64.encode()` and `std.encoding.base64.encode_into()`.
+  *>
+  struct Base64Alphabet;

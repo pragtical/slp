@@ -1,0 +1,29 @@
+<*
+  Use `import std::net::udp;` for UDP support. The module provides `connect`, `connect_async`, `connect_async_to` and `connect_to`.
+*>
+module std::net::udp;
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn UdpSocket? connect(String host, int port, SocketOption... options, IpProtocol ip_protocol = UNSPECIFIED);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn UdpSocket? connect_async(String host, int port, SocketOption... options, IpProtocol ip_protocol = UNSPECIFIED);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn UdpSocket? connect_async_to(AddrInfo* ai, SocketOption... options);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn UdpSocket? connect_to(AddrInfo* ai, SocketOption... options);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  typedef UdpSocket;

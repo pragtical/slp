@@ -1,0 +1,19 @@
+--- The status information will be accessible from the surrounding location. Access to this location should be limited.
+--- Valid contexts: `location`.
+---@directive ngx_http_status_module
+---@syntax status;
+
+--- The status information will be accessible from the surrounding location. Access to this location should be limited.
+--- Valid contexts: `location`.
+---@directive status
+---@syntax status;
+
+--- By default, status information is output in the JSON format.
+--- Valid contexts: `http, server, location`.
+---@directive status_format
+---@syntax status_format json;status_format jsonp [callback];
+
+--- Enables collection of virtual http or stream (1.7.11) server status information in the specified zone. Several servers may share the same zone.
+--- Valid contexts: `server`.
+---@directive status_zone
+---@syntax status_zone zone;

@@ -1,0 +1,3 @@
+--- Quote the opening delimiter to render a template tag literally.
+--- For example, `<%%= title %>` outputs `<%= title %>` without evaluating `title`.
+---@keyword <%%

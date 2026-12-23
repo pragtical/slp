@@ -1,0 +1,15 @@
+# Raised when `throw` is called with a *tag* which does not have corresponding `catch` block.
+class UncaughtThrowError < ArgumentError
+
+  # Raised when `throw` is called with a *tag* which does not have corresponding `catch` block.
+  def initialize: (untyped tag, untyped value) -> void
+
+  # Return the tag object which was called for.
+  def tag: () -> untyped
+
+  # Returns formatted message with the inspected tag.
+  def to_s: () -> String
+
+  # Return the return value which was called for.
+  def value: () -> untyped
+end

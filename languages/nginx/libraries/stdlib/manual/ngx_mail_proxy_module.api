@@ -1,0 +1,34 @@
+--- Sets the size of the buffer used for proxying. By default, the buffer size is equal to one memory page. Depending on a platform, it is either 4K or 8K.
+--- Valid contexts: `mail, server`.
+---@directive ngx_mail_proxy_module
+---@syntax proxy_buffer size;
+
+--- Sets the size of the buffer used for proxying. By default, the buffer size is equal to one memory page. Depending on a platform, it is either 4K or 8K.
+--- Valid contexts: `mail, server`.
+---@directive proxy_buffer
+---@syntax proxy_buffer size;
+
+--- Indicates whether to pass the error message obtained during the authentication on the backend to the client.
+--- Valid contexts: `mail, server`.
+---@directive proxy_pass_error_message
+---@syntax proxy_pass_error_message on | off;
+
+--- This directive appeared in version 1.19.8.
+--- Valid contexts: `mail, server`.
+---@directive proxy_protocol
+---@syntax proxy_protocol on | off | v2;
+
+--- This directive appeared in version 1.19.4.
+--- Valid contexts: `mail, server`.
+---@directive proxy_smtp_auth
+---@syntax proxy_smtp_auth on | off;
+
+--- Sets the timeout between two successive read or write operations on client or proxied server connections. If no data is transmitted within this time, the connection is closed.
+--- Valid contexts: `mail, server`.
+---@directive proxy_timeout
+---@syntax proxy_timeout timeout;
+
+--- Enables or disables the passing of the XCLIENT command with client parameters when connecting to the SMTP backend.
+--- Valid contexts: `mail, server`.
+---@directive xclient
+---@syntax xclient on | off;

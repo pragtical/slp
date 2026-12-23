@@ -1,0 +1,228 @@
+<*
+  Use `import std::hash::blake3;` for blake3 support. The module provides `Blake3Flags`, `new_from_context`, `ctx_hash` and `hash`.
+*>
+module std::hash::blake3;
+  <*
+    Block size in `hash/blake3`, defined as `64`.
+  *>
+  const BLOCK_SIZE;
+  <*
+    Chunk size in `hash/blake3`, defined as `1024`.
+  *>
+  const CHUNK_SIZE;
+
+  <*
+    When true, force the use of slow-but-portable BLAKE3 functions. Do not vectorize the hash function.
+  *>
+  const FORCE_PORTABLE;
+
+  <*
+    Bundling some architecture booleans into one.
+  *>
+  const IS_X86;
+  <*
+    Key size in `hash/blake3`, defined as `32`.
+  *>
+  const KEY_SIZE;
+  <*
+    Key size words in `hash/blake3`, defined as `KEY_SIZE / uint::size`.
+  *>
+  const KEY_SIZE_WORDS;
+  <*
+    Max depth in `hash/blake3`, defined as `54`.
+  *>
+  const MAX_DEPTH;
+
+  <*
+    The maximum possible degree of parallelization based on the current architecture.
+    This doesn't represent the ACTUAL degree available.
+  *>
+  const MAX_SIMD_DEGREE;
+
+  <*
+    There are cases in BLAKE3 where, at compile-time, it's necessary to easily get the max degree, or a minimum of 2.
+  *>
+  const MAX_SIMD_DEGREE_OR_2;
+  <*
+    Out size in `hash/blake3`, defined as `32`.
+  *>
+  const OUT_SIZE;
+
+  <*
+    AARCH64: When not big-endian, use Neon.
+  *>
+  const USE_NEON;
+  <*
+    Message schedule constant used by `hash/blake3`. Refer to the named constant so the value follows the selected target.
+  *>
+  const char[16][7] MESSAGE_SCHEDULE;
+  <*
+    Iv constant used by `hash/blake3`. Refer to the named constant so the value follows the selected target.
+  *>
+  const uint[8] IV;
+
+  <*
+    Flags used during hash computation based on its state.
+  *>
+  constset Blake3Flags;
+
+  <*
+    Convert the chunk state to an "output" type with the right flags.
+  *>
+  fn Blake3Output Blake3ChunkState.output(&self);
+
+  <*
+    Determine whether to set the CHUNK_START flag.
+  *>
+  fn char Blake3ChunkState.maybe_start_flag(&self);
+
+  <*
+    Ingest an amount of bytes into the chunk's buffer. NOTE: Doesn't check for underflow.
+
+    @param [in] data : "Data to ingest."
+  *>
+  fn sz Blake3ChunkState.fill_buf(&self, char[] data);
+
+  <*
+    Get bytes length of consumed data.
+  *>
+  fn sz Blake3ChunkState.len(&self);
+
+  <*
+    Destroy a BLAKE3 hashing context.
+  *>
+  fn void Blake3.destroy(&self);
+
+  <*
+    Yield the results of the hash into a specified output buffer, at the specified length.
+    Note that the `into` slice does not need to be properly cut to receive hash results; it
+    just needs to be wide enough to accommodate `into_len` yielded bytes from the XOF.
+
+    @param [in] into : "The storage buffer for the output hash value. Must be >= `into_len` bytes."
+    @param into_len : "How many bytes to receive from the XOF/hash output."
+    @param seek : "How far into the XOF's yield to begin the stored byte sequence."
+
+    @require into.len >= into_len : "The requested output size must be equal to or less than the size of the output slice."
+  *>
+  fn void Blake3.final(&self, char[] into, sz into_len, sz seek = 0);
+
+  <*
+    Initialize a BLAKE3 context.
+
+    @param [in] key : "An optional key initializer to use."
+
+    @require !key.len || key.len == KEY_SIZE : "An explicit initialization key must be of KEY_SIZE (32 bytes)."
+  *>
+  fn void Blake3.init(&self, char[] key = {}, char explicit_flags = 0);
+
+  <*
+    Private function to add a new tree onto the stack.
+  *>
+  fn void Blake3.push_cv(&self, char* new_cv, long chunk_counter);
+
+  <*
+    Update the hash context by consuming incoming data.
+
+    @param [in] input : "The slice of new data to digest."
+    @param use_tbb : "Should remain `false` until other BLAKE3 optimizations are set up."
+  *>
+  fn void Blake3.update(&self, char[] input, bool use_tbb = false);
+
+  <*
+    Initialize a BLAKE3 chunk state.
+
+    @param [in] key
+    @param flags
+  *>
+  fn void Blake3ChunkState.init(&self, uint[] key, char flags);
+
+  <*
+    Reset a BLAKE3 chunk state.
+
+    @param [in] key
+    @param chunk_counter
+  *>
+  fn void Blake3ChunkState.reset(&self, uint[] key, long chunk_counter);
+
+  <*
+    Update the chunk with the provided input bytes.
+
+    @param [in] input : "Incoming bytes to update with."
+  *>
+  fn void Blake3ChunkState.update(&self, char[] input);
+
+  <*
+    Store the result of the output into the designated slice.
+
+    @param seek
+    @param [inout] into
+  *>
+  fn void Blake3Output.root_bytes(&self, sz seek, char[] into);
+
+  <*
+    Generate a new Blake3 hashing structure from the given context string. The context string
+    acts as a variable-length key to seed the new hash structure, and makes it ready to ingest
+    incoming data with `update`.
+
+    @param [in] context : "The context byte array used to seed the returned Blake3 context."
+  *>
+  macro Blake3 new_from_context(char[] context);
+
+  <*
+    Generate a hash from a context string. This call allows one to use the "context" to
+    auto-generate keying material for the resultant hash value. Effectively, this allows for
+    hashes made from data with completely variable-length keys, rather than having a key fixed
+    to 32 bytes. The 'context' nomenclature is from BLAKE3 itself, not my naming.
+
+    @param [in] data : "The data to hash."
+    @param [in] context : "An optional key to turn the result into a keyed hash."
+    @param seek : "An optional value specifying the offset into the XOF's yield where the resultant hash should begin."
+    @param $out_size : "An optional value specifying the desired length to slice from the XOF's yield."
+
+    @return "The context-based hash as a character array of `$out_size` bytes."
+
+    @require $out_size > 0 : "You cannot use a zero $out_size."
+  *>
+  macro char[*] ctx_hash(char[] data, char[] context, sz seek = 0, sz $out_size = 32);
+
+  <*
+    Generate an XOF hash based on the given inputs.
+
+    Consider the output hash w/ `seek = 0` and `$out_size = 41`:
+    ```
+    2cc39783c223154fea8dfb7c1b1660f2ac2dcbd1c1de8277b0b0dd39b7e50d7d905630c8be290dfcf3
+    ```
+
+    Computing with the same input `key` and input `data`, but with a `seek = 3` and `$out_size = 8` yields:
+    ```
+    83c223154fea8dfb
+
+    which is a slice cut out from the above hash:
+    2cc397  [83c223154fea8dfb]  7c1b1660f2ac2dcbd1c1de8277b0b0dd39b7e50d7d905630c8be290dfcf3
+    ```
+
+    In this way, the XOF primitive that BLAKE3 is built from allows the hash output to be a potentially
+    limitless result that one may slice to their liking using the right parameters.
+
+    @param [in] data : "The data to hash."
+    @param [in] key : "An optional 32-byte key to turn the result into a keyed hash."
+    @param seek : "An optional value specifying the offset into the XOF's yield where the resultant hash should begin."
+    @param $out_size : "An optional value specifying the desired length to slice from the XOF's yield."
+
+    @return "The hash as a character array of `$out_size` bytes."
+
+    @require !key.len || key.len == KEY_SIZE : "Key value must be empty or exactly 32 bytes."
+    @require $out_size > 0 : "You cannot use a zero $out_size."
+  *>
+  macro char[*] hash(char[] data, char[] key = {}, sz seek = 0, sz $out_size = 32);
+
+  <*
+    Compress then store the chaining value of the output structure.
+
+    @param [&inout] cv
+  *>
+  macro void Blake3Output.chaining_value(&self, char* cv);
+  <*
+    Represents blake3 in `hash/blake3`. Returned by `std.hash.blake3.new_from_context()`.
+  *>
+  struct Blake3;

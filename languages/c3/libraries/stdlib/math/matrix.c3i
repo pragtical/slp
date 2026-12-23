@@ -1,0 +1,379 @@
+<*
+  Use `import std::math::matrix;` for matrix support. The module provides `frustum`, `look_at`, `ortho` and `perspective`.
+*>
+module std::math::matrix;
+  <*
+    Identity2 constant used by `math/matrix`. Refer to the named constant so the value follows the selected target.
+  *>
+  const Matrix2x2 IDENTITY2;
+  <*
+    Identity3 constant used by `math/matrix`. Refer to the named constant so the value follows the selected target.
+  *>
+  const Matrix3x3 IDENTITY3;
+  <*
+    Identity4 constant used by `math/matrix`. Refer to the named constant so the value follows the selected target.
+  *>
+  const Matrix4x4 IDENTITY4;
+  <*
+    Add corresponding components.
+  *>
+  fn Matrix2x2 Matrix2x2.add(&self, Matrix2x2 mat2);
+  <*
+    Adjoint for `Matrix2x2`. Returns `Matrix2x2`.
+  *>
+  fn Matrix2x2 Matrix2x2.adjoint(self);
+  <*
+    Multiply corresponding matrix entries independently. Both operands must have the same dimensions.
+  *>
+  fn Matrix2x2 Matrix2x2.component_mul(&self, Real v);
+  <*
+    Compute the product.
+  *>
+  fn Matrix2x2 Matrix2x2.mul(self, Matrix2x2 b);
+  <*
+    Reverse the sign of each component.
+  *>
+  fn Matrix2x2 Matrix2x2.negate(&self);
+
+  <*
+    @require index < 2
+  *>
+  fn Matrix2x2 Matrix2x2.set_column(&self, usz index, Real[<2>] v);
+
+  <*
+    @require index < 2
+  *>
+  fn Matrix2x2 Matrix2x2.set_row(&self, usz index, Real[<2>] v);
+  <*
+    Subtract corresponding components.
+  *>
+  fn Matrix2x2 Matrix2x2.sub(&self, Matrix2x2 mat2);
+  <*
+    Exchange matrix rows and columns. Entry `(i, j)` becomes entry `(j, i)`.
+  *>
+  fn Matrix2x2 Matrix2x2.transpose(&self);
+  <*
+    Compute the multiplicative inverse. The input must be invertible.
+  *>
+  fn Matrix2x2? Matrix2x2.inverse(&self);
+  <*
+    Add corresponding components.
+  *>
+  fn Matrix3x3 Matrix3x3.add(&self, Matrix3x3 mat2);
+  <*
+    Adjoint for `Matrix3x3`. Returns `Matrix3x3`.
+  *>
+  fn Matrix3x3 Matrix3x3.adjoint(&self);
+  <*
+    Multiply corresponding matrix entries independently. Both operands must have the same dimensions.
+  *>
+  fn Matrix3x3 Matrix3x3.component_mul(&self, Real v);
+  <*
+    Compute the product.
+  *>
+  fn Matrix3x3 Matrix3x3.mul(&self, Matrix3x3 b);
+  <*
+    Reverse the sign of each component.
+  *>
+  fn Matrix3x3 Matrix3x3.negate(&self);
+  <*
+    Construct a rotation about the specified axis. Supply the rotation angle in radians.
+  *>
+  fn Matrix3x3 Matrix3x3.rotate(&self, Real r);
+  <*
+    Apply a scale factor along each coordinate axis.
+  *>
+  fn Matrix3x3 Matrix3x3.scale(&self, Real[<2>] v);
+
+  <*
+    @require index < 3
+  *>
+  fn Matrix3x3 Matrix3x3.set_column(&self, usz index, Real[<3>] v);
+
+  <*
+    @require index < 3
+  *>
+  fn Matrix3x3 Matrix3x3.set_row(&self, usz index, Real[<3>] v);
+  <*
+    Subtract corresponding components.
+  *>
+  fn Matrix3x3 Matrix3x3.sub(&self, Matrix3x3 mat2);
+  <*
+    Apply a positional offset without changing the orientation of the coordinate axes.
+  *>
+  fn Matrix3x3 Matrix3x3.translate(&self, Real[<2>] v);
+  <*
+    Exchange matrix rows and columns. Entry `(i, j)` becomes entry `(j, i)`.
+  *>
+  fn Matrix3x3 Matrix3x3.transpose(&self);
+  <*
+    Compute the multiplicative inverse. The input must be invertible.
+  *>
+  fn Matrix3x3? Matrix3x3.inverse(&self);
+  <*
+    Add corresponding components.
+  *>
+  fn Matrix4x4 Matrix4x4.add(&self, Matrix4x4 mat2);
+  <*
+    Adjoint for `Matrix4x4`. Returns `Matrix4x4`.
+  *>
+  fn Matrix4x4 Matrix4x4.adjoint(&self);
+  <*
+    Multiply corresponding matrix entries independently. Both operands must have the same dimensions.
+  *>
+  fn Matrix4x4 Matrix4x4.component_mul(&self, Real v);
+  <*
+    Compute the product.
+  *>
+  fn Matrix4x4 Matrix4x4.mul(Matrix4x4* self, Matrix4x4 b);
+  <*
+    Reverse the sign of each component.
+  *>
+  fn Matrix4x4 Matrix4x4.negate(&self);
+
+  <*
+    Rotate the matrix (assuming RH system)
+
+    @param angle : "The angle to rotate in radians"
+    @param axis : "The axis around which to rotate the matrix"
+
+    @return "The resulting rotated matrix"
+  *>
+  fn Matrix4x4 Matrix4x4.rotate(&self, Real angle, Real[<3>] axis);
+  <*
+    Construct a rotation about the specified axis. Supply the rotation angle in radians.
+  *>
+  fn Matrix4x4 Matrix4x4.rotate_x(&self, Real r);
+  <*
+    Construct a rotation about the specified axis. Supply the rotation angle in radians.
+  *>
+  fn Matrix4x4 Matrix4x4.rotate_y(&self, Real r);
+  <*
+    Construct a rotation about the specified axis. Supply the rotation angle in radians.
+  *>
+  fn Matrix4x4 Matrix4x4.rotate_z(&self, Real r);
+  <*
+    Apply a scale factor along each coordinate axis.
+  *>
+  fn Matrix4x4 Matrix4x4.scale(&self, Real[<3>] v);
+
+  <*
+    @require index < 4
+  *>
+  fn Matrix4x4 Matrix4x4.set_column(&self, usz index, Real[<4>] v);
+
+  <*
+    @require index < 4
+  *>
+  fn Matrix4x4 Matrix4x4.set_row(&self, usz index, Real[<4>] v);
+  <*
+    Subtract corresponding components.
+  *>
+  fn Matrix4x4 Matrix4x4.sub(&self, Matrix4x4 mat2);
+  <*
+    Apply a positional offset without changing the orientation of the coordinate axes.
+  *>
+  fn Matrix4x4 Matrix4x4.translate(&self, Real[<3>] v);
+  <*
+    Exchange matrix rows and columns. Entry `(i, j)` becomes entry `(j, i)`.
+  *>
+  fn Matrix4x4 Matrix4x4.transpose(&self);
+
+  <*
+    @require left != right : "Left and right cannot be the same"
+    @require bottom != top : "Bottom and top cannot be the same"
+    @require z_near != z_far : "Near and far cannot be the same"
+  *>
+  fn Matrix4x4 frustum(Real left, Real right, Real bottom, Real top, Real z_near, Real z_far);
+  <*
+    Build a view transform from the eye position, target and up direction. Avoid a viewing direction parallel to the up vector.
+  *>
+  fn Matrix4x4 look_at(Real[<3>] eye, Real[<3>] target, Real[<3>] up);
+  <*
+    Build an orthographic projection. Parallel lines remain parallel after projection.
+  *>
+  fn Matrix4x4 ortho(Real left, Real right, Real bottom, Real top,  Real z_near, Real z_far);
+  <*
+    Build a perspective projection from a field of view, aspect ratio and clipping parameters.
+  *>
+  fn Matrix4x4 perspective(Real fovy, Real aspect, Real z_near, Real z_far);
+
+  <*
+    Right-handed [0, 1] perspective with an infinite far plane.
+
+    @require z_near > 0 : "Near plane must be positive"
+  *>
+  fn Matrix4x4 perspective_infinite(Real fovy, Real aspect, Real z_near);
+
+  <*
+    Right-handed reversed-Z perspective with an infinite far plane (near maps to 1, infinity maps to 0), depth range [0, 1].
+
+    @require z_near > 0 : "Near plane must be positive"
+  *>
+  fn Matrix4x4 perspective_infinite_reverse_z(Real fovy, Real aspect, Real z_near);
+
+  <*
+    Right-handed reversed-Z perspective (near maps to 1, far maps to 0), depth range [0, 1].
+    Reversed-Z maximizes floating point depth precision.
+
+    @require z_near != z_far : "Near and far cannot be the same"
+  *>
+  fn Matrix4x4 perspective_reverse_z(Real fovy, Real aspect, Real z_near, Real z_far);
+  <*
+    Compute the multiplicative inverse. The input must be invertible.
+  *>
+  fn Matrix4x4? Matrix4x4.inverse(&self);
+  <*
+    Compute the determinant of the square matrix. A zero determinant means the matrix is singular.
+  *>
+  fn Real Matrix2x2.determinant(self);
+  <*
+    Sum the diagonal entries of the matrix.
+  *>
+  fn Real Matrix2x2.trace(&self);
+  <*
+    Compute the determinant of the square matrix. A zero determinant means the matrix is singular.
+  *>
+  fn Real Matrix3x3.determinant(&self);
+  <*
+    Sum the diagonal entries of the matrix.
+  *>
+  fn Real Matrix3x3.trace(&self);
+  <*
+    Compute the determinant of the square matrix. A zero determinant means the matrix is singular.
+  *>
+  fn Real Matrix4x4.determinant(&self);
+  <*
+    Sum the diagonal entries of the matrix.
+  *>
+  fn Real Matrix4x4.trace(&self);
+  <*
+    Transform the supplied vector using this matrix.
+  *>
+  fn Real[<2>] Matrix2x2.apply(self, Real[<2>] vec);
+
+  <*
+    @require index < 2
+  *>
+  fn Real[<2>] Matrix2x2.column(&self, usz index);
+
+  <*
+    @require index < 2
+  *>
+  fn Real[<2>] Matrix2x2.row(&self, usz index);
+  <*
+    Read the translation part of the transformation.
+  *>
+  fn Real[<2>] Matrix3x3.position(&self);
+  <*
+    Extract the length of each basis vector as the axis scale.
+  *>
+  fn Real[<2>] Matrix3x3.scale_factors(&self);
+  <*
+    Transform the supplied vector using this matrix.
+  *>
+  fn Real[<3>] Matrix3x3.apply(&self, Real[<3>] vec);
+
+  <*
+    @require index < 3
+  *>
+  fn Real[<3>] Matrix3x3.column(&self, usz index);
+
+  <*
+    @require index < 3
+  *>
+  fn Real[<3>] Matrix3x3.row(&self, usz index);
+  <*
+    Read the translation part of the transformation.
+  *>
+  fn Real[<3>] Matrix4x4.position(&self);
+  <*
+    Extract the length of each basis vector as the axis scale.
+  *>
+  fn Real[<3>] Matrix4x4.scale_factors(&self);
+  <*
+    Transform the supplied vector using this matrix.
+  *>
+  fn Real[<4>] Matrix4x4.apply(&self, Real[<4>] vec);
+
+  <*
+    @require index < 4
+  *>
+  fn Real[<4>] Matrix4x4.column(&self, usz index);
+
+  <*
+    @require index < 4
+  *>
+  fn Real[<4>] Matrix4x4.row(&self, usz index);
+  <*
+    Compare corresponding components for equality. For approximate floating-point comparisons use a tolerance.
+  *>
+  fn bool Matrix2x2.eq(&self, Matrix2x2 mat2);
+  <*
+    Compare corresponding components for equality. For approximate floating-point comparisons use a tolerance.
+  *>
+  fn bool Matrix3x3.eq(&self, Matrix3x3 mat2);
+  <*
+    Compare corresponding components for equality. For approximate floating-point comparisons use a tolerance.
+  *>
+  fn bool Matrix4x4.eq(&self, Matrix4x4 mat2);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? Matrix2x2.to_format(&self, Formatter* f);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? Matrix3x3.to_format(&self, Formatter* f);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? Matrix4x4.to_format(&self, Formatter* f);
+  <*
+    Add corresponding components and update the receiver in place.
+  *>
+  fn void Matrix2x2.add_inplace(&self, Matrix2x2 mat2);
+  <*
+    Multiply corresponding components and update the receiver in place.
+  *>
+  fn void Matrix2x2.component_mul_inplace(&self, Real v);
+  <*
+    Subtract corresponding components and update the receiver in place.
+  *>
+  fn void Matrix2x2.sub_inplace(&self, Matrix2x2 mat2);
+  <*
+    Add corresponding components and update the receiver in place.
+  *>
+  fn void Matrix3x3.add_inplace(&self, Matrix3x3 mat2);
+  <*
+    Multiply corresponding components and update the receiver in place.
+  *>
+  fn void Matrix3x3.component_mul_inplace(&self, Real v);
+  <*
+    Subtract corresponding components and update the receiver in place.
+  *>
+  fn void Matrix3x3.sub_inplace(&self, Matrix3x3 mat2);
+  <*
+    Add corresponding components and update the receiver in place.
+  *>
+  fn void Matrix4x4.add_inplace(&self, Matrix4x4 mat2);
+  <*
+    Multiply corresponding components and update the receiver in place.
+  *>
+  fn void Matrix4x4.component_mul_inplace(&self, Real v);
+  <*
+    Subtract corresponding components and update the receiver in place.
+  *>
+  fn void Matrix4x4.sub_inplace(&self, Matrix4x4 mat2);
+  <*
+    Represents matrix2x2 in `math/matrix`. Available operations include `add`, `adjoint` and `component_mul`.
+  *>
+  struct Matrix2x2;
+  <*
+    Represents matrix3x3 in `math/matrix`. Available operations include `add`, `adjoint` and `component_mul`.
+  *>
+  struct Matrix3x3;
+  <*
+    Represents matrix4x4 in `math/matrix`. Returned by `std.math.matrix.frustum()` and `std.math.matrix.look_at()`.
+  *>
+  struct Matrix4x4;

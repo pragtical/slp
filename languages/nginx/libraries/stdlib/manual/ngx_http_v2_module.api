@@ -1,0 +1,69 @@
+--- This directive appeared in version 1.25.1.
+--- Valid contexts: `http, server`.
+---@directive http2
+---@syntax http2 on | off;
+
+--- This directive appeared in version 1.11.0.
+--- Valid contexts: `http, server`.
+---@directive http2_body_preread_size
+---@syntax http2_body_preread_size size;
+
+--- Sets the maximum size of chunks into which the response body is sliced. A too low value results in higher overhead. A too high value impairs prioritization due to HOL blocking.
+--- Valid contexts: `http, server, location`.
+---@directive http2_chunk_size
+---@syntax http2_chunk_size size;
+
+--- Sets the timeout of inactivity after which the connection is closed.
+--- Valid contexts: `http, server`.
+---@directive http2_idle_timeout
+---@syntax http2_idle_timeout time;
+
+--- This directive appeared in version 1.13.9.
+--- Valid contexts: `http, server`.
+---@directive http2_max_concurrent_pushes
+---@syntax http2_max_concurrent_pushes number;
+
+--- Sets the maximum number of concurrent HTTP/2 streams in a connection.
+--- Valid contexts: `http, server`.
+---@directive http2_max_concurrent_streams
+---@syntax http2_max_concurrent_streams number;
+
+--- Limits the maximum size of an HPACK-compressed request header field. The limit applies equally to both name and value. Note that if Huffman encoding is applied, the actual size of decompressed name and value strings may be larger. For most requests, the default limit should be enough.
+--- Valid contexts: `http, server`.
+---@directive http2_max_field_size
+---@syntax http2_max_field_size size;
+
+--- Limits the maximum size of the entire request header list after HPACK decompression. For most requests, the default limit should be enough.
+--- Valid contexts: `http, server`.
+---@directive http2_max_header_size
+---@syntax http2_max_header_size size;
+
+--- This directive appeared in version 1.11.6.
+--- Valid contexts: `http, server`.
+---@directive http2_max_requests
+---@syntax http2_max_requests number;
+
+--- This directive appeared in version 1.13.9.
+--- Valid contexts: `http, server, location`.
+---@directive http2_push
+---@syntax http2_push uri | off;
+
+--- This directive appeared in version 1.13.9.
+--- Valid contexts: `http, server, location`.
+---@directive http2_push_preload
+---@syntax http2_push_preload on | off;
+
+--- Sets the size of the per worker input buffer.
+--- Valid contexts: `http`.
+---@directive http2_recv_buffer_size
+---@syntax http2_recv_buffer_size size;
+
+--- Sets the timeout for expecting more data from the client, after which the connection is closed.
+--- Valid contexts: `http, server`.
+---@directive http2_recv_timeout
+---@syntax http2_recv_timeout time;
+
+--- This directive appeared in version 1.25.1.
+--- Valid contexts: `http, server`.
+---@directive ngx_http_v2_module
+---@syntax http2 on | off;

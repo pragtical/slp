@@ -1,0 +1,6 @@
+# An internal representation of the backtrace. The user will never interact with objects of this class directly, but class methods can be used to get backtrace settings of the current session.
+class Thread::Backtrace < Object
+
+  # Returns maximum backtrace length set by `--backtrace-limit` command-line option. The default is `-1` which means unlimited backtraces. If the value is zero or positive, the error backtraces, produced by Exception#full_message, are abbreviated and the extra lines are replaced by `... 3 levels... `
+  def self.limit: () -> Integer
+end

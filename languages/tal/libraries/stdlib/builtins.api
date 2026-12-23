@@ -1,0 +1,223 @@
+--- End this evaluation and return to the host.
+--- Opcode `00`.
+---@instruction BRK
+---@syntax BRK
+---@provider Uxn
+---@example #01 POP BRK
+
+--- Increment the top value, wrapping at the selected width. Operate on a byte.
+--- Opcode `01`.
+---@instruction INC
+---@syntax INC
+---@provider Uxn
+---@example #03 INC
+
+--- Remove the top value. In keep mode the stack is unchanged. Operate on a byte.
+--- Opcode `02`.
+---@instruction POP
+---@syntax POP
+---@provider Uxn
+---@example #03 POP
+
+--- Drop the second value, leaving the top value. Operate on a byte.
+--- Opcode `03`.
+---@instruction NIP
+---@syntax NIP
+---@provider Uxn
+---@example #03 #02 NIP
+
+--- Exchange the two top values. Operate on a byte.
+--- Opcode `04`.
+---@instruction SWP
+---@syntax SWP
+---@provider Uxn
+---@example #03 #02 SWP
+
+--- Rotate the three top values from `a b c` to `b c a`. Operate on a byte.
+--- Opcode `05`.
+---@instruction ROT
+---@syntax ROT
+---@provider Uxn
+---@example #03 #02 #01 ROT
+
+--- Duplicate the top value. Operate on a byte.
+--- Opcode `06`.
+---@instruction DUP
+---@syntax DUP
+---@provider Uxn
+---@example #03 DUP
+
+--- Copy the second value to the top. Operate on a byte.
+--- Opcode `07`.
+---@instruction OVR
+---@syntax OVR
+---@provider Uxn
+---@example #03 #02 OVR
+
+--- Push a byte equal to one when both values are equal, otherwise zero. Operate on a byte.
+--- Opcode `08`.
+---@instruction EQU
+---@syntax EQU
+---@provider Uxn
+---@example #03 #02 EQU
+
+--- Push a byte equal to one when the values differ, otherwise zero. Operate on a byte.
+--- Opcode `09`.
+---@instruction NEQ
+---@syntax NEQ
+---@provider Uxn
+---@example #03 #02 NEQ
+
+--- Compare unsigned values, testing whether the lower item is greater than the top item. Operate on a byte.
+--- Opcode `0a`.
+---@instruction GTH
+---@syntax GTH
+---@provider Uxn
+---@example #03 #02 GTH
+
+--- Compare unsigned values, testing whether the lower item is less than the top item. Operate on a byte.
+--- Opcode `0b`.
+---@instruction LTH
+---@syntax LTH
+---@provider Uxn
+---@example #03 #02 LTH
+
+--- Transfer control to the supplied target. Use a signed byte displacement.
+--- Opcode `0c`.
+---@instruction JMP
+---@syntax JMP
+---@provider Uxn
+---@example #00 JMP
+
+--- Jump if the condition byte below the target is nonzero. Use a signed byte displacement.
+--- Opcode `0d`.
+---@instruction JCN
+---@syntax JCN
+---@provider Uxn
+---@example #03 #00 JCN
+
+--- Save the next address on the opposite stack and jump to a subroutine. Use a signed byte displacement.
+--- Opcode `0e`.
+---@instruction JSR
+---@syntax JSR
+---@provider Uxn
+---@example #00 JSR
+
+--- Transfer the top value to the other stack. Operate on a byte.
+--- Opcode `0f`.
+---@instruction STH
+---@syntax STH
+---@provider Uxn
+---@example #03 STH
+
+--- Read a value from zero page using a one-byte address. Operate on a byte.
+--- Opcode `10`.
+---@instruction LDZ
+---@syntax LDZ
+---@provider Uxn
+---@example #03 LDZ
+
+--- Store a value in zero page at the one-byte address on top. Operate on a byte.
+--- Opcode `11`.
+---@instruction STZ
+---@syntax STZ
+---@provider Uxn
+---@example #03 #02 STZ
+
+--- Read relative to the next instruction using a signed byte displacement. Operate on a byte.
+--- Opcode `12`.
+---@instruction LDR
+---@syntax LDR
+---@provider Uxn
+---@example #03 LDR
+
+--- Store relative to the next instruction using a signed byte displacement. Operate on a byte.
+--- Opcode `13`.
+---@instruction STR
+---@syntax STR
+---@provider Uxn
+---@example #03 #02 STR
+
+--- Read memory at a 16-bit absolute address. Operate on a byte.
+--- Opcode `14`.
+---@instruction LDA
+---@syntax LDA
+---@provider Uxn
+---@example #0200 LDA
+
+--- Store the value below the 16-bit absolute address to memory. Operate on a byte.
+--- Opcode `15`.
+---@instruction STA
+---@syntax STA
+---@provider Uxn
+---@example #03 #0200 STA
+
+--- Read a device port. The port address always occupies one byte. Operate on a byte.
+--- Opcode `16`.
+---@instruction DEI
+---@syntax DEI
+---@provider Uxn
+---@example #03 DEI
+
+--- Write the value below the port address to the device. Operate on a byte.
+--- Opcode `17`.
+---@instruction DEO
+---@syntax DEO
+---@provider Uxn
+---@example #03 #02 DEO
+
+--- Add two values and keep the low bits of the sum. Operate on a byte.
+--- Opcode `18`.
+---@instruction ADD
+---@syntax ADD
+---@provider Uxn
+---@example #03 #02 ADD
+
+--- Subtract the top value from the preceding one. Operate on a byte.
+--- Opcode `19`.
+---@instruction SUB
+---@syntax SUB
+---@provider Uxn
+---@example #03 #02 SUB
+
+--- Multiply two values and keep the low bits of the product. Operate on a byte.
+--- Opcode `1a`.
+---@instruction MUL
+---@syntax MUL
+---@provider Uxn
+---@example #03 #02 MUL
+
+--- Divide the lower unsigned value by the upper value. Use a nonzero divisor. Operate on a byte.
+--- Opcode `1b`.
+---@instruction DIV
+---@syntax DIV
+---@provider Uxn
+---@example #03 #02 DIV
+
+--- Keep bits set in both operands. Operate on a byte.
+--- Opcode `1c`.
+---@instruction AND
+---@syntax AND
+---@provider Uxn
+---@example #03 #02 AND
+
+--- Keep bits set in either operand. Operate on a byte.
+--- Opcode `1d`.
+---@instruction ORA
+---@syntax ORA
+---@provider Uxn
+---@example #03 #02 ORA
+
+--- Keep bits set in exactly one operand. Operate on a byte.
+--- Opcode `1e`.
+---@instruction EOR
+---@syntax EOR
+---@provider Uxn
+---@example #03 #02 EOR
+
+--- Shift right by the low nibble of the control byte, then left by its high nibble. Operate on a byte.
+--- Opcode `1f`.
+---@instruction SFT
+---@syntax SFT
+---@provider Uxn
+---@example #03 #02 SFT

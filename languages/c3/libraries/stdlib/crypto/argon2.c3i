@@ -1,0 +1,311 @@
+<*
+  Use `import std::crypto::argon2;` for argon2 support. The module provides `Argon2Algorithm`, `decode`, `encode` and `hash`.
+*>
+module std::crypto::argon2;
+
+  <*
+    A simple set of default Argon2 options to work from.
+    You can use this in a struct-splat to quickly populate settings you don't wish to change.
+
+    ```c3
+    Argon2Options my_opts = { ...argon2::DEFAULT_OPTIONS, .salt = my_salt, .mem_size = 64 };
+    ```
+  *>
+  const Argon2Options DEFAULT_OPTIONS;
+
+  <*
+    Hash parameter key names must only use `[a-z0-9-]` characters.
+  *>
+  const AsciiCharset PARAMETER_NAMES_SET;
+
+  <*
+    Hash parameter values must only use `[A-Za-z0-9/+.-]` characters.
+  *>
+  const AsciiCharset PARAMETER_VALUES_SET;
+
+  <*
+    Whether calls to Argon2 hashing will use parallelization with OS threads.
+  *>
+  const bool USE_THREADING;
+
+  <*
+    See RFC 9106 - Argon2 uses this constant for its 'version' value `v`.
+  *>
+  const char VERSION;
+
+  <*
+    Each Argon2 block is a 1024-byte array.
+  *>
+  const sz BLOCK_SIZE;
+
+  <*
+    Values for this enumeration are sourced from the spec as variable `y` in the input configuration.
+  *>
+  constset Argon2Algorithm;
+
+  <*
+    Failure indicating bad parameter key. Match `BAD_PARAMETER_KEY` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse BAD_PARAMETER_KEY;
+
+  <*
+    Failure indicating bad parameter value. Match `BAD_PARAMETER_VALUE` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse BAD_PARAMETER_VALUE;
+
+  <*
+    Failure indicating duplicate parameters. Match `DUPLICATE_PARAMETERS` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse DUPLICATE_PARAMETERS;
+
+  <*
+    Failure indicating invalid algorithm. Match `INVALID_ALGORITHM` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse INVALID_ALGORITHM;
+
+  <*
+    Failure indicating invalid assoc. Match `INVALID_ASSOC` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse INVALID_ASSOC;
+
+  <*
+    Failure indicating invalid base64. Match `INVALID_BASE64` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse INVALID_BASE64;
+
+  <*
+    Failure indicating invalid format. Match `INVALID_FORMAT` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse INVALID_FORMAT;
+
+  <*
+    Failure indicating invalid hash encoding. Match `INVALID_HASH_ENCODING` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse INVALID_HASH_ENCODING;
+
+  <*
+    Failure indicating invalid iterations. Match `INVALID_ITERATIONS` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse INVALID_ITERATIONS;
+
+  <*
+    Failure indicating invalid key id. Match `INVALID_KEY_ID` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse INVALID_KEY_ID;
+
+  <*
+    Failure indicating invalid mem size. Match `INVALID_MEM_SIZE` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse INVALID_MEM_SIZE;
+
+  <*
+    Failure indicating invalid parallelism. Match `INVALID_PARALLELISM` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse INVALID_PARALLELISM;
+
+  <*
+    Failure indicating invalid salt encoding. Match `INVALID_SALT_ENCODING` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse INVALID_SALT_ENCODING;
+
+  <*
+    Failure indicating invalid version. Match `INVALID_VERSION` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse INVALID_VERSION;
+
+  <*
+    Failure indicating missing iterations. Match `MISSING_ITERATIONS` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse MISSING_ITERATIONS;
+
+  <*
+    Failure indicating missing mem size. Match `MISSING_MEM_SIZE` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse MISSING_MEM_SIZE;
+
+  <*
+    Failure indicating missing parallelism. Match `MISSING_PARALLELISM` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse MISSING_PARALLELISM;
+
+  <*
+    Failure indicating not enough parameters. Match `NOT_ENOUGH_PARAMETERS` when handling an optional result from `std::crypto::argon2`.
+  *>
+  excuse NOT_ENOUGH_PARAMETERS;
+
+  <*
+    The core compression function used by Argon2.
+  *>
+  fn Argon2Block* Argon2Block.compress(&self);
+
+  <*
+    Decode a PHC String Format hash, specifically for Argon2, into usable values.
+
+    @param [in] hash_str : "The PHC-SF hash string to decipher."
+
+    @require hash_str.len > 0 : "The hash string cannot be empty."
+  *>
+  fn Argon2Decoded? decode(Allocator allocator, String hash_str);
+
+  <*
+    Encode a hash result and an `Argon2Options` struct into a PHC String Format output.
+    See: https://github.com/P-H-C/phc-string-format/blob/e8fbd333dcc9a8b0843fac6b33371cf157e91a48/phc-sf-spec.md
+
+    @param [&inout] allocator : "Which allocator to use for building the output string."
+    @param [in] hash_value : "The Argon2 output hash as a raw byte array. This function handles Base64 encoding on its own."
+    @param options : "The options which were used upon creating the `hash_value`."
+    @param [in] key_id : "An OPTIONAL byte array representing the ID of the pre-shared secret key to use. This is application-dependent and therefore not required."
+
+    @require hash_value.len > 0 : "The `hash_value` input must have a length greater than zero."
+  *>
+  fn String encode(Allocator allocator, char[] hash_value, Argon2Options options, char[] key_id = {});
+
+  <*
+    Perform an Argon2 hashing operation and encode its result as a PHC-SF string in one go.
+
+    @param [&inout] allocator : "Which allocator to use for building the output string."
+    @param [in] input : "The data to consume and hash."
+    @param options : "Chosen algorithm options for computing the resultant tag. See the `Argon2Options` struct for more information."
+    @param [in] key_id : "An identifier to use for an unconveyed private key."
+    @param out_size : "The output size of the intermediate hash value. This is 32 bytes by default."
+
+    @require out_size >= 4 && out_size < sz::max : "The hash's output size must be >= 4 bytes but less than sz::max."
+  *>
+  fn String hash(Allocator allocator, char[] input, Argon2Options options, char[] key_id = {}, sz out_size = 32);
+
+  <*
+    Allows comparisons between two decoded Argon2 hash strings.
+  *>
+  fn bool Argon2Decoded.eq(&self, Argon2Decoded other);
+
+  <*
+    Allows comparison between two sets of Argon2 options.
+  *>
+  fn bool Argon2Options.eq(&self, Argon2Options other);
+
+  <*
+    Implement `Printable` for deserialized Argon2 information.
+  *>
+  fn sz? Argon2Decoded.to_format(&self, Formatter* f);
+
+  <*
+    Implement `Printable` interface for the options data structure.
+  *>
+  fn sz? Argon2Options.to_format(&self, Formatter* f);
+
+  <*
+    Apply a set of compression rounds to permute an `Argon2Block` in memory.
+  *>
+  fn void Argon2Block.permute(&self, ulong[16] v);
+
+  <*
+    Release any memory acquired by duplicating Argon2 options into this decoded structure, then zeroize.
+  *>
+  fn void Argon2Decoded.free(&self);
+
+  <*
+    Generate a resultant Argon2 hash based on the specified options. The size of the `outbuf` result slice
+    determines the byte-length of the generated output tag.
+
+    Setting the feature flag "ARGON2_FORCE_SEQUENTIAL" at compile-time will force this function to avoid
+    the use of any native threading libraries where available.
+
+    It should be noted that it's probably not well-advised to use the temp=allocator `tmem` when
+    working with this construct. You should probably just use `mem`, since this function will clean
+    up after itself anyway, and the caller's allocation of `outbuf` is done independently. Nevertheless,
+    a custom allocator can always be provided based on the operating environment.
+
+    @param [out] outbuf : "The destination buffer for the resultant Argon2 tag. The size of this slice determines the tag's length."
+    @param [in] input : "The data to consume and hash."
+    @param options : "Chosen algorithm options for computing the resultant tag. See the `Argon2Options` struct for more information."
+
+    @require outbuf.len >= 4 && outbuf.len < uint::max : "The tag length must be at least 4 bytes and no more than (2^32)-1"
+    @require input.len < uint::max : "The input data (P) length must be less than 2^32 bytes."
+    @require options.salt.len < uint::max : "The salt (S) length must be less than 2^32 bytes."
+    @require options.lanes > 0 && options.lanes < int::max : "Parallelism (p) must be greater than 0 and less than 2^31."
+    @require options.mem_size >= options.lanes << 3 && options.mem_size < uint::max : "Memory size (m) must be at least 8*p and less than 2^32."
+    @require options.iterations > 0 && options.iterations < uint::max : "Passes (t) must be greater than 0 and less than 2^32."
+  *>
+  fn void hash_raw(char[] outbuf, char[] input, Argon2Options options);
+
+  <*
+    Copies another block into this one and returns the destination pointer for method chaining.
+
+    @param [&in] other : "The block to be copied into this instance."
+  *>
+  macro Argon2Block* Argon2Block.copy(&self, Argon2Block* other);
+
+  <*
+    XORs this block with another and returns its pointer for method chaining.
+
+    @param [&in] other : "The block is be XOR'd with this instance."
+  *>
+  macro Argon2Block* Argon2Block.xor_with(&self, Argon2Block* other);
+
+  <*
+    A simple alias of `decode` implicitly using the temp allocator.
+  *>
+  macro tdecode(String hash_str);
+
+  <*
+    A simple alias of `encode` implicitly using the temp allocator.
+  *>
+  macro tencode(char[] hash_value, Argon2Options options, char[] key_id = {});
+
+  <*
+    A simple alias of `hash` implicitly using the temp allocator.
+  *>
+  macro thash(char[] input, Argon2Options options, char[] key_id = {}, sz out_size = 32);
+
+  <*
+    A simple alias of `verify` implicitly using the temp allocator.
+  *>
+  macro tverify(String hash_str, char[] password, char[] key = {}, bool $rethrows = true);
+
+  <*
+    Given a hash string and a password, verify that the password is correct.
+
+    Note that this function SHOULD NOT use the `tmem` temp allocator if the `mem_size` of
+    the hash is expected to be larger than the maximum pool size.
+
+    @param [&inout] allocator : "The allocator to use. This function should never leak."
+    @param [in] hash_str : "The PHC-SF hash string to decipher."
+    @param [in] password : "The password value to use when attempting to reconstruct `hash_str`."
+    @param [in] key : "A secret key that's added to the hash value. This cannot legally be conveyed by the hash string."
+    @param $rethrows : "When `false`, removes the optional return from the function."
+  *>
+  macro verify(Allocator allocator, String hash_str, char[] password, char[] key = {}, bool $rethrows = true);
+
+  <*
+    Represents a set of decoded information from an incoming Argon2 hash string.
+  *>
+  struct Argon2Decoded;
+
+  <*
+    The Argon2 output, or "tag", is a string T bytes long.
+
+    Argon2 has the following input parameters:
+    *  Message string P, which is a password for password hashing
+    applications.  It MUST have a length not greater than 2^(32)-1
+    bytes.
+    *  Nonce S, which is a salt for password hashing applications.  It
+    MUST have a length not greater than 2^(32)-1 bytes.  16 bytes is
+    RECOMMENDED for password hashing.  The salt SHOULD be unique for
+    each password.
+    *  Degree of parallelism p determines how many independent (but
+    synchronizing) computational chains (lanes) can be run.  It MUST
+    be an integer value from 1 to 2^(24)-1.
+    *  Tag length T MUST be an integer number of bytes from 4 to 2^(32)-1.
+    *  Memory size m MUST be an integer number of kibibytes from 8*p to
+    2^(32)-1.  The actual number of blocks is m', which is m rounded
+    down to the nearest multiple of 4*p.
+    *  Number of passes t (used to tune the running time independently of
+    the memory size) MUST be an integer number from 1 to 2^(32)-1.
+    *  Version number v MUST be one byte 0x13.
+    *  Secret value K is OPTIONAL.  If used, it MUST have a length not
+    greater than 2^(32)-1 bytes.
+    *  Associated data X is OPTIONAL.  If used, it MUST have a length not
+    greater than 2^(32)-1 bytes.
+    *  Type y MUST be 0 for Argon2d, 1 for Argon2i, or 2 for Argon2id.
+  *>
+  struct Argon2Options;

@@ -1,0 +1,19 @@
+<*
+  Use `import std::encoding;` for encoding support. Access its declarations through the module namespace.
+*>
+module std::encoding;
+
+  <*
+    Failure indicating invalid character. Match `INVALID_CHARACTER` when handling an optional result from `std::encoding`.
+  *>
+  excuse INVALID_CHARACTER;
+
+  <*
+    Failure indicating invalid padding. Match `INVALID_PADDING` when handling an optional result from `std::encoding`.
+  *>
+  excuse INVALID_PADDING;
+
+  <*
+    Failure indicating malformed data. Match `MALFORMED_DATA` when handling an optional result from `std::encoding`.
+  *>
+  excuse MALFORMED_DATA;

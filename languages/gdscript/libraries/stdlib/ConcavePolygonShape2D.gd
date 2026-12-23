@@ -1,0 +1,5 @@
+## A 2D polyline shape used for physics collision.
+class ConcavePolygonShape2D extends Shape2D:
+
+  ## The array of points that make up the `ConcavePolygonShape2D`'s line segments. The array (of length divisible by two) is naturally divided into pairs (one pair for each segment); each pair consists of the starting point of a segment and the endpoint of a segment.
+  var segments: PackedVector2Array

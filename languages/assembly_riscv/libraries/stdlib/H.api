@@ -1,0 +1,89 @@
+--- Invalidates any address-translation cache entries that a subsequent implicit memory access to guest physical memory may use.
+---@instruction hfence.gvma
+---@syntax hfence.gvma xs1, xs2
+---@provider RISC-V · H
+---@example hfence.gvma a1, a2
+
+--- Invalidates any address-translation cache entries that a subsequent implicit memory access to guest virtual memory may use.
+---@instruction hfence.vvma
+---@syntax hfence.vvma xs1, xs2
+---@provider RISC-V · H
+---@example hfence.vvma a1, a2
+
+--- Load 8 bits of data into register `xd` from guest physical memory at the address in `xs1`, as though V=1. Sign-extend the result to XLEN bits.
+---@instruction hlv.b
+---@syntax hlv.b xd, (xs1)
+---@provider RISC-V · H
+---@example hlv.b a0, (a1)
+
+--- Load 8 bits of data into register `xd` from guest physical memory at the address in `xs1`, as though V=1. Zero-extend the result to XLEN bits.
+---@instruction hlv.bu
+---@syntax hlv.bu xd, (xs1)
+---@provider RISC-V · H
+---@example hlv.bu a0, (a1)
+
+--- Load 64 bits of data into register `xd` from guest physical memory at the address in `xs1`, as though V=1.
+---@instruction hlv.d
+---@syntax hlv.d xd, (xs1)
+---@provider RISC-V · H · RV64
+---@example hlv.d a0, (a1)
+
+--- Load 16 bits of data into register `xd` from guest physical memory at the address in `xs1`, as though V=1. Sign-extend the result to XLEN bits.
+---@instruction hlv.h
+---@syntax hlv.h xd, (xs1)
+---@provider RISC-V · H
+---@example hlv.h a0, (a1)
+
+--- Load 16 bits of data into register `xd` from guest physical memory at the address in `xs1`, as though V=1. Zero-extend the result to XLEN bits.
+---@instruction hlv.hu
+---@syntax hlv.hu xd, (xs1)
+---@provider RISC-V · H
+---@example hlv.hu a0, (a1)
+
+--- Load 32 bits of data into register `xd` from guest physical memory at the address in `xs1`, as though V=1. Sign-extend the result to XLEN bits.
+---@instruction hlv.w
+---@syntax hlv.w xd, (xs1)
+---@provider RISC-V · H
+---@example hlv.w a0, (a1)
+
+--- Load 32 bits of data into register `xd` from guest physical memory at the address in `xs1`, as though V=1. Zero-extend the result to XLEN bits.
+---@instruction hlv.wu
+---@syntax hlv.wu xd, (xs1)
+---@provider RISC-V · H · RV64
+---@example hlv.wu a0, (a1)
+
+--- Load 16 bits of data into register `xd` from guest physical memory at the address in `xs1`, as though V=1, with execute permission check instead of read permission. Zero-extend the result to XLEN bits. This instruction is used to fetch instructions from guest memory for emulation purposes.
+---@instruction hlvx.hu
+---@syntax hlvx.hu xd, (xs1)
+---@provider RISC-V · H
+---@example hlvx.hu a0, (a1)
+
+--- Load 32 bits of data into register `xd` from guest physical memory at the address in `xs1`, as though V=1, with execute permission check instead of read permission. Zero-extend the result to XLEN bits. This instruction is used to fetch instructions from guest memory for emulation purposes.
+---@instruction hlvx.wu
+---@syntax hlvx.wu xd, (xs1)
+---@provider RISC-V · H
+---@example hlvx.wu a0, (a1)
+
+--- Store 8 bits of data from register `xs2` to guest physical memory at the address in `xs1`, as though V=1.
+---@instruction hsv.b
+---@syntax hsv.b xs2, (xs1)
+---@provider RISC-V · H
+---@example hsv.b a2, (a1)
+
+--- Store 64 bits of data from register `xs2` to guest physical memory at the address in `xs1`, as though V=1.
+---@instruction hsv.d
+---@syntax hsv.d xs2, (xs1)
+---@provider RISC-V · H · RV64
+---@example hsv.d a2, (a1)
+
+--- Store 16 bits of data from register `xs2` to guest physical memory at the address in `xs1`, as though V=1.
+---@instruction hsv.h
+---@syntax hsv.h xs2, (xs1)
+---@provider RISC-V · H
+---@example hsv.h a2, (a1)
+
+--- Store 32 bits of data from register `xs2` to guest physical memory at the address in `xs1`, as though V=1.
+---@instruction hsv.w
+---@syntax hsv.w xs2, (xs1)
+---@provider RISC-V · H
+---@example hsv.w a2, (a1)

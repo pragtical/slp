@@ -1,0 +1,6 @@
+--- The dialog element represents a part of an application that a user interacts with to perform a task, for example a dialog box, inspector, or window.
+---@element dialog
+
+--- Indicates that the dialog is active and available for interaction. When the `open` attribute is not set, the dialog shouldn't be shown to the user.
+---@attribute open
+---@scope dialog

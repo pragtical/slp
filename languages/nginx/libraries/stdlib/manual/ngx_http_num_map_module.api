@@ -1,0 +1,9 @@
+--- Describes how the values of the specified variable depend on numeric values or numeric value ranges.
+--- Valid contexts: `http`.
+---@directive ngx_http_num_map_module
+---@syntax num_map [$number] $variable { ... }
+
+--- Describes how the values of the specified variable depend on numeric values or numeric value ranges.
+--- Valid contexts: `http`.
+---@directive num_map
+---@syntax num_map [$number] $variable { ... }

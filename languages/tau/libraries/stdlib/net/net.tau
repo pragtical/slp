@@ -1,0 +1,24 @@
+# Import `net` and use `net.` to access its exports.
+net = import("net")
+
+# JoinHostPort builds an address out of a host and a port.
+JoinHostPort = fn(host, port) {}
+
+# SplitHostPort returns an object with Host and Port, or an error if the
+# address carries no port. The last colon wins, so IPv6 forms survive.
+SplitHostPort = fn(hostport) {}
+
+# Dial connects to an address. Network is "tcp" or "udp".
+Dial = fn(network, address) {}
+
+# Listen returns a listener accepting connections on address.
+Listen = fn(network, address) {}
+
+# ListenPacket returns a UDP socket bound to address.
+ListenPacket = fn(network, address) {}
+
+# ParseIP reports whether s is a valid dotted IPv4 address, returning it.
+ParseIP = fn(s) {}
+
+# LookupPort returns the port of a well known service, or the number itself.
+LookupPort = fn(network, service) {}

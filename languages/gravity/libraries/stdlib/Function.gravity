@@ -1,0 +1,6 @@
+/// Runtime function object backing a closure.
+class Function {
+  /// Obtain a callable closure for this function.
+  /// @return Closure
+  func closure() {}
+}

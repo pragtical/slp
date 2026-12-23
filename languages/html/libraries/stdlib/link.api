@@ -1,0 +1,62 @@
+--- The link element allows authors to link their document to other resources.
+---@element link
+
+--- This attribute specifies the URL of the linked resource. A URL can be absolute or relative.
+---@attribute href
+---@scope link
+
+--- This enumerated attribute indicates whether CORS must be used when fetching the resource. CORS-enabled images can be reused in the `<canvas>` element without being _tainted_. The allowed values are:
+---@attribute crossorigin
+---@scope link
+---@value anonymous
+---@value use-credentials
+
+--- This attribute names a relationship of the linked document to the current document. The attribute must be a space-separated list of the link types values.
+---@attribute rel
+---@scope link
+---@value alternate
+---@value canonical
+---@value dns-prefetch
+---@value icon
+---@value manifest
+---@value modulepreload
+---@value preconnect
+---@value prefetch
+---@value preload
+---@value stylesheet
+
+--- This attribute specifies the media that the linked resource applies to. Its value must be a media type / media query. This attribute is mainly useful when linking to external stylesheets — it allows the user agent to pick the best adapted one for the device it runs on.
+---@attribute media
+---@scope link
+
+--- This attribute indicates the language of the linked resource. It is purely advisory. Allowed values are determined by BCP47. Use this attribute only if the `href` attribute is present.
+---@attribute hreflang
+---@scope link
+
+--- This attribute is used to define the type of the content linked to. The value of the attribute should be a MIME type such as **text/html**, **text/css**, and so on. The common use of this attribute is to define the type of stylesheet being referenced (such as **text/css**), but given that CSS is the only stylesheet language used on the web, not only is it possible to omit the `type` attribute, but is actually now recommended practice. It is also used on `rel="preload"` link types, to make sure the browser only downloads file types that it supports.
+---@attribute type
+---@scope link
+
+--- This attribute defines the sizes of the icons for visual media contained in the resource. It must be present only if the `rel` contains a value of `icon` or a non-standard type such as Apple's `apple-touch-icon`. It may have the following values:
+---@attribute sizes
+---@scope link
+
+--- This attribute is only used when `rel="preload"` or `rel="prefetch"` has been set on the `<link>` element. It specifies the type of content being loaded by the `<link>`, which is necessary for content prioritization, request matching, application of correct content security policy, and setting of correct `Accept` request header.
+---@attribute as
+---@scope link
+
+--- Indicates the relative importance of the resource. Priority hints are delegated using the values:
+---@attribute importance
+---@scope link
+
+--- Contains inline metadata — a base64-encoded cryptographic hash of the resource (file) you’re telling the browser to fetch. The browser can use this to verify that the fetched resource has been delivered free of unexpected manipulation. See Subresource Integrity.
+---@attribute integrity
+---@scope link
+
+--- A string indicating which referrer to use when fetching the resource:
+---@attribute referrerpolicy
+---@scope link
+
+--- The `title` attribute has special semantics on the `<link>` element. When used on a `<link rel="stylesheet">` it defines a preferred or an alternate stylesheet. Incorrectly using it may cause the stylesheet to be ignored.
+---@attribute title
+---@scope link

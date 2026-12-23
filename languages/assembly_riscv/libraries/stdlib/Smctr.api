@@ -1,0 +1,5 @@
+--- Supervisor Control Transfer Record (CTR) clear.
+---@instruction sctrclr
+---@syntax sctrclr
+---@provider RISC-V · Smctr
+---@example sctrclr

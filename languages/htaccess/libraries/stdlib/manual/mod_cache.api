@@ -1,0 +1,59 @@
+--- The default duration to cache a document when no expiry date is specified.
+--- Module `mod_cache`.
+---@directive CacheDefaultExpire
+---@syntax CacheDefaultExpire seconds
+
+--- Add an X-Cache-Detail header to the response.
+--- Module `mod_cache`.
+---@directive CacheDetailHeader
+---@syntax CacheDetailHeader on|off
+
+--- Disable caching of specified URLs
+--- Module `mod_cache`.
+---@directive CacheDisable
+---@syntax CacheDisable url-string | on
+
+--- Add an X-Cache header to the response.
+--- Module `mod_cache`.
+---@directive CacheHeader
+---@syntax CacheHeader on|off
+
+--- Ignore the fact that a response has no Last Modified header.
+--- Module `mod_cache`.
+---@directive CacheIgnoreNoLastMod
+---@syntax CacheIgnoreNoLastMod On|Off
+
+--- The factor used to compute an expiry date based on the LastModified date.
+--- Module `mod_cache`.
+---@directive CacheLastModifiedFactor
+---@syntax CacheLastModifiedFactor float
+
+--- The maximum time in seconds to cache a document
+--- Module `mod_cache`.
+---@directive CacheMaxExpire
+---@syntax CacheMaxExpire seconds
+
+--- The minimum time in seconds to cache a document
+--- Module `mod_cache`.
+---@directive CacheMinExpire
+---@syntax CacheMinExpire seconds
+
+--- Serve stale content in place of 5xx responses.
+--- Module `mod_cache`.
+---@directive CacheStaleOnError
+---@syntax CacheStaleOnError on|off
+
+--- Attempt to cache responses that the server reports as expired
+--- Module `mod_cache`.
+---@directive CacheStoreExpired
+---@syntax CacheStoreExpired On|Off
+
+--- Attempt to cache requests or responses that have been marked as no-store.
+--- Module `mod_cache`.
+---@directive CacheStoreNoStore
+---@syntax CacheStoreNoStore On|Off
+
+--- Attempt to cache responses that the server has marked as private
+--- Module `mod_cache`.
+---@directive CacheStorePrivate
+---@syntax CacheStorePrivate On|Off

@@ -1,0 +1,25 @@
+require 'allocators.general'
+
+--- General allocator record.
+global GeneralAllocator: type = @record{}
+
+--- General allocator instance, that must be used to perform allocations.
+global general_allocator: GeneralAllocator
+
+--- Allocates `size` bytes and returns a pointer of the allocated memory block.
+---
+--- The allocated memory is not initialized.
+--- For more details see `Allocator:alloc`.
+function GeneralAllocator:alloc(size: usize, flags: facultative(usize)): pointer
+
+--- Like `alloc`, but the allocated memory is initialized with zeros.
+function GeneralAllocator:alloc0(size: usize, flags: facultative(usize)): pointer
+
+--- Deallocates the allocated memory block pointed by `p`.
+function GeneralAllocator:dealloc(p: pointer): void
+
+--- Changes the size of the memory block pointer by `p` from size `oldsize` bytes to `newsize` bytes.
+---
+--- For more details see `Allocator:realloc`.
+--- This function calls system's `realloc()`.
+function GeneralAllocator:realloc(p: pointer, newsize: usize, oldsize: usize): pointer

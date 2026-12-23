@@ -1,0 +1,34 @@
+/// Gravity floating-point value. Numeric bounds depend on the runtime build.
+class Float {
+  /// Lower numeric limit exposed by the runtime.
+  /// @return Float
+  static var min;
+
+  /// Upper numeric limit exposed by the runtime.
+  /// @return Float
+  static var max;
+
+  /// Convert degrees to radians. For example, `180.radians` is approximately π.
+  /// @return Float
+  var radians;
+
+  /// Convert radians to degrees for display.
+  /// @return Float
+  var degrees;
+
+  /// Round this value to the nearest integer.
+  /// @return Float
+  func round() {}
+
+  /// Compare numeric values with optional relative and absolute tolerances. An absolute tolerance helps near zero.
+  /// @return Bool
+  func isClose(other, rel_tol, abs_tol) {}
+
+  /// Return the largest integer value no greater than the receiver.
+  /// @return Float
+  func floor() {}
+
+  /// Return the smallest integer value no less than the receiver.
+  /// @return Float
+  func ceil() {}
+}

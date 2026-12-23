@@ -1,0 +1,20 @@
+--- Draws a line between two points.
+--- - x0: The x coordinate of the start of the line. If omitted, the x coordinate of the end of the previous line is used, or 0 if no previous line has been drawn.
+--- - y0: The y coordinate of the start of the line. If omitted, the y coordinate of the end of the previous line is used, or 0 if no previous line has been drawn.
+--- - x1: The x coordinate of the end of the line.
+--- - y1: The y coordinate of the end of the line.
+--- - color: The color of the line. If omitted, the color from the draw state is used. This also sets the color in the draw state.
+---@function line( [x0,] [y0,] [x1,] [y1,] [color] )
+---@syntax line( [x0,] [y0,] [x1,] [y1,] [color] )
+
+--- Shifts the bits of a number to the right, using logical shift.
+--- Deprecated by PICO-8.
+---@function lshr( num, bits )
+---@syntax lshr( num, bits )
+
+--- Loads a cartridge, completely replacing the current cart in memory and beginning to execute immediately.
+--- - filename: Either the name of the cartridge file, a BBS cart ID in the form "#mycartid123
+--- - breadcrumb: Adds an item to the pause menu to return to the original cart.
+--- - param: An arbitrary string value that can be accessed by the loaded cart using stat(6).
+---@function load( filename, [breadcrumb], [param] )
+---@syntax load( filename, [breadcrumb], [param] )

@@ -1,0 +1,43 @@
+--- Read a custom property with an optional fallback.
+---@function var(--custom-property, fallback)
+---@return value
+
+--- Combine compatible CSS dimensions with arithmetic. Put spaces around addition and subtraction, as in `calc(100% - 2rem)`.
+---@function calc(expression)
+---@return calculation
+
+--- Select the smallest of the supplied values.
+---@function min(values...)
+---@return calculation
+
+--- Select the largest of the supplied values.
+---@function max(values...)
+---@return calculation
+
+--- Limit a value to the specified lower and upper bounds.
+---@function clamp(minimum, preferred, maximum)
+---@return calculation
+
+--- Specify red, green and blue channels with optional opacity, for example `rgb(30 60 90 / 50%)`.
+---@function rgb(red, green, blue, alpha)
+---@return color
+
+--- Set hue, saturation and lightness. A slash introduces optional opacity, as in `hsl(210 50% 40% / 0.8)`.
+---@function hsl(hue, saturation, lightness, alpha)
+---@return color
+
+--- Refer to a resource such as a background image. Relative paths resolve against the stylesheet URL.
+---@function url(path)
+---@return url
+
+--- Generate an image between at least two color stops. For example, `linear-gradient(to right, red, blue)`.
+---@function linear-gradient(direction, color-stops...)
+---@return image
+
+--- Repeat a grid track list. Use `repeat(3, 1fr)` for three equal columns.
+---@function repeat(count, track-list)
+---@return track-list
+
+--- Set lower and upper bounds for a grid track. For example, `minmax(0, 1fr)` permits shrinking below the intrinsic minimum.
+---@function minmax(minimum, maximum)
+---@return track-size

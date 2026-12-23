@@ -1,0 +1,3047 @@
+<*
+Use `import std::net::os;` to access the target-specific declarations supported by your build.
+*>
+module std::net::os;
+
+  <*
+    Alias for `CUInt` in `std::net::os`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias Posix_nfds_t;
+
+  <*
+    Platform type from `std::net::os`. Use `os::Socklen_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(!WIN32)` or `@feat(WIN32)`.
+  *>
+  alias Socklen_t;
+
+  <*
+    Use the named platform constant `os::AF_APPLETALK`. A target definition is `(AIFamily)PLATFORM_AF_APPLETALK`.
+  *>
+  const AIFamily AF_APPLETALK;
+
+  <*
+    Use the named platform constant `os::AF_INET6`. A target definition is `(AIFamily)PLATFORM_AF_INET6`.
+  *>
+  const AIFamily AF_INET6;
+
+  <*
+    Use the named platform constant `os::AF_INET`. A target definition is `(AIFamily)2`.
+  *>
+  const AIFamily AF_INET;
+
+  <*
+    Use the named platform constant `os::AF_IPX`. A target definition is `(AIFamily)PLATFORM_AF_IPX`.
+  *>
+  const AIFamily AF_IPX;
+
+  <*
+    Use the named platform constant `os::AF_UNIX`. A target definition is `(AIFamily)1`.
+  *>
+  const AIFamily AF_UNIX;
+
+  <*
+    Use the named platform constant `os::AF_UNSPEC`. A target definition is `(AIFamily)0`.
+  *>
+  const AIFamily AF_UNSPEC;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_AAL5`. A target definition is `(AIFamily)8`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const AIFamily PLATFORM_AF_AAL5;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_APPLETALK`. A target definition is `(AIFamily)16`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)` or `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const AIFamily PLATFORM_AF_APPLETALK;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_ARP`. A target definition is `(AIFamily)35`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_ARP;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_ATM`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_ATM;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_AX25`. A target definition is `(AIFamily)3`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const AIFamily PLATFORM_AF_AX25;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_BLUETOOTH`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_BLUETOOTH;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_BRIDGE`. A target definition is `(AIFamily)7`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const AIFamily PLATFORM_AF_BRIDGE;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_BTH`. A target definition is `(AIFamily)32`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  const AIFamily PLATFORM_AF_BTH;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_CAN`. A target definition is `(AIFamily)35`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_CAN;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_CCITT`. A target definition is `(AIFamily)10`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_CCITT;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_CHAOS`. A target definition is `(AIFamily)5`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_CHAOS;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_CNT`. A target definition is `(AIFamily)21`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_CNT;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_COIP`. A target definition is `(AIFamily)20`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_COIP;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_DATAKIT`. A target definition is `(AIFamily)9`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_DATAKIT;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_DECNET`. A target definition is `(AIFamily)12`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_DECNET;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_DIVERT`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_DIVERT;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_DLI`. A target definition is `(AIFamily)13`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_DLI;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_E164`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_E164;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_ECMA`. A target definition is `(AIFamily)8`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_ECMA;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_ENCAP`. A target definition is `(AIFamily)28`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_ENCAP;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_ETHER`. A target definition is `(AIFamily)36`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_ETHER;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_FRAME`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_FRAME;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_HYLINK`. A target definition is `(AIFamily)15`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_HYLINK;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_HYPERV`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_HYPERV;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_IEEE80211`. A target definition is `(AIFamily)37`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_IEEE80211;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_IMPLINK`. A target definition is `(AIFamily)3`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_IMPLINK;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_INET6`. A target definition is `(AIFamily)10`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)` or `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const AIFamily PLATFORM_AF_INET6;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_INET6_SDP`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_INET6_SDP;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_INET`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_INET;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_INET_SDP`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_INET_SDP;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_IPFWLOG`. A target definition is `(AIFamily)46`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_IPFWLOG;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_IPX`. A target definition is `(AIFamily)23`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)` or `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const AIFamily PLATFORM_AF_IPX;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_IRDA`. A target definition is `(AIFamily)26`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  const AIFamily PLATFORM_AF_IRDA;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_ISDN`. A target definition is `(AIFamily)28`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_ISDN;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_ISO`. A target definition is `(AIFamily)7`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_ISO;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_KEY`. A target definition is `(AIFamily)30`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_KEY;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_LAT`. A target definition is `(AIFamily)14`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_LAT;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_LINK`. A target definition is `(AIFamily)18`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_LINK;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_LOCAL`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_LOCAL;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_MAX`. A target definition is `(AIFamily)41`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_MAX;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_MPLS`.
+
+    Availability: `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_MPLS;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_NATM`. A target definition is `(AIFamily)31`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_NATM;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_NDRV`. A target definition is `(AIFamily)27`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const AIFamily PLATFORM_AF_NDRV;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_NETBIOS`. A target definition is `(AIFamily)33`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(WIN32)`.
+  *>
+  const AIFamily PLATFORM_AF_NETBIOS;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_NETGRAPH`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_NETGRAPH;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_NETLINK`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_NETLINK;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_NETROM`. A target definition is `(AIFamily)6`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const AIFamily PLATFORM_AF_NETROM;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_NS`. A target definition is `(AIFamily)6`.
+
+    Availability: `@feat(DARWIN)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_NS;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_OROUTE`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_OROUTE;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_OSI`. A target definition is `(AIFamily)PLATFORM_AF_ISO`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_OSI;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_PPP`. A target definition is `(AIFamily)34`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const AIFamily PLATFORM_AF_PPP;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_PUP`. A target definition is `(AIFamily)4`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_PUP;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_ROUTE`. A target definition is `(AIFamily)17`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_ROUTE;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_SCLUSTER`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_SCLUSTER;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_SIP`. A target definition is `(AIFamily)24`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_SIP;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_SLOW`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_SLOW;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_SNA`. A target definition is `(AIFamily)11`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_SNA;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_SYSTEM`. A target definition is `(AIFamily)32`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const AIFamily PLATFORM_AF_SYSTEM;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_UNIX`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_UNIX;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_UNSPEC`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)`.
+  *>
+  const AIFamily PLATFORM_AF_UNSPEC;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_UTUN`. A target definition is `(AIFamily)38`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const AIFamily PLATFORM_AF_UTUN;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_VSOCK`. A target definition is `(AIFamily)40`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const AIFamily PLATFORM_AF_VSOCK;
+
+  <*
+    Use the named platform constant `os::PLATFORM_AF_X25`. A target definition is `(AIFamily)9`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const AIFamily PLATFORM_AF_X25;
+
+  <*
+    Use the named platform constant `os::PLATFORM_PSEUDO_AF_HDRCMPLT`. A target definition is `(AIFamily)35`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_PSEUDO_AF_HDRCMPLT;
+
+  <*
+    Use the named platform constant `os::PLATFORM_PSEUDO_AF_KEY`. A target definition is `(AIFamily)29`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)`.
+  *>
+  const AIFamily PLATFORM_PSEUDO_AF_KEY;
+
+  <*
+    Use the named platform constant `os::PLATFORM_PSEUDO_AF_PFLOW`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_PSEUDO_AF_PFLOW;
+
+  <*
+    Use the named platform constant `os::PLATFORM_PSEUDO_AF_PIP`. A target definition is `(AIFamily)25`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_PSEUDO_AF_PIP;
+
+  <*
+    Use the named platform constant `os::PLATFORM_PSEUDO_AF_PIPEX`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_PSEUDO_AF_PIPEX;
+
+  <*
+    Use the named platform constant `os::PLATFORM_PSEUDO_AF_RTIP`. A target definition is `(AIFamily)22`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_PSEUDO_AF_RTIP;
+
+  <*
+    Use the named platform constant `os::PLATFORM_PSEUDO_AF_XTP`. A target definition is `(AIFamily)19`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const AIFamily PLATFORM_PSEUDO_AF_XTP;
+
+  <*
+    Use the named platform constant `os::AI_ADDRCONFIG`. A target definition is `(AIFlags)0x400`.
+
+    Availability: `@feat(DARWIN)` or `@feat(OPENBSD)`.
+  *>
+  const AIFlags AI_ADDRCONFIG;
+
+  <*
+    Use the named platform constant `os::AI_ALL`. A target definition is `(AIFlags)0x100`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const AIFlags AI_ALL;
+
+  <*
+    Use the named platform constant `os::AI_CANONNAME`. A target definition is `(AIFlags)0x2`.
+  *>
+  const AIFlags AI_CANONNAME;
+
+  <*
+    Use the named platform constant `os::AI_DEFAULT`. A target definition is `AI_V4MAPPED_CFG | AI_ADDRCONFIG`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const AIFlags AI_DEFAULT;
+
+  <*
+    Use the named platform constant `os::AI_EXT`. A target definition is `(AIFlags)0x8`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const AIFlags AI_EXT;
+
+  <*
+    Use the named platform constant `os::AI_FQDN`. A target definition is `(AIFlags)0x20`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const AIFlags AI_FQDN;
+
+  <*
+    Use the named platform constant `os::AI_NUMERICHOST`. A target definition is `(AIFlags)0x4`.
+  *>
+  const AIFlags AI_NUMERICHOST;
+
+  <*
+    Use the named platform constant `os::AI_NUMERICSERV`. A target definition is `(AIFlags)0x1000`.
+
+    Availability: `@feat(DARWIN)` or `@feat(OPENBSD)`.
+  *>
+  const AIFlags AI_NUMERICSERV;
+
+  <*
+    Use the named platform constant `os::AI_PASSIVE`. A target definition is `(AIFlags)0x1`.
+  *>
+  const AIFlags AI_PASSIVE;
+
+  <*
+    Use the named platform constant `os::AI_UNUSABLE`. A target definition is `(AIFlags)0x10000000`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const AIFlags AI_UNUSABLE;
+
+  <*
+    Use the named platform constant `os::AI_V4MAPPED`. A target definition is `(AIFlags)0x800`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const AIFlags AI_V4MAPPED;
+
+  <*
+    Use the named platform constant `os::AI_V4MAPPED_CFG`. A target definition is `(AIFlags)0x200`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const AIFlags AI_V4MAPPED_CFG;
+
+  <*
+    Use the named platform constant `os::SOCK_DGRAM`.
+  *>
+  const AISockType SOCK_DGRAM;
+
+  <*
+    Use the named platform constant `os::SOCK_RAW`.
+  *>
+  const AISockType SOCK_RAW;
+
+  <*
+    Use the named platform constant `os::SOCK_RDM`.
+  *>
+  const AISockType SOCK_RDM;
+
+  <*
+    Use the named platform constant `os::SOCK_SEQPACKET`.
+  *>
+  const AISockType SOCK_SEQPACKET;
+
+  <*
+    Use the named platform constant `os::SOCK_STREAM`.
+  *>
+  const AISockType SOCK_STREAM;
+
+  <*
+    Use the named platform constant `os::MSG_BATCH`. A target definition is `0x40000`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt MSG_BATCH;
+
+  <*
+    Use the named platform constant `os::MSG_BCAST`.
+
+    Availability: `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CInt MSG_BCAST;
+
+  <*
+    Use the named platform constant `os::MSG_CMSG_CLOEXEC`. A target definition is `0x40000000`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CInt MSG_CMSG_CLOEXEC;
+
+  <*
+    Use the named platform constant `os::MSG_CMSG_CLOFORK`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CInt MSG_CMSG_CLOFORK;
+
+  <*
+    Use the named platform constant `os::MSG_COMPAT`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CInt MSG_COMPAT;
+
+  <*
+    Use the named platform constant `os::MSG_CONFIRM`. A target definition is `0x800`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt MSG_CONFIRM;
+
+  <*
+    Use the named platform constant `os::MSG_CTRUNC`. A target definition is `0x08`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CInt MSG_CTRUNC;
+
+  <*
+    Use the named platform constant `os::MSG_DONTROUTE`. A target definition is `0x04`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CInt MSG_DONTROUTE;
+
+  <*
+    Use the named platform constant `os::MSG_DONTWAIT`. A target definition is `0x40`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CInt MSG_DONTWAIT;
+
+  <*
+    Use the named platform constant `os::MSG_EOF`. A target definition is `MSG_FIN`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX)`.
+  *>
+  const CInt MSG_EOF;
+
+  <*
+    Use the named platform constant `os::MSG_EOR`. A target definition is `0x80`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CInt MSG_EOR;
+
+  <*
+    Use the named platform constant `os::MSG_ERRQUEUE`. A target definition is `0x2000`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt MSG_ERRQUEUE;
+
+  <*
+    Use the named platform constant `os::MSG_FASTOPEN`. A target definition is `0x20000000`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt MSG_FASTOPEN;
+
+  <*
+    Use the named platform constant `os::MSG_FIN`. A target definition is `0x200`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt MSG_FIN;
+
+  <*
+    Use the named platform constant `os::MSG_MCAST`.
+
+    Availability: `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CInt MSG_MCAST;
+
+  <*
+    Use the named platform constant `os::MSG_MORE`. A target definition is `0x8000`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt MSG_MORE;
+
+  <*
+    Use the named platform constant `os::MSG_NBIO`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)`.
+  *>
+  const CInt MSG_NBIO;
+
+  <*
+    Use the named platform constant `os::MSG_NOSIGNAL`. A target definition is `0x4000`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CInt MSG_NOSIGNAL;
+
+  <*
+    Use the named platform constant `os::MSG_NOTIFICATION`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)`.
+  *>
+  const CInt MSG_NOTIFICATION;
+
+  <*
+    Use the named platform constant `os::MSG_OOB`. A target definition is `0x01`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CInt MSG_OOB;
+
+  <*
+    Use the named platform constant `os::MSG_PEEK`. A target definition is `0x0002`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CInt MSG_PEEK;
+
+  <*
+    Use the named platform constant `os::MSG_PROXY`. A target definition is `0x10`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt MSG_PROXY;
+
+  <*
+    Use the named platform constant `os::MSG_RST`. A target definition is `0x1000`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt MSG_RST;
+
+  <*
+    Use the named platform constant `os::MSG_SOCK_DEVMEM`. A target definition is `0x2000000`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt MSG_SOCK_DEVMEM;
+
+  <*
+    Use the named platform constant `os::MSG_SPLICE_PAGES`. A target definition is `0x8000000`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt MSG_SPLICE_PAGES;
+
+  <*
+    Use the named platform constant `os::MSG_SYN`. A target definition is `0x400`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt MSG_SYN;
+
+  <*
+    Use the named platform constant `os::MSG_TRUNC`. A target definition is `0x20`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CInt MSG_TRUNC;
+
+  <*
+    Use the named platform constant `os::MSG_TRYHARD`. A target definition is `MSG_DONTROUTE`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt MSG_TRYHARD;
+
+  <*
+    Use the named platform constant `os::MSG_WAITALL`. A target definition is `0x100`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CInt MSG_WAITALL;
+
+  <*
+    Use the named platform constant `os::MSG_WAITFORONE`. A target definition is `0x10000`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CInt MSG_WAITFORONE;
+
+  <*
+    Use the named platform constant `os::MSG_ZEROCOPY`. A target definition is `0x4000000`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt MSG_ZEROCOPY;
+
+  <*
+    Use the named platform constant `os::POLLATTRIB`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CShort POLLATTRIB;
+
+  <*
+    Use the named platform constant `os::POLLEXTEND`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CShort POLLEXTEND;
+
+  <*
+    Use the named platform constant `os::POLLNLINK`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CShort POLLNLINK;
+
+  <*
+    Use the named platform constant `os::POLLRDBAND`. A target definition is `0x0080`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CShort POLLRDBAND;
+
+  <*
+    Use the named platform constant `os::POLLRDNORM`. A target definition is `0x0040`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CShort POLLRDNORM;
+
+  <*
+    Use the named platform constant `os::POLLWRBAND`. A target definition is `0x0100`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CShort POLLWRBAND;
+
+  <*
+    Use the named platform constant `os::POLLWRITE`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CShort POLLWRITE;
+
+  <*
+    Use the named platform constant `os::POLLWRNORM`. A target definition is `POLLOUT`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CShort POLLWRNORM;
+
+  <*
+    Use the named platform constant `os::POLLERR`. A target definition is `win32::POLLERR`.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  const CUShort POLLERR;
+
+  <*
+    Use the named platform constant `os::POLLFREE`. A target definition is `0x4000`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const CUShort POLLFREE;
+
+  <*
+    Use the named platform constant `os::POLLHUP`. A target definition is `win32::POLLHUP`.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  const CUShort POLLHUP;
+
+  <*
+    Use the named platform constant `os::POLLIN`. A target definition is `win32::POLLIN`.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  const CUShort POLLIN;
+
+  <*
+    Use the named platform constant `os::POLLINIGNEOF`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CUShort POLLINIGNEOF;
+
+  <*
+    Use the named platform constant `os::POLLMSG`. A target definition is `0x0400`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const CUShort POLLMSG;
+
+  <*
+    Use the named platform constant `os::POLLNORM`. A target definition is `POLLRDNORM`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const CUShort POLLNORM;
+
+  <*
+    Use the named platform constant `os::POLLNVAL`. A target definition is `win32::POLLNVAL`.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  const CUShort POLLNVAL;
+
+  <*
+    Use the named platform constant `os::POLLOUT`. A target definition is `win32::POLLOUT`.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  const CUShort POLLOUT;
+
+  <*
+    Use the named platform constant `os::POLLPRI`. A target definition is `win32::POLLPRI`.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  const CUShort POLLPRI;
+
+  <*
+    Use the named platform constant `os::POLLRDBAND`. A target definition is `win32::POLLRDBAND`.
+
+    Availability: `@feat(ANDROID)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const CUShort POLLRDBAND;
+
+  <*
+    Use the named platform constant `os::POLLRDHUP`. A target definition is `0x2000`.
+
+    Availability: `@feat(ANDROID)` or `@feat(FREEBSD)` or `@feat(LINUX)`.
+  *>
+  const CUShort POLLRDHUP;
+
+  <*
+    Use the named platform constant `os::POLLRDNORM`. A target definition is `win32::POLLRDNORM`.
+
+    Availability: `@feat(ANDROID)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const CUShort POLLRDNORM;
+
+  <*
+    Use the named platform constant `os::POLLREMOVE`. A target definition is `0x1000`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const CUShort POLLREMOVE;
+
+  <*
+    Use the named platform constant `os::POLLWRBAND`. A target definition is `win32::POLLWRBAND`.
+
+    Availability: `@feat(ANDROID)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const CUShort POLLWRBAND;
+
+  <*
+    Use the named platform constant `os::POLLWRNORM`. A target definition is `win32::POLLWRNORM`.
+
+    Availability: `@feat(ANDROID)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const CUShort POLLWRNORM;
+
+  <*
+    Use the named platform constant `os::POLL_BUSY_LOOP`. A target definition is `0x8000`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const CUShort POLL_BUSY_LOOP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_3PC`. A target definition is `34`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_3PC;
+
+  <*
+    Use the named platform constant `os::IPPROTO_ADFS`. A target definition is `68`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_ADFS;
+
+  <*
+    Use the named platform constant `os::IPPROTO_AH`. A target definition is `51`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_AH;
+
+  <*
+    Use the named platform constant `os::IPPROTO_AHIP`. A target definition is `61`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_AHIP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_APES`. A target definition is `99`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_APES;
+
+  <*
+    Use the named platform constant `os::IPPROTO_ARGUS`. A target definition is `13`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_ARGUS;
+
+  <*
+    Use the named platform constant `os::IPPROTO_AX25`. A target definition is `93`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_AX25;
+
+  <*
+    Use the named platform constant `os::IPPROTO_BHA`. A target definition is `49`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_BHA;
+
+  <*
+    Use the named platform constant `os::IPPROTO_BLT`. A target definition is `30`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_BLT;
+
+  <*
+    Use the named platform constant `os::IPPROTO_BRSATMON`. A target definition is `76`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_BRSATMON;
+
+  <*
+    Use the named platform constant `os::IPPROTO_CFTP`. A target definition is `62`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_CFTP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_CHAOS`. A target definition is `16`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_CHAOS;
+
+  <*
+    Use the named platform constant `os::IPPROTO_CMTP`. A target definition is `38`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_CMTP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_CPHB`. A target definition is `73`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_CPHB;
+
+  <*
+    Use the named platform constant `os::IPPROTO_CPNX`. A target definition is `72`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_CPNX;
+
+  <*
+    Use the named platform constant `os::IPPROTO_DDP`. A target definition is `37`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_DDP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_DGP`. A target definition is `86`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_DGP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_DIVERT`. A target definition is `254`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_DIVERT;
+
+  <*
+    Use the named platform constant `os::IPPROTO_DSTOPTS`. A target definition is `60`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_DSTOPTS;
+
+  <*
+    Use the named platform constant `os::IPPROTO_EGP`. A target definition is `8`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_EGP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_EMCON`. A target definition is `14`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_EMCON;
+
+  <*
+    Use the named platform constant `os::IPPROTO_ENCAP`. A target definition is `98`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_ENCAP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_EON`. A target definition is `80`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_EON;
+
+  <*
+    Use the named platform constant `os::IPPROTO_ESP`. A target definition is `50`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_ESP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_ETHERIP`. A target definition is `97`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_ETHERIP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_FRAGMENT`. A target definition is `44`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_FRAGMENT;
+
+  <*
+    Use the named platform constant `os::IPPROTO_GMTP`. A target definition is `100`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_GMTP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_GRE`. A target definition is `47`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_GRE;
+
+  <*
+    Use the named platform constant `os::IPPROTO_HELLO`. A target definition is `63`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_HELLO;
+
+  <*
+    Use the named platform constant `os::IPPROTO_HMP`. A target definition is `20`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_HMP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_ICMP`. A target definition is `1`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_ICMP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_ICMPV6`. A target definition is `58`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_ICMPV6;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IDP`. A target definition is `22`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IDP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IDPR`. A target definition is `35`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IDPR;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IDRP`. A target definition is `45`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IDRP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IGMP`. A target definition is `2`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IGMP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IGP`. A target definition is `85`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IGP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IGRP`. A target definition is `88`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IGRP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IL`. A target definition is `40`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IL;
+
+  <*
+    Use the named platform constant `os::IPPROTO_INLSP`. A target definition is `52`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_INLSP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_INP`. A target definition is `32`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_INP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IP`. A target definition is `0`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IPCOMP`. A target definition is `108`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IPCOMP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IPCV`. A target definition is `71`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IPCV;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IPEIP`. A target definition is `94`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IPEIP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IPPC`. A target definition is `67`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IPPC;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IPV4`. A target definition is `4`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IPV4;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IPV6`. A target definition is `41`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IPV6;
+
+  <*
+    Use the named platform constant `os::IPPROTO_IRTP`. A target definition is `28`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_IRTP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_KRYPTOLAN`. A target definition is `65`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_KRYPTOLAN;
+
+  <*
+    Use the named platform constant `os::IPPROTO_LARP`. A target definition is `91`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_LARP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_LEAF1`. A target definition is `25`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_LEAF1;
+
+  <*
+    Use the named platform constant `os::IPPROTO_LEAF2`. A target definition is `26`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_LEAF2;
+
+  <*
+    Use the named platform constant `os::IPPROTO_MEAS`. A target definition is `19`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_MEAS;
+
+  <*
+    Use the named platform constant `os::IPPROTO_MHRP`. A target definition is `48`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_MHRP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_MICP`. A target definition is `95`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_MICP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_MTP`. A target definition is `92`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_MTP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_MUX`. A target definition is `18`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_MUX;
+
+  <*
+    Use the named platform constant `os::IPPROTO_ND`. A target definition is `77`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_ND;
+
+  <*
+    Use the named platform constant `os::IPPROTO_NHRP`. A target definition is `54`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_NHRP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_NONE`. A target definition is `59`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_NONE;
+
+  <*
+    Use the named platform constant `os::IPPROTO_NSP`. A target definition is `31`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_NSP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_NVPII`. A target definition is `11`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_NVPII;
+
+  <*
+    Use the named platform constant `os::IPPROTO_OSPFIGP`. A target definition is `89`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_OSPFIGP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_PGM`. A target definition is `113`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_PGM;
+
+  <*
+    Use the named platform constant `os::IPPROTO_PIGP`. A target definition is `9`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_PIGP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_PIM`. A target definition is `103`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_PIM;
+
+  <*
+    Use the named platform constant `os::IPPROTO_PRM`. A target definition is `21`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_PRM;
+
+  <*
+    Use the named platform constant `os::IPPROTO_PUP`. A target definition is `12`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_PUP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_PVP`. A target definition is `75`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_PVP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_RAW`. A target definition is `255`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_RAW;
+
+  <*
+    Use the named platform constant `os::IPPROTO_RCCMON`. A target definition is `10`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_RCCMON;
+
+  <*
+    Use the named platform constant `os::IPPROTO_RDP`. A target definition is `27`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_RDP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_ROUTING`. A target definition is `43`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_ROUTING;
+
+  <*
+    Use the named platform constant `os::IPPROTO_RSVP`. A target definition is `46`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_RSVP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_RVD`. A target definition is `66`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_RVD;
+
+  <*
+    Use the named platform constant `os::IPPROTO_SATEXPAK`. A target definition is `64`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_SATEXPAK;
+
+  <*
+    Use the named platform constant `os::IPPROTO_SATMON`. A target definition is `69`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_SATMON;
+
+  <*
+    Use the named platform constant `os::IPPROTO_SCCSP`. A target definition is `96`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_SCCSP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_SCTP`. A target definition is `132`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_SCTP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_SDRP`. A target definition is `42`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_SDRP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_SEP`. A target definition is `33`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_SEP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_SRPC`. A target definition is `90`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_SRPC;
+
+  <*
+    Use the named platform constant `os::IPPROTO_ST`. A target definition is `7`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_ST;
+
+  <*
+    Use the named platform constant `os::IPPROTO_SVMTP`. A target definition is `82`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_SVMTP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_SWIPE`. A target definition is `53`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_SWIPE;
+
+  <*
+    Use the named platform constant `os::IPPROTO_TCF`. A target definition is `87`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_TCF;
+
+  <*
+    Use the named platform constant `os::IPPROTO_TCP`. A target definition is `6`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_TCP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_TP`. A target definition is `29`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_TP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_TPXX`. A target definition is `39`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_TPXX;
+
+  <*
+    Use the named platform constant `os::IPPROTO_TRUNK1`. A target definition is `23`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_TRUNK1;
+
+  <*
+    Use the named platform constant `os::IPPROTO_TRUNK2`. A target definition is `24`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_TRUNK2;
+
+  <*
+    Use the named platform constant `os::IPPROTO_TTP`. A target definition is `84`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_TTP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_UDP`. A target definition is `17`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_UDP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_VINES`. A target definition is `83`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_VINES;
+
+  <*
+    Use the named platform constant `os::IPPROTO_VISA`. A target definition is `70`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_VISA;
+
+  <*
+    Use the named platform constant `os::IPPROTO_VMTP`. A target definition is `81`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_VMTP;
+
+  <*
+    Use the named platform constant `os::IPPROTO_WBEXPAK`. A target definition is `79`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_WBEXPAK;
+
+  <*
+    Use the named platform constant `os::IPPROTO_WBMON`. A target definition is `78`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_WBMON;
+
+  <*
+    Use the named platform constant `os::IPPROTO_WSN`. A target definition is `74`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_WSN;
+
+  <*
+    Use the named platform constant `os::IPPROTO_XNET`. A target definition is `15`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_XNET;
+
+  <*
+    Use the named platform constant `os::IPPROTO_XTP`. A target definition is `36`.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !LINUX & !ANDROID & !BSD & !EMSCRIPTEN)`.
+  *>
+  const IPPROTO_XTP;
+
+  <*
+    Use the named platform constant `os::O_NONBLOCK`. A target definition is `PLATFORM_O_NONBLOCK`.
+  *>
+  const O_NONBLOCK;
+
+  <*
+    Use the named platform constant `os::PF_APPLETALK`. A target definition is `PLATFORM_AF_APPLETALK`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_APPLETALK;
+
+  <*
+    Use the named platform constant `os::PF_ARP`. A target definition is `PLATFORM_AF_ARP`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_ARP;
+
+  <*
+    Use the named platform constant `os::PF_ATM`. A target definition is `PLATFORM_AF_ATM`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_ATM;
+
+  <*
+    Use the named platform constant `os::PF_BLUETOOTH`. A target definition is `PLATFORM_AF_BLUETOOTH`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_BLUETOOTH;
+
+  <*
+    Use the named platform constant `os::PF_CCITT`. A target definition is `PLATFORM_AF_CCITT`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_CCITT;
+
+  <*
+    Use the named platform constant `os::PF_CHAOS`. A target definition is `PLATFORM_AF_CHAOS`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_CHAOS;
+
+  <*
+    Use the named platform constant `os::PF_CNT`. A target definition is `PLATFORM_AF_CNT`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_CNT;
+
+  <*
+    Use the named platform constant `os::PF_COIP`. A target definition is `PLATFORM_AF_COIP`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_COIP;
+
+  <*
+    Use the named platform constant `os::PF_DATAKIT`. A target definition is `PLATFORM_AF_DATAKIT`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_DATAKIT;
+
+  <*
+    Use the named platform constant `os::PF_DECNET`. A target definition is `PLATFORM_AF_DECNET`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_DECNET;
+
+  <*
+    Use the named platform constant `os::PF_DIVERT`. A target definition is `PLATFORM_AF_DIVERT`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_DIVERT;
+
+  <*
+    Use the named platform constant `os::PF_DLI`. A target definition is `PLATFORM_AF_DLI`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_DLI;
+
+  <*
+    Use the named platform constant `os::PF_ECMA`. A target definition is `PLATFORM_AF_ECMA`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_ECMA;
+
+  <*
+    Use the named platform constant `os::PF_HYLINK`. A target definition is `PLATFORM_AF_HYLINK`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_HYLINK;
+
+  <*
+    Use the named platform constant `os::PF_IEEE80211`. A target definition is `PLATFORM_AF_IEEE80211`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_IEEE80211;
+
+  <*
+    Use the named platform constant `os::PF_IMPLINK`. A target definition is `PLATFORM_AF_IMPLINK`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_IMPLINK;
+
+  <*
+    Use the named platform constant `os::PF_INET6`. A target definition is `PLATFORM_AF_INET6`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_INET6;
+
+  <*
+    Use the named platform constant `os::PF_INET6_SDP`. A target definition is `PLATFORM_AF_INET6_SDP`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_INET6_SDP;
+
+  <*
+    Use the named platform constant `os::PF_INET`. A target definition is `PLATFORM_AF_INET`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_INET;
+
+  <*
+    Use the named platform constant `os::PF_INET_SDP`. A target definition is `PLATFORM_AF_INET_SDP`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_INET_SDP;
+
+  <*
+    Use the named platform constant `os::PF_IPFWLOG`. A target definition is `PLATFORM_AF_IPFWLOG`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_IPFWLOG;
+
+  <*
+    Use the named platform constant `os::PF_IPX`. A target definition is `PLATFORM_AF_IPX`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_IPX;
+
+  <*
+    Use the named platform constant `os::PF_ISDN`. A target definition is `PLATFORM_AF_ISDN`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_ISDN;
+
+  <*
+    Use the named platform constant `os::PF_ISO`. A target definition is `PLATFORM_AF_ISO`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_ISO;
+
+  <*
+    Use the named platform constant `os::PF_KEY`. A target definition is `PLATFORM_PSEUDO_AF_KEY`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_KEY;
+
+  <*
+    Use the named platform constant `os::PF_LAT`. A target definition is `PLATFORM_AF_LAT`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_LAT;
+
+  <*
+    Use the named platform constant `os::PF_LINK`. A target definition is `PLATFORM_AF_LINK`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_LINK;
+
+  <*
+    Use the named platform constant `os::PF_LOCAL`. A target definition is `PLATFORM_AF_LOCAL`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_LOCAL;
+
+  <*
+    Use the named platform constant `os::PF_MAX`. A target definition is `PLATFORM_AF_MAX`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_MAX;
+
+  <*
+    Use the named platform constant `os::PF_NATM`. A target definition is `PLATFORM_AF_NATM`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_NATM;
+
+  <*
+    Use the named platform constant `os::PF_NETBIOS`. A target definition is `PLATFORM_AF_NETBIOS`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_NETBIOS;
+
+  <*
+    Use the named platform constant `os::PF_NETGRAPH`. A target definition is `PLATFORM_AF_NETGRAPH`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_NETGRAPH;
+
+  <*
+    Use the named platform constant `os::PF_NETLINK`. A target definition is `PLATFORM_AF_NETLINK`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_NETLINK;
+
+  <*
+    Use the named platform constant `os::PF_OSI`. A target definition is `PLATFORM_AF_ISO`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_OSI;
+
+  <*
+    Use the named platform constant `os::PF_PIP`. A target definition is `PLATFORM_PSEUDO_AF_PIP`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_PIP;
+
+  <*
+    Use the named platform constant `os::PF_PUP`. A target definition is `PLATFORM_AF_PUP`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_PUP;
+
+  <*
+    Use the named platform constant `os::PF_ROUTE`. A target definition is `PLATFORM_AF_ROUTE`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_ROUTE;
+
+  <*
+    Use the named platform constant `os::PF_RTIP`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_RTIP;
+
+  <*
+    Use the named platform constant `os::PF_SCLUSTER`. A target definition is `PLATFORM_AF_SCLUSTER`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_SCLUSTER;
+
+  <*
+    Use the named platform constant `os::PF_SIP`. A target definition is `PLATFORM_AF_SIP`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_SIP;
+
+  <*
+    Use the named platform constant `os::PF_SLOW`. A target definition is `PLATFORM_AF_SLOW`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_SLOW;
+
+  <*
+    Use the named platform constant `os::PF_SNA`. A target definition is `PLATFORM_AF_SNA`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_SNA;
+
+  <*
+    Use the named platform constant `os::PF_UNIX`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_UNIX;
+
+  <*
+    Use the named platform constant `os::PF_UNSPEC`. A target definition is `PLATFORM_AF_UNSPEC`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_UNSPEC;
+
+  <*
+    Use the named platform constant `os::PF_XTP`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const PF_XTP;
+
+  <*
+    Use the named platform constant `os::PLATFORM_O_NONBLOCK`. A target definition is `0o4000`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const PLATFORM_O_NONBLOCK;
+
+  <*
+    Use the named platform constant `os::SOCK_CLOEXEC`. A target definition is `0x10000000`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const SOCK_CLOEXEC;
+
+  <*
+    Use the named platform constant `os::SOCK_CLOFORK`. A target definition is `0x40000000`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const SOCK_CLOFORK;
+
+  <*
+    Use the named platform constant `os::SOCK_DNS`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const SOCK_DNS;
+
+  <*
+    Use the named platform constant `os::SOCK_FLAGS_MASK`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const SOCK_FLAGS_MASK;
+
+  <*
+    Use the named platform constant `os::SOCK_NONBLOCK`. A target definition is `0x20000000`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const SOCK_NONBLOCK;
+
+  <*
+    Use the named platform constant `os::SOCK_NONBLOCK_INHERIT`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const SOCK_NONBLOCK_INHERIT;
+
+  <*
+    Use the named platform constant `os::SOCK_NOSIGPIPE`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const SOCK_NOSIGPIPE;
+
+  <*
+    Use the named platform constant `os::SO_TS_BINTIME`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const SO_TS_BINTIME;
+
+  <*
+    Use the named platform constant `os::SO_TS_CLOCK_MAX`. A target definition is `SO_TS_MONOTONIC`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const SO_TS_CLOCK_MAX;
+
+  <*
+    Use the named platform constant `os::SO_TS_DEFAULT`. A target definition is `SO_TS_REALTIME_MICRO`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const SO_TS_DEFAULT;
+
+  <*
+    Use the named platform constant `os::SO_TS_MONOTONIC`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const SO_TS_MONOTONIC;
+
+  <*
+    Use the named platform constant `os::SO_TS_REALTIME`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const SO_TS_REALTIME;
+
+  <*
+    Use the named platform constant `os::SO_TS_REALTIME_MICRO`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const SO_TS_REALTIME_MICRO;
+
+  <*
+    Use the named platform constant `os::SUPPORTS_INET`.
+  *>
+  const bool SUPPORTS_INET;
+
+  <*
+    Use the named platform constant `os::FIOASYNC`. A target definition is `-2147195267`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  const int FIOASYNC;
+
+  <*
+    Use the named platform constant `os::FIONBIO`. A target definition is `-2147195266`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  const int FIONBIO;
+
+  <*
+    Use the named platform constant `os::FIONREAD`. A target definition is `1074030207`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  const int FIONREAD;
+
+  <*
+    Use the named platform constant `os::F_GETFD`. A target definition is `1`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const int F_GETFD;
+
+  <*
+    Use the named platform constant `os::F_GETFL`. A target definition is `3`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const int F_GETFL;
+
+  <*
+    Use the named platform constant `os::F_SETFL`. A target definition is `4`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const int F_SETFL;
+
+  <*
+    Use the named platform constant `os::MSG_PEEK`. A target definition is `0x0002`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  const int MSG_PEEK;
+
+  <*
+    Use the named platform constant `os::SOCK_MAXADDRLEN`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const int SOCK_MAXADDRLEN;
+
+  <*
+    Use the named platform constant `os::SOL_SOCKET`. A target definition is `0xffff`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SOL_SOCKET;
+
+  <*
+    Use the named platform constant `os::SOMAXCONN`. A target definition is `128`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const int SOMAXCONN;
+
+  <*
+    Use the named platform constant `os::SO_ACCEPTCONN`. A target definition is `0x0002`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_ACCEPTCONN;
+
+  <*
+    Use the named platform constant `os::SO_ACCEPTFILTER`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)`.
+  *>
+  const int SO_ACCEPTFILTER;
+
+  <*
+    Use the named platform constant `os::SO_ATTACH_BPF`. A target definition is `50`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_ATTACH_BPF;
+
+  <*
+    Use the named platform constant `os::SO_ATTACH_FILTER`. A target definition is `26`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_ATTACH_FILTER;
+
+  <*
+    Use the named platform constant `os::SO_ATTACH_REUSEPORT_CBPF`. A target definition is `51`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_ATTACH_REUSEPORT_CBPF;
+
+  <*
+    Use the named platform constant `os::SO_ATTACH_REUSEPORT_EBPF`. A target definition is `52`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_ATTACH_REUSEPORT_EBPF;
+
+  <*
+    Use the named platform constant `os::SO_BINDANY`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const int SO_BINDANY;
+
+  <*
+    Use the named platform constant `os::SO_BINDTODEVICE`. A target definition is `25`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_BINDTODEVICE;
+
+  <*
+    Use the named platform constant `os::SO_BINDTOIFINDEX`. A target definition is `62`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_BINDTOIFINDEX;
+
+  <*
+    Use the named platform constant `os::SO_BINTIME`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const int SO_BINTIME;
+
+  <*
+    Use the named platform constant `os::SO_BPF_EXTENSIONS`. A target definition is `48`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_BPF_EXTENSIONS;
+
+  <*
+    Use the named platform constant `os::SO_BROADCAST`. A target definition is `0x0020`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_BROADCAST;
+
+  <*
+    Use the named platform constant `os::SO_BSDCOMPAT`. A target definition is `14`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_BSDCOMPAT;
+
+  <*
+    Use the named platform constant `os::SO_BUF_LOCK`. A target definition is `72`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_BUF_LOCK;
+
+  <*
+    Use the named platform constant `os::SO_BUSY_POLL`. A target definition is `46`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_BUSY_POLL;
+
+  <*
+    Use the named platform constant `os::SO_BUSY_POLL_BUDGET`. A target definition is `70`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_BUSY_POLL_BUDGET;
+
+  <*
+    Use the named platform constant `os::SO_CNX_ADVICE`. A target definition is `53`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_CNX_ADVICE;
+
+  <*
+    Use the named platform constant `os::SO_COOKIE`. A target definition is `57`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_COOKIE;
+
+  <*
+    Use the named platform constant `os::SO_DEBUG`. A target definition is `0x0001`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_DEBUG;
+
+  <*
+    Use the named platform constant `os::SO_DETACH_FILTER`. A target definition is `27`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_DETACH_FILTER;
+
+  <*
+    Use the named platform constant `os::SO_DETACH_REUSEPORT_BPF`. A target definition is `68`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_DETACH_REUSEPORT_BPF;
+
+  <*
+    Use the named platform constant `os::SO_DOMAIN`. A target definition is `39`.
+
+    Availability: `@feat(ANDROID)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(OPENBSD)`.
+  *>
+  const int SO_DOMAIN;
+
+  <*
+    Use the named platform constant `os::SO_DONTROUTE`. A target definition is `0x0010`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_DONTROUTE;
+
+  <*
+    Use the named platform constant `os::SO_DONTTRUNC`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const int SO_DONTTRUNC;
+
+  <*
+    Use the named platform constant `os::SO_ERROR`. A target definition is `0x1007`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_ERROR;
+
+  <*
+    Use the named platform constant `os::SO_FIB`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const int SO_FIB;
+
+  <*
+    Use the named platform constant `os::SO_INCOMING_CPU`. A target definition is `49`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_INCOMING_CPU;
+
+  <*
+    Use the named platform constant `os::SO_INCOMING_NAPI_ID`. A target definition is `56`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_INCOMING_NAPI_ID;
+
+  <*
+    Use the named platform constant `os::SO_KEEPALIVE`. A target definition is `0x0008`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_KEEPALIVE;
+
+  <*
+    Use the named platform constant `os::SO_LABEL`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)`.
+  *>
+  const int SO_LABEL;
+
+  <*
+    Use the named platform constant `os::SO_LINGER`. A target definition is `0x0080`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_LINGER;
+
+  <*
+    Use the named platform constant `os::SO_LINGER_SEC`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const int SO_LINGER_SEC;
+
+  <*
+    Use the named platform constant `os::SO_LISTENINCQLEN`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const int SO_LISTENINCQLEN;
+
+  <*
+    Use the named platform constant `os::SO_LISTENQLEN`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const int SO_LISTENQLEN;
+
+  <*
+    Use the named platform constant `os::SO_LISTENQLIMIT`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const int SO_LISTENQLIMIT;
+
+  <*
+    Use the named platform constant `os::SO_LOCK_FILTER`. A target definition is `44`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_LOCK_FILTER;
+
+  <*
+    Use the named platform constant `os::SO_MARK`. A target definition is `36`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_MARK;
+
+  <*
+    Use the named platform constant `os::SO_MAX_PACING_RATE`. A target definition is `47`.
+
+    Availability: `@feat(ANDROID)` or `@feat(FREEBSD)` or `@feat(LINUX)`.
+  *>
+  const int SO_MAX_PACING_RATE;
+
+  <*
+    Use the named platform constant `os::SO_MEMINFO`. A target definition is `55`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_MEMINFO;
+
+  <*
+    Use the named platform constant `os::SO_NETNS_COOKIE`. A target definition is `71`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_NETNS_COOKIE;
+
+  <*
+    Use the named platform constant `os::SO_NKE`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const int SO_NKE;
+
+  <*
+    Use the named platform constant `os::SO_NOADDRERR`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const int SO_NOADDRERR;
+
+  <*
+    Use the named platform constant `os::SO_NOFCS`. A target definition is `43`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_NOFCS;
+
+  <*
+    Use the named platform constant `os::SO_NOHEADER`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const int SO_NOHEADER;
+
+  <*
+    Use the named platform constant `os::SO_NOSIGPIPE`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)`.
+  *>
+  const int SO_NOSIGPIPE;
+
+  <*
+    Use the named platform constant `os::SO_NO_CHECK`. A target definition is `11`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_NO_CHECK;
+
+  <*
+    Use the named platform constant `os::SO_NO_DDP`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const int SO_NO_DDP;
+
+  <*
+    Use the named platform constant `os::SO_NO_OFFLOAD`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const int SO_NO_OFFLOAD;
+
+  <*
+    Use the named platform constant `os::SO_NREAD`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const int SO_NREAD;
+
+  <*
+    Use the named platform constant `os::SO_NWRITE`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const int SO_NWRITE;
+
+  <*
+    Use the named platform constant `os::SO_OOBINLINE`. A target definition is `0x0100`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_OOBINLINE;
+
+  <*
+    Use the named platform constant `os::SO_OVERFLOWED`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const int SO_OVERFLOWED;
+
+  <*
+    Use the named platform constant `os::SO_PASSPIDFD`. A target definition is `76`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_PASSPIDFD;
+
+  <*
+    Use the named platform constant `os::SO_PASSSEC`. A target definition is `34`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_PASSSEC;
+
+  <*
+    Use the named platform constant `os::SO_PEEK_OFF`. A target definition is `42`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_PEEK_OFF;
+
+  <*
+    Use the named platform constant `os::SO_PEERCRED`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const int SO_PEERCRED;
+
+  <*
+    Use the named platform constant `os::SO_PEERGROUPS`. A target definition is `59`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_PEERGROUPS;
+
+  <*
+    Use the named platform constant `os::SO_PEERLABEL`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)`.
+  *>
+  const int SO_PEERLABEL;
+
+  <*
+    Use the named platform constant `os::SO_PEERNAME`. A target definition is `28`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_PEERNAME;
+
+  <*
+    Use the named platform constant `os::SO_PEERPIDFD`. A target definition is `77`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_PEERPIDFD;
+
+  <*
+    Use the named platform constant `os::SO_PEERSEC`. A target definition is `31`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_PEERSEC;
+
+  <*
+    Use the named platform constant `os::SO_PREFER_BUSY_POLL`. A target definition is `69`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_PREFER_BUSY_POLL;
+
+  <*
+    Use the named platform constant `os::SO_PRIORITY`. A target definition is `12`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_PRIORITY;
+
+  <*
+    Use the named platform constant `os::SO_PROTOCOL`. A target definition is `38`.
+
+    Availability: `@feat(ANDROID)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(OPENBSD)`.
+  *>
+  const int SO_PROTOCOL;
+
+  <*
+    Use the named platform constant `os::SO_PROTOTYPE`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const int SO_PROTOTYPE;
+
+  <*
+    Use the named platform constant `os::SO_RCVBUF`. A target definition is `0x1002`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_RCVBUF;
+
+  <*
+    Use the named platform constant `os::SO_RCVBUFFORCE`. A target definition is `33`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_RCVBUFFORCE;
+
+  <*
+    Use the named platform constant `os::SO_RCVLOWAT`. A target definition is `0x1004`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_RCVLOWAT;
+
+  <*
+    Use the named platform constant `os::SO_RCVMARK`. A target definition is `75`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_RCVMARK;
+
+  <*
+    Use the named platform constant `os::SO_RCVTIMEO`. A target definition is `0x1006`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_RCVTIMEO;
+
+  <*
+    Use the named platform constant `os::SO_RERROR`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)`.
+  *>
+  const int SO_RERROR;
+
+  <*
+    Use the named platform constant `os::SO_RESERVE_MEM`. A target definition is `73`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_RESERVE_MEM;
+
+  <*
+    Use the named platform constant `os::SO_REUSEADDR`. A target definition is `0x0004`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_REUSEADDR;
+
+  <*
+    Use the named platform constant `os::SO_REUSEPORT`. A target definition is `15`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const int SO_REUSEPORT;
+
+  <*
+    Use the named platform constant `os::SO_REUSEPORT_LB`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const int SO_REUSEPORT_LB;
+
+  <*
+    Use the named platform constant `os::SO_REUSESHAREUID`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const int SO_REUSESHAREUID;
+
+  <*
+    Use the named platform constant `os::SO_RTABLE`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const int SO_RTABLE;
+
+  <*
+    Use the named platform constant `os::SO_RXQ_OVFL`. A target definition is `40`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_RXQ_OVFL;
+
+  <*
+    Use the named platform constant `os::SO_SELECT_ERR_QUEUE`. A target definition is `45`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_SELECT_ERR_QUEUE;
+
+  <*
+    Use the named platform constant `os::SO_SETFIB`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const int SO_SETFIB;
+
+  <*
+    Use the named platform constant `os::SO_SNDBUF`. A target definition is `0x1001`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_SNDBUF;
+
+  <*
+    Use the named platform constant `os::SO_SNDBUFFORCE`. A target definition is `32`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_SNDBUFFORCE;
+
+  <*
+    Use the named platform constant `os::SO_SNDLOWAT`. A target definition is `0x1003`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_SNDLOWAT;
+
+  <*
+    Use the named platform constant `os::SO_SNDTIMEO`. A target definition is `0x1005`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_SNDTIMEO;
+
+  <*
+    Use the named platform constant `os::SO_SPLICE`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(OPENBSD)`.
+  *>
+  const int SO_SPLICE;
+
+  <*
+    Use the named platform constant `os::SO_TIMESTAMP`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const int SO_TIMESTAMP;
+
+  <*
+    Use the named platform constant `os::SO_TIMESTAMP_MONOTONIC`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const int SO_TIMESTAMP_MONOTONIC;
+
+  <*
+    Use the named platform constant `os::SO_TS_CLOCK`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const int SO_TS_CLOCK;
+
+  <*
+    Use the named platform constant `os::SO_TXREHASH`. A target definition is `74`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_TXREHASH;
+
+  <*
+    Use the named platform constant `os::SO_TXTIME`. A target definition is `61`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_TXTIME;
+
+  <*
+    Use the named platform constant `os::SO_TYPE`. A target definition is `0x1008`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_TYPE;
+
+  <*
+    Use the named platform constant `os::SO_USELOOPBACK`. A target definition is `0x0040`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  const int SO_USELOOPBACK;
+
+  <*
+    Use the named platform constant `os::SO_USER_COOKIE`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const int SO_USER_COOKIE;
+
+  <*
+    Use the named platform constant `os::SO_WANTMORE`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const int SO_WANTMORE;
+
+  <*
+    Use the named platform constant `os::SO_WANTOOBFLAG`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const int SO_WANTOOBFLAG;
+
+  <*
+    Use the named platform constant `os::SO_WIFI_STATUS`. A target definition is `41`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_WIFI_STATUS;
+
+  <*
+    Use the named platform constant `os::SO_ZEROCOPY`. A target definition is `60`.
+
+    Availability: `@feat(ANDROID)` or `@feat(LINUX)`.
+  *>
+  const int SO_ZEROCOPY;
+
+  <*
+    Use the named platform constant `os::SO_ZEROIZE`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const int SO_ZEROIZE;
+
+  <*
+    Call `connect_error` from `std::net::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn fault connect_error(CInt error);
+
+  <*
+    Call `convert_error` from `std::net::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  fn fault convert_error(Errno error);
+
+  <*
+    Call `convert_error` from `std::net::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn fault convert_error(WSAError error);
+
+  <*
+    Call `socket_error` from `std::net::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn fault socket_error();
+
+  <*
+    Call `close_wsa` from `std::net::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn void close_wsa();
+
+  <*
+    Call `NativeSocket.set_non_blocking` from `std::net::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn void? NativeSocket.set_non_blocking(self, bool non_blocking);
+
+  <*
+    Call `NativeSocket.is_non_blocking` from `std::net::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  macro bool NativeSocket.is_non_blocking(self);
+
+  <*
+    Call `NativeSocket.is_valid` from `std::net::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  macro bool NativeSocket.is_valid(self);
+
+  <*
+    Call `NativeSocket.close` from `std::net::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  macro void? NativeSocket.close(self);
+
+  <*
+    Call `NativeSocket.set_non_blocking` from `std::net::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  macro void? NativeSocket.set_non_blocking(self, bool non_blocking);
+
+  <*
+    Call `start_wsa` from `std::net::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  macro void? start_wsa();
+
+  <*
+    Platform type from `std::net::os`. Use `os::AddrInfo` for the target ABI instead of assuming a fixed layout.
+  *>
+  struct AddrInfo;
+
+  <*
+    Platform type from `std::net::os`. Use `os::Posix_pollfd` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  struct Posix_pollfd;
+
+  <*
+    Platform type from `std::net::os`. Use `os::AIFamily` for the target ABI instead of assuming a fixed layout.
+  *>
+  typedef AIFamily;
+
+  <*
+    Platform type from `std::net::os`. Use `os::AIFlags` for the target ABI instead of assuming a fixed layout.
+  *>
+  typedef AIFlags;
+
+  <*
+    Platform type from `std::net::os`. Use `os::AIProtocol` for the target ABI instead of assuming a fixed layout.
+  *>
+  typedef AIProtocol;
+
+  <*
+    Platform type from `std::net::os`. Use `os::AISockType` for the target ABI instead of assuming a fixed layout.
+  *>
+  typedef AISockType;
+
+  <*
+    Platform type from `std::net::os`. Use `os::NativeSocket` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  typedef NativeSocket;
+
+  <*
+    Platform type from `std::net::os`. Use `os::SockAddrPtr` for the target ABI instead of assuming a fixed layout.
+  *>
+  typedef SockAddrPtr;

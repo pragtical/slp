@@ -1,0 +1,123 @@
+--- Intersect the bits of nonnegative integer operands. For example, `and(n, 255)` extracts the low byte.
+---@function and(v1, v2, ...)
+---@return number
+---@provider GNU awk
+
+--- Sort values into consecutive one-based indices. Pass a destination to preserve the input. Returns the number of elements.
+---@function asort(source, dest, how)
+---@return number
+---@provider GNU awk
+
+--- Sort the keys and store them as values. `n = asorti(a, keys)` lets you visit `a[keys[i]]` in order.
+---@function asorti(source, dest, how)
+---@return number
+---@provider GNU awk
+
+--- Select the directory containing message catalogs for a translation domain.
+---@function bindtextdomain(directory, domain)
+---@return string
+---@provider GNU awk
+
+--- Invert the bits of a nonnegative integer. Mask the result to restrict it to a particular width.
+---@function compl(value)
+---@return number
+---@provider GNU awk
+
+--- Translate a message in the selected domain and locale category. Falls back to the original message.
+---@function dcgettext(text, domain, category)
+---@return string
+---@provider GNU awk
+
+--- Select a translated singular or plural message using the locale’s rules for `count`.
+---@function dcngettext(one, many, count, domain, category)
+---@return string
+---@provider GNU awk
+
+--- Return a substituted copy. Use `"g"` for every match or a number for a single occurrence. The original text is unchanged.
+---@function gensub(regexp, replacement, how, target = $0)
+---@return string
+---@provider GNU awk
+
+--- Test whether a value is an array before descending into a nested array.
+---@function isarray(value)
+---@return number
+---@provider GNU awk
+
+--- Shift a nonnegative integer left by `count` bit positions.
+---@function lshift(value, count)
+---@return number
+---@provider GNU awk
+
+--- Populate `captures[0]` with the match and subsequent elements with parenthesized groups. Returns zero for a miss.
+---@function match(s, regexp, captures)
+---@return number
+---@provider GNU awk
+
+--- Convert `"YYYY MM DD HH MM SS [DST]"` to epoch seconds. Pass a nonzero UTC flag to avoid local time. Returns −1 on failure.
+---@function mktime(datespec, utc = 0)
+---@return number
+---@provider GNU awk
+
+--- Combine the set bits of nonnegative integer operands to construct a bit mask.
+---@function or(v1, v2, ...)
+---@return number
+---@provider GNU awk
+
+--- Split on matches of the field pattern. The optional fourth array receives intervening text. Returns the field count.
+---@function patsplit(s, fields, pattern = FPAT, separators)
+---@return number
+---@provider GNU awk
+
+--- Shift a nonnegative integer right by `count` bit positions, filling from the left with zeros.
+---@function rshift(value, count)
+---@return number
+---@provider GNU awk
+
+--- Split a string into `fields` and save the matched delimiters separately. Returns the number of fields.
+---@function split(s, fields, separator, separators)
+---@return number
+---@provider GNU awk
+
+--- Format epoch seconds. For example, `strftime("%Y-%m-%d", systime(), 1)` yields the UTC date.
+---@function strftime(format, timestamp = systime(), utc = 0)
+---@return string
+---@provider GNU awk
+
+--- Parse decimal, leading-zero octal or `0x` hexadecimal text. For example, `strtonum("0xff")` yields 255.
+---@function strtonum(text)
+---@return number
+---@provider GNU awk
+
+--- Return seconds since the Unix epoch for use with `strftime` or elapsed-time calculations.
+---@function systime()
+---@return number
+---@provider GNU awk
+
+--- Return the runtime type, distinguishing numeric strings, numbers, strings, arrays and unassigned values.
+---@function typeof(value)
+---@return string
+---@provider GNU awk
+
+--- Return bits that occur in an odd number of the nonnegative integer operands. Use a mask to toggle bits.
+---@function xor(v1, v2, ...)
+---@return number
+---@provider GNU awk
+
+--- GNU awk 5.2+. Convert an expression to a Boolean-typed value.
+--- For example, `ok = mkbool(NF > 0)` has numeric value 1 for a nonempty record and 0 otherwise.
+---@function mkbool(expression)
+---@return boolean
+---@provider GNU awk
+
+--- Optional GNU awk integer division extension. Truncate both operands toward zero.
+--- The call clears `result`, then sets `result["quotient"]` and `result["remainder"]`.
+--- Returns 0 on success or -1 on error. A zero divisor is fatal.
+---@function intdiv0(numerator, denominator, result)
+---@return number
+---@provider GNU awk with SUPPLY_INTDIV
+
+--- Capture the matched groups as well as the overall match. The call clears `captures` first.
+--- For example, `match($0, /id=([0-9]+)/, m)` stores the digits in `m[1]` when it succeeds.
+---@function match(s, regexp, captures)
+---@return number
+---@provider GNU awk

@@ -1,0 +1,23 @@
+--- Count list elements, string bytes or struct fields. For a string's Unicode length use `strings.Runes` followed by `len`.
+---@function len(value)
+---@return int
+
+--- Disallow additional fields in a struct. Use `close({name: string})` to reject misspelled field names during unification.
+---@function close(value)
+---@return struct
+
+--- Unify all list elements. For example, `and([>=0, <=10])` accepts numbers in the closed interval.
+---@function and(values)
+---@return value
+
+--- Build a disjunction of the alternatives in a list. An empty list supplies no valid alternative.
+---@function or(values)
+---@return value
+
+--- Compute the Euclidean integer quotient. Together with `mod`, it satisfies `x == div(x,y)*y + mod(x,y)` for nonzero `y`.
+---@function div(x, y)
+---@return int
+
+--- Return the nonnegative remainder of Euclidean division. The divisor must be nonzero.
+---@function mod(x, y)
+---@return int

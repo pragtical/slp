@@ -1,0 +1,8 @@
+# Object passed to the block of `Enumerator.new`. Send values to the consumer with `yield` or `<<`.
+class Enumerator::Yielder < Object
+  # Forward the arguments to the enumerator's consumer and return the value sent back by its block.
+  def yield: (*untyped arg0) -> void
+
+  # Returns a Proc object that takes arguments and yields them.
+  def to_proc: () -> Proc
+end

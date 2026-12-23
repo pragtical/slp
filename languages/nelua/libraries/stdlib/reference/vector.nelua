@@ -1,0 +1,79 @@
+require 'vector'
+
+--- Vector record defined when instantiating the generic `vector` with type `T`.
+local vectorT: type = @record{}
+
+--- Creates a vector using a custom allocator instance.
+--- Useful only when using instanced allocators.
+function vectorT.make(allocator: Allocator): vectorT
+
+--- Removes all elements from the vector.
+--- The internal storage buffer is not freed, and it may be reused.
+function vectorT:clear(): void
+
+--- Free vector resources and resets it to a zeroed state.
+--- Useful only when not using the garbage collector.
+function vectorT:destroy(): void
+
+--- Effectively the same as `destroy`, called when a to-be-closed variable goes out of scope.
+function vectorT:__close(): void
+
+--- Reserve at least `n` elements in the vector storage.
+function vectorT:reserve(n: usize): void
+
+--- Resizes the vector so that it contains `n` elements.
+--- When expanding new elements are initialized to zeros.
+function vectorT:resize(n: usize): void
+
+--- Returns a shallow copy of the vector, allocating a new vector.
+function vectorT:copy(): vectorT
+
+--- Inserts a element `v` at the end of the vector.
+function vectorT:push(v: T): void
+
+--- Removes the last element in the vector and returns its value.
+--- The vector must not be empty.
+function vectorT:pop(): T
+
+--- Inserts element `v` at position `pos` in the vector.
+--- Elements with position greater or equal than `pos` are shifted up.
+--- The position `pos` must be valid (within vector bounds).
+function vectorT:insert(pos: usize, v: T): void
+
+--- Removes element at position `pos` in the vector and returns its value.
+--- Elements with position greater than `pos` are shifted down.
+--- The position `pos` must be valid (within vector bounds).
+function vectorT:remove(pos: usize): T
+
+--- Removes the first item from the vector whose value is `v`.
+--- The remaining elements are shifted.
+--- Returns `true` if an element was removed, otherwise `false`.
+function vectorT:removevalue(v: T): boolean
+
+--- Removes all elements from the vector where `pred` function returns `true`.
+--- The remaining elements are shifted.
+function vectorT:removeif(pred: function(v: T): boolean): void
+
+--- Returns the number of elements the vector can store before triggering a reallocation.
+function vectorT:capacity(): isize
+
+--- Returns reference to element at position `pos`.
+--- Position `pos` must be valid (within vector bounds).
+--- The reference will remain valid until the vector grows.
+--- Used when indexing elements with square brackets (`[]`).
+function vectorT:__atindex(pos: usize): *T
+
+--- Returns the number of elements in the vector.
+--- Used by the length operator (`#`).
+function vectorT:__len(): isize
+
+--- Initializes vector elements from a fixed array.
+--- Used to initialize vector elements with curly braces (`{}`).
+function vectorT.__convert(values: an_arrayT): vectorT
+
+--- Generic used to instantiate a vector type in the form of `vector(T, Allocator)`.
+---
+--- Argument `T` is the value type that the vector will store.
+--- Argument `Allocator` is an allocator type for the container storage,
+--- in case absent then `DefaultAllocator` is used.
+global vector: type

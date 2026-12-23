@@ -1,0 +1,42 @@
+# The Thread::Queue class implements multi-producer, multi-consumer queues. It is especially useful in threaded programming when information must be exchanged safely between multiple threads. The Thread::Queue class implements all the required locking semantics.
+class Thread::Queue < Object
+
+  # Removes all objects from the queue.
+  def clear: () -> void
+
+  # Closes the queue. A closed queue cannot be re-opened.
+  def close: () -> Thread::Queue
+
+  # Returns `true` if the queue is closed.
+  def closed?: () -> bool
+
+  # Alias for `pop`. Retrieves data from the queue.
+  def deq: (?::boolish non_block, ?timeout: ::_ToF?) -> Elem?
+
+  # Returns `true` if the queue is empty.
+  def empty?: () -> bool
+
+  # Alias for `push`. Pushes the given `object` to the queue.
+  def enq: (Elem obj) -> void
+
+  # The queue can't be frozen, so this method raises an exception: Thread::Queue.new.freeze # Raises TypeError (cannot freeze #<Thread::Queue:0x...>)
+  def freeze: () -> bot
+
+  # Returns the length of the queue.
+  def length: () -> Integer
+
+  # Returns the number of threads waiting on the queue.
+  def num_waiting: () -> Integer
+
+  # Retrieves data from the queue.
+  def pop: (?boolish non_block, ?timeout: _ToF?) -> Elem?
+
+  # Pushes the given `object` to the queue.
+  def push: (Elem obj) -> void
+
+  # Alias for `pop`. Retrieves data from the queue.
+  def shift: (?::boolish non_block, ?timeout: ::_ToF?) -> Elem?
+
+  # Alias for `length`. Returns the length of the queue.
+  def size: () -> ::Integer
+end

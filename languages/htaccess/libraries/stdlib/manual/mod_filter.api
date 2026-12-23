@@ -1,0 +1,24 @@
+--- assigns an output filter to a particular media-type
+--- Module `mod_filter`. Requires `AllowOverride FileInfo`.
+---@directive AddOutputFilterByType
+---@syntax AddOutputFilterByType filter[;filter...] media-type [media-type] ...
+
+--- Configure the filter chain
+--- Module `mod_filter`. Requires `AllowOverride Options`.
+---@directive FilterChain
+---@syntax FilterChain [+=-@!]filter-name ...
+
+--- Declare a smart filter
+--- Module `mod_filter`. Requires `AllowOverride Options`.
+---@directive FilterDeclare
+---@syntax FilterDeclare filter-name [type]
+
+--- Deal with correct HTTP protocol handling
+--- Module `mod_filter`. Requires `AllowOverride Options`.
+---@directive FilterProtocol
+---@syntax FilterProtocol filter-name [provider-name] proto-flags
+
+--- Register a content filter
+--- Module `mod_filter`. Requires `AllowOverride Options`.
+---@directive FilterProvider
+---@syntax FilterProvider filter-name provider-name expression

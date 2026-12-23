@@ -1,0 +1,45 @@
+# The Process::Sys module contains UID and GID functions which provide direct bindings to the system calls of the same names instead of the more-portable versions of the same functionality found in the Process, Process::UID, and Process::GID modules.
+class Process::Sys
+
+  # Returns the effective user ID for the current process.
+  def self.geteuid: () -> Integer
+
+  # Returns the (real) group ID for the current process:
+  def self.getgid: () -> Integer
+
+  # Returns the (real) user ID of the current process.
+  def self.getuid: () -> Integer
+
+  # Returns `true` if the process was created as a result of an execve(2) system call which had either of the setuid or setgid bits set (and extra privileges were given as a result) or if it has changed any of its real, effective or saved user or group IDs since it began execution.
+  def self.issetugid: () -> bool
+
+  # Set the effective group ID of the calling process to *group*. Not available on all platforms.
+  def self.setegid: (Integer group) -> nil
+
+  # Set the effective user ID of the calling process to *user*. Not available on all platforms.
+  def self.seteuid: (Integer user) -> nil
+
+  # Set the group ID of the current process to *group*. Not available on all platforms.
+  def self.setgid: (Integer group) -> nil
+
+  # Sets the (group) real and/or effective group IDs of the current process to *rid* and *eid*, respectively. A value of `-1` for either means to leave that ID unchanged. Not available on all platforms.
+  def self.setregid: (Integer rid, Integer eid) -> nil
+
+  # Sets the (group) real, effective, and saved user IDs of the current process to *rid*, *eid*, and *sid* respectively. A value of `-1` for any value means to leave that ID unchanged. Not available on all platforms.
+  def self.setresgid: (Integer rid, Integer eid, Integer sid) -> nil
+
+  # Sets the (user) real, effective, and saved user IDs of the current process to *rid*, *eid*, and *sid* respectively. A value of `-1` for any value means to leave that ID unchanged. Not available on all platforms.
+  def self.setresuid: (Integer rid, Integer eid, Integer sid) -> nil
+
+  # Sets the (user) real and/or effective user IDs of the current process to *rid* and *eid*, respectively. A value of `-1` for either means to leave that ID unchanged. Not available on all platforms.
+  def self.setreuid: (Integer rid, Integer eid) -> nil
+
+  # Set the real group ID of the calling process to *group*. Not available on all platforms.
+  def self.setrgid: (Integer group) -> nil
+
+  # Set the real user ID of the calling process to *user*. Not available on all platforms.
+  def self.setruid: (Integer user) -> nil
+
+  # Set the user ID of the current process to *user*. Not available on all platforms.
+  def self.setuid: (Integer user) -> nil
+end

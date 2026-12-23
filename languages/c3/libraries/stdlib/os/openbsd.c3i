@@ -1,0 +1,298 @@
+<*
+Use `import std::os::openbsd;` to access the target-specific declarations supported by your build.
+*>
+module std::os::openbsd;
+
+  <*
+    Use the named platform constant `openbsd::CTL_DDB`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const CTL_DDB;
+
+  <*
+    Use the named platform constant `openbsd::CTL_DEBUG`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const CTL_DEBUG;
+
+  <*
+    Use the named platform constant `openbsd::CTL_FS`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const CTL_FS;
+
+  <*
+    Use the named platform constant `openbsd::CTL_GAP_UNUSED`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const CTL_GAP_UNUSED;
+
+  <*
+    Use the named platform constant `openbsd::CTL_HW`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const CTL_HW;
+
+  <*
+    Use the named platform constant `openbsd::CTL_KERN`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const CTL_KERN;
+
+  <*
+    Use the named platform constant `openbsd::CTL_MACHDEP`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const CTL_MACHDEP;
+
+  <*
+    Use the named platform constant `openbsd::CTL_MAXID`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const CTL_MAXID;
+
+  <*
+    Use the named platform constant `openbsd::CTL_NET`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const CTL_NET;
+
+  <*
+    Use the named platform constant `openbsd::CTL_UNSPEC`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const CTL_UNSPEC;
+
+  <*
+    Use the named platform constant `openbsd::CTL_VFS`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const CTL_VFS;
+
+  <*
+    Use the named platform constant `openbsd::CTL_VM`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const CTL_VM;
+
+  <*
+    Use the named platform constant `openbsd::HW_ALLOWPOWERDOWN`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_ALLOWPOWERDOWN;
+
+  <*
+    Use the named platform constant `openbsd::HW_BATTERY`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_BATTERY;
+
+  <*
+    Use the named platform constant `openbsd::HW_BYTEORDER`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_BYTEORDER;
+
+  <*
+    Use the named platform constant `openbsd::HW_CPUSPEED`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_CPUSPEED;
+
+  <*
+    Use the named platform constant `openbsd::HW_DISKCOUNT`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_DISKCOUNT;
+
+  <*
+    Use the named platform constant `openbsd::HW_DISKNAMES`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_DISKNAMES;
+
+  <*
+    Use the named platform constant `openbsd::HW_DISKSTATS`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_DISKSTATS;
+
+  <*
+    Use the named platform constant `openbsd::HW_MACHINE`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_MACHINE;
+
+  <*
+    Use the named platform constant `openbsd::HW_MAXID`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_MAXID;
+
+  <*
+    Use the named platform constant `openbsd::HW_MODEL`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_MODEL;
+
+  <*
+    Use the named platform constant `openbsd::HW_NCPU`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_NCPU;
+
+  <*
+    Use the named platform constant `openbsd::HW_NCPUFOUND`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_NCPUFOUND;
+
+  <*
+    Use the named platform constant `openbsd::HW_NCPUONLINE`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_NCPUONLINE;
+
+  <*
+    Use the named platform constant `openbsd::HW_PAGESIZE`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_PAGESIZE;
+
+  <*
+    Use the named platform constant `openbsd::HW_PERFPOLICY`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_PERFPOLICY;
+
+  <*
+    Use the named platform constant `openbsd::HW_PHYSMEM64`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_PHYSMEM64;
+
+  <*
+    Use the named platform constant `openbsd::HW_PHYSMEM`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_PHYSMEM;
+
+  <*
+    Use the named platform constant `openbsd::HW_POWER`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_POWER;
+
+  <*
+    Use the named platform constant `openbsd::HW_PRODUCT`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_PRODUCT;
+
+  <*
+    Use the named platform constant `openbsd::HW_SENSORS`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_SENSORS;
+
+  <*
+    Use the named platform constant `openbsd::HW_SERIALNO`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_SERIALNO;
+
+  <*
+    Use the named platform constant `openbsd::HW_SETPERF`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_SETPERF;
+
+  <*
+    Use the named platform constant `openbsd::HW_SMT`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_SMT;
+
+  <*
+    Use the named platform constant `openbsd::HW_UCOMNAMES`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_UCOMNAMES;
+
+  <*
+    Use the named platform constant `openbsd::HW_USERMEM64`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_USERMEM64;
+
+  <*
+    Use the named platform constant `openbsd::HW_USERMEM`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_USERMEM;
+
+  <*
+    Use the named platform constant `openbsd::HW_UUID`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_UUID;
+
+  <*
+    Use the named platform constant `openbsd::HW_VENDOR`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_VENDOR;
+
+  <*
+    Use the named platform constant `openbsd::HW_VERSION`.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  const HW_VERSION;
+
+  <*
+    Call `symbolize_backtrace` from `std::os::openbsd`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(OPENBSD)`.
+  *>
+  fn BacktraceList? symbolize_backtrace(Allocator allocator, void*[] backtrace);

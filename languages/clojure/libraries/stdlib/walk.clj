@@ -1,0 +1,13 @@
+;; This file defines a generic tree walker for Clojure data structures. It takes any data structure (list, vector, map, set, seq), calls a function on every element, and uses the return value of the function in place of the original. This makes it fairly easy to write recursive search-and-replace functions, as shown in the examples.
+(ns clojure.walk)
+  (defn ^Object walk "Traverses form, an arbitrary data structure. inner and outer are functions. Applies inner to each element of form, building up a data structure of the same type, then applies outer to the result. Recognizes all Clojure data structures. Consumes seqs as with doall." [inner outer form])
+  (defn ^Object postwalk "Performs a depth-first, post-order traversal of form. Calls f on each sub-form, uses f's return value in place of the original. Recognizes all Clojure data structures. Consumes seqs as with doall." [f form])
+  (defn ^Object prewalk "Like postwalk, but does pre-order traversal." [f form])
+  (defn ^Object postwalk-demo "Demonstrates the behavior of postwalk by printing each form as it is walked. Returns form." [form])
+  (defn ^Object prewalk-demo "Demonstrates the behavior of prewalk by printing each form as it is walked. Returns form." [form])
+  (defn ^Object transform-keys "Recursively transform all map keys using f as a transformation function." [m f])
+  (defn ^Object keywordize-keys "Recursively transforms all map keys from strings to keywords." [m])
+  (defn ^Object stringify-keys "Recursively transforms all map keys from keywords to strings." [m])
+  (defn ^Object prewalk-replace "Recursively transforms form by replacing keys in smap with their values. Like clojure/replace but works on any data structure. Does replacement at the root of the tree first." [smap form])
+  (defn ^Object postwalk-replace "Recursively transforms form by replacing keys in smap with their values. Like clojure/replace but works on any data structure. Does replacement at the leaves of the tree first." [smap form])
+  (defn ^Object macroexpand-all "Recursively performs all possible macroexpansions in form." [form])

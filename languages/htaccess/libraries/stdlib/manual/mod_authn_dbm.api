@@ -1,0 +1,9 @@
+--- Sets the type of database file that is used to store passwords
+--- Module `mod_authn_dbm`. Requires `AllowOverride AuthConfig`.
+---@directive AuthDBMType
+---@syntax AuthDBMType default|SDBM|GDBM|NDBM|DB
+
+--- Sets the name of a database file containing the list of users and passwords for authentication
+--- Module `mod_authn_dbm`. Requires `AllowOverride AuthConfig`.
+---@directive AuthDBMUserFile
+---@syntax AuthDBMUserFile file-path

@@ -1,0 +1,9 @@
+# Enumerator::Lazy is a special type of Enumerator, that allows constructing chains of operations without evaluating them immediately, and evaluating values on as-needed basis. In order to do so it redefines most of Enumerable methods so that they just construct another lazy enumerator.
+class Enumerator::Lazy < Enumerator
+
+  # Alias for `to_a`. Expands `lazy` enumerator to an array. See Enumerable#to_a.
+  def force: () -> ::Array[Elem]
+
+  # Like Enumerable#compact, but chains operation to be lazy-evaluated.
+  def compact: () -> Enumerator::Lazy[Elem, Return]
+end

@@ -1,0 +1,21 @@
+/// Console and runtime operations exposed by the host.
+class System {
+  /// Write a value followed by a newline. For example, `System.print("ready");`.
+  /// @return Null
+  static func print(value) {}
+
+  /// Write a value without appending a newline. Useful for a prompt before input.
+  /// @return Null
+  static func put(value) {}
+
+  /// Read a line from standard input. This can block until a line is available.
+  /// @return String
+  static func input() {}
+
+  /// Read the high-resolution clock in nanoseconds. Subtract two readings to time a calculation.
+  /// @return Int
+  static func nanotime() {}
+
+  /// End execution with the specified process exit status when the host supports it.
+  static func exit(status) {}
+}

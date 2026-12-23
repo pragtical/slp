@@ -1,0 +1,89 @@
+require 'sequence'
+
+--- Sequence record defined when instantiating the generic `sequence` with type `T`.
+local sequenceT: type = @record{}
+
+--- Initializes sequence internal implementation if not initialized yet.
+--- This is already implicitly called by other sequence functions when needed.
+function sequenceT:_init(): void
+
+--- Create a sequence using a custom allocator instance.
+--- Useful only when using instanced allocators.
+function sequenceT.make(allocator: Allocator): sequenceT
+
+--- Removes all elements from the sequence.
+--- The internal storage buffer is not freed, and it may be reused.
+function sequenceT:clear(): void
+
+--- Free sequence resources and resets it to a zeroed state.
+--- Useful only when not using the garbage collector.
+function sequenceT:destroy(): void
+
+--- Effectively the same as `destroy`, called when a to-be-closed variable goes out of scope.
+function sequenceT:__close(): void
+
+--- Reserve at least `n` elements in the sequence storage.
+function sequenceT:reserve(n: usize): void
+
+--- Resizes the sequence so that it contains `n` elements.
+--- When expanding new elements are zero initialized.
+function sequenceT:resize(n: usize): void
+
+--- Returns a shallow copy of the sequence, allocating a new sequence.
+function sequenceT:copy(): sequenceT
+
+--- Inserts elements `v` at the end of the sequence.
+function sequenceT:push(v: T): void
+
+--- Removes the last element in the sequence and returns its value.
+--- The sequence must not be empty.
+function sequenceT:pop(): T
+
+--- Inserts element `v` at position `pos` in the sequence.
+--- Elements with position greater or equal than `pos` are shifted up.
+--- The `pos` must be valid (within sequence bounds).
+function sequenceT:insert(pos: usize, v: T): void
+
+--- Removes element at position `pos` in the sequence and returns its value.
+--- Elements with position greater than `pos` are shifted down.
+--- The `pos` must be valid (within sequence bounds).
+function sequenceT:remove(pos: usize): T
+
+--- Removes the first item from the sequence whose value is `v`.
+--- The remaining elements are shifted.
+--- Returns `true` if the item was removed, otherwise `false`.
+function sequenceT:removevalue(v: T): boolean
+
+--- Removes all elements from the sequence where `pred` function returns `true`.
+--- The remaining elements are shifted.
+function sequenceT:removeif(pred: function(v: T): boolean): void
+
+--- Returns the number of elements the sequence can store before triggering a reallocation.
+function sequenceT:capacity(): isize
+
+--- Returns reference to element at position `pos`.
+--- If `pos` is the sequence size plus 1, then a zeroed element is added and return its reference.
+--- Argument `pos` must be at most the sequence size plus 1.
+--- The reference will remain valid until the sequence grows.
+--- Used when indexing elements with square brackets (`[]`).
+function sequenceT:__atindex(pos: usize): *T
+
+--- Returns the number of elements in the sequence.
+--- It never counts the element at position `0`.
+--- Used by the length operator (`#`).
+function sequenceT:__len(): isize
+
+--- Initializes sequence elements from a fixed array.
+--- Used to initialize sequence elements with curly braces (`{}`).
+function sequenceT.__convert(values: an_arrayT): sequenceT
+
+--- Returns the sequence elements from `i` to `j`.
+--- Both `i` and `j` must be known at compile-time.
+function sequenceT:unpack(i: isize <comptime>, j: isize <comptime>)
+
+--- Generic used to instantiate a sequence type in the form of `sequence(T, Allocator)`.
+---
+--- Argument `T` is the value type that the sequence will store.
+--- Argument `Allocator` is an allocator type for the container storage,
+--- in case absent then `DefaultAllocator` is used.
+global sequence: type

@@ -1,0 +1,52 @@
+--- Return the nonnegative square root. Check for negative input before calling.
+---@function SQRT(IN: ANY_REAL)
+---@return ANY_REAL
+
+--- Return the natural logarithm of a positive value.
+---@function LN(IN: ANY_REAL)
+---@return ANY_REAL
+
+--- Return the base-ten logarithm. Supply a value greater than zero.
+---@function LOG(IN: ANY_REAL)
+---@return ANY_REAL
+
+--- Raise Euler's number to the given power. Large inputs can overflow the destination type.
+---@function EXP(IN: ANY_REAL)
+---@return ANY_REAL
+
+--- Raise the first operand to the power specified by the second operand.
+---@function EXPT(IN1: ANY_NUM, IN2: ANY_NUM)
+---@return ANY_NUM
+
+--- Return the sine of an angle measured in radians.
+---@function SIN(IN: ANY_REAL)
+---@return ANY_REAL
+
+--- Return the cosine of an angle measured in radians.
+---@function COS(IN: ANY_REAL)
+---@return ANY_REAL
+
+--- Return the tangent of an angle in radians. Avoid odd multiples of half pi.
+---@function TAN(IN: ANY_REAL)
+---@return ANY_REAL
+
+--- Return the principal inverse sine in radians. The argument must be between −1 and 1 inclusive.
+---@function ASIN(IN: ANY_REAL)
+---@return ANY_REAL
+
+--- Return the principal inverse cosine in radians. Use an argument in the closed interval from −1 to 1.
+---@function ACOS(IN: ANY_REAL)
+---@return ANY_REAL
+
+--- Return the inverse tangent in radians. The sign follows the input.
+---@function ATAN(IN: ANY_REAL)
+---@return ANY_REAL
+
+--- Discard the fractional part toward zero. The integral part must fit in the result type.
+---@function TRUNC(IN: ANY_REAL)
+---@return ANY_INT
+
+--- Choose the zero-based input numbered `K`. Supply inputs of the same type and keep the selector in range.
+---@function MUX(K: ANY_INT, IN0: T, IN1: T, ...)
+---@return T
+---@example rate := MUX(index, slow, fast);

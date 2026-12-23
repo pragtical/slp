@@ -1,0 +1,91 @@
+--- Write text and a newline to standard output or a channel. Use `-nonewline` to leave the line open.
+---@function puts(-nonewline, channelId, string)
+---@syntax puts [-nonewline] [channelId] string
+---@option -nonewline Write the string without appending a newline.
+---@return string
+
+--- Read a named variable with one argument or assign and return a new value with two.
+---@function set(varName, newValue)
+---@syntax set varName [newValue]
+---@return value
+
+--- Build a list while preserving each argument as one element, including arguments containing whitespace.
+---@function list(args...)
+---@syntax list [arg ...]
+---@return list
+
+--- Select an element by zero-based position. Use `end` for the last item or several indices to descend into nested lists.
+---@function lindex(list, index...)
+---@syntax lindex list [index ...]
+---@return value
+
+--- Count elements of a valid list. For example, `llength {a {b c}}` returns two.
+---@function llength(list)
+---@syntax llength list
+---@return integer
+
+--- Append each supplied value to a list variable. The command creates the variable if needed and returns the updated list.
+---@function lappend(varName, value...)
+---@syntax lappend varName [value ...]
+---@return list
+
+--- Extract a list slice with both bounds included. For example, `lrange $items 1 end` drops the first element.
+---@function lrange(list, first, last)
+---@syntax lrange list first last
+---@return list
+
+--- Combine the supplied elements using a separator.
+---@function join(list, joinString)
+---@syntax join list [joinString]
+---@return string
+
+--- Separate text into parts at matching delimiters.
+---@function split(string, splitChars)
+---@syntax split string [splitChars]
+---@return list
+
+--- Construct text from a format string and its values. For example, `format %04d 9` gives `0009`.
+---@function format(formatString, args...)
+---@syntax format formatString [arg ...]
+---@return string
+
+--- Evaluate an arithmetic or logical expression. Use braces such as `expr {$a + $b}` to avoid a separate substitution pass.
+---@function expr(args...)
+---@syntax expr arg [arg ...]
+---@return value
+
+--- Define a procedure from a name, an argument list and a body. A two-element argument specification supplies a default.
+---@function proc(name, args, body)
+---@syntax proc name args body
+---@return string
+
+--- Add an integer to a variable and return the new value. The increment defaults to one.
+---@function incr(varName, increment)
+---@syntax incr varName [increment]
+---@return integer
+
+--- Open a file and return a channel identifier. The default access mode is read-only. Use `close` when done.
+---@function open(fileName, access, permissions)
+---@syntax open fileName [access [permissions]]
+---@return channel
+
+--- Flush pending output and close the channel. Catch close errors when writing because buffered writes can fail.
+---@function close(channelId)
+---@syntax close channelId [direction]
+---@return string
+
+--- Test a regular expression against text. Provide variable names for the full match and captured subexpressions.
+---@function regexp(switches, exp, string, matchVar)
+---@syntax regexp [switches] exp string [matchVar] [subMatchVar ...]
+---@option -all Find all non-overlapping matches.
+---@option -inline Return matched strings as a list. Omit output variables.
+---@option -indices Return index pairs instead of strings.
+---@option -nocase Match without regard to case.
+---@option -expanded Ignore unescaped whitespace and allow comments.
+---@option -line Enable line-sensitive matching.
+---@option -linestop Prevent dot and negated bracket expressions from matching newlines.
+---@option -lineanchor Match anchors at line boundaries.
+---@option -start Begin matching at the supplied character index.
+---@option -about Report regular expression properties without matching.
+---@option -- End the switch list before a pattern starting with a dash.
+---@return boolean

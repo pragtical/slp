@@ -1,0 +1,68 @@
+// A 3D vector.
+type Vec* = [3]real
+
+// Addition: u + v
+fn (u: ^Vec) add*(v: Vec): Vec
+
+// Subtraction: u - v
+fn (u: ^Vec) sub*(v: Vec): Vec
+
+// Multiplication by a scalar: u * a
+fn (u: ^Vec) mul*(a: real): Vec
+
+// Division by a scalar: u / a
+fn (u: ^Vec) div*(a: real): Vec
+
+// Dot product: u * v
+fn (u: ^Vec) dot*(v: Vec): real
+
+// Cross product: u x v
+fn (u: ^Vec) cross*(v: Vec): Vec
+
+// Element-wise multiplication
+fn (u: ^Vec) elementwise*(v: Vec): Vec
+
+// Norm: |v|
+fn (v: ^Vec) norm*(): real
+
+// Normalized vector: v / |v|
+fn (v: ^Vec) normalize*(): Vec
+
+// A 3x3 matrix.
+type Mat* = [3]Vec
+
+// Addition: m + n
+fn (m: ^Mat) add*(n: Mat): Mat
+
+// Subtraction: m - n
+fn (m: ^Mat) sub*(n: Mat): Mat
+
+// Multiplication by a scalar: m * a
+fn (m: ^Mat) mul*(a: real): Mat
+
+// Division by a scalar: m / a
+fn (m: ^Mat) div*(a: real): Mat
+
+// Multiplication by a vector: m * v
+fn (m: ^Mat) mulv*(v: Vec): Vec
+
+// Multiplication by a matrix: m * n
+fn (m: ^Mat) mulm*(n: Mat): Mat
+
+// Identity matrix
+fn identity*(): Mat
+
+// Transpose
+fn (m: ^Mat) transpose*(): Mat
+
+// Orthogonalized matrix
+fn (m: ^Mat) normalize*(): Mat
+
+// Returns the skew-symmetric angular rate matrix `o` given the angular rate vector `v`, such that for any attitude matrix `m`, its value after the infinitesimal time interval `dt` will be `m + m * o * dt`.
+fn (v: ^Vec) toRateMat*(): Mat
+
+// Returns the attitude matrix `m` given the attitude angles (roll, pitch, yaw) formally combined into the vector `v`. Attitude angles are in radians. Any vector `u` can be transformed from the rotating to the non-rotating coordinate system as `m * u`.
+fn (v: ^Vec) toAttMat*(): Mat
+
+// Returns the attitude angles (roll, pitch, yaw) formally combined into a vector given the attitude matrix `m`. Attitude angles are in radians. Any vector `u` can be transformed from the rotating to the non-rotating coordinate system as `m * u`.
+fn (m: ^Mat) toAttAngles*(): Vec

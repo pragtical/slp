@@ -1,0 +1,24 @@
+--- Toggle how this module responds when another handler is configured
+--- Module `mod_dir`. Requires `AllowOverride Indexes`.
+---@directive DirectoryCheckHandler
+---@syntax DirectoryCheckHandler On|Off
+
+--- List of resources to look for when the client requests a directory
+--- Module `mod_dir`. Requires `AllowOverride Indexes`.
+---@directive DirectoryIndex
+---@syntax DirectoryIndex disabled | local-url [local-url] ...
+
+--- Configures an external redirect for directory indexes.
+--- Module `mod_dir`. Requires `AllowOverride Indexes`.
+---@directive DirectoryIndexRedirect
+---@syntax DirectoryIndexRedirect on | off | permanent | temp | seeother | 3xx-code
+
+--- Toggle trailing slash redirects on or off
+--- Module `mod_dir`. Requires `AllowOverride Indexes`.
+---@directive DirectorySlash
+---@syntax DirectorySlash On|Off
+
+--- Define a default URL for requests that don't map to a file
+--- Module `mod_dir`. Requires `AllowOverride Indexes`.
+---@directive FallbackResource
+---@syntax FallbackResource disabled | local-url

@@ -1,0 +1,48 @@
+--- Apply the following settings to matching host aliases.
+---@directive Host
+
+--- Network name used to connect to an alias.
+---@directive Hostname
+
+--- Remote account name.
+---@directive User
+
+--- Remote SSH port.
+---@directive Port
+
+--- Path to an authentication identity.
+---@directive IdentityFile
+
+--- Jump host or comma-separated chain of hosts.
+---@directive ProxyJump
+
+--- Load other client configuration files.
+---@directive Include
+
+--- Seconds between protocol keepalive probes.
+---@directive ServerAliveInterval
+
+--- Configure IdentitiesOnly for matching hosts.
+---@property IdentitiesOnly
+---@value yes
+---@value no
+
+--- Configure ForwardAgent for matching hosts.
+---@property ForwardAgent
+---@value yes
+---@value no
+
+--- Configure Compression for matching hosts.
+---@property Compression
+---@value yes
+---@value no
+
+--- Configure BatchMode for matching hosts.
+---@property BatchMode
+---@value yes
+---@value no
+
+--- Configure TCPKeepAlive for matching hosts.
+---@property TCPKeepAlive
+---@value yes
+---@value no

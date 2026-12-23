@@ -1,0 +1,33 @@
+<*
+  Use `import std::crypto::entropy;` for entropy support. The module provides `make` and `fill`.
+*>
+module std::crypto::entropy;
+
+  <*
+    Failure indicating secure random unavailable. Match `SECURE_RANDOM_UNAVAILABLE` when handling an optional result from `std::crypto::entropy`.
+  *>
+  excuse SECURE_RANDOM_UNAVAILABLE;
+
+  <*
+    Create a new byte array and fill it with random bytes from a secure, high-entropy source.
+
+    @param [&inout] allocator : "The allocator to use when creating the byte array."
+    @param length : "The length of the resultant byte array."
+    @param timeout : "Set to `true` to disallow blocking when this function cannot fully fill the provided `buffer`."
+
+    @return? SECURE_RANDOM_UNAVAILABLE : "The delegated RNG wasn't available or failed to fully populate the output buffer."
+    @return? TIMEOUT : "When `timeout` is `true`, the secure RNG failed to populate the buffer in a reasonable time."
+    @return "The created and populated slice of random bytes."
+  *>
+  fn char[]? make(Allocator allocator, sz length, bool timeout = false);
+
+  <*
+    Returns cryptographically secure random bytes. Fails if it is unavailable.
+
+    @param [out] buffer : "The buffer to populate with random bytes."
+    @param timeout : "Set to `true` to disallow blocking when this function cannot fully fill the provided `buffer`."
+
+    @return? SECURE_RANDOM_UNAVAILABLE : "The delegated RNG wasn't available or failed to fully populate the output buffer."
+    @return? TIMEOUT : "When `timeout` is `true`, the secure RNG failed to populate the buffer in a reasonable time."
+  *>
+  fn void? fill(char[] buffer, bool timeout = false);

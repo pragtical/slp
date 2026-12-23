@@ -1,0 +1,7 @@
+import std/hash/wyhash;
+
+/// Use `sum64(key: []uint8, seed: uint64 := 0)`. Returns `uint64`.
+pub func sum64(key: []uint8, seed: uint64 := 0) -> uint64;
+
+/// Use `sum64_string(key: string, seed: uint64 := 0)`. Returns `uint64`.
+pub func sum64_string(key: string, seed: uint64 := 0) -> uint64;

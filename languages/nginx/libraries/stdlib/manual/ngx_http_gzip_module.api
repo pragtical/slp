@@ -1,0 +1,49 @@
+--- Enables or disables gzipping of responses.
+--- Valid contexts: `http, server, location, if in location`.
+---@directive gzip
+---@syntax gzip on | off;
+
+--- Sets the number and size of buffers used to compress a response. By default, the buffer size is equal to one memory page. This is either 4K or 8K, depending on a platform.
+--- Valid contexts: `http, server, location`.
+---@directive gzip_buffers
+---@syntax gzip_buffers number size;
+
+--- Sets a gzip compression level of a response. Acceptable values are in the range from 1 to 9.
+--- Valid contexts: `http, server, location`.
+---@directive gzip_comp_level
+---@syntax gzip_comp_level level;
+
+--- This directive appeared in version 0.6.23.
+--- Valid contexts: `http, server, location`.
+---@directive gzip_disable
+---@syntax gzip_disable regex ...;
+
+--- Sets the minimum HTTP version of a request required to compress a response.
+--- Valid contexts: `http, server, location`.
+---@directive gzip_http_version
+---@syntax gzip_http_version 1.0 | 1.1;
+
+--- Sets the minimum length of a response that will be gzipped. The length is determined only from the “Content-Length” response header field.
+--- Valid contexts: `http, server, location`.
+---@directive gzip_min_length
+---@syntax gzip_min_length length;
+
+--- Enables or disables gzipping of responses for proxied requests depending on the request and response. The fact that the request is proxied is determined by the presence of the “Via” request header field. The directive accepts multiple parameters:
+--- Valid contexts: `http, server, location`.
+---@directive gzip_proxied
+---@syntax gzip_proxied off | expired | no-cache | no-store | private | no_last_modified | no_etag | auth | any ...;
+
+--- Enables gzipping of responses for the specified MIME types in addition to “text/html”. The special value “*” matches any MIME type (0.8.29). Responses with the “text/html” type are always compressed.
+--- Valid contexts: `http, server, location`.
+---@directive gzip_types
+---@syntax gzip_types mime-type ...;
+
+--- Enables or disables inserting the “Vary: Accept-Encoding” response header field if the directives gzip, gzip_static, or gunzip are active.
+--- Valid contexts: `http, server, location`.
+---@directive gzip_vary
+---@syntax gzip_vary on | off;
+
+--- Enables or disables gzipping of responses.
+--- Valid contexts: `http, server, location, if in location`.
+---@directive ngx_http_gzip_module
+---@syntax gzip on | off;

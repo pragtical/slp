@@ -1,0 +1,145 @@
+<*
+  Use `import std::core::runtime;` for runtime support. The module provides `BenchmarkFn`, `TestFn`, `benchmark_collection_create` and `atexit`.
+*>
+module std::core::runtime;
+
+  <*
+    Alias for `fn void ()` in `std::core::runtime`.
+
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  alias BenchmarkFn;
+
+  <*
+    Alias for `fn void()` in `std::core::runtime`.
+  *>
+  alias TestFn;
+
+  <*
+    Failure indicating invalid choice. Match `INVALID_CHOICE` when handling an optional result from `std::core::runtime`.
+  *>
+  excuse INVALID_CHOICE;
+
+  <*
+    Failure indicating missing choice. Match `MISSING_CHOICE` when handling an optional result from `std::core::runtime`.
+  *>
+  excuse MISSING_CHOICE;
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  fn BenchmarkUnit[] benchmark_collection_create(Allocator allocator);
+
+  <*
+    Availability: `@feat(EMSCRIPTEN)`.
+  *>
+  fn CInt atexit(void* func);
+  <*
+    Verify collection create using the test runner for `core/runtime`. Failed expectations are reported through the test context. The allocator determines the lifetime of the returned storage.
+  *>
+  fn TestUnit[] test_collection_create(Allocator allocator);
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  fn bool default_benchmark_runner(String[] args);
+  <*
+    Default test runner for `core/runtime`. Usage: `runtime::default_test_runner(args)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/runtime_test.c3#L398)
+  *>
+  fn bool default_test_runner(String[] args);
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  fn bool run_benchmarks(String[] args, BenchmarkUnit[] benchmarks);
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  fn bool? get_yes_no(String[] args_at);
+  <*
+    Cmp test unit for `core/runtime`. Usage: `runtime::cmp_test_unit(a, b)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/runtime_test.c3#L66)
+  *>
+  fn int cmp_test_unit(TestUnit a, TestUnit b);
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  fn void bench_init_context();
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  fn void set_benchmark_func_iterations(String func, int value);
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  fn void set_benchmark_module_max_iterations(String module_name, int value);
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  fn void set_benchmark_module_warmup_iterations(String module_name, int value);
+
+  <*
+    Availability: `@feat(EMSCRIPTEN)`.
+  *>
+  fn void wasm_emscripten_initialize();
+
+  <*
+    Availability: `@feat(FREESTANDING_WASM)`.
+  *>
+  fn void wasm_initialize();
+  <*
+    Resolve a name against the enumerators of the supplied type. Handle unknown names separately.
+  *>
+  macro @enum_lookup($Type, $name, value);
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  macro void @end_benchmark();
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  macro void @kill_benchmark(String format, ...);
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  macro void @log_benchmark(msg, args...);
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  macro void @start_benchmark();
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  macro void set_benchmark_max_iterations(int value);
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  macro void set_benchmark_warmup_iterations(int value);
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  struct BenchContext;
+
+  <*
+    Availability: `@feat(BENCHMARKING)`.
+  *>
+  struct BenchmarkUnit;
+  <*
+    Represents test context in `core/runtime`. Refer to the type as `TestContext` in declarations that use this module.
+  *>
+  struct TestContext;
+  <*
+    Represents test unit in `core/runtime`. Pass to `std.core.runtime.cmp_test_unit()`.
+  *>
+  struct TestUnit;

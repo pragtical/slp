@@ -1,0 +1,45 @@
+# Ruby supports two forms of objectified methods. Class Method is used to represent methods that are associated with a particular object: these method objects are bound to that object. Bound method objects for an object can be created using Object#method.
+class UnboundMethod
+
+  # Alias for `==`. Two unbound method objects are equal if they refer to the same method definition.
+  def eql?: (untyped other) -> bool
+
+  # Returns a hash value corresponding to the method object.
+  def hash: () -> Integer
+
+  # Returns a clone of this method.
+  def clone: () -> UnboundMethod
+
+  # Returns an indication of the number of arguments accepted by a method. Returns a nonnegative integer for methods that take a fixed number of arguments. For Ruby methods that take a variable number of arguments, returns -n-1, where n is the number of required arguments. Keyword arguments will be considered as a single additional argument, that argument being mandatory if any keyword argument is mandatory. For methods written in C, returns -1 if the call takes a variable number of arguments.
+  def arity: () -> Integer
+
+  # Bind *umeth* to *obj*. If Klass was the class from which *umeth* was obtained, `obj.kind_of?(Klass)` must be true.
+  def bind: (untyped obj) -> Method
+
+  # Returns a human-readable description of the underlying method.
+  def inspect: () -> String
+
+  # Alias for `inspect`. Returns a human-readable description of the underlying method.
+  def to_s: () -> ::String
+
+  # Returns the name of the method.
+  def name: () -> Symbol
+
+  # Returns the class or module on which this method is defined. In other words,
+  def owner: () -> (Class | Module)
+
+  # Returns the parameter information of this method.
+  def parameters: () -> Method::param_types
+
+  # Returns the Ruby source filename and line number containing this method or nil if this method was not defined in Ruby (i.e. native).
+  def source_location: () -> [ String, Integer ]?
+
+  # Returns a Method of superclass which would be called when super is used or nil if there is no method on superclass.
+  def super_method: () -> UnboundMethod?
+
+  # Returns the original name of the method.
+  def original_name: () -> Symbol
+
+  # Bind *umeth* to *recv* and then invokes the method with the specified arguments. This is semantically equivalent to `umeth.bind(recv).call(args, ...)`.
+  def bind_call: (untyped recv, *untyped, **untyped) ?{ (?) -> untyped } -> untyped
+end

@@ -1,0 +1,85 @@
+require 'filestream'
+
+--- File stream record, used to store file handles.
+global filestream: type = @record{}
+
+--- Initialize a new `filestream` from a given C `FILE` pointer.
+--- `closef` is a callback to call when closing the file handle.
+function filestream._fromfp(fp: *FILE, closef: function(fp: *FILE): cint): filestream
+
+--- Returns a C `FILE` pointer for the filestream.
+--- In case the file is closed, returns `nilptr`.
+function filestream:_getfp(): *FILE
+
+--- Opens a file, in the mode specified in the string `mode`.
+--- In case of success, it returns an open file.
+--- Otherwise, returns a closed file handle, plus an error message and a system-dependent error code.
+---
+--- The mode string can be any of the following:
+function filestream.open(filename: string, mode: facultative(string)): (filestream, string, integer)
+
+--- Saves any written data to file.
+function filestream:flush(): (boolean, string, integer)
+
+--- Closes the file.
+function filestream:close(): (boolean, string, integer)
+
+--- Destroys a file stream freeing its memory.
+--- If the file still open, it's silently closed.
+function filestream:destroy(): void
+
+--- Effectively the same as `destroy`, called when a to-be-closed variable goes out of scope.
+function filestream:__close(): void
+
+--- Sets and gets the file position, measured from the beginning of the file,
+--- to the position given by `offset` plus a base specified by the string `whence`, as follows:
+---
+--- * `"set"`: base is position 0 (beginning of the file)
+--- * `"cur"`: base is current position
+--- * `"end"`: base is end of file
+function filestream:seek(whence: facultative(string), offset: facultative(integer)): (integer, string, integer)
+
+--- Sets the buffering mode for a file. There are three available modes:
+---
+--- * `"no"`: no buffering.
+--- * `"full"`: full buffering.
+--- * `"line"`: line buffering.
+function filestream:setvbuf(mode: string, size: facultative(integer)): (boolean, string, integer)
+
+--- Reads the file file, according to the given formats, which specify what to read.
+---
+--- The function returns a string with the characters read.
+--- Otherwise, if it cannot read data with the specified format, it
+--- returns an empty string plus an error message and a system-dependent error code.
+function filestream:read(fmt: overload(integer,string,niltype)): (string, string, integer)
+
+--- Writes values to the file.
+--- The arguments must be strings or convertible to string.
+function filestream:write(...: varargs): (boolean, string, integer)
+
+--- Writes formatted values to the file, according to the given format.
+function filestream:writef(fmt: string, ...: varargs): (boolean, string, integer)
+
+--- Like `filestream:writef` but also flushes the standard output.
+function filestream:printf(...: varargs): void
+
+--- Like `print`, but writes to a filestream.
+function filestream:print(...: varargs): void
+
+--- Returns an iterator function that, each time it is called, reads the file according to the given format.
+--- When no format is given, uses `"l"` as a default. As an example, the construction
+--- ```nelua
+--- for c in filestream:lines(1) do body end
+--- ```
+--- will iterate over all characters of the file, starting at the current position.
+function filestream:lines(fmt: overload(integer,string,niltype)): (auto, auto, string)
+
+--- Checks whether the file is open.
+function filestream:isopen(): boolean
+
+--- Convert the file handle to a string.
+--- Returns `"filed (closed)"` for invalid or closed files,
+--- and `"file (some address)"` for open files.
+---
+--- This metamethod is used by `tostring`.
+function filestream:__tostring(): string

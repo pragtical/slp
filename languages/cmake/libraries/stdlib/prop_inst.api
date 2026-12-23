@@ -1,0 +1,23 @@
+--- Species a list of shortcut names that should be created on the `Desktop` for this file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_inst/CPACK_DESKTOP_SHORTCUTS.html)
+---@property CPACK_DESKTOP_SHORTCUTS
+
+--- Request that this file not be overwritten on install or reinstall.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_inst/CPACK_NEVER_OVERWRITE.html)
+---@property CPACK_NEVER_OVERWRITE
+
+--- Request that this file not be removed on uninstall.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_inst/CPACK_PERMANENT.html)
+---@property CPACK_PERMANENT
+
+--- Species a list of shortcut names that should be created in the `Startup` folder for this file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_inst/CPACK_STARTUP_SHORTCUTS.html)
+---@property CPACK_STARTUP_SHORTCUTS
+
+--- Species a list of shortcut names that should be created in the `Start Menu` for this file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_inst/CPACK_START_MENU_SHORTCUTS.html)
+---@property CPACK_START_MENU_SHORTCUTS
+
+--- Specifies access permissions for files or directories installed by a WiX installer.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_inst/CPACK_WIX_ACL.html)
+---@property CPACK_WIX_ACL

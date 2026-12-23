@@ -1,0 +1,16 @@
+--- Executes an administrative command from within a program.
+--- - 'label': Sets the cart label to the current screen.
+--- - 'screen': Saves a screenshot.
+--- - 'rec': Sets the video recording start point.
+--- - 'video': Saves an animated GIF to the desktop.
+--- - 'audio_rec': Starts audio recording.
+--- - 'audio_end': Ends audio recording and saves to the desktop.
+--- - 'pause': Activates the pause menu, as if the player pressed the pause button.
+--- - 'reset': Resets the currently running cart, as if the player pressed the reset key sequence (Control-R or Command-R).
+--- - 'breadcrumb': After a cart uses load() with the breadcrumb parameter to load another cart, loads the original cart, as if the player selected the breadcrumb menu item.
+--- - 'shutdown': Exits the program if used in an exported binary.
+--- - 'set_filename': Set the filename of the next screenshot or gif.
+--- - 'set_title': set window title (useful for exported binaries)
+--- - 'folder': opens the folder where carts are. Nice if you want to open to a created file or what have you.
+---@function extcmd( cmd )
+---@syntax extcmd( cmd )

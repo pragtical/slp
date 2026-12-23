@@ -1,0 +1,15 @@
+--- Shift left by `N` bits and fill the low positions with zeros. Use a count below the operand width.
+---@function SHL(IN: ANY_BIT, N: ANY_INT)
+---@return ANY_BIT
+
+--- Shift right by `N` bits and fill the high positions with zeros. Use a count below the operand width.
+---@function SHR(IN: ANY_BIT, N: ANY_INT)
+---@return ANY_BIT
+
+--- Rotate toward higher bits. Bits shifted past the high end reappear at the low end.
+---@function ROL(IN: ANY_BIT, N: ANY_INT)
+---@return ANY_BIT
+
+--- Rotate toward lower bits. Bits shifted past bit zero reappear at the high end.
+---@function ROR(IN: ANY_BIT, N: ANY_INT)
+---@return ANY_BIT

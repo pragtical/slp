@@ -1,0 +1,19 @@
+--- Write a literal less-than sign in text or an attribute. For example,
+--- `a &lt; b` displays as `a < b` without starting an element.
+---@constant &lt;
+
+--- Write a greater-than sign. Use `]]&gt;` for a closing CDATA delimiter
+--- that must appear literally in ordinary character data.
+---@constant &gt;
+
+--- Write a literal ampersand. Separate query parameters in a URL attribute
+--- with `&amp;` so the next name is not read as an entity reference.
+---@constant &amp;
+
+--- Insert a double quote into a double-quoted attribute value. The
+--- surrounding quotes remain the attribute delimiters.
+---@constant &quot;
+
+--- Insert an apostrophe into a single-quoted attribute value. For example,
+--- `name='O&apos;Neil'` preserves the apostrophe in the parsed name.
+---@constant &apos;

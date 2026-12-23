@@ -1,0 +1,3 @@
+--- A stateless iterator of key-value pairs for all elements in a table.
+---@function next( tbl, [key] )
+---@syntax next( tbl, [key] )

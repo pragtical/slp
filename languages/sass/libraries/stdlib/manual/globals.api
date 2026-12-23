@@ -1,0 +1,508 @@
+--- Increases or decreases one or more channels of $color by fixed amounts.
+--- Deprecated in Dart Sass 1.80. Use `color.adjust()` instead.
+---@function adjust-color(...)
+---@return color
+
+--- Sets one or more channels of a color to new values.
+--- Deprecated in Dart Sass 1.80. Use `color.change()` instead.
+---@function change-color(...)
+---@return color
+
+--- Returns the complement of $color in $space.
+--- Deprecated in Dart Sass 1.80. Use `color.complement()` instead.
+---@function complement($color, $space: null)
+---@return color
+
+--- Returns a gray color with the same lightness as $color.
+--- Deprecated in Dart Sass 1.80. Use `color.grayscale()` instead.
+---@function grayscale($color)
+---@return color
+
+--- Returns an unquoted string that represents $color in the #AARRGGBB format expected by Internet Explorer’s -ms-filter property.
+--- Deprecated in Dart Sass 1.80. Use `color.ie-hex-str()` instead.
+---@function ie-hex-str($color)
+---@return unquoted string
+
+--- Returns the inverse or negative of $color in $space.
+--- Deprecated in Dart Sass 1.80. Use `color.invert()` instead.
+---@function invert($color, $weight: 100%, $space: null)
+---@return color
+
+--- Returns a color that’s a mixture of $color1 and $color2 using $method, which is the name of a color space, optionally followed by a hue interpolation method if it’s a polar color space (hsl, hwb, lch, or oklch).
+--- Deprecated in Dart Sass 1.80. Use `color.mix()` instead.
+---@function mix($color1, $color2, $weight: 50%, $method: null)
+---@return color
+
+--- Fluidly scales one or more properties of $color.
+--- Deprecated in Dart Sass 1.80. Use `color.scale()` instead.
+---@function scale-color(...)
+---@return color
+
+--- Increases or decreases $color’s HSL hue.
+--- Legacy color function. Prefer `color.adjust()` with an explicit color space.
+---@function adjust-hue($color, $degrees)
+---@return color
+
+--- Returns the alpha channel of $color as a number between 0 and 1.
+--- Deprecated in Dart Sass 1.80. Use `color.alpha()` instead.
+---@function alpha($color)
+---@return number
+
+--- Returns the alpha channel of $color as a number between 0 and 1.
+--- Deprecated in Dart Sass 1.80. Use `color.alpha()` instead.
+---@function opacity($color)
+---@return number
+
+--- Returns the HWB blackness of $color as a number between 0% and 100%.
+--- Deprecated in Dart Sass 1.80. Use `color.blackness()` instead.
+---@function blackness($color)
+---@return number
+
+--- Returns the blue channel of $color as a number between 0 and 255.
+--- Deprecated in Dart Sass 1.80. Use `color.blue()` instead.
+---@function blue($color)
+---@return number
+
+--- Makes $color darker.
+--- Legacy color function. Prefer `color.adjust()` with an explicit color space.
+---@function darken($color, $amount)
+---@return color
+
+--- Makes $color less saturated.
+--- Legacy color function. Prefer `color.adjust()` with an explicit color space.
+---@function desaturate($color, $amount)
+---@return color
+
+--- Returns the green channel of $color as a number between 0 and 255.
+--- Deprecated in Dart Sass 1.80. Use `color.green()` instead.
+---@function green($color)
+---@return number
+
+--- Returns the hue of $color as a number between 0deg and 360deg.
+--- Deprecated in Dart Sass 1.80. Use `color.hue()` instead.
+---@function hue($color)
+---@return number
+
+--- Makes $color lighter.
+--- Legacy color function. Prefer `color.adjust()` with an explicit color space.
+---@function lighten($color, $amount)
+---@return color
+
+--- Returns the HSL lightness of $color as a number between 0% and 100%.
+--- Deprecated in Dart Sass 1.80. Use `color.lightness()` instead.
+---@function lightness($color)
+---@return number
+
+--- Makes $color more opaque.
+--- Legacy color function. Prefer `color.adjust()` with an explicit color space.
+---@function opacify($color, $amount)
+---@return color
+
+--- Makes $color more opaque.
+--- Legacy color function. Prefer `color.adjust()` with an explicit color space.
+---@function fade-in($color, $amount)
+---@return color
+
+--- Returns the red channel of $color as a number between 0 and 255.
+--- Deprecated in Dart Sass 1.80. Use `color.red()` instead.
+---@function red($color)
+---@return number
+
+--- Makes $color more saturated.
+--- Legacy color function. Prefer `color.adjust()` with an explicit color space.
+---@function saturate($color, $amount)
+---@return color
+
+--- Returns the HSL saturation of $color as a number between 0% and 100%.
+--- Deprecated in Dart Sass 1.80. Use `color.saturation()` instead.
+---@function saturation($color)
+---@return number
+
+--- Makes $color more transparent.
+--- Legacy color function. Prefer `color.adjust()` with an explicit color space.
+---@function transparentize($color, $amount)
+---@return color
+
+--- Makes $color more transparent.
+--- Legacy color function. Prefer `color.adjust()` with an explicit color space.
+---@function fade-out($color, $amount)
+---@return color
+
+--- Returns a copy of $list with $val added to the end.
+--- Deprecated in Dart Sass 1.80. Use `list.append()` instead.
+---@function append($list, $val, $separator: auto)
+---@return list
+
+--- Returns the index of $value in $list.
+--- Deprecated in Dart Sass 1.80. Use `list.index()` instead.
+---@function index($list, $value)
+---@return number | null
+
+--- Returns whether $list has square brackets.
+--- Deprecated in Dart Sass 1.80. Use `list.is-bracketed()` instead.
+---@function is-bracketed($list)
+---@return boolean
+
+--- Returns a new list containing the elements of $list1 followed by the elements of $list2.
+--- Deprecated in Dart Sass 1.80. Use `list.join()` instead.
+---@function join($list1, $list2, $separator: auto, $bracketed: auto)
+---@return list
+
+--- Returns the length of $list.
+--- Deprecated in Dart Sass 1.80. Use `list.length()` instead.
+---@function length($list)
+---@return number
+
+--- Returns the name of the separator used by $list, either space, comma, or slash.
+--- Deprecated in Dart Sass 1.80. Use `list.separator()` instead.
+---@function list-separator($list)
+---@return unquoted string
+
+--- Returns the element of $list at index $n.
+--- Deprecated in Dart Sass 1.80. Use `list.nth()` instead.
+---@function nth($list, $n)
+
+--- Returns a copy of $list with the element at index $n replaced with $value.
+--- Deprecated in Dart Sass 1.80. Use `list.set-nth()` instead.
+---@function set-nth($list, $n, $value)
+---@return list
+
+--- Combines every list in $lists into a single list of sub-lists.
+--- Deprecated in Dart Sass 1.80. Use `list.zip()` instead.
+---@function zip($lists...)
+---@return list
+
+--- If $keys is empty, returns the value in $map associated with $key.
+--- Deprecated in Dart Sass 1.80. Use `map.get()` instead.
+---@function map-get($map, $key, $keys...)
+
+--- If $keys is empty, returns whether $map contains a value associated with $key.
+--- Deprecated in Dart Sass 1.80. Use `map.has-key()` instead.
+---@function map-has-key($map, $key, $keys...)
+---@return boolean
+
+--- Returns a comma-separated list of all the keys in $map.
+--- Deprecated in Dart Sass 1.80. Use `map.keys()` instead.
+---@function map-keys($map)
+---@return list
+
+--- In practice, the actual arguments to map.merge($map1, $keys..., $map2) are passed as map.merge($map1, $args...). They are described here as $map1, $keys..., $map2 for explanation purposes only.
+--- Deprecated in Dart Sass 1.80. Use `map.merge()` instead.
+---@function map-merge($map1, $map2)
+---@return map
+
+--- In practice, the actual arguments to map.merge($map1, $keys..., $map2) are passed as map.merge($map1, $args...). They are described here as $map1, $keys..., $map2 for explanation purposes only.
+--- Deprecated in Dart Sass 1.80. Use `map.merge()` instead.
+---@function map-merge($map1, $keys..., $map2)
+---@return map
+
+--- Returns a copy of $map without any values associated with $keys.
+--- Deprecated in Dart Sass 1.80. Use `map.remove()` instead.
+---@function map-remove($map, $keys...)
+---@return map
+
+--- Returns a comma-separated list of all the values in $map.
+--- Deprecated in Dart Sass 1.80. Use `map.values()` instead.
+---@function map-values($map)
+---@return list
+
+--- Rounds $number up to the next highest whole number.
+--- Deprecated in Dart Sass 1.80. Use `math.ceil()` instead.
+---@function ceil($number)
+---@return number
+
+--- Rounds $number down to the next lowest whole number.
+--- Deprecated in Dart Sass 1.80. Use `math.floor()` instead.
+---@function floor($number)
+---@return number
+
+--- Returns the highest of one or more numbers.
+--- Deprecated in Dart Sass 1.80. Use `math.max()` instead.
+---@function max($number...)
+---@return number
+
+--- Returns the lowest of one or more numbers.
+--- Deprecated in Dart Sass 1.80. Use `math.min()` instead.
+---@function min($number...)
+---@return number
+
+--- Rounds $number to the nearest whole number.
+--- Deprecated in Dart Sass 1.80. Use `math.round()` instead.
+---@function round($number)
+---@return number
+
+--- Returns the absolute value of $number. If $number is negative, this returns -$number, and if $number is positive, it returns $number as-is.
+--- Deprecated in Dart Sass 1.80. Use `math.abs()` instead.
+---@function abs($number)
+---@return number
+
+--- Returns whether $number1 and $number2 have compatible units.
+--- Deprecated in Dart Sass 1.80. Use `math.compatible()` instead.
+---@function comparable($number1, $number2)
+---@return boolean
+
+--- Returns whether $number has no units.
+--- Deprecated in Dart Sass 1.80. Use `math.is-unitless()` instead.
+---@function unitless($number)
+---@return boolean
+
+--- Returns a string representation of $number’s units.
+--- Deprecated in Dart Sass 1.80. Use `math.unit()` instead.
+---@function unit($number)
+---@return quoted string
+
+--- Converts a unitless $number (usually a decimal between 0 and 1) to a percentage.
+--- Deprecated in Dart Sass 1.80. Use `math.percentage()` instead.
+---@function percentage($number)
+---@return number
+
+--- If $limit is null, returns a random decimal number between 0 and 1.
+--- Deprecated in Dart Sass 1.80. Use `math.random()` instead.
+---@function random($limit: null)
+---@return number
+
+--- In older versions of LibSass and Ruby Sass, the call() function took a string representing a function’s name. This was changed to take a function value instead in preparation for a new module system where functions are no longer global and so a given name may not always refer to the same function.
+--- Deprecated in Dart Sass 1.80. Use `meta.call()` instead.
+---@function call($function, $args...)
+
+--- Returns whether the current mixin was passed a @content block.
+--- Deprecated in Dart Sass 1.80. Use `meta.content-exists()` instead.
+---@function content-exists()
+---@return boolean
+
+--- Returns whether the current Sass implementation supports $feature.
+--- Deprecated in Dart Sass 1.80. Use `meta.feature-exists()` instead.
+---@function feature-exists($feature)
+---@return boolean
+
+--- Returns whether a function named $name is defined, either as a built-in function or a user-defined function.
+--- Deprecated in Dart Sass 1.80. Use `meta.function-exists()` instead.
+---@function function-exists($name)
+---@return boolean
+
+--- Returns the function value named $name.
+--- Deprecated in Dart Sass 1.80. Use `meta.get-function()` instead.
+---@function get-function($name, $css: false, $module: null)
+---@return function
+
+--- Returns whether a global variable named $name (without the $) exists.
+--- Deprecated in Dart Sass 1.80. Use `meta.global-variable-exists()` instead.
+---@function global-variable-exists($name, $module: null)
+---@return boolean
+
+--- Returns a string representation of $value.
+--- Deprecated in Dart Sass 1.80. Use `meta.inspect()` instead.
+---@function inspect($value)
+---@return unquoted string
+
+--- Returns the keywords passed to a mixin or function that takes arbitrary arguments. The $args argument must be an argument list.
+--- Deprecated in Dart Sass 1.80. Use `meta.keywords()` instead.
+---@function keywords($args)
+---@return map
+
+--- Returns whether a mixin named $name is defined.
+--- Deprecated in Dart Sass 1.80. Use `meta.mixin-exists()` instead.
+---@function mixin-exists($name, $module: null)
+---@return boolean
+
+--- Returns the type of $value.
+--- Deprecated in Dart Sass 1.80. Use `meta.type-of()` instead.
+---@function type-of($value)
+---@return unquoted string
+
+--- Returns whether a variable named $name (without the $) exists in the current scope.
+--- Deprecated in Dart Sass 1.80. Use `meta.variable-exists()` instead.
+---@function variable-exists($name)
+---@return boolean
+
+--- Returns whether the selector $super matches all the elements that the selector $sub matches.
+--- Deprecated in Dart Sass 1.80. Use `selector.is-superselector()` instead.
+---@function is-superselector($super, $sub)
+---@return boolean
+
+--- Combines $selectors without descendant combinators—that is, without whitespace between them.
+--- Deprecated in Dart Sass 1.80. Use `selector.append()` instead.
+---@function selector-append($selectors...)
+---@return selector
+
+--- Extends $selector as with the @extend rule.
+--- Deprecated in Dart Sass 1.80. Use `selector.extend()` instead.
+---@function selector-extend($selector, $extendee, $extender)
+---@return selector
+
+--- Combines $selectors as though they were nested within one another in the stylesheet.
+--- Deprecated in Dart Sass 1.80. Use `selector.nest()` instead.
+---@function selector-nest($selectors...)
+---@return selector
+
+--- Returns $selector in the selector value format.
+--- Deprecated in Dart Sass 1.80. Use `selector.parse()` instead.
+---@function selector-parse($selector)
+---@return selector
+
+--- Returns a copy of $selector with all instances of $original replaced by $replacement.
+--- Deprecated in Dart Sass 1.80. Use `selector.replace()` instead.
+---@function selector-replace($selector, $original, $replacement)
+---@return selector
+
+--- Returns a selector that matches only elements matched by both $selector1 and $selector2.
+--- Deprecated in Dart Sass 1.80. Use `selector.unify()` instead.
+---@function selector-unify($selector1, $selector2)
+---@return selector | null
+
+--- Returns a list of simple selectors in $selector.
+--- Deprecated in Dart Sass 1.80. Use `selector.simple-selectors()` instead.
+---@function simple-selectors($selector)
+---@return list
+
+--- Returns $string as a quoted string.
+--- Deprecated in Dart Sass 1.80. Use `string.quote()` instead.
+---@function quote($string)
+---@return string
+
+--- Returns the first index of $substring in $string, or null if $string doesn’t contain $substring.
+--- Deprecated in Dart Sass 1.80. Use `string.index()` instead.
+---@function str-index($string, $substring)
+---@return number
+
+--- Returns a copy of $string with $insert inserted at $index.
+--- Deprecated in Dart Sass 1.80. Use `string.insert()` instead.
+---@function str-insert($string, $insert, $index)
+---@return string
+
+--- Returns the number of characters in $string.
+--- Deprecated in Dart Sass 1.80. Use `string.length()` instead.
+---@function str-length($string)
+---@return number
+
+--- Returns the slice of $string starting at index $start-at and ending at index $end-at (both inclusive).
+--- Deprecated in Dart Sass 1.80. Use `string.slice()` instead.
+---@function str-slice($string, $start-at, $end-at: -1)
+---@return string
+
+--- Returns a copy of $string with the ASCII letters converted to upper case.
+--- Deprecated in Dart Sass 1.80. Use `string.to-upper-case()` instead.
+---@function to-upper-case($string)
+---@return string
+
+--- Returns a copy of $string with the ASCII letters converted to lower case.
+--- Deprecated in Dart Sass 1.80. Use `string.to-lower-case()` instead.
+---@function to-lower-case($string)
+---@return string
+
+--- Returns a randomly-generated unquoted string that’s guaranteed to be a valid CSS identifier and to be unique within the current Sass compilation.
+--- Deprecated in Dart Sass 1.80. Use `string.unique-id()` instead.
+---@function unique-id()
+---@return string
+
+--- Returns $string as an unquoted string. This can produce strings that aren’t valid CSS, so use with caution.
+--- Deprecated in Dart Sass 1.80. Use `string.unquote()` instead.
+---@function unquote($string)
+---@return string
+
+--- Create a color with three channels in the specified color space. Pass an optional alpha after a slash.
+---@function color($space $channel1 $channel2 $channel3)
+---@return color
+
+--- Create a color with three channels in the specified color space. Pass an optional alpha after a slash.
+---@function color($space $channel1 $channel2 $channel3 / $alpha)
+---@return color
+
+--- Create a color from hue, saturation and lightness. Use a slash for alpha in the space-separated form.
+---@function hsl($hue $saturation $lightness)
+---@return color
+
+--- Create a color from hue, saturation and lightness. Use a slash for alpha in the space-separated form.
+---@function hsl($hue $saturation $lightness / $alpha)
+---@return color
+
+--- Create a color from hue, saturation and lightness. Use a slash for alpha in the space-separated form.
+---@function hsl($hue, $saturation, $lightness, $alpha: 1)
+---@return color
+
+--- Create a color from hue, saturation and lightness. Use a slash for alpha in the space-separated form.
+---@function hsla($hue $saturation $lightness)
+---@return color
+
+--- Create a color from hue, saturation and lightness. Use a slash for alpha in the space-separated form.
+---@function hsla($hue $saturation $lightness / $alpha)
+---@return color
+
+--- Create a color from hue, saturation and lightness. Use a slash for alpha in the space-separated form.
+---@function hsla($hue, $saturation, $lightness, $alpha: 1)
+---@return color
+
+--- Combine hue, whiteness and blackness. Use percentages for the last two channels.
+---@function hwb($hue $whiteness $blackness)
+---@return color
+
+--- Combine hue, whiteness and blackness. Use percentages for the last two channels.
+---@function hwb($hue $whiteness $blackness / $alpha)
+---@return color
+
+--- Create a Lab color from lightness and the green–red and blue–yellow axes.
+---@function lab($lightness $a $b)
+---@return color
+
+--- Create a Lab color from lightness and the green–red and blue–yellow axes.
+---@function lab($lightness $a $b / $alpha)
+---@return color
+
+--- Create a color from lightness, chroma and hue in the LCH color space.
+---@function lch($lightness $chroma $hue)
+---@return color
+
+--- Create a color from lightness, chroma and hue in the LCH color space.
+---@function lch($lightness $chroma $hue / $alpha)
+---@return color
+
+--- Create an Oklab color. Adjust lightness while keeping the two color axes fixed.
+---@function oklab($lightness $a $b)
+---@return color
+
+--- Create an Oklab color. Adjust lightness while keeping the two color axes fixed.
+---@function oklab($lightness $a $b / $alpha)
+---@return color
+
+--- Create an Oklch color. Keep lightness and chroma fixed to vary only the hue.
+---@function oklch($lightness $chroma $hue)
+---@return color
+
+--- Create an Oklch color. Keep lightness and chroma fixed to vary only the hue.
+---@function oklch($lightness $chroma $hue / $alpha)
+---@return color
+
+--- Create a color from red, green and blue channels. Use `rgb(255 0 0 / 50%)` for translucent red.
+---@function rgb($red $green $blue)
+---@return color
+
+--- Create a color from red, green and blue channels. Use `rgb(255 0 0 / 50%)` for translucent red.
+---@function rgb($red $green $blue / $alpha)
+---@return color
+
+--- Create a color from red, green and blue channels. Use `rgb(255 0 0 / 50%)` for translucent red.
+---@function rgb($red, $green, $blue, $alpha: 1)
+---@return color
+
+--- Create a color from red, green and blue channels. Use `rgb(255 0 0 / 50%)` for translucent red.
+---@function rgb($color, $alpha)
+---@return color
+
+--- Create a color from red, green and blue channels. Use `rgb(255 0 0 / 50%)` for translucent red.
+---@function rgba($red $green $blue)
+---@return color
+
+--- Create a color from red, green and blue channels. Use `rgb(255 0 0 / 50%)` for translucent red.
+---@function rgba($red $green $blue / $alpha)
+---@return color
+
+--- Create a color from red, green and blue channels. Use `rgb(255 0 0 / 50%)` for translucent red.
+---@function rgba($red, $green, $blue, $alpha: 1)
+---@return color
+
+--- Create a color from red, green and blue channels. Use `rgb(255 0 0 / 50%)` for translucent red.
+---@function rgba($color, $alpha)
+---@return color
+
+--- Returns $if-true if $condition is truthy, and $if-false otherwise.
+---@function if($condition, $if-true, $if-false)

@@ -1,0 +1,28 @@
+import std/flag;
+
+/// Use `UnknownFlagError` from `std/flag`.
+pub struct UnknownFlagError {
+
+  /// Convert the value to `string`.
+  pub func to_string(&self) -> string;
+
+}
+
+/// Use `ArgsCountError` from `std/flag`.
+pub struct ArgsCountError {
+
+  /// Convert the value to `string`.
+  pub func to_string(&self) -> string;
+
+}
+
+/// Use `GenericError` from `std/flag`.
+pub struct GenericError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `flag.error(msg: string, args: ...traits.Stringable)`. Returns `Throwable`.
+pub func error(msg: string, args: ...traits.Stringable) -> Throwable;

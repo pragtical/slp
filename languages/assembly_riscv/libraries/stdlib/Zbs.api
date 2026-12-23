@@ -1,0 +1,47 @@
+--- Returns xs1 with a single bit cleared at the index specified in xs2. The index is read from the lower log2(XLEN) bits of xs2.
+---@instruction bclr
+---@syntax bclr xd, xs1, xs2
+---@provider RISC-V · Zbs
+---@example bclr a0, a1, a2
+
+--- Returns xs1 with a single bit cleared at the index specified in shamt. The index is read from the lower log2(XLEN) bits of shamt. For RV32, the encodings corresponding to shamt[5]=1 are reserved.
+---@instruction bclri
+---@syntax bclri xd, xs1, shamt
+---@provider RISC-V · Zbs
+---@example bclri a0, a1, 2
+
+--- Returns a single bit extracted from xs1 at the index specified in xs2. The index is read from the lower log2(XLEN) bits of xs2.
+---@instruction bext
+---@syntax bext xd, xs1, xs2
+---@provider RISC-V · Zbs
+---@example bext a0, a1, a2
+
+--- Returns a single bit extracted from xs1 at the index specified in xs2. The index is read from the lower log2(XLEN) bits of shamt. For RV32, the encodings corresponding to shamt[5]=1 are reserved.
+---@instruction bexti
+---@syntax bexti xd, xs1, shamt
+---@provider RISC-V · Zbs
+---@example bexti a0, a1, 2
+
+--- Returns xs1 with a single bit inverted at the index specified in xs2. The index is read from the lower log2(XLEN) bits of xs2.
+---@instruction binv
+---@syntax binv xd, xs1, xs2
+---@provider RISC-V · Zbs
+---@example binv a0, a1, a2
+
+--- Returns xs1 with a single bit inverted at the index specified in shamt. The index is read from the lower log2(XLEN) bits of shamt. For RV32, the encodings corresponding to shamt[5]=1 are reserved.
+---@instruction binvi
+---@syntax binvi xd, xs1, shamt
+---@provider RISC-V · Zbs
+---@example binvi a0, a1, 2
+
+--- Returns xs1 with a single bit set at the index specified in xs2. The index is read from the lower log2(XLEN) bits of xs2.
+---@instruction bset
+---@syntax bset xd, xs1, xs2
+---@provider RISC-V · Zbs
+---@example bset a0, a1, a2
+
+--- Returns xs1 with a single bit set at the index specified in shamt. The index is read from the lower log2(XLEN) bits of shamt. For RV32, the encodings corresponding to shamt[5]=1 are reserved.
+---@instruction bseti
+---@syntax bseti xd, xs1, shamt
+---@provider RISC-V · Zbs
+---@example bseti a0, a1, 2

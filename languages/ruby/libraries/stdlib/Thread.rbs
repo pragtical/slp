@@ -1,0 +1,141 @@
+# Threads are the Ruby implementation for a concurrent programming model.
+class Thread < Object
+
+  # Returns the currently executing thread.
+  def self.current: () -> Thread
+
+  # Returns the main thread.
+  def self.main: () -> Thread
+
+  # Returns `true` if `thr` is running or sleeping.
+  def alive?: () -> bool
+
+  # Terminates `thr` and schedules another thread to be run, returning the terminated Thread. If this is the main thread, or the last thread, exits the process.
+  def kill: () -> Thread?
+
+  # Returns the status of the thread-local ``abort on exception'' condition for this `thr`.
+  def abort_on_exception: () -> bool
+
+  # Adds *proc* as a handler for tracing.
+  def add_trace_func: (untyped proc) -> untyped
+
+  # Returns the current backtrace of the target thread.
+  def backtrace: (*untyped args) -> ::Array[untyped]
+
+  # Returns the execution stack for the target thread---an array containing backtrace location objects.
+  def backtrace_locations: (*untyped args) -> ::Array[untyped]?
+
+  # Terminates `thr` and schedules another thread to be run, returning the terminated Thread. If this is the main thread, or the last thread, exits the process.
+  def exit: () -> Thread?
+
+  # Returns a fiber-local for the given key. If the key can't be found, there are several options: With no other arguments, it will raise a KeyError exception; if *default* is given, then that will be returned; if the optional code block is specified, then that will be run and its result returned. See Thread#[] and Hash#fetch.
+  def fetch: (*untyped sym) -> untyped
+
+  # Returns the ThreadGroup which contains the given thread.
+  def group: () -> ThreadGroup?
+
+  # Creates a new thread executing the given block.
+  def initialize: (*untyped) { (?) -> void } -> void
+
+  # The calling thread will suspend execution and run this `thr`.
+  def join: (*untyped limit) -> Thread
+
+  # Returns `true` if the given string (or symbol) exists as a fiber-local variable.
+  def key?: (Symbol sym) -> bool
+
+  # Returns an array of the names of the fiber-local variables (as Symbols).
+  def keys: () -> ::Array[Symbol]
+
+  # show the name of the thread.
+  def name: () -> String
+
+  # Return the native thread ID which is used by the Ruby thread.
+  def native_thread_id: () -> Integer
+
+  # Returns whether or not the asynchronous queue is empty for the target thread.
+  def pending_interrupt?: (*untyped args) -> bool
+
+  # Returns the priority of *thr*. Default is inherited from the current thread which creating the new thread, or zero for the initial main thread; higher-priority thread will run more frequently than lower-priority threads (but lower-priority threads can also run).
+  def priority: () -> Integer
+
+  # Returns the status of the thread-local ``report on exception'' condition for this `thr`.
+  def report_on_exception: () -> bool
+
+  # Wakes up `thr`, making it eligible for scheduling.
+  def run: () -> Thread
+
+  # Returns the safe level.
+  def safe_level: () -> Integer
+
+  # Returns the status of `thr`.
+  def status: () -> (String | bool)?
+
+  # Returns `true` if `thr` is dead or sleeping.
+  def stop?: () -> bool
+
+  # Terminates `thr` and schedules another thread to be run, returning the terminated Thread. If this is the main thread, or the last thread, exits the process.
+  def terminate: () -> Thread?
+
+  # Returns `true` if the given string (or symbol) exists as a thread-local variable.
+  def thread_variable?: (interned key) -> bool
+
+  # Returns the value of a thread local variable that has been set. Note that these are different than fiber local values. For fiber local values, please see Thread#[] and Thread#[]=.
+  def thread_variable_get: (untyped key) -> untyped
+
+  # Sets a thread local with `key` to `value`. Note that these are local to threads, and not to fibers. Please see Thread#thread_variable_get and Thread#[] for more information.
+  def thread_variable_set: (untyped key, untyped value) -> untyped
+
+  # Returns an array of the names of the thread-local variables (as Symbols).
+  def thread_variables: () -> ::Array[Symbol]
+
+  # Waits for `thr` to complete, using #join, and returns its value or raises the exception which terminated the thread.
+  def value: () -> untyped
+
+  # Marks a given thread as eligible for scheduling, however it may still remain blocked on I/O.
+  def wakeup: () -> Thread
+
+  # Returns the status of the global ``abort on exception'' condition.
+  def self.abort_on_exception: () -> untyped
+
+  # Yields each frame of the current execution stack as a backtrace location object.
+  def self.each_caller_location: () { (Backtrace::Location) -> void } -> nil
+
+  # Wraps the block in a single, VM-global [Mutex\#synchronize](https://ruby-doc.org/core-2.6.3/Mutex.html#method-i-synchronize) , returning the value of the block. A thread executing inside the exclusive section will only block other threads which also use the [::exclusive](Thread.downloaded.ruby_doc#method-c-exclusive) mechanism.
+  def self.exclusive: () { () -> untyped } -> untyped
+
+  # Terminates the currently running thread and schedules another thread to be run.
+  def self.exit: () -> untyped
+
+  # Basically the same as ::new. However, if class Thread is subclassed, then calling `start` in that subclass will not invoke the subclass's `initialize` method.
+  def self.fork: (*untyped args) -> untyped
+
+  # Changes asynchronous interrupt timing.
+  def self.handle_interrupt: (untyped hash) -> untyped
+
+  # Raises an exception from the given thread. The caller does not have to be `thr`. See Kernel#raise for more information.
+  def raise: (?String message) -> nil
+
+  # Raises an exception from the given thread. The caller does not have to be `thr`. See Kernel#raise for more information.
+  def raise: (_Exception, ?_ToS message, ?Array[Thread::Backtrace::Location] | Array[String] | nil backtrace) -> nil
+
+  # Causes the given `thread` to exit, see also Thread::exit.
+  def self.kill: (Thread thread) -> untyped
+
+  # Returns an array of Thread objects for all threads that are either runnable or stopped.
+  def self.list: () -> untyped
+
+  # Give the thread scheduler a hint to pass execution to another thread. A running thread may or may not switch, it depends on OS and processor.
+  def self.pass: () -> untyped
+
+  # Returns whether or not the asynchronous queue is empty.
+  def self.pending_interrupt?: (*untyped args) -> bool
+
+  # Returns the status of the global ``report on exception'' condition.
+  def self.report_on_exception: () -> untyped
+
+  # Basically the same as ::new. However, if class Thread is subclassed, then calling `start` in that subclass will not invoke the subclass's `initialize` method.
+  def self.start: (*untyped args) { (?) -> void } -> Thread
+
+  # Stops execution of the current thread, putting it into a ``sleep'' state, and schedules execution of another thread.
+  def self.stop: () -> untyped
+end

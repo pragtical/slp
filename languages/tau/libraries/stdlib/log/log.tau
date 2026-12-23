@@ -1,0 +1,22 @@
+# Import `log` and use `log.` to access its exports.
+log = import("log")
+
+# New returns a logger writing to w, which is anything with a Write, with
+# prefix written before the date of every line.
+New = fn(w, prefix) {}
+
+# SetOutput sends the lines of the module somewhere else, any file or object
+# with a Write.
+SetOutput = fn(w) {}
+
+# SetPrefix puts s in front of every line, before the date.
+SetPrefix = fn(s) {}
+
+# SetStamp turns the date in front of every line on or off.
+SetStamp = fn(on) {}
+
+# Use `log.Print(msg)` after importing `log`.
+Print = fn(msg) {}
+
+# Use `log.Fatal(msg)` after importing `log`.
+Fatal = fn(msg) {}

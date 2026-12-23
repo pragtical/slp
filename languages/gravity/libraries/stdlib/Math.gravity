@@ -1,0 +1,141 @@
+/// Numeric helpers registered by the runtime Math module. Trigonometric functions use radians.
+class Math {
+  /// Return the distance from zero for an integer or floating-point number.
+  static func abs(x) {}
+
+  /// Inverse cosine for inputs between −1 and 1.
+  /// @return Float
+  static func acos(x) {}
+
+  /// Inverse sine for inputs between −1 and 1.
+  /// @return Float
+  static func asin(x) {}
+
+  /// Return the angle with tangent `x`.
+  /// @return Float
+  static func atan(x) {}
+
+  /// Use both coordinates to determine the angle, including its quadrant.
+  /// @return Float
+  static func atan2(y, x) {}
+
+  /// Return the real cube root of a number.
+  /// @return Float
+  static func cbrt(x) {}
+
+  /// Take the nth root. For example, `Math.xrt(4, 16)` yields 2.
+  /// @return Float
+  static func xrt(n, x) {}
+
+  /// Round up to the nearest integral value.
+  /// @return Float
+  static func ceil(x) {}
+
+  /// Cosine of an angle. For example, `Math.cos(Math.PI)` yields −1.
+  /// @return Float
+  static func cos(x) {}
+
+  /// Raise Euler's number to the given power.
+  /// @return Float
+  static func exp(x) {}
+
+  /// Round toward negative infinity.
+  /// @return Float
+  static func floor(x) {}
+
+  /// Greatest common factor of integer arguments. Additional integer arguments are accepted.
+  /// @return Int
+  static func gcf(a, b) {}
+
+  /// Least common multiple of the supplied integers.
+  /// @return Int
+  static func lcm(a, b) {}
+
+  /// Interpolate between two numbers. A factor of 0 selects the first endpoint.
+  /// @return Float
+  static func lerp(a, b, t) {}
+
+  /// Natural logarithm. Supply a positive argument.
+  /// @return Float
+  static func log(x) {}
+
+  /// Base-ten logarithm of a positive number.
+  /// @return Float
+  static func log10(x) {}
+
+  /// Compute a logarithm with explicit base. For example, `Math.logx(2, 8)` yields 3.
+  /// @return Float
+  static func logx(base, x) {}
+
+  /// Return the greatest supplied value.
+  static func max(a, b) {}
+
+  /// Return the smallest supplied value.
+  static func min(a, b) {}
+
+  /// Raise the base to the given exponent.
+  /// @return Float
+  static func pow(base, exponent) {}
+
+  /// Generate a random fractional value between zero and one.
+  /// @return Float
+  static func random() {}
+
+  /// Generate a value between zero and the upper bound, preserving the bound's numeric kind.
+  static func random(limit) {}
+
+  /// Generate a value between two limits. Both limits must have the same numeric kind.
+  static func random(low, high) {}
+
+  /// Round to the nearest whole value.
+  /// @return Float
+  static func round(x) {}
+
+  /// Round a value to the requested number of decimal places.
+  /// @return Float
+  static func round(x, digits) {}
+
+  /// Sine of an angle. Convert degrees with `.radians` first.
+  /// @return Float
+  static func sin(x) {}
+
+  /// Square root of a nonnegative value.
+  /// @return Float
+  static func sqrt(x) {}
+
+  /// Tangent of an angle. Avoid angles where the cosine is zero.
+  /// @return Float
+  static func tan(x) {}
+
+  /// Ratio of circumference to diameter. Multiply by two for a full revolution.
+  /// @return Float
+  static var PI;
+
+  /// Base of the natural logarithm.
+  /// @return Float
+  static var E;
+
+  /// Natural logarithm of two.
+  /// @return Float
+  static var LN2;
+
+  /// Natural logarithm of ten.
+  /// @return Float
+  static var LN10;
+
+  /// Logarithm of Euler's number in base two.
+  /// @return Float
+  static var LOG2E;
+
+  /// Logarithm of Euler's number in base ten.
+  /// @return Float
+  static var LOG10E;
+
+  /// Length of a unit square's diagonal.
+  /// @return Float
+  static var SQRT2;
+
+  /// Square root of one half.
+  /// @return Float
+  static var SQRT1_2;
+}

@@ -1,0 +1,23 @@
+--- Loads a double precision floating-point value from memory into register fd. It computes an effective address by adding the zero-extended offset, scaled by 8, to the base address in register xs1. It expands to `fld` `fd, offset(xs1)`.
+---@instruction c.fld
+---@syntax c.fld fd, imm(xs1)
+---@provider RISC-V · Zcd
+---@example c.fld fa0, 0(a1)
+
+--- Loads a double-precision floating-point value from memory into floating-point register fd. It computes its effective address by adding the zero-extended offset, scaled by 8, to the stack pointer, x2. It expands to `fld` `fd, offset(x2)`.
+---@instruction c.fldsp
+---@syntax c.fldsp fd, imm(sp)
+---@provider RISC-V · Zcd
+---@example c.fldsp fa0, 0(sp)
+
+--- Stores a double precision floating-point value in register fs2 to memory. It computes an effective address by adding the zero-extended offset, scaled by 8, to the base address in register xs1. It expands to `fsd` `fs2, offset(xs1)`.
+---@instruction c.fsd
+---@syntax c.fsd fs2, imm(xs1)
+---@provider RISC-V · Zcd
+---@example c.fsd fa2, 0(a1)
+
+--- Stores a double-precision floating-point value in floating-point register fs2 to memory. It computes an effective address by adding the zero-extended offset, scaled by 8, to the stack pointer, x2. It expands to `fsd` `fs2, offset(x2)`.
+---@instruction c.fsdsp
+---@syntax c.fsdsp fs2, imm(sp)
+---@provider RISC-V · Zcd
+---@example c.fsdsp fa2, 0(sp)

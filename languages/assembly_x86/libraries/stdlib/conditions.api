@@ -1,0 +1,913 @@
+--- Copy the source into the destination. Condition: above.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmova
+---@syntax cmova r32, r/m32
+---@provider NASM · P6
+---@example cmova eax, ecx
+
+--- Copy the source into the destination. Condition: above or equal.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovae
+---@syntax cmovae r32, r/m32
+---@provider NASM · P6
+---@example cmovae eax, ecx
+
+--- Copy the source into the destination. Condition: below.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovb
+---@syntax cmovb r32, r/m32
+---@provider NASM · P6
+---@example cmovb eax, ecx
+
+--- Copy the source into the destination. Condition: below or equal.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovbe
+---@syntax cmovbe r32, r/m32
+---@provider NASM · P6
+---@example cmovbe eax, ecx
+
+--- Copy the source into the destination. Condition: carry.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovc
+---@syntax cmovc r32, r/m32
+---@provider NASM · P6
+---@example cmovc eax, ecx
+
+--- Copy the source into the destination. Condition: equal.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmove
+---@syntax cmove r32, r/m32
+---@provider NASM · P6
+---@example cmove eax, ecx
+
+--- Copy the source into the destination. Condition: greater.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovg
+---@syntax cmovg r32, r/m32
+---@provider NASM · P6
+---@example cmovg eax, ecx
+
+--- Copy the source into the destination. Condition: greater or equal.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovge
+---@syntax cmovge r32, r/m32
+---@provider NASM · P6
+---@example cmovge eax, ecx
+
+--- Copy the source into the destination. Condition: less.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovl
+---@syntax cmovl r32, r/m32
+---@provider NASM · P6
+---@example cmovl eax, ecx
+
+--- Copy the source into the destination. Condition: less or equal.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovle
+---@syntax cmovle r32, r/m32
+---@provider NASM · P6
+---@example cmovle eax, ecx
+
+--- Copy the source into the destination. Condition: not above.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovna
+---@syntax cmovna r32, r/m32
+---@provider NASM · P6
+---@example cmovna eax, ecx
+
+--- Copy the source into the destination. Condition: not above or equal.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovnae
+---@syntax cmovnae r32, r/m32
+---@provider NASM · P6
+---@example cmovnae eax, ecx
+
+--- Copy the source into the destination. Condition: not below.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovnb
+---@syntax cmovnb r32, r/m32
+---@provider NASM · P6
+---@example cmovnb eax, ecx
+
+--- Copy the source into the destination. Condition: not below or equal.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovnbe
+---@syntax cmovnbe r32, r/m32
+---@provider NASM · P6
+---@example cmovnbe eax, ecx
+
+--- Copy the source into the destination. Condition: no carry.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovnc
+---@syntax cmovnc r32, r/m32
+---@provider NASM · P6
+---@example cmovnc eax, ecx
+
+--- Copy the source into the destination. Condition: not equal.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovne
+---@syntax cmovne r32, r/m32
+---@provider NASM · P6
+---@example cmovne eax, ecx
+
+--- Copy the source into the destination. Condition: not greater.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovng
+---@syntax cmovng r32, r/m32
+---@provider NASM · P6
+---@example cmovng eax, ecx
+
+--- Copy the source into the destination. Condition: not greater or equal.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovnge
+---@syntax cmovnge r32, r/m32
+---@provider NASM · P6
+---@example cmovnge eax, ecx
+
+--- Copy the source into the destination. Condition: not less.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovnl
+---@syntax cmovnl r32, r/m32
+---@provider NASM · P6
+---@example cmovnl eax, ecx
+
+--- Copy the source into the destination. Condition: not less or equal.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovnle
+---@syntax cmovnle r32, r/m32
+---@provider NASM · P6
+---@example cmovnle eax, ecx
+
+--- Copy the source into the destination. Condition: no overflow.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovno
+---@syntax cmovno r32, r/m32
+---@provider NASM · P6
+---@example cmovno eax, ecx
+
+--- Copy the source into the destination. Condition: odd parity.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovnp
+---@syntax cmovnp r32, r/m32
+---@provider NASM · P6
+---@example cmovnp eax, ecx
+
+--- Copy the source into the destination. Condition: nonnegative.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovns
+---@syntax cmovns r32, r/m32
+---@provider NASM · P6
+---@example cmovns eax, ecx
+
+--- Copy the source into the destination. Condition: nonzero.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovnz
+---@syntax cmovnz r32, r/m32
+---@provider NASM · P6
+---@example cmovnz eax, ecx
+
+--- Copy the source into the destination. Condition: overflow.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovo
+---@syntax cmovo r32, r/m32
+---@provider NASM · P6
+---@example cmovo eax, ecx
+
+--- Copy the source into the destination. Condition: even parity.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovp
+---@syntax cmovp r32, r/m32
+---@provider NASM · P6
+---@example cmovp eax, ecx
+
+--- Copy the source into the destination. Condition: even parity.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovpe
+---@syntax cmovpe r32, r/m32
+---@provider NASM · P6
+---@example cmovpe eax, ecx
+
+--- Copy the source into the destination. Condition: odd parity.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovpo
+---@syntax cmovpo r32, r/m32
+---@provider NASM · P6
+---@example cmovpo eax, ecx
+
+--- Copy the source into the destination. Condition: negative.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovs
+---@syntax cmovs r32, r/m32
+---@provider NASM · P6
+---@example cmovs eax, ecx
+
+--- Copy the source into the destination. Condition: zero.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · P6`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cmovz
+---@syntax cmovz r32, r/m32
+---@provider NASM · P6
+---@example cmovz eax, ecx
+
+--- Jump to the target. Condition: above.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction ja
+---@syntax ja near label
+---@provider NASM · LONG + X86_64
+---@example ja target
+
+--- Jump to the target. Condition: above or equal.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jae
+---@syntax jae near label
+---@provider NASM · LONG + X86_64
+---@example jae target
+
+--- Jump to the target. Condition: below.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jb
+---@syntax jb near label
+---@provider NASM · LONG + X86_64
+---@example jb target
+
+--- Jump to the target. Condition: below or equal.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jbe
+---@syntax jbe near label
+---@provider NASM · LONG + X86_64
+---@example jbe target
+
+--- Jump to the target. Condition: carry.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jc
+---@syntax jc near label
+---@provider NASM · LONG + X86_64
+---@example jc target
+
+--- Jump if CX is zero without changing flags.
+---
+--- Other operand forms
+---
+--- - `imm16, cx · 8086 + NOLONG`
+--- - `imm16, ecx · 386 + NOLONG`
+--- - `imm32, cx · 8086 + NOLONG`
+--- - `imm32, ecx · 386 + NOLONG`
+--- - `imm64, rcx · LONG + X86_64`
+--- - `short label · 8086 + NOLONG`
+---@instruction jcxz
+---@syntax jcxz imm64, ecx
+---@provider NASM · LONG + X86_64
+---@example jcxz 1, ecx
+
+--- Jump to the target. Condition: equal.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction je
+---@syntax je near label
+---@provider NASM · LONG + X86_64
+---@example je target
+
+--- Jump if ECX register is 0.
+---
+--- Other operand forms
+---
+--- - `short label · 386 + NOLONG`
+---@instruction jecxz
+---@syntax jecxz short label
+---@provider NASM · LONG + X86_64
+---@example jecxz target
+
+--- Jump to the target. Condition: greater.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jg
+---@syntax jg near label
+---@provider NASM · LONG + X86_64
+---@example jg target
+
+--- Jump to the target. Condition: greater or equal.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jge
+---@syntax jge near label
+---@provider NASM · LONG + X86_64
+---@example jge target
+
+--- Jump to the target. Condition: less.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jl
+---@syntax jl near label
+---@provider NASM · LONG + X86_64
+---@example jl target
+
+--- Jump to the target. Condition: less or equal.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jle
+---@syntax jle near label
+---@provider NASM · LONG + X86_64
+---@example jle target
+
+--- Transfer control to the target without saving a return address.
+---
+--- Other operand forms
+---
+--- - `far label · 386 + NOLONG`
+--- - `far label · 8086 + NOLONG`
+--- - `imm16:imm16 · 8086 + NOLONG`
+--- - `imm16:imm32 · 386 + NOLONG`
+--- - `imm32:imm32 · 386 + NOLONG`
+--- - `m16 · 8086 + NOLONG`
+--- - `m32 · 386`
+--- - `m64 · 386 + LONG + X86_64`
+--- - `near label · 8086 + NOLONG`
+--- - `near label · APX + LONG + X86_64`
+--- - `near label · LONG + X86_64`
+--- - `r/m16 · 8086 + NOLONG`
+--- - `r/m32 · 386 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jmp
+---@syntax jmp r/m64
+---@provider NASM · LONG + X86_64
+---@example jmp rax
+
+--- Transfer control to the legacy IA-64 execution environment.
+---
+--- Other operand forms
+---
+--- - `near label · IA64`
+--- - `near label · IA64 + LONG + X86_64`
+--- - `r/m16 · IA64`
+--- - `r/m64 · LONG + X86_64`
+---@instruction jmpe
+---@syntax jmpe r/m32
+---@provider NASM · IA64
+---@example jmpe eax
+
+--- Jump to the target. Condition: not above.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jna
+---@syntax jna near label
+---@provider NASM · LONG + X86_64
+---@example jna target
+
+--- Jump to the target. Condition: not above or equal.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jnae
+---@syntax jnae near label
+---@provider NASM · LONG + X86_64
+---@example jnae target
+
+--- Jump to the target. Condition: not below.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jnb
+---@syntax jnb near label
+---@provider NASM · LONG + X86_64
+---@example jnb target
+
+--- Jump to the target. Condition: not below or equal.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jnbe
+---@syntax jnbe near label
+---@provider NASM · LONG + X86_64
+---@example jnbe target
+
+--- Jump to the target. Condition: no carry.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jnc
+---@syntax jnc near label
+---@provider NASM · LONG + X86_64
+---@example jnc target
+
+--- Jump to the target. Condition: not equal.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jne
+---@syntax jne near label
+---@provider NASM · LONG + X86_64
+---@example jne target
+
+--- Jump to the target. Condition: not greater.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jng
+---@syntax jng near label
+---@provider NASM · LONG + X86_64
+---@example jng target
+
+--- Jump to the target. Condition: not greater or equal.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jnge
+---@syntax jnge near label
+---@provider NASM · LONG + X86_64
+---@example jnge target
+
+--- Jump to the target. Condition: not less.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jnl
+---@syntax jnl near label
+---@provider NASM · LONG + X86_64
+---@example jnl target
+
+--- Jump to the target. Condition: not less or equal.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jnle
+---@syntax jnle near label
+---@provider NASM · LONG + X86_64
+---@example jnle target
+
+--- Jump to the target. Condition: no overflow.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jno
+---@syntax jno near label
+---@provider NASM · LONG + X86_64
+---@example jno target
+
+--- Jump to the target. Condition: odd parity.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jnp
+---@syntax jnp near label
+---@provider NASM · LONG + X86_64
+---@example jnp target
+
+--- Jump to the target. Condition: nonnegative.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jns
+---@syntax jns near label
+---@provider NASM · LONG + X86_64
+---@example jns target
+
+--- Jump to the target. Condition: nonzero.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jnz
+---@syntax jnz near label
+---@provider NASM · LONG + X86_64
+---@example jnz target
+
+--- Jump to the target. Condition: overflow.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jo
+---@syntax jo near label
+---@provider NASM · LONG + X86_64
+---@example jo target
+
+--- Jump to the target. Condition: even parity.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jp
+---@syntax jp near label
+---@provider NASM · LONG + X86_64
+---@example jp target
+
+--- Jump to the target. Condition: even parity.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jpe
+---@syntax jpe near label
+---@provider NASM · LONG + X86_64
+---@example jpe target
+
+--- Jump to the target. Condition: odd parity.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jpo
+---@syntax jpo near label
+---@provider NASM · LONG + X86_64
+---@example jpo target
+
+--- Jump if RCX register is 0.
+---@instruction jrcxz
+---@syntax jrcxz short label
+---@provider NASM · LONG + X86_64
+---@example jrcxz target
+
+--- Jump to the target. Condition: negative.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction js
+---@syntax js near label
+---@provider NASM · LONG + X86_64
+---@example js target
+
+--- Jump to the target. Condition: zero.
+---
+--- Other operand forms
+---
+--- - `label · 8086`
+--- - `near label · 386 + NOLONG`
+--- - `near label · 8086 + NOLONG`
+--- - `short label · 8086 + NOLONG`
+--- - `short label · LONG + X86_64`
+---@instruction jz
+---@syntax jz near label
+---@provider NASM · LONG + X86_64
+---@example jz target
+
+--- Mark the supervisor shadow stack busy.
+---@instruction setssbsy
+---@syntax setssbsy
+---@provider NASM · CET
+---@example setssbsy

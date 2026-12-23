@@ -1,0 +1,35 @@
+--- Print version and exit. Use `--version`.
+---@directive --version
+---@syntax --version
+
+--- Print version and exit. Use `-version`.
+---@directive -version
+---@syntax -version
+
+--- Show extended help information. Use `-h`.
+---@directive -h
+---@syntax -h
+
+--- Show extended help information. Use `--help`.
+---@directive --help
+---@syntax --help
+
+--- Show extended help information. Use `-help`.
+---@directive -help
+---@syntax -help
+
+--- Print help for all compiler specific defines. Use `--help-defines`.
+---@directive --help-defines
+---@syntax --help-defines
+
+--- Print help for all user defines. Use `--help-user-defines`.
+---@directive --help-user-defines
+---@syntax --help-user-defines
+
+--- Print help for all compiler metadatas. Use `--help-metas`.
+---@directive --help-metas
+---@syntax --help-metas
+
+--- Print help for all user metadatas. Use `--help-user-metas`.
+---@directive --help-user-metas
+---@syntax --help-user-metas

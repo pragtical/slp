@@ -1,0 +1,14 @@
+--- Evaluate template code without inserting the result.
+---@directive <%
+
+--- Insert the expression result into the output.
+---@directive <%=
+
+--- Close the current code region.
+---@directive %>
+
+--- Insert unescaped markup. Only use trusted content.
+---@directive <%-
+
+--- Begin a template comment.
+---@directive <%#

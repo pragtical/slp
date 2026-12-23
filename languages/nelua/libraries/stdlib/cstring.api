@@ -1,0 +1,3 @@
+--- Pointer to a zero-terminated C string.
+---@type cstring
+---@container cstring

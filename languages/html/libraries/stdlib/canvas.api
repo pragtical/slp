@@ -1,0 +1,14 @@
+--- The canvas element provides scripts with a resolution-dependent bitmap canvas, which can be used for rendering graphs, game graphics, art, or other visual images on the fly.
+---@element canvas
+
+--- The width of the coordinate space in CSS pixels. Defaults to 300.
+---@attribute width
+---@scope canvas
+
+--- The height of the coordinate space in CSS pixels. Defaults to 150.
+---@attribute height
+---@scope canvas
+
+--- Lets the canvas know whether or not translucency will be a factor. If the canvas knows there's no translucency, painting performance can be optimized. This is only supported by Mozilla-based browsers; use the standardized `canvas.getContext('2d', { alpha: false })` instead.
+---@attribute moz-opaque
+---@scope canvas

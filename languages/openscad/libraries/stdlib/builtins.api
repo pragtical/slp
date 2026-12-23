@@ -1,0 +1,75 @@
+--- Create a box from a scalar or `[x, y, z]` dimensions. Set `center=true` to place its center at the origin.
+---@function cube(size = 1, center = false)
+---@return solid
+
+--- Create a sphere around the origin. Supply either a radius or `d` for diameter and use `$fn` to set resolution.
+---@function sphere(r = 1)
+---@return solid
+
+--- Create a cylinder along Z. Use different `r1` and `r2` values for a cone or frustum.
+---@function cylinder(h = 1, r1 = 1, r2 = 1, center = false)
+---@return solid
+
+--- Draw a 2D rectangle from a scalar or `[width, height]`. The default starts at the origin.
+---@function square(size = 1, center = false)
+---@return shape
+
+--- Draw a disk at the origin. Supply the radius or use the named diameter argument `d`.
+---@function circle(r = 1)
+---@return shape
+
+--- Connect 2D points in order. Provide index paths to define an outer boundary and holes.
+---@function polygon(points, paths, convexity)
+---@return shape
+
+--- Move child geometry by a vector. For example, `translate([10,0,0]) cube(2);` shifts a cube along X.
+---@function translate(v)
+---@return transform
+
+--- Rotate children in degrees. With a three-component angle vector the rotations apply in X, Y, Z order.
+---@function rotate(a, v)
+---@return transform
+
+--- Multiply dimensions about the origin. Use `scale([2,1,1])` to stretch the X axis alone.
+---@function scale(v)
+---@return transform
+
+--- Apply a named color or RGB vector to child geometry in preview. An optional alpha controls transparency.
+---@function color(c, alpha = 1)
+---@return transform
+
+--- Sweep a 2D profile into a solid along Z. Supply `twist` for a rotation over the extrusion height.
+---@function linear_extrude(height, center, convexity, twist, slices, scale)
+---@return solid
+
+--- Combine all child shapes into one region. Group children this way when they should be subtracted as a unit.
+---@function union()
+---@return geometry
+
+--- Subtract each later child from the first. Extend cutting solids beyond the faces to avoid coincident surfaces.
+---@function difference()
+---@return geometry
+
+--- Keep only the region shared by every child. Use a box as a clipping volume for another solid.
+---@function intersection()
+---@return geometry
+
+--- Count vector items or string characters. The final valid index in a nonempty vector is `len(v)-1`.
+---@function len(value)
+---@return number
+
+--- Join vectors into a single vector. Each scalar argument contributes one element.
+---@function concat(vectors...)
+---@return vector
+
+--- Concatenate the text representation of each argument, for example `str("width=", w)`.
+---@function str(values...)
+---@return string
+
+--- Compute the sine of an angle in degrees.
+---@function sin(degrees)
+---@return number
+
+--- Compute the cosine of an angle in degrees.
+---@function cos(degrees)
+---@return number

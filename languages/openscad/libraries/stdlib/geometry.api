@@ -1,0 +1,95 @@
+--- Set the diameter explicitly with `sphere(d=10)`. Omit `r` when supplying `d`.
+---@function sphere(d)
+---@return solid
+
+--- Specify a common radius for both ends. Place the midpoint at the origin with `center=true`.
+---@function cylinder(h, r, center = false)
+---@return solid
+
+--- Name the two diameters, for example `cylinder(h=8, d1=10, d2=0)` creates a cone.
+---@function cylinder(h, d1, d2, center = false)
+---@return solid
+
+--- Use the named diameter argument `circle(d=12)` to draw a disk with radius six.
+---@function circle(d)
+---@return shape
+
+--- Connect points by zero-based indices. Order each face clockwise as viewed from outside and close every edge with another face.
+---@function polyhedron(points, faces, convexity = 1)
+---@return solid
+
+--- Build a flat text outline. Use `linear_extrude(2) text("label");` for raised lettering. Fonts depend on the host.
+---@function text(text, size = 10, font, halign = "left", valign = "baseline", spacing = 1, direction = "ltr", language = "en", script = "latin")
+---@return shape
+
+--- Read geometry by filename. SVG and DXF provide 2D outlines, while a closed STL mesh provides a solid.
+---@function import(file, convexity, layer, origin, scale, center, dpi)
+---@return geometry
+
+--- Interpret a PNG or numeric grid as a height map. Adjust Z with `scale`. Inversion applies to image input.
+---@function surface(file, center = false, invert = false, convexity = 1)
+---@return solid
+
+--- Reflect children through the plane through the origin with normal `v`. For example, `mirror([1,0,0])` reverses X.
+---@function mirror(v)
+---@return geometry
+
+--- Resize the bounding box to absolute dimensions. A zero preserves an axis or scales it proportionally when `auto` is true.
+---@function resize(newsize, auto = false)
+---@return geometry
+
+--- Transform children with a 3×4 or homogeneous 4×4 matrix. Translation occupies the last column.
+---@function multmatrix(m)
+---@return geometry
+
+--- Move a 2D boundary by radius `r`, rounding exterior corners. Negative radii shrink the outline and may remove thin parts.
+---@function offset(r = 1)
+---@return shape
+
+--- Use `offset(delta=2)` for parallel edges with sharp joins. Set `chamfer=true` to cut off the corners.
+---@function offset(delta, chamfer = false)
+---@return shape
+
+--- Enclose all child geometry in the smallest convex shape. Hull 2D profiles before extruding when possible.
+---@function hull()
+---@return geometry
+
+--- Add every point of each child to the other shape. A sphere rounds a box but also expands its dimensions by its diameter.
+---@function minkowski()
+---@return geometry
+
+--- Project a solid onto the XY plane. Use `cut=true` to keep only the section at Z zero.
+---@function projection(cut = false)
+---@return shape
+
+--- Revolve a profile about Z. Keep its X coordinates on one side of the axis. Reduce `angle` for a partial turn.
+---@function rotate_extrude(angle = 360, convexity = 2)
+---@return solid
+
+--- Compute the geometry inside this block during preview. Increase convexity when preview rays cross the surface repeatedly.
+---@function render(convexity = 1)
+---@return geometry
+
+--- Intersect the geometry from successive loop iterations. An ordinary `for` implicitly unions them.
+---@function intersection_for(i = range)
+---@return geometry
+
+--- Insert a module's child by zero-based index. Pass a vector or range to select several, or omit the argument to select all.
+---@function children(index)
+---@return geometry
+
+--- Get the name of the calling module. Use `0` for the current one and check `$parent_modules` before walking farther.
+---@function parent_module(n = 1)
+---@return string
+
+--- Print values in the console while previewing or rendering. A named expression such as `echo(width=w)` includes a label.
+---@function echo(values...)
+---@return void
+
+--- Stop evaluation with the supplied message when a condition fails. Example: `assert(w>0, "width must be positive") cube(w);`
+---@function assert(condition, message)
+---@return void
+
+--- Legacy local binding for child geometry. Use `let` in new models to bind names sequentially.
+---@function assign(name = value, ...)
+---@return geometry

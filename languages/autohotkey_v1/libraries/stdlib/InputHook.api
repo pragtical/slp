@@ -1,0 +1,131 @@
+--- Choose whether Backspace removes the last collected character.
+--- `CurrentSetting := InputHook.BackspaceIsUndo` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property BackspaceIsUndo
+---@syntax CurrentSetting := InputHook.BackspaceIsUndo
+---@scope InputHook
+
+--- Control whether match-list comparisons distinguish uppercase and lowercase text.
+--- `CurrentSetting := InputHook.CaseSensitive` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property CaseSensitive
+---@syntax CurrentSetting := InputHook.CaseSensitive
+---@scope InputHook
+
+--- Identify the key that ended collection. Check EndReason before using it.
+--- `KeyName := InputHook.EndKey` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property EndKey
+---@syntax KeyName := InputHook.EndKey
+---@scope InputHook
+
+--- Read the modifiers held when collection ended.
+--- `Mods := InputHook.EndMods` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property EndMods
+---@syntax Mods := InputHook.EndMods
+---@scope InputHook
+
+--- Inspect why collection stopped, for example Timeout, Match or EndKey.
+--- `Reason := InputHook.EndReason` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property EndReason
+---@syntax Reason := InputHook.EndReason
+---@scope InputHook
+
+--- Allow a match within the collected text instead of requiring the whole input to match.
+--- `CurrentSetting := InputHook.FindAnywhere` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property FindAnywhere
+---@syntax CurrentSetting := InputHook.FindAnywhere
+---@scope InputHook
+
+--- True while the hook is collecting input. Call Stop to end it early.
+--- `Boolean := InputHook.InProgress` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property InProgress
+---@syntax Boolean := InputHook.InProgress
+---@scope InputHook
+
+--- Read the text collected so far. The value remains available after capture ends.
+--- `String := InputHook.Input` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property Input
+---@syntax String := InputHook.Input
+---@scope InputHook
+
+--- Apply per-key options for ending, suppressing or reporting input.
+--- `InputHook.KeyOpt(Keys, KeyOptions)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@method KeyOpt(Keys, KeyOptions)
+---@syntax InputHook.KeyOpt(Keys, KeyOptions)
+---@scope InputHook
+
+--- Read the match-list entry that ended input. Check EndReason for Match first.
+--- `String := InputHook.Match` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property Match
+---@syntax String := InputHook.Match
+---@scope InputHook
+
+--- Choose which levels of simulated input the hook accepts.
+--- `CurrentLevel := InputHook.MinSendLevel` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property MinSendLevel
+---@syntax CurrentLevel := InputHook.MinSendLevel
+---@scope InputHook
+
+--- Enable key notifications for keys that do not produce text.
+--- `CurrentSetting := InputHook.NotifyNonText` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property NotifyNonText
+---@syntax CurrentSetting := InputHook.NotifyNonText
+---@scope InputHook
+
+--- Set a callback receiving the hook and newly typed characters.
+--- `CurrentFunc := InputHook.OnChar` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property OnChar
+---@syntax CurrentFunc := InputHook.OnChar
+---@scope InputHook
+
+--- Set a callback to inspect the hook after collection ends.
+--- `CurrentFunc := InputHook.OnEnd` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property OnEnd
+---@syntax CurrentFunc := InputHook.OnEnd
+---@scope InputHook
+
+--- Receive key press notifications for keys enabled with KeyOpt.
+--- `CurrentFunc := InputHook.OnKeyDown` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property OnKeyDown
+---@syntax CurrentFunc := InputHook.OnKeyDown
+---@scope InputHook
+
+--- Receive key release notifications for keys enabled with KeyOpt.
+--- `CurrentFunc := InputHook.OnKeyUp` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property OnKeyUp
+---@syntax CurrentFunc := InputHook.OnKeyUp
+---@scope InputHook
+
+--- Begin collecting keystrokes asynchronously. Use Wait to block for a result.
+--- `InputHook.Start()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@method Start()
+---@syntax InputHook.Start()
+---@scope InputHook
+
+--- End collection early. The captured text stays available in Input.
+--- `InputHook.Stop()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@method Stop()
+---@syntax InputHook.Stop()
+---@scope InputHook
+
+--- Set the capture time limit in seconds. Zero disables the time limit.
+--- `CurrentSeconds := InputHook.Timeout` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property Timeout
+---@syntax CurrentSeconds := InputHook.Timeout
+---@scope InputHook
+
+--- Choose whether non-text keystrokes also reach the active application.
+--- `CurrentSetting := InputHook.VisibleNonText` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property VisibleNonText
+---@syntax CurrentSetting := InputHook.VisibleNonText
+---@scope InputHook
+
+--- Choose whether typed characters also reach the active application.
+--- `CurrentSetting := InputHook.VisibleText` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@property VisibleText
+---@syntax CurrentSetting := InputHook.VisibleText
+---@scope InputHook
+
+--- Wait for capture to finish or for the optional wait time to expire. A wait timeout can leave the hook running.
+--- `EndReason := InputHook.Wait([MaxTime])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@method Wait([MaxTime])
+---@syntax EndReason := InputHook.Wait([MaxTime])
+---@scope InputHook

@@ -1,0 +1,367 @@
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/ACPP_TARGETS.html)
+---@variable ACPP_TARGETS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/ADSP_ROOT.html)
+---@variable ADSP_ROOT
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/ASM_DIALECT.html)
+---@variable ASM<DIALECT>
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/ASM_DIALECTFLAGS.html)
+---@variable ASM<DIALECT>FLAGS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CC.html)
+---@variable CC
+
+--- Determines what colors are used by the CMake curses interface, when run on a terminal that supports colors. The syntax follows the same conventions as `LS_COLORS`; that is, a list of key/value pairs separated by `:`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CCMAKE_COLORS.html)
+---@variable CCMAKE_COLORS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CFLAGS.html)
+---@variable CFLAGS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CLICOLOR.html)
+---@variable CLICOLOR
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CLICOLOR_FORCE.html)
+---@variable CLICOLOR_FORCE
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_APPBUNDLE_PATH.html)
+---@variable CMAKE_APPBUNDLE_PATH
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_APPLE_SILICON_PROCESSOR.html)
+---@variable CMAKE_APPLE_SILICON_PROCESSOR
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_AUTOGEN_INTERMEDIATE_DIR_STRATEGY.html)
+---@variable CMAKE_AUTOGEN_INTERMEDIATE_DIR_STRATEGY
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_BUILD_PARALLEL_LEVEL.html)
+---@variable CMAKE_BUILD_PARALLEL_LEVEL
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_BUILD_TYPE.html)
+---@variable CMAKE_BUILD_TYPE
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_COLOR_DIAGNOSTICS.html)
+---@variable CMAKE_COLOR_DIAGNOSTICS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_CONFIGURATION_TYPES.html)
+---@variable CMAKE_CONFIGURATION_TYPES
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_CONFIG_DIR.html)
+---@variable CMAKE_CONFIG_DIR
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_CONFIG_TYPE.html)
+---@variable CMAKE_CONFIG_TYPE
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_CROSSCOMPILING_EMULATOR.html)
+---@variable CMAKE_CROSSCOMPILING_EMULATOR
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_DISABLE_PRECOMPILE_HEADERS.html)
+---@variable CMAKE_DISABLE_PRECOMPILE_HEADERS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_EXPORT_BUILD_DATABASE.html)
+---@variable CMAKE_EXPORT_BUILD_DATABASE
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_EXPORT_COMPILE_COMMANDS.html)
+---@variable CMAKE_EXPORT_COMPILE_COMMANDS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_FASTBUILD_VERBOSE_GENERATOR.html)
+---@variable CMAKE_FASTBUILD_VERBOSE_GENERATOR
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_FRAMEWORK_PATH.html)
+---@variable CMAKE_FRAMEWORK_PATH
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_GENERATOR.html)
+---@variable CMAKE_GENERATOR
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_GENERATOR_INSTANCE.html)
+---@variable CMAKE_GENERATOR_INSTANCE
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_GENERATOR_PLATFORM.html)
+---@variable CMAKE_GENERATOR_PLATFORM
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_GENERATOR_TOOLSET.html)
+---@variable CMAKE_GENERATOR_TOOLSET
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_INCLUDE_PATH.html)
+---@variable CMAKE_INCLUDE_PATH
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_INSTALL_MODE.html)
+---@variable CMAKE_INSTALL_MODE
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_INSTALL_PARALLEL_LEVEL.html)
+---@variable CMAKE_INSTALL_PARALLEL_LEVEL
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_INSTALL_PREFIX.html)
+---@variable CMAKE_INSTALL_PREFIX
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_INTERMEDIATE_DIR_STRATEGY.html)
+---@variable CMAKE_INTERMEDIATE_DIR_STRATEGY
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_LANG_COMPILER_LAUNCHER.html)
+---@variable CMAKE_<LANG>_COMPILER_LAUNCHER
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_LANG_IMPLICIT_LINK_DIRECTORIES_EXCLUDE.html)
+---@variable CMAKE_<LANG>_IMPLICIT_LINK_DIRECTORIES_EXCLUDE
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_LANG_IMPLICIT_LINK_LIBRARIES_EXCLUDE.html)
+---@variable CMAKE_<LANG>_IMPLICIT_LINK_LIBRARIES_EXCLUDE
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_LANG_LINKER_LAUNCHER.html)
+---@variable CMAKE_<LANG>_LINKER_LAUNCHER
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_LIBRARY_PATH.html)
+---@variable CMAKE_LIBRARY_PATH
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_MAXIMUM_RECURSION_DEPTH.html)
+---@variable CMAKE_MAXIMUM_RECURSION_DEPTH
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_MSVCIDE_RUN_PATH.html)
+---@variable CMAKE_MSVCIDE_RUN_PATH
+
+--- Disables verbose output from CMake when `VERBOSE` environment variable is set.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_NO_VERBOSE.html)
+---@variable CMAKE_NO_VERBOSE
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_OSX_ARCHITECTURES.html)
+---@variable CMAKE_OSX_ARCHITECTURES
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_POLICY_VERSION_MINIMUM.html)
+---@variable CMAKE_POLICY_VERSION_MINIMUM
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_PREFIX_PATH.html)
+---@variable CMAKE_PREFIX_PATH
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_PROGRAM_PATH.html)
+---@variable CMAKE_PROGRAM_PATH
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_SYSTEM_ENVIRONMENT_ACTION.html)
+---@variable CMAKE_SYSTEM_ENVIRONMENT_ACTION
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_SYSTEM_ENVIRONMENT_ID.html)
+---@variable CMAKE_SYSTEM_ENVIRONMENT_ID
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_TEST_LAUNCHER.html)
+---@variable CMAKE_TEST_LAUNCHER
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_TLS_VERIFY.html)
+---@variable CMAKE_TLS_VERIFY
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_TLS_VERSION.html)
+---@variable CMAKE_TLS_VERSION
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CMAKE_TOOLCHAIN_FILE.html)
+---@variable CMAKE_TOOLCHAIN_FILE
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CSFLAGS.html)
+---@variable CSFLAGS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CTEST_INTERACTIVE_DEBUG_MODE.html)
+---@variable CTEST_INTERACTIVE_DEBUG_MODE
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CTEST_NO_TESTS_ACTION.html)
+---@variable CTEST_NO_TESTS_ACTION
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CTEST_OUTPUT_ON_FAILURE.html)
+---@variable CTEST_OUTPUT_ON_FAILURE
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CTEST_PARALLEL_LEVEL.html)
+---@variable CTEST_PARALLEL_LEVEL
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CTEST_PROGRESS_OUTPUT.html)
+---@variable CTEST_PROGRESS_OUTPUT
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CTEST_USE_INSTRUMENTATION.html)
+---@variable CTEST_USE_INSTRUMENTATION
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CTEST_USE_LAUNCHERS_DEFAULT.html)
+---@variable CTEST_USE_LAUNCHERS_DEFAULT
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CTEST_USE_VERBOSE_INSTRUMENTATION.html)
+---@variable CTEST_USE_VERBOSE_INSTRUMENTATION
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CUDAARCHS.html)
+---@variable CUDAARCHS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CUDACXX.html)
+---@variable CUDACXX
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CUDAFLAGS.html)
+---@variable CUDAFLAGS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CUDAHOSTCXX.html)
+---@variable CUDAHOSTCXX
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CXX.html)
+---@variable CXX
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/CXXFLAGS.html)
+---@variable CXXFLAGS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/DASHBOARD_TEST_FROM_CTEST.html)
+---@variable DASHBOARD_TEST_FROM_CTEST
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/DESTDIR.html)
+---@variable DESTDIR
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/FC.html)
+---@variable FC
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/FFLAGS.html)
+---@variable FFLAGS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/HIPCXX.html)
+---@variable HIPCXX
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/HIPFLAGS.html)
+---@variable HIPFLAGS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/HIPHOSTCXX.html)
+---@variable HIPHOSTCXX
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/HIPSYCL_TARGETS.html)
+---@variable HIPSYCL_TARGETS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/ISPC.html)
+---@variable ISPC
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/ISPCFLAGS.html)
+---@variable ISPCFLAGS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/LDFLAGS.html)
+---@variable LDFLAGS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/MACOSX_DEPLOYMENT_TARGET.html)
+---@variable MACOSX_DEPLOYMENT_TARGET
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/NO_COLOR.html)
+---@variable NO_COLOR
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/OBJC.html)
+---@variable OBJC
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/OBJCFLAGS.html)
+---@variable OBJCFLAGS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/OBJCXX.html)
+---@variable OBJCXX
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/OBJCXXFLAGS.html)
+---@variable OBJCXXFLAGS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/PackageName_ROOT.html)
+---@variable <PackageName>_ROOT
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/RC.html)
+---@variable RC
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/RCFLAGS.html)
+---@variable RCFLAGS
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/SSL_CERT_DIR.html)
+---@variable SSL_CERT_DIR
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/SSL_CERT_FILE.html)
+---@variable SSL_CERT_FILE
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/SWIFTC.html)
+---@variable SWIFTC
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/SYCLCXX.html)
+---@variable SYCLCXX
+
+--- This is a CMake `Environment Variable <CMake Language Environment Variables>`. Its initial value is taken from the calling process environment.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/SYCLFLAGS.html)
+---@variable SYCLFLAGS
+
+--- Activates verbose output from CMake and your build tools of choice when you start to actually build your project.
+--- [CMake reference](https://cmake.org/cmake/help/latest/envvar/VERBOSE.html)
+---@variable VERBOSE

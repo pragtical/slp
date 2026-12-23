@@ -1,0 +1,34 @@
+--- Ask for one key and set `ERRORLEVEL` to its one-based position.
+--- For example, `choice /c YN /m "Continue"` returns 1 for Y and 2 for N.
+--- Check for 255 on error and 0 on interruption before using the selection.
+---@keyword choice
+---@option /c Specify the acceptable keys in order.
+---@option /n Hide the list of available choices.
+---@option /cs Make choices case-sensitive.
+---@option /t Set a timeout in seconds. Also specify the default with `/d`.
+---@option /d Choose the default key after the timeout.
+---@option /m Show the supplied prompt.
+---@syntax choice [/c keys] [/n] [/cs] [/t seconds /d key] [/m prompt]
+---@provider Windows
+
+--- Display the command list or look up a command. Use `help for` for the loop forms and variable modifiers.
+---@keyword help
+---@syntax help [command]
+---@provider Windows
+
+--- Change a volume label. Specify the intended drive explicitly.
+--- Omitting the new name opens an interactive prompt that can also remove the label.
+---@keyword label
+---@option /mp Treat the volume argument as a mount point.
+---@syntax label [/mp] [volume] [name]
+---@provider Windows
+
+--- Page through text one screen at a time. For example, `dir /s | more` lets you inspect a long listing.
+--- Press Space for another screen or Enter for a single line.
+---@keyword more
+---@option /c Clear the screen before showing a page.
+---@option /p Expand form feeds.
+---@option /s Collapse consecutive blank lines.
+---@option /t Set the tab width in spaces.
+---@syntax more [/c] [/p] [/s] [/tN] [+N] [files...]
+---@provider Windows

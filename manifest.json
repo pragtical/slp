@@ -1,0 +1,12 @@
+{
+  "addons": [
+    {
+      "id": "slp",
+      "name": "Scriptable Language Protocol (SLP)",
+      "description": "Context-aware completion, signature help, and symbol navigation for 100+ languages in Pragtical without a language server.",
+      "version": "0.0.1",
+      "mod_version": "3.16.0",
+      "tags": ["symbols", "navigation", "autocomplete", "tokenizer"]
+    }
+  ]
+}

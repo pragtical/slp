@@ -1,0 +1,10 @@
+--- The label element represents a caption in a user interface. The caption can be associated with a specific form control, known as the label element's labeled control, either using the for attribute, or by putting the form control inside the label element itself.
+---@element label
+
+--- The `<form>` element with which the label is associated (its _form owner_). If specified, the value of the attribute is the `id` of a `<form>` element in the same document. This lets you place label elements anywhere within a document, not just as descendants of their form elements.
+---@attribute form
+---@scope label
+
+--- The `id` of a labelable form-related element in the same document as the `<label>` element. The first element in the document with an `id` matching the value of the `for` attribute is the _labeled control_ for this label element, if it is a labelable element. If it is not labelable then the `for` attribute has no effect. If there are other elements which also match the `id` value, later in the document, they are not considered.
+---@attribute for
+---@scope label

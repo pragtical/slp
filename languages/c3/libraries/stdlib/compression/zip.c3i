@@ -1,0 +1,229 @@
+<*
+ZIP archive module (STORE and DEFLATE).
+
+API:
+- fn ZipArchive? open(Allocator allocator, String path, String mode = "r")
+- fn ZipArchive? recover(Allocator allocator, String path, )
+- fn void?       ZipArchive.extract(&self, String output_dir)
+- fn ZipEntry?   ZipArchive.stat(&self, String filename)
+- fn char[]?     ZipArchive.read_file_all(&self, Allocator allocator, String filename)
+- fn void?       ZipArchive.close(&self)
+*>
+module std::compression::zip;
+
+  <*
+    Alias for `List{ZipEntry}` in `std::compression::zip`.
+  *>
+  alias ZipEntryList;
+  <*
+    Represents zip method in `compression/zip`. Pass to `ZipArchive.open_writer()` and `ZipArchive.write_file()`.
+  *>
+  constset ZipMethod;
+
+  <*
+    Failure indicating corrupted data. Match `CORRUPTED_DATA` when handling an optional result from `std::compression::zip`.
+  *>
+  excuse CORRUPTED_DATA;
+
+  <*
+    Failure indicating encrypted file. Match `ENCRYPTED_FILE` when handling an optional result from `std::compression::zip`.
+  *>
+  excuse ENCRYPTED_FILE;
+
+  <*
+    Failure indicating entry not found. Match `ENTRY_NOT_FOUND` when handling an optional result from `std::compression::zip`.
+  *>
+  excuse ENTRY_NOT_FOUND;
+
+  <*
+    Failure indicating invalid argument. Match `INVALID_ARGUMENT` when handling an optional result from `std::compression::zip`.
+  *>
+  excuse INVALID_ARGUMENT;
+
+  <*
+    Failure indicating invalid path. Match `INVALID_PATH` when handling an optional result from `std::compression::zip`.
+  *>
+  excuse INVALID_PATH;
+
+  <*
+    Failure indicating io error. Match `IO_ERROR` when handling an optional result from `std::compression::zip`.
+  *>
+  excuse IO_ERROR;
+
+  <*
+    Failure indicating overlapping entries. Match `OVERLAPPING_ENTRIES` when handling an optional result from `std::compression::zip`.
+  *>
+  excuse OVERLAPPING_ENTRIES;
+
+  <*
+    Failure indicating password mismatch. Match `PASSWORD_MISMATCH` when handling an optional result from `std::compression::zip`.
+  *>
+  excuse PASSWORD_MISMATCH;
+
+  <*
+    Failure indicating password needed. Match `PASSWORD_NEEDED` when handling an optional result from `std::compression::zip`.
+  *>
+  excuse PASSWORD_NEEDED;
+
+  <*
+    Failure indicating unsupported method. Match `UNSUPPORTED_METHOD` when handling an optional result from `std::compression::zip`.
+  *>
+  excuse UNSUPPORTED_METHOD;
+  <*
+    Returns `dos_date_time_to_time(self.last_mod_date, self.last_mod_time)`.
+  *>
+  fn Time ZipEntry.time(&self);
+
+  <*
+    Opens a ZIP archive.
+    @param allocator : `The allocator to use.`
+    @param path : `The path to the ZIP file.`
+    @param mode : `Opening mode ("r", "w", "w+").`
+    @return `The opened archive.`
+    @require mode == "r" || mode == "w" || mode == "w+"
+  *>
+  fn ZipArchive? open(Allocator allocator, String path, String mode = "r");
+
+  <*
+    Recovers a ZIP archive by scanning for Local File Headers
+    when the Central Directory is missing or corrupted.
+    @param allocator : `The allocator to use.`
+    @param path : `The path to the broken ZIP file.`
+    @return `The recovered archive.`
+  *>
+  fn ZipArchive? recover(Allocator allocator, String path);
+
+  <*
+    Returns metadata for the entry with the given filename.
+  *>
+  fn ZipEntry? ZipArchive.stat(&self, String filename);
+
+  <*
+    Returns metadata for the entry at the given index.
+    @require index < self.count()
+  *>
+  fn ZipEntry? ZipArchive.stat_at(&self, sz index);
+
+  <*
+    Opens a reader for an entry.
+    @param filename : `The name of the file to read.`
+    @param password : `The password if file is encrypted.`
+    @return `A reader for the entry's data.`
+  *>
+  fn ZipEntryReader? ZipArchive.open_reader(&self, String filename, String password = "");
+
+  <*
+    Opens a writer for a new entry.
+    @param filename : `The name of the file to create in the archive.`
+    @param method : `Compression method.`
+    @param level : `Deflate level, deflate::MIN_LEVEL (fastest) to deflate::MAX_LEVEL (smallest). Ignored for STORE.`
+    @return `A writer for the new entry.`
+    @require method != DEFLATE || (level >= deflate::MIN_LEVEL && level <= deflate::MAX_LEVEL)
+  *>
+  fn ZipEntryWriter? ZipArchive.open_writer(&self, String filename, ZipMethod method = DEFLATE, int level = deflate::DEFAULT_LEVEL);
+  <*
+    Read the next byte and advance the stream on success. Handle the end of input before consuming the value.
+  *>
+  fn char? ArchiveStreamAdapter.read_byte(&self);
+  <*
+    Read the next byte and advance the stream on success. Handle the end of input before consuming the value.
+  *>
+  fn char? ZipEntryReader.read_byte(&self);
+
+  <*
+    Reads an entire file from the archive.
+    @param allocator : `The allocator to use.`
+    @param filename : `The name of the file to read.`
+    @param password : `The password if file is encrypted.`
+    @return `The uncompressed file data.`
+  *>
+  fn char[]? ZipArchive.read_file_all(&self, Allocator allocator, String filename, String password = "");
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn long ZipEntryReader.len(&self);
+  <*
+    Return the number of bytes available at the current buffer position.
+  *>
+  fn long? ZipEntryReader.available(&self);
+  <*
+    Return the current position within the buffer, measured from its start.
+  *>
+  fn long? ZipEntryReader.cursor(&self);
+  <*
+    Count matching elements without allocating a filtered copy.
+  *>
+  fn sz ZipArchive.count(&self);
+  <*
+    Read into the destination buffer and return the amount consumed. Only the received portion of the buffer is valid.
+  *>
+  fn sz? ArchiveStreamAdapter.read(&self, char[] buffer);
+  <*
+    Read into the destination buffer and return the amount consumed. Only the received portion of the buffer is valid.
+  *>
+  fn sz? ZipEntryReader.read(&self, char[] buffer);
+  <*
+    Send data to the destination. Check for a short write or error before discarding the source.
+  *>
+  fn sz? ZipEntryWriter.write(&self, char[] bytes);
+
+  <*
+    Adds a directory entry to the archive.
+  *>
+  fn void? ZipArchive.add_directory(&self, String dirname);
+
+  <*
+    Closes the ZIP archive, writing the central directory if in write mode.
+  *>
+  fn void? ZipArchive.close(&self);
+
+  <*
+    Extracts the entire archive to the specified directory.
+    Like unzip, it stops with OVERLAPPING_ENTRIES when an entry reuses data of another entry.
+    @param output_dir : `The directory to extract to.`
+    @param password : `The password if a file is encrypted.`
+  *>
+  fn void? ZipArchive.extract(&self, String output_dir, String password = "");
+
+  <*
+    Writes an entire file to the archive.
+    @param filename : `The name of the file to create.`
+    @param data : `The data to write.`
+    @param method : `Compression method.`
+    @param level : `Deflate level, deflate::MIN_LEVEL (fastest) to deflate::MAX_LEVEL (smallest). Ignored for STORE.`
+    @require method != DEFLATE || (level >= deflate::MIN_LEVEL && level <= deflate::MAX_LEVEL)
+  *>
+  fn void? ZipArchive.write_file(&self, String filename, char[] data, ZipMethod method = DEFLATE, int level = deflate::DEFAULT_LEVEL);
+  <*
+    Finish using the resource and release the underlying handle. Check for deferred output errors when closing a writer. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? ZipEntryReader.close(&self);
+  <*
+    Move the cursor to the requested offset using the selected reference position.
+  *>
+  fn void? ZipEntryReader.seek(&self, long offset, SeekOrigin seek = FROM_START);
+  <*
+    Finish using the resource and release the underlying handle. Check for deferred output errors when closing a writer. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? ZipEntryWriter.close(&self);
+  <*
+    Write one byte at the current output position. Check the result for a write failure.
+  *>
+  fn void? ZipEntryWriter.write_byte(&self, char c);
+  <*
+    Represents zip archive in `compression/zip`. Returned by `std.compression.zip.open()` and `std.compression.zip.recover()`.
+  *>
+  struct ZipArchive;
+
+  <*
+    Describes a single entry within a ZIP archive.
+  *>
+  struct ZipEntry;
+  <*
+    Represents zip entry reader in `compression/zip`. Returned by `ZipArchive.open_reader()`.
+  *>
+  struct ZipEntryReader;
+  <*
+    Represents zip entry writer in `compression/zip`. Returned by `ZipArchive.open_writer()`.
+  *>
+  struct ZipEntryWriter;

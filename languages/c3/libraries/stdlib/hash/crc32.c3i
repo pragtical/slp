@@ -1,0 +1,28 @@
+<*
+  Use `import std::hash::crc32;` for crc32 support. The module provides `hash` and `Crc32`.
+*>
+module std::hash::crc32;
+  <*
+    Finish processing the accumulated input and return the digest. Initialize a new state before processing another message.
+  *>
+  fn uint Crc32.final(&self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  fn uint hash(char[] data);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void Crc32.init(&self, uint seed = 0);
+  <*
+    Incorporate the next chunk of input into the running state before finalization.
+  *>
+  fn void Crc32.update(&self, char[] data);
+  <*
+    Apply update byte to the running state for `hash/crc32`. Keep the same algorithm variant across all chunks.
+  *>
+  fn void Crc32.update_byte(&self, char c);
+  <*
+    Represents crc32 in `hash/crc32`. Available operations include `final`, `init` and `update`.
+  *>
+  struct Crc32;

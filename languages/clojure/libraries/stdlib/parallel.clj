@@ -1,0 +1,13 @@
+;; DEPRECATED Wrapper of the ForkJoin library (JSR-166).
+(ns clojure.parallel)
+  (defn ^Object par "Creates a parallel array from coll. ops, if supplied, perform on-the-fly filtering or transformations during parallel realization or calculation. ops form a chain, and bounds must precede filters, must precede maps. ops must be a set of keyword value pairs of the following forms:" [coll])
+  (defn ^Object pany "Returns some (random) element of the coll if it satisfies the bound/filter/map" [coll])
+  (defn ^Object pmax "Returns the maximum element, presuming Comparable elements, unless a Comparator comp is supplied" [coll])
+  (defn ^Object pmin "Returns the minimum element, presuming Comparable elements, unless a Comparator comp is supplied" [coll])
+  (defn ^Object psummary "Returns a map of summary statistics (min. max, size, min-index, max-index, presuming Comparable elements, unless a Comparator comp is supplied" [coll])
+  (defn ^Object preduce "Returns the reduction of the realized elements of coll using function f. Note f will not necessarily be called consecutively, and so must be commutative. Also note that (f base an-element) might be performed many times, i.e. base is not an initial value as with sequential reduce." [f base coll])
+  (defn ^Object pvec "Returns the realized contents of the parallel array pa as a Clojure vector" [pa])
+  (defn ^Object pdistinct "Returns a parallel array of the distinct elements of coll" [coll])
+  (defn ^Object psort "Returns a new vector consisting of the realized items in coll, sorted, presuming Comparable elements, unless a Comparator comp is supplied" [coll])
+  (defn ^Object pfilter-nils "Returns a vector containing the non-nil (realized) elements of coll" [coll])
+  (defn ^Object pfilter-dupes "Returns a vector containing the (realized) elements of coll, without any consecutive duplicates" [coll])

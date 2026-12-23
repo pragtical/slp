@@ -1,0 +1,9 @@
+--- Turns on the HTTP interface of upstream configuration in the surrounding location. Access to this location should be limited.
+--- Valid contexts: `location`.
+---@directive ngx_http_upstream_conf_module
+---@syntax upstream_conf;
+
+--- Turns on the HTTP interface of upstream configuration in the surrounding location. Access to this location should be limited.
+--- Valid contexts: `location`.
+---@directive upstream_conf
+---@syntax upstream_conf;

@@ -1,0 +1,69 @@
+<*
+  Use `import std::hash::sha512;` for sha512 support. The module provides `HmacSha512`, `hkdf`, `hkdf_expand` and `hkdf_extract`.
+*>
+module std::hash::sha512;
+
+  <*
+    Alias for `Hmac{Sha512, HASH_SIZE, BLOCK_SIZE}` in `std::hash::sha512`.
+  *>
+  alias HmacSha512;
+
+  <*
+    Alias for `hmac::hkdf{Sha512, HASH_SIZE, BLOCK_SIZE}` in `std::hash::sha512`.
+  *>
+  alias hkdf;
+
+  <*
+    Alias for `hmac::hkdf_expand{Sha512, HASH_SIZE, BLOCK_SIZE}` in `std::hash::sha512`.
+  *>
+  alias hkdf_expand;
+
+  <*
+    Alias for `hmac::hkdf_extract{Sha512, HASH_SIZE, BLOCK_SIZE}` in `std::hash::sha512`.
+  *>
+  alias hkdf_extract;
+
+  <*
+    Alias for `hmac::hash{Sha512, HASH_SIZE, BLOCK_SIZE}` in `std::hash::sha512`.
+  *>
+  alias hmac;
+
+  <*
+    Alias for `hmac::pbkdf2{Sha512, HASH_SIZE, BLOCK_SIZE}` in `std::hash::sha512`.
+  *>
+  alias pbkdf2;
+  <*
+    Block size in `hash/sha512`, defined as `128`.
+  *>
+  const BLOCK_SIZE;
+  <*
+    Hash size in `hash/sha512`, defined as `64`.
+  *>
+  const HASH_SIZE;
+  <*
+    Represents hash truncation type in `hash/sha512`. Refer to the type as `HashTruncationType` in declarations that use this module.
+  *>
+  enum HashTruncationType;
+  <*
+    Finish processing the accumulated input and return the digest. Initialize a new state before processing another message.
+  *>
+  fn char[HASH_SIZE] Sha512.final(&self);
+
+  <*
+    @param [in] data
+  *>
+  fn char[HASH_SIZE] hash(char[] data);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void Sha512.init(&self);
+
+  <*
+    @param [in] data
+    @require data.len <= long::max
+  *>
+  fn void Sha512.update(&self, char[] data);
+  <*
+    Represents sha512 in `hash/sha512`. Available operations include `final`, `init` and `update`.
+  *>
+  struct Sha512;

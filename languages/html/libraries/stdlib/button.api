@@ -1,0 +1,67 @@
+--- The button element represents a button labeled by its contents.
+---@element button
+
+--- This Boolean attribute lets you specify that the button should have input focus when the page loads, unless the user overrides it, for example by typing in a different control. Only one form-associated element in a document can have this attribute specified.
+---@attribute autofocus
+---@scope button
+
+--- This Boolean attribute indicates that the user cannot interact with the button. If this attribute is not specified, the button inherits its setting from the containing element, for example `<fieldset>`; if there is no containing element with the **disabled** attribute set, then the button is enabled.
+---@attribute disabled
+---@scope button
+
+--- The form element that the button is associated with (its _form owner_). The value of the attribute must be the **id** attribute of a `<form>` element in the same document. If this attribute is not specified, the `<button>` element will be associated to an ancestor `<form>` element, if one exists. This attribute enables you to associate `<button>` elements to `<form>` elements anywhere within a document, not just as descendants of `<form>` elements.
+---@attribute form
+---@scope button
+
+--- The URI of a program that processes the information submitted by the button. If specified, it overrides the `action` attribute of the button's form owner.
+---@attribute formaction
+---@scope button
+
+--- If the button is a submit button, this attribute specifies the type of content that is used to submit the form to the server.
+---@attribute formenctype
+---@scope button
+---@value application/x-www-form-urlencoded
+---@value multipart/form-data
+---@value text/plain
+
+--- If the button is a submit button, this attribute specifies the HTTP method that the browser uses to submit the form.
+---@attribute formmethod
+---@scope button
+---@value dialog
+---@value get
+---@value post
+
+--- If the button is a submit button, this Boolean attribute specifies that the form is not to be validated when it is submitted. If this attribute is specified, it overrides the `novalidate` attribute of the button's form owner.
+---@attribute formnovalidate
+---@scope button
+
+--- If the button is a submit button, this attribute is a name or keyword indicating where to display the response that is received after submitting the form. This is a name of, or keyword for, a _browsing context_ (for example, tab, window, or inline frame). If this attribute is specified, it overrides the `target` attribute of the button's form owner. The following keywords have special meanings:
+---@attribute formtarget
+---@scope button
+
+--- The name of the button, which is submitted with the form data.
+---@attribute name
+---@scope button
+
+--- Turns the button into a popover control button; takes the ID of the popover element to control as its value.
+---@attribute popovertarget
+---@scope button
+
+--- Specifies the action to be performed on a popover element being controlled by the button.
+---@attribute popovertargetaction
+---@scope button
+
+--- The type of the button.
+---@attribute type
+---@scope button
+---@value button
+---@value reset
+---@value submit
+
+--- The initial value of the button. It defines the value associated with the button which is submitted with the form data. This value is passed to the server in params when the form is submitted.
+---@attribute value
+---@scope button
+
+--- The use of this attribute on a `<button>` is nonstandard and Firefox-specific. By default, unlike other browsers, Firefox persists the dynamic disabled state of a `<button>` across page loads. Setting the value of this attribute to `off` (i.e. `autocomplete="off"`) disables this feature. See bug 654072.
+---@attribute autocomplete
+---@scope button

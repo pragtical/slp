@@ -1,0 +1,27 @@
+# Import `flag` and use `flag.` to access its exports.
+flag = import("flag")
+
+# New returns an empty set of flags named after the program it parses for.
+New = fn(name) {}
+
+# Use `flag.String(name, value, usage)` after importing `flag`.
+String = fn(name, value, usage) {}
+
+# Use `flag.Int(name, value, usage)` after importing `flag`.
+Int = fn(name, value, usage) {}
+
+# Use `flag.Float(name, value, usage)` after importing `flag`.
+Float = fn(name, value, usage) {}
+
+# Use `flag.Bool(name, value, usage)` after importing `flag`.
+Bool = fn(name, value, usage) {}
+
+# Use `flag.Lookup(name)` after importing `flag`.
+Lookup = fn(name) {}
+
+# Use `flag.Usage()` after importing `flag`.
+Usage = fn() {}
+
+# Parse reads the command line of the program, past its name, and returns the
+# arguments that are not flags.
+Parse = fn() {}

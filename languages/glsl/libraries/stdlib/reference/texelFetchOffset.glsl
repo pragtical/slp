@@ -1,0 +1,23 @@
+/// texelFetchOffset performs a lookup of a single texel from texture coordinate P in the texture bound to sampler. Before fetching the texel, the offset specified in offset is added to P. offset must be a constant expression. The array layer is specified in the last component of P for array forms. The lod parameter (if present) specifies the level-of-detail from which the texel will be fetched.
+/// [GLSL reference](https://registry.khronos.org/OpenGL-Refpages/gl4/html/texelFetchOffset.xhtml)
+gvec4 texelFetchOffset(gsampler1D sampler, int P, int lod, int offset);
+
+/// texelFetchOffset performs a lookup of a single texel from texture coordinate P in the texture bound to sampler. Before fetching the texel, the offset specified in offset is added to P. offset must be a constant expression. The array layer is specified in the last component of P for array forms. The lod parameter (if present) specifies the level-of-detail from which the texel will be fetched.
+/// [GLSL reference](https://registry.khronos.org/OpenGL-Refpages/gl4/html/texelFetchOffset.xhtml)
+gvec4 texelFetchOffset(gsampler2D sampler, ivec2 P, int lod, ivec2 offset);
+
+/// texelFetchOffset performs a lookup of a single texel from texture coordinate P in the texture bound to sampler. Before fetching the texel, the offset specified in offset is added to P. offset must be a constant expression. The array layer is specified in the last component of P for array forms. The lod parameter (if present) specifies the level-of-detail from which the texel will be fetched.
+/// [GLSL reference](https://registry.khronos.org/OpenGL-Refpages/gl4/html/texelFetchOffset.xhtml)
+gvec4 texelFetchOffset(gsampler3D sampler, ivec3 P, int lod, ivec3 offset);
+
+/// texelFetchOffset performs a lookup of a single texel from texture coordinate P in the texture bound to sampler. Before fetching the texel, the offset specified in offset is added to P. offset must be a constant expression. The array layer is specified in the last component of P for array forms. The lod parameter (if present) specifies the level-of-detail from which the texel will be fetched.
+/// [GLSL reference](https://registry.khronos.org/OpenGL-Refpages/gl4/html/texelFetchOffset.xhtml)
+gvec4 texelFetchOffset(gsampler2DRect sampler, ivec2 P, ivec2 offset);
+
+/// texelFetchOffset performs a lookup of a single texel from texture coordinate P in the texture bound to sampler. Before fetching the texel, the offset specified in offset is added to P. offset must be a constant expression. The array layer is specified in the last component of P for array forms. The lod parameter (if present) specifies the level-of-detail from which the texel will be fetched.
+/// [GLSL reference](https://registry.khronos.org/OpenGL-Refpages/gl4/html/texelFetchOffset.xhtml)
+gvec4 texelFetchOffset(gsampler1DArray sampler, ivec2 P, int lod, ivec2 offset);
+
+/// texelFetchOffset performs a lookup of a single texel from texture coordinate P in the texture bound to sampler. Before fetching the texel, the offset specified in offset is added to P. offset must be a constant expression. The array layer is specified in the last component of P for array forms. The lod parameter (if present) specifies the level-of-detail from which the texel will be fetched.
+/// [GLSL reference](https://registry.khronos.org/OpenGL-Refpages/gl4/html/texelFetchOffset.xhtml)
+gvec4 texelFetchOffset(gsampler2DArray sampler, ivec3 P, int lod, ivec2 offset);

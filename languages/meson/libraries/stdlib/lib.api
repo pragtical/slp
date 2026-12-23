@@ -1,0 +1,4 @@
+--- Represents either a shared or static library
+---@class lib
+---@container lib
+---@extends build_tgt

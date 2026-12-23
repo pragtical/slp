@@ -1,0 +1,320 @@
+<*
+  Use `import std::time;` for time support. The module provides `Month`, `Weekday`, `day` and `from_float`.
+*>
+module std::time;
+  <*
+    Day in `time`, defined as `(Duration)24 * HOUR`.
+  *>
+  const Duration DAY;
+  <*
+    Duration zero in `time`, defined as `(Duration)0`.
+  *>
+  const Duration DURATION_ZERO;
+  <*
+    Forever in `time`, defined as `(Duration)long::max`.
+  *>
+  const Duration FOREVER;
+  <*
+    Forever past in `time`, defined as `(Duration)long::min`.
+  *>
+  const Duration FOREVER_PAST;
+  <*
+    Hour in `time`, defined as `(Duration)60 * MIN`.
+  *>
+  const Duration HOUR;
+  <*
+    Min in `time`, defined as `(Duration)60 * SEC`.
+  *>
+  const Duration MIN;
+  <*
+    Month in `time`, defined as `(Duration)30 * DAY`.
+  *>
+  const Duration MONTH;
+  <*
+    Ms in `time`, defined as `(Duration)1_000`.
+  *>
+  const Duration MS;
+  <*
+    Sec in `time`, defined as `(Duration)1_000_000`.
+  *>
+  const Duration SEC;
+  <*
+    Us in `time`, defined as `(Duration)1`.
+  *>
+  const Duration US;
+  <*
+    Week in `time`, defined as `(Duration)7 * DAY`.
+  *>
+  const Duration WEEK;
+  <*
+    Year in `time`, defined as `(Duration)36525 * DAY / 100`.
+  *>
+  const Duration YEAR;
+  <*
+    Nano duration zero in `time`, defined as `(NanoDuration)0`.
+  *>
+  const NanoDuration NANO_DURATION_ZERO;
+  <*
+    Far future in `time`, defined as `(Time)long::max`.
+  *>
+  const Time FAR_FUTURE;
+  <*
+    Far past in `time`, defined as `(Time)long::min`.
+  *>
+  const Time FAR_PAST;
+  <*
+    Represents month in `time`. Refer to the type as `Month` in declarations that use this module.
+  *>
+  enum Month;
+  <*
+    Represents weekday in `time`. Refer to the type as `Weekday` in declarations that use this module.
+  *>
+  enum Weekday;
+  <*
+    Convert the input to duration. Returns `(Duration)((long)nd / 1_000)`.
+  *>
+  fn Duration NanoDuration.to_duration(nd);
+
+  <*
+    Return the difference between two times.
+
+    FAR_FUTURE - time = FOREVER
+    FAR_FUTURE - FAR_FUTURE = FOREVER
+    FAR_PAST - time = FOREVER_PAST
+    FAR_PAST - FAR_PAST = FOREVER_PAST
+
+    Value will saturate, so any value exceeding FOREVER and FOREVER_PAST sentinels
+    will saturate to those values.
+  *>
+  fn Duration Time.diff_us(time, Time other);
+
+  <*
+    @param d : "The number of days"
+    @return "The resulting duration"
+
+    @require [d] @ok(d.overflow_mul((long)DAY)) : "The number of days would overflow the duration"
+  *>
+  fn Duration day(long d);
+
+  <*
+    @param s : "The duration in a floating point second"
+
+    @require s.is_inf() || (s * (double)SEC < long::max && s * (double)SEC > long::min): "The value is out of range"
+  *>
+  fn Duration from_float(double s);
+
+  <*
+    @param h : "The number of hours"
+    @return "The resulting duration"
+
+    @require [h] @ok(h.overflow_mul((long)HOUR)) : "The number of hours would overflow the duration"
+  *>
+  fn Duration hour(long h);
+
+  <*
+    @param m : "The number of minutes"
+    @return "The resulting duration"
+
+    @require [m] @ok(m.overflow_mul((long)MIN)) : "The number of minutes would overflow the duration"
+  *>
+  fn Duration min(long m);
+
+  <*
+    @param m : "The number of months"
+    @return "The resulting duration, assuming 1 month = 30 days"
+
+    @require [m] @ok(m.overflow_mul((long)MONTH)) : "The number of months would overflow the duration"
+  *>
+  fn Duration month(long m);
+
+  <*
+    @param ms : "The number of milliseconds"
+    @return "The resulting duration"
+
+    @require [ms] @ok(ms.overflow_mul((long)MS)) : "The number of milliseconds would overflow the duration"
+  *>
+  fn Duration ms(long ms);
+
+  <*
+    @param s : "The number of seconds"
+    @return "The resulting duration"
+
+    @require [s] @ok(s.overflow_mul((long)SEC)) : "The number of seconds would overflow the duration"
+  *>
+  fn Duration sec(long s);
+
+  <*
+    @param us : "The number of microseconds"
+    @return "The resulting duration"
+  *>
+  fn Duration us(long us);
+
+  <*
+    @param w : "The number of weeks"
+    @return "The resulting duration"
+
+    @require [w] @ok(w.overflow_mul((long)WEEK)) : "The number of weeks would overflow the duration"
+  *>
+  fn Duration week(long w);
+
+  <*
+    @param y : "The number of years"
+    @return "The resulting duration, assuming 1 year = 365.25 days"
+
+    @require [y] @ok(y.overflow_mul((long)YEAR)) : "The number of years would overflow the duration"
+  *>
+  fn Duration year(long y);
+  <*
+    Convert the input to nano. Returns `_time_mul(NanoDuration, td, 1_000)`.
+  *>
+  fn NanoDuration Duration.to_nano(td);
+  <*
+    Returns `self.unit_str(tmem, use_short_units)`.
+  *>
+  fn String NanoDuration.tunit_str(&self, bool use_short_units = true);
+  <*
+    Unit string for `NanoDuration`. The allocator determines the lifetime of the returned storage. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/time/time.c3#L263)
+  *>
+  fn String NanoDuration.unit_str(&self, Allocator allocator, bool use_short_units = true);
+  <*
+    Shift the time by the supplied number of days. Returns `time + day(days)`.
+  *>
+  fn Time Time.add_days(time, long days);
+
+  <*
+    Add a duration.
+
+    The following behaviour applies:
+    FAR_FUTURE + duration = FAR_FUTURE
+    FAR_PAST + duration = FAR_PAST
+    time + FOREVER = FAR_FUTURE
+    time + FOREVER_PAST = FAR_PAST
+    FAR_FUTURE + FOREVER_PAST = FAR_FUTURE
+    FAR_PAST + FOREVER = FAR_PAST
+
+    Addition and subtraction will saturate to FAR_FUTURE and FAR_PAST.
+  *>
+  fn Time Time.add_duration(time, Duration duration);
+  <*
+    Shift the time by the supplied number of hours. Returns `time + hour(hours)`.
+  *>
+  fn Time Time.add_hours(time, long hours);
+  <*
+    Shift the time by the supplied number of minutes. Returns `time + min(minutes)`.
+  *>
+  fn Time Time.add_minutes(time, long minutes);
+  <*
+    Shift the time by the supplied number of seconds. Returns `time + sec(seconds)`.
+  *>
+  fn Time Time.add_seconds(time, long seconds);
+  <*
+    Shift the time by the supplied number of weeks. Returns `time + week(weeks)`.
+  *>
+  fn Time Time.add_weeks(time, long weeks);
+
+  <*
+    Subtract a duration.
+
+    The following behaviour applies:
+    FAR_FUTURE - duration = FAR_FUTURE
+    FAR_PAST - duration = FAR_PAST
+    time - FOREVER = FAR_PAST
+    time - FOREVER_PAST = FAR_FUTURE
+    FAR_FUTURE - FOREVER = FAR_FUTURE
+    FAR_PAST - FOREVER_PAST = FAR_PAST
+
+    Addition and subtraction will saturate to FAR_FUTURE and FAR_PAST.
+  *>
+  fn Time Time.sub_duration(time, Duration duration);
+  <*
+    Now for `time`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/time/time.c3#L160)
+  *>
+  fn Time now();
+  <*
+    Convert the input to sec. Returns `_div_time_to_float(nd, SEC)`.
+  *>
+  fn double Duration.to_sec(nd);
+  <*
+    Convert the input to sec. Returns `(double)nd / 1_000_000_000.0`.
+  *>
+  fn double NanoDuration.to_sec(nd);
+  <*
+    Calculate the difference between two times in days.
+  *>
+  fn double Time.diff_days(time, Time other);
+  <*
+    Calculate the difference between two times in hours.
+  *>
+  fn double Time.diff_hours(time, Time other);
+  <*
+    Calculate the difference between two times in min.
+  *>
+  fn double Time.diff_min(time, Time other);
+  <*
+    Calculate the difference between two times in months.
+  *>
+  fn double Time.diff_months(time, Time other);
+  <*
+    Calculate the difference between two times in sec.
+  *>
+  fn double Time.diff_sec(time, Time other);
+  <*
+    Calculate the difference between two times in weeks.
+  *>
+  fn double Time.diff_weeks(time, Time other);
+  <*
+    Calculate the difference between two times in years.
+  *>
+  fn double Time.diff_years(time, Time other);
+
+  <*
+    Convert to seconds.
+
+    Far past => -double::inf
+    Far future => double::inf
+  *>
+  fn double Time.to_seconds(time);
+  <*
+    Compare to for `Time`. Usage: `value.compare_to(other)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/time/time.c3#L205)
+  *>
+  fn int Time.compare_to(time, Time other);
+  <*
+    Convert the input to milliseconds. Returns `_time_div(long, td, 1_000)`.
+  *>
+  fn long Duration.to_ms(td);
+  <*
+    Convert the input to milliseconds. Returns `(long)nd / 1_000_000`.
+  *>
+  fn long NanoDuration.to_ms(nd);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? NanoDuration.to_format(&self, Formatter* formatter);
+  <*
+    Mult for `Duration`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/time/time.c3#L247)
+  *>
+  macro Duration Duration.mult(#td, long #val);
+  <*
+    Represents date time in `time`. Refer to the type as `DateTime` in declarations that use this module.
+  *>
+  struct DateTime;
+  <*
+    Represents tz date time in `time`. Refer to the type as `TzDateTime` in declarations that use this module.
+  *>
+  struct TzDateTime;
+  <*
+    Represents clock in `time`. Refer to the type as `Clock` in declarations that use this module.
+  *>
+  typedef Clock;
+  <*
+    Represents duration in `time`. Pass to `Time.add_duration()` and `Time.sub_duration()`.
+  *>
+  typedef Duration;
+  <*
+    Represents nano duration in `time`. Returned by `Duration.to_nano()`.
+  *>
+  typedef NanoDuration;
+  <*
+    Represents time in `time`. Returned by `std.time.now()`.
+  *>
+  typedef Time;

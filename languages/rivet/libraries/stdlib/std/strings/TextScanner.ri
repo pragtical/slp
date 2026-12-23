@@ -1,0 +1,54 @@
+import std/strings;
+
+/// Simplifies writing small scanners/parsers by providing safe methods to scan
+/// texts character by character, peek for the next characters, go back, etc.
+pub struct TextScanner {
+
+  /// Access `TextScanner.input` from `std/strings`.
+  pub input: string;
+
+  /// Access `TextScanner.len` from `std/strings`.
+  pub len: uint;
+
+  /// Returns a stack allocated instance of TextScanner.
+  pub func new(input: string) -> Self;
+
+  /// Returns the next character code from the input text or `none` if it
+  /// can't reach the next character. Advances the scanner position.
+  pub func next(mut self) -> ?uint8;
+
+  /// Skips ahead `n` characters, stopping at the end of the input; `skip` is
+  /// slightly faster than `.next()`.
+  pub func skip(mut self, n: uint := 1);
+
+  /// Returns the character code from the input text at position + `n` or `none` if
+  /// it can't peek `n` characters ahead.
+  /// Unlike `.next()`, `.peek()` does not change the state of the scanner.
+  pub func peek(&self, n: uint := 0) -> ?uint8;
+
+  /// Goes back `n` characters from the current scanner position.
+  pub func back(mut self, n: uint := 1);
+
+  /// Returns the character code from the input text at position - `n` or `none` if
+  /// it can't peek `n` characters back.
+  /// Unlike `.back()`, `.peek_back()` does not change the state of the scanner.
+  pub func peek_back(&self, n: uint := 1) -> ?uint8;
+
+  /// Returns the current character code from the input text or `none` at the start
+  /// of the input text.
+  /// NOTE: after `c := ts.next()`, `ts.current()` will also return `c`.
+  pub func current(self) -> ?uint8;
+
+  /// Has the same effect as `while c := ts.next() -> {}` i.e. after calling `.goto_end()`,
+  /// the scanner will be at the end of the input text.
+  /// Further `.next()` calls will return `none`, unless you go back.
+  pub func goto_end(mut self);
+
+  /// Returns how many characters remain from current position.
+  pub func remaining(&self) -> uint;
+
+  /// Resets the internal state of the scanner. After calling `.reset()`, `.next()`
+  /// will start reading again from the start of the input text.
+  pub func reset(mut self);
+
+}

@@ -1,0 +1,11 @@
+--- Boolean true without quotes.
+---@literal true
+
+--- Boolean false without quotes.
+---@literal false
+
+--- Positive floating-point infinity.
+---@literal inf
+
+--- Floating-point not-a-number value.
+---@literal nan

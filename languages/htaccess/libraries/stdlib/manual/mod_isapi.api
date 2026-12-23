@@ -1,0 +1,24 @@
+--- Record HSE_APPEND_LOG_PARAMETER requests from ISAPI extensions to the error log
+--- Module `mod_isapi`. Requires `AllowOverride FileInfo`.
+---@directive ISAPIAppendLogToErrors
+---@syntax ISAPIAppendLogToErrors on|off
+
+--- Record HSE_APPEND_LOG_PARAMETER requests from ISAPI extensions to the query field
+--- Module `mod_isapi`. Requires `AllowOverride FileInfo`.
+---@directive ISAPIAppendLogToQuery
+---@syntax ISAPIAppendLogToQuery on|off
+
+--- Fake asynchronous support for ISAPI callbacks
+--- Module `mod_isapi`. Requires `AllowOverride FileInfo`.
+---@directive ISAPIFakeAsync
+---@syntax ISAPIFakeAsync on|off
+
+--- Log unsupported feature requests from ISAPI extensions
+--- Module `mod_isapi`. Requires `AllowOverride FileInfo`.
+---@directive ISAPILogNotSupported
+---@syntax ISAPILogNotSupported on|off
+
+--- Size of the Read Ahead Buffer sent to ISAPI extensions
+--- Module `mod_isapi`. Requires `AllowOverride FileInfo`.
+---@directive ISAPIReadAheadBuffer
+---@syntax ISAPIReadAheadBuffer size

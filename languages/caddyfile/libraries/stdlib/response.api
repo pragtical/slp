@@ -1,0 +1,16 @@
+--- Inside `reverse_proxy`'s `handle_response`, send the upstream response
+--- to the client. Supply a replacement status code to override the original.
+---@directive copy_response
+---@syntax copy_response [<status>]
+
+--- In `handle_response`, copy upstream response headers to the downstream
+--- response. Use `include` or `exclude` to restrict the fields copied.
+---@directive copy_response_headers
+---@syntax copy_response_headers [<matcher>]
+
+--- Older spelling of `basic_auth`. Prefer `basic_auth` in new configurations.
+---@directive basicauth
+
+--- Older spelling of `log_skip`. Prefer `log_skip` to exclude selected
+--- requests from access logs.
+---@directive skip_log

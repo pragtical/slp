@@ -1,0 +1,231 @@
+# A File object is a representation of a file in the underlying platform.
+class File < IO
+
+  # Opens the file at the given `path` according to the given `mode`; creates and returns a new File object for that file.
+  def initialize: (string | _ToPath | int file_name, ?string | int mode, ?int perm) -> void
+
+  # Converts a pathname to an absolute pathname. Relative paths are referenced from the current working directory of the process unless *dir_string* is given, in which case it will be used as the starting point. If the given pathname starts with a ```~`'' it is NOT expanded, it is treated as a normal directory name.
+  def self.absolute_path: (string | _ToPath file_name, ?string | _ToPath dir_string) -> String
+
+  # Returns `true` if `file_name` is an absolute path, and `false` otherwise.
+  def self.absolute_path?: (string | _ToPath file_name) -> bool
+
+  # Returns the last access time for the named file as a Time object.
+  def self.atime: (string | _ToPath | IO file_name) -> Time
+
+  # Returns the last component of the filename given in *file_name* (after first stripping trailing separators), which can be formed using both File::SEPARATOR and File::ALT_SEPARATOR as the separator when File::ALT_SEPARATOR is not `nil`. If *suffix* is given and present at the end of *file_name*, it is removed. If *suffix* is ".*", any extension will be removed.
+  def self.basename: (string | _ToPath file_name, ?string suffix) -> String
+
+  # Returns the birth time for the named file.
+  def self.birthtime: (string | _ToPath | IO file_name) -> Time
+
+  # Returns `true` if `filepath` points to a block device, `false` otherwise:
+  def self.blockdev?: (string | _ToPath | IO file_name) -> bool
+
+  # Returns `true` if `filepath` points to a character device, `false` otherwise.
+  def self.chardev?: (string | _ToPath | IO file_name) -> bool
+
+  # Changes permission bits on the named file(s) to the bit pattern represented by *mode_int*. Actual effects are operating system dependent (see the beginning of this section). On Unix systems, see `chmod(2)` for details. Returns the number of files processed.
+  def self.chmod: (int mode, *string | _ToPath file_name) -> Integer
+
+  # Changes the owner and group of the named file(s) to the given numeric owner and group id's. Only a process with superuser privileges may change the owner of a file. The current owner of a file may change the file's group to any group to which the owner belongs. A `nil` or -1 owner or group id is ignored. Returns the number of files processed.
+  def self.chown: (int? owner, int? group, *string | _ToPath file_name) -> Integer
+
+  # Returns the change time for the named file (the time at which directory information about the file was changed, not the file itself).
+  def self.ctime: (string | _ToPath | IO file_name) -> Time
+
+  # Alias for `unlink`. Deletes the named files, returning the number of names passed as arguments. Raises an exception on any error. Since the underlying implementation relies on the `unlink(2)` system call, the type of exception raised depends on its error type (see https://linux.die.net/man/2/unlink) and has the form of e.g. Errno::ENOENT.
+  def self.delete: (*::string | ::_ToPath file_name) -> ::Integer
+
+  # With string `object` given, returns `true` if `path` is a string path leading to a directory, or to a symbolic link to a directory; `false` otherwise:
+  def self.directory?: (string | _ToPath | IO path) -> bool
+
+  # Returns all components of the filename given in *file_name* except the last one (after first stripping trailing separators). The filename can be formed using both File::SEPARATOR and File::ALT_SEPARATOR as the separator when File::ALT_SEPARATOR is not `nil`.
+  def self.dirname: (string | _ToPath file_name, ?Integer level) -> String
+
+  # Alias for `zero?`. Returns `true` if the named file exists and has a zero size.
+  def self.empty?: (::string | ::_ToPath | ::IO file_name) -> bool
+
+  # Returns `true` if the named file is executable by the effective user and group id of this process. See eaccess(3).
+  def self.executable?: (string | _ToPath file_name) -> bool
+
+  # Returns `true` if the named file is executable by the real user and group id of this process. See access(3).
+  def self.executable_real?: (string | _ToPath file_name) -> bool
+
+  # Return `true` if the named file exists.
+  def self.exist?: (string | _ToPath | IO file_name) -> bool
+
+  # Converts a pathname to an absolute pathname. Relative paths are referenced from the current working directory of the process unless `dir_string` is given, in which case it will be used as the starting point. The given pathname may start with a ```~`'', which expands to the process owner's home directory (the environment variable `HOME` must be set correctly). ```~`*user*'' expands to the named user's home directory.
+  def self.expand_path: (string | _ToPath file_name, ?string | _ToPath dir_string) -> String
+
+  # Returns the extension (the portion of file name in `path` starting from the last period).
+  def self.extname: (string | _ToPath path) -> String
+
+  # Returns `true` if the named `file` exists and is a regular file.
+  def self.file?: (string | _ToPath | IO file) -> bool
+
+  # Returns true if `path` matches against `pattern`. The pattern is not a regular expression; instead it follows rules similar to shell filename globbing. It may contain the following metacharacters:
+  def self.fnmatch: (string pattern, string | _ToPath path, ?int flags) -> bool
+
+  # Alias for `fnmatch`. Returns true if `path` matches against `pattern`. The pattern is not a regular expression; instead it follows rules similar to shell filename globbing. It may contain the following metacharacters:
+  def self.fnmatch?: (::string pattern, ::string | ::_ToPath path, ?::int flags) -> bool
+
+  # Identifies the type of the named file; the return string is one of ```file`'', ```directory`'', ```characterSpecial`'', ```blockSpecial`'', ```fifo`'', ```link`'', ```socket`'', or ```unknown`''.
+  def self.ftype: (string | _ToPath file_name) -> String
+
+  # Returns `true` if the named file exists and the effective group id of the calling process is the owner of the file. Returns `false` on Windows.
+  def self.grpowned?: (string | _ToPath | IO file_name) -> bool
+
+  # Returns `true` if the named files are identical.
+  def self.identical?: (string | _ToPath | IO file_1, string | _ToPath | IO file_2) -> bool
+
+  # Returns a new string formed by joining the strings using `"/"`.
+  def self.join: (*path) -> String
+
+  # Equivalent to File::chmod, but does not follow symbolic links (so it will change the permissions associated with the link, not the file referenced by the link). Often not available.
+  def self.lchmod: (int mode, *string | _ToPath file_name) -> Integer
+
+  # Equivalent to File::chown, but does not follow symbolic links (so it will change the owner associated with the link, not the file referenced by the link). Often not available. Returns number of files in the argument list.
+  def self.lchown: (int? owner, int? group, *string | _ToPath file_name) -> Integer
+
+  # Creates a new name for an existing file using a hard link. Will not overwrite *new_name* if it already exists (raising a subclass of SystemCallError). Not available on all platforms.
+  def self.link: (string | _ToPath old_name, string | _ToPath new_name) -> 0
+
+  # Like File::stat, but does not follow the last symbolic link; instead, returns a File::Stat object for the link itself.
+  def self.lstat: (string | _ToPath file_name) -> File::Stat
+
+  # Sets the access and modification times of each named file to the first two arguments. If a file is a symlink, this method acts upon the link itself as opposed to its referent; for the inverse behavior, see File.utime. Returns the number of file names in the argument list.
+  def self.lutime: (Time | Numeric atime, Time | Numeric mtime, *string | _ToPath file_name) -> Integer
+
+  # Creates a FIFO special file with name *file_name*. *mode* specifies the FIFO's permissions. It is modified by the process's umask in the usual way: the permissions of the created file are (mode & ~umask).
+  def self.mkfifo: (string | _ToPath file_name, ?int mode) -> 0
+
+  # Returns the modification time for the named file as a Time object.
+  def self.mtime: (string | _ToPath | IO file_name) -> Time
+
+  # Creates a new File object, via File.new with the given arguments.
+  def self.open: (string | _ToPath | int file_name, ?string | int mode, ?int perm) -> File
+
+  # Creates a new File object, via File.new with the given arguments.
+  def self.open: (string | _ToPath | int file_name, ?string | int mode, ?int perm) { (File) -> T } -> T
+
+  # Returns `true` if the named file exists and the effective used id of the calling process is the owner of the file.
+  def self.owned?: (string | _ToPath | IO file_name) -> bool
+
+  # Returns the string representation of the path
+  def self.path: (string | _ToPath path) -> String
+
+  # Returns `true` if `filepath` points to a pipe, `false` otherwise:
+  def self.pipe?: (string | _ToPath | IO file_name) -> bool
+
+  # Returns `true` if the named file is readable by the effective user and group id of this process. See eaccess(3).
+  def self.readable?: (string | _ToPath file_name) -> bool
+
+  # Returns `true` if the named file is readable by the real user and group id of this process. See access(3).
+  def self.readable_real?: (string | _ToPath file_name) -> bool
+
+  # Returns the name of the file referenced by the given link. Not available on all platforms.
+  def self.readlink: (string | _ToPath link_name) -> String
+
+  # Returns the real (absolute) pathname of *pathname* in the actual filesystem. The real pathname doesn't contain symlinks or useless dots.
+  def self.realdirpath: (string | _ToPath pathname, ?string | _ToPath dir_string) -> String
+
+  # Returns the real (absolute) pathname of *pathname* in the actual filesystem not containing symlinks or useless dots.
+  def self.realpath: (string | _ToPath pathname, ?string | _ToPath dir_string) -> String
+
+  # Renames the given file to the new name. Raises a SystemCallError if the file cannot be renamed.
+  def self.rename: (string | _ToPath old_name, string | _ToPath new_name) -> 0
+
+  # Returns `true` if the named file has the setgid bit set.
+  def self.setgid?: (string | _ToPath | IO file_name) -> bool
+
+  # Returns `true` if the named file has the setuid bit set.
+  def self.setuid?: (string | _ToPath | IO file_name) -> bool
+
+  # Returns the size of `file_name`.
+  def self.size: (string | _ToPath | IO file_name) -> Integer
+
+  # Returns `nil` if `file_name` doesn't exist or has zero size, the size of the file otherwise.
+  def self.size?: (string | _ToPath | IO file_name) -> Integer?
+
+  # Returns `true` if `filepath` points to a socket, `false` otherwise:
+  def self.socket?: (string | _ToPath | IO file_name) -> bool
+
+  # Splits the given string into a directory and a file component and returns them in a two-element array. See also File::dirname and File::basename.
+  def self.split: (string | _ToPath file_name) -> [ String, String ]
+
+  # Returns a File::Stat object for the file at `filepath` (see File::Stat):
+  def self.stat: (string | _ToPath file_name) -> File::Stat
+
+  # Returns `true` if the named file has the sticky bit set.
+  def self.sticky?: (string | _ToPath | IO file_name) -> bool
+
+  # Creates a symbolic link called *new_name* for the existing file *old_name*. Raises a NotImplemented exception on platforms that do not support symbolic links.
+  def self.symlink: (string | _ToPath old_name, string | _ToPath new_name) -> 0
+
+  # Returns `true` if `filepath` points to a symbolic link, `false` otherwise:
+  def self.symlink?: (string | _ToPath file_name) -> bool
+
+  # Truncates the file *file_name* to be at most *integer* bytes long. Not available on all platforms.
+  def self.truncate: (string | _ToPath file_name, int length) -> 0
+
+  # Returns the current umask value for this process. If the optional argument is given, set the umask to that value and return the previous value. Umask values are *subtracted* from the default permissions, so a umask of `0222` would make a file read-only for everyone.
+  def self.umask: (?int umask) -> Integer
+
+  # Deletes the named files, returning the number of names passed as arguments. Raises an exception on any error. Since the underlying implementation relies on the `unlink(2)` system call, the type of exception raised depends on its error type (see https://linux.die.net/man/2/unlink) and has the form of e.g. Errno::ENOENT.
+  def self.unlink: (*string | _ToPath file_name) -> Integer
+
+  # Sets the access and modification times of each named file to the first two arguments. If a file is a symlink, this method acts upon its referent rather than the link itself; for the inverse behavior see File.lutime. Returns the number of file names in the argument list.
+  def self.utime: (Time | Numeric atime, Time | Numeric mtime, *string | _ToPath file_name) -> Integer
+
+  # If *file_name* is readable by others, returns an integer representing the file permission bits of *file_name*. Returns `nil` otherwise. The meaning of the bits is platform dependent; on Unix systems, see `stat(2)`.
+  def self.world_readable?: (string | _ToPath | IO file_name) -> Integer?
+
+  # If *file_name* is writable by others, returns an integer representing the file permission bits of *file_name*. Returns `nil` otherwise. The meaning of the bits is platform dependent; on Unix systems, see `stat(2)`.
+  def self.world_writable?: (string | _ToPath | IO file_name) -> Integer?
+
+  # Returns `true` if the named file is writable by the effective user and group id of this process. See eaccess(3).
+  def self.writable?: (string | _ToPath file_name) -> bool
+
+  # Returns `true` if the named file is writable by the real user and group id of this process. See access(3).
+  def self.writable_real?: (string | _ToPath file_name) -> bool
+
+  # Returns `true` if the named file exists and has a zero size.
+  def self.zero?: (string | _ToPath | IO file_name) -> bool
+
+  # Returns the last access time (a Time object) for *file*, or epoch if *file* has not been accessed.
+  def atime: () -> Time
+
+  # Returns the birth time for *file*.
+  def birthtime: () -> Time
+
+  # Changes permission bits on *file* to the bit pattern represented by *mode_int*. Actual effects are platform dependent; on Unix systems, see `chmod(2)` for details. Follows symbolic links. Also see File#lchmod.
+  def chmod: (int mode) -> (0 | nil)
+
+  # Changes the owner and group of *file* to the given numeric owner and group id's. Only a process with superuser privileges may change the owner of a file. The current owner of a file may change the file's group to any group to which the owner belongs. A `nil` or -1 owner or group id is ignored. Follows symbolic links. See also File#lchown.
+  def chown: (int? owner, int? group) -> (0 | nil)
+
+  # Returns the change time for *file* (that is, the time directory information about the file was changed, not the file itself).
+  def ctime: () -> Time
+
+  # Locks or unlocks file `self` according to the given `locking_constant`, a bitwise OR of the values in the table below.
+  def flock: (int locking_constant) -> (0 | false)
+
+  # Like File#stat, but does not follow the last symbolic link; instead, returns a File::Stat object for the link itself:
+  def lstat: () -> (File::Stat | nil)
+
+  # Returns the modification time for *file*.
+  def mtime: () -> Time
+
+  # Returns the pathname used to create *file* as a string. Does not normalize the name.
+  def path: () -> String
+
+  # Returns the size of *file* in bytes.
+  def size: () -> Integer
+
+  # Alias for `path`. Returns the pathname used to create *file* as a string. Does not normalize the name.
+  def to_path: () -> ::String
+
+  # Truncates *file* to at most *integer* bytes. The file must be opened for writing. Not available on all platforms.
+  def truncate: (int length) -> 0
+end

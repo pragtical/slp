@@ -1,0 +1,107 @@
+--- Read or set the object used for inherited keys and methods.
+--- `BaseObject := Object.Base` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@property Base
+---@syntax BaseObject := Object.Base
+---@scope Object
+
+--- Return a shallow copy. References to nested objects remain shared.
+--- `Clone := Object.Clone()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method Clone()
+---@syntax Clone := Object.Clone()
+---@scope Object
+
+--- Count the object's own key-value pairs, including string keys.
+--- `Count := Object.Count()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method Count()
+---@syntax Count := Object.Count()
+---@scope Object
+
+--- Delete a key or range without shifting higher integer keys.
+--- `RemovedValue := Object.Delete(Key)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method Delete(Key)
+---@syntax RemovedValue := Object.Delete(Key)
+---@scope Object
+
+--- Get the address of a field's string data. A later modification can invalidate the address.
+--- `Ptr := Object.GetAddress(Key)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method GetAddress(Key)
+---@syntax Ptr := Object.GetAddress(Key)
+---@scope Object
+
+--- Read the object's key capacity or the byte capacity of a string field.
+--- `MaxItems := Object.GetCapacity()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method GetCapacity()
+---@syntax MaxItems := Object.GetCapacity()
+---@scope Object
+
+--- Check for an own key. Inherited keys do not count.
+--- `HasKey := Object.HasKey(Key)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method HasKey(Key)
+---@syntax HasKey := Object.HasKey(Key)
+---@scope Object
+
+--- Legacy insertion method. Use InsertAt for integer positions or assign a named field directly.
+--- `Object.Insert(Pos, Value1 [, Value2, ... ValueN ])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method Insert(Pos, Value1 [, Value2, ... ValueN ])
+---@syntax Object.Insert(Pos, Value1 [, Value2, ... ValueN ])
+---@scope Object
+
+--- Insert one or more values at an integer position and shift higher keys.
+--- `Object.InsertAt(Pos, Value1 [, Value2, ... ValueN])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method InsertAt(Pos, Value1 [, Value2, ... ValueN])
+---@syntax Object.InsertAt(Pos, Value1 [, Value2, ... ValueN])
+---@scope Object
+
+--- Return the highest positive integer key or zero when no such key exists.
+--- `Length := Object.Length()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method Length()
+---@syntax Length := Object.Length()
+---@scope Object
+
+--- Return the highest integer key. The result is blank when there are no integer keys.
+--- `MaxIndex := Object.MaxIndex()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method MaxIndex()
+---@syntax MaxIndex := Object.MaxIndex()
+---@scope Object
+
+--- Return the lowest integer key. Check for a blank result before enumerating a range.
+--- `MinIndex := Object.MinIndex()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method MinIndex()
+---@syntax MinIndex := Object.MinIndex()
+---@scope Object
+
+--- Remove and return the last array element. Check Length first on an empty array.
+--- `RemovedValue := Object.Pop()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method Pop()
+---@syntax RemovedValue := Object.Pop()
+---@scope Object
+
+--- Append values after the highest positive integer key and return the new length.
+--- `Index := Object.Push([Value, Value2, ..., ValueN])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method Push([Value, Value2, ..., ValueN])
+---@syntax Index := Object.Push([Value, Value2, ..., ValueN])
+---@scope Object
+
+--- Legacy removal method. Choose Delete to preserve integer positions or RemoveAt to shift them.
+--- `Object.Remove(FirstKey, LastKey)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method Remove(FirstKey, LastKey)
+---@syntax Object.Remove(FirstKey, LastKey)
+---@scope Object
+
+--- Remove one or more array positions and shift later integer keys down.
+--- `RemovedValue := Object.RemoveAt(Pos)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method RemoveAt(Pos)
+---@syntax RemovedValue := Object.RemoveAt(Pos)
+---@scope Object
+
+--- Reserve slots for keys or bytes for a string field. Resizing may invalidate a field address.
+--- `MaxItems := Object.SetCapacity(MaxItems)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method SetCapacity(MaxItems)
+---@syntax MaxItems := Object.SetCapacity(MaxItems)
+---@scope Object
+
+--- Return an enumerator for the object's own key-value pairs. A For loop calls this automatically.
+--- `Enum := Object._NewEnum()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@method _NewEnum()
+---@syntax Enum := Object._NewEnum()
+---@scope Object

@@ -1,0 +1,1358 @@
+<*
+  Use `import std::math::vector;` for vector support. The module provides `IntVec2`, `IntVec3`, `IntVec4` and `Vec2`.
+*>
+module std::math::vector;
+  <*
+    Represents int vec2 in `math/vector`. Refer to the type as `IntVec2` in declarations that use this module.
+  *>
+  alias IntVec2;
+  <*
+    Represents int vec3 in `math/vector`. Refer to the type as `IntVec3` in declarations that use this module.
+  *>
+  alias IntVec3;
+  <*
+    Represents int vec4 in `math/vector`. Refer to the type as `IntVec4` in declarations that use this module.
+  *>
+  alias IntVec4;
+  <*
+    Represents vec2 in `math/vector`. Refer to the type as `Vec2` in declarations that use this module.
+  *>
+  alias Vec2;
+  <*
+    Represents vec3 in `math/vector`. Refer to the type as `Vec3` in declarations that use this module.
+  *>
+  alias Vec3;
+  <*
+    Represents vec4 in `math/vector`. Refer to the type as `Vec4` in declarations that use this module.
+  *>
+  alias Vec4;
+
+  <*
+    Call `self.cross(v2)` on a `double[<2>]` receiver. Computes `cross2(self, v2)`.
+  *>
+  fn double double[<2>].cross(self, double[<2>] v2);
+
+  <*
+    Call `self.angle(v2)` on a `double[<3>]` receiver. Computes `angle3(self, v2)`.
+  *>
+  fn double double[<3>].angle(self, double[<3>] v2);
+  <*
+    Returns `cubic_hermite3(v1, tangent1, v2, tangent2, amount)`.
+  *>
+  fn double[<3>] cubic_hermite(double[<3>] v1, double[<3>] tangent1, double[<3>] v2, double[<3>] tangent2, double amount);
+
+  <*
+    Call `self.barycentric(a, b, c)` on a `double[<3>]` receiver. Computes `barycentric3(self, a, b, c)`.
+  *>
+  fn double[<3>] double[<3>].barycentric(self, double[<3>] a, double[<3>] b, double[<3>] c);
+
+  <*
+    Call `self.cross(v2)` on a `double[<3>]` receiver. Computes `cross3(self, v2)`.
+  *>
+  fn double[<3>] double[<3>].cross(self, double[<3>] v2);
+
+  <*
+    Call `self.perpendicular()` on a `double[<3>]` receiver. Computes `perpendicular3(self)`.
+  *>
+  fn double[<3>] double[<3>].perpendicular(self);
+
+  <*
+    Call `self.project(model, projection, viewport)` on a `double[<3>]` receiver. Computes `project3(self, model, projection, viewport)`.
+  *>
+  fn double[<3>] double[<3>].project(self, Matrix4 model, Matrix4 projection, double[<4>] viewport);
+
+  <*
+    Call `self.refract(n, r)` on a `double[<3>]` receiver. Computes `refract3(self, n, r)`.
+  *>
+  fn double[<3>] double[<3>].refract(self, double[<3>] n, double r);
+
+  <*
+    Call `v1.rejection(v2)` on a `double[<3>]` receiver. Computes `rejection3(v1, v2)`.
+  *>
+  fn double[<3>] double[<3>].rejection(v1, double[<3>] v2);
+
+  <*
+    Call `self.rotate_axis(axis, angle)` on a `double[<3>]` receiver. Computes `rotate_axis_angle(self, axis, angle)`.
+  *>
+  fn double[<3>] double[<3>].rotate_axis(self, double[<3>] axis, double angle);
+
+  <*
+    Call `self.rotate_quat(q)` on a `double[<3>]` receiver. Computes `q * self`.
+  *>
+  fn double[<3>] double[<3>].rotate_quat(self, Quaternion q);
+
+  <*
+    Call `self.transform(mat)` on a `double[<3>]` receiver. Computes `transform3(self, mat)`.
+  *>
+  fn double[<3>] double[<3>].transform(self, Matrix4 mat);
+
+  <*
+    Call `self.unproject(model, projection, viewport)` on a `double[<3>]` receiver. Computes `unproject3(self, model, projection, viewport)`.
+  *>
+  fn double[<3>] double[<3>].unproject(self, Matrix4 model, Matrix4 projection, double[<4>] viewport);
+
+  <*
+    Call `self.cross(v2)` on a `float[<2>]` receiver. Computes `cross2(self, v2)`.
+  *>
+  fn float float[<2>].cross(self, float[<2>] v2);
+
+  <*
+    Call `self.angle(v2)` on a `float[<3>]` receiver. Computes `angle3(self, v2)`.
+  *>
+  fn float float[<3>].angle(self, float[<3>] v2);
+  <*
+    Returns `cubic_hermite3(v1, tangent1, v2, tangent2, amount)`.
+  *>
+  fn float[<3>] cubic_hermitef(float[<3>] v1, float[<3>] tangent1, float[<3>] v2, float[<3>] tangent2, float amount);
+
+  <*
+    Call `self.barycentric(a, b, c)` on a `float[<3>]` receiver. Computes `barycentric3(self, a, b, c)`.
+  *>
+  fn float[<3>] float[<3>].barycentric(self, float[<3>] a, float[<3>] b, float[<3>] c);
+
+  <*
+    Call `self.cross(v2)` on a `float[<3>]` receiver. Computes `cross3(self, v2)`.
+  *>
+  fn float[<3>] float[<3>].cross(self, float[<3>] v2);
+
+  <*
+    Call `self.perpendicular()` on a `float[<3>]` receiver. Computes `perpendicular3(self)`.
+  *>
+  fn float[<3>] float[<3>].perpendicular(self);
+
+  <*
+    Call `self.project(model, projection, viewport)` on a `float[<3>]` receiver. Computes `project3(self, model, projection, viewport)`.
+  *>
+  fn float[<3>] float[<3>].project(self, Matrix4f model, Matrix4f projection, float[<4>] viewport);
+
+  <*
+    Call `self.refract(n, r)` on a `float[<3>]` receiver. Computes `refract3(self, n, r)`.
+  *>
+  fn float[<3>] float[<3>].refract(self, float[<3>] n, float r);
+
+  <*
+    Call `v1.rejection(v2)` on a `float[<3>]` receiver. Computes `rejection3(v1, v2)`.
+  *>
+  fn float[<3>] float[<3>].rejection(v1, float[<3>] v2);
+
+  <*
+    Call `self.rotate_axis(axis, angle)` on a `float[<3>]` receiver. Computes `rotate_axis_angle(self, axis, angle)`.
+  *>
+  fn float[<3>] float[<3>].rotate_axis(self, float[<3>] axis, float angle);
+
+  <*
+    Call `self.rotate_quat(q)` on a `float[<3>]` receiver. Computes `q * self`.
+  *>
+  fn float[<3>] float[<3>].rotate_quat(self, Quaternionf q);
+
+  <*
+    Call `self.transform(mat)` on a `float[<3>]` receiver. Computes `transform3(self, mat)`.
+  *>
+  fn float[<3>] float[<3>].transform(self, Matrix4f mat);
+
+  <*
+    Call `self.unproject(model, projection, viewport)` on a `float[<3>]` receiver. Computes `unproject3(self, model, projection, viewport)`.
+  *>
+  fn float[<3>] float[<3>].unproject(self, Matrix4f model, Matrix4f projection, float[<4>] viewport);
+  <*
+    Convert the basis to mutually perpendicular unit vectors. The original directions must be linearly independent.
+  *>
+  fn void orthonormalize(double[<3>]* v1, double[<3>]* v2);
+  <*
+    Equivalent to `ortho_normalize3(v1, v2)`.
+  *>
+  fn void orthonormalizef(float[<3>]* v1, float[<3>]* v2);
+
+  <*
+    Call `x.and()` on a `bool[<*>]` receiver. Computes `$$reduce_and(x)`.
+  *>
+  macro bool bool[<*>].and(bool[<*>] x);
+
+  <*
+    Call `x.max()` on a `bool[<*>]` receiver. Computes `$$reduce_max(x)`.
+  *>
+  macro bool bool[<*>].max(bool[<*>] x);
+
+  <*
+    Call `x.min()` on a `bool[<*>]` receiver. Computes `$$reduce_min(x)`.
+  *>
+  macro bool bool[<*>].min(bool[<*>] x);
+
+  <*
+    Call `x.or()` on a `bool[<*>]` receiver. Computes `$$reduce_or(x)`.
+  *>
+  macro bool bool[<*>].or(bool[<*>] x);
+
+  <*
+    Call `x.product()` on a `bool[<*>]` receiver. Computes `$$reduce_mul(x)`.
+  *>
+  macro bool bool[<*>].product(bool[<*>] x);
+
+  <*
+    Call `x.sum()` on a `bool[<*>]` receiver. Computes `$$reduce_add(x)`.
+  *>
+  macro bool bool[<*>].sum(bool[<*>] x);
+
+  <*
+    Call `x.xor()` on a `bool[<*>]` receiver. Computes `$$reduce_xor(x)`.
+  *>
+  macro bool bool[<*>].xor(bool[<*>] x);
+
+  <*
+    Call `x.equals(y)` on a `double[<*>]` receiver. Computes `equals(x, y)`.
+  *>
+  macro bool double[<*>].equals(double[<*>] x, double[<*>] y);
+
+  <*
+    Call `x.is_normalized()` on a `double[<*>]` receiver. Computes `math::is_approx(x.length_sq(), 1.0, math::DOUBLE_VECTOR_EPSILON)`.
+  *>
+  macro bool double[<*>].is_normalized(double[<*>] x);
+
+  <*
+    Call `x.not_equals(y)` on a `double[<*>]` receiver. Computes `not_equals(x, y)`.
+  *>
+  macro bool double[<*>].not_equals(double[<*>] x, double[<*>] y);
+
+  <*
+    Call `x.equals(y)` on a `float[<*>]` receiver. Computes `equals(x, y)`.
+  *>
+  macro bool float[<*>].equals(float[<*>] x, float[<*>] y);
+
+  <*
+    Call `x.is_normalized()` on a `float[<*>]` receiver. Computes `math::is_approx(x.length_sq(), 1.0, math::FLOAT_VECTOR_EPSILON)`.
+  *>
+  macro bool float[<*>].is_normalized(float[<*>] x);
+
+  <*
+    Call `x.not_equals(y)` on a `float[<*>]` receiver. Computes `not_equals(x, y)`.
+  *>
+  macro bool float[<*>].not_equals(float[<*>] x, float[<*>] y);
+
+  <*
+    Call `x.comp_eq(y)` on a `bool[<*>]` receiver. Computes `$$veccompeq(x, y)`.
+  *>
+  macro bool[<*>] bool[<*>].comp_eq(bool[<*>] x, bool[<*>] y);
+
+  <*
+    Call `x.comp_ge(y)` on a `bool[<*>]` receiver. Computes `$$veccompge(x, y)`.
+  *>
+  macro bool[<*>] bool[<*>].comp_ge(bool[<*>] x, bool[<*>] y);
+
+  <*
+    Call `x.comp_gt(y)` on a `bool[<*>]` receiver. Computes `$$veccompgt(x, y)`.
+  *>
+  macro bool[<*>] bool[<*>].comp_gt(bool[<*>] x, bool[<*>] y);
+
+  <*
+    Call `x.comp_le(y)` on a `bool[<*>]` receiver. Computes `$$veccomple(x, y)`.
+  *>
+  macro bool[<*>] bool[<*>].comp_le(bool[<*>] x, bool[<*>] y);
+
+  <*
+    Call `x.comp_lt(y)` on a `bool[<*>]` receiver. Computes `$$veccomplt(x, y)`.
+  *>
+  macro bool[<*>] bool[<*>].comp_lt(bool[<*>] x, bool[<*>] y);
+
+  <*
+    Call `x.comp_ne(y)` on a `bool[<*>]` receiver. Computes `$$veccompne(x, y)`.
+  *>
+  macro bool[<*>] bool[<*>].comp_ne(bool[<*>] x, bool[<*>] y);
+
+  <*
+    Call `x.comp_eq(y)` on a `char[<*>]` receiver. Computes `$$veccompeq(x, y)`.
+  *>
+  macro bool[<*>] char[<*>].comp_eq(char[<*>] x, char[<*>] y);
+
+  <*
+    Call `x.comp_ge(y)` on a `char[<*>]` receiver. Computes `$$veccompge(x, y)`.
+  *>
+  macro bool[<*>] char[<*>].comp_ge(char[<*>] x, char[<*>] y);
+
+  <*
+    Call `x.comp_gt(y)` on a `char[<*>]` receiver. Computes `$$veccompgt(x, y)`.
+  *>
+  macro bool[<*>] char[<*>].comp_gt(char[<*>] x, char[<*>] y);
+
+  <*
+    Call `x.comp_le(y)` on a `char[<*>]` receiver. Computes `$$veccomple(x, y)`.
+  *>
+  macro bool[<*>] char[<*>].comp_le(char[<*>] x, char[<*>] y);
+
+  <*
+    Call `x.comp_lt(y)` on a `char[<*>]` receiver. Computes `$$veccomplt(x, y)`.
+  *>
+  macro bool[<*>] char[<*>].comp_lt(char[<*>] x, char[<*>] y);
+
+  <*
+    Call `x.comp_ne(y)` on a `char[<*>]` receiver. Computes `$$veccompne(x, y)`.
+  *>
+  macro bool[<*>] char[<*>].comp_ne(char[<*>] x, char[<*>] y);
+
+  <*
+    Call `x.comp_eq(y)` on a `double[<*>]` receiver. Computes `$$veccompeq(x, y)`.
+  *>
+  macro bool[<*>] double[<*>].comp_eq(double[<*>] x, double[<*>] y);
+
+  <*
+    Call `x.comp_ge(y)` on a `double[<*>]` receiver. Computes `$$veccompge(x, y)`.
+  *>
+  macro bool[<*>] double[<*>].comp_ge(double[<*>] x, double[<*>] y);
+
+  <*
+    Call `x.comp_gt(y)` on a `double[<*>]` receiver. Computes `$$veccompgt(x, y)`.
+  *>
+  macro bool[<*>] double[<*>].comp_gt(double[<*>] x, double[<*>] y);
+
+  <*
+    Call `x.comp_le(y)` on a `double[<*>]` receiver. Computes `$$veccomple(x, y)`.
+  *>
+  macro bool[<*>] double[<*>].comp_le(double[<*>] x, double[<*>] y);
+
+  <*
+    Call `x.comp_lt(y)` on a `double[<*>]` receiver. Computes `$$veccomplt(x, y)`.
+  *>
+  macro bool[<*>] double[<*>].comp_lt(double[<*>] x, double[<*>] y);
+
+  <*
+    Call `x.comp_ne(y)` on a `double[<*>]` receiver. Computes `$$veccompne(x, y)`.
+  *>
+  macro bool[<*>] double[<*>].comp_ne(double[<*>] x, double[<*>] y);
+
+  <*
+    Call `x.comp_eq(y)` on a `float[<*>]` receiver. Computes `$$veccompeq(x, y)`.
+  *>
+  macro bool[<*>] float[<*>].comp_eq(float[<*>] x, float[<*>] y);
+
+  <*
+    Call `x.comp_ge(y)` on a `float[<*>]` receiver. Computes `$$veccompge(x, y)`.
+  *>
+  macro bool[<*>] float[<*>].comp_ge(float[<*>] x, float[<*>] y);
+
+  <*
+    Call `x.comp_gt(y)` on a `float[<*>]` receiver. Computes `$$veccompgt(x, y)`.
+  *>
+  macro bool[<*>] float[<*>].comp_gt(float[<*>] x, float[<*>] y);
+
+  <*
+    Call `x.comp_le(y)` on a `float[<*>]` receiver. Computes `$$veccomple(x, y)`.
+  *>
+  macro bool[<*>] float[<*>].comp_le(float[<*>] x, float[<*>] y);
+
+  <*
+    Call `x.comp_lt(y)` on a `float[<*>]` receiver. Computes `$$veccomplt(x, y)`.
+  *>
+  macro bool[<*>] float[<*>].comp_lt(float[<*>] x, float[<*>] y);
+
+  <*
+    Call `x.comp_ne(y)` on a `float[<*>]` receiver. Computes `$$veccompne(x, y)`.
+  *>
+  macro bool[<*>] float[<*>].comp_ne(float[<*>] x, float[<*>] y);
+
+  <*
+    Call `x.comp_eq(y)` on a `ichar[<*>]` receiver. Computes `$$veccompeq(x, y)`.
+  *>
+  macro bool[<*>] ichar[<*>].comp_eq(ichar[<*>] x, ichar[<*>] y);
+
+  <*
+    Call `x.comp_ge(y)` on a `ichar[<*>]` receiver. Computes `$$veccompge(x, y)`.
+  *>
+  macro bool[<*>] ichar[<*>].comp_ge(ichar[<*>] x, ichar[<*>] y);
+
+  <*
+    Call `x.comp_gt(y)` on a `ichar[<*>]` receiver. Computes `$$veccompgt(x, y)`.
+  *>
+  macro bool[<*>] ichar[<*>].comp_gt(ichar[<*>] x, ichar[<*>] y);
+
+  <*
+    Call `x.comp_le(y)` on a `ichar[<*>]` receiver. Computes `$$veccomple(x, y)`.
+  *>
+  macro bool[<*>] ichar[<*>].comp_le(ichar[<*>] x, ichar[<*>] y);
+
+  <*
+    Call `x.comp_lt(y)` on a `ichar[<*>]` receiver. Computes `$$veccomplt(x, y)`.
+  *>
+  macro bool[<*>] ichar[<*>].comp_lt(ichar[<*>] x, ichar[<*>] y);
+
+  <*
+    Call `x.comp_ne(y)` on a `ichar[<*>]` receiver. Computes `$$veccompne(x, y)`.
+  *>
+  macro bool[<*>] ichar[<*>].comp_ne(ichar[<*>] x, ichar[<*>] y);
+
+  <*
+    Call `x.comp_eq(y)` on a `int128[<*>]` receiver. Computes `$$veccompeq(x, y)`.
+  *>
+  macro bool[<*>] int128[<*>].comp_eq(int128[<*>] x, int128[<*>] y);
+
+  <*
+    Call `x.comp_ge(y)` on a `int128[<*>]` receiver. Computes `$$veccompge(x, y)`.
+  *>
+  macro bool[<*>] int128[<*>].comp_ge(int128[<*>] x, int128[<*>] y);
+
+  <*
+    Call `x.comp_gt(y)` on a `int128[<*>]` receiver. Computes `$$veccompgt(x, y)`.
+  *>
+  macro bool[<*>] int128[<*>].comp_gt(int128[<*>] x, int128[<*>] y);
+
+  <*
+    Call `x.comp_le(y)` on a `int128[<*>]` receiver. Computes `$$veccomple(x, y)`.
+  *>
+  macro bool[<*>] int128[<*>].comp_le(int128[<*>] x, int128[<*>] y);
+
+  <*
+    Call `x.comp_lt(y)` on a `int128[<*>]` receiver. Computes `$$veccomplt(x, y)`.
+  *>
+  macro bool[<*>] int128[<*>].comp_lt(int128[<*>] x, int128[<*>] y);
+
+  <*
+    Call `x.comp_ne(y)` on a `int128[<*>]` receiver. Computes `$$veccompne(x, y)`.
+  *>
+  macro bool[<*>] int128[<*>].comp_ne(int128[<*>] x, int128[<*>] y);
+
+  <*
+    Call `x.comp_eq(y)` on a `int[<*>]` receiver. Computes `$$veccompeq(x, y)`.
+  *>
+  macro bool[<*>] int[<*>].comp_eq(int[<*>] x, int[<*>] y);
+
+  <*
+    Call `x.comp_ge(y)` on a `int[<*>]` receiver. Computes `$$veccompge(x, y)`.
+  *>
+  macro bool[<*>] int[<*>].comp_ge(int[<*>] x, int[<*>] y);
+
+  <*
+    Call `x.comp_gt(y)` on a `int[<*>]` receiver. Computes `$$veccompgt(x, y)`.
+  *>
+  macro bool[<*>] int[<*>].comp_gt(int[<*>] x, int[<*>] y);
+
+  <*
+    Call `x.comp_le(y)` on a `int[<*>]` receiver. Computes `$$veccomple(x, y)`.
+  *>
+  macro bool[<*>] int[<*>].comp_le(int[<*>] x, int[<*>] y);
+
+  <*
+    Call `x.comp_lt(y)` on a `int[<*>]` receiver. Computes `$$veccomplt(x, y)`.
+  *>
+  macro bool[<*>] int[<*>].comp_lt(int[<*>] x, int[<*>] y);
+
+  <*
+    Call `x.comp_ne(y)` on a `int[<*>]` receiver. Computes `$$veccompne(x, y)`.
+  *>
+  macro bool[<*>] int[<*>].comp_ne(int[<*>] x, int[<*>] y);
+
+  <*
+    Call `x.comp_eq(y)` on a `long[<*>]` receiver. Computes `$$veccompeq(x, y)`.
+  *>
+  macro bool[<*>] long[<*>].comp_eq(long[<*>] x, long[<*>] y);
+
+  <*
+    Call `x.comp_ge(y)` on a `long[<*>]` receiver. Computes `$$veccompge(x, y)`.
+  *>
+  macro bool[<*>] long[<*>].comp_ge(long[<*>] x, long[<*>] y);
+
+  <*
+    Call `x.comp_gt(y)` on a `long[<*>]` receiver. Computes `$$veccompgt(x, y)`.
+  *>
+  macro bool[<*>] long[<*>].comp_gt(long[<*>] x, long[<*>] y);
+
+  <*
+    Call `x.comp_le(y)` on a `long[<*>]` receiver. Computes `$$veccomple(x, y)`.
+  *>
+  macro bool[<*>] long[<*>].comp_le(long[<*>] x, long[<*>] y);
+
+  <*
+    Call `x.comp_lt(y)` on a `long[<*>]` receiver. Computes `$$veccomplt(x, y)`.
+  *>
+  macro bool[<*>] long[<*>].comp_lt(long[<*>] x, long[<*>] y);
+
+  <*
+    Call `x.comp_ne(y)` on a `long[<*>]` receiver. Computes `$$veccompne(x, y)`.
+  *>
+  macro bool[<*>] long[<*>].comp_ne(long[<*>] x, long[<*>] y);
+
+  <*
+    @require $Type::kind == VECTOR &&& @kindof(($Type){}[0]) == BOOL : "Expected a bool vector"
+    @require @kindof(mask).is_int() : "Expected an integer mask"
+  *>
+  macro bool[<*>] mask_from_int($Type, mask);
+
+  <*
+    Call `x.comp_eq(y)` on a `short[<*>]` receiver. Computes `$$veccompeq(x, y)`.
+  *>
+  macro bool[<*>] short[<*>].comp_eq(short[<*>] x, short[<*>] y);
+
+  <*
+    Call `x.comp_ge(y)` on a `short[<*>]` receiver. Computes `$$veccompge(x, y)`.
+  *>
+  macro bool[<*>] short[<*>].comp_ge(short[<*>] x, short[<*>] y);
+
+  <*
+    Call `x.comp_gt(y)` on a `short[<*>]` receiver. Computes `$$veccompgt(x, y)`.
+  *>
+  macro bool[<*>] short[<*>].comp_gt(short[<*>] x, short[<*>] y);
+
+  <*
+    Call `x.comp_le(y)` on a `short[<*>]` receiver. Computes `$$veccomple(x, y)`.
+  *>
+  macro bool[<*>] short[<*>].comp_le(short[<*>] x, short[<*>] y);
+
+  <*
+    Call `x.comp_lt(y)` on a `short[<*>]` receiver. Computes `$$veccomplt(x, y)`.
+  *>
+  macro bool[<*>] short[<*>].comp_lt(short[<*>] x, short[<*>] y);
+
+  <*
+    Call `x.comp_ne(y)` on a `short[<*>]` receiver. Computes `$$veccompne(x, y)`.
+  *>
+  macro bool[<*>] short[<*>].comp_ne(short[<*>] x, short[<*>] y);
+
+  <*
+    Call `x.comp_eq(y)` on a `uint128[<*>]` receiver. Computes `$$veccompeq(x, y)`.
+  *>
+  macro bool[<*>] uint128[<*>].comp_eq(uint128[<*>] x, uint128[<*>] y);
+
+  <*
+    Call `x.comp_ge(y)` on a `uint128[<*>]` receiver. Computes `$$veccompge(x, y)`.
+  *>
+  macro bool[<*>] uint128[<*>].comp_ge(uint128[<*>] x, uint128[<*>] y);
+
+  <*
+    Call `x.comp_gt(y)` on a `uint128[<*>]` receiver. Computes `$$veccompgt(x, y)`.
+  *>
+  macro bool[<*>] uint128[<*>].comp_gt(uint128[<*>] x, uint128[<*>] y);
+
+  <*
+    Call `x.comp_le(y)` on a `uint128[<*>]` receiver. Computes `$$veccomple(x, y)`.
+  *>
+  macro bool[<*>] uint128[<*>].comp_le(uint128[<*>] x, uint128[<*>] y);
+
+  <*
+    Call `x.comp_lt(y)` on a `uint128[<*>]` receiver. Computes `$$veccomplt(x, y)`.
+  *>
+  macro bool[<*>] uint128[<*>].comp_lt(uint128[<*>] x, uint128[<*>] y);
+
+  <*
+    Call `x.comp_ne(y)` on a `uint128[<*>]` receiver. Computes `$$veccompne(x, y)`.
+  *>
+  macro bool[<*>] uint128[<*>].comp_ne(uint128[<*>] x, uint128[<*>] y);
+
+  <*
+    Call `x.comp_eq(y)` on a `uint[<*>]` receiver. Computes `$$veccompeq(x, y)`.
+  *>
+  macro bool[<*>] uint[<*>].comp_eq(uint[<*>] x, uint[<*>] y);
+
+  <*
+    Call `x.comp_ge(y)` on a `uint[<*>]` receiver. Computes `$$veccompge(x, y)`.
+  *>
+  macro bool[<*>] uint[<*>].comp_ge(uint[<*>] x, uint[<*>] y);
+
+  <*
+    Call `x.comp_gt(y)` on a `uint[<*>]` receiver. Computes `$$veccompgt(x, y)`.
+  *>
+  macro bool[<*>] uint[<*>].comp_gt(uint[<*>] x, uint[<*>] y);
+
+  <*
+    Call `x.comp_le(y)` on a `uint[<*>]` receiver. Computes `$$veccomple(x, y)`.
+  *>
+  macro bool[<*>] uint[<*>].comp_le(uint[<*>] x, uint[<*>] y);
+
+  <*
+    Call `x.comp_lt(y)` on a `uint[<*>]` receiver. Computes `$$veccomplt(x, y)`.
+  *>
+  macro bool[<*>] uint[<*>].comp_lt(uint[<*>] x, uint[<*>] y);
+
+  <*
+    Call `x.comp_ne(y)` on a `uint[<*>]` receiver. Computes `$$veccompne(x, y)`.
+  *>
+  macro bool[<*>] uint[<*>].comp_ne(uint[<*>] x, uint[<*>] y);
+
+  <*
+    Call `x.comp_eq(y)` on a `ulong[<*>]` receiver. Computes `$$veccompeq(x, y)`.
+  *>
+  macro bool[<*>] ulong[<*>].comp_eq(ulong[<*>] x, ulong[<*>] y);
+
+  <*
+    Call `x.comp_ge(y)` on a `ulong[<*>]` receiver. Computes `$$veccompge(x, y)`.
+  *>
+  macro bool[<*>] ulong[<*>].comp_ge(ulong[<*>] x, ulong[<*>] y);
+
+  <*
+    Call `x.comp_gt(y)` on a `ulong[<*>]` receiver. Computes `$$veccompgt(x, y)`.
+  *>
+  macro bool[<*>] ulong[<*>].comp_gt(ulong[<*>] x, ulong[<*>] y);
+
+  <*
+    Call `x.comp_le(y)` on a `ulong[<*>]` receiver. Computes `$$veccomple(x, y)`.
+  *>
+  macro bool[<*>] ulong[<*>].comp_le(ulong[<*>] x, ulong[<*>] y);
+
+  <*
+    Call `x.comp_lt(y)` on a `ulong[<*>]` receiver. Computes `$$veccomplt(x, y)`.
+  *>
+  macro bool[<*>] ulong[<*>].comp_lt(ulong[<*>] x, ulong[<*>] y);
+
+  <*
+    Call `x.comp_ne(y)` on a `ulong[<*>]` receiver. Computes `$$veccompne(x, y)`.
+  *>
+  macro bool[<*>] ulong[<*>].comp_ne(ulong[<*>] x, ulong[<*>] y);
+
+  <*
+    Call `x.comp_eq(y)` on a `ushort[<*>]` receiver. Computes `$$veccompeq(x, y)`.
+  *>
+  macro bool[<*>] ushort[<*>].comp_eq(ushort[<*>] x, ushort[<*>] y);
+
+  <*
+    Call `x.comp_ge(y)` on a `ushort[<*>]` receiver. Computes `$$veccompge(x, y)`.
+  *>
+  macro bool[<*>] ushort[<*>].comp_ge(ushort[<*>] x, ushort[<*>] y);
+
+  <*
+    Call `x.comp_gt(y)` on a `ushort[<*>]` receiver. Computes `$$veccompgt(x, y)`.
+  *>
+  macro bool[<*>] ushort[<*>].comp_gt(ushort[<*>] x, ushort[<*>] y);
+
+  <*
+    Call `x.comp_le(y)` on a `ushort[<*>]` receiver. Computes `$$veccomple(x, y)`.
+  *>
+  macro bool[<*>] ushort[<*>].comp_le(ushort[<*>] x, ushort[<*>] y);
+
+  <*
+    Call `x.comp_lt(y)` on a `ushort[<*>]` receiver. Computes `$$veccomplt(x, y)`.
+  *>
+  macro bool[<*>] ushort[<*>].comp_lt(ushort[<*>] x, ushort[<*>] y);
+
+  <*
+    Call `x.comp_ne(y)` on a `ushort[<*>]` receiver. Computes `$$veccompne(x, y)`.
+  *>
+  macro bool[<*>] ushort[<*>].comp_ne(ushort[<*>] x, ushort[<*>] y);
+
+  <*
+    Call `self.mask_to_int()` on a `bool[<*>]` receiver.
+  *>
+  macro bool[<*>].mask_to_int(self);
+
+  <*
+    Call `x.and()` on a `char[<*>]` receiver. Computes `$$reduce_and(x)`.
+  *>
+  macro char char[<*>].and(char[<*>] x);
+
+  <*
+    Call `x.dot(y)` on a `char[<*>]` receiver. Computes `(x * y).sum()`.
+  *>
+  macro char char[<*>].dot(char[<*>] x, char[<*>] y);
+
+  <*
+    Call `x.max()` on a `char[<*>]` receiver. Computes `$$reduce_max(x)`.
+  *>
+  macro char char[<*>].max(char[<*>] x);
+
+  <*
+    Call `x.min()` on a `char[<*>]` receiver. Computes `$$reduce_min(x)`.
+  *>
+  macro char char[<*>].min(char[<*>] x);
+
+  <*
+    Call `x.or()` on a `char[<*>]` receiver. Computes `$$reduce_or(x)`.
+  *>
+  macro char char[<*>].or(char[<*>] x);
+
+  <*
+    Call `x.product()` on a `char[<*>]` receiver. Computes `$$reduce_mul(x)`.
+  *>
+  macro char char[<*>].product(char[<*>] x);
+
+  <*
+    Call `x.sum()` on a `char[<*>]` receiver. Computes `$$reduce_add(x)`.
+  *>
+  macro char char[<*>].sum(char[<*>] x);
+
+  <*
+    Call `x.xor()` on a `char[<*>]` receiver. Computes `$$reduce_xor(x)`.
+  *>
+  macro char char[<*>].xor(char[<*>] x);
+
+  <*
+    @require @is_same_vector_or_scalar(self, mul) : `mul must be a vector of the same type as self, or be an integer scalar`
+    @require @is_same_vector_or_scalar(self, div) : `div must be a vector of the same type as self, or be an integer scalar`
+  *>
+  macro char[<*>] char[<*>].muldiv(self, mul, div);
+
+  <*
+    Call `x.distance(y)` on a `double[<*>]` receiver. Computes `(x - y).length()`.
+  *>
+  macro double double[<*>].distance(double[<*>] x, double[<*>] y);
+
+  <*
+    Call `self.distance_sq(v2)` on a `double[<*>]` receiver. Computes `(self - v2).length_sq()`.
+  *>
+  macro double double[<*>].distance_sq(self, double[<*>] v2);
+
+  <*
+    Call `x.dot(y)` on a `double[<*>]` receiver. Computes `(x * y).sum()`.
+  *>
+  macro double double[<*>].dot(double[<*>] x, double[<*>] y);
+
+  <*
+    Call `x.length()` on a `double[<*>]` receiver. Computes `$$sqrt(x.dot(x))`.
+  *>
+  macro double double[<*>].length(double[<*>] x);
+
+  <*
+    Call `x.length_sq()` on a `double[<*>]` receiver. Computes `x.dot(x)`.
+  *>
+  macro double double[<*>].length_sq(double[<*>] x);
+
+  <*
+    Call `x.max()` on a `double[<*>]` receiver. Computes `$$reduce_max(x)`.
+  *>
+  macro double double[<*>].max(double[<*>] x);
+
+  <*
+    Call `x.min()` on a `double[<*>]` receiver. Computes `$$reduce_min(x)`.
+  *>
+  macro double double[<*>].min(double[<*>] x);
+
+  <*
+    Call `x.product(0)` on a `double[<*>]` receiver. Computes `$$reduce_fmul(x, start)`.
+  *>
+  macro double double[<*>].product(double[<*>] x, double start = 1.0);
+
+  <*
+    Call `x.sum(0)` on a `double[<*>]` receiver. Computes `$$reduce_fadd(x, start)`.
+  *>
+  macro double double[<*>].sum(double[<*>] x, double start = 0.0);
+
+  <*
+    Call `x.ceil()` on a `double[<*>]` receiver. Computes `$$ceil(x)`.
+  *>
+  macro double[<*>] double[<*>].ceil(double[<*>] x);
+
+  <*
+    Call `x.clamp(lower, upper)` on a `double[<*>]` receiver. Computes `$$max(lower, $$min(x, upper))`.
+  *>
+  macro double[<*>] double[<*>].clamp(double[<*>] x, double[<*>] lower, double[<*>] upper);
+
+  <*
+    Call `self.clamp_length(min, max)` on a `double[<*>]` receiver. Computes `clamp_length{$Typeof(self)}(self, min, max)`.
+  *>
+  macro double[<*>] double[<*>].clamp_length(self, double min, double max);
+
+  <*
+    Call `mag.copysign(sgn)` on a `double[<*>]` receiver. Computes `$$copysign(mag, sgn)`.
+  *>
+  macro double[<*>] double[<*>].copysign(double[<*>] mag, double[<*>] sgn);
+
+  <*
+    Call `x.floor()` on a `double[<*>]` receiver. Computes `$$floor(x)`.
+  *>
+  macro double[<*>] double[<*>].floor(double[<*>] x);
+
+  <*
+    Call `a.fma(b, c)` on a `double[<*>]` receiver. Computes `$$fma(a, b, c)`.
+  *>
+  macro double[<*>] double[<*>].fma(double[<*>] a, double[<*>] b, double[<*>] c);
+
+  <*
+    Call `x.lerp(y, amount)` on a `double[<*>]` receiver. Computes `math::lerp(x, y, amount)`.
+  *>
+  macro double[<*>] double[<*>].lerp(double[<*>] x, double[<*>] y, double amount);
+
+  <*
+    Call `self.move_towards(target, max_distance)` on a `double[<*>]` receiver. Computes `towards{$Typeof(self)}(self, target, max_distance)`.
+  *>
+  macro double[<*>] double[<*>].move_towards(self, double[<*>] target, double max_distance);
+
+  <*
+    Call `x.nearbyint()` on a `double[<*>]` receiver. Computes `$$nearbyint(x)`.
+  *>
+  macro double[<*>] double[<*>].nearbyint(double[<*>] x);
+
+  <*
+    Call `x.normalize()` on a `double[<*>]` receiver. Computes `normalize(x)`.
+  *>
+  macro double[<*>] double[<*>].normalize(double[<*>] x);
+
+  <*
+    Call `x.pow(exp)` on a `double[<*>]` receiver. Computes `math::pow(x, exp)`.
+  *>
+  macro double[<*>] double[<*>].pow(double[<*>] x, double exp);
+
+  <*
+    Call `x.reflect(y)` on a `double[<*>]` receiver. Computes `reflect(x, y)`.
+  *>
+  macro double[<*>] double[<*>].reflect(double[<*>] x, double[<*>] y);
+
+  <*
+    Call `x.rint()` on a `double[<*>]` receiver. Computes `$$rint(x)`.
+  *>
+  macro double[<*>] double[<*>].rint(double[<*>] x);
+
+  <*
+    Call `x.round()` on a `double[<*>]` receiver. Computes `$$round(x)`.
+  *>
+  macro double[<*>] double[<*>].round(double[<*>] x);
+
+  <*
+    Call `x.roundeven()` on a `double[<*>]` receiver. Computes `$$roundeven(x)`.
+  *>
+  macro double[<*>] double[<*>].roundeven(double[<*>] x);
+
+  <*
+    Call `x.trunc()` on a `double[<*>]` receiver. Computes `$$trunc(x)`.
+  *>
+  macro double[<*>] double[<*>].trunc(double[<*>] x);
+
+  <*
+    Call `self.angle(v2)` on a `double[<2>]` receiver. Computes `math::atan2(v2.y, v2.x) - math::atan2(self.y, self.x)`.
+  *>
+  macro double[<2>] double[<2>].angle(self, double[<2>] v2);
+
+  <*
+    Call `self.rotate(angle)` on a `double[<2>]` receiver. Computes `rotate(self, angle)`.
+  *>
+  macro double[<2>] double[<2>].rotate(self, double angle);
+
+  <*
+    Call `self.transform(mat)` on a `double[<2>]` receiver. Computes `transform2(self, mat)`.
+  *>
+  macro double[<2>] double[<2>].transform(self, Matrix4 mat);
+
+  <*
+    Call `x.distance(y)` on a `float[<*>]` receiver. Computes `(x - y).length()`.
+  *>
+  macro float float[<*>].distance(float[<*>] x, float[<*>] y);
+
+  <*
+    Call `self.distance_sq(v2)` on a `float[<*>]` receiver. Computes `(self - v2).length_sq()`.
+  *>
+  macro float float[<*>].distance_sq(self, float[<*>] v2);
+
+  <*
+    Call `x.dot(y)` on a `float[<*>]` receiver. Computes `(x * y).sum()`.
+  *>
+  macro float float[<*>].dot(float[<*>] x, float[<*>] y);
+
+  <*
+    Call `x.length()` on a `float[<*>]` receiver. Computes `$$sqrt(x.dot(x))`.
+  *>
+  macro float float[<*>].length(float[<*>] x);
+
+  <*
+    Call `self.length_sq()` on a `float[<*>]` receiver. Computes `self.dot(self)`.
+  *>
+  macro float float[<*>].length_sq(self);
+
+  <*
+    Call `x.max()` on a `float[<*>]` receiver. Computes `$$reduce_max(x)`.
+  *>
+  macro float float[<*>].max(float[<*>] x);
+
+  <*
+    Call `x.min()` on a `float[<*>]` receiver. Computes `$$reduce_min(x)`.
+  *>
+  macro float float[<*>].min(float[<*>] x);
+
+  <*
+    Call `x.product(0)` on a `float[<*>]` receiver. Computes `$$reduce_fmul(x, start)`.
+  *>
+  macro float float[<*>].product(float[<*>] x, float start = 1.0);
+
+  <*
+    Call `x.sum(0)` on a `float[<*>]` receiver. Computes `$$reduce_fadd(x, start)`.
+  *>
+  macro float float[<*>].sum(float[<*>] x, float start = 0.0);
+
+  <*
+    Call `x.ceil()` on a `float[<*>]` receiver. Computes `$$ceil(x)`.
+  *>
+  macro float[<*>] float[<*>].ceil(float[<*>] x);
+
+  <*
+    Call `x.clamp(lower, upper)` on a `float[<*>]` receiver. Computes `$$max(lower, $$min(x, upper))`.
+  *>
+  macro float[<*>] float[<*>].clamp(float[<*>] x, float[<*>] lower, float[<*>] upper);
+
+  <*
+    Call `self.clamp_length(min, max)` on a `float[<*>]` receiver. Computes `clamp_length{$Typeof(self)}(self, min, max)`.
+  *>
+  macro float[<*>] float[<*>].clamp_length(self, float min, float max);
+
+  <*
+    Call `mag.copysign(sgn)` on a `float[<*>]` receiver. Computes `$$copysign(mag, sgn)`.
+  *>
+  macro float[<*>] float[<*>].copysign(float[<*>] mag, float[<*>] sgn);
+
+  <*
+    Call `x.floor()` on a `float[<*>]` receiver. Computes `$$floor(x)`.
+  *>
+  macro float[<*>] float[<*>].floor(float[<*>] x);
+
+  <*
+    Call `a.fma(b, c)` on a `float[<*>]` receiver. Computes `$$fma(a, b, c)`.
+  *>
+  macro float[<*>] float[<*>].fma(float[<*>] a, float[<*>] b, float[<*>] c);
+
+  <*
+    Call `x.lerp(y, amount)` on a `float[<*>]` receiver. Computes `math::lerp(x, y, amount)`.
+  *>
+  macro float[<*>] float[<*>].lerp(float[<*>] x, float[<*>] y, float amount);
+
+  <*
+    Call `self.move_towards(target, max_distance)` on a `float[<*>]` receiver. Computes `towards{$Typeof(self)}(self, target, max_distance)`.
+  *>
+  macro float[<*>] float[<*>].move_towards(self, float[<*>] target, float max_distance);
+
+  <*
+    Call `x.nearbyint()` on a `float[<*>]` receiver. Computes `$$nearbyint(x)`.
+  *>
+  macro float[<*>] float[<*>].nearbyint(float[<*>] x);
+
+  <*
+    Call `x.normalize()` on a `float[<*>]` receiver. Computes `normalize(x)`.
+  *>
+  macro float[<*>] float[<*>].normalize(float[<*>] x);
+
+  <*
+    Call `x.pow(exp)` on a `float[<*>]` receiver. Computes `math::pow(x, exp)`.
+  *>
+  macro float[<*>] float[<*>].pow(float[<*>] x, float exp);
+
+  <*
+    Call `x.reflect(y)` on a `float[<*>]` receiver. Computes `reflect(x, y)`.
+  *>
+  macro float[<*>] float[<*>].reflect(float[<*>] x, float[<*>] y);
+
+  <*
+    Call `x.rint()` on a `float[<*>]` receiver. Computes `$$rint(x)`.
+  *>
+  macro float[<*>] float[<*>].rint(float[<*>] x);
+
+  <*
+    Call `x.round()` on a `float[<*>]` receiver. Computes `$$round(x)`.
+  *>
+  macro float[<*>] float[<*>].round(float[<*>] x);
+
+  <*
+    Call `x.roundeven()` on a `float[<*>]` receiver. Computes `$$roundeven(x)`.
+  *>
+  macro float[<*>] float[<*>].roundeven(float[<*>] x);
+
+  <*
+    Call `x.trunc()` on a `float[<*>]` receiver. Computes `$$trunc(x)`.
+  *>
+  macro float[<*>] float[<*>].trunc(float[<*>] x);
+
+  <*
+    Call `self.angle(v2)` on a `float[<2>]` receiver. Computes `math::atan2(v2.y, v2.x) - math::atan2(self.y, self.x)`.
+  *>
+  macro float[<2>] float[<2>].angle(self, float[<2>] v2);
+
+  <*
+    Call `self.rotate(angle)` on a `float[<2>]` receiver. Computes `rotate(self, angle)`.
+  *>
+  macro float[<2>] float[<2>].rotate(self, float angle);
+
+  <*
+    Call `self.transform(mat)` on a `float[<2>]` receiver. Computes `transform2(self, mat)`.
+  *>
+  macro float[<2>] float[<2>].transform(self, Matrix4f mat);
+
+  <*
+    Call `x.and()` on a `ichar[<*>]` receiver. Computes `$$reduce_and(x)`.
+  *>
+  macro ichar ichar[<*>].and(ichar[<*>] x);
+
+  <*
+    Call `x.dot(y)` on a `ichar[<*>]` receiver. Computes `(x * y).sum()`.
+  *>
+  macro ichar ichar[<*>].dot(ichar[<*>] x, ichar[<*>] y);
+
+  <*
+    Call `x.max()` on a `ichar[<*>]` receiver. Computes `$$reduce_max(x)`.
+  *>
+  macro ichar ichar[<*>].max(ichar[<*>] x);
+
+  <*
+    Call `x.min()` on a `ichar[<*>]` receiver. Computes `$$reduce_min(x)`.
+  *>
+  macro ichar ichar[<*>].min(ichar[<*>] x);
+
+  <*
+    Call `x.or()` on a `ichar[<*>]` receiver. Computes `$$reduce_or(x)`.
+  *>
+  macro ichar ichar[<*>].or(ichar[<*>] x);
+
+  <*
+    Call `x.product()` on a `ichar[<*>]` receiver. Computes `$$reduce_mul(x)`.
+  *>
+  macro ichar ichar[<*>].product(ichar[<*>] x);
+
+  <*
+    Call `x.sum()` on a `ichar[<*>]` receiver. Computes `$$reduce_add(x)`.
+  *>
+  macro ichar ichar[<*>].sum(ichar[<*>] x);
+
+  <*
+    Call `x.xor()` on a `ichar[<*>]` receiver. Computes `$$reduce_xor(x)`.
+  *>
+  macro ichar ichar[<*>].xor(ichar[<*>] x);
+
+  <*
+    @require @is_same_vector_or_scalar(self, mul) : `mul must be a vector of the same type as self, or be an integer scalar`
+    @require @is_same_vector_or_scalar(self, div) : `div must be a vector of the same type as self, or be an integer scalar`
+  *>
+  macro ichar[<*>] ichar[<*>].muldiv(self, mul, div);
+
+  <*
+    Call `x.and()` on a `int[<*>]` receiver. Computes `$$reduce_and(x)`.
+  *>
+  macro int int[<*>].and(int[<*>] x);
+
+  <*
+    Call `x.dot(y)` on a `int[<*>]` receiver. Computes `(x * y).sum()`.
+  *>
+  macro int int[<*>].dot(int[<*>] x, int[<*>] y);
+
+  <*
+    Call `x.max()` on a `int[<*>]` receiver. Computes `$$reduce_max(x)`.
+  *>
+  macro int int[<*>].max(int[<*>] x);
+
+  <*
+    Call `x.min()` on a `int[<*>]` receiver. Computes `$$reduce_min(x)`.
+  *>
+  macro int int[<*>].min(int[<*>] x);
+
+  <*
+    Call `x.or()` on a `int[<*>]` receiver. Computes `$$reduce_or(x)`.
+  *>
+  macro int int[<*>].or(int[<*>] x);
+
+  <*
+    Call `x.product()` on a `int[<*>]` receiver. Computes `$$reduce_mul(x)`.
+  *>
+  macro int int[<*>].product(int[<*>] x);
+
+  <*
+    Call `x.sum()` on a `int[<*>]` receiver. Computes `$$reduce_add(x)`.
+  *>
+  macro int int[<*>].sum(int[<*>] x);
+
+  <*
+    Call `x.xor()` on a `int[<*>]` receiver. Computes `$$reduce_xor(x)`.
+  *>
+  macro int int[<*>].xor(int[<*>] x);
+
+  <*
+    Call `x.and()` on a `int128[<*>]` receiver. Computes `$$reduce_and(x)`.
+  *>
+  macro int128 int128[<*>].and(int128[<*>] x);
+
+  <*
+    Call `x.dot(y)` on a `int128[<*>]` receiver. Computes `(x * y).sum()`.
+  *>
+  macro int128 int128[<*>].dot(int128[<*>] x, int128[<*>] y);
+
+  <*
+    Call `x.max()` on a `int128[<*>]` receiver. Computes `$$reduce_max(x)`.
+  *>
+  macro int128 int128[<*>].max(int128[<*>] x);
+
+  <*
+    Call `x.min()` on a `int128[<*>]` receiver. Computes `$$reduce_min(x)`.
+  *>
+  macro int128 int128[<*>].min(int128[<*>] x);
+
+  <*
+    Call `x.or()` on a `int128[<*>]` receiver. Computes `$$reduce_or(x)`.
+  *>
+  macro int128 int128[<*>].or(int128[<*>] x);
+
+  <*
+    Call `x.product()` on a `int128[<*>]` receiver. Computes `$$reduce_mul(x)`.
+  *>
+  macro int128 int128[<*>].product(int128[<*>] x);
+
+  <*
+    Call `x.sum()` on a `int128[<*>]` receiver. Computes `$$reduce_add(x)`.
+  *>
+  macro int128 int128[<*>].sum(int128[<*>] x);
+
+  <*
+    Call `x.xor()` on a `int128[<*>]` receiver. Computes `$$reduce_xor(x)`.
+  *>
+  macro int128 int128[<*>].xor(int128[<*>] x);
+
+  <*
+    @require @is_same_vector_or_scalar(self, mul) : `mul must be a vector of the same type as self, or be an integer scalar`
+    @require @is_same_vector_or_scalar(self, div) : `div must be a vector of the same type as self, or be an integer scalar`
+  *>
+  macro int[<*>] int[<*>].muldiv(self, mul, div);
+
+  <*
+    Call `x.and()` on a `long[<*>]` receiver. Computes `$$reduce_and(x)`.
+  *>
+  macro long long[<*>].and(long[<*>] x);
+
+  <*
+    Call `x.dot(y)` on a `long[<*>]` receiver. Computes `(x * y).sum()`.
+  *>
+  macro long long[<*>].dot(long[<*>] x, long[<*>] y);
+
+  <*
+    Call `x.max()` on a `long[<*>]` receiver. Computes `$$reduce_max(x)`.
+  *>
+  macro long long[<*>].max(long[<*>] x);
+
+  <*
+    Call `x.min()` on a `long[<*>]` receiver. Computes `$$reduce_min(x)`.
+  *>
+  macro long long[<*>].min(long[<*>] x);
+
+  <*
+    Call `x.or()` on a `long[<*>]` receiver. Computes `$$reduce_or(x)`.
+  *>
+  macro long long[<*>].or(long[<*>] x);
+
+  <*
+    Call `x.product()` on a `long[<*>]` receiver. Computes `$$reduce_mul(x)`.
+  *>
+  macro long long[<*>].product(long[<*>] x);
+
+  <*
+    Call `x.sum()` on a `long[<*>]` receiver. Computes `$$reduce_add(x)`.
+  *>
+  macro long long[<*>].sum(long[<*>] x);
+
+  <*
+    Call `x.xor()` on a `long[<*>]` receiver. Computes `$$reduce_xor(x)`.
+  *>
+  macro long long[<*>].xor(long[<*>] x);
+
+  <*
+    @require @is_same_vector_or_scalar(self, mul) : `mul must be a vector of the same type as self, or be an integer scalar`
+    @require @is_same_vector_or_scalar(self, div) : `div must be a vector of the same type as self, or be an integer scalar`
+  *>
+  macro long[<*>] long[<*>].muldiv(self, mul, div);
+
+  <*
+    Call `x.and()` on a `short[<*>]` receiver. Computes `$$reduce_and(x)`.
+  *>
+  macro short short[<*>].and(short[<*>] x);
+
+  <*
+    Call `x.dot(y)` on a `short[<*>]` receiver. Computes `(x * y).sum()`.
+  *>
+  macro short short[<*>].dot(short[<*>] x, short[<*>] y);
+
+  <*
+    Call `x.max()` on a `short[<*>]` receiver. Computes `$$reduce_max(x)`.
+  *>
+  macro short short[<*>].max(short[<*>] x);
+
+  <*
+    Call `x.min()` on a `short[<*>]` receiver. Computes `$$reduce_min(x)`.
+  *>
+  macro short short[<*>].min(short[<*>] x);
+
+  <*
+    Call `x.or()` on a `short[<*>]` receiver. Computes `$$reduce_or(x)`.
+  *>
+  macro short short[<*>].or(short[<*>] x);
+
+  <*
+    Call `x.product()` on a `short[<*>]` receiver. Computes `$$reduce_mul(x)`.
+  *>
+  macro short short[<*>].product(short[<*>] x);
+
+  <*
+    Call `x.sum()` on a `short[<*>]` receiver. Computes `$$reduce_add(x)`.
+  *>
+  macro short short[<*>].sum(short[<*>] x);
+
+  <*
+    Call `x.xor()` on a `short[<*>]` receiver. Computes `$$reduce_xor(x)`.
+  *>
+  macro short short[<*>].xor(short[<*>] x);
+
+  <*
+    @require @is_same_vector_or_scalar(self, mul) : `mul must be a vector of the same type as self, or be an integer scalar`
+    @require @is_same_vector_or_scalar(self, div) : `div must be a vector of the same type as self, or be an integer scalar`
+  *>
+  macro short[<*>] short[<*>].muldiv(self, mul, div);
+
+  <*
+    Call `x.and()` on a `uint[<*>]` receiver. Computes `$$reduce_and(x)`.
+  *>
+  macro uint uint[<*>].and(uint[<*>] x);
+
+  <*
+    Call `x.dot(y)` on a `uint[<*>]` receiver. Computes `(x * y).sum()`.
+  *>
+  macro uint uint[<*>].dot(uint[<*>] x, uint[<*>] y);
+
+  <*
+    Call `x.max()` on a `uint[<*>]` receiver. Computes `$$reduce_max(x)`.
+  *>
+  macro uint uint[<*>].max(uint[<*>] x);
+
+  <*
+    Call `x.min()` on a `uint[<*>]` receiver. Computes `$$reduce_min(x)`.
+  *>
+  macro uint uint[<*>].min(uint[<*>] x);
+
+  <*
+    Call `x.or()` on a `uint[<*>]` receiver. Computes `$$reduce_or(x)`.
+  *>
+  macro uint uint[<*>].or(uint[<*>] x);
+
+  <*
+    Call `x.product()` on a `uint[<*>]` receiver. Computes `$$reduce_mul(x)`.
+  *>
+  macro uint uint[<*>].product(uint[<*>] x);
+
+  <*
+    Call `x.sum()` on a `uint[<*>]` receiver. Computes `$$reduce_add(x)`.
+  *>
+  macro uint uint[<*>].sum(uint[<*>] x);
+
+  <*
+    Call `x.xor()` on a `uint[<*>]` receiver. Computes `$$reduce_xor(x)`.
+  *>
+  macro uint uint[<*>].xor(uint[<*>] x);
+
+  <*
+    Call `x.and()` on a `uint128[<*>]` receiver. Computes `$$reduce_and(x)`.
+  *>
+  macro uint128 uint128[<*>].and(uint128[<*>] x);
+
+  <*
+    Call `x.dot(y)` on a `uint128[<*>]` receiver. Computes `(x * y).sum()`.
+  *>
+  macro uint128 uint128[<*>].dot(uint128[<*>] x, uint128[<*>] y);
+
+  <*
+    Call `x.max()` on a `uint128[<*>]` receiver. Computes `$$reduce_max(x)`.
+  *>
+  macro uint128 uint128[<*>].max(uint128[<*>] x);
+
+  <*
+    Call `x.min()` on a `uint128[<*>]` receiver. Computes `$$reduce_min(x)`.
+  *>
+  macro uint128 uint128[<*>].min(uint128[<*>] x);
+
+  <*
+    Call `x.or()` on a `uint128[<*>]` receiver. Computes `$$reduce_or(x)`.
+  *>
+  macro uint128 uint128[<*>].or(uint128[<*>] x);
+
+  <*
+    Call `x.product()` on a `uint128[<*>]` receiver. Computes `$$reduce_mul(x)`.
+  *>
+  macro uint128 uint128[<*>].product(uint128[<*>] x);
+
+  <*
+    Call `x.sum()` on a `uint128[<*>]` receiver. Computes `$$reduce_add(x)`.
+  *>
+  macro uint128 uint128[<*>].sum(uint128[<*>] x);
+
+  <*
+    Call `x.xor()` on a `uint128[<*>]` receiver. Computes `$$reduce_xor(x)`.
+  *>
+  macro uint128 uint128[<*>].xor(uint128[<*>] x);
+
+  <*
+    @require @is_same_vector_or_scalar(self, mul) : `mul must be a vector of the same type as self, or be an integer scalar`
+    @require @is_same_vector_or_scalar(self, div) : `div must be a vector of the same type as self, or be an integer scalar`
+  *>
+  macro uint[<*>] uint[<*>].muldiv(self, mul, div);
+
+  <*
+    Call `x.and()` on a `ulong[<*>]` receiver. Computes `$$reduce_and(x)`.
+  *>
+  macro ulong ulong[<*>].and(ulong[<*>] x);
+
+  <*
+    Call `x.dot(y)` on a `ulong[<*>]` receiver. Computes `(x * y).sum()`.
+  *>
+  macro ulong ulong[<*>].dot(ulong[<*>] x, ulong[<*>] y);
+
+  <*
+    Call `x.max()` on a `ulong[<*>]` receiver. Computes `$$reduce_max(x)`.
+  *>
+  macro ulong ulong[<*>].max(ulong[<*>] x);
+
+  <*
+    Call `x.min()` on a `ulong[<*>]` receiver. Computes `$$reduce_min(x)`.
+  *>
+  macro ulong ulong[<*>].min(ulong[<*>] x);
+
+  <*
+    Call `x.or()` on a `ulong[<*>]` receiver. Computes `$$reduce_or(x)`.
+  *>
+  macro ulong ulong[<*>].or(ulong[<*>] x);
+
+  <*
+    Call `x.product()` on a `ulong[<*>]` receiver. Computes `$$reduce_mul(x)`.
+  *>
+  macro ulong ulong[<*>].product(ulong[<*>] x);
+
+  <*
+    Call `x.sum()` on a `ulong[<*>]` receiver. Computes `$$reduce_add(x)`.
+  *>
+  macro ulong ulong[<*>].sum(ulong[<*>] x);
+
+  <*
+    Call `x.xor()` on a `ulong[<*>]` receiver. Computes `$$reduce_xor(x)`.
+  *>
+  macro ulong ulong[<*>].xor(ulong[<*>] x);
+
+  <*
+    @require @is_same_vector_or_scalar(self, mul) : `mul must be a vector of the same type as self, or be an integer scalar`
+    @require @is_same_vector_or_scalar(self, div) : `div must be a vector of the same type as self, or be an integer scalar`
+  *>
+  macro ulong[<*>] ulong[<*>].muldiv(self, mul, div);
+
+  <*
+    Call `x.and()` on a `ushort[<*>]` receiver. Computes `$$reduce_and(x)`.
+  *>
+  macro ushort ushort[<*>].and(ushort[<*>] x);
+
+  <*
+    Call `x.dot(y)` on a `ushort[<*>]` receiver. Computes `(x * y).sum()`.
+  *>
+  macro ushort ushort[<*>].dot(ushort[<*>] x, ushort[<*>] y);
+
+  <*
+    Call `x.max()` on a `ushort[<*>]` receiver. Computes `$$reduce_max(x)`.
+  *>
+  macro ushort ushort[<*>].max(ushort[<*>] x);
+
+  <*
+    Call `x.min()` on a `ushort[<*>]` receiver. Computes `$$reduce_min(x)`.
+  *>
+  macro ushort ushort[<*>].min(ushort[<*>] x);
+
+  <*
+    Call `x.or()` on a `ushort[<*>]` receiver. Computes `$$reduce_or(x)`.
+  *>
+  macro ushort ushort[<*>].or(ushort[<*>] x);
+
+  <*
+    Call `x.product()` on a `ushort[<*>]` receiver. Computes `$$reduce_mul(x)`.
+  *>
+  macro ushort ushort[<*>].product(ushort[<*>] x);
+
+  <*
+    Call `x.sum()` on a `ushort[<*>]` receiver. Computes `$$reduce_add(x)`.
+  *>
+  macro ushort ushort[<*>].sum(ushort[<*>] x);
+
+  <*
+    Call `x.xor()` on a `ushort[<*>]` receiver. Computes `$$reduce_xor(x)`.
+  *>
+  macro ushort ushort[<*>].xor(ushort[<*>] x);
+
+  <*
+    @require @is_same_vector_or_scalar(self, mul) : `mul must be a vector of the same type as self, or be an integer scalar`
+    @require @is_same_vector_or_scalar(self, div) : `div must be a vector of the same type as self, or be an integer scalar`
+  *>
+  macro ushort[<*>] ushort[<*>].muldiv(self, mul, div);

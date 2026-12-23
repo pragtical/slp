@@ -1,0 +1,25 @@
+--- Enable or disable the rewrite engine for this context.
+---@directive RewriteEngine
+
+--- Attach a condition to the next rewrite rule.
+---@directive RewriteCond
+
+--- Apply a pattern, substitution and optional flags.
+---@directive RewriteRule
+
+--- Choose the resource served for directory requests.
+---@directive DirectoryIndex
+
+--- Choose a handler for an HTTP error.
+---@directive ErrorDocument
+
+--- Declare an authorization requirement.
+---@directive Require
+
+--- Control server features in this directory.
+---@directive Options
+
+--- Enable rule processing.
+---@property RewriteEngine
+---@value On
+---@value Off

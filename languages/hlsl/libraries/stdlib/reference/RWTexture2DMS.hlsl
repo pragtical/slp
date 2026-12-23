@@ -1,0 +1,19 @@
+/// HLSL resource type `RWTexture2DMS`. Access these operations on a bound resource.
+class RWTexture2DMS {
+
+  /// Write resource dimensions into output parameters. For mipmapped textures select the level first.
+  void GetDimensions(out uint width, out T1 height, out T2 samples);
+
+  /// Write resource dimensions into output parameters. For mipmapped textures select the level first.
+  void GetDimensions(out float_like width, out T1 height, out T2 samples);
+
+  /// Use `RWTexture2DMS.GetSamplePosition(in int s)` to obtain `float_like2`.
+  float_like2 GetSamplePosition(in int s);
+
+  /// Read a resource at an integer location without filtering. Pass the mip level in the final coordinate where applicable.
+  T Load(in int2 x, in int s);
+
+  /// Read a resource at an integer location without filtering. Pass the mip level in the final coordinate where applicable.
+  T Load(in int2 x, in int s, out uint status);
+
+}

@@ -1,0 +1,10 @@
+--- The CMake module
+---@module cmake
+---@container cmake
+---@requires cmake cmake = import('cmake')
+
+--- Returns an empty `cmake_options` object.
+---@method subproject_options()
+---@scope cmake
+---@requires cmake cmake = import('cmake')
+---@return cmake_options

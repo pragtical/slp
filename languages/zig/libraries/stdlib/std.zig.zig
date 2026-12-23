@@ -1,0 +1,1191 @@
+const std = @import("std");
+
+/// Builds of the Zig compiler are distributed partly in source form. That
+/// source lives here. These APIs are provided as-is and have absolutely no API
+/// guarantees whatsoever.
+pub const zig = struct {
+
+  /// Use `std.zig.Token` from `std.zig`. Defined as `tokenizer.Token`.
+  pub const Token = tokenizer.Token;
+
+  /// Use `std.zig.Tokenizer` from `std.zig`. Defined as `tokenizer.Tokenizer`.
+  pub const Tokenizer = tokenizer.Tokenizer;
+
+  /// Use `std.zig.isPrimitive` from `std.zig`. Defined as `primitives.isPrimitive`.
+  pub const isPrimitive = primitives.isPrimitive;
+
+  /// Use `std.zig.ParsedCharLiteral` from `std.zig`. Defined as `string_literal.ParsedCharLiteral`.
+  pub const ParsedCharLiteral = string_literal.ParsedCharLiteral;
+
+  /// Use `std.zig.parseCharLiteral` from `std.zig`. Defined as `string_literal.parseCharLiteral`.
+  pub const parseCharLiteral = string_literal.parseCharLiteral;
+
+  /// Use `std.zig.parseNumberLiteral` from `std.zig`. Defined as `number_literal.parseNumberLiteral`.
+  pub const parseNumberLiteral = number_literal.parseNumberLiteral;
+
+  /// The `std.zig.c_translation` struct in `std.zig`.
+  pub const c_translation = struct {
+  };
+
+  /// Use `std.zig.default_local_zig_cache_basename` from `std.zig`. Defined as `".zig-cache"`.
+  pub const default_local_zig_cache_basename = ".zig-cache";
+
+  /// Use `std.zig.build_zig_basename` from `std.zig`. Defined as `"build.zig"`.
+  pub const build_zig_basename = "build.zig";
+
+  /// Use `std.zig.SrcHasher` from `std.zig`. Defined as `std.crypto.hash.Blake3`.
+  pub const SrcHasher = std.crypto.hash.Blake3;
+
+  /// Use `std.zig.SrcHash` from `std.zig`. Defined as `[16]u8`.
+  pub const SrcHash = [16]u8;
+
+  /// The `std.zig.Color` enum in `std.zig`.
+  pub const Color = enum {
+
+    /// Auto-detect whether stream supports terminal colors.
+    auto,
+
+    /// Force-enable colors.
+    off,
+
+    /// Suppress colors.
+    on,
+
+    /// Call `std.zig.Color.terminalMode(color: Color)`. The result type is `?Io.Terminal.Mode`.
+    pub fn terminalMode(color: Color) ?Io.Terminal.Mode { unreachable; }
+
+    /// Determine the preference for color or no color based on the NO_COLOR and
+    /// CLICOLOR_FORCE environment variables. Color is always disabled on WASI per
+    /// https://github.com/WebAssembly/WASI/issues/162
+    pub fn settingFromEnvironment(environ_map: *const std.process.Environ.Map) Color { unreachable; }
+  };
+
+  /// There are many assumptions in the entire codebase that Zig source files can
+  /// be byte-indexed with a u32 integer.
+  pub const max_src_size = std.math.maxInt(u32);
+
+  /// Call `std.zig.hashSrc(src: []const u8)`. The result type is `SrcHash`.
+  pub fn hashSrc(src: []const u8) SrcHash { unreachable; }
+
+  /// Call `std.zig.srcHashEql(a: SrcHash, b: SrcHash)`. The result type is `bool`.
+  pub fn srcHashEql(a: SrcHash, b: SrcHash) bool { unreachable; }
+
+  /// Call `std.zig.hashName(parent_hash: SrcHash, sep: []const u8, name: []const u8)`. The result type is `SrcHash`.
+  pub fn hashName(parent_hash: SrcHash, sep: []const u8, name: []const u8) SrcHash { unreachable; }
+
+  /// The `std.zig.Loc` struct in `std.zig`.
+  pub const Loc = struct {
+
+    /// Field of `std.zig.Loc` with type `usize`.
+    line: usize,
+
+    /// Field of `std.zig.Loc` with type `usize`.
+    column: usize,
+
+    /// Does not include the trailing newline.
+    source_line: []const u8,
+
+    /// Call `std.zig.Loc.eql(a: Loc, b: Loc)`. The result type is `bool`.
+    pub fn eql(a: Loc, b: Loc) bool { unreachable; }
+  };
+
+  /// Call `std.zig.findLineColumn(source: []const u8, byte_offset: usize)`. The result type is `Loc`.
+  pub fn findLineColumn(source: []const u8, byte_offset: usize) Loc { unreachable; }
+
+  /// Call `std.zig.lineDelta(source: []const u8, start: usize, end: usize)`. The result type is `isize`.
+  pub fn lineDelta(source: []const u8, start: usize, end: usize) isize { unreachable; }
+
+  /// The `std.zig.BinNameOptions` struct in `std.zig`.
+  pub const BinNameOptions = struct {
+
+    /// Field of `std.zig.BinNameOptions` with type `[]const u8`.
+    root_name: []const u8,
+
+    /// Field of `std.zig.BinNameOptions` with type `std.Target.Cpu.Arch`.
+    cpu_arch: std.Target.Cpu.Arch,
+
+    /// Field of `std.zig.BinNameOptions` with type `std.Target.Os.Tag`.
+    os_tag: std.Target.Os.Tag,
+
+    /// Field of `std.zig.BinNameOptions` with type `std.Target.ObjectFormat`.
+    ofmt: std.Target.ObjectFormat,
+
+    /// Field of `std.zig.BinNameOptions` with type `std.Target.Abi`.
+    abi: std.Target.Abi,
+
+    /// Field of `std.zig.BinNameOptions` with type `std.lang.OutputMode`.
+    output_mode: std.lang.OutputMode,
+
+    /// Field of `std.zig.BinNameOptions` with type `?std.lang.LinkMode`. Defaults to `null`.
+    link_mode: ?std.lang.LinkMode,
+
+    /// Field of `std.zig.BinNameOptions` with type `?std.SemanticVersion`. Defaults to `null`.
+    version: ?std.SemanticVersion,
+  };
+
+  /// Returns the standard file system basename of a binary generated by the Zig compiler.
+  pub fn binNameAlloc(allocator: Allocator, options: BinNameOptions) error{OutOfMemory}![]u8 { unreachable; }
+
+  /// The `std.zig.SanitizeC` enum in `std.zig`.
+  pub const SanitizeC = enum {
+
+    /// Use `.off` when a `std.zig.SanitizeC` value is expected.
+    off,
+
+    /// Use `.trap` when a `std.zig.SanitizeC` value is expected.
+    trap,
+
+    /// Use `.full` when a `std.zig.SanitizeC` value is expected.
+    full,
+  };
+
+  /// The `std.zig.BuildId` union in `std.zig`.
+  pub const BuildId = union {
+
+    /// Use `.none` when a `std.zig.BuildId` value is expected.
+    none,
+
+    /// Use `.fast` when a `std.zig.BuildId` value is expected.
+    fast,
+
+    /// Use `.uuid` when a `std.zig.BuildId` value is expected.
+    uuid,
+
+    /// Use `.sha1` when a `std.zig.BuildId` value is expected.
+    sha1,
+
+    /// Use `.md5` when a `std.zig.BuildId` value is expected.
+    md5,
+
+    /// Use `.hexstring` when a `std.zig.BuildId` value is expected.
+    hexstring,
+
+    /// Call `std.zig.BuildId.eql(a: BuildId, b: BuildId)`. The result type is `bool`.
+    pub fn eql(a: BuildId, b: BuildId) bool { unreachable; }
+
+    /// The `std.zig.BuildId.HexString` struct in `std.zig.BuildId`.
+    pub const HexString = struct {
+
+      /// Field of `std.zig.BuildId.HexString` with type `[32]u8`.
+      bytes: [32]u8,
+
+      /// Field of `std.zig.BuildId.HexString` with type `u8`.
+      len: u8,
+
+      /// Result is byte values, *not* hex-encoded.
+      pub fn toSlice(hs: *const HexString) []const u8 { unreachable; }
+    };
+
+    /// Input is byte values, *not* hex-encoded.
+    /// Asserts `bytes` fits inside `HexString`
+    pub fn initHexString(bytes: []const u8) BuildId { unreachable; }
+
+    /// Converts UTF-8 text to a `BuildId`.
+    pub fn parse(text: []const u8) !BuildId { unreachable; }
+
+    /// Call `std.zig.BuildId.format(id: BuildId, writer: *Writer)`. The result type is `Writer.Error!void`.
+    pub fn format(id: BuildId, writer: *Writer) Writer.Error!void { unreachable; }
+  };
+
+  /// Use `std.zig.LtoMode` from `std.zig`. Defined as `enum { none, full, thin }`.
+  pub const LtoMode = enum { none, full, thin };
+
+  /// The `std.zig.Subsystem` enum in `std.zig`.
+  pub const Subsystem = enum {
+
+    /// Use `.console` when a `std.zig.Subsystem` value is expected.
+    console,
+
+    /// Use `.windows` when a `std.zig.Subsystem` value is expected.
+    windows,
+
+    /// Use `.posix` when a `std.zig.Subsystem` value is expected.
+    posix,
+
+    /// Use `.native` when a `std.zig.Subsystem` value is expected.
+    native,
+
+    /// Use `.efi_application` when a `std.zig.Subsystem` value is expected.
+    efi_application,
+
+    /// Use `.efi_boot_service_driver` when a `std.zig.Subsystem` value is expected.
+    efi_boot_service_driver,
+
+    /// Use `.efi_rom` when a `std.zig.Subsystem` value is expected.
+    efi_rom,
+
+    /// Use `.efi_runtime_driver` when a `std.zig.Subsystem` value is expected.
+    efi_runtime_driver,
+  };
+
+  /// Use `std.zig.CompressDebugSections` from `std.zig`. Defined as `enum(u2) { none, zlib, zstd }`.
+  pub const CompressDebugSections = enum(u2) { none, zlib, zstd };
+
+  /// The `std.zig.RcIncludes` enum in `std.zig`.
+  pub const RcIncludes = enum {
+
+    /// Use MSVC if available, fall back to MinGW.
+    any,
+
+    /// Use MSVC include paths (MSVC install + Windows SDK, must be present on the system).
+    msvc,
+
+    /// Use MinGW include paths (distributed with Zig).
+    gnu,
+
+    /// Do not use any autodetected include paths.
+    none,
+  };
+
+  /// Renders a `std.Target.Cpu` value into a textual representation that can be parsed
+  /// via the `-mcpu` flag passed to the Zig compiler.
+  /// Appends the result to `buffer`.
+  pub fn serializeCpu(buffer: *std.array_list.Managed(u8), cpu: std.Target.Cpu) Allocator.Error!void { unreachable; }
+
+  /// Call `std.zig.serializeCpuAlloc(ally: Allocator, cpu: std.Target.Cpu)`. The result type is `Allocator.Error![]u8`.
+  pub fn serializeCpuAlloc(ally: Allocator, cpu: std.Target.Cpu) Allocator.Error![]u8 { unreachable; }
+
+  /// Return a Formatter for a Zig identifier, escaping it with `@""` syntax if needed.
+  ///
+  /// See also `fmtIdFlags`.
+  pub fn fmtId(bytes: []const u8) FormatId { unreachable; }
+
+  /// Return a Formatter for a Zig identifier, escaping it with `@""` syntax if needed.
+  ///
+  /// See also `fmtId`.
+  pub fn fmtIdFlags(bytes: []const u8, flags: FormatId.Flags) FormatId { unreachable; }
+
+  /// Call `std.zig.fmtIdPU(bytes: []const u8)`. The result type is `FormatId`.
+  pub fn fmtIdPU(bytes: []const u8) FormatId { unreachable; }
+
+  /// Call `std.zig.fmtIdP(bytes: []const u8)`. The result type is `FormatId`.
+  pub fn fmtIdP(bytes: []const u8) FormatId { unreachable; }
+
+  /// The `std.zig.FormatId` struct in `std.zig`.
+  pub const FormatId = struct {
+
+    /// Field of `std.zig.FormatId` with type `[]const u8`.
+    bytes: []const u8,
+
+    /// Field of `std.zig.FormatId` with type `Flags`.
+    flags: Flags,
+
+    /// The `std.zig.FormatId.Flags` struct in `std.zig.FormatId`.
+    pub const Flags = struct {
+
+      /// Field of `std.zig.FormatId.Flags` with type `bool`. Defaults to `false`.
+      allow_primitive: bool,
+
+      /// Field of `std.zig.FormatId.Flags` with type `bool`. Defaults to `false`.
+      allow_underscore: bool,
+    };
+
+    /// Print the string as a Zig identifier, escaping it with `@""` syntax if needed.
+    pub fn format(ctx: FormatId, writer: *Writer) Writer.Error!void { unreachable; }
+  };
+
+  /// Return a formatter for escaping a double quoted Zig string.
+  pub fn fmtString(bytes: []const u8) std.fmt.Alt([]const u8, stringEscape) { unreachable; }
+
+  /// Return a formatter for escaping a single quoted Zig string.
+  pub fn fmtChar(c: u21) std.fmt.Alt(u21, charEscape) { unreachable; }
+
+  /// Print the string as escaped contents of a double quoted string.
+  ///
+  /// The following transformations are made:
+  /// * escaped: '\n', '\r', '\t', '\\', '"'
+  /// * hex-encoded:
+  ///   * ascii control characters
+  ///   * invalid UTF-8 sequences
+  ///   * non-ascii line endings (U+0085, U+2028, U+2029)
+  ///   * byte order marks (U+FEFF)
+  ///
+  /// Everything else is passed through unmodified.
+  pub fn stringEscape(bytes: []const u8, w: *Writer) Writer.Error!void { unreachable; }
+
+  /// The `std.zig.StringEscapeWriter` struct in `std.zig`.
+  pub const StringEscapeWriter = struct {
+
+    /// Field of `std.zig.StringEscapeWriter` with type `*Writer`.
+    out: *Writer,
+
+    /// Field of `std.zig.StringEscapeWriter` with type `Writer`.
+    writer: Writer,
+
+    /// Use `std.zig.StringEscapeWriter.min_buffer_len` from `std.zig.StringEscapeWriter`. Defined as `4`.
+    pub const min_buffer_len = 4;
+
+    /// Call `std.zig.StringEscapeWriter.init(out: *Writer, buffer: []u8)`. The result type is `@This()`.
+    pub fn init(out: *Writer, buffer: []u8) @This() { unreachable; }
+  };
+
+  /// Print as escaped contents of a single-quoted string.
+  pub fn charEscape(codepoint: u21, w: *Writer) Writer.Error!void { unreachable; }
+
+  /// Call `std.zig.isValidId(bytes: []const u8)`. The result type is `bool`.
+  pub fn isValidId(bytes: []const u8) bool { unreachable; }
+
+  /// Call `std.zig.isUnderscore(bytes: []const u8)`. The result type is `bool`.
+  pub fn isUnderscore(bytes: []const u8) bool { unreachable; }
+
+  /// If the source can be UTF-16LE encoded, this function asserts that `gpa`
+  /// will align a byte-sized allocation to at least 2. Allocators that don't do
+  /// this are rare.
+  pub fn readSourceFileToEndAlloc(gpa: Allocator, file_reader: *Io.File.Reader) ![:0]u8 { unreachable; }
+
+  /// Call `std.zig.printAstErrorsToStderr(gpa: Allocator, io: Io, tree: Ast, path: []const u8, color: Color)`. The result type is `!void`.
+  pub fn printAstErrorsToStderr(gpa: Allocator, io: Io, tree: Ast, path: []const u8, color: Color) !void { unreachable; }
+
+  /// Call `std.zig.putAstErrorsIntoBundle(gpa: Allocator, tree: Ast, path: []const u8, wip_errors: *ErrorBundle.Wip)`. The result type is `Allocator.Error!void`.
+  pub fn putAstErrorsIntoBundle(gpa: Allocator, tree: Ast, path: []const u8, wip_errors: *ErrorBundle.Wip) Allocator.Error!void { unreachable; }
+
+  /// Call `std.zig.resolveTargetQueryOrFatal(io: Io, target_query: std.Target.Query)`. The result type is `std.Target`.
+  pub fn resolveTargetQueryOrFatal(io: Io, target_query: std.Target.Query) std.Target { unreachable; }
+
+  /// Call `std.zig.parseTargetQueryOrReportFatalError(allocator: Allocator, opts: std.Target.Query.ParseOptions)`. The result type is `std.Target.Query`.
+  pub fn parseTargetQueryOrReportFatalError(allocator: Allocator, opts: std.Target.Query.ParseOptions) std.Target.Query { unreachable; }
+
+  /// Collects all the environment variables that Zig could possibly inspect, so
+  /// that we can do reflection on this and print them with `zig env`.
+  pub const EnvVar = enum {
+
+    /// Use `.ZIG_GLOBAL_CACHE_DIR` when a `std.zig.EnvVar` value is expected.
+    ZIG_GLOBAL_CACHE_DIR,
+
+    /// Use `.ZIG_LOCAL_CACHE_DIR` when a `std.zig.EnvVar` value is expected.
+    ZIG_LOCAL_CACHE_DIR,
+
+    /// Use `.ZIG_LOCAL_PKG_DIR` when a `std.zig.EnvVar` value is expected.
+    ZIG_LOCAL_PKG_DIR,
+
+    /// Use `.ZIG_LIB_DIR` when a `std.zig.EnvVar` value is expected.
+    ZIG_LIB_DIR,
+
+    /// Use `.ZIG_LIBC` when a `std.zig.EnvVar` value is expected.
+    ZIG_LIBC,
+
+    /// Use `.ZIG_BUILD_ERROR_STYLE` when a `std.zig.EnvVar` value is expected.
+    ZIG_BUILD_ERROR_STYLE,
+
+    /// Use `.ZIG_BUILD_MULTILINE_ERRORS` when a `std.zig.EnvVar` value is expected.
+    ZIG_BUILD_MULTILINE_ERRORS,
+
+    /// Use `.ZIG_BUILD_SUMMARY` when a `std.zig.EnvVar` value is expected.
+    ZIG_BUILD_SUMMARY,
+
+    /// Use `.ZIG_VERBOSE_LINK` when a `std.zig.EnvVar` value is expected.
+    ZIG_VERBOSE_LINK,
+
+    /// Use `.ZIG_VERBOSE_CC` when a `std.zig.EnvVar` value is expected.
+    ZIG_VERBOSE_CC,
+
+    /// Use `.ZIG_VERBOSE_CMD` when a `std.zig.EnvVar` value is expected.
+    ZIG_VERBOSE_CMD,
+
+    /// Use `.ZIG_DEBUG_CMD` when a `std.zig.EnvVar` value is expected.
+    ZIG_DEBUG_CMD,
+
+    /// Use `.ZIG_IS_DETECTING_LIBC_PATHS` when a `std.zig.EnvVar` value is expected.
+    ZIG_IS_DETECTING_LIBC_PATHS,
+
+    /// Use `.ZIG_IS_AVOIDING_CALLING_ITSELF` when a `std.zig.EnvVar` value is expected.
+    ZIG_IS_AVOIDING_CALLING_ITSELF,
+
+    /// Use `.NIX_CFLAGS_COMPILE` when a `std.zig.EnvVar` value is expected.
+    NIX_CFLAGS_COMPILE,
+
+    /// Use `.NIX_CFLAGS_LINK` when a `std.zig.EnvVar` value is expected.
+    NIX_CFLAGS_LINK,
+
+    /// Use `.NIX_LDFLAGS` when a `std.zig.EnvVar` value is expected.
+    NIX_LDFLAGS,
+
+    /// Use `.C_INCLUDE_PATH` when a `std.zig.EnvVar` value is expected.
+    C_INCLUDE_PATH,
+
+    /// Use `.CPLUS_INCLUDE_PATH` when a `std.zig.EnvVar` value is expected.
+    CPLUS_INCLUDE_PATH,
+
+    /// Use `.LIBRARY_PATH` when a `std.zig.EnvVar` value is expected.
+    LIBRARY_PATH,
+
+    /// Use `.CC` when a `std.zig.EnvVar` value is expected.
+    CC,
+
+    /// Use `.PKG_CONFIG` when a `std.zig.EnvVar` value is expected.
+    PKG_CONFIG,
+
+    /// Use `.NO_COLOR` when a `std.zig.EnvVar` value is expected.
+    NO_COLOR,
+
+    /// Use `.CLICOLOR_FORCE` when a `std.zig.EnvVar` value is expected.
+    CLICOLOR_FORCE,
+
+    /// Use `.XDG_CACHE_HOME` when a `std.zig.EnvVar` value is expected.
+    XDG_CACHE_HOME,
+
+    /// Use `.LOCALAPPDATA` when a `std.zig.EnvVar` value is expected.
+    LOCALAPPDATA,
+
+    /// Use `.HOME` when a `std.zig.EnvVar` value is expected.
+    HOME,
+
+    /// Use `.PROGRAMDATA` when a `std.zig.EnvVar` value is expected.
+    PROGRAMDATA,
+
+    /// Use `.HOMEBREW_PREFIX` when a `std.zig.EnvVar` value is expected.
+    HOMEBREW_PREFIX,
+
+    /// Call `std.zig.EnvVar.isSet(ev: EnvVar, map: *const std.process.Environ.Map)`. The result type is `bool`.
+    pub fn isSet(ev: EnvVar, map: *const std.process.Environ.Map) bool { unreachable; }
+
+    /// Call `std.zig.EnvVar.get(ev: EnvVar, map: *const std.process.Environ.Map)`. The result type is `?[]const u8`.
+    pub fn get(ev: EnvVar, map: *const std.process.Environ.Map) ?[]const u8 { unreachable; }
+  };
+
+  /// The `std.zig.SimpleComptimeReason` enum in `std.zig`.
+  pub const SimpleComptimeReason = enum {
+
+    /// Use `.operand_setEvalBranchQuota` when a `std.zig.SimpleComptimeReason` value is expected.
+    operand_setEvalBranchQuota,
+
+    /// Use `.operand_setFloatMode` when a `std.zig.SimpleComptimeReason` value is expected.
+    operand_setFloatMode,
+
+    /// Use `.operand_branchHint` when a `std.zig.SimpleComptimeReason` value is expected.
+    operand_branchHint,
+
+    /// Use `.operand_setRuntimeSafety` when a `std.zig.SimpleComptimeReason` value is expected.
+    operand_setRuntimeSafety,
+
+    /// Use `.operand_embedFile` when a `std.zig.SimpleComptimeReason` value is expected.
+    operand_embedFile,
+
+    /// Use `.operand_shuffle_mask` when a `std.zig.SimpleComptimeReason` value is expected.
+    operand_shuffle_mask,
+
+    /// Use `.operand_atomicRmw_operation` when a `std.zig.SimpleComptimeReason` value is expected.
+    operand_atomicRmw_operation,
+
+    /// Use `.operand_reduce_operation` when a `std.zig.SimpleComptimeReason` value is expected.
+    operand_reduce_operation,
+
+    /// Use `.export_target` when a `std.zig.SimpleComptimeReason` value is expected.
+    export_target,
+
+    /// Use `.export_options` when a `std.zig.SimpleComptimeReason` value is expected.
+    export_options,
+
+    /// Use `.extern_options` when a `std.zig.SimpleComptimeReason` value is expected.
+    extern_options,
+
+    /// Use `.prefetch_options` when a `std.zig.SimpleComptimeReason` value is expected.
+    prefetch_options,
+
+    /// Use `.call_modifier` when a `std.zig.SimpleComptimeReason` value is expected.
+    call_modifier,
+
+    /// Use `.compile_error_string` when a `std.zig.SimpleComptimeReason` value is expected.
+    compile_error_string,
+
+    /// Use `.inline_assembly_code` when a `std.zig.SimpleComptimeReason` value is expected.
+    inline_assembly_code,
+
+    /// Use `.atomic_order` when a `std.zig.SimpleComptimeReason` value is expected.
+    atomic_order,
+
+    /// Use `.slice_cat_operand` when a `std.zig.SimpleComptimeReason` value is expected.
+    slice_cat_operand,
+
+    /// Use `.inline_call_target` when a `std.zig.SimpleComptimeReason` value is expected.
+    inline_call_target,
+
+    /// Use `.generic_call_target` when a `std.zig.SimpleComptimeReason` value is expected.
+    generic_call_target,
+
+    /// Use `.wasm_memory_index` when a `std.zig.SimpleComptimeReason` value is expected.
+    wasm_memory_index,
+
+    /// Use `.work_group_dim_index` when a `std.zig.SimpleComptimeReason` value is expected.
+    work_group_dim_index,
+
+    /// Use `.clobber` when a `std.zig.SimpleComptimeReason` value is expected.
+    clobber,
+
+    /// Use `.type` when a `std.zig.SimpleComptimeReason` value is expected.
+    type,
+
+    /// Use `.int_signedness` when a `std.zig.SimpleComptimeReason` value is expected.
+    int_signedness,
+
+    /// Use `.int_bit_width` when a `std.zig.SimpleComptimeReason` value is expected.
+    int_bit_width,
+
+    /// Use `.array_sentinel` when a `std.zig.SimpleComptimeReason` value is expected.
+    array_sentinel,
+
+    /// Use `.array_length` when a `std.zig.SimpleComptimeReason` value is expected.
+    array_length,
+
+    /// Use `.pointer_size` when a `std.zig.SimpleComptimeReason` value is expected.
+    pointer_size,
+
+    /// Use `.pointer_attrs` when a `std.zig.SimpleComptimeReason` value is expected.
+    pointer_attrs,
+
+    /// Use `.pointer_sentinel` when a `std.zig.SimpleComptimeReason` value is expected.
+    pointer_sentinel,
+
+    /// Use `.slice_sentinel` when a `std.zig.SimpleComptimeReason` value is expected.
+    slice_sentinel,
+
+    /// Use `.vector_length` when a `std.zig.SimpleComptimeReason` value is expected.
+    vector_length,
+
+    /// Use `.fn_ret_ty` when a `std.zig.SimpleComptimeReason` value is expected.
+    fn_ret_ty,
+
+    /// Use `.fn_param_types` when a `std.zig.SimpleComptimeReason` value is expected.
+    fn_param_types,
+
+    /// Use `.fn_param_attrs` when a `std.zig.SimpleComptimeReason` value is expected.
+    fn_param_attrs,
+
+    /// Use `.fn_attrs` when a `std.zig.SimpleComptimeReason` value is expected.
+    fn_attrs,
+
+    /// Use `.struct_layout` when a `std.zig.SimpleComptimeReason` value is expected.
+    struct_layout,
+
+    /// Use `.struct_field_names` when a `std.zig.SimpleComptimeReason` value is expected.
+    struct_field_names,
+
+    /// Use `.struct_field_types` when a `std.zig.SimpleComptimeReason` value is expected.
+    struct_field_types,
+
+    /// Use `.struct_field_attrs` when a `std.zig.SimpleComptimeReason` value is expected.
+    struct_field_attrs,
+
+    /// Use `.union_layout` when a `std.zig.SimpleComptimeReason` value is expected.
+    union_layout,
+
+    /// Use `.union_field_names` when a `std.zig.SimpleComptimeReason` value is expected.
+    union_field_names,
+
+    /// Use `.union_field_types` when a `std.zig.SimpleComptimeReason` value is expected.
+    union_field_types,
+
+    /// Use `.union_field_attrs` when a `std.zig.SimpleComptimeReason` value is expected.
+    union_field_attrs,
+
+    /// Use `.tuple_field_types` when a `std.zig.SimpleComptimeReason` value is expected.
+    tuple_field_types,
+
+    /// Use `.enum_field_names` when a `std.zig.SimpleComptimeReason` value is expected.
+    enum_field_names,
+
+    /// Use `.enum_field_values` when a `std.zig.SimpleComptimeReason` value is expected.
+    enum_field_values,
+
+    /// Use `.union_enum_tag_type` when a `std.zig.SimpleComptimeReason` value is expected.
+    union_enum_tag_type,
+
+    /// Use `.enum_int_tag_type` when a `std.zig.SimpleComptimeReason` value is expected.
+    enum_int_tag_type,
+
+    /// Use `.packed_struct_backing_int_type` when a `std.zig.SimpleComptimeReason` value is expected.
+    packed_struct_backing_int_type,
+
+    /// Use `.packed_union_backing_int_type` when a `std.zig.SimpleComptimeReason` value is expected.
+    packed_union_backing_int_type,
+
+    /// Use `.decl_name` when a `std.zig.SimpleComptimeReason` value is expected.
+    decl_name,
+
+    /// Use `.field_name` when a `std.zig.SimpleComptimeReason` value is expected.
+    field_name,
+
+    /// Use `.tuple_field_index` when a `std.zig.SimpleComptimeReason` value is expected.
+    tuple_field_index,
+
+    /// Use `.container_var_init` when a `std.zig.SimpleComptimeReason` value is expected.
+    container_var_init,
+
+    /// Use `.comptime_keyword` when a `std.zig.SimpleComptimeReason` value is expected.
+    comptime_keyword,
+
+    /// Use `.comptime_call_modifier` when a `std.zig.SimpleComptimeReason` value is expected.
+    comptime_call_modifier,
+
+    /// Use `.inline_loop_operand` when a `std.zig.SimpleComptimeReason` value is expected.
+    inline_loop_operand,
+
+    /// Use `.switch_item` when a `std.zig.SimpleComptimeReason` value is expected.
+    switch_item,
+
+    /// Use `.tuple_field_default_value` when a `std.zig.SimpleComptimeReason` value is expected.
+    tuple_field_default_value,
+
+    /// Use `.struct_field_default_value` when a `std.zig.SimpleComptimeReason` value is expected.
+    struct_field_default_value,
+
+    /// Use `.enum_field_tag_value` when a `std.zig.SimpleComptimeReason` value is expected.
+    enum_field_tag_value,
+
+    /// Use `.slice_single_item_ptr_bounds` when a `std.zig.SimpleComptimeReason` value is expected.
+    slice_single_item_ptr_bounds,
+
+    /// Use `.stored_to_comptime_field` when a `std.zig.SimpleComptimeReason` value is expected.
+    stored_to_comptime_field,
+
+    /// Use `.stored_to_comptime_var` when a `std.zig.SimpleComptimeReason` value is expected.
+    stored_to_comptime_var,
+
+    /// Use `.casted_to_comptime_int` when a `std.zig.SimpleComptimeReason` value is expected.
+    casted_to_comptime_int,
+
+    /// Use `.casted_to_comptime_float` when a `std.zig.SimpleComptimeReason` value is expected.
+    casted_to_comptime_float,
+
+    /// Use `.std_lang_decl` when a `std.zig.SimpleComptimeReason` value is expected.
+    std_lang_decl,
+
+    /// Call `std.zig.SimpleComptimeReason.message(r: SimpleComptimeReason)`. The result type is `[]const u8`.
+    pub fn message(r: SimpleComptimeReason) []const u8 { unreachable; }
+  };
+
+  /// Every kind of artifact which the compiler can emit.
+  pub const EmitArtifact = enum {
+
+    /// Use `.bin` when a `std.zig.EmitArtifact` value is expected.
+    bin,
+
+    /// Use `.implib` when a `std.zig.EmitArtifact` value is expected.
+    implib,
+
+    /// Use `.llvm_ir` when a `std.zig.EmitArtifact` value is expected.
+    llvm_ir,
+
+    /// Use `.llvm_bc` when a `std.zig.EmitArtifact` value is expected.
+    llvm_bc,
+
+    /// Use `.docs` when a `std.zig.EmitArtifact` value is expected.
+    docs,
+
+    /// Use `.pdb` when a `std.zig.EmitArtifact` value is expected.
+    pdb,
+
+    /// Use `.h` when a `std.zig.EmitArtifact` value is expected.
+    h,
+
+    /// If using `Server` to communicate with the compiler, it will place requested artifacts in
+    /// paths under the output directory, where those paths are named according to this function.
+    /// Returned string is allocated with `gpa` and owned by the caller.
+    pub fn cacheName(ea: EmitArtifact, gpa: Allocator, opts: BinNameOptions) Allocator.Error![]const u8 { unreachable; }
+  };
+
+  /// The defaults are chosen here to reduce the size of src/clang_options.zon
+  pub const ClangCliParam = struct {
+
+    /// Field of `std.zig.ClangCliParam` with type `[]const u8`.
+    name: []const u8,
+
+    /// Field of `std.zig.ClangCliParam` with type `ZigEquivalent`. Defaults to `.other`.
+    ze: ZigEquivalent,
+
+    /// Field of `std.zig.ClangCliParam` with type `Syntax`. Defaults to `.flag`.
+    syntax: Syntax,
+
+    /// Prefixed by "-"
+    pd1: bool,
+
+    /// Prefixed by "--"
+    pd2: bool,
+
+    /// Prefixed by "/"
+    psl: bool,
+
+    /// The `std.zig.ClangCliParam.Syntax` union in `std.zig.ClangCliParam`.
+    pub const Syntax = union {
+
+      /// A flag with no values.
+      flag,
+
+      /// An option which prefixes its (single) value.
+      joined,
+
+      /// An option which is followed by its value.
+      separate,
+
+      /// An option which is either joined to its (non-empty) value, or followed by its value.
+      joined_or_separate,
+
+      /// An option which is both joined to its (first) value, and followed by its (second) value.
+      joined_and_separate,
+
+      /// An option followed by its values, which are separated by commas.
+      comma_joined,
+
+      /// An option which consumes an optional joined argument and any other remaining arguments.
+      remaining_args_joined,
+
+      /// An option which is which takes multiple (separate) arguments.
+      multi_arg,
+    };
+
+    /// The `std.zig.ClangCliParam.ZigEquivalent` enum in `std.zig.ClangCliParam`.
+    pub const ZigEquivalent = enum {
+
+      /// Use `.target` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      target,
+
+      /// Use `.o` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      o,
+
+      /// Use `.c` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      c,
+
+      /// Use `.r` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      r,
+
+      /// Use `.m` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      m,
+
+      /// Use `.x` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      x,
+
+      /// Use `.other` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      other,
+
+      /// Use `.positional` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      positional,
+
+      /// Use `.l` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      l,
+
+      /// Use `.ignore` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      ignore,
+
+      /// Use `.driver_punt` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      driver_punt,
+
+      /// Use `.pic` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      pic,
+
+      /// Use `.no_pic` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_pic,
+
+      /// Use `.pie` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      pie,
+
+      /// Use `.no_pie` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_pie,
+
+      /// Use `.lto` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      lto,
+
+      /// Use `.no_lto` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_lto,
+
+      /// Use `.unwind_tables` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      unwind_tables,
+
+      /// Use `.no_unwind_tables` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_unwind_tables,
+
+      /// Use `.asynchronous_unwind_tables` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      asynchronous_unwind_tables,
+
+      /// Use `.no_asynchronous_unwind_tables` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_asynchronous_unwind_tables,
+
+      /// Use `.nostdlib` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      nostdlib,
+
+      /// Use `.nostdlib_cpp` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      nostdlib_cpp,
+
+      /// Use `.shared` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      shared,
+
+      /// Use `.rdynamic` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      rdynamic,
+
+      /// Use `.wl` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      wl,
+
+      /// Use `.wp` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      wp,
+
+      /// Use `.preprocess_only` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      preprocess_only,
+
+      /// Use `.asm_only` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      asm_only,
+
+      /// Use `.optimize` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      optimize,
+
+      /// Use `.debug` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      debug,
+
+      /// Use `.gdwarf32` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      gdwarf32,
+
+      /// Use `.gdwarf64` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      gdwarf64,
+
+      /// Use `.sanitize` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      sanitize,
+
+      /// Use `.no_sanitize` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_sanitize,
+
+      /// Use `.sanitize_trap` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      sanitize_trap,
+
+      /// Use `.no_sanitize_trap` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_sanitize_trap,
+
+      /// Use `.linker_script` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      linker_script,
+
+      /// Use `.dry_run` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      dry_run,
+
+      /// Use `.verbose` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      verbose,
+
+      /// Use `.for_linker` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      for_linker,
+
+      /// Use `.linker_input_z` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      linker_input_z,
+
+      /// Use `.lib_dir` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      lib_dir,
+
+      /// Use `.mcpu` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      mcpu,
+
+      /// Use `.dep_file` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      dep_file,
+
+      /// Use `.dep_file_to_stdout` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      dep_file_to_stdout,
+
+      /// Use `.framework_dir` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      framework_dir,
+
+      /// Use `.framework` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      framework,
+
+      /// Use `.nostdlibinc` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      nostdlibinc,
+
+      /// Use `.red_zone` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      red_zone,
+
+      /// Use `.no_red_zone` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_red_zone,
+
+      /// Use `.omit_frame_pointer` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      omit_frame_pointer,
+
+      /// Use `.no_omit_frame_pointer` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_omit_frame_pointer,
+
+      /// Use `.function_sections` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      function_sections,
+
+      /// Use `.no_function_sections` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_function_sections,
+
+      /// Use `.data_sections` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      data_sections,
+
+      /// Use `.no_data_sections` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_data_sections,
+
+      /// Use `.builtin` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      builtin,
+
+      /// Use `.no_builtin` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_builtin,
+
+      /// Use `.color_diagnostics` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      color_diagnostics,
+
+      /// Use `.no_color_diagnostics` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_color_diagnostics,
+
+      /// Use `.stack_check` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      stack_check,
+
+      /// Use `.no_stack_check` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_stack_check,
+
+      /// Use `.stack_protector` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      stack_protector,
+
+      /// Use `.no_stack_protector` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_stack_protector,
+
+      /// Use `.strip` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      strip,
+
+      /// Use `.exec_model` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      exec_model,
+
+      /// Use `.emit_llvm` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      emit_llvm,
+
+      /// Use `.sysroot` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      sysroot,
+
+      /// Use `.entry` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      entry,
+
+      /// Use `.force_undefined_symbol` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      force_undefined_symbol,
+
+      /// Use `.weak_library` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      weak_library,
+
+      /// Use `.weak_framework` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      weak_framework,
+
+      /// Use `.headerpad_max_install_names` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      headerpad_max_install_names,
+
+      /// Use `.compress_debug_sections` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      compress_debug_sections,
+
+      /// Use `.install_name` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      install_name,
+
+      /// Use `.undefined` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      undefined,
+
+      /// Use `.force_load_objc` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      force_load_objc,
+
+      /// Use `.mingw_unicode_entry_point` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      mingw_unicode_entry_point,
+
+      /// Use `.san_cov_trace_pc_guard` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      san_cov_trace_pc_guard,
+
+      /// Use `.san_cov` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      san_cov,
+
+      /// Use `.no_san_cov` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      no_san_cov,
+
+      /// Use `.rtlib` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      rtlib,
+
+      /// Use `.static` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      static,
+
+      /// Use `.dynamic` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      dynamic,
+
+      /// Use `.version` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      version,
+
+      /// Use `.patchable_function_entry` when a `std.zig.ClangCliParam.ZigEquivalent` value is expected.
+      patchable_function_entry,
+    };
+
+    /// Call `std.zig.ClangCliParam.matchEql(self: @This(), arg: []const u8)`. The result type is `u2`.
+    pub fn matchEql(self: @This(), arg: []const u8) u2 { unreachable; }
+
+    /// Call `std.zig.ClangCliParam.matchStartsWith(self: @This(), arg: []const u8)`. The result type is `usize`.
+    pub fn matchStartsWith(self: @This(), arg: []const u8) usize { unreachable; }
+  };
+
+  /// Deprecated
+  pub const AllocPrintCmdOptions = struct {
+
+    /// Field of `std.zig.AllocPrintCmdOptions` with type `?[]const u8`. Defaults to `null`.
+    cwd: ?[]const u8,
+
+    /// Field of `std.zig.AllocPrintCmdOptions` with type `?*const std.process.Environ.Map`. Defaults to `null`.
+    parent_env: ?*const std.process.Environ.Map,
+
+    /// Field of `std.zig.AllocPrintCmdOptions` with type `?*const std.process.Environ.Map`. Defaults to `null`.
+    child_env: ?*const std.process.Environ.Map,
+  };
+
+  /// Deprecated
+  pub fn allocPrintCmd(gpa: Allocator, argv: []const []const u8, options: AllocPrintCmdOptions) Allocator.Error![]u8 { unreachable; }
+
+  /// The `std.zig.SubprocessCommand` struct in `std.zig`.
+  pub const SubprocessCommand = struct {
+
+    /// Field of `std.zig.SubprocessCommand` with type `[]const []const u8`.
+    argv: []const []const u8,
+
+    /// Field of `std.zig.SubprocessCommand` with type `?[]const u8`. Defaults to `null`.
+    cwd: ?[]const u8,
+
+    /// Field of `std.zig.SubprocessCommand` with type `?*const std.process.Environ.Map`. Defaults to `null`.
+    parent_env: ?*const std.process.Environ.Map,
+
+    /// Field of `std.zig.SubprocessCommand` with type `?*const std.process.Environ.Map`. Defaults to `null`.
+    child_env: ?*const std.process.Environ.Map,
+
+    /// Call `std.zig.SubprocessCommand.format(sc: SubprocessCommand, w: *Io.Writer)`. The result type is `Io.Writer.Error!void`.
+    pub fn format(sc: SubprocessCommand, w: *Io.Writer) Io.Writer.Error!void { unreachable; }
+  };
+
+  /// Like `std.process.currentPathAlloc`, but also resolves the path with `Dir.path.resolve`. This
+  /// means the path has no repeated separators, no "." or ".." components, and no trailing separator.
+  /// On WASI, "" is returned instead of ".".
+  pub fn getResolvedCwd(io: Io, gpa: Allocator) std.process.CurrentPathAllocError![]u8 { unreachable; }
+
+  /// The `std.zig.Directories` struct in `std.zig`.
+  pub const Directories = struct {
+
+    /// The string returned by `introspect.getResolvedCwd`. This is typically an absolute path,
+    /// but on WASI is the empty string "" instead, because WASI does not have absolute paths.
+    cwd: []const u8,
+
+    /// The Zig 'lib' directory.
+    /// `zig_lib.path` is resolved (`resolvePath`) or `null` for cwd.
+    /// Guaranteed to be a different path from `global_cache` and `local_cache`.
+    zig_lib: Cache.Directory,
+
+    /// The global Zig cache directory.
+    /// `global_cache.path` is resolved (`resolvePath`) or `null` for cwd.
+    global_cache: Cache.Directory,
+
+    /// The local Zig cache directory.
+    /// `local_cache.path` is resolved (`resolvePath`) or `null` for cwd.
+    /// This may be the same as `global_cache`.
+    local_cache: Cache.Directory,
+
+    /// The directory that contains build.zig. This path is provided by the
+    /// build system, when the build system is used, otherwise, it is `null`
+    /// for cwd.
+    build_root: Cache.Directory,
+
+    /// Call `std.zig.Directories.deinit(dirs: *Directories, io: Io)`. The result type is `void`.
+    pub fn deinit(dirs: *Directories, io: Io) void { unreachable; }
+
+    /// Returns a `Directories` where `local_cache` is replaced with `global_cache`, intended for
+    /// use by sub-compilations (e.g. compiler_rt). Do not `deinit` the returned `Directories`; it
+    /// shares handles with `dirs`.
+    pub fn withoutLocalCache(dirs: Directories) Directories { unreachable; }
+
+    /// The `std.zig.Directories.InitOptions` struct in `std.zig.Directories`.
+    pub const InitOptions = struct {
+
+      /// Field of `std.zig.Directories.InitOptions` with type `?[]const u8`.
+      override_zig_lib: ?[]const u8,
+
+      /// Field of `std.zig.Directories.InitOptions` with type `?[]const u8`.
+      override_global_cache: ?[]const u8,
+
+      /// Field of `std.zig.Directories.InitOptions` with type `?[]const u8`.
+      build_root: ?[]const u8,
+
+      /// Field of `std.zig.Directories.InitOptions` with type `LocalCacheStrategy`.
+      local_cache_strat: LocalCacheStrategy,
+
+      /// Field of `std.zig.Directories.InitOptions` with type `std.process.Preopens`.
+      preopens: std.process.Preopens,
+
+      /// Field of `std.zig.Directories.InitOptions` with type `*const std.process.Environ.Map`.
+      environ_map: *const std.process.Environ.Map,
+
+      /// Field of `std.zig.Directories.InitOptions` with type `[]const u8`.
+      cwd: []const u8,
+    };
+
+    /// Uses `std.process.fatal` on error conditions.
+    pub fn init(arena: Allocator, io: Io, options: InitOptions) Directories { unreachable; }
+
+    /// Call `std.zig.Directories.openUnresolved(arena: Allocator, io: Io, cwd: []const u8, unresolved_path: []const u8, thing: enum { @"zig lib", @"global cache", @"local cache", @"build root" })`. The result type is `Cache.Directory`.
+    pub fn openUnresolved(arena: Allocator, io: Io, cwd: []const u8, unresolved_path: []const u8, thing: enum { @"zig lib", @"global cache", @"local cache", @"build root" }) Cache.Directory { unreachable; }
+  };
+
+  /// Both the directory handle and the path are newly allocated resources which the caller now owns.
+  pub fn findZigLibDir(gpa: Allocator, io: Io) !Cache.Directory { unreachable; }
+
+  /// Both the directory handle and the path are newly allocated resources which the caller now owns.
+  pub fn findZigLibDirFromSelfExe(allocator: Allocator, io: Io, cwd_path: []const u8, self_exe_path: []const u8) error{ OutOfMemory, FileNotFound }!Cache.Directory { unreachable; }
+
+  /// Call `std.zig.resolveGlobalCacheDir(arena: Allocator, environ_map: *const std.process.Environ.Map)`. The result type is `![]const u8`.
+  pub fn resolveGlobalCacheDir(arena: Allocator, environ_map: *const std.process.Environ.Map) ![]const u8 { unreachable; }
+
+  /// Searches upwards from `cwd` for a directory containing a `build.zig` file.
+  /// If such a directory is found, returns the path to it joined to the `.zig_cache` name.
+  /// Otherwise, returns `null`, indicating no suitable local cache location.
+  pub fn resolveSuitableLocalCacheDir(arena: Allocator, io: Io, cwd: []const u8) Allocator.Error!?[]u8 { unreachable; }
+
+  /// Similar to `Dir.path.resolve`, but converts to a cwd-relative path, or, if that would
+  /// start with a relative up-dir (".."), an absolute path based on the cwd. Also, the cwd
+  /// returns the empty string ("") instead of ".".
+  pub fn resolvePath(gpa: Allocator, cwd_resolved: []const u8, paths: []const []const u8) Allocator.Error![]u8 { unreachable; }
+
+  /// Call `std.zig.isUpDir(p: []const u8)`. The result type is `bool`.
+  pub fn isUpDir(p: []const u8) bool { unreachable; }
+
+  /// The `std.zig.BuildExeSubprocessOptions` struct in `std.zig`.
+  pub const BuildExeSubprocessOptions = struct {
+
+    /// Field of `std.zig.BuildExeSubprocessOptions` with type `[]const []const u8`.
+    argv: []const []const u8,
+
+    /// Field of `std.zig.BuildExeSubprocessOptions` with type `Cache.Directory`.
+    cache_root: Cache.Directory,
+
+    /// Field of `std.zig.BuildExeSubprocessOptions` with type `[]const u8`.
+    root_name: []const u8,
+
+    /// Field of `std.zig.BuildExeSubprocessOptions` with type `?*std.process.Environ.Map`. Defaults to `null`.
+    environ_map: ?*std.process.Environ.Map,
+
+    /// Field of `std.zig.BuildExeSubprocessOptions` with type `?*Cache.Manifest`. Defaults to `null`.
+    cache_manifest: ?*Cache.Manifest,
+
+    /// Field of `std.zig.BuildExeSubprocessOptions` with type `?[]const u8`. Defaults to `null`.
+    arch_os_abi: ?[]const u8,
+
+    /// Field of `std.zig.BuildExeSubprocessOptions` with type `?[]const u8`. Defaults to `null`.
+    cpu_features: ?[]const u8,
+
+    /// Field of `std.zig.BuildExeSubprocessOptions` with type `std.Progress.Node`. Defaults to `.none`.
+    progress_node: std.Progress.Node,
+
+    /// Field of `std.zig.BuildExeSubprocessOptions` with type `bool`. Defaults to `false`.
+    skip_log_cmdline_on_compile_errors: bool,
+
+    /// If this is provided, compilation errors are sent here. Otherwise, they are printed to stderr.
+    /// Must be an initialized `ErrorBundle`; if it is updated then it is cleared first.
+    error_bundle: ?*ErrorBundle,
+  };
+
+  /// Use `std.zig.BuildExeSubprocessError` from `std.zig`. See `zig.zig` for the target-specific definition.
+  pub const BuildExeSubprocessError = undefined;
+
+  /// The `std.zig.BuildExeSubprocessResult` struct in `std.zig`.
+  pub const BuildExeSubprocessResult = struct {
+
+    /// Field of `std.zig.BuildExeSubprocessResult` with type `bool`.
+    received_fs_inputs: bool,
+
+    /// Field of `std.zig.BuildExeSubprocessResult` with type `bool`.
+    cache_hit: bool,
+
+    /// Field of `std.zig.BuildExeSubprocessResult` with type `Cache.Path`.
+    path: Cache.Path,
+  };
+
+  /// Assumes `argv` has `--listen=-` in it and the child process is `zig build-exe`.
+  ///
+  /// Result path is allocated via gpa.
+  pub fn buildExeSubprocess(gpa: Allocator, io: Io, options: BuildExeSubprocessOptions) BuildExeSubprocessError!BuildExeSubprocessResult { unreachable; }
+};

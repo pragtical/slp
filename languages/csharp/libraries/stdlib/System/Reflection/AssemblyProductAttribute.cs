@@ -1,0 +1,13 @@
+using System.Reflection;
+
+/// <summary>Defines a product name custom attribute for an assembly manifest.</summary>
+public class AssemblyProductAttribute : Attribute {
+
+  /// <summary>Gets product name information.</summary>
+  /// <returns>A string containing the product name.</returns>
+  public string Product { get; }
+
+  /// <summary>Initializes a new instance of the `System.Reflection.AssemblyProductAttribute` class.</summary>
+  /// <param name="product">The product name information.</param>
+  public AssemblyProductAttribute(string product);
+}

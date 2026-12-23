@@ -1,0 +1,38 @@
+require 'iterators'
+
+--- Returns values so that the construction
+--- ```nelua
+--- for i,v in ipairs(a) do body end
+--- ```
+--- will iterate over the index–value pairs of `a` from its first element up to the last.
+--- Where `i` is an integer determining the index of the element, and `v` its respective value.
+global function ipairs(a: container_reference_concept): (auto, auto, integer)
+
+--- Like `ipairs` but yields reference to elements values so that you can modify them in-place.
+global function mipairs(a: container_reference_concept): (auto, auto, integer)
+
+--- Gets the next element after key `k` for the container `a`.
+---
+--- In case of success returns `true` plus the next element key and the next element value.
+--- Otherwise returns `false` plus a zeroed key and value.
+global function next(a: container_reference_concept, k: auto): (auto, auto, auto)
+
+--- Like `next` but returns reference to the next element value, so that you can modify it in-place.
+global function mnext(a: container_reference_concept, k: auto): (auto, auto, auto)
+
+--- Returns values so that the construction
+--- ```nelua
+--- for k,v in pairs(a) do body end
+--- ```
+--- will iterate over all the key–value pairs of `a`.
+--- Where `k` is a key determining the location of the element, and `v` its respective value.
+global function pairs(a: container_reference_concept): (auto, auto, auto)
+
+--- Like `pairs` but yields reference to elements values so that you can modify them in-place.
+global function mpairs(a: container_reference_concept): (auto, auto, auto)
+
+--- If `index` is a number, returns all arguments after argument number index;
+--- a negative number indexes from the end (`-1` is the last argument).
+--- Otherwise, `index` must be the string '#',
+--- and select returns the total number of extra arguments it received.
+global function select(index: auto <comptime>, ...: varargs)

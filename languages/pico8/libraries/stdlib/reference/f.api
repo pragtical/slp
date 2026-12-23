@@ -1,0 +1,32 @@
+--- Gets the value of a flag of a sprite.
+--- - n: The sprite number.
+--- - f: The flag index (0-7). If omitted, a bit field of all flags is returned.
+---@function fget( n, [f] )
+---@syntax fget( n, [f] )
+
+--- Sets the fill pattern.
+---@function fillp( [pat] )
+---@syntax fillp( [pat] )
+
+--- Copies the graphics buffer to the screen, then synchronizes to the next frame at 30 frames per second.
+---@function flip( )
+---@syntax flip( )
+
+--- Sets the value of a flag of a sprite.
+--- - n: The sprite number.
+--- - f: The flag index (0-7). If omitted, a bit field of all flags is returned.
+--- - v: The value, either true or false if the flag index is specified, or the bit field of all flags if it is not.
+---@function fset( n, [f,] v )
+---@syntax fset( n, [f,] v )
+
+--- Returns the nearest integer at or below a number (its "floor").
+--- - num: The number.
+--- - return-value: The nearest integer at or below num.
+---@function flr( num )
+---@syntax flr( num )
+
+--- Calls a function for each element in a sequence in a table.
+--- - tbl: The table.
+--- - func: The function to call. The function should accept an element as its sole argument.
+---@function foreach( tbl, func )
+---@syntax foreach( tbl, func )

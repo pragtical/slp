@@ -1,0 +1,29 @@
+--- Commit previous stores to persistent memory on processors that implement the AMD MCOMMIT extension.
+---@instruction mcommit
+---@syntax mcommit
+---@provider AMD · MCOMMIT
+---@example mcommit
+
+--- Multiply corresponding signed words, round the products and keep their high halves.
+---@instruction pmulhrw
+---@syntax pmulhrw mm, mm/m64
+---@provider AMD · 3DNow!
+---@example pmulhrw mm0, mm1
+
+--- Read the processor register selected by ECX into EDX:EAX. Only the processor-defined user-readable registers are available.
+---@instruction rdpru
+---@syntax rdpru
+---@provider AMD · RDPRU
+---@example rdpru
+
+--- Permute Two-Source Double-Precision Floating-Point Vectors.
+---@instruction vpermil2pd
+---@syntax vpermil2pd xmm, xmm, xmm/m128, xmm, imm8
+---@provider AMD · XOP
+---@example vpermil2pd xmm0, xmm1, xmm2, xmm3, 0
+
+--- Permute Two-Source Single-Precision Floating-Point Vectors.
+---@instruction vpermil2ps
+---@syntax vpermil2ps xmm, xmm, xmm/m128, xmm, imm8
+---@provider AMD · XOP
+---@example vpermil2ps xmm0, xmm1, xmm2, xmm3, 0

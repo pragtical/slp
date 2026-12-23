@@ -1,0 +1,122 @@
+--- The body element represents the content of the document.
+---@element body
+
+--- Function to call after the user has printed the document.
+---@attribute onafterprint
+---@scope body
+
+--- Function to call when the user requests printing of the document.
+---@attribute onbeforeprint
+---@scope body
+
+--- Function to call when the document is about to be unloaded.
+---@attribute onbeforeunload
+---@scope body
+
+--- Function to call when the fragment identifier part (starting with the hash (`'#'`) character) of the document's current address has changed.
+---@attribute onhashchange
+---@scope body
+
+--- Function to call when the preferred languages changed.
+---@attribute onlanguagechange
+---@scope body
+
+--- Function to call when the document has received a message.
+---@attribute onmessage
+---@scope body
+
+--- Function to call when network communication has failed.
+---@attribute onoffline
+---@scope body
+
+--- Function to call when network communication has been restored.
+---@attribute ononline
+---@scope body
+
+--- Handle the page being hidden during navigation. Check the event's persisted flag for the back-forward cache.
+---@attribute onpagehide
+---@scope body
+
+--- Handle the page being shown, including restoration from the back-forward cache.
+---@attribute onpageshow
+---@scope body
+
+--- Function to call when the user has navigated session history.
+---@attribute onpopstate
+---@scope body
+
+--- Function to call when the storage area has changed.
+---@attribute onstorage
+---@scope body
+
+--- Function to call when the document is going away.
+---@attribute onunload
+---@scope body
+
+--- Color of text for hyperlinks when selected. _This method is non-conforming, use CSS `color` property in conjunction with the `:active` pseudo-class instead._
+---@attribute alink
+---@scope body
+
+--- URI of a image to use as a background. _This method is non-conforming, use CSS `background` property on the element instead._
+---@attribute background
+---@scope body
+
+--- Background color for the document. _This method is non-conforming, use CSS `background-color` property on the element instead._
+---@attribute bgcolor
+---@scope body
+
+--- The margin of the bottom of the body. _This method is non-conforming, use CSS `margin-bottom` property on the element instead._
+---@attribute bottommargin
+---@scope body
+
+--- The margin of the left of the body. _This method is non-conforming, use CSS `margin-left` property on the element instead._
+---@attribute leftmargin
+---@scope body
+
+--- Color of text for unvisited hypertext links. _This method is non-conforming, use CSS `color` property in conjunction with the `:link` pseudo-class instead._
+---@attribute link
+---@scope body
+
+--- Function to call when the document loses focus.
+---@attribute onblur
+---@scope body
+
+--- Function to call when the document fails to load properly.
+---@attribute onerror
+---@scope body
+
+--- Function to call when the document receives focus.
+---@attribute onfocus
+---@scope body
+
+--- Function to call when the document has finished loading.
+---@attribute onload
+---@scope body
+
+--- Function to call when the user has moved forward in undo transaction history.
+---@attribute onredo
+---@scope body
+
+--- Function to call when the document has been resized.
+---@attribute onresize
+---@scope body
+
+--- Function to call when the user has moved backward in undo transaction history.
+---@attribute onundo
+---@scope body
+
+--- The margin of the right of the body. _This method is non-conforming, use CSS `margin-right` property on the element instead._
+---@attribute rightmargin
+---@scope body
+
+--- Foreground color of text. _This method is non-conforming, use CSS `color` property on the element instead._
+---@attribute text
+---@scope body
+
+--- The margin of the top of the body. _This method is non-conforming, use CSS `margin-top` property on the element instead._
+---@attribute topmargin
+---@scope body
+
+--- Color of text for visited hypertext links. _This method is non-conforming, use CSS `color` property in conjunction with the `:visited` pseudo-class instead._
+---@attribute vlink
+---@scope body

@@ -1,0 +1,81 @@
+/// Import `"buzz:math"` to access this namespace with `math\`.
+namespace math;
+
+/// Call `math\abs`.
+/// @return absolute value of n
+export fun abs(n: double) > double;
+
+/// Call `math\acos`.
+/// @return acos of n
+export fun acos(n: double) > double;
+
+/// Call `math\asin`.
+/// @return asin of n
+export fun asin(n: double) > double;
+
+/// Call `math\atan`.
+/// @return atan of n
+export fun atan(n: double) > double;
+
+/// Call `math\ceil`.
+/// @return ceiled n
+export fun ceil(n: double) > int;
+
+/// Call `math\cos`.
+/// @return cos of n
+export fun cos(n: double) > double;
+
+/// Read `math\pi` as a shared `double` value.
+/// π
+export final pi: double;
+
+/// Convert radian to degree
+export fun deg(n: double) > double;
+
+/// Call `math\exp`.
+/// @return exp of n
+export fun exp(n: double) > double;
+
+/// Call `math\floor`.
+/// @returned floored n
+export fun floor(n: double) > int;
+
+/// Call `math\log`.
+/// @return log(base) of n
+export fun log(base: double, n: double) > double;
+
+/// Call `math\maxDouble`.
+/// @return max of a and b
+export fun maxDouble(a: double, b: double) > double;
+
+/// Call `math\minDouble`.
+/// @return min of a and b
+export fun minDouble(a: double, b: double) > double;
+
+/// Call `math\maxInt`.
+/// @return max of a and b
+export fun maxInt(a: int, b: int) > int;
+
+/// Call `math\minInt`.
+/// @return min of a and b
+export fun minInt(a: int, b: int) > int;
+
+/// Convert degree to radian
+export fun rad(n: double) > double;
+
+/// Call `math\sin`.
+/// @return sin of n
+export fun sin(n: double) > double;
+
+/// Call `math\sqrt`.
+/// @return square root of n
+export fun sqrt(n: double) > double;
+
+/// Call `math\tan`.
+/// @return tan of n
+export fun tan(n: double) > double;
+
+/// Call `math\pow`.
+/// @return `x`^`y`
+/// May raise `errors\OverflowError, errors\UnderflowError`.
+export fun pow(x: double, y: double) > double;

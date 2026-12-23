@@ -1,0 +1,2 @@
+--- The legend element represents a caption for the rest of the contents of the legend element's parent fieldset element, if any.
+---@element legend

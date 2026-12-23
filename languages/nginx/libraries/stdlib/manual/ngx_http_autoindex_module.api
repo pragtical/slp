@@ -1,0 +1,24 @@
+--- Enables or disables the directory listing output.
+--- Valid contexts: `http, server, location`.
+---@directive autoindex
+---@syntax autoindex on | off;
+
+--- For the HTML format, specifies whether exact file sizes should be output in the directory listing, or rather rounded to kilobytes, megabytes, and gigabytes.
+--- Valid contexts: `http, server, location`.
+---@directive autoindex_exact_size
+---@syntax autoindex_exact_size on | off;
+
+--- This directive appeared in version 1.7.9.
+--- Valid contexts: `http, server, location`.
+---@directive autoindex_format
+---@syntax autoindex_format html | xml | json | jsonp;
+
+--- For the HTML format, specifies whether times in the directory listing should be output in the local time zone or UTC.
+--- Valid contexts: `http, server, location`.
+---@directive autoindex_localtime
+---@syntax autoindex_localtime on | off;
+
+--- Enables or disables the directory listing output.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_autoindex_module
+---@syntax autoindex on | off;

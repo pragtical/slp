@@ -1,0 +1,4 @@
+--- A Java JAR build target
+---@class jar
+---@container jar
+---@extends build_tgt

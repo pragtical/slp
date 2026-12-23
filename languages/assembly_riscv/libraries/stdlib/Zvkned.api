@@ -1,0 +1,65 @@
+--- Performs a final-round AES block cipher decryption.
+---@instruction vaesdf.vs
+---@syntax vaesdf.vs vd, vs2
+---@provider RISC-V · Zvkned
+---@example vaesdf.vs v8, v24
+
+--- Performs a final-round AES block cipher decryption. The InvShiftRows and InvSubBytes steps are applied to each round state element group from vd, and the result is XORed with the round key in the corresponding element group in vs2. The new round state is written to vd.
+---@instruction vaesdf.vv
+---@syntax vaesdf.vv vd, vs2
+---@provider RISC-V · Zvkned
+---@example vaesdf.vv v8, v24
+
+--- Performs a middle-round AES block cipher decryption.
+---@instruction vaesdm.vs
+---@syntax vaesdm.vs vd, vs2
+---@provider RISC-V · Zvkned
+---@example vaesdm.vs v8, v24
+
+--- Performs a middle-round AES block cipher decryption.
+---@instruction vaesdm.vv
+---@syntax vaesdm.vv vd, vs2
+---@provider RISC-V · Zvkned
+---@example vaesdm.vv v8, v24
+
+--- Performs a final-round AES block cipher encryption.
+---@instruction vaesef.vs
+---@syntax vaesef.vs vd, vs2
+---@provider RISC-V · Zvkned
+---@example vaesef.vs v8, v24
+
+--- Performs a final-round AES block cipher encryption. The SubBytes and ShiftRows steps are applied to each round state element group from vd, and the result is XORed with the round key in the corresponding element group in vs2. The new round state is written to vd.
+---@instruction vaesef.vv
+---@syntax vaesef.vv vd, vs2
+---@provider RISC-V · Zvkned
+---@example vaesef.vv v8, v24
+
+--- Performs a middle-round AES block cipher encryption.
+---@instruction vaesem.vs
+---@syntax vaesem.vs vd, vs2
+---@provider RISC-V · Zvkned
+---@example vaesem.vs v8, v24
+
+--- Performs a middle-round AES block cipher encryption. The SubBytes, ShiftRows, and MixColumns steps are applied to each round state element group from vd, and the result is XORed with the round key in the corresponding element group in vs2. The new round state is written to vd.
+---@instruction vaesem.vv
+---@syntax vaesem.vv vd, vs2
+---@provider RISC-V · Zvkned
+---@example vaesem.vv v8, v24
+
+--- Performs a single round of the forward AES-128 KeySchedule.
+---@instruction vaeskf1.vi
+---@syntax vaeskf1.vi vd, vs2, imm
+---@provider RISC-V · Zvkned
+---@example vaeskf1.vi v8, v24, 1
+
+--- Performs a single round of the forward AES-256 KeySchedule.
+---@instruction vaeskf2.vi
+---@syntax vaeskf2.vi vd, vs2, imm
+---@provider RISC-V · Zvkned
+---@example vaeskf2.vi v8, v24, 1
+
+--- Apply the initial AES round by XORing each state group with the round-zero key.
+---@instruction vaesz.vs
+---@syntax vaesz.vs vd, vs2
+---@provider RISC-V · Zvkned
+---@example vaesz.vs v8, v24

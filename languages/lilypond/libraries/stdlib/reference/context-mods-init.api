@@ -1,0 +1,9 @@
+--- Make two contexts `compatible`.
+--- Arguments `(symbol? symbol?)`.
+---@function inherit-acceptability(to, from)
+---@syntax \inherit-acceptability to from
+
+--- Enable polymeter with unaligned measures.
+--- Arguments `()`.
+---@function enablePerStaffTiming()
+---@syntax \enablePerStaffTiming 

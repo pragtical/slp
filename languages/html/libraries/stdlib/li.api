@@ -1,0 +1,10 @@
+--- The li element represents a list item. If its parent element is an ol, ul, or menu element, then the element is an item of the parent element's list, as defined for those elements. Otherwise, the list item has no defined list-related relationship to any other li element.
+---@element li
+
+--- This integer attribute indicates the current ordinal value of the list item as defined by the `<ol>` element. The only allowed value for this attribute is a number, even if the list is displayed with Roman numerals or letters. List items that follow this one continue numbering from the value set. The **value** attribute has no meaning for unordered lists (`<ul>`) or for menus (`<menu>`).
+---@attribute value
+---@scope li
+
+--- This character attribute indicates the numbering type:
+---@attribute type
+---@scope li

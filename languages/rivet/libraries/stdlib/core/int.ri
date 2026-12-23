@@ -1,0 +1,83 @@
+/// Use `comptime_int` from `core`.
+extend comptime_int {
+
+  /// Returns the value of `self` as a string.
+  pub func to_string(&self) -> string;
+
+}
+
+/// Use `int8` from `core`.
+extend int8 {
+
+  /// Access `int8.MAX` from `core`.
+  pub const MAX: int8;
+
+  /// Access `int8.MIN` from `core`.
+  pub const MIN: int8;
+
+  /// Returns the value of `self` as a string.
+  pub func to_string(&self) -> string;
+
+}
+
+/// Use `int16` from `core`.
+extend int16 {
+
+  /// Access `int16.MAX` from `core`.
+  pub const MAX: int16;
+
+  /// Access `int16.MIN` from `core`.
+  pub const MIN: int16;
+
+  /// Returns the value of `self` as a string.
+  pub func to_string(&self) -> string;
+
+}
+
+/// Use `int32` from `core`.
+extend int32 {
+
+  /// Access `int32.MAX` from `core`.
+  pub const MAX: int32;
+
+  /// Access `int32.MIN` from `core`.
+  pub const MIN: int32;
+
+  /// Returns the string representation of `self` with `max` chars.
+  pub func str_l(self, max: int32) -> string;
+
+  /// Returns the value of `self` as a string.
+  pub func to_string(&self) -> string;
+
+}
+
+/// Use `int64` from `core`.
+extend int64 {
+
+  /// Access `int64.MAX` from `core`.
+  pub const MAX: int64;
+
+  /// Access `int64.MIN` from `core`.
+  pub const MIN: int64;
+
+  /// Returns the value of `self` as a string.
+  pub func to_string(&self) -> string;
+
+}
+
+/// Use `int` from `core`.
+extend int {
+
+  /// Access `int.MIN` from `core`.
+  pub const MIN;
+
+  /// Access `int.MAX` from `core`.
+  pub const MAX;
+
+  /// Use `int.bits()`. Returns `uint32`.
+  pub func bits() -> uint32;
+
+  /// Returns the value of `self` as a string.
+  pub func to_string(&self) -> string;
+
+}

@@ -1,0 +1,107 @@
+/// Import `"buzz:testing"` to access this namespace with `testing\`.
+namespace testing;
+
+/// Test runner with assertion helpers.
+export object Tester {
+
+  /// Test results.
+  tests: mut [bool],
+
+  /// Assertion results.
+  asserts: mut [bool],
+
+  /// Elapsed test time in milliseconds.
+  elapsed: double,
+
+  /// Hook run once before all tests.
+  beforeAll: fun (t: Tester) > void?,
+
+  /// Hook run before each test.
+  beforeEach: fun (t: Tester) > void?,
+
+  /// Hook run once after all tests.
+  afterAll: fun (t: Tester) > void?,
+
+  /// Hook run after each test.
+  afterEach: fun (t: Tester) > void?,
+
+  /// Creates a new tester and runs the `beforeAll` hook when provided.
+  /// @param beforeAll Hook run once before all tests
+  /// @param beforeEach Hook run before each test
+  /// @param afterAll Hook run once after all tests
+  /// @param afterEach Hook run after each test
+  /// @return A new `Tester`
+  static fun init(beforeAll: fun (t: Tester) > void?, beforeEach: fun (t: Tester) > void?, afterAll: fun (t: Tester) > void?, afterEach: fun (t: Tester) > void?) > mut Tester;
+
+  /// Clears test results and elapsed time.
+  mut fun reset() > void;
+
+  /// Call `Tester.failedAsserts`.
+  /// @return number of failed assertions
+  fun failedAsserts();
+
+  /// Call `Tester.failedTests`.
+  /// @return number of failed tests
+  fun failedTests();
+
+  /// Call `Tester.succeededTests`.
+  /// @return number of succeeded tests
+  fun succeededTests();
+
+  /// Runs a test case.
+  /// @param message Test description
+  /// @param fn Test body
+  mut fun it(message: str, fn: fun () > void) > void;
+
+  /// Prints a test summary and exits with a failure code when any test failed.
+  fun summary() > void;
+
+  /// Reports an assertion failure.
+  /// @param error Error details
+  /// @param message Assertion message
+  fun report(error: str?, message: str?) > void;
+
+  /// Records whether an assertion condition succeeded.
+  /// @param condition Condition that must be true
+  /// @param error Error details printed when false
+  /// @param message Assertion message
+  fun assert(condition: bool, error: str?, message: str?) > void;
+
+  /// Asserts that two values are equal.
+  /// @param actual Actual value
+  /// @param expected Expected value
+  /// @param message Assertion message
+  fun assertEqual(actual: any, expected: any, message: str?) > void;
+
+  /// Asserts that two values are not equal.
+  /// @param actual Actual value
+  /// @param expected Value that should differ
+  /// @param message Assertion message
+  fun assertNotEqual(actual: any, expected: any, message: str?) > void;
+
+  /// Asserts that all values are equal.
+  /// @param values Values to compare
+  /// @param message Assertion message
+  fun assertAreEqual(values: [any], message: str?) > void;
+
+  /// Asserts that adjacent values are not equal.
+  /// @param values Values to compare
+  /// @param message Assertion message
+  fun assertAreNotEqual(values: [any], message: str?) > void;
+
+  /// Asserts that a value has type `T`.
+  /// @param value Value to check
+  /// @param message Assertion message
+  fun assertOfType::<T>(value: any, message: str?) > void;
+
+  /// Asserts that a function throws an error of type `T`.
+  /// @param fn Function expected to throw
+  /// @param message Assertion message
+  fun assertThrows::<T>(fn: fun () > void !> T, message: str?) > void;
+
+  /// Asserts that a function does not throw an error of type `T`.
+  /// @param fn Function expected not to throw
+  /// @param message Assertion message
+  fun assertDoesNotThrow::<T>(fn: fun () > void, message: str?) > void;
+
+}

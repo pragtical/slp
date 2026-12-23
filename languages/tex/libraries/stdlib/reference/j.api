@@ -1,0 +1,15 @@
+--- Condensed bowtie symbol (relation). Not available in Plain TeX.
+---@directive Join
+---@syntax \Join
+
+--- Insert ȷ in text mode. Terminate the control word with `{}` before another letter.
+---@directive j
+---@syntax \j
+
+--- Dotless j; used when you are putting an accent on a j (Math accents).
+---@directive jmath
+---@syntax \jmath
+
+--- Running LaTeX creates a number of files, including the main PDF (or DVI) output but also including others. These files are named with the so-called jobname. The most common case is also the simplest, where for instance the command pdflatex thesis creates thesis.pdf and also thesis.log and thesis.aux. Here the job name is thesis.
+---@directive jobname
+---@syntax \jobname

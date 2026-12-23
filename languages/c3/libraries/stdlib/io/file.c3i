@@ -1,0 +1,208 @@
+<*
+  Use `import std::io::file;` for file support. The module provides `FilePermission`, `from_handle`, `open` and `open_fd`.
+*>
+module std::io::file;
+
+  <*
+    Permission bits for chmod, using the POSIX values on all platforms.
+    On Windows only USER_WRITE is used: without it the file is made read-only.
+  *>
+  constset FilePermission;
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn Fd File.fd(self);
+  <*
+    Construct `File` from handle.
+  *>
+  fn File from_handle(CFile file);
+
+  <*
+    Open a file by name. In a function that propagates failures, use `File f = file::open("data.txt", "r")!;` followed by `defer f.close();`.
+  *>
+  fn File? open(String filename, String mode);
+  <*
+    Wrap a native file descriptor for stream access. Check ownership before closing the descriptor separately.
+  *>
+  fn File? open_fd(CInt fd, String mode);
+
+  <*
+    Open a `Path` using a file mode such as `"rb"`. Propagate or handle the optional result before using the file.
+  *>
+  fn File? open_path(Path path, String mode);
+
+  <*
+    Maps a region of an already-opened file into memory
+
+    @param file : "Already opened file created on the caller scope"
+    @param offset : "Byte offset in file, will be rounded down to page size"
+    @param len : "Size in bytes to map starting from offset, will be rounded up to page size"
+    @return? mem::OUT_OF_MEMORY, vm::ACCESS_DENIED, vm::RANGE_OVERFLOW, vm::INVALID_ARGS, vm::UNKNOWN_ERROR, io::NO_PERMISSION, io::FILE_NOT_VALID, io::WOULD_BLOCK, io::FILE_NOT_FOUND
+    @return "Memory mapped region. Must be released with FileMmap.destroy(). Provided File will not be closed"
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn FileMmap? mmap_file(File file, sz offset = 0, sz len = 0, VirtualMemoryAccess access = READ, bool shared = false);
+
+  <*
+    Maps a region of the given file into memory
+
+    @param filename : "File path"
+    @param mode : "File opening mode"
+    @param offset : "Byte offset in file, will be rounded down to page size"
+    @param len : "Size in bytes to map starting from offset, will be rounded up to page size"
+    @return? mem::OUT_OF_MEMORY, vm::ACCESS_DENIED, vm::RANGE_OVERFLOW, vm::INVALID_ARGS, vm::UNKNOWN_ERROR, io::NO_PERMISSION, io::FILE_NOT_VALID, io::WOULD_BLOCK, io::FILE_NOT_FOUND
+    @return "Memory mapped region. Must be released with FileMmap.destroy()"
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn FileMmap? mmap_open(String filename, String mode, sz offset = 0, sz len = 0, VirtualMemoryAccess access = READ, bool shared = false);
+  <*
+    Read the timestamp of the most recent change to file contents. Metadata-only changes can have a separate timestamp.
+  *>
+  fn Time? last_modified(String filename);
+
+  <*
+    @require self.file != null
+  *>
+  fn bool File.eof(&self);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn bool File.isatty(self);
+
+  <*
+    Check a path before displaying it. Still handle errors from `file::open`, since the file may change between calls.
+  *>
+  fn bool exists(String file);
+  <*
+    Test the kind of entry at the supplied path. Handle failure to access the entry separately from a successful match.
+  *>
+  fn bool is_dir(String path);
+  <*
+    Test the kind of entry at the supplied path. Handle failure to access the entry separately from a successful match.
+  *>
+  fn bool is_file(String path);
+  <*
+    Read the next byte and advance the stream on success. Handle the end of input before consuming the value.
+  *>
+  fn char? File.read_byte(&self);
+
+  <*
+    Loads a file into memory
+    @return? io::OUT_OF_SPACE, io::read_buffer_to_end!
+  *>
+  fn char[]? load(Allocator allocator, String filename);
+
+  <*
+    Load up to buffer.len characters. Returns io::OVERFLOW if the file is longer
+    than the buffer.
+
+    @param filename : "The path to the file to read"
+    @param [in] buffer : "The buffer to read to"
+    @return? io::OVERFLOW, io::read_buffer_to_end!
+  *>
+  fn char[]? load_buffer(String filename, char[] buffer);
+  <*
+    Load path for `io/file`. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn char[]? load_path(Allocator allocator, Path path);
+  <*
+    Read the contents into temporary storage. Copy the data before leaving the temporary allocator’s scope.
+  *>
+  fn char[]? load_path_temp(Path path);
+  <*
+    Read the contents into temporary storage. Copy the data before leaving the temporary allocator’s scope.
+  *>
+  fn char[]? load_temp(String filename);
+
+  <*
+    @require self.file != null
+  *>
+  fn long? File.cursor(&self);
+  <*
+    Size for `File`. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn long? File.size(&self);
+  <*
+    Read size for `file`. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn long? get_size(String path);
+
+  <*
+    @param [in] buffer
+  *>
+  fn sz? File.read(&self, char[] buffer);
+
+  <*
+    @param [in] buffer
+    @require self.file != null : `File must be initialized`
+  *>
+  fn sz? File.write(&self, char[] buffer);
+
+  <*
+    Set the permissions of an open file. On Windows this only sets or clears the read-only attribute,
+    and the file must have been opened for writing.
+
+    @require self.file != null
+    @return? io::NO_PERMISSION, io::FILE_NOT_VALID, io::READ_ONLY
+
+    Availability: `@feat(LIBC)`.
+  *>
+  fn void? File.chmod(&self, FilePermission mode);
+
+  <*
+    Release the file handle. Use `defer f.close();` after a successful open to close it on all exits.
+
+    @param [&inout] self
+  *>
+  fn void? File.close(&self);
+
+  <*
+    @require self.file != null : `File must be initialized`
+  *>
+  fn void? File.flush(&self);
+
+  <*
+    @require self.file == null
+  *>
+  fn void? File.memopen(File* file, char[] data, String mode);
+
+  <*
+    @require self.file != null
+  *>
+  fn void? File.reopen(&self, String filename, String mode);
+
+  <*
+    @require self.file != null
+  *>
+  fn void? File.seek(&self, long offset, SeekOrigin whence = FROM_START);
+
+  <*
+    @require self.file != null
+  *>
+  fn void? File.write_byte(&self, char c);
+
+  <*
+    Set the permissions of a file. On Windows this only sets or clears the read-only attribute.
+
+    @return? io::NO_PERMISSION, io::FILE_NOT_FOUND, io::READ_ONLY
+  *>
+  fn void? chmod(String filename, FilePermission mode);
+  <*
+    Delete for `io/file`. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? delete(String filename);
+
+  <*
+    Save the data to a file. Not atomic.
+
+    @return? io::write_all!
+  *>
+  fn void? save(String filename, char[] data);
+  <*
+    Set modified time for `file`. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? set_modified_time(String path, Time_t time);

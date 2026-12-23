@@ -1,0 +1,39 @@
+--- Specifies the DTD file that declares character entities. This file is compiled at the configuration stage. For technical reasons, the module is unable to use the external subset declared in the processed XML, so it is ignored and a specially defined file is used instead. This file should not describe the XML structure. It is enough to declare just the required character entities, for example:
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_xslt_module
+---@syntax xml_entities path;
+
+--- Specifies the DTD file that declares character entities. This file is compiled at the configuration stage. For technical reasons, the module is unable to use the external subset declared in the processed XML, so it is ignored and a specially defined file is used instead. This file should not describe the XML structure. It is enough to declare just the required character entities, for example:
+--- Valid contexts: `http, server, location`.
+---@directive xml_entities
+---@syntax xml_entities path;
+
+--- This directive appeared in version 1.31.3.
+--- Valid contexts: `http, server, location`.
+---@directive xml_external_entities
+---@syntax xml_external_entities on | off;
+
+--- This directive appeared in version 1.5.1.
+--- Valid contexts: `http, server, location`.
+---@directive xslt_last_modified
+---@syntax xslt_last_modified on | off;
+
+--- This directive appeared in version 1.1.18.
+--- Valid contexts: `http, server, location`.
+---@directive xslt_param
+---@syntax xslt_param parameter value;
+
+--- This directive appeared in version 1.1.18.
+--- Valid contexts: `http, server, location`.
+---@directive xslt_string_param
+---@syntax xslt_string_param parameter value;
+
+--- Defines the XSLT stylesheet and its optional parameters. A stylesheet is compiled at the configuration stage.
+--- Valid contexts: `location`.
+---@directive xslt_stylesheet
+---@syntax xslt_stylesheet stylesheet [parameter=value ...];
+
+--- Enables transformations in responses with the specified MIME types in addition to “text/xml”. The special value “*” matches any MIME type (0.8.29). If the transformation result is an HTML response, its MIME type is changed to “text/html”.
+--- Valid contexts: `http, server, location`.
+---@directive xslt_types
+---@syntax xslt_types mime-type ...;

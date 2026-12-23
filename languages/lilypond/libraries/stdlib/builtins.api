@@ -1,0 +1,29 @@
+--- LilyPond syntax version used by the score.
+---@directive version
+
+--- Interpret pitches relative to preceding notes.
+---@directive relative
+
+--- Set tonic and mode for the key signature.
+---@directive key
+
+--- Set the time signature.
+---@directive time
+
+--- Set a metronome mark or tempo indication.
+---@directive tempo
+
+--- Select the current staff clef.
+---@directive clef
+
+--- Group music and its output blocks.
+---@directive score
+
+--- Configure engraved output.
+---@directive layout
+
+--- Request MIDI output.
+---@directive midi
+
+--- Enter lyric syllables.
+---@directive lyrics

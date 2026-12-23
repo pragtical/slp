@@ -1,0 +1,14 @@
+--- Also match files with differing file name extensions.
+--- Module `mod_speling`. Requires `AllowOverride Options`.
+---@directive CheckBasenameMatch
+---@syntax CheckBasenameMatch on|off
+
+--- Limits the action of the speling module to case corrections
+--- Module `mod_speling`. Requires `AllowOverride Options`.
+---@directive CheckCaseOnly
+---@syntax CheckCaseOnly on|off
+
+--- Enables the spelling module
+--- Module `mod_speling`. Requires `AllowOverride Options`.
+---@directive CheckSpelling
+---@syntax CheckSpelling on|off

@@ -1,0 +1,47 @@
+--- A video element is used for playing videos or movies, and audio files with captions.
+---@element video
+
+--- URL of the video to play. For multiple encodings, provide child `source` elements instead.
+---@attribute src
+---@scope video
+
+--- Control credentials for cross-origin video requests, including frames used with a canvas.
+---@attribute crossorigin
+---@scope video
+---@value anonymous
+---@value use-credentials
+
+--- URL of a preview image to display before the first video frame is available.
+---@attribute poster
+---@scope video
+
+--- Hint how much video data to fetch before playback. Choose `metadata` to request the duration and dimensions.
+---@attribute preload
+---@scope video
+---@value auto
+---@value metadata
+---@value none
+
+--- Ask the browser to start playback automatically. Unmuted playback can require user interaction.
+---@attribute autoplay
+---@scope video
+
+--- Start playback again when the video reaches its end.
+---@attribute loop
+---@scope video
+
+--- Start playback with audio muted.
+---@attribute muted
+---@scope video
+
+--- Display the browser's native controls for playback, volume and seeking.
+---@attribute controls
+---@scope video
+
+--- Width of the video player in CSS pixels.
+---@attribute width
+---@scope video
+
+--- Height of the video player in CSS pixels.
+---@attribute height
+---@scope video

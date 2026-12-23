@@ -1,0 +1,5 @@
+--- Advance to the next item and fill the output variables. A false result ends enumeration.
+--- `Boolean := Enum.Next(OutputVar1 [, OutputVar2, ...])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Enumerator.htm)
+---@method Next(OutputVar1 [, OutputVar2, ...])
+---@syntax Boolean := Enum.Next(OutputVar1 [, OutputVar2, ...])
+---@scope Enum

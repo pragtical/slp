@@ -1,0 +1,14 @@
+--- Passes environment variables from the shell
+--- Module `mod_env`. Requires `AllowOverride FileInfo`.
+---@directive PassEnv
+---@syntax PassEnv env-variable [env-variable] ...
+
+--- Sets environment variables
+--- Module `mod_env`. Requires `AllowOverride FileInfo`.
+---@directive SetEnv
+---@syntax SetEnv env-variable [value]
+
+--- Removes variables from the environment
+--- Module `mod_env`. Requires `AllowOverride FileInfo`.
+---@directive UnsetEnv
+---@syntax UnsetEnv env-variable [env-variable] ...

@@ -1,0 +1,235 @@
+<*
+Use `import std::os::darwin::cf;` to access the target-specific declarations supported by your build.
+*>
+module std::os::darwin::cf;
+
+  <*
+    Alias for `CFArray*` in `std::os::darwin::cf`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias CFArrayRef;
+
+  <*
+    Alias for `CFBundle*` in `std::os::darwin::cf`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias CFBundleRef;
+
+  <*
+    Alias for `CFData*` in `std::os::darwin::cf`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias CFDataRef;
+
+  <*
+    Alias for `CFDictionary*` in `std::os::darwin::cf`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias CFDictionaryRef;
+
+  <*
+    Alias for `sz` in `std::os::darwin::cf`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias CFIndex;
+
+  <*
+    Alias for `CFMutableArray*` in `std::os::darwin::cf`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias CFMutableArrayRef;
+
+  <*
+    Alias for `usz` in `std::os::darwin::cf`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias CFOptionFlags;
+
+  <*
+    Alias for `CFString*` in `std::os::darwin::cf`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias CFStringRef;
+
+  <*
+    Alias for `double` in `std::os::darwin::cf`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias CFTimeInterval;
+
+  <*
+    Alias for `int` in `std::os::darwin::cf`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias OSStatus;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFStringEncoding` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  constset CFStringEncoding;
+
+  <*
+    Call `bundle_for_name` from `std::os::darwin::cf`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn CFBundleRef bundle_for_name(ZString name);
+
+  <*
+    Call `default_allocator` from `std::os::darwin::cf`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro CFAllocatorRef default_allocator();
+
+  <*
+    Call `CFAllocatorRef.get_preferred_size` from `std::os::darwin::cf`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro usz CFAllocatorRef.get_preferred_size(CFAllocatorRef allocator, usz req_size);
+
+  <*
+    Call `CFAllocatorRef.dealloc` from `std::os::darwin::cf`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro void CFAllocatorRef.dealloc(CFAllocatorRef allocator, void* ptr);
+
+  <*
+    Call `CFAllocatorRef.set_default` from `std::os::darwin::cf`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro void CFAllocatorRef.set_default(CFAllocatorRef allocator);
+
+  <*
+    Call `CFAllocatorRef.alloc` from `std::os::darwin::cf`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro void* CFAllocatorRef.alloc(CFAllocatorRef allocator, usz size);
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFRange` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  struct CFRange;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFAllocatorContextRef` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFAllocatorContextRef;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFAllocatorRef` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFAllocatorRef;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFArray` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFArray;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFArrayCallBacksRef` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFArrayCallBacksRef;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFBundle` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFBundle;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFData` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFData;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFDictionary` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFDictionary;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFMutableArray` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFMutableArray;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFMutableDictionary` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFMutableDictionary;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFMutableDictionaryRef` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFMutableDictionaryRef;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFString` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFString;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFType` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFType;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFTypeRef` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFTypeRef;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFURLRef` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFURLRef;
+
+  <*
+    Platform type from `std::os::darwin::cf`. Use `cf::CFUrl` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CFUrl;

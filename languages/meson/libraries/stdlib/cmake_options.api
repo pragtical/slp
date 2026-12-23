@@ -1,0 +1,11 @@
+--- Central configuration object for CMake subprojects
+---@class cmake_options
+---@container cmake_options
+---@requires cmake cmake = import('cmake')
+
+--- Add CMake defines (`-D<VAR>=<VAL>`) to the CMake commandline
+---@method add_cmake_defines
+---@scope cmake_options
+---@requires cmake cmake = import('cmake')
+---@param ...defines: dict[str]
+---@return void

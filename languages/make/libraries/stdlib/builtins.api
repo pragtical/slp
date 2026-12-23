@@ -1,0 +1,99 @@
+--- Replace every literal occurrence of `from` in the expanded text. For example, `$(subst :, ,$(PATH))` splits a colon-separated path into words.
+---@function subst(from, to, text)
+---@return text
+
+--- Transform matching words using a `%` stem. For example, `$(patsubst %.c,%.o,$(sources))` maps source names to objects.
+---@function patsubst(pattern, replacement, text)
+---@return text
+
+--- Trim surrounding whitespace and collapse interior runs to one space. Useful before comparing a variable with the empty string.
+---@function strip(string)
+---@return text
+
+--- Return the search text when it occurs anywhere in the input, otherwise expand to the empty string.
+---@function findstring(find, in)
+---@return text
+
+--- Keep whitespace-separated words matching any pattern. Use `$(filter %.c,$^)` to select C prerequisites.
+---@function filter(patterns, text)
+---@return words
+
+--- Remove matching words. For example, `$(filter-out main.o,$(objects))` excludes a particular object file.
+---@function filter-out(patterns, text)
+---@return words
+
+--- Sort words lexicographically and remove duplicates. The operation can change order-sensitive inputs such as linker flags.
+---@function sort(list)
+---@return words
+
+--- Read the word at a one-based position. An index beyond the last word expands to an empty string.
+---@function word(n, text)
+---@return word
+
+--- Count words separated by whitespace. The last word can be selected using this count with `word`.
+---@function words(text)
+---@return number
+
+--- Select the first whitespace-separated word. An empty argument gives an empty result.
+---@function firstword(names...)
+---@return word
+
+--- Keep each path through its last slash. A bare filename contributes `./`.
+---@function dir(names...)
+---@return paths
+
+--- Remove directory prefixes. A name ending with a slash contributes an empty filename.
+---@function notdir(names...)
+---@return paths
+
+--- Remove the final suffix from each filename, preserving dots in directory names.
+---@function basename(names...)
+---@return paths
+
+--- Append text to every word, for example `$(addsuffix .o,$(stems))`.
+---@function addsuffix(suffix, names...)
+---@return words
+
+--- Prepend text to every word. Use `$(addprefix -I,$(includes))` to produce include flags.
+---@function addprefix(prefix, names...)
+---@return words
+
+--- Expand a file pattern into existing paths.
+---@function wildcard(pattern)
+---@return paths
+
+--- Temporarily bind a variable to each word, expand the body once per word, and join the results with spaces.
+---@function foreach(var, list, text)
+---@return text
+
+--- Expand a variable as a function. The body reads the first argument as `$(1)`, the second as `$(2)` and so on.
+---@function call(variable, params...)
+---@return text
+
+--- Run a command at expansion time and replace output newlines with spaces. Use a simply expanded variable to avoid repeated runs.
+---@function shell(command)
+---@return text
+
+--- Identify where a variable was defined. Pass its unexpanded name, for example `$(origin CC)`.
+---@function origin(variable)
+---@return text
+
+--- Obtain the stored text of a variable without expanding nested references. Pass the name without `$()`.
+---@function value(variable)
+---@return text
+
+--- Read with `<`, overwrite with `>` or append with `>>`. For example, `$(file >args.txt,$^)` writes prerequisites to a response file.
+---@function file(op, text)
+---@return text
+
+--- File name of the rule target.
+---@variable @
+
+--- First prerequisite.
+---@variable <
+
+--- All distinct prerequisites.
+---@variable ^
+
+--- Prerequisites newer than the target.
+---@variable ?

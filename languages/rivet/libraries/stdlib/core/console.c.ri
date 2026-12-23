@@ -1,0 +1,15 @@
+/// Writes a message to stdout. Unlike `println` stdout is not automatically
+/// flushed.
+pub func console_write(s: string, args: ...Stringable);
+
+/// Print formatted text followed by a newline. For example, `console.writeln("Ready");` after `import std/console;`.
+pub func console_writeln(s: string := "", args: ...Stringable);
+
+/// Print formatted text on the standard error stream without a trailing newline.
+pub func console_ewrite(s: string, args: ...Stringable);
+
+/// Print formatted text followed by a newline on the standard error stream.
+pub func console_ewriteln(s: string := "", args: ...Stringable);
+
+/// Check whether the file descriptor refers to a terminal.
+pub func console_is_atty(fd: int32) -> bool;

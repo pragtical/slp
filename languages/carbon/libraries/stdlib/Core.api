@@ -1,0 +1,3 @@
+--- Namespace for declarations supplied by Carbon's prelude. Use a qualified name when a local declaration shadows a core name.
+---@namespace Core
+---@container Core

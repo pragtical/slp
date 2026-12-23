@@ -1,0 +1,263 @@
+<*
+DEFLATE compression implementation (RFC 1951).
+
+API:
+- fn char[]? decompress(Allocator allocator, char[] input)
+- fn void?   decompress_stream(InStream input, OutStream output)
+- fn void?   compress_stream(Allocator allocator, InStream input, OutStream output, int level = DEFAULT_LEVEL)
+- fn char[]? compress(Allocator allocator, char[] input, int level = DEFAULT_LEVEL)
+`level` runs from MIN_LEVEL (1, fastest) to MAX_LEVEL (9, smallest output).
+- struct Deflater: stateful compressor (use `init`, `write`, then `close`).
+- struct Inflater: InStream for pull-based decompression (use `init` then `read`).
+*>
+module std::compression::deflate;
+  <*
+    Default level in `compression/deflate`, defined as `4`.
+  *>
+  const int DEFAULT_LEVEL;
+  <*
+    Max level in `compression/deflate`, defined as `9`.
+  *>
+  const int MAX_LEVEL;
+  <*
+    Max match in `compression/deflate`, defined as `258`.
+  *>
+  const int MAX_MATCH;
+  <*
+    Min level in `compression/deflate`, defined as `1`.
+  *>
+  const int MIN_LEVEL;
+  <*
+    Min match in `compression/deflate`, defined as `3`.
+  *>
+  const int MIN_MATCH;
+  <*
+    Window size in `compression/deflate`, defined as `32768`.
+  *>
+  const int WINDOW_SIZE;
+  <*
+    Hash mask in `compression/deflate`, defined as `HASH_SIZE - 1`.
+  *>
+  const uint HASH_MASK;
+  <*
+    Hash size in `compression/deflate`, defined as `32768`.
+  *>
+  const uint HASH_SIZE;
+
+  <*
+    Failure indicating corrupted data. Match `CORRUPTED_DATA` when handling an optional result from `std::compression::deflate`.
+  *>
+  excuse CORRUPTED_DATA;
+
+  <*
+    Failure indicating invalid state. Match `INVALID_STATE` when handling an optional result from `std::compression::deflate`.
+  *>
+  excuse INVALID_STATE;
+
+  <*
+    Failure indicating io error. Match `IO_ERROR` when handling an optional result from `std::compression::deflate`.
+  *>
+  excuse IO_ERROR;
+  <*
+    Pump for `InflateState`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/inflate.c3#L232)
+  *>
+  fn InflateStatus? InflateState.pump(&self);
+
+  <*
+    The hot loop: decode literal/length and distance codes of one block.
+    Returns BLOCK_END at the end-of-block code, OUT_FULL when the output is close to full, or
+    NEED_INPUT when fewer than 8 bytes of input are buffered and the stream may have more.
+  *>
+  fn InflateStatus? InflateState.run(&self);
+  <*
+    Returns `self.freq < other.freq`.
+  *>
+  fn bool IndexMap.less(&self, IndexMap other);
+  <*
+    Read the next byte and advance the stream on success. Handle the end of input before consuming the value.
+  *>
+  fn char? Inflater.read_byte(&self);
+  <*
+    Finish for `BitWriter`. Updates `self.nbits`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/deflate.c3#L676)
+  *>
+  fn char[] BitWriter.finish(&self);
+  <*
+    Read lengths for `Huffman`.
+  *>
+  fn char[] Huffman.get_lengths(&self, sz max_sym);
+
+  <*
+    Compress data using the DEFLATE algorithm, this uses the temp allocator
+
+    @param input : `The data to compress.`
+    @param allocator : `The allocator to use.`
+    @param level : `MIN_LEVEL (fastest) to MAX_LEVEL (smallest output), DEFAULT_LEVEL if omitted.`
+    @return `The compressed data.`
+    @require level >= MIN_LEVEL && level <= MAX_LEVEL
+  *>
+  fn char[]? compress(Allocator allocator, char[] input, int level = DEFAULT_LEVEL);
+
+  <*
+    Decompress a complete DEFLATE stream held in memory.
+    @param allocator : `The allocator for the result.`
+    @param input : `The compressed data.`
+    @return `The decompressed data.`
+  *>
+  fn char[]? decompress(Allocator allocator, char[] input);
+
+  <*
+    Copy the input that was read from the underlying stream but not used by the DEFLATE data.
+    @param dest : `Where to copy the unused bytes.`
+    @return `The number of bytes copied.`
+  *>
+  fn sz Inflater.copy_unused_input(&self, char[] dest);
+  <*
+    Send data to the destination. Check for a short write or error before discarding the source.
+  *>
+  fn sz? Deflater.write(&self, char[] data);
+  <*
+    Read into the destination buffer and return the amount consumed. Only the received portion of the buffer is valid.
+  *>
+  fn sz? Inflater.read(&self, char[] buffer);
+  <*
+    Take for `InflateState`. Updates `self.bit_cnt`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/inflate.c3#L350)
+  *>
+  fn uint InflateState.take(&self, int bits);
+  <*
+    Align for `BitWriter`. Updates `self.nbits`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/deflate.c3#L635)
+  *>
+  fn void BitWriter.align(&self);
+  <*
+    Flush32 for `BitWriter`. Updates `self.len` and `self.nbits`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/deflate.c3#L603)
+  *>
+  fn void BitWriter.flush32(&self);
+  <*
+    Increase the available storage for future writes. Reacquire any views after the operation moves the buffer.
+  *>
+  fn void BitWriter.grow(&self, sz extra);
+
+  <*
+    @require initial_cap > 0
+  *>
+  fn void BitWriter.init(&self, Allocator allocator, sz initial_cap);
+  <*
+    Write bits to the destination.
+  *>
+  fn void BitWriter.write_bits(&self, uint value, int count);
+  <*
+    Write huffman to the destination.
+  *>
+  fn void BitWriter.write_huffman(&self, uint code, int len);
+  <*
+    Write stored to the destination.
+  *>
+  fn void BitWriter.write_stored(&self, char[] raw, bool final);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void Deflater.free(&self);
+
+  <*
+    @param allocator : `The allocator for the compressor state.`
+    @param output : `Where compressed data is written.`
+    @param level : `MIN_LEVEL (fastest) to MAX_LEVEL (smallest output).`
+    @require level >= MIN_LEVEL && level <= MAX_LEVEL
+  *>
+  fn void Deflater.init(&self, Allocator allocator, OutStream output = null, int level = DEFAULT_LEVEL);
+  <*
+    Build for `Huffman`. Updates `self.counts` and `self.table`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/deflate.c3#L705)
+  *>
+  fn void Huffman.build(&self, char[] lengths);
+  <*
+    Build from freqs for `Huffman`. Usage: `value.build_from_freqs(freqs, max_bits)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/deflate.c3#L882)
+  *>
+  fn void Huffman.build_from_freqs(&self, uint[] freqs, int max_bits);
+  <*
+    End block for `InflateState`. Updates `self.phase`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/inflate.c3#L264)
+  *>
+  fn void InflateState.end_block(&self);
+  <*
+    Drop a held reference or allocation. Do not access the released storage through stale references.
+  *>
+  fn void InflateState.release(&self);
+  <*
+    Set output for `InflateState`.
+  *>
+  fn void InflateState.set_output(&self, char* out, sz cap);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void Inflater.init(&self, InStream input, char[] bit_reader_buf = {});
+  <*
+    Slide for `Inflater`. Updates `self.out_read`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/inflate.c3#L162)
+  *>
+  fn void Inflater.slide(&self);
+  <*
+    Finish using the resource and release the underlying handle. Check for deferred output errors when closing a writer. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? Deflater.close(&self);
+  <*
+    Emit block for `Deflater`. Updates `self.block_bytes`, `self.block_origin` and `self.dist_freqs`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/deflate.c3#L392)
+  *>
+  fn void? Deflater.emit_block(&self, bool final);
+  <*
+    Consume matches from the `compression/deflate` input. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? Deflater.scan_matches(&self, bool final);
+  <*
+    Write one byte at the current output position. Check the result for a write failure.
+  *>
+  fn void? Deflater.write_byte(&self, char c);
+  <*
+    Copy stored for `InflateState`. Updates `self.bit_cnt`, `self.in_pos` and `self.out_pos`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/inflate.c3#L442)
+  *>
+  fn void? InflateState.copy_stored(&self);
+  <*
+    Overwrite each element of the destination with the supplied value.
+  *>
+  fn void? InflateState.fill(&self);
+  <*
+    Need for `InflateState`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/inflate.c3#L345)
+  *>
+  fn void? InflateState.need(&self, int bits);
+  <*
+    Read dynamic from the input. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? InflateState.read_dynamic(&self);
+  <*
+    Read header from the input. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? InflateState.read_header(&self);
+  <*
+    Read more from the input. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? InflateState.read_more(&self);
+  <*
+    Unpad for `InflateState`. Updates `self.bit_cnt` and `self.pad_bits`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/inflate.c3#L288)
+  *>
+  fn void? InflateState.unpad(&self);
+  <*
+    Finish using the resource and release the underlying handle. Check for deferred output errors when closing a writer. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? Inflater.close(&self);
+  <*
+    Compress stream for `compression/deflate`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/deflate.c3#L42)
+  *>
+  fn void? compress_stream(Allocator allocator, InStream input, OutStream output, int level = DEFAULT_LEVEL);
+
+  <*
+    Decompress stream using DEFLATE.
+    Reads from `input`, writes to `output`.
+    Uses blocking I/O and the temp allocator
+  *>
+  fn void? decompress_stream(InStream input, OutStream output);
+  <*
+    Represents deflater in `compression/deflate`. Available operations include `write`, `free` and `init`.
+  *>
+  struct Deflater;
+
+  <*
+    Stateful DEFLATE inflater.
+    Implements InStream for pull-based decompression.
+  *>
+  struct Inflater;

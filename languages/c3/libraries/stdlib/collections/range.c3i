@@ -1,0 +1,97 @@
+<*
+  Use `import std::collections::range;` for range support. The module provides `exclusive`, `inclusive`, `slice` and `upto`.
+*>
+module std::collections::range;
+
+  <*
+    @require index < self.len() : "Can't index into an empty range"
+  *>
+  fn Type ExclusiveRange.get(&self, sz index);
+
+  <*
+    @require index < self.len() : "Can't index into an empty range"
+  *>
+  fn Type Range.get(&self, sz index);
+  <*
+    Convert the input to array. The allocator determines the lifetime of the returned storage.
+  *>
+  fn Type[] ExclusiveRange.to_array(&self, Allocator allocator);
+  <*
+    Convert the input to array. The allocator determines the lifetime of the returned storage.
+  *>
+  fn Type[] Range.to_array(&self, Allocator allocator);
+  <*
+    Test whether the supplied value occurs in the input.
+  *>
+  fn bool ExclusiveRange.contains(&self, Type value);
+  <*
+    Test whether the supplied value occurs in the input.
+  *>
+  fn bool Range.contains(&self, Type value);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz ExclusiveRange.len(&self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz Range.len(&self);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? ExclusiveRange.to_format(&self, Formatter* formatter);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? Range.to_format(&self, Formatter* formatter);
+
+  <*
+    Check that the range is not negative
+  *>
+  macro bool ExclusiveRange.is_valid(self);
+
+  <*
+    Check that the range is not negative
+  *>
+  macro bool Range.is_valid(self);
+
+  <*
+    @return "an ExclusiveRange from-to (exclusive) inferring the type."
+
+    @require $defined(from - to, from = to, ($Typeof(from))1, from + ($Typeof(from))1)
+    : "From and to values must support subtraction and addition by 1."
+  *>
+  macro exclusive(from, to);
+
+  <*
+    @return "a Range from-to (exclusive) inferring the type."
+
+    @require $defined(from - to, from = to, ($Typeof(from))1, from + ($Typeof(from))1)
+    : "From and to values must support subtraction and addition by 1."
+  *>
+  macro inclusive(from, to);
+
+  <*
+    @require $defined(&array[0], array.len) : "Cannot index `array` parameter"
+    @require $Typeof(range)::is_generic(Range) ||| $Typeof(range)::is_generic(ExclusiveRange) : "`range` parameter was not of type `Range` or `ExclusiveRange`."
+    @require range.start >= 0 && range.end <= array.len : "Range out of bounds"
+    @require !$Typeof(range)::is_generic(Range) ||| range.end < array.len : "Range is out of bounds"
+    @require range.is_valid() : "Range is reversed"
+  *>
+  macro slice(array, range);
+
+  <*
+    Return a range starting from 0 up to a value (inclusive) `range::upto(3)` would yield 0, 1, 2, 3
+
+    @require $defined(to - to, ($Typeof(to))0, to + ($Typeof(to))1)
+    : "To value must support subtraction and addition by 1."
+  *>
+  macro upto(to);
+  <*
+    Represents exclusive range in `collections/range`. Available operations include `get`, `to_array` and `contains`.
+  *>
+  struct ExclusiveRange;
+  <*
+    Represents range in `collections/range`. Available operations include `get`, `to_array` and `contains`.
+  *>
+  struct Range;

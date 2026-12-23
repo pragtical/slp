@@ -1,0 +1,59 @@
+--- Assign accessible properties, relations or states on a widget. Provide a meaningful label for icon-only controls.
+---@keyword accessibility
+---@syntax accessibility { label: _("Open"); }
+
+--- Declare response identifiers and translated labels for an Adwaita dialog. Refer to those identifiers in the response handler.
+---@keyword responses
+---@syntax responses [cancel: _("Cancel"), accept: _("OK")]
+
+--- Mark a dialog response that performs a destructive action. Use this flag on the response that deletes or discards data.
+---@keyword destructive
+
+--- Emphasize the recommended response in a dialog. Reserve this flag for a single primary action.
+---@keyword suggested
+
+--- Initially prevent the user from activating a dialog response. Enable it after input validation succeeds.
+---@keyword disabled
+
+--- Specify when an Adwaita breakpoint becomes active. Combine constraints to adapt the layout to the available space.
+---@keyword condition
+---@syntax condition ("max-width: 500sp")
+
+--- Assign object properties while a breakpoint condition is active. Reference named objects in the surrounding document.
+---@keyword setters
+
+--- Define static display strings in a text combo box. A stable item identifier can be paired with a translated label.
+---@keyword items
+
+--- Filter file selections by registered MIME types. Use string entries such as `"image/png"`.
+---@keyword mime-types
+
+--- Add shell-style filename patterns to a file filter. Use `"*.txt"` to match text filenames.
+---@keyword patterns
+
+--- Restrict a file filter to named suffixes. Write the suffix without a wildcard.
+---@keyword suffixes
+
+--- Set properties of the parent’s layout child. Put `layout { column: 1; row: 0; }` inside a grid child.
+---@keyword layout
+
+--- Name threshold values on a level bar. The bar uses these boundaries when choosing its visual style.
+---@keyword offsets
+
+--- Define one named level-bar threshold within `offsets`. Keep the value within the bar’s range.
+---@keyword offset
+
+--- Supply positions and labels for a scale. Each mark can choose a side of the scale.
+---@keyword marks
+
+--- Place a tick at a particular value inside `marks`. A label is optional.
+---@keyword mark
+
+--- Add references to named widgets to a size group. Use the group’s mode to synchronize width or height.
+---@keyword widgets
+
+--- Populate a string list in order, for example `strings ["One", "Two"]`.
+---@keyword strings
+
+--- Configure a named child that the parent object has already created. Use the name defined by its buildable implementation.
+---@keyword internal-child

@@ -1,0 +1,88 @@
+--- Abstract representation of a dependency
+---@class dep
+---@container dep
+
+--- Only dependencies created with `declare_dependency`, returns a copy of the dependency object with all link_with arguments changed to link_whole. This is useful for example for fallback dependency from a subproject built with `default_library=static`. Note that all `link_with` objects must be static libraries otherwise an error will be raised when trying to `link_whole` a shared library.
+---@method as_link_whole()
+---@scope dep
+---@return dep
+
+--- Only for dependencies created with `declare_dependency`, returns a copy of the dependency object that prefer the `shared` version of `both_libraries`.
+---@method as_shared()
+---@scope dep
+---@kwarg recursive: bool = ...
+---@return dep
+
+--- Only for dependencies created with `declare_dependency`, returns a copy of the dependency object that prefer the `static` version of `both_libraries`.
+---@method as_static()
+---@scope dep
+---@kwarg recursive: bool = ...
+---@return dep
+
+--- Returns a copy of the dependency object, which has changed the value of `include_type` to `value`. The `value` argument is optional and defaults to `'system'`.
+---@method as_system
+---@scope dep
+---@param value: str = ...
+---@return dep
+
+--- Return whether lookup succeeded. Check this before using an optional result.
+---@method found()
+---@scope dep
+---@return bool
+
+--- Gets the command line argument from the config tool (with `--` prepended), or, if invoked on a non config-tool dependency, error out.
+---@method get_configtool_variable
+---@scope dep
+---@param var_name: str = ...
+---@return str
+
+--- Gets the pkg-config variable specified, or, if invoked on a non pkg-config dependency, error out.
+---@method get_pkgconfig_variable
+---@scope dep
+---@param var_name: str = ...
+---@kwarg default: str = ...
+---@kwarg define_variable: array[str] = ...
+---@return str
+
+--- A generic variable getter method, which replaces the `get_*type*_variable` methods. This allows one to get the variable from a dependency without knowing specifically how that dependency was found. If `default_value` is set and the value cannot be gotten from the object then `default_value` is returned, if it is not set then an error is raised.
+---@method get_variable
+---@scope dep
+---@param varname: str = ...
+---@kwarg cmake: str = ...
+---@kwarg configtool: str = ...
+---@kwarg default_value: str = ...
+---@kwarg internal: str = ...
+---@kwarg pkgconfig: str = ...
+---@kwarg pkgconfig_define: array[str] = ...
+---@kwarg system: str = ...
+---@return str
+
+--- Returns the value set by the `include_type` kwarg.
+---@method include_type()
+---@scope dep
+---@return str
+
+--- Returns the name of the dependency that was searched. Returns `'internal'` for dependencies created with `declare_dependency`.
+---@method name()
+---@scope dep
+---@return str
+
+--- Returns a new dependency object with the same name, version, found status, type name, and methods as the object that called it. This new object will only inherit other attributes from its parent as controlled by keyword arguments.
+---@method partial_dependency()
+---@scope dep
+---@kwarg compile_args: bool = false
+---@kwarg includes: bool = false
+---@kwarg link_args: bool = false
+---@kwarg links: bool = false
+---@kwarg sources: bool = false
+---@return dep
+
+--- Returns a string describing the type of the dependency, the most common values are `internal` for deps created with `declare_dependency` and `pkgconfig` for system dependencies obtained with Pkg-config.
+---@method type_name()
+---@scope dep
+---@return str
+
+--- the version number as a string, for example `1.2.8`. `unknown` if the dependency provider doesn't support determining the version.
+---@method version()
+---@scope dep
+---@return str

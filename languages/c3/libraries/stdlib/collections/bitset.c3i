@@ -1,0 +1,114 @@
+<*
+  Use `import std::collections::bitset;` for bitset support. The module provides `BitSet`.
+*>
+module std::collections::bitset;
+  <*
+    Bits in `collections/bitset`, defined as `uint::size * 8`.
+  *>
+  const BITS;
+  <*
+    Sz in `collections/bitset`, defined as `(SIZE + BITS - 1) / BITS`.
+  *>
+  const SZ;
+
+  <*
+    Perform & over all bits, returning a new bit set.
+
+    @param set : "The bit set to & with"
+    @return "The resulting bit set"
+  *>
+  fn BitSet BitSet.and(&self, BitSet set);
+
+  <*
+    Perform or over all bits, returning a new bit set.
+
+    @param set : "The bit set to or with"
+    @return "The resulting bit set"
+  *>
+  fn BitSet BitSet.or(&self, BitSet set);
+
+  <*
+    Perform xor over all bits, returning a new bit set.
+
+    @param set : "The bit set to xor with"
+    @return "The resulting bit set"
+  *>
+  fn BitSet BitSet.xor(&self, BitSet set);
+
+  <*
+    Get a particular bit in the bitset
+
+    @param i : "The index of the bit"
+
+    @require i < SIZE && i >= 0 : "Index was out of range"
+    @pure
+  *>
+  fn bool BitSet.get(&self, sz i);
+
+  <*
+    @return "The number of bits set"
+  *>
+  fn sz BitSet.cardinality(&self);
+
+  <*
+    Return the number of bits.
+
+    @pure
+  *>
+  fn sz BitSet.len(&self);
+
+  <*
+    Set a bit in the bitset.
+
+    @param i : "The index to set"
+
+    @require i < SIZE && i >= 0 : "Index was out of range"
+  *>
+  fn void BitSet.set(&self, sz i);
+
+  <*
+    Change a particular bit in the bitset
+
+    @param i : "The index of the bit"
+    @param value : "The value to set the bit to"
+
+    @require i < SIZE && i >= 0 : "Index was out of range"
+  *>
+  fn void BitSet.set_bool(&self, sz i, bool value);
+
+  <*
+    Unset (clear) a bit in the bitset.
+
+    @param i : "The index to set"
+
+    @require i < SIZE && i >= 0 : "Index was out of range"
+  *>
+  fn void BitSet.unset(&self, sz i);
+
+  <*
+    Perform & over all bits, mutating itself.
+
+    @param set : "The bit set to & with"
+    @return "The resulting bit set"
+  *>
+  macro BitSet BitSet.and_self(&self, BitSet set);
+
+  <*
+    Perform or over all bits, mutating itself
+
+    @param set : "The bit set to or with"
+    @return "The resulting bit set"
+  *>
+  macro BitSet BitSet.or_self(&self, BitSet set);
+
+  <*
+    Perform xor over all bits, mutating itself
+
+    @param set : "The bit set to xor with"
+    @return "The resulting bit set"
+  *>
+  macro BitSet BitSet.xor_self(&self, BitSet set);
+  <*
+    Represents bit set in `collections/bitset`. Available operations include `and`, `or` and `xor`.
+  *>
+  struct BitSet;

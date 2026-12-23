@@ -1,0 +1,271 @@
+/// Import `"buzz:http"` to access this namespace with `http\`.
+namespace http;
+
+/// Errors raised by HTTP client operations.
+export enum HttpError {
+
+  /// Match `HttpError.Canceled` when handling `http\HttpError`.
+  Canceled,
+
+  /// Match `HttpError.CertificateBundleLoadFailure` when handling `http\HttpError`.
+  CertificateBundleLoadFailure,
+
+  /// Match `HttpError.ClientCollected` when handling `http\HttpError`.
+  ClientCollected,
+
+  /// Match `HttpError.CompressionInitializationFailed` when handling `http\HttpError`.
+  CompressionInitializationFailed,
+
+  /// Match `HttpError.CompressionUnsupported` when handling `http\HttpError`.
+  CompressionUnsupported,
+
+  /// Match `HttpError.ConnectionRefused` when handling `http\HttpError`.
+  ConnectionRefused,
+
+  /// Match `HttpError.ConnectionResetByPeer` when handling `http\HttpError`.
+  ConnectionResetByPeer,
+
+  /// Match `HttpError.ConnectionTimedOut` when handling `http\HttpError`.
+  ConnectionTimedOut,
+
+  /// Match `HttpError.DecompressionFailure` when handling `http\HttpError`.
+  DecompressionFailure,
+
+  /// Match `HttpError.EndOfStream` when handling `http\HttpError`.
+  EndOfStream,
+
+  /// Match `HttpError.HostLacksNetworkAddresses` when handling `http\HttpError`.
+  HostLacksNetworkAddresses,
+
+  /// Match `HttpError.HttpChunkInvalid` when handling `http\HttpError`.
+  HttpChunkInvalid,
+
+  /// Match `HttpError.HttpChunkTruncated` when handling `http\HttpError`.
+  HttpChunkTruncated,
+
+  /// Match `HttpError.HttpConnectionClosing` when handling `http\HttpError`.
+  HttpConnectionClosing,
+
+  /// Match `HttpError.HttpConnectionHeaderUnsupported` when handling `http\HttpError`.
+  HttpConnectionHeaderUnsupported,
+
+  /// Match `HttpError.HttpContentEncodingUnsupported` when handling `http\HttpError`.
+  HttpContentEncodingUnsupported,
+
+  /// Match `HttpError.HttpHeaderContinuationsUnsupported` when handling `http\HttpError`.
+  HttpHeaderContinuationsUnsupported,
+
+  /// Match `HttpError.HttpHeadersInvalid` when handling `http\HttpError`.
+  HttpHeadersInvalid,
+
+  /// Match `HttpError.HttpHeadersOversize` when handling `http\HttpError`.
+  HttpHeadersOversize,
+
+  /// Match `HttpError.HttpRedirectLocationInvalid` when handling `http\HttpError`.
+  HttpRedirectLocationInvalid,
+
+  /// Match `HttpError.HttpRedirectLocationMissing` when handling `http\HttpError`.
+  HttpRedirectLocationMissing,
+
+  /// Match `HttpError.HttpRedirectLocationOversize` when handling `http\HttpError`.
+  HttpRedirectLocationOversize,
+
+  /// Match `HttpError.HttpRequestTruncated` when handling `http\HttpError`.
+  HttpRequestTruncated,
+
+  /// Match `HttpError.HttpTransferEncodingUnsupported` when handling `http\HttpError`.
+  HttpTransferEncodingUnsupported,
+
+  /// Match `HttpError.InvalidCharacter` when handling `http\HttpError`.
+  InvalidCharacter,
+
+  /// Match `HttpError.InvalidContentLength` when handling `http\HttpError`.
+  InvalidContentLength,
+
+  /// Match `HttpError.InvalidFormat` when handling `http\HttpError`.
+  InvalidFormat,
+
+  /// Match `HttpError.InvalidHostName` when handling `http\HttpError`.
+  InvalidHostName,
+
+  /// Match `HttpError.NameTooLong` when handling `http\HttpError`.
+  NameTooLong,
+
+  /// Match `HttpError.InvalidPort` when handling `http\HttpError`.
+  InvalidPort,
+
+  /// Match `HttpError.InvalidTrailers` when handling `http\HttpError`.
+  InvalidTrailers,
+
+  /// Match `HttpError.MalformedUri` when handling `http\HttpError`.
+  MalformedUri,
+
+  /// Match `HttpError.NameServerFailure` when handling `http\HttpError`.
+  NameServerFailure,
+
+  /// Match `HttpError.NetworkUnreachable` when handling `http\HttpError`.
+  NetworkUnreachable,
+
+  /// Match `HttpError.Overflow` when handling `http\HttpError`.
+  Overflow,
+
+  /// Match `HttpError.RedirectRequiresResend` when handling `http\HttpError`.
+  RedirectRequiresResend,
+
+  /// Match `HttpError.RequestCollected` when handling `http\HttpError`.
+  RequestCollected,
+
+  /// Match `HttpError.StreamTooLong` when handling `http\HttpError`.
+  StreamTooLong,
+
+  /// Match `HttpError.TemporaryNameServerFailure` when handling `http\HttpError`.
+  TemporaryNameServerFailure,
+
+  /// Match `HttpError.TlsAlert` when handling `http\HttpError`.
+  TlsAlert,
+
+  /// Match `HttpError.TlsFailure` when handling `http\HttpError`.
+  TlsFailure,
+
+  /// Match `HttpError.TlsInitializationFailed` when handling `http\HttpError`.
+  TlsInitializationFailed,
+
+  /// Match `HttpError.TooManyHttpRedirects` when handling `http\HttpError`.
+  TooManyHttpRedirects,
+
+  /// Match `HttpError.UnexpectedCharacter` when handling `http\HttpError`.
+  UnexpectedCharacter,
+
+  /// Match `HttpError.UnexpectedConnectFailure` when handling `http\HttpError`.
+  UnexpectedConnectFailure,
+
+  /// Match `HttpError.UnexpectedReadFailure` when handling `http\HttpError`.
+  UnexpectedReadFailure,
+
+  /// Match `HttpError.UnexpectedWriteFailure` when handling `http\HttpError`.
+  UnexpectedWriteFailure,
+
+  /// Match `HttpError.UnknownHostName` when handling `http\HttpError`.
+  UnknownHostName,
+
+  /// Match `HttpError.UnsupportedCompressionMethod` when handling `http\HttpError`.
+  UnsupportedCompressionMethod,
+
+  /// Match `HttpError.UnsupportedTransferEncoding` when handling `http\HttpError`.
+  UnsupportedTransferEncoding,
+
+  /// Match `HttpError.UnsupportedUriScheme` when handling `http\HttpError`.
+  UnsupportedUriScheme,
+
+  /// Match `HttpError.UriMissingHost` when handling `http\HttpError`.
+  UriMissingHost,
+
+}
+
+/// HTTP request method.
+export enum Method {
+
+  /// Match `Method.GET` when handling `http\Method`.
+  GET,
+
+  /// Match `Method.HEAD` when handling `http\Method`.
+  HEAD,
+
+  /// Match `Method.POST` when handling `http\Method`.
+  POST,
+
+  /// Match `Method.PUT` when handling `http\Method`.
+  PUT,
+
+  /// Match `Method.DELETE` when handling `http\Method`.
+  DELETE,
+
+  /// Match `Method.CONNECT` when handling `http\Method`.
+  CONNECT,
+
+  /// Match `Method.OPTIONS` when handling `http\Method`.
+  OPTIONS,
+
+  /// Match `Method.TRACE` when handling `http\Method`.
+  TRACE,
+
+  /// Match `Method.PATCH` when handling `http\Method`.
+  PATCH,
+
+}
+
+/// Error raised when an HTTP response cannot be parsed.
+export object HttpParseError {
+
+  /// Read `message` on a `HttpParseError` instance.
+  message: str?,
+
+}
+
+/// HTTP client used to send requests.
+export object Client {
+
+  /// Creates a new HTTP client.
+  /// @return A new `Client`
+  /// May raise `HttpError => Client`.
+  static fun init();
+
+  /// Sends a request and waits asynchronously for the response.
+  /// @param request Request to send
+  /// @return Response from the server
+  /// May raise `HttpError, errors\SocketError, errors\ReadWriteError, errors\UnexpectedError, errors\InvalidArgumentError, HttpParseError`.
+  fun send(request: mut Request) > Response *> void;
+
+  /// Starts a request without waiting for the response.
+  /// @param request Request to start
+  /// @return The started request
+  /// May raise `HttpError, errors\SocketError, errors\ReadWriteError, errors\UnexpectedError`.
+  fun start(request: mut Request) > mut Request;
+
+  /// Releases resources owned by the client.
+  mut fun collect() > void;
+
+}
+
+/// HTTP request data.
+export object Request {
+
+  /// Optional request body.
+  body: str?,
+
+  /// Request headers.
+  headers: {str: str},
+
+  /// Request method.
+  method: Method,
+
+  /// Request URI.
+  uri: str,
+
+  /// Waits for a started request to complete.
+  /// @return Response from the server
+  /// May raise `HttpError, errors\SocketError, errors\ReadWriteError, errors\UnexpectedError, errors\InvalidArgumentError, HttpParseError`.
+  fun wait() > Response;
+
+  /// Render this request as an HTTP/1.1 request string.
+  /// @return request string
+  fun toString() > str;
+
+  /// Releases resources owned by the request.
+  mut fun collect() > void;
+
+}
+
+/// HTTP response data.
+export object Response {
+
+  /// Optional response body.
+  body: str?,
+
+  /// Response headers.
+  headers: {str: str},
+
+  /// HTTP status code.
+  status: int,
+
+}

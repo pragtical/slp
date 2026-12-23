@@ -1,0 +1,5 @@
+# Thread returned by `Process.detach`. Read its `value` to obtain the child process status.
+class Process::Waiter < Thread
+  # Return the process identifier of the detached child.
+  def pid: () -> Integer
+end

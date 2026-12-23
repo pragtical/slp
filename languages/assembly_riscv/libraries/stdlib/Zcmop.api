@@ -1,0 +1,47 @@
+--- C.MOP.1 is encoded in the reserved encoding space corresponding to C.LUI x1, 0. Unlike the MOPs defined in the Zimop extension, the C.MOP.n instructions are defined to not write any register. Their encoding allows future extensions to define them to read register x[1].
+---@instruction c.mop.1
+---@syntax c.mop.1
+---@provider RISC-V · Zcmop
+---@example c.mop.1
+
+--- C.MOP.11 is encoded in the reserved encoding space corresponding to C.LUI x11, 0. Unlike the MOPs defined in the Zimop extension, the C.MOP.n instructions are defined to not write any register. Their encoding allows future extensions to define them to read register x[11].
+---@instruction c.mop.11
+---@syntax c.mop.11
+---@provider RISC-V · Zcmop
+---@example c.mop.11
+
+--- C.MOP.13 is encoded in the reserved encoding space corresponding to C.LUI x13, 0. Unlike the MOPs defined in the Zimop extension, the C.MOP.n instructions are defined to not write any register. Their encoding allows future extensions to define them to read register x[13].
+---@instruction c.mop.13
+---@syntax c.mop.13
+---@provider RISC-V · Zcmop
+---@example c.mop.13
+
+--- C.MOP.15 is encoded in the reserved encoding space corresponding to C.LUI x15, 0. Unlike the MOPs defined in the Zimop extension, the C.MOP.n instructions are defined to not write any register. Their encoding allows future extensions to define them to read register x[15].
+---@instruction c.mop.15
+---@syntax c.mop.15
+---@provider RISC-V · Zcmop
+---@example c.mop.15
+
+--- C.MOP.3 is encoded in the reserved encoding space corresponding to C.LUI x3, 0. Unlike the MOPs defined in the Zimop extension, the C.MOP.n instructions are defined to not write any register. Their encoding allows future extensions to define them to read register x[3].
+---@instruction c.mop.3
+---@syntax c.mop.3
+---@provider RISC-V · Zcmop
+---@example c.mop.3
+
+--- C.MOP.5 is encoded in the reserved encoding space corresponding to C.LUI x5, 0. Unlike the MOPs defined in the Zimop extension, the C.MOP.n instructions are defined to not write any register. Their encoding allows future extensions to define them to read register x[5].
+---@instruction c.mop.5
+---@syntax c.mop.5
+---@provider RISC-V · Zcmop
+---@example c.mop.5
+
+--- C.MOP.7 is encoded in the reserved encoding space corresponding to C.LUI x7, 0. Unlike the MOPs defined in the Zimop extension, the C.MOP.n instructions are defined to not write any register. Their encoding allows future extensions to define them to read register x[7].
+---@instruction c.mop.7
+---@syntax c.mop.7
+---@provider RISC-V · Zcmop
+---@example c.mop.7
+
+--- C.MOP.9 is encoded in the reserved encoding space corresponding to C.LUI x9, 0. Unlike the MOPs defined in the Zimop extension, the C.MOP.n instructions are defined to not write any register. Their encoding allows future extensions to define them to read register x[9].
+---@instruction c.mop.9
+---@syntax c.mop.9
+---@provider RISC-V · Zcmop
+---@example c.mop.9

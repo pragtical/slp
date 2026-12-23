@@ -1,0 +1,164 @@
+--- Modal operator for necessity; square open box (ordinary). NeedsAMSSymb
+---@directive Box
+---@syntax \Box
+
+--- o Bar accent underneath.
+---@directive b
+---@syntax \b
+
+--- Format a book class document differently according to which part of the document is being produced. All three commands are optional.
+---@directive backmatter
+---@syntax \backmatter
+
+--- \ Backslash (ordinary). Similar: set minus \setminus, and \textbackslash for backslash outside of math mode.
+---@directive backslash
+---@syntax \backslash
+
+--- Math bar-over accent
+---@directive bar
+---@syntax \bar
+
+--- Set the font size and the line spacing. The unit of both parameters defaults to points (pt). The line spacing is the nominal vertical space between lines, baseline to baseline. It is stored in the parameter \baselineskip. The default \baselineskip for the Computer Modern typeface is 1.2 times the \fontsize. Changing \baselineskip directly is inadvisable since its value is reset every time a size change happens; instead use \baselinestretch. (\baselineskip & \baselinestretch).
+---@directive baselineskip
+---@syntax \baselineskip
+
+--- The \baselineskip is a rubber length (Lengths). It gives the leading, the normal distance between lines in a paragraph, from baseline to baseline.
+---@directive baselinestretch
+---@syntax \baselinestretch
+
+--- LaTeX provides many environments for delimiting certain behavior. An environment begins with \begin and ends with \end, like this:
+---@directive begin
+---@syntax \begin
+
+--- Lowercase Greek letter beta (ordinary).
+---@directive beta
+---@syntax \beta
+
+--- Switch to bold face.
+---@directive bf
+---@syntax \bf
+
+--- Boldface.
+---@directive bfseries
+---@syntax \bfseries
+
+--- \bibliography
+---@directive bibdata
+---@syntax \bibdata
+
+--- Generate an entry labeled by default by a number generated using the enumi counter. The citation key cite_key can be any string of letters, numbers, and punctuation symbols (but not comma).
+---@directive bibitem
+---@syntax \bibitem{cite_key}
+---@example \bibitem[label]{cite_key}
+
+--- As described in thebibliography (thebibliography), a sophisticated approach to managing bibliographies is provided by the BibTeX program. This is only an introduction; see the full documentation on CTAN (CTAN).
+---@directive bibliography
+---@syntax \bibliography
+
+--- As described in thebibliography (thebibliography), a sophisticated approach to managing bibliographies is provided by the BibTeX program. This is only an introduction; see the full documentation on CTAN (CTAN).
+---@directive bibliographystyle
+---@syntax \bibliographystyle
+
+--- The bibliographic list is headed by a title such as Bibliography. To change it there are two cases. In the book and report classes, where the top level sectioning is \chapter and the default title is Bibliography, that title is in the macro \bibname. For article, where the class's top level sectioning is \section and the default is References, the title is in macro \refname. Change it by redefining the command, as with \renewcommand{\refname}{Cited references}, after \begin{document}.
+---@directive bibname
+---@syntax \bibname
+
+--- \bibliographystyle
+---@directive bibstyle
+---@syntax \bibstyle
+
+--- Produce a vertical space that is big or medium-sized or small, and suggest to LaTeX that this is a good place to break the page. (The associated penalties are respectively 200, 100, and 50.)
+---@directive bigbreak
+---@syntax \bigbreak
+
+--- Variable-sized, or n-ary, intersection (operator). Similar: binary intersection \cap.
+---@directive bigcap
+---@syntax \bigcap
+
+--- Circle, larger (binary). Similar: function composition \circ.
+---@directive bigcirc
+---@syntax \bigcirc
+
+--- Variable-sized, or n-ary, union (operator). Similar: binary union \cup.
+---@directive bigcup
+---@syntax \bigcup
+
+--- (as with \bigl[...\bigr]; strictly speaking they need not be paired, see below), or one of:
+---@directive bigl
+---@syntax \bigl
+
+--- Variable-sized, or n-ary, circled dot operator (operator).
+---@directive bigodot
+---@syntax \bigodot
+
+--- Variable-sized, or n-ary, circled plus operator (operator).
+---@directive bigoplus
+---@syntax \bigoplus
+
+--- Variable-sized, or n-ary, circled times operator (operator).
+---@directive bigotimes
+---@syntax \bigotimes
+
+--- (as with \bigl[...\bigr]; strictly speaking they need not be paired, see below), or one of:
+---@directive bigr
+---@syntax \bigr
+
+--- Produce an amount of vertical space, large or medium-sized or small. These commands are fragile (\protect).
+---@directive bigskip
+---@syntax \bigskip
+
+--- The same as \vspace{\bigskipamount}, ordinarily about one line space, with stretch and shrink. The default for the book and article classes is 12pt plus 4pt minus 4pt.
+---@directive bigskipamount
+---@syntax \bigskipamount
+
+--- Variable-sized, or n-ary, square union (operator).
+---@directive bigsqcup
+---@syntax \bigsqcup
+
+--- Variable-sized, or n-ary, open triangle pointing down (binary). Synonym: \varbigtriangledown.
+---@directive bigtriangledown
+---@syntax \bigtriangledown
+
+--- Variable-sized, or n-ary, open triangle pointing up (binary). Synonym: \varbigtriangleup.
+---@directive bigtriangleup
+---@syntax \bigtriangleup
+
+--- Variable-sized, or n-ary, union operator with a plus (operator). (Note that the name has only one p.)
+---@directive biguplus
+---@syntax \biguplus
+
+--- Variable-sized, or n-ary, logical-or (operator).
+---@directive bigvee
+---@syntax \bigvee
+
+--- Variable-sized, or n-ary, logical-and (operator).
+---@directive bigwedge
+---@syntax \bigwedge
+
+--- Binary modulo operator, used as in \( 5\bmod 3=2 \) 5 \bmod 3 = 2
+---@directive bmod
+---@syntax \bmod
+
+--- Declarations to change the letters and symbols in math to be in a bold font, or to countermand that and bring back the regular (non-bold) default, respectively. They must be used when not in math mode or display math mode (Modes). Both commands are fragile (\protect).
+---@directive boldmath
+---@syntax \boldmath \( math \)
+
+--- , Up tack, bottom, least element of a partially ordered set, or a contradiction (ordinary). See also \top.
+---@directive bot
+---@syntax \bot
+
+--- floats bottomfraction The maximum fraction of the page allowed to be occupied by floats at the bottom; default .3.
+---@directive bottomfraction
+---@syntax \bottomfraction
+
+--- Natural join of two relations (relation).
+---@directive bowtie
+---@syntax \bowtie
+
+--- Math breve accent
+---@directive breve
+---@syntax \breve
+
+--- Bullet (binary). Similar: multiplication dot \cdot.
+---@directive bullet
+---@syntax \bullet

@@ -1,0 +1,283 @@
+<*
+  Use `import std::time::datetime;` for datetime support. The module provides `DateTimeFormat`, `at`, `from_time` and `now`.
+*>
+module std::time::datetime;
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  enum DateTimeFormat;
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn DateTime DateTime.add_days(&self, int days);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn DateTime DateTime.add_hours(&self, int hours);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn DateTime DateTime.add_minutes(&self, int minutes);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn DateTime DateTime.add_months(&self, int months);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn DateTime DateTime.add_seconds(&self, int seconds);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn DateTime DateTime.add_us(&self, Duration d);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn DateTime DateTime.add_weeks(&self, int weeks);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn DateTime DateTime.add_years(&self, int years);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn DateTime DateTime.sub_us(&self, Duration d);
+
+  <*
+    @require day >= 1 && day < 32
+    @require hour >= 0 && hour < 24
+    @require min >= 0 && min < 60
+    @require sec >= 0 && sec < 60
+    @require us >= 0 && us <= 999_999
+
+    Availability: `@feat(LIBC)`.
+  *>
+  fn DateTime at(int year, Month month = JANUARY, int day = 1, int hour = 0, int min = 0, int sec = 0, int us = 0);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn DateTime from_time(Time time);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn DateTime now();
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn Duration DateTime.diff_us(self, DateTime from);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn String DateTime.format(self, Allocator allocator, DateTimeFormat dt_format);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn String TzDateTime.format(self, Allocator allocator, DateTimeFormat dt_format);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn String format(Allocator allocator, DateTimeFormat type, TzDateTime dt);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn String tformat(DateTimeFormat dt_format, TzDateTime dt);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn Time DateTime.to_time(&self);
+
+  <*
+    Update the date and time values to gmt_offset while keeping the
+    timestamp unchanged.
+
+    @require gmt_offset >= -12 * 3600 && gmt_offset <= 14 * 3600
+    @ensure self.time == return.time
+
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime DateTime.to_gmt_offset(self, int gmt_offset);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime DateTime.to_local(&self);
+
+  <*
+    Update timestamp to gmt_offset while keeping the date and time
+    values unchanged.
+
+    @require gmt_offset >= -12 * 3600 && gmt_offset <= 14 * 3600
+
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime DateTime.with_gmt_offset(self, int gmt_offset);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime TzDateTime.add_days(&self, int days);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime TzDateTime.add_hours(&self, int hours);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime TzDateTime.add_minutes(&self, int minutes);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime TzDateTime.add_months(&self, int months);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime TzDateTime.add_seconds(&self, int seconds);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime TzDateTime.add_us(&self, Duration d);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime TzDateTime.add_weeks(&self, int weeks);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime TzDateTime.add_years(&self, int years);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime TzDateTime.sub_us(&self, Duration d);
+
+  <*
+    Update the date and time values to gmt_offset while keeping the
+    timestamp unchanged.
+
+    @require gmt_offset >= -12 * 3600 && gmt_offset <= 14 * 3600
+    @ensure self.time == return.time
+
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime TzDateTime.to_gmt_offset(self, int gmt_offset);
+
+  <*
+    Update timestamp to gmt_offset while keeping the date and time
+    values unchanged.
+
+    @require gmt_offset >= -12 * 3600 && gmt_offset <= 14 * 3600
+
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime TzDateTime.with_gmt_offset(self, int gmt_offset);
+
+  <*
+    @require day >= 1 && day < 32
+    @require hour >= 0 && hour < 24
+    @require min >= 0 && min < 60
+    @require sec >= 0 && sec < 60
+    @require us >= 0 && us <= 999_999
+    @require gmt_offset >= -12 * 3600 && gmt_offset <= 14 * 3600
+
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime at_tz(int year, Month month = JANUARY, int day = 1, int hour = 0, int min = 0, int sec = 0, int us = 0, int gmt_offset = 0);
+
+  <*
+    @require gmt_offset >= -12 * 3600 && gmt_offset <= 14 * 3600
+    @ensure time == return.time
+
+    Availability: `@feat(LIBC)`.
+  *>
+  fn TzDateTime from_time_tz(Time time, int gmt_offset);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn bool DateTime.after(&self, DateTime compare);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn bool DateTime.before(&self, DateTime compare);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn bool DateTime.eq(self, DateTime other);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn bool TzDateTime.eq(self, TzDateTime other);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn double DateTime.diff_sec(self, DateTime from);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn int DateTime.compare_to(&self, DateTime compare);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn int DateTime.diff_years(&self, DateTime from);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn sz? DateTime.to_format(&self, Formatter* f);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn sz? TzDateTime.to_format(&self, Formatter* f);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn sz? to_format(Formatter* f, TzDateTime dt, DateTimeFormat type);
+
+  <*
+    @require day >= 1 && day < 32
+    @require hour >= 0 && hour < 24
+    @require min >= 0 && min < 60
+    @require sec >= 0 && sec < 60
+    @require us >= 0 && us <= 999_999
+
+    Availability: `@feat(LIBC)`.
+  *>
+  fn void DateTime.set(&self, int year, Month month = JANUARY, int day = 1, int hour = 0, int min = 0, int sec = 0, int us = 0);
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  fn void DateTime.set_time(&self, Time time);

@@ -1,0 +1,26 @@
+<*
+  Use `import std::hash::siphash;` for siphash support. The module provides `hash` and `SipHash`.
+*>
+module std::hash::siphash;
+  <*
+    Finish processing the accumulated input and return the digest. Initialize a new state before processing another message.
+  *>
+  fn OutType SipHash.final(&self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  fn OutType hash(char[] data, uint128 key);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void SipHash.init(&self, uint128 key);
+
+  <*
+    Incorporate the next chunk of input into the running state before finalization.
+    @param [in] data : "Bytes to hash"
+  *>
+  fn void SipHash.update(&self, char[] data);
+  <*
+    Represents sip hash in `hash/siphash`. Available operations include `final`, `init` and `update`.
+  *>
+  struct SipHash;

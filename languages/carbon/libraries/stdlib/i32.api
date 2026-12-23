@@ -1,0 +1,3 @@
+--- Signed 32-bit integer.
+---@type i32
+---@container i32

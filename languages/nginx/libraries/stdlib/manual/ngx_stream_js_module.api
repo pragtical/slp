@@ -1,0 +1,139 @@
+--- Sets an njs function which will be called at the access phase. Since 0.4.0, a module function can be referenced.
+--- Valid contexts: `stream, server`.
+---@directive js_access
+---@syntax js_access module.function;
+
+--- This directive appeared in version 0.8.6.
+--- Valid contexts: `stream, server`.
+---@directive js_context_reuse
+---@syntax js_context_reuse number;
+
+--- This directive appeared in version 0.8.6.
+--- Valid contexts: `stream, server`.
+---@directive js_engine
+---@syntax js_engine njs | qjs;
+
+--- This directive appeared in version 0.7.4.
+--- Valid contexts: `stream, server`.
+---@directive js_fetch_buffer_size
+---@syntax js_fetch_buffer_size size;
+
+--- This directive appeared in version 0.7.0.
+--- Valid contexts: `stream, server`.
+---@directive js_fetch_ciphers
+---@syntax js_fetch_ciphers ciphers;
+
+--- This directive appeared in version 0.9.2.
+--- Valid contexts: `stream, server`.
+---@directive js_fetch_keepalive
+---@syntax js_fetch_keepalive connections;
+
+--- This directive appeared in version 0.9.2.
+--- Valid contexts: `stream, server`.
+---@directive js_fetch_keepalive_requests
+---@syntax js_fetch_keepalive_requests number;
+
+--- This directive appeared in version 0.9.2.
+--- Valid contexts: `stream, server`.
+---@directive js_fetch_keepalive_time
+---@syntax js_fetch_keepalive_time time;
+
+--- This directive appeared in version 0.9.2.
+--- Valid contexts: `stream, server`.
+---@directive js_fetch_keepalive_timeout
+---@syntax js_fetch_keepalive_timeout time;
+
+--- This directive appeared in version 0.7.4.
+--- Valid contexts: `stream, server`.
+---@directive js_fetch_max_response_buffer_size
+---@syntax js_fetch_max_response_buffer_size size;
+
+--- This directive appeared in version 0.7.0.
+--- Valid contexts: `stream, server`.
+---@directive js_fetch_protocols
+---@syntax js_fetch_protocols [TLSv1] [TLSv1.1] [TLSv1.2] [TLSv1.3];
+
+--- This directive appeared in version 0.9.4.
+--- Valid contexts: `stream, server`.
+---@directive js_fetch_proxy
+---@syntax js_fetch_proxy url;
+
+--- This directive appeared in version 0.7.4.
+--- Valid contexts: `stream, server`.
+---@directive js_fetch_timeout
+---@syntax js_fetch_timeout time;
+
+--- This directive appeared in version 0.7.0.
+--- Valid contexts: `stream, server`.
+---@directive js_fetch_trusted_certificate
+---@syntax js_fetch_trusted_certificate file;
+
+--- This directive appeared in version 0.7.4.
+--- Valid contexts: `stream, server`.
+---@directive js_fetch_verify
+---@syntax js_fetch_verify on | off;
+
+--- This directive appeared in version 0.7.0.
+--- Valid contexts: `stream, server`.
+---@directive js_fetch_verify_depth
+---@syntax js_fetch_verify_depth number;
+
+--- Sets a data filter. Since 0.4.0, a module function can be referenced. The filter function is called once at the moment when the stream session reaches the content phase.
+--- Valid contexts: `stream, server`.
+---@directive js_filter
+---@syntax js_filter module.function;
+
+--- This directive appeared in version 0.4.0.
+--- Valid contexts: `stream, server`.
+---@directive js_import
+---@syntax js_import module.js | export_name from module.js;
+
+--- Specifies a file that implements server and variable handlers in njs:
+--- Valid contexts: `stream`.
+---@directive js_include
+---@syntax js_include file;
+
+--- This directive appeared in version 0.9.5.
+--- Valid contexts: `main`.
+---@directive js_load_stream_native_module
+---@syntax js_load_stream_native_module path [as name];
+
+--- This directive appeared in version 0.3.0.
+--- Valid contexts: `stream, server`.
+---@directive js_path
+---@syntax js_path path;
+
+--- This directive appeared in version 0.8.1.
+--- Valid contexts: `server`.
+---@directive js_periodic
+---@syntax js_periodic module.function [interval=time] [jitter=number] [worker_affinity=mask];
+
+--- This directive appeared in version 0.7.8.
+--- Valid contexts: `stream, server`.
+---@directive js_preload_object
+---@syntax js_preload_object name.json | name from file.json;
+
+--- Sets an njs function which will be called at the preread phase. Since 0.4.0, a module function can be referenced.
+--- Valid contexts: `stream, server`.
+---@directive js_preread
+---@syntax js_preread module.function;
+
+--- Sets an njs function for the specified variable. Since 0.4.0, a module function can be referenced.
+--- Valid contexts: `stream, server`.
+---@directive js_set
+---@syntax js_set $variable module.function [nocache];
+
+--- This directive appeared in version 0.8.0.
+--- Valid contexts: `stream`.
+---@directive js_shared_dict_zone
+---@syntax js_shared_dict_zone zone=name:size [timeout=time] [type=string|number] [evict] [state=file];
+
+--- This directive appeared in version 0.5.3.
+--- Valid contexts: `stream, server`.
+---@directive js_var
+---@syntax js_var $variable [value];
+
+--- Sets an njs function which will be called at the access phase. Since 0.4.0, a module function can be referenced.
+--- Valid contexts: `stream, server`.
+---@directive ngx_stream_js_module
+---@syntax js_access module.function;

@@ -1,0 +1,2 @@
+--- The selectedcontent element can be used to display the content of the currently selected option element inside of a closed select element.
+---@element selectedcontent

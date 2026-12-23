@@ -1,0 +1,74 @@
+<*
+  Use `import std::encoding::hex;` for hex support. The module provides `encode`, `encode_into`, `tencode` and `decode`.
+*>
+module std::encoding::hex;
+  <*
+    Hexalphabet in `encoding/hex`, defined as `"0123456789abcdef"`.
+  *>
+  const char[*] HEXALPHABET;
+  <*
+    Hexreverse constant used by `encoding/hex`. Refer to the named constant so the value follows the selected target.
+  *>
+  const char[*] HEXREVERSE;
+  <*
+    Encode the supplied data as hex. The allocator determines the lifetime of the returned storage.
+  *>
+  fn String encode(Allocator allocator, char[] code);
+  <*
+    Encode the supplied data as hex. Returns `(String)dst[:encode_bytes_into(dst, src)]`.
+  *>
+  fn String encode_into(char[] dst, char[] src);
+  <*
+    Encode the supplied data as hex. Keep the returned data within the temporary allocation scope.
+  *>
+  fn String tencode(char[] code);
+
+  <*
+    @require code.len % 2 == 0 : "code is not of even length"
+  *>
+  fn char[]? decode(Allocator allocator, char[] code);
+  <*
+    Decode the hex input. Handle malformed input before consuming the result. Returns `dst[:decode_bytes_into(dst, src)!]`.
+  *>
+  fn char[]? decode_into(char[] dst, char[] src);
+  <*
+    Decode the hex input. Keep the returned data within the temporary allocation scope. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn char[]? tdecode(char[] code);
+
+  <*
+    Encode the content of src into dst, which must be properly sized.
+    @param dst : "The encoded input."
+    @param src : "The input to be encoded."
+    @return "The encoded size."
+    @require dst.len >= encode_len(src.len) : "Destination array is not large enough"
+  *>
+  fn sz encode_bytes_into(char[] dst, char[] src);
+
+  <*
+    Calculate the size of the encoded data.
+    @param n : "Size of the input to be encoded."
+    @return "The size of the input once encoded."
+  *>
+  fn sz encode_len(sz n);
+
+  <*
+    Decodes src into bytes. Returns the actual number of bytes written to dst.
+
+    Expects that src only contains hexadecimal characters and that src has even
+    length.
+
+    @param dst : "The decoded input."
+    @param src : "The input to be decoded."
+    @require src.len % 2 == 0 : "src is not of even length"
+    @require dst.len >= decode_len(src.len) : "Destination array is not large enough"
+    @return? encoding::INVALID_CHARACTER
+  *>
+  fn sz? decode_bytes_into(char[] dst, char[] src);
+
+  <*
+    Calculate the size of the decoded data.
+    @param n : "Size of the input to be decoded."
+    @return "The size of the input once decoded."
+  *>
+  macro sz decode_len(sz n);

@@ -1,0 +1,4 @@
+--- The length of time to wait for more output from the CGI program
+--- Module `mod_cgid`.
+---@directive CGIDScriptTimeout
+---@syntax CGIDScriptTimeout time[s|ms]

@@ -1,0 +1,27 @@
+# Import `path` and use `path.` to access its exports.
+path = import("path")
+
+# IsAbs reports whether p starts at the root.
+IsAbs = fn(p) {}
+
+# Base returns the last element of p. An empty path gives ".", a path made of
+# separators gives "/".
+Base = fn(p) {}
+
+# Dir returns everything but the last element of p, cleaned. A path without
+# separators gives ".".
+Dir = fn(p) {}
+
+# Ext returns the extension of p, the final dot included, or an empty string
+# when the last element has none.
+Ext = fn(p) {}
+
+# Split returns the directory and the file part of p, joined back by "+".
+Split = fn(p) {}
+
+# Clean returns the shortest path with the same meaning: no "." elements, no
+# double separators, and ".." resolved against what comes before it.
+Clean = fn(p) {}
+
+# Join joins the non empty elements with the separator and cleans the result.
+Join = fn(elems) {}

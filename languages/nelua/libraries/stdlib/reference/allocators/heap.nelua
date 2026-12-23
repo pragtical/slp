@@ -1,0 +1,24 @@
+require 'allocators.heap'
+
+--- Heap allocator record defined when instantiating the generic `HeapAllocator`.
+local HeapAllocatorT: type = @record{}
+
+--- Initializes the heap allocator, called automatically on first `alloc`/`realloc`.
+function HeapAllocatorT:init(): void
+
+--- Allocates `size` bytes and returns a pointer to the allocated memory block.
+function HeapAllocatorT:alloc(size: usize, flags: facultative(usize)): pointer
+
+--- Deallocates the allocated memory block pointed by `p`.
+function HeapAllocatorT:dealloc(p: pointer): void
+
+--- Deallocate all allocations from the heap.
+function HeapAllocatorT:deallocall(): void
+
+--- Changes the size of the memory block pointer by `p` from size `oldsize` bytes to `newsize` bytes.
+function HeapAllocatorT:realloc(p: pointer, newsize: usize, oldsize: usize): pointer
+
+--- Generic used to instantiate a heap allocator type in the form of `HeapAllocator(SIZE)`.
+---
+--- Argument `SIZE` is the size of the heap in bytes.
+global HeapAllocator: type

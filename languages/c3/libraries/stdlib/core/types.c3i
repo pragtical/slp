@@ -1,0 +1,175 @@
+<*
+  Use `import std::core::types;` for types support. The module provides `TypeKind`, `flat_kind`, `inner_kind` and `any_to_enum_ordinal`.
+*>
+module std::core::types;
+  <*
+    Represents type kind in `core/types`. Returned by `std.core.types.flat_kind()` and `std.core.types.inner_kind()`.
+  *>
+  enum TypeKind;
+
+  <*
+    Failure indicating value out of range. Match `VALUE_OUT_OF_RANGE` when handling an optional result from `std::core::types`.
+  *>
+  excuse VALUE_OUT_OF_RANGE;
+
+  <*
+    Failure indicating value out of unsigned range. Match `VALUE_OUT_OF_UNSIGNED_RANGE` when handling an optional result from `std::core::types`.
+  *>
+  excuse VALUE_OUT_OF_UNSIGNED_RANGE;
+  <*
+    Test whether the input is int under the rules of `core/types`. Returns `kind == SIGNED_INT || kind == UNSIGNED_INT`.
+  *>
+  fn bool TypeKind.is_int(kind);
+  <*
+    Test whether the input is subtype of under the rules of `core/types`.
+  *>
+  fn bool typeid.is_subtype_of(self, typeid other);
+  <*
+    Flat kind for `core/types`. Usage: `types::flat_kind(Type)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/types.c3#L180)
+  *>
+  macro TypeKind flat_kind($Type);
+  <*
+    Inner kind for `core/types`. Usage: `types::inner_kind(Type)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/types.c3#L268)
+  *>
+  macro TypeKind inner_kind($Type);
+
+  <*
+    @require $Type::kind.is_int() : "Type was not an integer"
+    @require (bool)v.type : "The value was empty"
+    @require v.type.kind == ENUM : "Value was not an enum"
+  *>
+  macro any_to_enum_ordinal(any v, $Type);
+
+  <*
+    @require $Type::kind.is_int() : "Type was not an integer"
+    @require (bool)v.type : "The value was empty"
+    @require v.type.kind.is_int() : "Value was not an integer"
+  *>
+  macro any_to_int(any v, $Type);
+  <*
+    Comparable value for `core/types`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/types.c3#L372)
+  *>
+  macro bool @comparable_value(#value);
+  <*
+    Equatable value for `core/types`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/types.c3#L367)
+  *>
+  macro bool @equatable_value(#value);
+  <*
+    Check whether the receiver contains same before accessing it.
+  *>
+  macro bool @has_same(#a, #b, ...);
+  <*
+    Test whether the input is int under the rules of `core/types`.
+  *>
+  macro bool TypeKind.@is_int($kind);
+  <*
+    Check whether the receiver contains equals before accessing it.
+  *>
+  macro bool has_equals($Type);
+
+  <*
+    Checks if a type implements the copy protocol.
+  *>
+  macro bool implements_copy($Type);
+  <*
+    Test whether the input is bool under the rules of `core/types`.
+  *>
+  macro bool is_bool($Type);
+  <*
+    Test whether the input is equatable type under the rules of `core/types`.
+  *>
+  macro bool is_equatable_type($Type);
+  <*
+    Test whether the input is flat intlike under the rules of `core/types`.
+  *>
+  macro bool is_flat_intlike($Type);
+  <*
+    Test whether the input is float under the rules of `core/types`.
+  *>
+  macro bool is_float($Type);
+  <*
+    Test whether the input is floatlike under the rules of `core/types`.
+  *>
+  macro bool is_floatlike($Type);
+  <*
+    Test whether the input is indexable under the rules of `core/types`.
+  *>
+  macro bool is_indexable($Type);
+  <*
+    Test whether the input is int under the rules of `core/types`.
+  *>
+  macro bool is_int($Type);
+  <*
+    Test whether the input is intlike under the rules of `core/types`.
+  *>
+  macro bool is_intlike($Type);
+  <*
+    Test whether the input is numerical under the rules of `core/types`.
+  *>
+  macro bool is_numerical($Type);
+  <*
+    Test whether the input is promotable to float under the rules of `core/types`.
+  *>
+  macro bool is_promotable_to_float($Type);
+  <*
+    Test whether the input is promotable to floatlike under the rules of `core/types`.
+  *>
+  macro bool is_promotable_to_floatlike($Type);
+  <*
+    Test whether the input is ref indexable under the rules of `core/types`.
+  *>
+  macro bool is_ref_indexable($Type);
+  <*
+    Test whether the input is same under the rules of `core/types`.
+  *>
+  macro bool is_same($TypeA, $TypeB);
+  <*
+    Test whether the input is same vector type under the rules of `core/types`.
+  *>
+  macro bool is_same_vector_type($Type1, $Type2);
+
+  <*
+    @require is_numerical($Type) : "Expected a numerical type"
+  *>
+  macro bool is_signed($Type);
+  <*
+    Test whether the input is slice convertible under the rules of `core/types`.
+  *>
+  macro bool is_slice_convertible($Type);
+  <*
+    Test whether the input is subtype of under the rules of `core/types`.
+  *>
+  macro bool is_subtype_of($Type, $OtherType);
+  <*
+    Test whether the input is underlying int under the rules of `core/types`.
+  *>
+  macro bool is_underlying_int($Type);
+
+  <*
+    @require is_numerical($Type) : "Expected a numerical type"
+  *>
+  macro bool is_unsigned($Type);
+  <*
+    Test whether the input is vector under the rules of `core/types`.
+  *>
+  macro bool is_vector($Type);
+  <*
+    May load atomic for `core/types`. Usage: `types::may_load_atomic(Type)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/types.c3#L292)
+  *>
+  macro bool may_load_atomic($Type);
+  <*
+    Convert lower to atomic compatible type.
+  *>
+  macro lower_to_atomic_compatible_type($Type);
+  <*
+    Flat type for `core/types`. Usage: `types::flat_type(Type)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/types.c3#L171)
+  *>
+  macro typeid flat_type($Type);
+  <*
+    Inner type for `core/types`. Usage: `types::inner_type(Type)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/types.c3#L259)
+  *>
+  macro typeid inner_type($Type);
+  <*
+    Represents type enum in `core/types`. Refer to the type as `TypeEnum` in declarations that use this module.
+  *>
+  struct TypeEnum;

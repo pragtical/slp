@@ -1,0 +1,886 @@
+--- Compute two raised to ST0 minus one, for an input between -1 and 1.
+---@instruction f2xm1
+---@syntax f2xm1
+---@provider NASM · 8086 + FPU
+---@example f2xm1
+
+--- Clear the sign bit of ST0.
+---@instruction fabs
+---@syntax fabs
+---@provider NASM · 8086 + FPU
+---@example fabs
+
+--- Add two floating-point values on the x87 stack or use a memory source.
+---
+--- Other operand forms
+---
+--- - `m32 · 8086 + FPU`
+--- - `m64 · 8086 + FPU`
+--- - `st(i) · 8086 + FPU`
+--- - `st(i), st0 · 8086 + FPU`
+--- - `st0, st(i) · 8086 + FPU`
+---@instruction fadd
+---@syntax fadd
+---@provider NASM · 8086 + FPU
+---@example fadd
+
+--- Add ST0 to the selected stack entry and pop.
+---
+--- Other operand forms
+---
+--- - `st(i) · 8086 + FPU`
+--- - `st(i), st0 · 8086 + FPU`
+---@instruction faddp
+---@syntax faddp
+---@provider NASM · 8086 + FPU
+---@example faddp
+
+--- Convert a packed decimal integer in memory and push it on the x87 stack.
+---
+--- Other operand forms
+---
+--- - `m · 8086 + FPU`
+---@instruction fbld
+---@syntax fbld m80
+---@provider NASM · 8086 + FPU
+---@example fbld tword [rax]
+
+--- Store a packed decimal integer and pop the x87 stack.
+---
+--- Other operand forms
+---
+--- - `m · 8086 + FPU`
+---@instruction fbstp
+---@syntax fbstp m80
+---@provider NASM · 8086 + FPU
+---@example fbstp tword [rax]
+
+--- Reverse the sign of ST0.
+---@instruction fchs
+---@syntax fchs
+---@provider NASM · 8086 + FPU
+---@example fchs
+
+--- Check pending exceptions and clear x87 exception flags.
+---@instruction fclex
+---@syntax fclex
+---@provider NASM · 8086 + FPU
+---@example fclex
+
+--- Copy an x87 register to ST0 if below.
+---
+--- Other operand forms
+---
+--- - `st(i) · FPU + P6`
+--- - `st0, st(i) · FPU + P6`
+---@instruction fcmovb
+---@syntax fcmovb
+---@provider NASM · FPU + P6
+---@example fcmovb
+
+--- Copy an x87 register to ST0 if below or equal.
+---
+--- Other operand forms
+---
+--- - `st(i) · FPU + P6`
+--- - `st0, st(i) · FPU + P6`
+---@instruction fcmovbe
+---@syntax fcmovbe
+---@provider NASM · FPU + P6
+---@example fcmovbe
+
+--- Copy an x87 register to ST0 if equal.
+---
+--- Other operand forms
+---
+--- - `st(i) · FPU + P6`
+--- - `st0, st(i) · FPU + P6`
+---@instruction fcmove
+---@syntax fcmove
+---@provider NASM · FPU + P6
+---@example fcmove
+
+--- Copy an x87 register to ST0 if not below.
+---
+--- Other operand forms
+---
+--- - `st(i) · FPU + P6`
+--- - `st0, st(i) · FPU + P6`
+---@instruction fcmovnb
+---@syntax fcmovnb
+---@provider NASM · FPU + P6
+---@example fcmovnb
+
+--- Copy an x87 register to ST0 if not below or equal.
+---
+--- Other operand forms
+---
+--- - `st(i) · FPU + P6`
+--- - `st0, st(i) · FPU + P6`
+---@instruction fcmovnbe
+---@syntax fcmovnbe
+---@provider NASM · FPU + P6
+---@example fcmovnbe
+
+--- Copy an x87 register to ST0 if not equal.
+---
+--- Other operand forms
+---
+--- - `st(i) · FPU + P6`
+--- - `st0, st(i) · FPU + P6`
+---@instruction fcmovne
+---@syntax fcmovne
+---@provider NASM · FPU + P6
+---@example fcmovne
+
+--- Copy an x87 register to ST0 if ordered.
+---
+--- Other operand forms
+---
+--- - `st(i) · FPU + P6`
+--- - `st0, st(i) · FPU + P6`
+---@instruction fcmovnu
+---@syntax fcmovnu
+---@provider NASM · FPU + P6
+---@example fcmovnu
+
+--- Copy an x87 register to ST0 if unordered.
+---
+--- Other operand forms
+---
+--- - `st(i) · FPU + P6`
+--- - `st0, st(i) · FPU + P6`
+---@instruction fcmovu
+---@syntax fcmovu
+---@provider NASM · FPU + P6
+---@example fcmovu
+
+--- Compare ST0 with a floating-point operand and set x87 condition codes.
+---
+--- Other operand forms
+---
+--- - `m32 · 8086 + FPU`
+--- - `m64 · 8086 + FPU`
+--- - `st(i) · 8086 + FPU`
+--- - `st0, st(i) · 8086 + FPU`
+---@instruction fcom
+---@syntax fcom
+---@provider NASM · 8086 + FPU
+---@example fcom
+
+--- Compare ST0 and another stack register, writing ZF, PF and CF.
+---
+--- Other operand forms
+---
+--- - `st(i) · FPU + P6`
+--- - `st0, st(i) · FPU + P6`
+---@instruction fcomi
+---@syntax fcomi
+---@provider NASM · FPU + P6
+---@example fcomi
+
+--- Compare, write integer flags and pop the x87 stack.
+---
+--- Other operand forms
+---
+--- - `st(i) · FPU + P6`
+--- - `st0, st(i) · FPU + P6`
+---@instruction fcomip
+---@syntax fcomip
+---@provider NASM · FPU + P6
+---@example fcomip
+
+--- Compare floating-point values and pop ST0.
+---
+--- Other operand forms
+---
+--- - `m32 · 8086 + FPU`
+--- - `m64 · 8086 + FPU`
+--- - `st(i) · 8086 + FPU`
+--- - `st0, st(i) · 8086 + FPU`
+---@instruction fcomp
+---@syntax fcomp
+---@provider NASM · 8086 + FPU
+---@example fcomp
+
+--- Compare ST0 with ST1 and pop both values.
+---@instruction fcompp
+---@syntax fcompp
+---@provider NASM · 8086 + FPU
+---@example fcompp
+
+--- Compute the cosine of ST0 in radians.
+---@instruction fcos
+---@syntax fcos
+---@provider NASM · 386 + FPU
+---@example fcos
+
+--- Decrement the x87 stack-top index without moving the data.
+---@instruction fdecstp
+---@syntax fdecstp
+---@provider NASM · 8086 + FPU
+---@example fdecstp
+
+--- Disable interrupts on the original 8087.
+---@instruction fdisi
+---@syntax fdisi
+---@provider NASM · 8086 + FPU
+---@example fdisi
+
+--- Divide the destination by the floating-point source.
+---
+--- Other operand forms
+---
+--- - `m32 · 8086 + FPU`
+--- - `m64 · 8086 + FPU`
+--- - `st(i) · 8086 + FPU`
+--- - `st(i), st0 · 8086 + FPU`
+--- - `st0, st(i) · 8086 + FPU`
+---@instruction fdiv
+---@syntax fdiv
+---@provider NASM · 8086 + FPU
+---@example fdiv
+
+--- Divide the selected stack entry by ST0 and pop.
+---
+--- Other operand forms
+---
+--- - `st(i) · 8086 + FPU`
+--- - `st(i), st0 · 8086 + FPU`
+---@instruction fdivp
+---@syntax fdivp
+---@provider NASM · 8086 + FPU
+---@example fdivp
+
+--- Divide the floating-point source by the destination.
+---
+--- Other operand forms
+---
+--- - `m32 · 8086 + FPU`
+--- - `m64 · 8086 + FPU`
+--- - `st(i) · 8086 + FPU`
+--- - `st(i), st0 · 8086 + FPU`
+--- - `st0, st(i) · 8086 + FPU`
+---@instruction fdivr
+---@syntax fdivr
+---@provider NASM · 8086 + FPU
+---@example fdivr
+
+--- Divide ST0 by the selected stack entry, store the quotient there and pop.
+---
+--- Other operand forms
+---
+--- - `st(i) · 8086 + FPU`
+--- - `st(i), st0 · 8086 + FPU`
+---@instruction fdivrp
+---@syntax fdivrp
+---@provider NASM · 8086 + FPU
+---@example fdivrp
+
+--- Fast Exit Multimedia State.
+---@instruction femms
+---@syntax femms
+---@provider NASM · 3DNOW + PENT
+---@example femms
+
+--- Enable interrupts on the original 8087.
+---@instruction feni
+---@syntax feni
+---@provider NASM · 8086 + FPU
+---@example feni
+
+--- Mark an x87 register empty without popping it.
+---
+--- Other operand forms
+---
+--- - `st(i) · 8086 + FPU`
+---@instruction ffree
+---@syntax ffree
+---@provider NASM · 8086 + FPU
+---@example ffree
+
+--- Mark an x87 register empty and pop the stack.
+---
+--- Other operand forms
+---
+--- - `st(i) · 286 + FPU + UNDOC`
+---@instruction ffreep
+---@syntax ffreep
+---@provider NASM · 286 + FPU + UNDOC
+---@example ffreep
+
+--- Convert a signed integer from memory and add it to ST0.
+---
+--- Other operand forms
+---
+--- - `m16 · 8086 + FPU`
+---@instruction fiadd
+---@syntax fiadd m32
+---@provider NASM · 8086 + FPU
+---@example fiadd dword [rax]
+
+--- Compare ST0 with a signed integer from memory.
+---
+--- Other operand forms
+---
+--- - `m16 · 8086 + FPU`
+---@instruction ficom
+---@syntax ficom m32
+---@provider NASM · 8086 + FPU
+---@example ficom dword [rax]
+
+--- Compare ST0 with an integer and pop.
+---
+--- Other operand forms
+---
+--- - `m16 · 8086 + FPU`
+---@instruction ficomp
+---@syntax ficomp m32
+---@provider NASM · 8086 + FPU
+---@example ficomp dword [rax]
+
+--- Divide ST0 by a signed integer from memory.
+---
+--- Other operand forms
+---
+--- - `m16 · 8086 + FPU`
+---@instruction fidiv
+---@syntax fidiv m32
+---@provider NASM · 8086 + FPU
+---@example fidiv dword [rax]
+
+--- Divide a signed integer from memory by ST0.
+---
+--- Other operand forms
+---
+--- - `m16 · 8086 + FPU`
+---@instruction fidivr
+---@syntax fidivr m32
+---@provider NASM · 8086 + FPU
+---@example fidivr dword [rax]
+
+--- Push a signed integer converted to extended precision.
+---
+--- Other operand forms
+---
+--- - `m16 · 8086 + FPU`
+--- - `m64 · 8086 + FPU`
+---@instruction fild
+---@syntax fild m32
+---@provider NASM · 8086 + FPU
+---@example fild dword [rax]
+
+--- Multiply ST0 by a signed integer from memory.
+---
+--- Other operand forms
+---
+--- - `m16 · 8086 + FPU`
+---@instruction fimul
+---@syntax fimul m32
+---@provider NASM · 8086 + FPU
+---@example fimul dword [rax]
+
+--- Increment the x87 stack-top index without moving data.
+---@instruction fincstp
+---@syntax fincstp
+---@provider NASM · 8086 + FPU
+---@example fincstp
+
+--- Check pending exceptions and reset the x87 environment.
+---@instruction finit
+---@syntax finit
+---@provider NASM · 8086 + FPU
+---@example finit
+
+--- Round ST0 to a signed integer and store it in memory.
+---
+--- Other operand forms
+---
+--- - `m16 · 8086 + FPU`
+---@instruction fist
+---@syntax fist m32
+---@provider NASM · 8086 + FPU
+---@example fist dword [rax]
+
+--- Store ST0 as a rounded signed integer and pop.
+---
+--- Other operand forms
+---
+--- - `m16 · 8086 + FPU`
+--- - `m64 · 8086 + FPU`
+---@instruction fistp
+---@syntax fistp m32
+---@provider NASM · 8086 + FPU
+---@example fistp dword [rax]
+
+--- Truncate ST0 to a signed integer, store it and pop.
+---
+--- Other operand forms
+---
+--- - `m16 · FPU + PRESCOTT`
+--- - `m64 · FPU + PRESCOTT`
+---@instruction fisttp
+---@syntax fisttp m32
+---@provider NASM · FPU + PRESCOTT
+---@example fisttp dword [rax]
+
+--- Subtract a signed integer from ST0.
+---
+--- Other operand forms
+---
+--- - `m16 · 8086 + FPU`
+---@instruction fisub
+---@syntax fisub m32
+---@provider NASM · 8086 + FPU
+---@example fisub dword [rax]
+
+--- Subtract ST0 from a signed integer loaded from memory.
+---
+--- Other operand forms
+---
+--- - `m16 · 8086 + FPU`
+---@instruction fisubr
+---@syntax fisubr m32
+---@provider NASM · 8086 + FPU
+---@example fisubr dword [rax]
+
+--- Push a floating-point value on the x87 stack.
+---
+--- Other operand forms
+---
+--- - `m32 · 8086 + FPU`
+--- - `m64 · 8086 + FPU`
+--- - `m80 · 8086 + FPU`
+--- - `st(i) · 8086 + FPU`
+---@instruction fld
+---@syntax fld
+---@provider NASM · 8086 + FPU
+---@example fld
+
+--- Push the constant 1 onto the x87 stack.
+---@instruction fld1
+---@syntax fld1
+---@provider NASM · 8086 + FPU
+---@example fld1
+
+--- Load the x87 control word, including the rounding mode.
+---@instruction fldcw
+---@syntax fldcw m
+---@provider NASM · 8086 + FPU
+---@example fldcw [rax]
+
+--- Restore x87 environment fields from memory.
+---@instruction fldenv
+---@syntax fldenv m
+---@provider NASM · 8086 + FPU
+---@example fldenv [rax]
+
+--- Push the base-2 logarithm of e.
+---@instruction fldl2e
+---@syntax fldl2e
+---@provider NASM · 8086 + FPU
+---@example fldl2e
+
+--- Push the base-2 logarithm of 10.
+---@instruction fldl2t
+---@syntax fldl2t
+---@provider NASM · 8086 + FPU
+---@example fldl2t
+
+--- Push the base-10 logarithm of 2.
+---@instruction fldlg2
+---@syntax fldlg2
+---@provider NASM · 8086 + FPU
+---@example fldlg2
+
+--- Push the natural logarithm of 2.
+---@instruction fldln2
+---@syntax fldln2
+---@provider NASM · 8086 + FPU
+---@example fldln2
+
+--- Push the x87 approximation of pi.
+---@instruction fldpi
+---@syntax fldpi
+---@provider NASM · 8086 + FPU
+---@example fldpi
+
+--- Push positive zero on the x87 stack.
+---@instruction fldz
+---@syntax fldz
+---@provider NASM · 8086 + FPU
+---@example fldz
+
+--- Multiply the destination by the floating-point source.
+---
+--- Other operand forms
+---
+--- - `m32 · 8086 + FPU`
+--- - `m64 · 8086 + FPU`
+--- - `st(i) · 8086 + FPU`
+--- - `st(i), st0 · 8086 + FPU`
+--- - `st0, st(i) · 8086 + FPU`
+---@instruction fmul
+---@syntax fmul
+---@provider NASM · 8086 + FPU
+---@example fmul
+
+--- Multiply the selected stack entry by ST0 and pop.
+---
+--- Other operand forms
+---
+--- - `st(i) · 8086 + FPU`
+--- - `st(i), st0 · 8086 + FPU`
+---@instruction fmulp
+---@syntax fmulp
+---@provider NASM · 8086 + FPU
+---@example fmulp
+
+--- Clear x87 exception flags without checking pending exceptions.
+---@instruction fnclex
+---@syntax fnclex
+---@provider NASM · 8086 + FPU
+---@example fnclex
+
+--- Disable original 8087 interrupts without waiting.
+---@instruction fndisi
+---@syntax fndisi
+---@provider NASM · 8086 + FPU
+---@example fndisi
+
+--- Enable original 8087 interrupts without waiting.
+---@instruction fneni
+---@syntax fneni
+---@provider NASM · 8086 + FPU
+---@example fneni
+
+--- Reset the x87 environment without first checking for exceptions.
+---@instruction fninit
+---@syntax fninit
+---@provider NASM · 8086 + FPU
+---@example fninit
+
+--- Perform an x87 no-operation.
+---@instruction fnop
+---@syntax fnop
+---@provider NASM · 8086 + FPU
+---@example fnop
+
+--- Save and reset the x87 state without waiting.
+---@instruction fnsave
+---@syntax fnsave m
+---@provider NASM · 8086 + FPU
+---@example fnsave [rax]
+
+--- Store the x87 control word without waiting.
+---@instruction fnstcw
+---@syntax fnstcw m
+---@provider NASM · 8086 + FPU
+---@example fnstcw [rax]
+
+--- Store the x87 environment without waiting.
+---@instruction fnstenv
+---@syntax fnstenv m
+---@provider NASM · 8086 + FPU
+---@example fnstenv [rax]
+
+--- Store the x87 status word without waiting.
+---
+--- Other operand forms
+---
+--- - `m · 8086 + FPU`
+---@instruction fnstsw
+---@syntax fnstsw ax
+---@provider NASM · 286 + FPU
+---@example fnstsw ax
+
+--- Compute the arctangent using ST1 and ST0, then pop.
+---@instruction fpatan
+---@syntax fpatan
+---@provider NASM · 8086 + FPU
+---@example fpatan
+
+--- Compute a partial remainder with the quotient truncated toward zero.
+---@instruction fprem
+---@syntax fprem
+---@provider NASM · 8086 + FPU
+---@example fprem
+
+--- Compute an IEEE partial remainder with the quotient rounded to nearest.
+---@instruction fprem1
+---@syntax fprem1
+---@provider NASM · 386 + FPU
+---@example fprem1
+
+--- Compute the tangent in radians and push 1 on success.
+---@instruction fptan
+---@syntax fptan
+---@provider NASM · 8086 + FPU
+---@example fptan
+
+--- Round ST0 to an integral value using the current rounding mode.
+---@instruction frndint
+---@syntax frndint
+---@provider NASM · 8086 + FPU
+---@example frndint
+
+--- Restore the saved x87 registers and environment.
+---@instruction frstor
+---@syntax frstor m
+---@provider NASM · 8086 + FPU
+---@example frstor [rax]
+
+--- Save and reset the x87 environment and data registers.
+---@instruction fsave
+---@syntax fsave m
+---@provider NASM · 8086 + FPU
+---@example fsave [rax]
+
+--- Scale ST0 by two raised to the truncated value of ST1.
+---@instruction fscale
+---@syntax fscale
+---@provider NASM · 8086 + FPU
+---@example fscale
+
+--- Set the 80287 to protected mode.
+---@instruction fsetpm
+---@syntax fsetpm
+---@provider NASM · 286 + FPU
+---@example fsetpm
+
+--- Compute the sine of ST0 in radians.
+---@instruction fsin
+---@syntax fsin
+---@provider NASM · 386 + FPU
+---@example fsin
+
+--- Compute sine and cosine, leaving cosine at the stack top.
+---@instruction fsincos
+---@syntax fsincos
+---@provider NASM · 386 + FPU
+---@example fsincos
+
+--- Compute the square root of ST0.
+---@instruction fsqrt
+---@syntax fsqrt
+---@provider NASM · 8086 + FPU
+---@example fsqrt
+
+--- Copy ST0 to another register or memory.
+---
+--- Other operand forms
+---
+--- - `m32 · 8086 + FPU`
+--- - `m64 · 8086 + FPU`
+--- - `st(i) · 8086 + FPU`
+---@instruction fst
+---@syntax fst
+---@provider NASM · 8086 + FPU
+---@example fst
+
+--- Store the x87 control word.
+---@instruction fstcw
+---@syntax fstcw m
+---@provider NASM · 8086 + FPU
+---@example fstcw [rax]
+
+--- Save the x87 environment and mask exceptions.
+---@instruction fstenv
+---@syntax fstenv m
+---@provider NASM · 8086 + FPU
+---@example fstenv [rax]
+
+--- Store ST0 and pop the x87 stack.
+---
+--- Other operand forms
+---
+--- - `m32 · 8086 + FPU`
+--- - `m64 · 8086 + FPU`
+--- - `m80 · 8086 + FPU`
+--- - `st(i) · 8086 + FPU`
+---@instruction fstp
+---@syntax fstp
+---@provider NASM · 8086 + FPU
+---@example fstp
+
+--- Store the x87 status word.
+---
+--- Other operand forms
+---
+--- - `m · 8086 + FPU`
+---@instruction fstsw
+---@syntax fstsw ax
+---@provider NASM · 286 + FPU
+---@example fstsw ax
+
+--- Subtract a floating-point source from the destination.
+---
+--- Other operand forms
+---
+--- - `m32 · 8086 + FPU`
+--- - `m64 · 8086 + FPU`
+--- - `st(i) · 8086 + FPU`
+--- - `st(i), st0 · 8086 + FPU`
+--- - `st0, st(i) · 8086 + FPU`
+---@instruction fsub
+---@syntax fsub
+---@provider NASM · 8086 + FPU
+---@example fsub
+
+--- Subtract ST0 from the selected stack entry and pop.
+---
+--- Other operand forms
+---
+--- - `st(i) · 8086 + FPU`
+--- - `st(i), st0 · 8086 + FPU`
+---@instruction fsubp
+---@syntax fsubp
+---@provider NASM · 8086 + FPU
+---@example fsubp
+
+--- Subtract the destination from the floating-point source.
+---
+--- Other operand forms
+---
+--- - `m32 · 8086 + FPU`
+--- - `m64 · 8086 + FPU`
+--- - `st(i) · 8086 + FPU`
+--- - `st(i), st0 · 8086 + FPU`
+--- - `st0, st(i) · 8086 + FPU`
+---@instruction fsubr
+---@syntax fsubr
+---@provider NASM · 8086 + FPU
+---@example fsubr
+
+--- Subtract a stack entry from ST0, store the result there and pop.
+---
+--- Other operand forms
+---
+--- - `st(i) · 8086 + FPU`
+--- - `st(i), st0 · 8086 + FPU`
+---@instruction fsubrp
+---@syntax fsubrp
+---@provider NASM · 8086 + FPU
+---@example fsubrp
+
+--- Compare ST0 with zero and record the result in the x87 condition codes.
+---@instruction ftst
+---@syntax ftst
+---@provider NASM · 8086 + FPU
+---@example ftst
+
+--- Compare x87 values, allowing quiet NaNs as unordered inputs.
+---
+--- Other operand forms
+---
+--- - `st(i) · 386 + FPU`
+--- - `st0, st(i) · 386 + FPU`
+---@instruction fucom
+---@syntax fucom
+---@provider NASM · 386 + FPU
+---@example fucom
+
+--- Compare x87 values, reporting unordered results through integer flags.
+---
+--- Other operand forms
+---
+--- - `st(i) · FPU + P6`
+--- - `st0, st(i) · FPU + P6`
+---@instruction fucomi
+---@syntax fucomi
+---@provider NASM · FPU + P6
+---@example fucomi
+
+--- Perform an unordered comparison, set integer flags and pop.
+---
+--- Other operand forms
+---
+--- - `st(i) · FPU + P6`
+--- - `st0, st(i) · FPU + P6`
+---@instruction fucomip
+---@syntax fucomip
+---@provider NASM · FPU + P6
+---@example fucomip
+
+--- Perform an unordered comparison and pop once.
+---
+--- Other operand forms
+---
+--- - `st(i) · 386 + FPU`
+--- - `st0, st(i) · 386 + FPU`
+---@instruction fucomp
+---@syntax fucomp
+---@provider NASM · 386 + FPU
+---@example fucomp
+
+--- Perform an unordered comparison and pop twice.
+---@instruction fucompp
+---@syntax fucompp
+---@provider NASM · 386 + FPU
+---@example fucompp
+
+--- Check pending unmasked floating-point exceptions.
+---@instruction fwait
+---@syntax fwait
+---@provider NASM · 8086
+---@example fwait
+
+--- Classify the value in ST0 using x87 condition codes.
+---@instruction fxam
+---@syntax fxam
+---@provider NASM · 8086 + FPU
+---@example fxam
+
+--- Exchange ST0 with the selected x87 register.
+---
+--- Other operand forms
+---
+--- - `st(i) · 8086 + FPU`
+--- - `st(i), st0 · 8086 + FPU`
+--- - `st0, st(i) · 8086 + FPU`
+---@instruction fxch
+---@syntax fxch
+---@provider NASM · 8086 + FPU
+---@example fxch
+
+--- Restore floating-point, MMX and SIMD state from aligned memory.
+---@instruction fxrstor
+---@syntax fxrstor m
+---@provider NASM · FPU + P6 + SSE
+---@example fxrstor [rax]
+
+--- Restore floating-point, MMX and SIMD state from aligned memory using the 64-bit format.
+---@instruction fxrstor64
+---@syntax fxrstor64 m
+---@provider NASM · FPU + LONG + SSE + X86_64
+---@example fxrstor64 [rax]
+
+--- Save floating-point, MMX and SIMD state to 16-byte-aligned memory.
+---@instruction fxsave
+---@syntax fxsave m
+---@provider NASM · FPU + P6 + SSE
+---@example fxsave [rax]
+
+--- Save floating-point, MMX and SIMD state to 16-byte-aligned memory using the 64-bit format.
+---@instruction fxsave64
+---@syntax fxsave64 m
+---@provider NASM · FPU + LONG + SSE + X86_64
+---@example fxsave64 [rax]
+
+--- Separate ST0 into a significand and an exponent.
+---@instruction fxtract
+---@syntax fxtract
+---@provider NASM · 8086 + FPU
+---@example fxtract
+
+--- Multiply ST1 by the base-2 logarithm of ST0 and pop.
+---@instruction fyl2x
+---@syntax fyl2x
+---@provider NASM · 8086 + FPU
+---@example fyl2x
+
+--- Multiply ST1 by the base-2 logarithm of one plus ST0 and pop.
+---@instruction fyl2xp1
+---@syntax fyl2xp1
+---@provider NASM · 8086 + FPU
+---@example fyl2xp1

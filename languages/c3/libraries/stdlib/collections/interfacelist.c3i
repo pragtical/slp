@@ -1,0 +1,283 @@
+<*
+  Use `import std::collections::interfacelist;` for interfacelist support. The module provides `InterfacePredicate`, `InterfaceTest` and `InterfaceList`.
+*>
+module std::collections::interfacelist;
+
+  <*
+    Alias for `fn bool(Type value)` in `std::collections::interfacelist`.
+  *>
+  alias InterfacePredicate;
+
+  <*
+    Alias for `fn bool(Type type, Type context)` in `std::collections::interfacelist`.
+  *>
+  alias InterfaceTest;
+
+  <*
+    Initialize the list. If not initialized then it will use the temp allocator
+    when something is pushed to it.
+
+    @param [&inout] allocator : "The allocator to use"
+    @param initial_capacity : "The initial capacity to reserve, defaults to 16"
+  *>
+  fn InterfaceList* InterfaceList.init(&self, Allocator allocator, sz initial_capacity = 16);
+
+  <*
+    Initialize the list using the temp allocator.
+
+    @param initial_capacity : "The initial capacity to reserve"
+  *>
+  fn InterfaceList* InterfaceList.tinit(&self, sz initial_capacity = 16);
+
+  <*
+    Return an element in the list.
+
+    @param index : "The index of the element to retrieve"
+    @return "The element at the index"
+    @return? TYPE_MISMATCH, NO_MORE_ELEMENT
+    @require index <= self.size && index >= 0 : "The index is out of bounds"
+  *>
+  fn Type InterfaceList.get(&self, sz index);
+
+  <*
+    Copy the last value, pop it and return the copy of it.
+
+    @param [&inout] allocator : "The allocator to use for copying"
+    @return "A copy of the last value if it exists"
+    @return? NO_MORE_ELEMENT
+  *>
+  fn Type? InterfaceList.copy_pop(&self, Allocator allocator);
+
+  <*
+    Copy the first value, pop it and return the copy of it.
+
+    @param [&inout] allocator : "The allocator to use for copying"
+    @return "A copy of the first value if it exists"
+    @return? NO_MORE_ELEMENT
+  *>
+  fn Type? InterfaceList.copy_pop_first(&self, Allocator allocator);
+
+  <*
+    Return the first element
+
+    @return "The first element"
+    @return? NO_MORE_ELEMENT
+  *>
+  fn Type? InterfaceList.first(&self);
+
+  <*
+    Return the last element
+
+    @return "The last element"
+    @return? NO_MORE_ELEMENT
+  *>
+  fn Type? InterfaceList.last(&self);
+
+  <*
+    Pop the first value. It must later be released using `list.free_element()`.
+
+    @return "The first value if it exists"
+    @return? NO_MORE_ELEMENT
+  *>
+  fn Type? InterfaceList.pop_first_retained(&self);
+
+  <*
+    Pop the last value. It must later be released using `list.free_element()`.
+
+    @return "The last value if it exists"
+    @return? NO_MORE_ELEMENT
+  *>
+  fn Type? InterfaceList.pop_retained(&self);
+
+  <*
+    Copy the last value, pop it and return the copy of it.
+
+    @return "A temp copy of the last value if it exists"
+    @return? NO_MORE_ELEMENT
+  *>
+  fn Type? InterfaceList.tcopy_pop(&self);
+
+  <*
+    Copy the first value, pop it and return the temp copy of it.
+
+    @return "A temp copy of the first value if it exists"
+    @return? NO_MORE_ELEMENT
+  *>
+  fn Type? InterfaceList.tcopy_pop_first(&self);
+
+  <*
+    Return a view of the data as a slice.
+
+    @return "The slice view"
+  *>
+  fn Type[] InterfaceList.array_view(&self);
+
+  <*
+    Return whether the list is empty.
+
+    @return "True if the list is empty"
+  *>
+  fn bool InterfaceList.is_empty(&self);
+  <*
+    Test whether initialization has established the state required by subsequent operations.
+  *>
+  fn bool InterfaceList.is_initialized(&self);
+
+  <*
+    Return the length of the list.
+
+    @return "The number of elements in the list"
+  *>
+  fn sz InterfaceList.len(&self);
+
+  <*
+    Remove Type elements matching the predicate.
+
+    @param filter : "The function to determine if it should be removed or not"
+    @return "the number of deleted elements"
+  *>
+  fn sz InterfaceList.remove_if(&self, InterfacePredicate filter);
+
+  <*
+    Remove Type elements matching the predicate.
+
+    @param filter : "The function to determine if it should be removed or not"
+    @param context : "The context to the function"
+    @return "the number of deleted elements"
+  *>
+  fn sz InterfaceList.remove_using_test(&self, InterfaceTest filter, Type context);
+
+  <*
+    Retain the elements matching the predicate.
+
+    @param selection : "The function to determine if it should be kept or not"
+    @return "the number of deleted elements"
+  *>
+  fn sz InterfaceList.retain_if(&self, InterfacePredicate selection);
+
+  <*
+    Retain Type elements matching the predicate.
+
+    @param selection : "The function to determine if it should be retained or not"
+    @param context : "The context to the function"
+    @return "the number of deleted elements"
+  *>
+  fn sz InterfaceList.retain_using_test(&self, InterfaceTest selection, Type context);
+
+  <*
+    Print the list to a formatter.
+  *>
+  fn sz? InterfaceList.to_format(&self, Formatter* formatter);
+
+  <*
+    Add all the elements in another InterfaceList.
+
+    @param [&in] other_list : "The list to add"
+  *>
+  fn void InterfaceList.add_all(&self, InterfaceList* other_list);
+
+  <*
+    Remove all elements in the list.
+  *>
+  fn void InterfaceList.clear(&self);
+
+  <*
+    Completely free and clear a list.
+  *>
+  fn void InterfaceList.free(&self);
+
+  <*
+    Free a retained element removed using *_retained.
+  *>
+  fn void InterfaceList.free_element(&self, Type element);
+
+  <*
+    Remove the element at the particular index.
+
+    @param index : "The index of the element to remove"
+    @require index <= self.size && index >= 0 : "The index is out of bounds"
+  *>
+  fn void InterfaceList.remove_at(&self, sz index);
+
+  <*
+    Remove the first element in the list, the list may not be empty.
+
+    @require self.size > 0
+  *>
+  fn void InterfaceList.remove_first(&self);
+
+  <*
+    Remove the last element in the list. The list may not be empty.
+
+    @require self.size > 0 : "The list was already empty"
+  *>
+  fn void InterfaceList.remove_last(&self);
+
+  <*
+    Reserve memory so that at least the `min_capacity` exists.
+
+    @param min_capacity : "The min capacity to hold"
+  *>
+  fn void InterfaceList.reserve(&self, sz min_capacity);
+
+  <*
+    Reverse the order of the elements in the list.
+  *>
+  fn void InterfaceList.reverse(&self);
+
+  <*
+    Swap two elements in a list.
+
+    @param i : "Index of one of the elements"
+    @param j : "Index of the other element"
+    @require i <= self.size && i >= 0 : "The first index is out of bounds"
+    @require j <= self.size && j >= 0 : "The second index is out of bounds"
+  *>
+  fn void InterfaceList.swap(&self, sz i, sz j);
+
+  <*
+    Insert an element at a particular index.
+
+    @param index : "the index where the element should be inserted"
+    @param type : "the value to insert"
+    @require index <= self.size && index >= 0 : "The index is out of bounds"
+    @require $defined(Type t = &type) : "Type must implement the interface"
+  *>
+  macro void InterfaceList.insert_at(&self, sz index, type);
+
+  <*
+    Push an element on the list by cloning it.
+    @require $defined(Type t = &element) : "Element must implement the interface"
+  *>
+  macro void InterfaceList.push(&self, element);
+
+  <*
+    Push an element to the front of the list.
+
+    @param value : "The value to push to the list"
+    @require $defined(Type t = &value) : "Value must implement the interface"
+  *>
+  macro void InterfaceList.push_front(&self, value);
+
+  <*
+    Set the element at Type index.
+
+    @param index : "The index where to set the value."
+    @param value : "The value to set"
+    @require index <= self.size && index >= 0 : "Index out of range"
+    @require $defined(Type t = &value) : "Value must implement the interface"
+  *>
+  macro void InterfaceList.set(&self, sz index, value);
+
+  <*
+    The InterfaceList contains a heterogeneous set of types implementing an interface. anything placed in the
+    list will shallowly copied in order to be stored as the interface. This means
+    that the list will copy and free its elements.
+
+    However, because we're getting interface values back when we pop, those operations
+    need to take an allocator, as we can only copy then pop then return the copy.
+
+    If we're not doing pop, then things are easier, since we can just hand over
+    the existing value.
+  *>
+  struct InterfaceList;

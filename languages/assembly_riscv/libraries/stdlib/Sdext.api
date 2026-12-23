@@ -1,0 +1,5 @@
+--- Resumes execution after Debug Mode. `dret` is only legal in Debug Mode; executing it in any other mode raises an Illegal Instruction exception.
+---@instruction dret
+---@syntax dret
+---@provider RISC-V · Sdext
+---@example dret

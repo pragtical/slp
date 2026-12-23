@@ -1,0 +1,9 @@
+--- Sets a default encoding to assume when absolutely no information can be automatically detected
+--- Module `mod_xml2enc`.
+---@directive xml2EncDefault
+---@syntax xml2EncDefault name
+
+--- Advise the parser to skip leading junk.
+--- Module `mod_xml2enc`.
+---@directive xml2StartParse
+---@syntax xml2StartParse element [element ...]

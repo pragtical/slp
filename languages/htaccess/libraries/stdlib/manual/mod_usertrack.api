@@ -1,0 +1,39 @@
+--- The domain to which the tracking cookie applies
+--- Module `mod_usertrack`. Requires `AllowOverride FileInfo`.
+---@directive CookieDomain
+---@syntax CookieDomain domain
+
+--- Expiry time for the tracking cookie
+--- Module `mod_usertrack`. Requires `AllowOverride FileInfo`.
+---@directive CookieExpires
+---@syntax CookieExpires expiry-period
+
+--- Adds the 'HTTPOnly' attribute to the cookie
+--- Module `mod_usertrack`. Requires `AllowOverride FileInfo`.
+---@directive CookieHTTPOnly
+---@syntax CookieHTTPOnly on|off
+
+--- Name of the tracking cookie
+--- Module `mod_usertrack`. Requires `AllowOverride FileInfo`.
+---@directive CookieName
+---@syntax CookieName token
+
+--- Adds the 'SameSite' attribute to the cookie
+--- Module `mod_usertrack`. Requires `AllowOverride FileInfo`.
+---@directive CookieSameSite
+---@syntax CookieSameSite None|Lax|Strict
+
+--- Adds the 'Secure' attribute to the cookie
+--- Module `mod_usertrack`. Requires `AllowOverride FileInfo`.
+---@directive CookieSecure
+---@syntax CookieSecure on|off
+
+--- Format of the cookie header field
+--- Module `mod_usertrack`. Requires `AllowOverride FileInfo`.
+---@directive CookieStyle
+---@syntax CookieStyle Netscape|Cookie|Cookie2|RFC2109|RFC2965
+
+--- Enables tracking cookie
+--- Module `mod_usertrack`. Requires `AllowOverride FileInfo`.
+---@directive CookieTracking
+---@syntax CookieTracking on|off

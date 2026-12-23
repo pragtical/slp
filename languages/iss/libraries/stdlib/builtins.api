@@ -1,0 +1,23 @@
+--- Expand Inno Setup constants in a string, such as `{app}`.
+---@function ExpandConstant(const S: String)
+---@return String
+
+--- Display a message box and return the button selected by the user.
+---@function MsgBox(const Text: String, const Typ: TMsgBoxType, const Buttons: Integer)
+---@return Integer
+
+--- Check whether a file exists at a path.
+---@function FileExists(const Name: String)
+---@return Boolean
+
+--- Check whether a directory exists at a path.
+---@function DirExists(const Name: String)
+---@return Boolean
+
+--- Append a message to the installation log when logging is enabled.
+---@function Log(const S: String)
+---@return procedure
+
+--- Determine whether setup is running in administrative install mode.
+---@function IsAdminInstallMode()
+---@return Boolean

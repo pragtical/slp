@@ -1,0 +1,16 @@
+# Import `crypto/sha256` and use `sha256.` to access its exports.
+sha256 = import("crypto/sha256")
+
+# Size is how many bytes a digest takes, BlockSize how many bytes go into the
+# compression function at once. HMAC needs both.
+Size = 32
+
+# Use `sha256.BlockSize` after importing `crypto/sha256`.
+BlockSize = 64
+
+# Sum returns the 32 bytes of the digest of data, a string or bytes.
+Sum = fn(data) {}
+
+# Hex returns the digest of data as the 64 hexadecimal digits it is usually
+# written with.
+Hex = fn(data) {}

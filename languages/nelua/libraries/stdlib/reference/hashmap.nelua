@@ -1,0 +1,102 @@
+require 'hashmap'
+
+--- Hash map node record defined when instantiating the generic `hashmap`.
+local hashnodeT: type = @record{}
+
+--- Hash map record defined when instantiating the generic `hashmap`.
+local hashmapT: type = @record{}
+
+--- Creates a hash map using a custom allocator instance.
+--- Useful only when using instanced allocators.
+function hashmapT.make(allocator: Allocator): hashmapT
+
+--- Resets the container to a zeroed state, freeing all used resources.
+function hashmapT:destroy(): void
+
+--- Effectively the same as `destroy`, called when a to-be-closed variable goes out of scope.
+function hashmapT:__close(): void
+
+--- Remove all elements from the container.
+--- The internal storage buffers are not freed, and they may be reused.
+function hashmapT:clear(): void
+
+--- Used internally to find a value at a key returning it's node index.
+function hashmapT:_find(key: K): (usize, usize, usize)
+
+--- Sets the number of buckets to at least `bucket_count` and rehashes the container when needed.
+--- The number of new buckets will always be at least
+--- the smallest appropriate value to not exceed the maximum load factor,
+--- thus rehashing with 0 `bucket_count` can be used to shrink the hash map.
+---
+--- Rehash invalidates all references to element values previously returned.
+function hashmapT:rehash(bucket_count: usize): void
+
+--- Sets the number of buckets to the number needed to accommodate at least `count` elements
+--- without exceeding maximum load factor and rehashes the container when needed.
+function hashmapT:reserve(count: usize): void
+
+--- Used internally to find or make a value at a key returning it's node index.
+function hashmapT:_at(key: K): usize
+
+--- Returns a reference to the value that is mapped to a key.
+--- If such key does not exist, then it's inserted and a rehash may happen.
+--- The reference will remain valid until next rehash (when growing).
+--- This allows indexing the hash map with square brackets `[]`.
+function hashmapT:__atindex(key: K): *V
+
+--- Returns a reference to the value that is mapped to a key.
+--- If no such element exists, returns `nilptr`.
+--- The reference will remain valid until next rehash (when growing).
+function hashmapT:peek(key: K): *V
+
+--- Returns true if a key exists in the container.
+function hashmapT:has(key: K): boolean
+
+--- Returns true plus the value for the element with key `key` in in the container in case it exists.
+--- Otherwise, returns false plus a zero initialized element.
+function hashmapT:has_and_get(key: K): (boolean, V)
+
+--- Removes an element with a key from the container (if it exists).
+--- Returns the removed value that was was actually removed.
+--- If the key does not exist, then returns a zeroed value.
+---
+--- It's safe to remove an element while iterating.
+--- References to element values previously returned will remain valid.
+function hashmapT:remove(key: K): V
+
+--- Removes an element with a key from the container (if it exists).
+--- Returns the true if it was actually removed.
+---
+--- It's safe to remove an element while iterating.
+--- References to element values previously returned will remain valid.
+function hashmapT:erase(key: K): boolean
+
+--- Returns the average number of elements per bucket.
+function hashmapT:loadfactor(): number
+
+--- Returns the number of buckets in the container.
+function hashmapT:bucketcount(): usize
+
+--- Returns the number of elements the container can store before triggering a rehash.
+function hashmapT:capacity(): usize
+
+--- Returns the number of elements in the container.
+function hashmapT:__len(): isize
+
+--- Allow using `pairs()` to iterate the container.
+function hashmapT:__pairs(): (auto, hashmap_iteratorT, K)
+
+--- Allow using `mpairs()` to iterate the container.
+function hashmapT:__mpairs(): (auto, hashmap_iteratorT, K)
+
+--- Used internally by `__next` and `__mnext`.
+function hashmapT:_next_node(key: facultative(K)): *hashnodeT
+
+--- Allow using `next()` to iterate the container.
+function hashmapT:__next(key: facultative(K)): (boolean, K, V)
+
+--- Allow using `mnext()` to iterate the container.
+function hashmapT:__mnext(key: facultative(K)): (boolean, K, *V)
+
+--- Generic used to instantiate a hash map type in the form of `hashmap(K, V, HashFunc, KeyEqualFunc, Allocator)`.
+global hashmap: type

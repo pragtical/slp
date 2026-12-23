@@ -1,0 +1,9 @@
+--- Specify which authn provider(s) to cache for
+--- Module `mod_authn_socache`. Requires `AllowOverride AuthConfig`.
+---@directive AuthnCacheProvideFor
+---@syntax AuthnCacheProvideFor authn-provider [...]
+
+--- Set a timeout for cache entries
+--- Module `mod_authn_socache`. Requires `AllowOverride AuthConfig`.
+---@directive AuthnCacheTimeout
+---@syntax AuthnCacheTimeout timeout (seconds)

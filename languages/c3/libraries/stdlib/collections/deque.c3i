@@ -1,0 +1,184 @@
+<*
+  Use `import std::collections::deque;` for deque support. The module provides `Deque`.
+*>
+module std::collections::deque;
+  <*
+    Default capacity in `collections/deque`, defined as `16`.
+  *>
+  const sz DEFAULT_CAPACITY;
+
+  <*
+    Get an element at the front of the deque.
+
+    @require self.size > 0 : "Size should be greater than 0"
+  *>
+  fn Type Deque.first(&self);
+
+  <*
+    @require index >= 0 && index < self.size : `Access out of bounds`
+  *>
+  fn Type Deque.get(&self, sz index);
+
+  <*
+    Get an element at the back of the deque.
+
+    @require self.size > 0 : "Size should be greater than 0"
+  *>
+  fn Type Deque.last(&self);
+
+  <*
+    Get a reference to an element at the front of the deque.
+
+    @require self.size > 0 : "Size should be greater than 0"
+  *>
+  fn Type* Deque.first_ref(&self);
+
+  <*
+    @require index >= 0 && index < self.size : `Access out of bounds`
+  *>
+  fn Type* Deque.get_ref(&self, sz index);
+
+  <*
+    Get a reference to an element at the back of the deque.
+
+    @require self.size > 0 : "Size should be greater than 0"
+  *>
+  fn Type* Deque.last_ref(&self);
+
+  <*
+    Pop an element from the back of the deque.
+
+    @return? NO_MORE_ELEMENT : "If size is 0"
+  *>
+  fn Type? Deque.pop(&self);
+
+  <*
+    Pop an element from the front of the deque.
+
+    @return? NO_MORE_ELEMENT : "If size is 0"
+  *>
+  fn Type? Deque.pop_first(&self);
+
+  <*
+    Pop multiple elements from the front of the deque into 'target'.
+    Count of the popped elements calculated by taking the 'min'
+    on the 'target' length and deque's internal length
+  *>
+  fn Type[] Deque.pop_first_into(&self, Type[] target);
+
+  <*
+    Pop multiple elements from the back of the deque into 'target'.
+    Count of the popped elements calculated by taking the 'min'
+    on the 'target' length and deque's internal length
+  *>
+  fn Type[] Deque.pop_into(&self, Type[] target);
+  <*
+    Test whether the collection contains no entries. This is independent of allocated capacity.
+  *>
+  fn bool Deque.is_empty(Deque* self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz Deque.len(&self);
+  <*
+    Number of additional elements that fit before the buffer must grow.
+  *>
+  fn sz Deque.remain_space(Deque* self);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? Deque.to_format(&self, Formatter* fmt);
+
+  <*
+    Reset the deque's length and offset to zero, letting it write new elements over
+    old memory, in effect clearing the accessible contents.
+  *>
+  fn void Deque.clear(&self);
+
+  <*
+    Free the memory that has been dynamically allocated for deque.
+  *>
+  fn void Deque.free(&self);
+
+  <*
+    @require capacity > 0 : "Capacity should be greater than 0"
+    @require capacity < sz::max / Type::size : "Capacity too great"
+  *>
+  fn void Deque.init(&self, Allocator allocator, sz capacity = DEFAULT_CAPACITY);
+
+  <*
+    Makes deque's internal buffer contiguous.
+    Same as 'shrink' but preserves current capacity.
+  *>
+  fn void Deque.normalize(&self);
+
+  <*
+    Prepend the elements to the queue. { 2, 3 } -> prepend { 0, 1 } => { 0, 1, 2, 3 }
+    Also see: Dequeue.push_front_all.
+
+    @param [in] elements
+  *>
+  fn void Deque.prepend(&self, Type[] elements);
+
+  <*
+    Push an element to the back of the deque.
+  *>
+  fn void Deque.push(&self, Type element);
+
+  <*
+    Push multiple elements to the back of the deque.
+  *>
+  fn void Deque.push_all(&self, Type[] elements);
+
+  <*
+    Push an element to the front of the deque.
+  *>
+  fn void Deque.push_front(&self, Type element);
+
+  <*
+    Push multiple elements to the front of the deque, using push_front repeatedly.
+    This will reverse the ordering of the elements provided.
+    { 2, 3 } -> push_front_all { 0, 1 } => { 1, 0, 2, 3 }
+    Also see: Dequeue.prepend
+
+    @param [in] elements
+  *>
+  fn void Deque.push_front_all(&self, Type[] elements);
+
+  <*
+    Reserve enough space in the queue for at least the specified value.
+
+    @param added : "Specifies how many extra capacity is required at least"
+  *>
+  fn void Deque.reserve(&self, sz added);
+
+  <*
+    @require index >= 0 && index < self.size : `Access out of bounds`
+  *>
+  fn void Deque.set(&self, sz index, Type value);
+
+  <*
+    Makes deque's internal buffer contiguous and sets the 'capacity' to 'size'.
+
+    @require self.capacity > self.size : "Capacity should be bigger than size"
+  *>
+  fn void Deque.shrink(&self);
+
+  <*
+    @require i < self.size && i >= 0 && j < self.size && j >= 0 : `Access out of bounds`
+  *>
+  fn void Deque.swap(&self, sz i, sz j);
+
+  <*
+    @require capacity > 0 : "Capacity should be greater than 0"
+    @require capacity < sz::max / Type::size : "Capacity too great"
+  *>
+  fn void Deque.tinit(&self, sz capacity = DEFAULT_CAPACITY);
+
+  <*
+    Deque is a dynamically resizable double-ended queue/ring-buffer.
+    Being double-ended means that elements can be pushed or popped from
+    either end of the same memory block, in any order,
+    allowing the structure to act as both a stack and a queue.
+  *>
+  struct Deque;

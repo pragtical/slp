@@ -1,0 +1,102 @@
+/// Use `uint8` from `core`.
+extend uint8 {
+
+  /// Access `uint8.MAX` from `core`.
+  pub const MAX: uint8;
+
+  /// Checks if the value is within the ASCII range.
+  pub func is_ascii(self) -> bool;
+
+  /// Returns `true` if the byte is a white space character. The following
+  /// list is considered white space characters: ' ', '\t', '\n', '\v', '\f',
+  /// '\r', 0x85, 0xA0
+  pub func is_space(self) -> bool;
+
+  /// Returns `true` if the byte is in range 0-9 and `false` otherwise.
+  pub func is_digit(self) -> bool;
+
+  /// Returns `true` if the byte is a binary digit (0 or 1) and `false` otherwise.
+  pub func is_bin_digit(self) -> bool;
+
+  /// Returns `true` if the byte is in range 0-7 and `false` otherwise.
+  pub func is_oct_digit(self) -> bool;
+
+  /// Returns `true` if the byte is either in range 0-9, a-f or A-F and `false`
+  /// otherwise.
+  pub func is_hex_digit(self) -> bool;
+
+  /// Returns `true` if the byte is in range a-z or A-Z and `false` otherwise.
+  pub func is_letter(self) -> bool;
+
+  /// Returns `true` if the byte is in range a-z or A-Z or 1-9 and `false` otherwise.
+  pub func is_alnum(self) -> bool;
+
+  /// Returns `true` if the byte is upper and `false` otherwise.
+  pub func is_upper(self) -> bool;
+
+  /// Returns `true` if the byte is lower and `false` otherwise.
+  pub func is_lower(self) -> bool;
+
+  /// Calculates length to read from the first byte.
+  pub func len_utf8(self) -> uint;
+
+  /// Returns the value of `self` as a valid `rune`.
+  pub func to_rune(self) -> ?rune;
+
+  /// Returns the value of `self` as a ASCII `string`.
+  pub func to_ascii(self) -> string;
+
+  /// Returns the value of `self` as a string.
+  pub func to_string(&self) -> string;
+
+}
+
+/// Use `uint16` from `core`.
+extend uint16 {
+
+  /// Access `uint16.MAX` from `core`.
+  pub const MAX: uint16;
+
+  /// Returns the value of `self` as a string.
+  pub func to_string(&self) -> string;
+
+}
+
+/// Use `uint32` from `core`.
+extend uint32 {
+
+  /// Access `uint32.MAX` from `core`.
+  pub const MAX: uint32;
+
+  /// Returns the value of `self` as a valid `rune`.
+  pub func to_rune(self) -> ?rune;
+
+  /// Returns the value of `self` as a string.
+  pub func to_string(&self) -> string;
+
+}
+
+/// Use `uint64` from `core`.
+extend uint64 {
+
+  /// Access `uint64.MAX` from `core`.
+  pub const MAX: uint64;
+
+  /// Returns the value of `self` as a string.
+  pub func to_string(&self) -> string;
+
+}
+
+/// Use `uint` from `core`.
+extend uint {
+
+  /// Access `uint.MAX` from `core`.
+  pub const MAX;
+
+  /// Use `uint.bits()`. Returns `uint32`.
+  pub func bits() -> uint32;
+
+  /// Returns the value of `self` as a string.
+  pub func to_string(&self) -> string;
+
+}

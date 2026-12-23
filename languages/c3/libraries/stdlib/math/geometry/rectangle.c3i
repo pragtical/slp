@@ -1,0 +1,225 @@
+<*
+  Use `import std::math::geometry::rectangle;` for rectangle support. The module provides `Rectangle`.
+*>
+module std::math::geometry::rectangle;
+
+  <*
+    Converts the bounding box into a Rect.
+
+    @return "The Rect"
+  *>
+  fn Bounds Rectangle.to_bounds(self);
+
+  <*
+    Returns the area of the rectangle.
+
+    @return "The area"
+  *>
+  fn Num Rectangle.area(self);
+
+  <*
+    Returns the center point of the rectangle.
+
+    @return "The center point"
+  *>
+  fn Num[<2>] Rectangle.center(self);
+
+  <*
+    Clamps a point to lie inside a rectangle.
+
+    @return "The resulting point"
+  *>
+  fn Num[<2>] Rectangle.clamp_point(self, Num[<2>] point);
+
+  <*
+    Returns the maximum corner (origin + size)
+
+    @return "The maximum corner"
+  *>
+  fn Num[<2>] Rectangle.max(self);
+
+  <*
+    Returns the minimum corner (same as origin)
+
+    @return "The minimum corner"
+  *>
+  fn Num[<2>] Rectangle.min(self);
+
+  <*
+    Expand the rectangle by the amount in all directions.
+
+    @require amount >= 0 : "Expected a positive or zero amount"
+    @require amount * 2 + self.width >= 0 : "The amount would make the width negative"
+    @require amount * 2 + self.height >= 0 : "The amount would make the height negative"
+    @ensure return.contains(self)
+
+    @return "The resulting rectangle"
+  *>
+  fn Rectangle Rectangle.expand(self, Num amount);
+
+  <*
+    Shrinks the rectangle by amount from all sides.
+
+    @require amount >= 0 : "Expected a positive or zero amount"
+    @require (self.size - amount * 2).min() >= 0 : "Inset must result in a zero or positive size"
+    @return "The resulting rectangle"
+  *>
+  fn Rectangle Rectangle.inset(self, Num amount);
+
+  <*
+    Shrinks the rectangle by amount from all sides, clamping to zero size if necessary.
+
+    @require amount >= 0 : "Expected a positive or zero amount"
+    @return "The resulting rectangle"
+  *>
+  fn Rectangle Rectangle.inset_clamped(self, Num amount);
+
+  <*
+    Shrinks the rectangle to have integral boundaries.
+
+    @return "The resulting rectangle"
+  *>
+  fn Rectangle Rectangle.integral_inner(self);
+
+  <*
+    Expands the rectangle to have integral boundaries.
+
+    @return "The resulting rectangle"
+  *>
+  fn Rectangle Rectangle.integral_outer(self);
+
+  <*
+    Merge two rectangles into a rectangle large enough to contain both rectangles.
+
+    @return "The smallest rectangle containing both rectangles"
+  *>
+  fn Rectangle Rectangle.merge(self, Rectangle other);
+
+  <*
+    Merge a rectangle and bounding box into a rectangle large enough to contain both.
+
+    @ensure return.contains(self) && return.contains_bounds(other)
+
+    @return "The smallest rectangle containing both"
+  *>
+  fn Rectangle Rectangle.merge_bounds(self, Bounds other);
+
+  <*
+    Expands the rectangle minimally to include a point.
+
+    @param point : "The point to expand the rectangle with"
+    @return "The resulting rectangle"
+  *>
+  fn Rectangle Rectangle.merge_point(self, Num[<2>] point);
+
+  <*
+    Moves the rectangle by offset.
+
+    @return "The resulting rectangle"
+  *>
+  fn Rectangle Rectangle.offset(self, Num[<2>] offset);
+
+  <*
+    Moves the rectangle by offset.
+
+    @return "The resulting rectangle"
+  *>
+  fn Rectangle Rectangle.offset_self(&self, Num[<2>] offset);
+
+  <*
+    Moves the rectangle by subtracting offset.
+
+    @return "The resulting rectangle"
+  *>
+  fn Rectangle Rectangle.offset_self_sub(&self, Num[<2>] offset);
+
+  <*
+    Moves the rectangle by subtracting offset.
+
+    @return "The resulting rectangle"
+  *>
+  fn Rectangle Rectangle.offset_sub(self, Num[<2>] offset);
+
+  <*
+    Return the rectangle intersecting both rectangles.
+
+    @param other : "The other rectangle to form the intersection with"
+
+    @return? math::NO_INTERSECTION : "If the rectangles do not intersect"
+    @return "The resulting intersection between the two"
+  *>
+  fn Rectangle? Rectangle.intersection(self, Rectangle other);
+
+  <*
+    Checks if the rectangle fully contains another rectangle.
+
+    @return "true if the rectangle fully contains the other rectangle"
+  *>
+  fn bool Rectangle.contains(self, Rectangle other);
+
+  <*
+    Checks if the rectangle fully contains another bounding box.
+
+    @return "true if the rectangle fully contains the other bounding box"
+  *>
+  fn bool Rectangle.contains_bounds(self, Bounds other);
+
+  <*
+    Check if a point is contained in the rectangle.
+
+    @return "true if the point is inside of the rectangle"
+  *>
+  fn bool Rectangle.contains_point(self, Num[<2>] point);
+
+  <*
+    Check if a point is contained in the rectangle.
+
+    @return "true if the point is inside or on the border of the rectangle"
+  *>
+  fn bool Rectangle.contains_point_inclusive(self, Num[<2>] point);
+
+  <*
+    Check if two rectangles are equal.
+
+    @return "true if both are equal"
+  *>
+  fn bool Rectangle.equals(self, Rectangle other);
+
+  <*
+    Check if a rectangles is equal to a bounding box.
+
+    @return "true if both are equal"
+  *>
+  fn bool Rectangle.equals_bounds(self, Bounds other);
+
+  <*
+    Test if rectangles overlap.
+
+    @param other : "The rectangle to compare with"
+    @return "true if the rectangles overlap"
+  *>
+  fn bool Rectangle.intersects(self, Rectangle other);
+
+  <*
+    Test if a bounding box overlaps the rectangle.
+
+    @param other : "The bounding box to compare with"
+    @return "true if the bounding box overlaps"
+  *>
+  fn bool Rectangle.intersects_bounds(self, Bounds other);
+
+  <*
+    Check if the rectangle is empty.
+
+    @require self.size.min() >= 0 : "Invalid rectangle with negative size"
+    @return "True if the rectangle is empty"
+  *>
+  fn bool Rectangle.is_empty(self);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? Rectangle.to_format(&self, Formatter* formatter);
+  <*
+    Represents rectangle in `math/geometry/rectangle`. Available operations include `to_bounds`, `area` and `center`.
+  *>
+  union Rectangle;

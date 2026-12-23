@@ -1,0 +1,36 @@
+<*
+  Use `import std::core::mem::ref;` for ref support. The module provides `DeallocFn`, `wrap`, `new` and `Ref`.
+*>
+module std::core::mem::ref;
+
+  <*
+    Alias for `fn void(void*)` in `std::core::mem::ref`.
+  *>
+  alias DeallocFn;
+
+  <*
+    @param [&inout] ptr : "The pointer must be allocated using the allocator provided"
+    @param [&inout] allocator : "The allocator that created the pointer"
+    @return "A reference to use"
+  *>
+  fn Ref wrap(Type* ptr, Allocator allocator = mem);
+  <*
+    Acquire another reference to this shared value. Balance the retained reference with a later release.
+  *>
+  fn Ref* Ref.retain(&self);
+  <*
+    Drop a held reference or allocation. Do not access the released storage through stale references.
+  *>
+  fn void Ref.release(&self);
+
+  <*
+    @param #init : "The optional initializer"
+
+    @require !$defined(#init) ||| $defined(Type a = #init) : "#init must be an initializer for the type"
+    @return "A pointer to data of type Type."
+  *>
+  macro Ref new(Allocator allocator, #init = ...);
+  <*
+    Represents ref in `core/mem/ref`. Returned by `std.core.mem.ref.wrap()` and `std.core.mem.ref.new()`.
+  *>
+  struct Ref;

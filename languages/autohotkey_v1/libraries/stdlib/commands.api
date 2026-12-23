@@ -1,0 +1,1079 @@
+--- Control whether legacy assignments strip surrounding spaces and tabs. Expression assignments preserve them.
+--- `AutoTrim, OnOff` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/AutoTrim.htm)
+---@keyword AutoTrim
+---@syntax AutoTrim, OnOff
+
+--- Control whether keyboard and mouse input reaches applications. Restore normal input promptly.
+--- `BlockInput, OnOff` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/BlockInput.htm)
+---@keyword BlockInput
+---@syntax BlockInput, OnOff
+
+--- Leave the innermost loop. Supply the label of an outer loop to leave that loop instead.
+--- `Break[, LoopLabel]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Break.htm)
+---@keyword Break
+---@syntax Break[, LoopLabel]
+
+--- Match one or more values in a Switch block. A matching branch ends at the next case.
+--- `Case CaseValue1:` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Switch.htm)
+---@keyword Case
+---@syntax Case CaseValue1:
+
+--- Handle an exception from the preceding Try block. Bind the thrown value to inspect it.
+--- `Catch[, OutputVar]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Catch.htm)
+---@keyword Catch
+---@syntax Catch[, OutputVar]
+
+--- Click a mouse button at the current position or at the supplied coordinates. CoordMode selects the origin.
+--- `Click[, Options]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Click.htm)
+---@keyword Click
+---@syntax Click[, Options]
+
+--- Wait for clipboard data. Clear the clipboard before copying and check ErrorLevel for timeout.
+--- `ClipWait[, Timeout, WaitFor]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ClipWait.htm)
+---@keyword ClipWait
+---@syntax ClipWait[, Timeout, WaitFor]
+
+--- Skip the rest of this iteration and continue the selected loop.
+--- `Continue[, LoopLabel]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Continue.htm)
+---@keyword Continue
+---@syntax Continue[, LoopLabel]
+
+--- Change the state of a control. Choose a subcommand such as Enable or Check.
+--- `Control, SubCommand [, Value, ControlID, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Control.htm)
+---@keyword Control
+---@syntax Control, SubCommand [, Value, ControlID, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Click a control by identifier or position. Use the NA option to avoid activating its window.
+--- `ControlClick[, ControlID-or-Pos, WinTitle, WinText, WhichButton, ClickCount, Options, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ControlClick.htm)
+---@keyword ControlClick
+---@syntax ControlClick[, ControlID-or-Pos, WinTitle, WinText, WhichButton, ClickCount, Options, ExcludeTitle, ExcludeText]
+
+--- Move keyboard focus to a control in a matching window.
+--- `ControlFocus[, ControlID, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ControlFocus.htm)
+---@keyword ControlFocus
+---@syntax ControlFocus[, ControlID, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Query the selected control property into the output variable. Inspect ErrorLevel on failure.
+--- `ControlGet, OutputVar, SubCommand [, Value, ControlID, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ControlGet.htm)
+---@keyword ControlGet
+---@syntax ControlGet, OutputVar, SubCommand [, Value, ControlID, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Read the focused control's ClassNN. The result is blank if the window has no focused control.
+--- `ControlGetFocus, OutputVar [, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ControlGetFocus.htm)
+---@keyword ControlGetFocus
+---@syntax ControlGetFocus, OutputVar [, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Read the control rectangle relative to the client area of its window.
+--- `ControlGetPos[, OutX, OutY, OutWidth, OutHeight, ControlID, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ControlGetPos.htm)
+---@keyword ControlGetPos
+---@syntax ControlGetPos[, OutX, OutY, OutWidth, OutHeight, ControlID, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Copy a control's text into the output variable. Use ControlGet for list selections.
+--- `ControlGetText, OutputVar [, ControlID, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ControlGetText.htm)
+---@keyword ControlGetText
+---@syntax ControlGetText, OutputVar [, ControlID, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Change the control rectangle. Omit a coordinate or dimension to preserve it.
+--- `ControlMove[, ControlID, X, Y, Width, Height, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ControlMove.htm)
+---@keyword ControlMove
+---@syntax ControlMove[, ControlID, X, Y, Width, Height, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Send keystrokes to a particular control, including one in an inactive window.
+--- `ControlSend, ControlID, Keys [, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ControlSend.htm)
+---@keyword ControlSend
+---@syntax ControlSend, ControlID, Keys [, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Send literal characters to a control without interpreting key names in braces.
+--- `ControlSendRaw, ControlID, Keys [, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ControlSend.htm)
+---@keyword ControlSendRaw
+---@syntax ControlSendRaw, ControlID, Keys [, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Replace the text of the target control. Convert line endings to CRLF for Windows edit controls.
+--- `ControlSetText[, ControlID, NewText, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ControlSetText.htm)
+---@keyword ControlSetText
+---@syntax ControlSetText[, ControlID, NewText, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Set the origin for mouse, pixel, tooltip, caret or menu coordinates. Specify the target first.
+--- `CoordMode, TargetType [, RelativeTo]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/CoordMode.htm)
+---@keyword CoordMode
+---@syntax CoordMode, TargetType [, RelativeTo]
+
+--- Prevent another script thread from interrupting the current one until the critical section ends.
+--- `Critical[, OnOffNumeric]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Critical.htm)
+---@keyword Critical
+---@syntax Critical[, OnOffNumeric]
+
+--- Run this branch when no Case in the Switch block matches.
+--- `Default:` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Switch.htm)
+---@keyword Default
+---@syntax Default:
+
+--- Include or exclude hidden controls when matching window text.
+--- `DetectHiddenText, OnOff` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/DetectHiddenText.htm)
+---@keyword DetectHiddenText
+---@syntax DetectHiddenText, OnOff
+
+--- Control whether window searches include hidden windows. Set it before searching by title.
+--- `DetectHiddenWindows, OnOff` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/DetectHiddenWindows.htm)
+---@keyword DetectHiddenWindows
+---@syntax DetectHiddenWindows, OnOff
+
+--- Perform the selected drive operation. Use DriveGet to query drive properties.
+--- `Drive, SubCommand [, Value1, Value2]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Drive.htm)
+---@keyword Drive
+---@syntax Drive, SubCommand [, Value1, Value2]
+
+--- Read drive information such as volume label, file system or readiness.
+--- `DriveGet, OutputVar, SubCommand [, Value]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/DriveGet.htm)
+---@keyword DriveGet
+---@syntax DriveGet, OutputVar, SubCommand [, Value]
+
+--- Read available space in megabytes for the volume containing the supplied path.
+--- `DriveSpaceFree, OutputVar, Path` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/DriveSpaceFree.htm)
+---@keyword DriveSpaceFree
+---@syntax DriveSpaceFree, OutputVar, Path
+
+--- Open the current script in its associated editor. Changes require a reload.
+--- `Edit` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Edit.htm)
+---@keyword Edit
+---@syntax Edit
+
+--- Handle the false branch of the preceding conditional. Use braces for multiple commands.
+--- `Else Statement` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Else.htm)
+---@keyword Else
+---@syntax Else Statement
+
+--- Add a number to a variable, or use a time unit for timestamp arithmetic.
+--- `EnvAdd, Var, Value [, TimeUnits]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/EnvAdd.htm)
+---@keyword EnvAdd
+---@syntax EnvAdd, Var, Value [, TimeUnits]
+
+--- Divide a variable in place. Check that the divisor is nonzero.
+--- `EnvDiv, Var, Value` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/EnvDiv.htm)
+---@keyword EnvDiv
+---@syntax EnvDiv, Var, Value
+
+--- Read a process environment variable. The output is blank if the variable is missing.
+--- `EnvGet, OutputVar, EnvVar` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/EnvGet.htm)
+---@keyword EnvGet
+---@syntax EnvGet, OutputVar, EnvVar
+
+--- Multiply a numeric variable in place by the supplied value.
+--- `EnvMult, Var, Value` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/EnvMult.htm)
+---@keyword EnvMult
+---@syntax EnvMult, Var, Value
+
+--- Set a variable in the script process environment. Child processes inherit the change.
+--- `EnvSet, EnvVar, Value` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/EnvSet.htm)
+---@keyword EnvSet
+---@syntax EnvSet, EnvVar, Value
+
+--- Subtract a number in place or compute a timestamp difference in the requested time unit.
+--- `EnvSub, Var, Value [, TimeUnits]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/EnvSub.htm)
+---@keyword EnvSub
+---@syntax EnvSub, Var, Value [, TimeUnits]
+
+--- Broadcast a change to environment settings. Already running applications may retain old values.
+--- `EnvUpdate` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/EnvUpdate.htm)
+---@keyword EnvUpdate
+---@syntax EnvUpdate
+
+--- Stop the current thread. Persistent hotkeys and timers can still run.
+--- `Exit[, ExitCode]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Exit.htm)
+---@keyword Exit
+---@syntax Exit[, ExitCode]
+
+--- Terminate the whole script. Supply an exit code for the calling process.
+--- `ExitApp[, ExitCode]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ExitApp.htm)
+---@keyword ExitApp
+---@syntax ExitApp[, ExitCode]
+
+--- Append text to a file. Use a single asterisk as the destination to write to standard output.
+--- `FileAppend[, Text, Filename, Encoding]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileAppend.htm)
+---@keyword FileAppend
+---@syntax FileAppend[, Text, Filename, Encoding]
+
+--- Copy matching files. Existing destinations are skipped unless overwrite is enabled.
+--- `FileCopy, SourcePattern, DestPattern [, Overwrite]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileCopy.htm)
+---@keyword FileCopy
+---@syntax FileCopy, SourcePattern, DestPattern [, Overwrite]
+
+--- Copy a directory tree. Choose the overwrite policy explicitly when merging directories.
+--- `FileCopyDir, Source, Dest [, Overwrite]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileCopyDir.htm)
+---@keyword FileCopyDir
+---@syntax FileCopyDir, Source, Dest [, Overwrite]
+
+--- Create a directory and missing parents. Check ErrorLevel if creation fails.
+--- `FileCreateDir, DirName` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileCreateDir.htm)
+---@keyword FileCreateDir
+---@syntax FileCreateDir, DirName
+
+--- Create a Windows shortcut. Supply command arguments separately from the target path.
+--- `FileCreateShortcut, Target, LinkFile [, WorkingDir, Args, Description, IconFile, ShortcutKey, IconNumber, RunState]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileCreateShortcut.htm)
+---@keyword FileCreateShortcut
+---@syntax FileCreateShortcut, Target, LinkFile [, WorkingDir, Args, Description, IconFile, ShortcutKey, IconNumber, RunState]
+
+--- Remove matching files permanently. FileRecycle sends files to the Recycle Bin.
+--- `FileDelete, FilePattern` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileDelete.htm)
+---@keyword FileDelete
+---@syntax FileDelete, FilePattern
+
+--- Choose the default text encoding for subsequent file operations in this thread.
+--- `FileEncoding[, Encoding]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileEncoding.htm)
+---@keyword FileEncoding
+---@syntax FileEncoding[, Encoding]
+
+--- Read the attribute letters for a path. A directory includes the letter D.
+--- `FileGetAttrib, OutputVar [, Filename]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileGetAttrib.htm)
+---@keyword FileGetAttrib
+---@syntax FileGetAttrib, OutputVar [, Filename]
+
+--- Read the target, arguments and other properties of a Windows shortcut into separate variables.
+--- `FileGetShortcut, LinkFile [, OutTarget, OutDir, OutArgs, OutDescription, OutIcon, OutIconNum, OutRunState]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileGetShortcut.htm)
+---@keyword FileGetShortcut
+---@syntax FileGetShortcut, LinkFile [, OutTarget, OutDir, OutArgs, OutDescription, OutIcon, OutIconNum, OutRunState]
+
+--- Read a file's size. The default unit is bytes.
+--- `FileGetSize, OutputVar [, Filename, Units]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileGetSize.htm)
+---@keyword FileGetSize
+---@syntax FileGetSize, OutputVar [, Filename, Units]
+
+--- Read a file timestamp in YYYYMMDDHH24MISS form. Select creation, modification or last access.
+--- `FileGetTime, OutputVar [, Filename, WhichTime]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileGetTime.htm)
+---@keyword FileGetTime
+---@syntax FileGetTime, OutputVar [, Filename, WhichTime]
+
+--- Read the version resource embedded in a file. Some executables have no version information.
+--- `FileGetVersion, OutputVar [, Filename]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileGetVersion.htm)
+---@keyword FileGetVersion
+---@syntax FileGetVersion, OutputVar [, Filename]
+
+--- Bundle a source file during compilation and extract it when the command runs. Use a literal source path.
+--- `FileInstall, Source, Dest [, Overwrite]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileInstall.htm)
+---@keyword FileInstall
+---@syntax FileInstall, Source, Dest [, Overwrite]
+
+--- Move or rename matching files. Check ErrorLevel for partial failure.
+--- `FileMove, SourcePattern, DestPattern [, Overwrite]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileMove.htm)
+---@keyword FileMove
+---@syntax FileMove, SourcePattern, DestPattern [, Overwrite]
+
+--- Move a directory tree. The selected mode determines how existing directories are handled.
+--- `FileMoveDir, Source, Dest [, OverwriteOrRename]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileMoveDir.htm)
+---@keyword FileMoveDir
+---@syntax FileMoveDir, Source, Dest [, OverwriteOrRename]
+
+--- Load an entire file into a variable. Use a reading loop for large files.
+--- `FileRead, OutputVar, Filename` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileRead.htm)
+---@keyword FileRead
+---@syntax FileRead, OutputVar, Filename
+
+--- Read one line by its one-based line number. A reading loop is faster for sequential access.
+--- `FileReadLine, OutputVar, Filename, LineNum` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileReadLine.htm)
+---@keyword FileReadLine
+---@syntax FileReadLine, OutputVar, Filename, LineNum
+
+--- Send a file or directory to the Recycle Bin if the volume supports it.
+--- `FileRecycle, FilePattern` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileRecycle.htm)
+---@keyword FileRecycle
+---@syntax FileRecycle, FilePattern
+
+--- Empty the Recycle Bin on the selected drive. Omitting the drive affects all drives.
+--- `FileRecycleEmpty[, DriveLetter]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileRecycleEmpty.htm)
+---@keyword FileRecycleEmpty
+---@syntax FileRecycleEmpty[, DriveLetter]
+
+--- Remove an empty directory. Recursive mode also deletes its contents.
+--- `FileRemoveDir, DirName [, Recurse]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileRemoveDir.htm)
+---@keyword FileRemoveDir
+---@syntax FileRemoveDir, DirName [, Recurse]
+
+--- Prompt for a filename. A cancelled dialog leaves the result blank.
+--- `FileSelectFile, OutputVar [, Options, RootDir\Filename, Title, Filter]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileSelectFile.htm)
+---@keyword FileSelectFile
+---@syntax FileSelectFile, OutputVar [, Options, RootDir\Filename, Title, Filter]
+
+--- Prompt for a directory and return its path. Check ErrorLevel for cancellation.
+--- `FileSelectFolder, OutputVar [, StartingFolder, Options, Prompt]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileSelectFolder.htm)
+---@keyword FileSelectFolder
+---@syntax FileSelectFolder, OutputVar [, StartingFolder, Options, Prompt]
+
+--- Set or clear file attribute letters. Prefix a flag with plus or minus to preserve other flags.
+--- `FileSetAttrib, Attributes [, FilePattern, OperateOnFolders, Recurse]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileSetAttrib.htm)
+---@keyword FileSetAttrib
+---@syntax FileSetAttrib, Attributes [, FilePattern, OperateOnFolders, Recurse]
+
+--- Set the selected timestamp. Omit the timestamp to use the current time.
+--- `FileSetTime[, YYYYMMDDHH24MISS, FilePattern, WhichTime, OperateOnFolders, Recurse]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileSetTime.htm)
+---@keyword FileSetTime
+---@syntax FileSetTime[, YYYYMMDDHH24MISS, FilePattern, WhichTime, OperateOnFolders, Recurse]
+
+--- Run cleanup when the preceding Try or Catch finishes, even when an exception propagates.
+--- `Finally Statement` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Finally.htm)
+---@keyword Finally
+---@syntax Finally Statement
+
+--- Enumerate an object. Each iteration binds the current key and optional value.
+--- `For Key [, Value] in Expression` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/For.htm)
+---@keyword For
+---@syntax For Key [, Value] in Expression
+
+--- Format a timestamp. Omit the input date to use local time.
+--- `FormatTime, OutputVar [, YYYYMMDDHH24MISS, Format]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FormatTime.htm)
+---@keyword FormatTime
+---@syntax FormatTime, OutputVar [, YYYYMMDDHH24MISS, Format]
+
+--- Read a key or button state. Use physical mode to distinguish hardware input when the hook is installed.
+--- `GetKeyState, OutputVar, KeyName [, Mode]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/GetKeyState.htm)
+---@keyword GetKeyState
+---@syntax GetKeyState, OutputVar, KeyName [, Mode]
+
+--- Call a labeled subroutine. Return resumes at the following command.
+--- `Gosub, Label` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Gosub.htm)
+---@keyword Gosub
+---@syntax Gosub, Label
+
+--- Jump to a label without saving a return address.
+--- `Goto, Label` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Goto.htm)
+---@keyword Goto
+---@syntax Goto, Label
+
+--- Activate the next window matching a rule added with GroupAdd.
+--- `GroupActivate, GroupName [, Mode]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/GroupActivate.htm)
+---@keyword GroupActivate
+---@syntax GroupActivate, GroupName [, Mode]
+
+--- Add a window-matching rule to a named group. Windows are evaluated when the group is used.
+--- `GroupAdd, GroupName [, WinTitle, WinText, Label, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/GroupAdd.htm)
+---@keyword GroupAdd
+---@syntax GroupAdd, GroupName [, WinTitle, WinText, Label, ExcludeTitle, ExcludeText]
+
+--- Close the active member of a window group and activate the next matching window.
+--- `GroupClose, GroupName [, Mode]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/GroupClose.htm)
+---@keyword GroupClose
+---@syntax GroupClose, GroupName [, Mode]
+
+--- Cycle through windows outside the specified group.
+--- `GroupDeactivate, GroupName [, Mode]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/GroupDeactivate.htm)
+---@keyword GroupDeactivate
+---@syntax GroupDeactivate, GroupName [, Mode]
+
+--- Create or modify a window. Add controls with `Gui, Add` before calling `Gui, Show`.
+--- `Gui, SubCommand [, Value1, Value2, Value3]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Gui.htm)
+---@keyword Gui
+---@syntax Gui, SubCommand [, Value1, Value2, Value3]
+
+--- Change an existing GUI control's contents, state or position.
+--- `GuiControl, SubCommand, ControlID [, Value]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/GuiControl.htm)
+---@keyword GuiControl
+---@syntax GuiControl, SubCommand, ControlID [, Value]
+
+--- Read a GUI control value or property without submitting the entire form.
+--- `GuiControlGet, OutputVar [, SubCommand, ControlID, Value]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/GuiControlGet.htm)
+---@keyword GuiControlGet
+---@syntax GuiControlGet, OutputVar [, SubCommand, ControlID, Value]
+
+--- Create or change a hotkey at runtime. Specify On or Off to toggle an existing binding.
+--- `Hotkey, KeyName [, Label, Options]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Hotkey.htm)
+---@keyword Hotkey
+---@syntax Hotkey, KeyName [, Label, Options]
+
+--- Run the following statement if the variable equals the comparison value.
+--- `IfEqual, Var [, Value] ; if Var = Value` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfEqual.htm)
+---@keyword IfEqual
+---@syntax IfEqual, Var [, Value] ; if Var = Value
+
+--- Test whether a file or directory matches a path or wildcard pattern.
+--- `IfExist, FilePattern` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfExist.htm)
+---@keyword IfExist
+---@syntax IfExist, FilePattern
+
+--- Run the following statement when the variable exceeds the comparison value.
+--- `IfGreater, Var [, Value] ; if Var > Value` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfEqual.htm)
+---@keyword IfGreater
+---@syntax IfGreater, Var [, Value] ; if Var > Value
+
+--- Test for a value at or above the threshold.
+--- `IfGreaterOrEqual, Var [, Value] ; if Var >= Value` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfEqual.htm)
+---@keyword IfGreaterOrEqual
+---@syntax IfGreaterOrEqual, Var [, Value] ; if Var >= Value
+
+--- Test whether a variable contains a substring. StringCaseSense controls comparison.
+--- `IfInString, Var, SearchString` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfInString.htm)
+---@keyword IfInString
+---@syntax IfInString, Var, SearchString
+
+--- Run the following statement for a value below the threshold.
+--- `IfLess, Var [, Value] ; if Var < Value` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfEqual.htm)
+---@keyword IfLess
+---@syntax IfLess, Var [, Value] ; if Var < Value
+
+--- Test for a value at or below the threshold.
+--- `IfLessOrEqual, Var [, Value] ; if Var <= Value` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfEqual.htm)
+---@keyword IfLessOrEqual
+---@syntax IfLessOrEqual, Var [, Value] ; if Var <= Value
+
+--- Test the button selected in the previous MsgBox. Check Timeout for timed dialogs.
+--- `IfMsgBox, ButtonName` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfMsgBox.htm)
+---@keyword IfMsgBox
+---@syntax IfMsgBox, ButtonName
+
+--- Run the following statement when the two values differ.
+--- `IfNotEqual, Var [, Value] ; if Var != Value` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfEqual.htm)
+---@keyword IfNotEqual
+---@syntax IfNotEqual, Var [, Value] ; if Var != Value
+
+--- Test for the absence of a file or directory matching the supplied pattern.
+--- `IfNotExist, FilePattern` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfExist.htm)
+---@keyword IfNotExist
+---@syntax IfNotExist, FilePattern
+
+--- Run the following statement if the variable lacks the specified substring.
+--- `IfNotInString, Var, SearchString` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfInString.htm)
+---@keyword IfNotInString
+---@syntax IfNotInString, Var, SearchString
+
+--- Check whether the active window matches the supplied criteria.
+--- `IfWinActive[, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfWinActive.htm)
+---@keyword IfWinActive
+---@syntax IfWinActive[, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Look for any matching window. A match updates the last found window.
+--- `IfWinExist[, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfWinExist.htm)
+---@keyword IfWinExist
+---@syntax IfWinExist[, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Run the following statement unless the active window matches.
+--- `IfWinNotActive[, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfWinActive.htm)
+---@keyword IfWinNotActive
+---@syntax IfWinNotActive[, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Run the following statement if no window matches.
+--- `IfWinNotExist[, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfWinExist.htm)
+---@keyword IfWinNotExist
+---@syntax IfWinNotExist[, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Search a visible rectangle for an image. ErrorLevel distinguishes a missing match from a search error.
+--- `ImageSearch, OutputVarX, OutputVarY, X1, Y1, X2, Y2, ImageFile` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ImageSearch.htm)
+---@keyword ImageSearch
+---@syntax ImageSearch, OutputVarX, OutputVarY, X1, Y1, X2, Y2, ImageFile
+
+--- Remove a key from an INI file. Omit the key to remove the section.
+--- `IniDelete, Filename, Section [, Key]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IniDelete.htm)
+---@keyword IniDelete
+---@syntax IniDelete, Filename, Section [, Key]
+
+--- Read a key from a section. Supply an explicit default for a missing key.
+--- `IniRead, OutputVar, Filename, Section, Key [, Default]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IniRead.htm)
+---@keyword IniRead
+---@syntax IniRead, OutputVar, Filename, Section, Key [, Default]
+
+--- Write a value to a named section and key. Missing sections can be created.
+--- `IniWrite, Value, Filename, Section, Key` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IniWrite.htm)
+---@keyword IniWrite
+---@syntax IniWrite, Value, Filename, Section, Key
+
+--- Collect keyboard input until a limit, match or end key is reached. ErrorLevel reports why capture ended.
+--- `Input[, OutputVar, Options, EndKeys, MatchList]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Input.htm)
+---@keyword Input
+---@syntax Input[, OutputVar, Options, EndKeys, MatchList]
+
+--- Prompt for text. Check ErrorLevel to distinguish OK, Cancel and timeout.
+--- `InputBox, OutputVar [, Title, Prompt, Hide, Width, Height, X, Y, Locale, Timeout, Default]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputBox.htm)
+---@keyword InputBox
+---@syntax InputBox, OutputVar [, Title, Prompt, Hide, Width, Height, X, Y, Locale, Timeout, Default]
+
+--- Display recent keyboard and mouse events. Install the appropriate hook to observe physical input.
+--- `KeyHistory` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/KeyHistory.htm)
+---@keyword KeyHistory
+---@syntax KeyHistory
+
+--- Wait for a key to be released or use D to wait for a press. Check ErrorLevel after timed waits.
+--- `KeyWait, KeyName [, Options]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/KeyWait.htm)
+---@keyword KeyWait
+---@syntax KeyWait, KeyName [, Options]
+
+--- Show registered hotkeys and the mechanism used to implement each one.
+--- `ListHotkeys` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListHotkeys.htm)
+---@keyword ListHotkeys
+---@syntax ListHotkeys
+
+--- Display recently executed script lines or control whether execution history is recorded.
+--- `ListLines[, OnOff]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListLines.htm)
+---@keyword ListLines
+---@syntax ListLines[, OnOff]
+
+--- Inspect current variables and their contents in the script window.
+--- `ListVars` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListVars.htm)
+---@keyword ListVars
+---@syntax ListVars
+
+--- Repeat a statement or block. A_Index starts at one on the first iteration.
+--- `Loop[, Count]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Loop.htm)
+---@keyword Loop
+---@syntax Loop[, Count]
+
+--- Create, modify or display a menu. Add items before using Show.
+--- `Menu, MenuName, SubCommand [, Value1, Value2, Value3, Value4]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Menu.htm)
+---@keyword Menu
+---@syntax Menu, MenuName, SubCommand [, Value1, Value2, Value3, Value4]
+
+--- Press or release a mouse button at the specified position. Omit coordinates to keep the current position.
+--- `MouseClick[, WhichButton, X, Y, ClickCount, Speed, DownOrUp, Relative]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/MouseClick.htm)
+---@keyword MouseClick
+---@syntax MouseClick[, WhichButton, X, Y, ClickCount, Speed, DownOrUp, Relative]
+
+--- Hold a mouse button while moving between two points and release it at the destination.
+--- `MouseClickDrag, WhichButton, X1, Y1, X2, Y2 [, Speed, Relative]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/MouseClickDrag.htm)
+---@keyword MouseClickDrag
+---@syntax MouseClickDrag, WhichButton, X1, Y1, X2, Y2 [, Speed, Relative]
+
+--- Read pointer coordinates and optionally the window and control beneath the pointer.
+--- `MouseGetPos[, OutputVarX, OutputVarY, OutputVarWin, OutputVarControl, Flag]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/MouseGetPos.htm)
+---@keyword MouseGetPos
+---@syntax MouseGetPos[, OutputVarX, OutputVarY, OutputVarWin, OutputVarControl, Flag]
+
+--- Move the pointer to a position. Use relative mode for offsets from its current location.
+--- `MouseMove, X, Y [, Speed, Relative]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/MouseMove.htm)
+---@keyword MouseMove
+---@syntax MouseMove, X, Y [, Speed, Relative]
+
+--- Display a message. With multiple buttons, follow this command with `IfMsgBox` to inspect the selection.
+--- `MsgBox[, Text]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/MsgBox.htm)
+---@keyword MsgBox
+---@syntax MsgBox[, Text]
+
+--- Register a handler to run before the script exits. Keep cleanup brief.
+--- `OnExit[, Label]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/OnExit.htm)
+---@keyword OnExit
+---@syntax OnExit[, Label]
+
+--- Send a diagnostic string to a listening debugger.
+--- `OutputDebug, Text` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/OutputDebug.htm)
+---@keyword OutputDebug
+---@syntax OutputDebug, Text
+
+--- Suspend execution of the current thread. Use Suspend to disable hotkeys.
+--- `Pause[, OnOffToggle, OperateOnUnderlyingThread]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Pause.htm)
+---@keyword Pause
+---@syntax Pause[, OnOffToggle, OperateOnUnderlyingThread]
+
+--- Read one visible pixel. The default color order is BGR unless RGB is specified.
+--- `PixelGetColor, OutputVar, X, Y [, Mode]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/PixelGetColor.htm)
+---@keyword PixelGetColor
+---@syntax PixelGetColor, OutputVar, X, Y [, Mode]
+
+--- Find a color in a rectangle. Set a variation to accept nearby colors.
+--- `PixelSearch, OutputVarX, OutputVarY, X1, Y1, X2, Y2, ColorID [, Variation, Mode]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/PixelSearch.htm)
+---@keyword PixelSearch
+---@syntax PixelSearch, OutputVarX, OutputVarY, X1, Y1, X2, Y2, ColorID [, Variation, Mode]
+
+--- Queue a Windows message without waiting for the receiving window to process it.
+--- `PostMessage, MsgNumber [, wParam, lParam, ControlID, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/PostMessage.htm)
+---@keyword PostMessage
+---@syntax PostMessage, MsgNumber [, wParam, lParam, ControlID, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Query or control a process by name or PID. The subcommand determines the meaning of ErrorLevel.
+--- `Process, SubCommand [, PIDOrName, Value]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Process.htm)
+---@keyword Process
+---@syntax Process, SubCommand [, PIDOrName, Value]
+
+--- Create or update a progress window. Pass Off to close it.
+--- `Progress, Off` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Progress.htm)
+---@keyword Progress
+---@syntax Progress, Off
+
+--- Generate a pseudorandom value between the chosen bounds. Floating-point bounds request a real result.
+--- `Random, OutputVar [, Min, Max]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Random.htm)
+---@keyword Random
+---@syntax Random, OutputVar [, Min, Max]
+
+--- Remove a registry value or key. Verify the target path and selected registry view first.
+--- `RegDelete, KeyName [, ValueName]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/RegDelete.htm)
+---@keyword RegDelete
+---@syntax RegDelete, KeyName [, ValueName]
+
+--- Read a registry value. Check ErrorLevel when an empty result is ambiguous.
+--- `RegRead, OutputVar, KeyName [, ValueName]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/RegRead.htm)
+---@keyword RegRead
+---@syntax RegRead, OutputVar, KeyName [, ValueName]
+
+--- Write a typed registry value to the selected key.
+--- `RegWrite, ValueType, KeyName [, ValueName, Value]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/RegWrite.htm)
+---@keyword RegWrite
+---@syntax RegWrite, ValueType, KeyName [, ValueName, Value]
+
+--- Restart this script from disk. Unsaved in-memory state is lost.
+--- `Reload` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Reload.htm)
+---@keyword Reload
+---@syntax Reload
+
+--- Finish a subroutine or function. Supply an expression to return a function result.
+--- `Return[, Expression]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Return.htm)
+---@keyword Return
+---@syntax Return[, Expression]
+
+--- Launch a program or document. Use `RunWait` to wait for the process to exit.
+--- `Run, Target [, WorkingDir, Options, OutputVarPID]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Run.htm)
+---@keyword Run
+---@syntax Run, Target [, WorkingDir, Options, OutputVarPID]
+
+--- Set the account used for subsequent Run and RunWait commands. Omit arguments to restore the default.
+--- `RunAs[, User, Password, Domain]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/RunAs.htm)
+---@keyword RunAs
+---@syntax RunAs[, User, Password, Domain]
+
+--- Start a program and wait for it to exit. ErrorLevel receives its exit code.
+--- `RunWait, Target [, WorkingDir, Options, OutputVarPID]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Run.htm)
+---@keyword RunWait
+---@syntax RunWait, Target [, WorkingDir, Options, OutputVarPID]
+
+--- Send keystrokes to the active window. Use braces for special keys as in `Send, {Enter}`.
+--- `Send Keys` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Send.htm)
+---@keyword Send
+---@syntax Send Keys
+
+--- Send simulated input using the event method. SetKeyDelay controls timing.
+--- `SendEvent Keys` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Send.htm)
+---@keyword SendEvent
+---@syntax SendEvent Keys
+
+--- Send a sequence using the input method. Key delays do not apply in this mode.
+--- `SendInput Keys` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Send.htm)
+---@keyword SendInput
+---@syntax SendInput Keys
+
+--- Set the level of artificial input used when triggering hook hotkeys.
+--- `SendLevel, Level` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SendLevel.htm)
+---@keyword SendLevel
+---@syntax SendLevel, Level
+
+--- Send a Windows message and wait for its result. Provide a timeout for unresponsive targets.
+--- `SendMessage, MsgNumber [, wParam, lParam, ControlID, WinTitle, WinText, ExcludeTitle, ExcludeText, Timeout]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/PostMessage.htm)
+---@keyword SendMessage
+---@syntax SendMessage, MsgNumber [, wParam, lParam, ControlID, WinTitle, WinText, ExcludeTitle, ExcludeText, Timeout]
+
+--- Choose the input method used by subsequent Send and mouse commands.
+--- `SendMode, Mode` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SendMode.htm)
+---@keyword SendMode
+---@syntax SendMode, Mode
+
+--- Simulate input with the playback method. Some applications or OS versions restrict it.
+--- `SendPlay Keys` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Send.htm)
+---@keyword SendPlay
+---@syntax SendPlay Keys
+
+--- Send literal characters without treating modifier symbols or braces as key commands.
+--- `SendRaw Keys` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Send.htm)
+---@keyword SendRaw
+---@syntax SendRaw Keys
+
+--- Choose how often the script yields execution time. A value of -1 removes the scheduled delays.
+--- `SetBatchLines, Milliseconds` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetBatchLines.htm)
+---@keyword SetBatchLines
+---@syntax SetBatchLines, Milliseconds
+
+--- Set Caps Lock or force its state until the script changes it again.
+--- `SetCapsLockState[, State]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetNumScrollCapsLockState.htm)
+---@keyword SetCapsLockState
+---@syntax SetCapsLockState[, State]
+
+--- Set the delay after control commands in milliseconds. Zero yields to other processes.
+--- `SetControlDelay, Delay` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetControlDelay.htm)
+---@keyword SetControlDelay
+---@syntax SetControlDelay, Delay
+
+--- Choose the default pointer movement speed. Speed zero moves immediately.
+--- `SetDefaultMouseSpeed, Speed` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetDefaultMouseSpeed.htm)
+---@keyword SetDefaultMouseSpeed
+---@syntax SetDefaultMouseSpeed, Speed
+
+--- Assign a legacy literal value to a script variable. Use EnvSet for process environment variables.
+--- `SetEnv, Var, Value` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetEnv.htm)
+---@keyword SetEnv
+---@syntax SetEnv, Var, Value
+
+--- Choose the numeric text format used when numbers are converted to strings.
+--- `SetFormat, NumberType, Format` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetFormat.htm)
+---@keyword SetFormat
+---@syntax SetFormat, NumberType, Format
+
+--- Adjust the interval and press duration for simulated keystrokes. SendInput ignores these settings.
+--- `SetKeyDelay[, Delay, PressDuration, Play]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetKeyDelay.htm)
+---@keyword SetKeyDelay
+---@syntax SetKeyDelay[, Delay, PressDuration, Play]
+
+--- Set the delay after simulated mouse events. Use the Play parameter for playback mode.
+--- `SetMouseDelay, Delay [, Play]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetMouseDelay.htm)
+---@keyword SetMouseDelay
+---@syntax SetMouseDelay, Delay [, Play]
+
+--- Set Num Lock. AlwaysOn and AlwaysOff enforce the selected state.
+--- `SetNumLockState[, State]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetNumScrollCapsLockState.htm)
+---@keyword SetNumLockState
+---@syntax SetNumLockState[, State]
+
+--- Choose the 32-bit or 64-bit registry view used by subsequent registry operations.
+--- `SetRegView, RegView` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetRegView.htm)
+---@keyword SetRegView
+---@syntax SetRegView, RegView
+
+--- Set Scroll Lock or force a fixed state.
+--- `SetScrollLockState[, State]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetNumScrollCapsLockState.htm)
+---@keyword SetScrollLockState
+---@syntax SetScrollLockState[, State]
+
+--- Choose whether Send restores the prior Caps Lock state after sending keys.
+--- `SetStoreCapsLockMode, OnOff` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetStoreCapsLockMode.htm)
+---@keyword SetStoreCapsLockMode
+---@syntax SetStoreCapsLockMode, OnOff
+
+--- Run a label or callable periodically. A negative period schedules one call after the absolute delay.
+--- `SetTimer[, Label, PeriodOnOffDelete, Priority]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetTimer.htm)
+---@keyword SetTimer
+---@syntax SetTimer[, Label, PeriodOnOffDelete, Priority]
+
+--- Select prefix, substring, exact or regular-expression matching for window titles.
+--- `SetTitleMatchMode, MatchMode` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetTitleMatchMode.htm)
+---@keyword SetTitleMatchMode
+---@syntax SetTitleMatchMode, MatchMode
+
+--- Set the delay after window-changing commands to give applications time to respond.
+--- `SetWinDelay, Delay` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetWinDelay.htm)
+---@keyword SetWinDelay
+---@syntax SetWinDelay, Delay
+
+--- Select the base directory for relative paths. Check ErrorLevel if the path may be unavailable.
+--- `SetWorkingDir, DirName` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SetWorkingDir.htm)
+---@keyword SetWorkingDir
+---@syntax SetWorkingDir, DirName
+
+--- Request a system power or session action. Verify the flag combination before invoking it.
+--- `Shutdown, Flags` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Shutdown.htm)
+---@keyword Shutdown
+---@syntax Shutdown, Flags
+
+--- Pause the current thread for a delay in milliseconds. Timer granularity can extend the wait.
+--- `Sleep, Delay` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Sleep.htm)
+---@keyword Sleep
+---@syntax Sleep, Delay
+
+--- Sort a variable containing delimited items in place. Use N for numeric order.
+--- `Sort, VarName [, Options]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Sort.htm)
+---@keyword Sort
+---@syntax Sort, VarName [, Options]
+
+--- Play a tone. Specify frequency in hertz and duration in milliseconds.
+--- `SoundBeep[, Frequency, Duration]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SoundBeep.htm)
+---@keyword SoundBeep
+---@syntax SoundBeep[, Frequency, Duration]
+
+--- Query an audio component setting into a variable. ErrorLevel describes unavailable controls.
+--- `SoundGet, OutputVar [, ComponentType, ControlType, DeviceNumber]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SoundGet.htm)
+---@keyword SoundGet
+---@syntax SoundGet, OutputVar [, ComponentType, ControlType, DeviceNumber]
+
+--- Read the legacy wave output level as a percentage.
+--- `SoundGetWaveVolume, OutputVar [, DeviceNumber]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SoundGetWaveVolume.htm)
+---@keyword SoundGetWaveVolume
+---@syntax SoundGetWaveVolume, OutputVar [, DeviceNumber]
+
+--- Play an audio file. Specify Wait to block until playback ends.
+--- `SoundPlay, Filename [, Wait]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SoundPlay.htm)
+---@keyword SoundPlay
+---@syntax SoundPlay, Filename [, Wait]
+
+--- Change an audio setting. Prefix a volume value with plus or minus for a relative change.
+--- `SoundSet, NewSetting [, ComponentType, ControlType, DeviceNumber]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SoundSet.htm)
+---@keyword SoundSet
+---@syntax SoundSet, NewSetting [, ComponentType, ControlType, DeviceNumber]
+
+--- Change the legacy wave output level using a percentage.
+--- `SoundSetWaveVolume, Percent [, DeviceNumber]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SoundSetWaveVolume.htm)
+---@keyword SoundSetWaveVolume
+---@syntax SoundSetWaveVolume, Percent [, DeviceNumber]
+
+--- Show an image in a temporary window. Pass Off to dismiss it.
+--- `SplashImage, Off` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Progress.htm)
+---@keyword SplashImage
+---@syntax SplashImage, Off
+
+--- Close the text window created with SplashTextOn.
+--- `SplashTextOff` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SplashTextOn.htm)
+---@keyword SplashTextOff
+---@syntax SplashTextOff
+
+--- Show a temporary text window until SplashTextOff closes it.
+--- `SplashTextOn[, Width, Height, Title, Text]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SplashTextOn.htm)
+---@keyword SplashTextOn
+---@syntax SplashTextOn[, Width, Height, Title, Text]
+
+--- Split a path into file, directory, extension, stem and drive. The file need not exist.
+--- `SplitPath, InputVar [, OutFileName, OutDir, OutExtension, OutNameNoExt, OutDrive]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SplitPath.htm)
+---@keyword SplitPath
+---@syntax SplitPath, InputVar [, OutFileName, OutDir, OutExtension, OutNameNoExt, OutDrive]
+
+--- Read a numbered part of a standard Windows status bar. Parts start at one.
+--- `StatusBarGetText, OutputVar [, Part#, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StatusBarGetText.htm)
+---@keyword StatusBarGetText
+---@syntax StatusBarGetText, OutputVar [, Part#, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Wait for matching status text. Check ErrorLevel if a timeout is specified.
+--- `StatusBarWait[, BarText, Timeout, Part#, WinTitle, WinText, Interval, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StatusBarWait.htm)
+---@keyword StatusBarWait
+---@syntax StatusBarWait[, BarText, Timeout, Part#, WinTitle, WinText, Interval, ExcludeTitle, ExcludeText]
+
+--- Set case sensitivity for subsequent legacy string searches and comparisons.
+--- `StringCaseSense, OnOffLocale` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StringCaseSense.htm)
+---@keyword StringCaseSense
+---@syntax StringCaseSense, OnOffLocale
+
+--- Find the zero-based offset of a substring. The output is -1 when no match exists.
+--- `StringGetPos, OutputVar, InputVar, SearchText [, Occurrence, Offset]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StringGetPos.htm)
+---@keyword StringGetPos
+---@syntax StringGetPos, OutputVar, InputVar, SearchText [, Occurrence, Offset]
+
+--- Copy a prefix with the requested character count.
+--- `StringLeft, OutputVar, InputVar, Count` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StringLeft.htm)
+---@keyword StringLeft
+---@syntax StringLeft, OutputVar, InputVar, Count
+
+--- Store the number of characters in a variable. An empty string has length zero.
+--- `StringLen, OutputVar, InputVar` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StringLen.htm)
+---@keyword StringLen
+---@syntax StringLen, OutputVar, InputVar
+
+--- Convert text to lowercase. Use T for title case.
+--- `StringLower, OutputVar, InputVar [, T]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StringLower.htm)
+---@keyword StringLower
+---@syntax StringLower, OutputVar, InputVar [, T]
+
+--- Copy characters starting at a one-based position.
+--- `StringMid, OutputVar, InputVar, StartChar [, Count, L]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StringMid.htm)
+---@keyword StringMid
+---@syntax StringMid, OutputVar, InputVar, StartChar [, Count, L]
+
+--- Replace matching text. Specify All to replace every occurrence.
+--- `StringReplace, OutputVar, InputVar, SearchText [, ReplaceText, ReplaceAll]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StringReplace.htm)
+---@keyword StringReplace
+---@syntax StringReplace, OutputVar, InputVar, SearchText [, ReplaceText, ReplaceAll]
+
+--- Copy a suffix of the specified length.
+--- `StringRight, OutputVar, InputVar, Count` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StringLeft.htm)
+---@keyword StringRight
+---@syntax StringRight, OutputVar, InputVar, Count
+
+--- Split input into numbered variables. The variable with suffix zero holds the count.
+--- `StringSplit, OutputArray, InputVar [, DelimiterChars, OmitChars]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StringSplit.htm)
+---@keyword StringSplit
+---@syntax StringSplit, OutputArray, InputVar [, DelimiterChars, OmitChars]
+
+--- Remove the specified number of characters from the start of a string.
+--- `StringTrimLeft, OutputVar, InputVar, Count` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StringTrimLeft.htm)
+---@keyword StringTrimLeft
+---@syntax StringTrimLeft, OutputVar, InputVar, Count
+
+--- Remove the specified number of characters from the end of a string.
+--- `StringTrimRight, OutputVar, InputVar, Count` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StringTrimLeft.htm)
+---@keyword StringTrimRight
+---@syntax StringTrimRight, OutputVar, InputVar, Count
+
+--- Convert text to uppercase. Use T for title case.
+--- `StringUpper, OutputVar, InputVar [, T]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StringLower.htm)
+---@keyword StringUpper
+---@syntax StringUpper, OutputVar, InputVar [, T]
+
+--- Disable or re-enable hotkeys and hotstrings. Timers can continue running.
+--- `Suspend[, OnOffTogglePermit]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Suspend.htm)
+---@keyword Suspend
+---@syntax Suspend[, OnOffTogglePermit]
+
+--- Choose a Case branch from an expression. Use Default when no case matches.
+--- `Switch [SwitchValue]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Switch.htm)
+---@keyword Switch
+---@syntax Switch [SwitchValue]
+
+--- Read system metrics or monitor details. MonitorWorkArea excludes reserved desktop areas.
+--- `SysGet, OutputVar, SubCommand [, Value]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/SysGet.htm)
+---@keyword SysGet
+---@syntax SysGet, OutputVar, SubCommand [, Value]
+
+--- Adjust priority or interruption behavior for script threads.
+--- `Thread, SubCommand [, Value1, Value2]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Thread.htm)
+---@keyword Thread
+---@syntax Thread, SubCommand [, Value1, Value2]
+
+--- Raise a value for the nearest enclosing Catch block.
+--- `Throw[, Expression]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Throw.htm)
+---@keyword Throw
+---@syntax Throw[, Expression]
+
+--- Show text at a position. Omit the text to remove the tooltip.
+--- `ToolTip[, Text, X, Y, WhichToolTip]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ToolTip.htm)
+---@keyword ToolTip
+---@syntax ToolTip[, Text, X, Y, WhichToolTip]
+
+--- Apply the selected legacy mathematical or text transformation to the inputs.
+--- `Transform, OutputVar, SubCommand, Value1 [, Value2]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Transform.htm)
+---@keyword Transform
+---@syntax Transform, OutputVar, SubCommand, Value1 [, Value2]
+
+--- Request a notification in the system tray. Visibility depends on Windows notification settings.
+--- `TrayTip[, Title, Text, Timeout, Options]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/TrayTip.htm)
+---@keyword TrayTip
+---@syntax TrayTip[, Title, Text, Timeout, Options]
+
+--- Run a block with exception handling. Follow it with Catch or Finally.
+--- `Try Statement` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Try.htm)
+---@keyword Try
+---@syntax Try Statement
+
+--- Stop the preceding loop when the expression becomes true at the end of an iteration.
+--- `} Until Expression` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Until.htm)
+---@keyword Until
+---@syntax } Until Expression
+
+--- Download a URL to a local file. Check ErrorLevel and validate the response before using it.
+--- `UrlDownloadToFile, URL, Filename` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/URLDownloadToFile.htm)
+---@keyword UrlDownloadToFile
+---@syntax UrlDownloadToFile, URL, Filename
+
+--- Repeat a block while the expression is true. The condition is checked before each iteration.
+--- `While Expression` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/While.htm)
+---@keyword While
+---@syntax While Expression
+
+--- Activate a matching window. Use `WinWaitActive` when the next command depends on keyboard focus.
+--- `WinActivate[, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinActivate.htm)
+---@keyword WinActivate
+---@syntax WinActivate[, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Activate the lowest matching window in the stacking order.
+--- `WinActivateBottom[, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinActivateBottom.htm)
+---@keyword WinActivateBottom
+---@syntax WinActivateBottom[, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Request that a window close normally. Use WinWaitClose to wait for completion.
+--- `WinClose[, WinTitle, WinText, SecondsToWait, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinClose.htm)
+---@keyword WinClose
+---@syntax WinClose[, WinTitle, WinText, SecondsToWait, ExcludeTitle, ExcludeText]
+
+--- Read a window property such as ID, PID or ProcessName into a variable.
+--- `WinGet, OutputVar [, SubCommand, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinGet.htm)
+---@keyword WinGet
+---@syntax WinGet, OutputVar [, SubCommand, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Read the active window's title, dimensions and screen coordinates in one call.
+--- `WinGetActiveStats, OutTitle, OutWidth, OutHeight, OutX, OutY` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinGetActiveStats.htm)
+---@keyword WinGetActiveStats
+---@syntax WinGetActiveStats, OutTitle, OutWidth, OutHeight, OutX, OutY
+
+--- Read the active window title into the output variable.
+--- `WinGetActiveTitle, OutputVar` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinGetActiveTitle.htm)
+---@keyword WinGetActiveTitle
+---@syntax WinGetActiveTitle, OutputVar
+
+--- Read a window's class name for use with the ahk_class selector.
+--- `WinGetClass, OutputVar [, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinGetClass.htm)
+---@keyword WinGetClass
+---@syntax WinGetClass, OutputVar [, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Read a window's position and dimensions in pixels.
+--- `WinGetPos[, OutX, OutY, OutWidth, OutHeight, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinGetPos.htm)
+---@keyword WinGetPos
+---@syntax WinGetPos[, OutX, OutY, OutWidth, OutHeight, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Collect text from the controls of a matching window.
+--- `WinGetText, OutputVar [, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinGetText.htm)
+---@keyword WinGetText
+---@syntax WinGetText, OutputVar [, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Read the title of a matching window. A title may legitimately be blank.
+--- `WinGetTitle, OutputVar [, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinGetTitle.htm)
+---@keyword WinGetTitle
+---@syntax WinGetTitle, OutputVar [, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Hide a window without closing it. Use WinShow to make it visible again.
+--- `WinHide[, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinHide.htm)
+---@keyword WinHide
+---@syntax WinHide[, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Force a window to close when it cannot respond to WinClose. Unsaved changes may be lost.
+--- `WinKill[, WinTitle, WinText, SecondsToWait, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinKill.htm)
+---@keyword WinKill
+---@syntax WinKill[, WinTitle, WinText, SecondsToWait, ExcludeTitle, ExcludeText]
+
+--- Expand a matching window to its maximized state.
+--- `WinMaximize[, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinMaximize.htm)
+---@keyword WinMaximize
+---@syntax WinMaximize[, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Select a standard window menu item by its path through the menu hierarchy.
+--- `WinMenuSelectItem[, WinTitle, WinText, Menu, SubMenu1, SubMenu2, SubMenu3, SubMenu4, SubMenu5, SubMenu6, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinMenuSelectItem.htm)
+---@keyword WinMenuSelectItem
+---@syntax WinMenuSelectItem[, WinTitle, WinText, Menu, SubMenu1, SubMenu2, SubMenu3, SubMenu4, SubMenu5, SubMenu6, ExcludeTitle, ExcludeText]
+
+--- Minimize a matching window. WinRestore returns it to normal size.
+--- `WinMinimize[, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinMinimize.htm)
+---@keyword WinMinimize
+---@syntax WinMinimize[, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Minimize eligible desktop windows. WinMinimizeAllUndo reverses the action.
+--- `WinMinimizeAll` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinMinimizeAll.htm)
+---@keyword WinMinimizeAll
+---@syntax WinMinimizeAll
+
+--- Restore windows minimized by the previous WinMinimizeAll.
+--- `WinMinimizeAllUndo` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinMinimizeAll.htm)
+---@keyword WinMinimizeAllUndo
+---@syntax WinMinimizeAllUndo
+
+--- Change a window's position or size. Omitted size arguments preserve its dimensions.
+--- `WinMove[, X, Y]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinMove.htm)
+---@keyword WinMove
+---@syntax WinMove[, X, Y]
+
+--- Return a minimized or maximized window to normal size.
+--- `WinRestore[, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinRestore.htm)
+---@keyword WinRestore
+---@syntax WinRestore[, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Change a window property. Use AlwaysOnTop to change stacking behavior.
+--- `WinSet, SubCommand, Value [, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinSet.htm)
+---@keyword WinSet
+---@syntax WinSet, SubCommand, Value [, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Change a matching window's title. Later title searches must account for the new name.
+--- `WinSetTitle, NewTitle` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinSetTitle.htm)
+---@keyword WinSetTitle
+---@syntax WinSetTitle, NewTitle
+
+--- Make a previously hidden window visible again.
+--- `WinShow[, WinTitle, WinText, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinShow.htm)
+---@keyword WinShow
+---@syntax WinShow[, WinTitle, WinText, ExcludeTitle, ExcludeText]
+
+--- Wait for a matching window to exist. ErrorLevel is one on timeout.
+--- `WinWait[, WinTitle, WinText, Timeout, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinWait.htm)
+---@keyword WinWait
+---@syntax WinWait[, WinTitle, WinText, Timeout, ExcludeTitle, ExcludeText]
+
+--- Wait for a matching window to become active before sending input.
+--- `WinWaitActive[, WinTitle, WinText, Timeout, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinWaitActive.htm)
+---@keyword WinWaitActive
+---@syntax WinWaitActive[, WinTitle, WinText, Timeout, ExcludeTitle, ExcludeText]
+
+--- Wait until no matching window remains. A timeout sets ErrorLevel.
+--- `WinWaitClose[, WinTitle, WinText, Timeout, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinWaitClose.htm)
+---@keyword WinWaitClose
+---@syntax WinWaitClose[, WinTitle, WinText, Timeout, ExcludeTitle, ExcludeText]
+
+--- Wait until the active window no longer matches the given criteria.
+--- `WinWaitNotActive[, WinTitle, WinText, Timeout, ExcludeTitle, ExcludeText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinWaitActive.htm)
+---@keyword WinWaitNotActive
+---@syntax WinWaitNotActive[, WinTitle, WinText, Timeout, ExcludeTitle, ExcludeText]
+
+--- Evaluate a condition and execute the following statement or block only if it succeeds.
+--- `if Var between LowerBound and UpperBound` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfBetween.htm)
+---@keyword if
+---@syntax if Var between LowerBound and UpperBound

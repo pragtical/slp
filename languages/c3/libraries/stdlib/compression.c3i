@@ -1,0 +1,4 @@
+<*
+  Use `import std::compression;` for compression support. Access its declarations through the module namespace.
+*>
+module std::compression;

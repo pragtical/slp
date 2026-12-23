@@ -1,0 +1,24 @@
+--- If any of the specified substrings is found in the “User-Agent” request header field, the browser will be considered ancient. The special string “netscape4” corresponds to the regular expression “^Mozilla/[1-4]”.
+--- Valid contexts: `http, server, location`.
+---@directive ancient_browser
+---@syntax ancient_browser string ...;
+
+--- Sets a value for the $ancient_browser variables.
+--- Valid contexts: `http, server, location`.
+---@directive ancient_browser_value
+---@syntax ancient_browser_value string;
+
+--- Specifies a version starting from which a browser is considered modern. A browser can be any one of the following: msie, gecko (browsers based on Mozilla), opera, safari, or konqueror.
+--- Valid contexts: `http, server, location`.
+---@directive modern_browser
+---@syntax modern_browser browser version;modern_browser unlisted;
+
+--- Sets a value for the $modern_browser variables.
+--- Valid contexts: `http, server, location`.
+---@directive modern_browser_value
+---@syntax modern_browser_value string;
+
+--- If any of the specified substrings is found in the “User-Agent” request header field, the browser will be considered ancient. The special string “netscape4” corresponds to the regular expression “^Mozilla/[1-4]”.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_browser_module
+---@syntax ancient_browser string ...;

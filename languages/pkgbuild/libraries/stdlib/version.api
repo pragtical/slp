@@ -1,0 +1,3 @@
+--- Derive the version from the prepared source tree. Print only the version string to standard output. This runs after `prepare()` and before `build()`.
+---@function pkgver()
+---@return string

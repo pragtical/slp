@@ -1,0 +1,14 @@
+--- Creates a new $variable whose value is looked up by the key in the key-value database. Matching rules are defined by the type parameter of the keyval_zone directive. The database is stored in a shared memory zone specified by the zone parameter.
+--- Valid contexts: `http`.
+---@directive keyval
+---@syntax keyval key $variable zone=name;
+
+--- Sets the name and size of the shared memory zone that keeps the key-value database. Key-value pairs are managed by the API.
+--- Valid contexts: `http`.
+---@directive keyval_zone
+---@syntax keyval_zone zone=name:size [state=file] [timeout=time] [type=string|ip|prefix] [sync];
+
+--- Creates a new $variable whose value is looked up by the key in the key-value database. Matching rules are defined by the type parameter of the keyval_zone directive. The database is stored in a shared memory zone specified by the zone parameter.
+--- Valid contexts: `http`.
+---@directive ngx_http_keyval_module
+---@syntax keyval key $variable zone=name;

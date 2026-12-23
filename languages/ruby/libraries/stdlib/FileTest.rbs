@@ -1,0 +1,156 @@
+# FileTest implements file test operations similar to those used in File::Stat. It exists as a standalone module, and its methods are also insinuated into the File class. (Note that this is not done by inclusion: the interpreter cheats).
+class FileTest
+
+  # Returns `true` if `filepath` points to a block device, `false` otherwise:
+  def blockdev?: (path | io file_name) -> bool
+
+  # Returns `true` if `filepath` points to a block device, `false` otherwise:
+  def self.blockdev?: (path | io file_name) -> bool
+
+  # Returns `true` if `filepath` points to a character device, `false` otherwise.
+  def chardev?: (path | io file_name) -> bool
+
+  # Returns `true` if `filepath` points to a character device, `false` otherwise.
+  def self.chardev?: (path | io file_name) -> bool
+
+  # With string `object` given, returns `true` if `path` is a string path leading to a directory, or to a symbolic link to a directory; `false` otherwise:
+  def directory?: (path | io file_name) -> bool
+
+  # With string `object` given, returns `true` if `path` is a string path leading to a directory, or to a symbolic link to a directory; `false` otherwise:
+  def self.directory?: (path | io file_name) -> bool
+
+  # Alias for `zero?`. Returns `true` if the named file exists and has a zero size.
+  def self.empty?: (::path | ::io file_name) -> bool
+
+  # Returns `true` if the named file is executable by the effective user and group id of this process. See eaccess(3).
+  def executable?: (path file_name) -> bool
+
+  # Returns `true` if the named file is executable by the effective user and group id of this process. See eaccess(3).
+  def self.executable?: (path file_name) -> bool
+
+  # Returns `true` if the named file is executable by the real user and group id of this process. See access(3).
+  def executable_real?: (path file_name) -> bool
+
+  # Returns `true` if the named file is executable by the real user and group id of this process. See access(3).
+  def self.executable_real?: (path file_name) -> bool
+
+  # Return `true` if the named file exists.
+  def exist?: (path | io file_name) -> bool
+
+  # Return `true` if the named file exists.
+  def self.exist?: (path | io file_name) -> bool
+
+  # Returns `true` if the named `file` exists and is a regular file.
+  def file?: (path | io file) -> bool
+
+  # Returns `true` if the named `file` exists and is a regular file.
+  def self.file?: (path | io file) -> bool
+
+  # Returns `true` if the named file exists and the effective group id of the calling process is the owner of the file. Returns `false` on Windows.
+  def grpowned?: (path | io file_name) -> bool
+
+  # Returns `true` if the named file exists and the effective group id of the calling process is the owner of the file. Returns `false` on Windows.
+  def self.grpowned?: (path | io file_name) -> bool
+
+  # Returns `true` if the named files are identical.
+  def identical?: (path | io file_1, path | io file_2) -> bool
+
+  # Returns `true` if the named files are identical.
+  def self.identical?: (path | io file_1, path | io file_2) -> bool
+
+  # Returns `true` if the named file exists and the effective used id of the calling process is the owner of the file.
+  def owned?: (path | io file_name) -> bool
+
+  # Returns `true` if the named file exists and the effective used id of the calling process is the owner of the file.
+  def self.owned?: (path | io file_name) -> bool
+
+  # Returns `true` if `filepath` points to a pipe, `false` otherwise:
+  def pipe?: (path | io file_name) -> bool
+
+  # Returns `true` if `filepath` points to a pipe, `false` otherwise:
+  def self.pipe?: (path | io file_name) -> bool
+
+  # Returns `true` if the named file is readable by the effective user and group id of this process. See eaccess(3).
+  def readable?: (path file_name) -> bool
+
+  # Returns `true` if the named file is readable by the effective user and group id of this process. See eaccess(3).
+  def self.readable?: (path file_name) -> bool
+
+  # Returns `true` if the named file is readable by the real user and group id of this process. See access(3).
+  def readable_real?: (path file_name) -> bool
+
+  # Returns `true` if the named file is readable by the real user and group id of this process. See access(3).
+  def self.readable_real?: (path file_name) -> bool
+
+  # Returns `true` if the named file has the setgid bit set.
+  def setgid?: (path | io file_name) -> bool
+
+  # Returns `true` if the named file has the setgid bit set.
+  def self.setgid?: (path | io file_name) -> bool
+
+  # Returns `true` if the named file has the setuid bit set.
+  def setuid?: (path | io file_name) -> bool
+
+  # Returns `true` if the named file has the setuid bit set.
+  def self.setuid?: (path | io file_name) -> bool
+
+  # Returns the size of `file_name`.
+  def size: (path | io file_name) -> Integer
+
+  # Returns the size of `file_name`.
+  def self.size: (path | io file_name) -> Integer
+
+  # Returns `nil` if `file_name` doesn't exist or has zero size, the size of the file otherwise.
+  def size?: (path | io file_name) -> Integer?
+
+  # Returns `nil` if `file_name` doesn't exist or has zero size, the size of the file otherwise.
+  def self.size?: (path | io file_name) -> Integer?
+
+  # Returns `true` if `filepath` points to a socket, `false` otherwise:
+  def socket?: (path | io file_name) -> bool
+
+  # Returns `true` if `filepath` points to a socket, `false` otherwise:
+  def self.socket?: (path | io file_name) -> bool
+
+  # Returns `true` if the named file has the sticky bit set.
+  def sticky?: (path | io file_name) -> bool
+
+  # Returns `true` if the named file has the sticky bit set.
+  def self.sticky?: (path | io file_name) -> bool
+
+  # Returns `true` if `filepath` points to a symbolic link, `false` otherwise:
+  def symlink?: (path file_name) -> bool
+
+  # Returns `true` if `filepath` points to a symbolic link, `false` otherwise:
+  def self.symlink?: (path file_name) -> bool
+
+  # If *file_name* is readable by others, returns an integer representing the file permission bits of *file_name*. Returns `nil` otherwise. The meaning of the bits is platform dependent; on Unix systems, see `stat(2)`.
+  def world_readable?: (path | io file_name) -> Integer?
+
+  # If *file_name* is readable by others, returns an integer representing the file permission bits of *file_name*. Returns `nil` otherwise. The meaning of the bits is platform dependent; on Unix systems, see `stat(2)`.
+  def self.world_readable?: (path | io file_name) -> Integer?
+
+  # If *file_name* is writable by others, returns an integer representing the file permission bits of *file_name*. Returns `nil` otherwise. The meaning of the bits is platform dependent; on Unix systems, see `stat(2)`.
+  def world_writable?: (path | io file_name) -> Integer?
+
+  # If *file_name* is writable by others, returns an integer representing the file permission bits of *file_name*. Returns `nil` otherwise. The meaning of the bits is platform dependent; on Unix systems, see `stat(2)`.
+  def self.world_writable?: (path | io file_name) -> Integer?
+
+  # Returns `true` if the named file is writable by the effective user and group id of this process. See eaccess(3).
+  def writable?: (path file_name) -> bool
+
+  # Returns `true` if the named file is writable by the effective user and group id of this process. See eaccess(3).
+  def self.writable?: (path file_name) -> bool
+
+  # Returns `true` if the named file is writable by the real user and group id of this process. See access(3).
+  def writable_real?: (path file_name) -> bool
+
+  # Returns `true` if the named file is writable by the real user and group id of this process. See access(3).
+  def self.writable_real?: (path file_name) -> bool
+
+  # Returns `true` if the named file exists and has a zero size.
+  def zero?: (path | io file_name) -> bool
+
+  # Returns `true` if the named file exists and has a zero size.
+  def self.zero?: (path | io file_name) -> bool
+end

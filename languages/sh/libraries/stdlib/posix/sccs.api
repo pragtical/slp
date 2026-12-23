@@ -1,0 +1,65 @@
+--- Dispatch a Source Code Control System operation on XSI systems. Use `sccs get file` to retrieve a revision.
+---@function sccs
+---@syntax sccs [options] command [arg...]
+---@provider POSIX.1-2024
+---@return status
+
+--- Create or maintain SCCS history files. Use `-n` only when creating a new history.
+---@function admin
+---@syntax admin [options] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -n Create a new SCCS file.
+
+--- Retrieve a version from SCCS history. Output is normally read-only.
+---@function get
+---@syntax get [-e] [-r revision] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -e Check out a version for editing.
+---@option -r Select an SCCS identification number.
+
+--- Record edits as a new SCCS revision after an editable checkout. Supply a change comment when prompted.
+---@function delta
+---@syntax delta [options] file...
+---@provider POSIX.1-2024
+---@return status
+
+--- Print selected SCCS revision metadata. Use the data specification to control reported fields.
+---@function prs
+---@syntax prs [options] file...
+---@provider POSIX.1-2024
+---@return status
+
+--- Show outstanding SCCS edit reservations before committing or abandoning an edit.
+---@function sact
+---@syntax sact file...
+---@provider POSIX.1-2024
+---@return status
+
+--- Cancel an SCCS edit reservation. Preserve local modifications separately if needed.
+---@function unget
+---@syntax unget [-n] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -n Leave the checked-out file in place.
+
+--- Remove an eligible SCCS delta from history. Check revision dependencies before requesting removal.
+---@function rmdel
+---@syntax rmdel -r revision file...
+---@provider POSIX.1-2024
+---@return status
+---@option -r Identify the revision to remove.
+
+--- Validate SCCS history and requested metadata. A nonzero status reports failed checks.
+---@function val
+---@syntax val [options] file...
+---@provider POSIX.1-2024
+---@return status
+
+--- Extract embedded SCCS identification strings from files. This works on binaries retaining those strings.
+---@function what
+---@syntax what [-s] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -s Stop at the first identification in each file.

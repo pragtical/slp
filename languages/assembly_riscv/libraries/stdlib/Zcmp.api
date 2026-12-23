@@ -1,0 +1,35 @@
+--- Moves r1s' into a0 and r2s' into a1.
+---@instruction cm.mva01s
+---@syntax cm.mva01s r1s, r2s
+---@provider RISC-V · Zcmp
+---@example cm.mva01s s0, s1
+
+--- Moves a0 into r1s' and a1 into r2s'.
+---@instruction cm.mvsa01
+---@syntax cm.mvsa01 r1s, r2s
+---@provider RISC-V · Zcmp
+---@example cm.mvsa01 s0, s1
+
+--- Destroys a stack frame: load `ra` and 0 to 12 saved registers from the stack frame, deallocate the stack frame. This instruction pops (loads) the registers in `reg_list` from stack memory, and then adjusts the stack pointer by `stack_adj`.
+---@instruction cm.pop
+---@syntax cm.pop {reg_list}, stack_adj
+---@provider RISC-V · Zcmp
+---@example cm.pop {ra, s0}, 16
+
+--- Destroys a stack frame: load `ra` and 0 to 12 saved registers from the stack frame, deallocate the stack frame, return to `ra`. This instruction pops (loads) the registers in `reg_list` from stack memory, and then adjusts the stack pointer by `stack_adj` and then return to `ra`.
+---@instruction cm.popret
+---@syntax cm.popret {reg_list}, stack_adj
+---@provider RISC-V · Zcmp
+---@example cm.popret {ra, s0}, 16
+
+--- Destroys a stack frame: load `ra` and 0 to 12 saved registers from the stack frame, deallocate the stack frame, move zero to `a0`, return to `ra`.
+---@instruction cm.popretz
+---@syntax cm.popretz {reg_list}, stack_adj
+---@provider RISC-V · Zcmp
+---@example cm.popretz {ra, s0}, 16
+
+--- Creates a stack frame: store `ra` and 0 to 12 saved registers to the stack frame, optionally allocate additional stack space.
+---@instruction cm.push
+---@syntax cm.push {reg_list}, -stack_adj
+---@provider RISC-V · Zcmp
+---@example cm.push {ra, s0}, -16

@@ -1,0 +1,11 @@
+/// Callable value that captures bindings from its defining scope.
+class Closure {
+  /// Call with an explicit receiver and a list of arguments. Both parameters are required.
+  func apply(receiver, arguments) {}
+
+  /// Bind the closure to a receiver to supply the method context.
+  func bind(receiver) {}
+
+  /// Inspect the compiled instructions of the closure when supported by the host.
+  func disassemble() {}
+}

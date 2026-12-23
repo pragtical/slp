@@ -1,0 +1,49 @@
+--- Enables HTTP/3 protocol negotiation.
+--- Valid contexts: `http, server`.
+---@directive http3
+---@syntax http3 on | off;
+
+--- Enables HTTP/0.9 protocol negotiation used in QUIC interoperability tests.
+--- Valid contexts: `http, server`.
+---@directive http3_hq
+---@syntax http3_hq on | off;
+
+--- Sets the maximum number of concurrent HTTP/3 request streams in a connection.
+--- Valid contexts: `http, server`.
+---@directive http3_max_concurrent_streams
+---@syntax http3_max_concurrent_streams number;
+
+--- Sets the size of the buffer used for reading and writing of the QUIC streams.
+--- Valid contexts: `http, server`.
+---@directive http3_stream_buffer_size
+---@syntax http3_stream_buffer_size size;
+
+--- Enables HTTP/3 protocol negotiation.
+--- Valid contexts: `http, server`.
+---@directive ngx_http_v3_module
+---@syntax http3 on | off;
+
+--- Sets the QUIC active_connection_id_limit transport parameter value. This is the maximum number of client connection IDs which can be stored on the server.
+--- Valid contexts: `http, server`.
+---@directive quic_active_connection_id_limit
+---@syntax quic_active_connection_id_limit number;
+
+--- Enables routing of QUIC packets using eBPF. When enabled, this allows supporting QUIC connection migration. Since 1.31.7, this also allows established QUIC connections to be preserved during configuration reloads and during live upgrade.
+--- Valid contexts: `main`.
+---@directive quic_bpf
+---@syntax quic_bpf on | off;
+
+--- Enables sending in optimized batch mode using segmentation offloading.
+--- Valid contexts: `http, server`.
+---@directive quic_gso
+---@syntax quic_gso on | off;
+
+--- Sets a file with the secret key used to encrypt stateless reset and address validation tokens. By default, a random key is generated on each reload. Tokens generated with old keys are not accepted.
+--- Valid contexts: `http, server`.
+---@directive quic_host_key
+---@syntax quic_host_key file;
+
+--- Enables the QUIC Address Validation feature. This includes sending a new token in a Retry packet or a NEW_TOKEN frame and validating a token received in the Initial packet.
+--- Valid contexts: `http, server`.
+---@directive quic_retry
+---@syntax quic_retry on | off;

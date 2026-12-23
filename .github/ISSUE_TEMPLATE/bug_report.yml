@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a problem with SLP in Pragtical.
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description of the issue
+      description: Describe what happened and how to reproduce it. Include the programming language and a small code sample if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Paste or drag a screenshot here to show the issue. Hide any private information first.
+  - type: textarea
+    id: expected-behaviour
+    attributes:
+      label: Expected behaviour
+      description: What did you expect SLP to do instead?
+    validations:
+      required: true

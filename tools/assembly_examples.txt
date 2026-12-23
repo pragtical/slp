@@ -1,0 +1,9 @@
+equ=buffer_size equ 1024
+dt 1.0
+do "0123456789abcdef"
+dy "vector"
+dz "vector"
+xor eax, eax
+jmp rax
+lea eax, [rcx + rdx * 4]
+hint_nop 0x1f, ecx, edx

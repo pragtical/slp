@@ -1,0 +1,398 @@
+--- Read Ahk Path directly in an expression. Use `%A_AhkPath%` in traditional command arguments.
+---@variable A_AhkPath
+
+--- Read Ahk Version directly in an expression. Use `%A_AhkVersion%` in traditional command arguments.
+---@variable A_AhkVersion
+
+--- Read App Data directly in an expression. Use `%A_AppData%` in traditional command arguments.
+---@variable A_AppData
+
+--- Read App Data Common directly in an expression. Use `%A_AppDataCommon%` in traditional command arguments.
+---@variable A_AppDataCommon
+
+--- Read Args directly in an expression. Use `%A_Args%` in traditional command arguments.
+---@variable A_Args
+
+--- Read Auto Trim directly in an expression. Use `%A_AutoTrim%` in traditional command arguments.
+---@variable A_AutoTrim
+
+--- Read Batch Lines directly in an expression. Use `%A_BatchLines%` in traditional command arguments.
+---@variable A_BatchLines
+
+--- Read Caret X directly in an expression. Use `%A_CaretX%` in traditional command arguments.
+---@variable A_CaretX
+
+--- Read Caret Y directly in an expression. Use `%A_CaretY%` in traditional command arguments.
+---@variable A_CaretY
+
+--- Read Clipboard directly in an expression. Use `%A_Clipboard%` in traditional command arguments.
+---@variable A_Clipboard
+
+--- Read Computer Name directly in an expression. Use `%A_ComputerName%` in traditional command arguments.
+---@variable A_ComputerName
+
+--- Read Control Delay directly in an expression. Use `%A_ControlDelay%` in traditional command arguments.
+---@variable A_ControlDelay
+
+--- Read Coord Mode Caret directly in an expression. Use `%A_CoordModeCaret%` in traditional command arguments.
+---@variable A_CoordModeCaret
+
+--- Read Coord Mode Menu directly in an expression. Use `%A_CoordModeMenu%` in traditional command arguments.
+---@variable A_CoordModeMenu
+
+--- Read Coord Mode Mouse directly in an expression. Use `%A_CoordModeMouse%` in traditional command arguments.
+---@variable A_CoordModeMouse
+
+--- Read Coord Mode Pixel directly in an expression. Use `%A_CoordModePixel%` in traditional command arguments.
+---@variable A_CoordModePixel
+
+--- Read Coord Mode Tool Tip directly in an expression. Use `%A_CoordModeToolTip%` in traditional command arguments.
+---@variable A_CoordModeToolTip
+
+--- Read Cursor directly in an expression. Use `%A_Cursor%` in traditional command arguments.
+---@variable A_Cursor
+
+--- Read DD directly in an expression. Use `%A_DD%` in traditional command arguments.
+---@variable A_DD
+
+--- Read DDD directly in an expression. Use `%A_DDD%` in traditional command arguments.
+---@variable A_DDD
+
+--- Read DDDD directly in an expression. Use `%A_DDDD%` in traditional command arguments.
+---@variable A_DDDD
+
+--- Read Default Gui directly in an expression. Use `%A_DefaultGui%` in traditional command arguments.
+---@variable A_DefaultGui
+
+--- Read Default List View directly in an expression. Use `%A_DefaultListView%` in traditional command arguments.
+---@variable A_DefaultListView
+
+--- Read Default Mouse Speed directly in an expression. Use `%A_DefaultMouseSpeed%` in traditional command arguments.
+---@variable A_DefaultMouseSpeed
+
+--- Read Default Tree View directly in an expression. Use `%A_DefaultTreeView%` in traditional command arguments.
+---@variable A_DefaultTreeView
+
+--- Read Desktop directly in an expression. Use `%A_Desktop%` in traditional command arguments.
+---@variable A_Desktop
+
+--- Read Desktop Common directly in an expression. Use `%A_DesktopCommon%` in traditional command arguments.
+---@variable A_DesktopCommon
+
+--- Read Detect Hidden Text directly in an expression. Use `%A_DetectHiddenText%` in traditional command arguments.
+---@variable A_DetectHiddenText
+
+--- Read Detect Hidden Windows directly in an expression. Use `%A_DetectHiddenWindows%` in traditional command arguments.
+---@variable A_DetectHiddenWindows
+
+--- Read End Char directly in an expression. Use `%A_EndChar%` in traditional command arguments.
+---@variable A_EndChar
+
+--- Read Event Info directly in an expression. Use `%A_EventInfo%` in traditional command arguments.
+---@variable A_EventInfo
+
+--- Read Exit Reason directly in an expression. Use `%A_ExitReason%` in traditional command arguments.
+---@variable A_ExitReason
+
+--- Read File Encoding directly in an expression. Use `%A_FileEncoding%` in traditional command arguments.
+---@variable A_FileEncoding
+
+--- Read Format Float directly in an expression. Use `%A_FormatFloat%` in traditional command arguments.
+---@variable A_FormatFloat
+
+--- Read Format Integer directly in an expression. Use `%A_FormatInteger%` in traditional command arguments.
+---@variable A_FormatInteger
+
+--- Read Gui directly in an expression. Use `%A_Gui%` in traditional command arguments.
+---@variable A_Gui
+
+--- Read Gui Control directly in an expression. Use `%A_GuiControl%` in traditional command arguments.
+---@variable A_GuiControl
+
+--- Read Gui Control Event directly in an expression. Use `%A_GuiControlEvent%` in traditional command arguments.
+---@variable A_GuiControlEvent
+
+--- Read Gui Event directly in an expression. Use `%A_GuiEvent%` in traditional command arguments.
+---@variable A_GuiEvent
+
+--- Read Gui Height directly in an expression. Use `%A_GuiHeight%` in traditional command arguments.
+---@variable A_GuiHeight
+
+--- Read Gui Width directly in an expression. Use `%A_GuiWidth%` in traditional command arguments.
+---@variable A_GuiWidth
+
+--- Read Gui X directly in an expression. Use `%A_GuiX%` in traditional command arguments.
+---@variable A_GuiX
+
+--- Read Gui Y directly in an expression. Use `%A_GuiY%` in traditional command arguments.
+---@variable A_GuiY
+
+--- Read Hour directly in an expression. Use `%A_Hour%` in traditional command arguments.
+---@variable A_Hour
+
+--- Read IPAddress1 directly in an expression. Use `%A_IPAddress1%` in traditional command arguments.
+---@variable A_IPAddress1
+
+--- Read Icon File directly in an expression. Use `%A_IconFile%` in traditional command arguments.
+---@variable A_IconFile
+
+--- Read Icon Hidden directly in an expression. Use `%A_IconHidden%` in traditional command arguments.
+---@variable A_IconHidden
+
+--- Read Icon Number directly in an expression. Use `%A_IconNumber%` in traditional command arguments.
+---@variable A_IconNumber
+
+--- Read Icon Tip directly in an expression. Use `%A_IconTip%` in traditional command arguments.
+---@variable A_IconTip
+
+--- Read Index directly in an expression. Use `%A_Index%` in traditional command arguments.
+---@variable A_Index
+
+--- Read Initial Working Dir directly in an expression. Use `%A_InitialWorkingDir%` in traditional command arguments.
+---@variable A_InitialWorkingDir
+
+--- Read Is64bit OS directly in an expression. Use `%A_Is64bitOS%` in traditional command arguments.
+---@variable A_Is64bitOS
+
+--- Read Is Admin directly in an expression. Use `%A_IsAdmin%` in traditional command arguments.
+---@variable A_IsAdmin
+
+--- Read Is Compiled directly in an expression. Use `%A_IsCompiled%` in traditional command arguments.
+---@variable A_IsCompiled
+
+--- Read Is Critical directly in an expression. Use `%A_IsCritical%` in traditional command arguments.
+---@variable A_IsCritical
+
+--- Read Is Paused directly in an expression. Use `%A_IsPaused%` in traditional command arguments.
+---@variable A_IsPaused
+
+--- Read Is Suspended directly in an expression. Use `%A_IsSuspended%` in traditional command arguments.
+---@variable A_IsSuspended
+
+--- Read Is Unicode directly in an expression. Use `%A_IsUnicode%` in traditional command arguments.
+---@variable A_IsUnicode
+
+--- Read Key Delay directly in an expression. Use `%A_KeyDelay%` in traditional command arguments.
+---@variable A_KeyDelay
+
+--- Read Key Delay Play directly in an expression. Use `%A_KeyDelayPlay%` in traditional command arguments.
+---@variable A_KeyDelayPlay
+
+--- Read Key Duration directly in an expression. Use `%A_KeyDuration%` in traditional command arguments.
+---@variable A_KeyDuration
+
+--- Read Key Duration Play directly in an expression. Use `%A_KeyDurationPlay%` in traditional command arguments.
+---@variable A_KeyDurationPlay
+
+--- Read Language directly in an expression. Use `%A_Language%` in traditional command arguments.
+---@variable A_Language
+
+--- Read Last Error directly in an expression. Use `%A_LastError%` in traditional command arguments.
+---@variable A_LastError
+
+--- Read Line File directly in an expression. Use `%A_LineFile%` in traditional command arguments.
+---@variable A_LineFile
+
+--- Read Line Number directly in an expression. Use `%A_LineNumber%` in traditional command arguments.
+---@variable A_LineNumber
+
+--- Read List Lines directly in an expression. Use `%A_ListLines%` in traditional command arguments.
+---@variable A_ListLines
+
+--- Read Loop Field directly in an expression. Use `%A_LoopField%` in traditional command arguments.
+---@variable A_LoopField
+
+--- Read Loop File Name directly in an expression. Use `%A_LoopFileName%` in traditional command arguments.
+---@variable A_LoopFileName
+
+--- Read Loop Read Line directly in an expression. Use `%A_LoopReadLine%` in traditional command arguments.
+---@variable A_LoopReadLine
+
+--- Read Loop Reg Name directly in an expression. Use `%A_LoopRegName%` in traditional command arguments.
+---@variable A_LoopRegName
+
+--- Read MM directly in an expression. Use `%A_MM%` in traditional command arguments.
+---@variable A_MM
+
+--- Read MMM directly in an expression. Use `%A_MMM%` in traditional command arguments.
+---@variable A_MMM
+
+--- Read MMMM directly in an expression. Use `%A_MMMM%` in traditional command arguments.
+---@variable A_MMMM
+
+--- Read MSec directly in an expression. Use `%A_MSec%` in traditional command arguments.
+---@variable A_MSec
+
+--- Read Min directly in an expression. Use `%A_Min%` in traditional command arguments.
+---@variable A_Min
+
+--- Read Mouse Delay directly in an expression. Use `%A_MouseDelay%` in traditional command arguments.
+---@variable A_MouseDelay
+
+--- Read Mouse Delay Play directly in an expression. Use `%A_MouseDelayPlay%` in traditional command arguments.
+---@variable A_MouseDelayPlay
+
+--- Read My Documents directly in an expression. Use `%A_MyDocuments%` in traditional command arguments.
+---@variable A_MyDocuments
+
+--- Read Now directly in an expression. Use `%A_Now%` in traditional command arguments.
+---@variable A_Now
+
+--- Read Now UTC directly in an expression. Use `%A_NowUTC%` in traditional command arguments.
+---@variable A_NowUTC
+
+--- Read OSType directly in an expression. Use `%A_OSType%` in traditional command arguments.
+---@variable A_OSType
+
+--- Read OSVersion directly in an expression. Use `%A_OSVersion%` in traditional command arguments.
+---@variable A_OSVersion
+
+--- Read Prior Hotkey directly in an expression. Use `%A_PriorHotkey%` in traditional command arguments.
+---@variable A_PriorHotkey
+
+--- Read Prior Key directly in an expression. Use `%A_PriorKey%` in traditional command arguments.
+---@variable A_PriorKey
+
+--- Read Program Files directly in an expression. Use `%A_ProgramFiles%` in traditional command arguments.
+---@variable A_ProgramFiles
+
+--- Read Programs directly in an expression. Use `%A_Programs%` in traditional command arguments.
+---@variable A_Programs
+
+--- Read Programs Common directly in an expression. Use `%A_ProgramsCommon%` in traditional command arguments.
+---@variable A_ProgramsCommon
+
+--- Read Ptr Size directly in an expression. Use `%A_PtrSize%` in traditional command arguments.
+---@variable A_PtrSize
+
+--- Read Reg View directly in an expression. Use `%A_RegView%` in traditional command arguments.
+---@variable A_RegView
+
+--- Read Screen DPI directly in an expression. Use `%A_ScreenDPI%` in traditional command arguments.
+---@variable A_ScreenDPI
+
+--- Read Script Dir directly in an expression. Use `%A_ScriptDir%` in traditional command arguments.
+---@variable A_ScriptDir
+
+--- Read Script Full Path directly in an expression. Use `%A_ScriptFullPath%` in traditional command arguments.
+---@variable A_ScriptFullPath
+
+--- Read Script Hwnd directly in an expression. Use `%A_ScriptHwnd%` in traditional command arguments.
+---@variable A_ScriptHwnd
+
+--- Read Script Name directly in an expression. Use `%A_ScriptName%` in traditional command arguments.
+---@variable A_ScriptName
+
+--- Read Sec directly in an expression. Use `%A_Sec%` in traditional command arguments.
+---@variable A_Sec
+
+--- Read Send Level directly in an expression. Use `%A_SendLevel%` in traditional command arguments.
+---@variable A_SendLevel
+
+--- Read Send Mode directly in an expression. Use `%A_SendMode%` in traditional command arguments.
+---@variable A_SendMode
+
+--- Read Space directly in an expression. Use `%A_Space%` in traditional command arguments.
+---@variable A_Space
+
+--- Read Start Menu directly in an expression. Use `%A_StartMenu%` in traditional command arguments.
+---@variable A_StartMenu
+
+--- Read Start Menu Common directly in an expression. Use `%A_StartMenuCommon%` in traditional command arguments.
+---@variable A_StartMenuCommon
+
+--- Read Startup directly in an expression. Use `%A_Startup%` in traditional command arguments.
+---@variable A_Startup
+
+--- Read Startup Common directly in an expression. Use `%A_StartupCommon%` in traditional command arguments.
+---@variable A_StartupCommon
+
+--- Read Store Caps Lock Mode directly in an expression. Use `%A_StoreCapsLockMode%` in traditional command arguments.
+---@variable A_StoreCapsLockMode
+
+--- Read String Case Sense directly in an expression. Use `%A_StringCaseSense%` in traditional command arguments.
+---@variable A_StringCaseSense
+
+--- Read Tab directly in an expression. Use `%A_Tab%` in traditional command arguments.
+---@variable A_Tab
+
+--- Read Temp directly in an expression. Use `%A_Temp%` in traditional command arguments.
+---@variable A_Temp
+
+--- Read This Func directly in an expression. Use `%A_ThisFunc%` in traditional command arguments.
+---@variable A_ThisFunc
+
+--- Read This Hotkey directly in an expression. Use `%A_ThisHotkey%` in traditional command arguments.
+---@variable A_ThisHotkey
+
+--- Read This Label directly in an expression. Use `%A_ThisLabel%` in traditional command arguments.
+---@variable A_ThisLabel
+
+--- Read This Menu directly in an expression. Use `%A_ThisMenu%` in traditional command arguments.
+---@variable A_ThisMenu
+
+--- Read This Menu Item directly in an expression. Use `%A_ThisMenuItem%` in traditional command arguments.
+---@variable A_ThisMenuItem
+
+--- Read This Menu Item Pos directly in an expression. Use `%A_ThisMenuItemPos%` in traditional command arguments.
+---@variable A_ThisMenuItemPos
+
+--- Read Tick Count directly in an expression. Use `%A_TickCount%` in traditional command arguments.
+---@variable A_TickCount
+
+--- Read Time Idle directly in an expression. Use `%A_TimeIdle%` in traditional command arguments.
+---@variable A_TimeIdle
+
+--- Read Time Idle Keyboard directly in an expression. Use `%A_TimeIdleKeyboard%` in traditional command arguments.
+---@variable A_TimeIdleKeyboard
+
+--- Read Time Idle Mouse directly in an expression. Use `%A_TimeIdleMouse%` in traditional command arguments.
+---@variable A_TimeIdleMouse
+
+--- Read Time Idle Physical directly in an expression. Use `%A_TimeIdlePhysical%` in traditional command arguments.
+---@variable A_TimeIdlePhysical
+
+--- Read Time Since Prior Hotkey directly in an expression. Use `%A_TimeSincePriorHotkey%` in traditional command arguments.
+---@variable A_TimeSincePriorHotkey
+
+--- Read Time Since This Hotkey directly in an expression. Use `%A_TimeSinceThisHotkey%` in traditional command arguments.
+---@variable A_TimeSinceThisHotkey
+
+--- Read Title Match Mode directly in an expression. Use `%A_TitleMatchMode%` in traditional command arguments.
+---@variable A_TitleMatchMode
+
+--- Read Title Match Mode Speed directly in an expression. Use `%A_TitleMatchModeSpeed%` in traditional command arguments.
+---@variable A_TitleMatchModeSpeed
+
+--- Read User Name directly in an expression. Use `%A_UserName%` in traditional command arguments.
+---@variable A_UserName
+
+--- Read WDay directly in an expression. Use `%A_WDay%` in traditional command arguments.
+---@variable A_WDay
+
+--- Read Win Delay directly in an expression. Use `%A_WinDelay%` in traditional command arguments.
+---@variable A_WinDelay
+
+--- Read Win Dir directly in an expression. Use `%A_WinDir%` in traditional command arguments.
+---@variable A_WinDir
+
+--- Read Working Dir directly in an expression. Use `%A_WorkingDir%` in traditional command arguments.
+---@variable A_WorkingDir
+
+--- Read YDay directly in an expression. Use `%A_YDay%` in traditional command arguments.
+---@variable A_YDay
+
+--- Read YWeek directly in an expression. Use `%A_YWeek%` in traditional command arguments.
+---@variable A_YWeek
+
+--- Read YYYY directly in an expression. Use `%A_YYYY%` in traditional command arguments.
+---@variable A_YYYY
+
+--- Read Clipboard directly in an expression. Use `%Clipboard%` in traditional command arguments.
+---@variable Clipboard
+
+--- Read Clipboard All directly in an expression. Use `%ClipboardAll%` in traditional command arguments.
+---@variable ClipboardAll
+
+--- Read Error Level directly in an expression. Use `%ErrorLevel%` in traditional command arguments.
+---@variable ErrorLevel

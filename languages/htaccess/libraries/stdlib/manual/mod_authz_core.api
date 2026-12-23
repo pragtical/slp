@@ -1,0 +1,29 @@
+--- Enclose a group of authorization directives of which none must fail and at least one must succeed for the enclosing directive to succeed.
+--- Module `mod_authz_core`. Requires `AllowOverride AuthConfig`.
+---@directive <RequireAll>
+---@syntax <RequireAll> ... </RequireAll>
+
+--- Enclose a group of authorization directives of which one must succeed for the enclosing directive to succeed.
+--- Module `mod_authz_core`. Requires `AllowOverride AuthConfig`.
+---@directive <RequireAny>
+---@syntax <RequireAny> ... </RequireAny>
+
+--- Enclose a group of authorization directives of which none must succeed for the enclosing directive to not fail.
+--- Module `mod_authz_core`. Requires `AllowOverride AuthConfig`.
+---@directive <RequireNone>
+---@syntax <RequireNone> ... </RequireNone>
+
+--- Controls the manner in which each configuration section's authorization logic is combined with that of preceding configuration sections.
+--- Module `mod_authz_core`. Requires `AllowOverride AuthConfig`.
+---@directive AuthMerging
+---@syntax AuthMerging Off | And | Or
+
+--- Send '403 FORBIDDEN' instead of '401 UNAUTHORIZED' if authentication succeeds but authorization fails
+--- Module `mod_authz_core`. Requires `AllowOverride AuthConfig`.
+---@directive AuthzSendForbiddenOnFailure
+---@syntax AuthzSendForbiddenOnFailure On|Off
+
+--- Tests whether an authenticated user is authorized by an authorization provider.
+--- Module `mod_authz_core`. Requires `AllowOverride AuthConfig`.
+---@directive Require
+---@syntax Require [not] entity-name [entity-name] ...

@@ -1,0 +1,26 @@
+--- Forward matching requests to an upstream address.
+---@directive reverse_proxy
+
+--- Serve static files relative to the site root.
+---@directive file_server
+
+--- Set the site root used by file-related handlers.
+---@directive root
+
+--- Enable response compression.
+---@directive encode
+
+--- Set or remove response headers.
+---@directive header
+
+--- Group mutually exclusive routes.
+---@directive handle
+
+--- Send an HTTP redirect.
+---@directive redir
+
+--- Write a fixed response body or status.
+---@directive respond
+
+--- Configure certificate and TLS behavior.
+---@directive tls

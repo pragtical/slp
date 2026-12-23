@@ -1,0 +1,103 @@
+--- Generate JavaScript code into target file. Use `--js <file>`.
+---@directive --js
+---@syntax --js <file>
+
+--- Generate JavaScript code into target file. Use `-js <file>`.
+---@directive -js
+---@syntax -js <file>
+
+--- Generate Lua code into target file. Use `--lua <file>`.
+---@directive --lua
+---@syntax --lua <file>
+
+--- Generate Lua code into target file. Use `-lua <file>`.
+---@directive -lua
+---@syntax -lua <file>
+
+--- Generate Flash SWF bytecode into target file. Use `--swf <file>`.
+---@directive --swf
+---@syntax --swf <file>
+
+--- Generate Flash SWF bytecode into target file. Use `-swf <file>`.
+---@directive -swf
+---@syntax -swf <file>
+
+--- Generate Neko bytecode into target file. Use `--neko <file>`.
+---@directive --neko
+---@syntax --neko <file>
+
+--- Generate Neko bytecode into target file. Use `-neko <file>`.
+---@directive -neko
+---@syntax -neko <file>
+
+--- Generate PHP code into target directory. Use `--php <directory>`.
+---@directive --php
+---@syntax --php <directory>
+
+--- Generate PHP code into target directory. Use `-php <directory>`.
+---@directive -php
+---@syntax -php <directory>
+
+--- Generate C++ code into target directory. Use `--cpp <directory>`.
+---@directive --cpp
+---@syntax --cpp <directory>
+
+--- Generate C++ code into target directory. Use `-cpp <directory>`.
+---@directive -cpp
+---@syntax -cpp <directory>
+
+--- Generate Cppia bytecode into target file. Use `--cppia <file>`.
+---@directive --cppia
+---@syntax --cppia <file>
+
+--- Generate Cppia bytecode into target file. Use `-cppia <file>`.
+---@directive -cppia
+---@syntax -cppia <file>
+
+--- Generate C# code into target directory. Use `--cs <directory>`.
+---@directive --cs
+---@syntax --cs <directory>
+
+--- Generate C# code into target directory. Use `-cs <directory>`.
+---@directive -cs
+---@syntax -cs <directory>
+
+--- Generate Java code into target directory. Use `--java <directory>`.
+---@directive --java
+---@syntax --java <directory>
+
+--- Generate Java code into target directory. Use `-java <directory>`.
+---@directive -java
+---@syntax -java <directory>
+
+--- Generate JVM bytecode into target file. Use `--jvm <file>`.
+---@directive --jvm
+---@syntax --jvm <file>
+
+--- Generate Python code into target file. Use `--python <file>`.
+---@directive --python
+---@syntax --python <file>
+
+--- Generate Python code into target file. Use `-python <file>`.
+---@directive -python
+---@syntax -python <file>
+
+--- Generate HashLink .hl bytecode or .c code into target file. Use `--hl <file>`.
+---@directive --hl
+---@syntax --hl <file>
+
+--- Generate HashLink .hl bytecode or .c code into target file. Use `-hl <file>`.
+---@directive -hl
+---@syntax -hl <file>
+
+--- Interpret the program using internal macro system. Use `-x <class>`.
+---@directive -x
+---@syntax -x <class>
+
+--- Interpret the program using internal macro system. Use `--interp`.
+---@directive --interp
+---@syntax --interp
+
+--- Interpret a Haxe module with command line arguments. Use `--run <module> [args...]`.
+---@directive --run
+---@syntax --run <module> [args...]

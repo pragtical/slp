@@ -1,0 +1,483 @@
+<*
+  Use `import std::collections::map;` for map support. The module provides `LINKEDONHEAP`, `Entry`, `HashMap` and `HashMapIterator`.
+*>
+module std::collections::map;
+
+  <*
+    Alias for `ORDEREDONHEAP` in `std::collections::map`.
+  *>
+  alias LINKEDONHEAP;
+  <*
+    Map heap allocator in `collections/map`, defined as `(Allocator)&dummy`.
+  *>
+  const Allocator MAP_HEAP_ALLOCATOR;
+  <*
+    Onheap constant used by `collections/map`. Refer to the named constant so the value follows the selected target.
+  *>
+  const HashMap ONHEAP;
+  <*
+    Orderedonheap constant used by `collections/map`. Refer to the named constant so the value follows the selected target.
+  *>
+  const OrderedMap ORDEREDONHEAP;
+  <*
+    Value is equatable in `collections/map`, defined as `Value::has_equals`.
+  *>
+  const VALUE_IS_EQUATABLE;
+  <*
+    Copy keys in `collections/map`, defined as `types::implements_copy(Key)`.
+  *>
+  const bool COPY_KEYS;
+  <*
+    Default load factor in `collections/map`, defined as `0.75`.
+  *>
+  const float DEFAULT_LOAD_FACTOR;
+  <*
+    Default initial capacity in `collections/map`, defined as `16`.
+  *>
+  const int DEFAULT_INITIAL_CAPACITY;
+  <*
+    Maximum capacity in `collections/map`, defined as `1 << 30`.
+  *>
+  const int MAXIMUM_CAPACITY;
+
+  <*
+    @require idx < self.map.count
+  *>
+  fn Entry HashMapIterator.get(&self, sz idx);
+  <*
+    Locate the key-value entry for the supplied key. The entry remains owned by the map. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn Entry*? HashMap.get_entry(&map, Key key);
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Map was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn HashMap* HashMap.init(&self, Allocator allocator, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @param [in] keys : "The keys for the HashMap entries"
+    @param [in] values : "The values for the HashMap entries"
+    @param [&inout] allocator : "The allocator to use"
+    @require keys.len == values.len : "Both keys and values arrays must be the same length"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Map was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn HashMap* HashMap.init_from_keys_and_values(&self, Allocator allocator, Key[] keys, Value[] values, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @param [&in] other_map : "The map to copy from."
+    @require !self.is_initialized() : "Map was already initialized"
+  *>
+  fn HashMap* HashMap.init_from_map(&self, Allocator allocator, HashMap* other_map);
+
+  <*
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Map was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn HashMap* HashMap.tinit(&self, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @param [in] keys : "The keys for the HashMap entries"
+    @param [in] values : "The values for the HashMap entries"
+    @require keys.len == values.len : "Both keys and values arrays must be the same length"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Map was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn HashMap* HashMap.tinit_from_keys_and_values(&self, Key[] keys, Value[] values, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @param [&in] other_map : "The map to copy from."
+    @require !map.is_initialized() : "Map was already initialized"
+  *>
+  fn HashMap* HashMap.tinit_from_map(&map, HashMap* other_map);
+  <*
+    Create an iterator over the collection. Avoid inserting or deleting entries during traversal.
+  *>
+  fn HashMapIterator HashMap.iter(&self);
+  <*
+    Create an iterator over the collection. Avoid inserting or deleting entries during traversal.
+  *>
+  fn HashMapKeyIterator HashMap.key_iter(&self);
+  <*
+    Create an iterator over the collection. Avoid inserting or deleting entries during traversal.
+  *>
+  fn HashMapValueIterator HashMap.value_iter(&self);
+  <*
+    Look up the stored value using the supplied key. Check for a missing key before consuming the result.
+  *>
+  fn Key HashMapKeyIterator.get(&self, sz idx);
+  <*
+    Look up the stored value using the supplied key. Check for a missing key before consuming the result.
+  *>
+  fn Key*? OrderedMapKeyIterator.get(&self);
+  <*
+    Collect the map keys into a slice. Iteration order depends on the map implementation. The allocator determines the lifetime of the returned storage.
+  *>
+  fn Key[] HashMap.keys(&self, Allocator allocator);
+  <*
+    Collect the map keys into a slice. Iteration order depends on the map implementation.
+  *>
+  fn Key[] HashMap.tkeys(&self);
+  <*
+    Collect the map keys into a slice. Iteration order depends on the map implementation. The allocator determines the lifetime of the returned storage.
+  *>
+  fn Key[] OrderedMap.keys(&self, Allocator allocator);
+  <*
+    Collect the map keys into a slice. Iteration order depends on the map implementation.
+  *>
+  fn Key[] OrderedMap.tkeys(&self);
+  <*
+    Locate the key-value entry for the supplied key. The entry remains owned by the map. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn LinkedEntry*? OrderedMap.get_entry(&map, Key key);
+  <*
+    Look up the stored value using the supplied key. Check for a missing key before consuming the result.
+  *>
+  fn LinkedEntry*? OrderedMapIterator.get(&self);
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Map was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn LinkedHashMap* LinkedHashMap.init(&self, Allocator allocator, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Map was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn LinkedHashMap* LinkedHashMap.tinit(&self, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @param [in] keys : "The keys for the OrderedMap entries"
+    @param [in] values : "The values for the OrderedMap entries"
+    @param [&inout] allocator : "The allocator to use"
+    @require keys.len == values.len : "Both keys and values arrays must be the same length"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn OrderedMap* OrderedMap.init_from_keys_and_values(&self, Allocator allocator, Key[] keys, Value[] values, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @param [&in] other_map : "The map to copy from."
+    @require !self.is_initialized() : "Map was already initialized"
+  *>
+  fn OrderedMap* OrderedMap.init_from_map(&self, Allocator allocator, OrderedMap* other_map);
+
+  <*
+    @param [in] keys : "The keys for the OrderedMap entries"
+    @param [in] values : "The values for the OrderedMap entries"
+    @require keys.len == values.len : "Both keys and values arrays must be the same length"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Map was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn OrderedMap* OrderedMap.tinit_from_keys_and_values(&self, Key[] keys, Value[] values, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @param [&in] other_map : "The map to copy from."
+    @require !map.is_initialized() : "Map was already initialized"
+  *>
+  fn OrderedMap* OrderedMap.tinit_from_map(&map, OrderedMap* other_map);
+  <*
+    Create an iterator over the collection. Avoid inserting or deleting entries during traversal.
+  *>
+  fn OrderedMapIterator OrderedMap.iter(&self);
+  <*
+    Create an iterator over the collection. Avoid inserting or deleting entries during traversal.
+  *>
+  fn OrderedMapKeyIterator OrderedMap.key_iter(&self);
+  <*
+    Create an iterator over the collection. Avoid inserting or deleting entries during traversal.
+  *>
+  fn OrderedMapValueIterator OrderedMap.value_iter(&self);
+  <*
+    Look up the stored value using the supplied key. Check for a missing key before consuming the result.
+  *>
+  fn Value HashMapValueIterator.get(&self, sz idx);
+  <*
+    Look up a mutable value by key. Insert a new entry when the key is absent and return a reference to its storage.
+  *>
+  fn Value* HashMap.get_or_create_ref(&map, Key key);
+  <*
+    Return a reference to the value at this key. Avoid keeping it across operations that can resize the map. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn Value*? HashMap.get_ref(&map, Key key);
+  <*
+    Return a reference to the value at this key. Avoid keeping it across operations that can resize the map. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn Value*? OrderedMap.get_ref(&map, Key key);
+  <*
+    Look up the stored value using the supplied key. Check for a missing key before consuming the result.
+  *>
+  fn Value*? OrderedMapValueIterator.get(&self);
+  <*
+    Look up the stored value using the supplied key. Check for a missing key before consuming the result.
+  *>
+  fn Value? HashMap.get(&map, Key key);
+  <*
+    Look up the stored value using the supplied key. Check for a missing key before consuming the result.
+  *>
+  fn Value? OrderedMap.get(&map, Key key);
+  <*
+    Collect the map values into a slice in traversal order. Repeated values are retained.
+  *>
+  fn Value[] HashMap.tvalues(&self);
+  <*
+    Collect the map values into a slice in traversal order. Repeated values are retained. The allocator determines the lifetime of the returned storage.
+  *>
+  fn Value[] HashMap.values(&self, Allocator allocator);
+  <*
+    Collect the map values into a slice in traversal order. Repeated values are retained.
+  *>
+  fn Value[] OrderedMap.tvalues(&map);
+  <*
+    Collect the map values into a slice in traversal order. Repeated values are retained. The allocator determines the lifetime of the returned storage.
+  *>
+  fn Value[] OrderedMap.values(&self, Allocator allocator);
+  <*
+    Test whether the map contains an entry with the supplied key.
+  *>
+  fn bool HashMap.has_key(&map, Key key);
+  <*
+    Search the stored values for an equal element. This can require a full traversal of the map.
+  *>
+  fn bool HashMap.has_value(&map, Value v);
+  <*
+    Test whether the collection contains no entries. This is independent of allocated capacity.
+  *>
+  fn bool HashMap.is_empty(&map);
+
+  <*
+    Has this hash map been initialized yet?
+
+    @param [&in] map : "The hash map we are testing"
+    @return "Returns true if it has been initialized, false otherwise"
+  *>
+  fn bool HashMap.is_initialized(&map);
+  <*
+    Store a value under the supplied key, replacing the previous value if present.
+  *>
+  fn bool HashMap.set(&map, Key key, Value value);
+  <*
+    Test whether the map contains an entry with the supplied key.
+  *>
+  fn bool OrderedMap.has_key(&map, Key key);
+  <*
+    Search the stored values for an equal element. This can require a full traversal of the map.
+  *>
+  fn bool OrderedMap.has_value(&map, Value v);
+  <*
+    Test whether the collection contains no entries. This is independent of allocated capacity.
+  *>
+  fn bool OrderedMap.is_empty(&map);
+
+  <*
+    Has this hash map been initialized yet?
+
+    @param [&in] map : "The hash map we are testing"
+    @return "Returns true if it has been initialized, false otherwise"
+  *>
+  fn bool OrderedMap.is_initialized(&map);
+  <*
+    Store a value under the supplied key, replacing the previous value if present.
+  *>
+  fn bool OrderedMap.set(&map, Key key, Value value);
+  <*
+    Test whether the iterator can yield another entry before calling `next`.
+  *>
+  fn bool OrderedMapIterator.has_next(&self);
+  <*
+    Advance the iterator and retrieve its next entry. Check for exhaustion before using the result.
+  *>
+  fn bool OrderedMapIterator.next(&self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz HashMap.len(&map);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz HashMapIterator.len(self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz HashMapKeyIterator.len(self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz HashMapValueIterator.len(self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz OrderedMap.len(&map);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz OrderedMapIterator.len(self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz OrderedMapKeyIterator.len(self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz OrderedMapValueIterator.len(self);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? HashMap.to_format(&self, Formatter* f);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? OrderedMap.to_format(&self, Formatter* f);
+  <*
+    Remove all current entries so the collection can be reused.
+  *>
+  fn void HashMap.clear(&map);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void HashMap.free(&map);
+  <*
+    Remove all current entries so the collection can be reused.
+  *>
+  fn void OrderedMap.clear(&map);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void OrderedMap.free(&map);
+  <*
+    Remove the matching entry from the collection. References into the affected storage can become invalid. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? HashMap.remove(&map, Key key);
+  <*
+    Remove the matching entry from the collection. References into the affected storage can become invalid. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? OrderedMap.remove(&map, Key key);
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @require $vaarg.len % 2 == 0 : "There must be an even number of arguments provided for keys and values"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Map was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  macro HashMap* HashMap.init_with_key_values(&self, Allocator allocator, ..., sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @require $vaarg.len % 2 == 0 : "There must be an even number of arguments provided for keys and values"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Map was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  macro HashMap* HashMap.tinit_with_key_values(&self, ..., sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+  <*
+    Execute the supplied body once per entry. Avoid invalidating the iterator by changing the size during traversal.
+  *>
+  macro HashMap.@each(map; @body(key, value));
+  <*
+    Execute the supplied body once per entry. Avoid invalidating the iterator by changing the size during traversal.
+  *>
+  macro HashMap.@each_entry(map; @body(entry));
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @require $vaarg.len % 2 == 0 : "There must be an even number of arguments provided for keys and values"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Map was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  macro OrderedMap* OrderedMap.init_with_key_values(&self, Allocator allocator, ..., sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @require $vaarg.len % 2 == 0 : "There must be an even number of arguments provided for keys and values"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Map was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  macro OrderedMap* OrderedMap.tinit_with_key_values(&self, ..., sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+  <*
+    Execute the supplied body once per entry. Avoid invalidating the iterator by changing the size during traversal.
+  *>
+  macro OrderedMap.@each(map; @body(key, value));
+  <*
+    Execute the supplied body once per entry. Avoid invalidating the iterator by changing the size during traversal.
+  *>
+  macro OrderedMap.@each_entry(map; @body(entry));
+
+  <*
+    Get the value or set it to the value
+
+    @require $defined(Value val = #expr)
+  *>
+  macro Value HashMap.@get_or_set(&map, Key key, Value #expr);
+
+  <*
+    Get the value or set it to the value
+
+    @require $defined(Value val = #expr)
+  *>
+  macro Value OrderedMap.@get_or_set(&map, Key key, Value #expr);
+  <*
+    Represents entry in `collections/map`. Returned by `HashMapIterator.get()` and `HashMap.get_entry()`.
+  *>
+  struct Entry;
+  <*
+    Represents hash map in `collections/map`. Available operations include `get_entry`, `init` and `init_from_keys_and_values`.
+  *>
+  struct HashMap;
+  <*
+    Represents hash map iterator in `collections/map`. Returned by `HashMap.iter()`.
+  *>
+  struct HashMapIterator;
+  <*
+    Represents linked entry in `collections/map`. Returned by `OrderedMap.get_entry()` and `OrderedMapIterator.get()`.
+  *>
+  struct LinkedEntry;
+  <*
+    Represents ordered map in `collections/map`. Available operations include `keys`, `tkeys` and `get_entry`.
+  *>
+  struct OrderedMap;
+  <*
+    Represents ordered map iterator in `collections/map`. Returned by `OrderedMap.iter()`.
+  *>
+  struct OrderedMapIterator;
+  <*
+    Represents hash map key iterator in `collections/map`. Returned by `HashMap.key_iter()`.
+  *>
+  typedef HashMapKeyIterator;
+  <*
+    Represents hash map value iterator in `collections/map`. Returned by `HashMap.value_iter()`.
+  *>
+  typedef HashMapValueIterator;
+  <*
+    Represents ordered map key iterator in `collections/map`. Returned by `OrderedMap.key_iter()`.
+  *>
+  typedef OrderedMapKeyIterator;
+  <*
+    Represents ordered map value iterator in `collections/map`. Returned by `OrderedMap.value_iter()`.
+  *>
+  typedef OrderedMapValueIterator;

@@ -1,0 +1,76 @@
+# Import `os` and use `os.` to access its exports.
+os = import("os")
+
+# Open returns the file at path open with the given flags. Perm is only used
+# when the file is created, 0644 is the usual value.
+Open = fn(path, flags, perm) {}
+
+# Create opens path for writing, truncating it or creating it as needed.
+Create = fn(path) {}
+
+# ReadFile returns the whole content of path as bytes.
+ReadFile = fn(path) {}
+
+# Use `os.ReadFileString(path)` after importing `os`.
+ReadFileString = fn(path) {}
+
+# WriteFile writes data, a string or bytes, to path.
+WriteFile = fn(path, data) {}
+
+# Use `os.Mkdir(path, perm)` after importing `os`.
+Mkdir = fn(path, perm) {}
+
+# Use `os.Remove(path)` after importing `os`.
+Remove = fn(path) {}
+
+# Use `os.Rmdir(path)` after importing `os`.
+Rmdir = fn(path) {}
+
+# Use `os.Chmod(path, mode)` after importing `os`.
+Chmod = fn(path, mode) {}
+
+# Exists reports whether path exists.
+Exists = fn(path) {}
+
+# Getenv returns the value of the environment variable name, or an empty
+# string when it isn't set. LookupEnv tells the two apart.
+Getenv = fn(name) {}
+
+# LookupEnv returns the value of name and whether it was set at all.
+LookupEnv = fn(name) {}
+
+# Use `os.Setenv(name, value)` after importing `os`.
+Setenv = fn(name, value) {}
+
+# Use `os.Unsetenv(name)` after importing `os`.
+Unsetenv = fn(name) {}
+
+# Use `os.Rename(from, to)` after importing `os`.
+Rename = fn(from, to) {}
+
+# Use `os.Getwd()` after importing `os`.
+Getwd = fn() {}
+
+# Use `os.Chdir(path)` after importing `os`.
+Chdir = fn(path) {}
+
+# TempDir returns the directory for temporary files.
+TempDir = fn() {}
+
+# Stat returns what is known about the file at path: its Name, Size in bytes,
+# Mode, whether it IsDir and when it was last modified, in seconds since the
+# Unix epoch.
+Stat = fn(path) {}
+
+# IsDir reports whether path is a directory. A path that isn't there is not.
+IsDir = fn(path) {}
+
+# ReadDir returns the names inside the directory at path, sorted, without
+# "." and "..".
+ReadDir = fn(path) {}
+
+# MkdirAll creates path and every directory missing above it.
+MkdirAll = fn(path, perm) {}
+
+# RemoveAll removes path and everything under it.
+RemoveAll = fn(path) {}

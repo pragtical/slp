@@ -1,0 +1,13 @@
+--- This object is returned by `generator` and contains a generator that is used to transform files from one type to another by an executable (e.g. `idl` files into source code and headers).
+---@class generator
+---@container generator
+
+--- Takes an array of files, causes them to be processed and returns an object containing the result which can then, for example, be passed into a build target definition.
+---@method process
+---@scope generator
+---@param ...source: str|file|custom_tgt|custom_idx|generated_list
+---@kwarg depends: array[build_tgt|custom_tgt|custom_idx|program] = ...
+---@kwarg env: env|array[str]|dict[str] = ...
+---@kwarg extra_args: array[str] = ...
+---@kwarg preserve_path_from: str = ...
+---@return generated_list

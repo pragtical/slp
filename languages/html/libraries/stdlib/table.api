@@ -1,0 +1,10 @@
+--- The table element represents data with more than one dimension, in the form of a table.
+---@element table
+
+--- Legacy border control. Use CSS borders for new tables.
+---@attribute border
+---@scope table
+
+--- This enumerated attribute indicates how the table must be aligned inside the containing document. It may have the following values:
+---@attribute align
+---@scope table

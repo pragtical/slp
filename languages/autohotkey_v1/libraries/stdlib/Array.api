@@ -1,0 +1,28 @@
+--- Store values under integer keys starting at 1. For example, `a := ["red", "blue"]` creates a two-element array.
+---@class Array
+---@container Array
+
+--- Read the length of the sequence.
+---@method Length()
+---@scope Array
+---@return integer
+
+--- Append values in order and return the last numeric index after insertion.
+---@method Push(values...)
+---@scope Array
+---@return integer
+
+--- Remove and return the last numeric element. Check `Length()` first when an empty value would be ambiguous.
+---@method Pop()
+---@scope Array
+---@return value
+
+--- Remove a range starting at `index` and shift subsequent numeric keys down. With one argument, return the removed value.
+---@method RemoveAt(index, length = 1)
+---@scope Array
+---@return value
+
+--- Insert values before `index`, shifting later elements to higher keys.
+---@method InsertAt(index, values...)
+---@scope Array
+---@return void

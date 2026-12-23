@@ -1,0 +1,28 @@
+# Import `regexp` and use `regexp.` to access its exports.
+regexp = import("regexp")
+
+# Compile parses a pattern and returns a Regexp, or an error.
+Compile = fn(pattern) {}
+
+# CompilePOSIX is Compile for a plain POSIX ERE: none of the escapes and the
+# groups Perl added, and the leftmost longest match instead of the first one.
+CompilePOSIX = fn(pattern) {}
+
+# MustCompile is Compile, but it stops the program on an invalid pattern.
+MustCompile = fn(pattern) {}
+
+# MustCompilePOSIX is CompilePOSIX, but it stops the program on an invalid
+# pattern.
+MustCompilePOSIX = fn(pattern) {}
+
+# QuoteMeta returns a pattern that matches the literal text of s.
+QuoteMeta = fn(s) {}
+
+# Use `regexp.MatchString(pattern, s)` after importing `regexp`.
+MatchString = fn(pattern, s) {}
+
+# Use `regexp.Match(pattern, b)` after importing `regexp`.
+Match = fn(pattern, b) {}
+
+# Use `regexp.MatchReader(pattern, r)` after importing `regexp`.
+MatchReader = fn(pattern, r) {}

@@ -1,0 +1,86 @@
+using System.Security.Cryptography;
+
+/// <summary>Performs symmetric encryption and decryption using the Cryptographic Application Programming Interfaces (CAPI) implementation of the Advanced Encryption Standard (AES) algorithm.</summary>
+public class AesCryptoServiceProvider : Aes {
+
+  /// <summary>Gets or sets the block size, in bits, of the cryptographic operation.</summary>
+  /// <exception cref="T:System.Security.Cryptography.CryptographicException">The block size is invalid.</exception>
+  /// <returns>The block size, in bits.</returns>
+  public int BlockSize { get; set; }
+
+  /// <summary>Gets or sets the feedback size, in bits, of the cryptographic operation for the Cipher Feedback (CFB) and Output Feedback (OFB) cipher modes.</summary>
+  /// <exception cref="T:System.Security.Cryptography.CryptographicException">The feedback size is larger than the block size.</exception>
+  /// <returns>The feedback size in bits.</returns>
+  public int FeedbackSize { get; set; }
+
+  /// <summary>Gets or sets the initialization vector (`System.Security.Cryptography.SymmetricAlgorithm.IV`) for the symmetric algorithm.</summary>
+  /// <exception cref="T:System.ArgumentNullException">An attempt was made to set the initialization vector to `null`.</exception>
+  /// <exception cref="T:System.Security.Cryptography.CryptographicException">An attempt was made to set the initialization vector to an invalid size.</exception>
+  /// <returns>The initialization vector.</returns>
+  public byte[] IV { get; set; }
+
+  /// <summary>Gets or sets the symmetric key that is used for encryption and decryption.</summary>
+  /// <exception cref="T:System.ArgumentNullException">The value for the key is `null`.</exception>
+  /// <exception cref="T:System.Security.Cryptography.CryptographicException">The size of the key is invalid.</exception>
+  /// <returns>The symmetric key that is used for encryption and decryption.</returns>
+  public byte[] Key { get; set; }
+
+  /// <summary>Gets or sets the size, in bits, of the secret key.</summary>
+  /// <returns>The size, in bits, of the key.</returns>
+  public int KeySize { get; set; }
+
+  /// <summary>Gets the block sizes, in bits, that are supported by the symmetric algorithm.</summary>
+  /// <returns>An array that contains the block sizes supported by the algorithm.</returns>
+  public KeySizes[] LegalBlockSizes { get; }
+
+  /// <summary>Gets the key sizes, in bits, that are supported by the symmetric algorithm.</summary>
+  /// <returns>An array that contains the key sizes supported by the algorithm.</returns>
+  public KeySizes[] LegalKeySizes { get; }
+
+  /// <summary>Gets or sets the mode for operation of the symmetric algorithm.</summary>
+  /// <exception cref="T:System.Security.Cryptography.CryptographicException">The cipher mode is not one of the `System.Security.Cryptography.CipherMode` values.</exception>
+  /// <returns>The mode for operation of the symmetric algorithm. The default is `System.Security.Cryptography.CipherMode.CBC`.</returns>
+  public CipherMode Mode { get; set; }
+
+  /// <summary>Gets or sets the padding mode used in the symmetric algorithm.</summary>
+  /// <exception cref="T:System.Security.Cryptography.CryptographicException">The padding mode is not one of the `System.Security.Cryptography.PaddingMode` values.</exception>
+  /// <returns>The padding mode used in the symmetric algorithm. The default is `System.Security.Cryptography.PaddingMode.PKCS7`.</returns>
+  public PaddingMode Padding { get; set; }
+
+  /// <summary>Initializes a new instance of the `System.Security.Cryptography.AesCryptoServiceProvider` class.</summary>
+  /// <exception cref="T:System.PlatformNotSupportedException">There is no supported key size for the current platform.</exception>
+  public AesCryptoServiceProvider();
+
+  /// <summary>Creates a symmetric AES decryptor object using the current key and initialization vector (IV).</summary>
+  /// <exception cref="T:System.Security.Cryptography.CryptographicException">The current key is invalid or missing.</exception>
+  /// <returns>A symmetric AES decryptor object.</returns>
+  public ICryptoTransform CreateDecryptor();
+
+  /// <summary>Creates a symmetric AES decryptor object using the specified key and initialization vector (IV).</summary>
+  /// <param name="rgbKey">The secret key to use for the symmetric algorithm.</param>
+  /// <param name="rgbIV">The initialization vector to use for the symmetric algorithm.</param>
+  /// <exception cref="T:System.ArgumentNullException">`key` or `iv` is `null`.</exception>
+  /// <exception cref="T:System.ArgumentException">`key` is invalid.</exception>
+  /// <returns>A symmetric AES decryptor object.</returns>
+  public ICryptoTransform CreateDecryptor(byte[] rgbKey, byte[] rgbIV);
+
+  /// <summary>Creates a symmetric AES encryptor object using the current key and initialization vector (IV).</summary>
+  /// <returns>A symmetric AES encryptor object.</returns>
+  public ICryptoTransform CreateEncryptor();
+
+  /// <summary>Creates a symmetric encryptor object using the specified key and initialization vector (IV).</summary>
+  /// <param name="rgbKey">The secret key to use for the symmetric algorithm.</param>
+  /// <param name="rgbIV">The initialization vector to use for the symmetric algorithm.</param>
+  /// <exception cref="T:System.ArgumentNullException">The `key` or `iv` parameter is `null`.</exception>
+  /// <exception cref="T:System.ArgumentException">`key` is invalid.</exception>
+  /// <returns>A symmetric AES encryptor object.</returns>
+  public ICryptoTransform CreateEncryptor(byte[] rgbKey, byte[] rgbIV);
+
+  /// <summary>Generates a random initialization vector (IV) to use for the algorithm.</summary>
+  /// <exception cref="T:System.Security.Cryptography.CryptographicException">The initialization vector (IV) could not be generated.</exception>
+  public void GenerateIV();
+
+  /// <summary>Generates a random key to use for the algorithm.</summary>
+  /// <exception cref="T:System.Security.Cryptography.CryptographicException">The key could not be generated.</exception>
+  public void GenerateKey();
+}

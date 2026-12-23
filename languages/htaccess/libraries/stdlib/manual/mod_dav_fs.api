@@ -1,0 +1,4 @@
+--- Enable lock discovery
+--- Module `mod_dav_fs`.
+---@directive DavLockDiscovery
+---@syntax DavLockDiscovery on|off

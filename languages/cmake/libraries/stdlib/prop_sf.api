@@ -1,0 +1,243 @@
+--- Is this source file an abstract class.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/ABSTRACT.html)
+---@property ABSTRACT
+
+--- Additional options for `rcc` when using `AUTORCC`
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/AUTORCC_OPTIONS.html)
+---@property AUTORCC_OPTIONS
+
+--- Additional options for `uic` when using `AUTOUIC`
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/AUTOUIC_OPTIONS.html)
+---@property AUTOUIC_OPTIONS
+
+--- Preprocessor definitions for compiling a source file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/COMPILE_DEFINITIONS.html)
+---@property COMPILE_DEFINITIONS
+
+--- Prefer the `COMPILE_DEFINITIONS` source-file property with `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/COMPILE_DEFINITIONS_CONFIG.html)
+---@property COMPILE_DEFINITIONS_<CONFIG>
+
+--- Additional flags to be added when compiling this source file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/COMPILE_FLAGS.html)
+---@property COMPILE_FLAGS
+
+--- List of additional options to pass to the compiler.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/COMPILE_OPTIONS.html)
+---@property COMPILE_OPTIONS
+
+--- `CXX_SCAN_FOR_MODULES` is a boolean specifying whether CMake will scan the source for C++ module dependencies. See also the `CXX_SCAN_FOR_MODULES` file set property which, if set, overrides the per-source settings and the `CXX_SCAN_FOR_MODULES` target property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/CXX_SCAN_FOR_MODULES.html)
+---@property CXX_SCAN_FOR_MODULES
+
+--- If set to true then this is an object file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/EXTERNAL_OBJECT.html)
+---@property EXTERNAL_OBJECT
+
+--- Set to `FIXED` or `FREE` to indicate the Fortran source layout.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/Fortran_FORMAT.html)
+---@property Fortran_FORMAT
+
+--- Control whether the Fortran source file should be unconditionally preprocessed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/Fortran_PREPROCESS.html)
+---@property Fortran_PREPROCESS
+
+--- Is this source file generated as part of the build or CMake process.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/GENERATED.html)
+---@property GENERATED
+
+--- Is this source file only a header file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/HEADER_FILE_ONLY.html)
+---@property HEADER_FILE_ONLY
+
+--- List of preprocessor include file search directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/INCLUDE_DIRECTORIES.html)
+---@property INCLUDE_DIRECTORIES
+
+--- Set the installed object name (without the object extension) of the source file. An empty string value disables custom object naming. The value must be a relative path, and may not include special directory components (e.g., `..`).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/INSTALL_OBJECT_NAME.html)
+---@property INSTALL_OBJECT_NAME
+
+--- Ninja only: Pool used for compiling.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/JOB_POOL_COMPILE.html)
+---@property JOB_POOL_COMPILE
+
+--- Make the output file have the same extension as the source file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/KEEP_EXTENSION.html)
+---@property KEEP_EXTENSION
+
+--- Specify a list of text labels associated with a source file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/LABELS.html)
+---@property LABELS
+
+--- Specify the language used to compile a source file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/LANGUAGE.html)
+---@property LANGUAGE
+
+--- The full path to a source file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/LOCATION.html)
+---@property LOCATION
+
+--- Place a source file inside a Application Bundle (`MACOSX_BUNDLE`), Core Foundation Bundle (`BUNDLE`), or Framework Bundle (`FRAMEWORK`). It is applicable for macOS and iOS.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/MACOSX_PACKAGE_LOCATION.html)
+---@property MACOSX_PACKAGE_LOCATION
+
+--- Additional files on which a compiled object file depends.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/OBJECT_DEPENDS.html)
+---@property OBJECT_DEPENDS
+
+--- Set the object name (without the object extension) of the source file. An empty string value disables custom object naming. The value must be a relative path, and may not include special directory components (e.g., `..`).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/OBJECT_NAME.html)
+---@property OBJECT_NAME
+
+--- Additional outputs for a `Ninja` or `Makefile Generators` rule.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/OBJECT_OUTPUTS.html)
+---@property OBJECT_OUTPUTS
+
+--- Patterns specification for instantiating the rule `<RULE>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/RULE_PATTERNS.html)
+---@property <RULE>_PATTERNS
+
+--- This property controls the type of output generated by the Rust compiler. Can be one of several values:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/Rust_EMIT.html)
+---@property Rust_EMIT
+
+--- Exclude the source file from `AUTOMOC`, `AUTOUIC` and `AUTORCC` processing (for Qt projects).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/SKIP_AUTOGEN.html)
+---@property SKIP_AUTOGEN
+
+--- Exclude the source file from `AUTOMOC` processing (for Qt projects).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/SKIP_AUTOMOC.html)
+---@property SKIP_AUTOMOC
+
+--- Exclude the source file from `AUTORCC` processing (for Qt projects).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/SKIP_AUTORCC.html)
+---@property SKIP_AUTORCC
+
+--- Exclude the source file from `AUTOUIC` processing (for Qt projects).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/SKIP_AUTOUIC.html)
+---@property SKIP_AUTOUIC
+
+--- This property allows you to exclude a specific source file from the linting process. The linting process involves running tools such as `<LANG>_CPPLINT`, `<LANG>_CLANG_TIDY`, `<LANG>_CPPCHECK`, `<LANG>_ICSTAT`, `<LANG>_PVS_STUDIO` and `<LANG>_INCLUDE_WHAT_YOU_USE` on the source files, as well as compiling header files as part of `VERIFY_INTERFACE_HEADER_SETS`. By setting `SKIP_LINTING` on a source file, the mentioned linting tools will not be executed for that particular file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/SKIP_LINTING.html)
+---@property SKIP_LINTING
+
+--- Is this source file skipped by `PRECOMPILE_HEADERS` feature.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/SKIP_PRECOMPILE_HEADERS.html)
+---@property SKIP_PRECOMPILE_HEADERS
+
+--- Setting this property to true ensures the source file will be skipped by unity builds when its associated target has its `UNITY_BUILD` property set to true. The source file will instead be compiled on its own in the same way as it would with unity builds disabled.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/SKIP_UNITY_BUILD_INCLUSION.html)
+---@property SKIP_UNITY_BUILD_INCLUSION
+
+--- Define a group for the source file in IDE project generation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/SOURCE_GROUP.html)
+---@property SOURCE_GROUP
+
+--- Is this just a name for a rule.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/SYMBOLIC.html)
+---@property SYMBOLIC
+
+--- This property sets the path for the Swift dependency file (swiftdeps) for the source. If one is not specified, it will default to `<OBJECT>.swiftdeps`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/Swift_DEPENDENCIES_FILE.html)
+---@property Swift_DEPENDENCIES_FILE
+
+--- This property controls where the Swift diagnostics are serialized.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/Swift_DIAGNOSTICS_FILE.html)
+---@property Swift_DIAGNOSTICS_FILE
+
+--- This property controls which *bucket* the source will be part of when the `UNITY_BUILD_MODE` is set to `GROUP`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/UNITY_GROUP.html)
+---@property UNITY_GROUP
+
+--- Sets the `<CopyToOutputDirectory>` tag for a source file in a Visual Studio project file. Valid values are `Never`, `Always` and `PreserveNewest`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_COPY_TO_OUT_DIR.html)
+---@property VS_COPY_TO_OUT_DIR
+
+--- Visual Studio and CSharp source-file-specific configuration.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_CSHARP_tagname.html)
+---@property VS_CSHARP_<tagname>
+
+--- A boolean property that disables parallel building for the source file in Visual Studio if it is built via `add_custom_command` and is the `MAIN_DEPENDENCY` input for the custom command. See policy `CMP0147`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_CUSTOM_COMMAND_DISABLE_PARALLEL_BUILD.html)
+---@property VS_CUSTOM_COMMAND_DISABLE_PARALLEL_BUILD
+
+--- Mark a source file as content for deployment with a Windows Phone or Windows Store application when built with a `Visual Studio Generators`. The value must evaluate to either `1` or `0` and may use `generator expressions <cmake-generator-expressions(7)>` to make the choice based on the build configuration. The `.vcxproj` file entry for the source file will be marked either `DeploymentContent` or `ExcludedFromBuild` for values `1` and `0`, respectively.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_DEPLOYMENT_CONTENT.html)
+---@property VS_DEPLOYMENT_CONTENT
+
+--- Specifies the deployment location for a content source file with a Windows Phone or Windows Store application when built with a `Visual Studio generators <cmake-generators(7)>`. This property is only applicable when using `VS_DEPLOYMENT_CONTENT`. The value represent the path relative to the app package and applies to all configurations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_DEPLOYMENT_LOCATION.html)
+---@property VS_DEPLOYMENT_LOCATION
+
+--- Boolean property to specify if the file should be included within a VSIX (Visual Studio Integration Extension) extension package. This is needed for development of Visual Studio extensions.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_INCLUDE_IN_VSIX.html)
+---@property VS_INCLUDE_IN_VSIX
+
+--- This property allows to specify the resource generator to be used on this file. It defaults to `PublicResXFileCodeGenerator` if not set.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_RESOURCE_GENERATOR.html)
+---@property VS_RESOURCE_GENERATOR
+
+--- Add arbitrary MSBuild item metadata to a file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_SETTINGS.html)
+---@property VS_SETTINGS
+
+--- Disable compiler optimizations for an `.hlsl` source file. This adds the `-Od` flag to the command line for the FxCompiler tool. Specify the value `true` for this property to disable compiler optimizations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_SHADER_DISABLE_OPTIMIZATIONS.html)
+---@property VS_SHADER_DISABLE_OPTIMIZATIONS
+
+--- Enable debugging information for an `.hlsl` source file. This adds the `-Zi` flag to the command line for the FxCompiler tool. Specify the value `true` to generate debugging information for the compiled shader.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_SHADER_ENABLE_DEBUG.html)
+---@property VS_SHADER_ENABLE_DEBUG
+
+--- Specifies the name of the entry point for the shader of a `.hlsl` source file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_SHADER_ENTRYPOINT.html)
+---@property VS_SHADER_ENTRYPOINT
+
+--- Set additional Visual Studio shader flags of a `.hlsl` source file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_SHADER_FLAGS.html)
+---@property VS_SHADER_FLAGS
+
+--- Specifies the shader model of a `.hlsl` source file. Some shader types can only be used with recent shader models
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_SHADER_MODEL.html)
+---@property VS_SHADER_MODEL
+
+--- Specifies a file name for the compiled shader object file for an `.hlsl` source file. This adds the `-Fo` flag to the command line for the FxCompiler tool.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_SHADER_OBJECT_FILE_NAME.html)
+---@property VS_SHADER_OBJECT_FILE_NAME
+
+--- Set filename for output header file containing object code of a `.hlsl` source file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_SHADER_OUTPUT_HEADER_FILE.html)
+---@property VS_SHADER_OUTPUT_HEADER_FILE
+
+--- Set the Visual Studio shader type of a `.hlsl` source file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_SHADER_TYPE.html)
+---@property VS_SHADER_TYPE
+
+--- Set name of variable in header file containing object code of a `.hlsl` source file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_SHADER_VARIABLE_NAME.html)
+---@property VS_SHADER_VARIABLE_NAME
+
+--- Override the MSBuild item type of a source file in a Visual Studio project.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_TOOL_OVERRIDE.html)
+---@property VS_TOOL_OVERRIDE
+
+--- Mark a Extensible Application Markup Language (XAML) source file as a different type than the default `Page`. The most common usage would be to set the default `App.xaml` file as `ApplicationDefinition`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/VS_XAML_TYPE.html)
+---@property VS_XAML_TYPE
+
+--- Exclude this source file from any code wrapping techniques.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/WRAP_EXCLUDE.html)
+---@property WRAP_EXCLUDE
+
+--- Set the `Xcode` `explicitFileType` attribute on its reference to a source file. CMake computes a default based on file extension but can be told explicitly with this property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/XCODE_EXPLICIT_FILE_TYPE.html)
+---@property XCODE_EXPLICIT_FILE_TYPE
+
+--- Add values to the `Xcode` `ATTRIBUTES` setting on its reference to a source file. Among other things, this can be used to set the role on a `.mig` file:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/XCODE_FILE_ATTRIBUTES.html)
+---@property XCODE_FILE_ATTRIBUTES
+
+--- Set the `Xcode` `lastKnownFileType` attribute on its reference to a source file. CMake computes a default based on file extension but can be told explicitly with this property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_sf/XCODE_LAST_KNOWN_FILE_TYPE.html)
+---@property XCODE_LAST_KNOWN_FILE_TYPE

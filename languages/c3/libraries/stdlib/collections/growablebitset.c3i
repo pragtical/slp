@@ -1,0 +1,77 @@
+<*
+  Use `import std::collections::growablebitset;` for growablebitset support. The module provides `GrowableBitSetList` and `GrowableBitSet`.
+*>
+module std::collections::growablebitset;
+
+  <*
+    Alias for `List{Type}` in `std::collections::growablebitset`.
+  *>
+  alias GrowableBitSetList;
+  <*
+    Bits constant used by `collections/growablebitset`. Refer to the named constant so the value follows the selected target.
+  *>
+  const BITS;
+
+  <*
+    @param initial_capacity : "The initial capacity of the underlying list"
+    @param [&inout] allocator : "The allocator to use"
+
+    @require initial_capacity > 0 : "The initial capacity must be at least 1"
+  *>
+  fn GrowableBitSet* GrowableBitSet.init(&self, Allocator allocator, sz initial_capacity = 1);
+
+  <*
+    @param initial_capacity : "The initial capacity of the underlying list"
+
+    @require initial_capacity > 0 : "The initial capacity must be at least 1"
+  *>
+  fn GrowableBitSet* GrowableBitSet.tinit(&self, sz initial_capacity = 1);
+  <*
+    Get for `GrowableBitSet`. Usage: `value.get(i)`.
+  *>
+  fn bool GrowableBitSet.get(&self, sz i);
+  <*
+    Count the distinct values represented by the set.
+  *>
+  fn sz GrowableBitSet.cardinality(&self);
+
+  <*
+    @return "Total number of (currently) available bits."
+  *>
+  fn sz GrowableBitSet.len(&self);
+
+  <*
+    @return "Number of bits needed to represent the set, i.e. highest set bit index + 1, or 0 if empty."
+  *>
+  fn sz GrowableBitSet.max_bit_set(&self);
+
+  <*
+    Free all memory associated with the set.
+  *>
+  fn void GrowableBitSet.free(&self);
+
+  <*
+    Set a bit in the bitset.
+
+    @param i : "The index to set"
+
+    @require i >= 0 : "Index was out of range"
+  *>
+  fn void GrowableBitSet.set(&self, sz i);
+  <*
+    Set bool for `GrowableBitSet`.
+  *>
+  fn void GrowableBitSet.set_bool(&self, sz i, bool value);
+
+  <*
+    Clear a bit in the bitset.
+
+    @param i : "The index to clear"
+
+    @require i >= 0 : "Index was out of range"
+  *>
+  fn void GrowableBitSet.unset(&self, sz i);
+  <*
+    Represents growable bit set in `collections/growablebitset`. Available operations include `init`, `tinit` and `get`.
+  *>
+  struct GrowableBitSet;

@@ -1,0 +1,183 @@
+--- Load `@use "sass:math";` before accessing this module.
+---@module math
+---@container math
+---@requires sass:math @use "sass:math";
+
+--- The closest 64-bit floating point approximation of the mathematical constant e.
+---@constant $e
+---@scope math
+---@requires sass:math @use "sass:math";
+
+--- The difference between 1 and the smallest 64-bit floating point number greater than 1 according to floating-point comparisons. Because of Sass numbers’ 10 digits of precision, in many cases this will appear to be 0.
+---@constant $epsilon
+---@scope math
+---@requires sass:math @use "sass:math";
+
+--- The maximum finite number that can be represented as a 64-bit floating point number.
+---@constant $max-number
+---@scope math
+---@requires sass:math @use "sass:math";
+
+--- The maximum integer n such that both n and n + 1 can be precisely represented as a 64-bit floating-point number.
+---@constant $max-safe-integer
+---@scope math
+---@requires sass:math @use "sass:math";
+
+--- The smallest positive number that can be represented as a 64-bit floating point number. Because of Sass numbers’ 10 digits of precision, in many cases this will appear to be 0.
+---@constant $min-number
+---@scope math
+---@requires sass:math @use "sass:math";
+
+--- The minimum integer n such that both n and n - 1 can be precisely represented as a 64-bit floating-point number.
+---@constant $min-safe-integer
+---@scope math
+---@requires sass:math @use "sass:math";
+
+--- The closest 64-bit floating point approximation of the mathematical constant π.
+---@constant $pi
+---@scope math
+---@requires sass:math @use "sass:math";
+
+--- Rounds $number up to the next highest whole number.
+---@function ceil($number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Restricts $number to the range between $min and $max. If $number is less than $min this returns $min, and if it’s greater than $max this returns $max.
+---@function clamp($min, $number, $max)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Rounds $number down to the next lowest whole number.
+---@function floor($number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Returns the highest of one or more numbers.
+---@function max($number...)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Returns the lowest of one or more numbers.
+---@function min($number...)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Rounds $number to the nearest whole number.
+---@function round($number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Returns the absolute value of $number. If $number is negative, this returns -$number, and if $number is positive, it returns $number as-is.
+---@function abs($number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Returns the length of the n-dimensional vector that has components equal to each $number. For example, for three numbers a, b, and c, this returns the square root of a² + b² + c².
+---@function hypot($number...)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Returns the logarithm of $number with respect to $base. If $base is null, the natural log is calculated.
+---@function log($number, $base: null)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Raises $base to the power of $exponent.
+---@function pow($base, $exponent)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Returns the square root of $number.
+---@function sqrt($number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Returns the cosine of $number.
+---@function cos($number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Returns the sine of $number.
+---@function sin($number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Returns the tangent of $number.
+---@function tan($number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Returns the arccosine of $number in deg.
+---@function acos($number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Returns the arcsine of $number in deg.
+---@function asin($number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Returns the arctangent of $number in deg.
+---@function atan($number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Returns the 2-argument arctangent of $y and $x in deg.
+---@function atan2($y, $x)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Returns whether $number1 and $number2 have compatible units.
+---@function compatible($number1, $number2)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return boolean
+
+--- Returns whether $number has no units.
+---@function is-unitless($number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return boolean
+
+--- Returns a string representation of $number’s units.
+---@function unit($number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return quoted string
+
+--- Returns the result of dividing $number1 by $number2.
+---@function div($number1, $number2)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Converts a unitless $number (usually a decimal between 0 and 1) to a percentage.
+---@function percentage($number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- If $limit is null, returns a random decimal number between 0 and 1.
+---@function random($limit: null)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number

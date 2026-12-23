@@ -1,0 +1,95 @@
+/// Use `string` from `core`.
+extend string {
+
+  /// Returns `true` if the string contains `substr`.
+  pub func contains(self, substr: Self) -> bool;
+
+  /// Returns `true` if the string starts with `p`.
+  pub func starts_with(self, p: Self) -> bool;
+
+  /// Returns `true` if the string ends with `p`.
+  pub func ends_with(self, p: Self) -> bool;
+
+  /// Returns the number of occurrences of `substr` in the string or 0 if no
+  /// `substr` could be found.
+  pub func count(self, substr: Self) -> uint;
+
+  /// Returns the contents before `sub` in the string.
+  /// If the substring is not found, it returns the full input string.
+  pub func all_before_of(self, sub: Self) -> Self;
+
+  /// Returns the contents before the last occurrence of `sub` in the string.
+  pub func all_before_of_last(self, sub: Self) -> Self;
+
+  /// Returns the contents after `sub` in the string. If the substring is
+  /// not found, it returns the full input string.
+  pub func all_after_of(self, sub: Self) -> Self;
+
+  /// Returns the contents after the last occurrence of `sub` in the string.
+  /// If the substring is not found, it returns the full input string.
+  pub func all_after_of_last(self, sub: Self) -> Self;
+
+  /// Returns the index of byte `b` if found in the string.
+  pub func index_of_byte(self, b: uint8) -> ?uint;
+
+  /// Returns the position of the first character of the input string.
+  /// It will return `none` if the input string can't be found.
+  pub func index_of(self, p: Self) -> ?uint;
+
+  /// Returns the position of the input string, starting search from `start` position.
+  pub func index_after_of(self, p: Self, start: uint) -> ?uint;
+
+  /// Returns the position of any of the characters in the input string if found.
+  pub func index_of_any(self, chars: Self) -> ?uint;
+
+  /// Linear search for the last index of `byte` inside a string.
+  pub func last_index_of_byte(self, byte: uint8) -> ?uint;
+
+  /// Returns the position of the last occurence of the input string.
+  pub func last_index_of(self, p: Self) -> ?uint;
+
+  /// Returns the string found between `start` string and `end` string.
+  pub func find_between(self, start: Self, end: Self) -> Self;
+
+  /// Strips any of the characters given in `cutset` from the start and end of
+  /// the string.
+  pub func trim(self, cutset: Self) -> Self;
+
+  /// Gets the new start and end indexes of a string when any of the characters
+  /// given in `cutset` were stripped from the start and end of the string. Should
+  /// be used as an input to `substr()`. If the string contains only the characters
+  /// in `cutset`, both values returned are zero.
+  pub func trim_indexes(self, cutset: Self) -> (uint, uint);
+
+  /// Strips any of the characters given in `cutset` from the left of the
+  /// string.
+  pub func trim_left(self, cutset: Self) -> Self;
+
+  /// Strips any of the characters given in `cutset` from the right of the
+  /// string.
+  pub func trim_right(self, cutset: Self) -> Self;
+
+  /// Strips any of ` `, `\n`, `\t`, `\v`, `\f`, `\r` from the start and end of
+  /// the string.
+  pub func trim_space(self) -> Self;
+
+  /// Replaces all occurences of `old_value` with the string passed in `new_value`.
+  pub func replace(self, old_value: Self, new_value: Self) -> Self;
+
+  /// Splits the string based on the passed `delim` substring. It returns the
+  /// first `nth` parts. When `nth` == 0, return all the splits.
+  /// The last returned element has the remainder of the string, even if the
+  /// remainder contains more `delim` substrings.
+  pub func split(self, delim: Self, nth: uint := 0) -> []Self;
+
+  /// Splits a string using the chars in the delimiter string as delimiters chars.
+  /// If the delimiter string is empty then `.split()` is used.
+  pub func split_any(self, delim: Self) -> []Self;
+
+  /// Splits the string by newline characters. `\r` (MacOS), `\n` (POSIX),
+  /// and `\r\n` (Windows) line endings are all supported (including mixed line endings).
+  /// NOTE: algorithm is "greedy", consuming '\r\n' as a single line ending with higher
+  /// priority than '\r' and '\n' as multiple endings
+  pub func split_into_lines(self) -> []Self;
+
+}

@@ -1,0 +1,191 @@
+<*
+  Use `import std::encoding::json;` for JSON support. The module provides `JsonFlavor`, `JsonIndent`, `load` and `parse`.
+*>
+module std::encoding::json;
+  <*
+    Represents JSON flavor in `encoding/json`. Pass to `InStream.parse_json()` and `InStream.tparse_json()`.
+  *>
+  enum JsonFlavor;
+
+  <*
+    Formatting indentation preference for JSON output.
+  *>
+  enum JsonIndent;
+
+  <*
+    Failure indicating invalid escape sequence. Match `INVALID_ESCAPE_SEQUENCE` when handling an optional result from `std::encoding::json`.
+  *>
+  excuse INVALID_ESCAPE_SEQUENCE;
+
+  <*
+    Failure indicating invalid number. Match `INVALID_NUMBER` when handling an optional result from `std::encoding::json`.
+  *>
+  excuse INVALID_NUMBER;
+
+  <*
+    Failure indicating max depth reached. Match `MAX_DEPTH_REACHED` when handling an optional result from `std::encoding::json`.
+  *>
+  excuse MAX_DEPTH_REACHED;
+
+  <*
+    Failure indicating unexpected character. Match `UNEXPECTED_CHARACTER` when handling an optional result from `std::encoding::json`.
+  *>
+  excuse UNEXPECTED_CHARACTER;
+
+  <*
+    Parse InStream fully into a dynamic JSON DOM tree.
+
+    @param allocator : "The allocator to use for the buffer and Object tree"
+    @param flavor : "JSON or JSONC comments support"
+    @return "The parsed Object* tree on success."
+    @return? UNEXPECTED_CHARACTER, INVALID_ESCAPE_SEQUENCE, INVALID_NUMBER, MAX_DEPTH_REACHED : "Parsing failure faults."
+  *>
+  fn Object*? InStream.parse_json(&self, Allocator allocator, JsonFlavor flavor = JSONC);
+
+  <*
+    Parse InStream fully using temporary allocator `tmem`.
+
+    @param flavor : "JSON or JSONC comments support"
+    @return "The parsed Object* tree on success."
+    @return? UNEXPECTED_CHARACTER, INVALID_ESCAPE_SEQUENCE, INVALID_NUMBER, MAX_DEPTH_REACHED : "Parsing failure faults."
+  *>
+  fn Object*? InStream.tparse_json(&self, JsonFlavor flavor = JSONC);
+
+  <*
+    Parse String contents into a dynamic JSON DOM tree.
+
+    @param allocator : "The allocator to use for the resulting Object tree"
+    @param flavor : "JSON or JSONC comments support"
+    @return "The parsed Object* tree on success."
+    @return? UNEXPECTED_CHARACTER, INVALID_ESCAPE_SEQUENCE, INVALID_NUMBER, MAX_DEPTH_REACHED : "Parsing failure faults."
+  *>
+  fn Object*? String.parse_json(&self, Allocator allocator, JsonFlavor flavor = JSONC);
+
+  <*
+    Parse String contents using temporary allocator `tmem`.
+
+    @param flavor : "JSON or JSONC comments support"
+    @return "The parsed Object* tree on success."
+    @return? UNEXPECTED_CHARACTER, INVALID_ESCAPE_SEQUENCE, INVALID_NUMBER, MAX_DEPTH_REACHED : "Parsing failure faults."
+  *>
+  fn Object*? String.tparse_json(&self, JsonFlavor flavor = JSONC);
+
+  <*
+    Parse InStream fully into a dynamic JSON DOM tree using a given allocator.
+
+    @param allocator : "The allocator to use for the buffer and Object tree"
+    @param s : "The input stream to read and parse"
+    @param flavor : "JSON or JSONC comments support"
+    @return "The parsed Object* tree on success."
+    @return? UNEXPECTED_CHARACTER, INVALID_ESCAPE_SEQUENCE, INVALID_NUMBER, MAX_DEPTH_REACHED : "Parsing failure faults."
+  *>
+  fn Object*? load(Allocator allocator, InStream s, JsonFlavor flavor = JSONC);
+
+  <*
+    Parse String contents into a dynamic JSON DOM tree using a given allocator.
+
+    @param allocator : "The allocator to use for the resulting Object tree"
+    @param s : "The JSON string to parse"
+    @param flavor : "JSON or JSONC comments support"
+    @return "The parsed Object* tree on success."
+    @return? UNEXPECTED_CHARACTER, INVALID_ESCAPE_SEQUENCE, INVALID_NUMBER, MAX_DEPTH_REACHED : "Parsing failure faults."
+  *>
+  fn Object*? parse(Allocator allocator, String s, JsonFlavor flavor = JSONC);
+
+  <*
+    Parse InStream fully into a dynamic JSON DOM tree using temporary allocator `tmem`.
+
+    @param s : "The input stream to read and parse"
+    @param flavor : "JSON or JSONC comments support"
+    @return "The parsed Object* tree on success."
+    @return? UNEXPECTED_CHARACTER, INVALID_ESCAPE_SEQUENCE, INVALID_NUMBER, MAX_DEPTH_REACHED : "Parsing failure faults."
+  *>
+  fn Object*? tload(InStream s, JsonFlavor flavor = JSONC);
+
+  <*
+    Parse String contents into a dynamic JSON DOM tree using temporary allocator `tmem`.
+
+    @param s : "The JSON string to parse"
+    @param flavor : "JSON or JSONC comments support"
+    @return "The parsed Object* tree on success."
+    @return? UNEXPECTED_CHARACTER, INVALID_ESCAPE_SEQUENCE, INVALID_NUMBER, MAX_DEPTH_REACHED : "Parsing failure faults."
+  *>
+  fn Object*? tparse(String s, JsonFlavor flavor = JSONC);
+
+  <*
+    Marshal a struct, array, or dynamic `Object*` DOM tree to a JSON `String`.
+    The struct may not contain a float which is inf or NaN.
+
+    #### Example:
+    ```
+    struct User { String name; int age; }
+    User user = { "Alice", 30 };
+    String json = json::marshal(tmem, user)!;
+    ```
+
+    @param allocator : "The allocator to use for the result"
+    @param value : "The struct or array value to marshal"
+    @param indent : "Indentation preference"
+    @require may_serialize($Typeof(value)) : "Expected a serializable type"
+    @return "The JSON string representation on success."
+  *>
+  macro String marshal(Allocator allocator, value, JsonIndent indent = NONE);
+
+  <*
+    Same as `json::marshal` but will give an optional result in case of invalid floats.
+
+    @param allocator : "The allocator to use for the result"
+    @param value : "The struct or array value to marshal"
+    @param indent : "Indentation preference"
+    @require may_serialize($Typeof(value)) : "Expected a serializable type"
+    @return "The JSON string representation on success."
+    @return? INVALID_NUMBER : "If an invalid float (inf or NaN) is encountered."
+  *>
+  macro String? marshal_try(Allocator allocator, value, JsonIndent indent = NONE);
+
+  <*
+    Check at compile time if a given type can be serialized to JSON.
+
+    @param $Type : "The type to check"
+    @return "True if the type is serializable, false otherwise"
+  *>
+  macro bool may_serialize($Type);
+
+  <*
+    Unmarshal JSON directly into a native C3 variable of the specified $Type, returning it on success.
+
+    #### Example:
+    ```
+    struct User { String name; int age; }
+    User user = json::unmarshal(tmem, `{"name":"Alice","age":30}`, User)!;
+    ```
+
+    @param allocator : "The allocator to use for the results (slices, strings)"
+    @param input : "The JSON input (String or InStream)"
+    @param $Type : "The target type to deserialize into"
+    @return "The populated native data structure on success."
+    @return? UNEXPECTED_CHARACTER, INVALID_ESCAPE_SEQUENCE, INVALID_NUMBER, MAX_DEPTH_REACHED : "If JSON parsing fails."
+    @return? encoding::MALFORMED_DATA : "If the JSON does not match the type"
+
+    @require $Typeof(input) == String || $defined(InStream x = input) : "Input must be a String an InStream"
+  *>
+  macro unmarshal(Allocator allocator, input, $Type);
+
+  <*
+    Marshal a struct, array or dynamic Object* to JSON, writing directly to an output stream.
+
+    #### Example:
+    ```
+    struct User { String name; int age; }
+    User user = { "Alice", 30 };
+    json::marshal_to(&io::stdout(), user, TAB)!;
+    ```
+
+    @param stream : "The stream to serialize to"
+    @param value : "The struct or array value to marshal"
+    @param indent : "Indentation preference"
+    @require may_serialize($Typeof(value)) : "Expected a serializable type"
+    @return "Success."
+    @return? INVALID_NUMBER, io::fprintf! : "If an invalid float (inf or NaN) or stream error occurs."
+  *>
+  macro void? marshal_to(OutStream stream, value, JsonIndent indent = NONE);

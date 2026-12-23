@@ -1,0 +1,14 @@
+--- The maximum number of referral hops to chase before terminating an LDAP query.
+--- Module `mod_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive LDAPReferralHopLimit
+---@syntax LDAPReferralHopLimit number
+
+--- Enable referral chasing during queries to the LDAP server.
+--- Module `mod_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive LDAPReferrals
+---@syntax LDAPReferrals On|Off|default
+
+--- Sets the file containing or nickname referring to a per connection client certificate. Not all LDAP toolkits support per connection client certificates.
+--- Module `mod_ldap`.
+---@directive LDAPTrustedClientCert
+---@syntax LDAPTrustedClientCert type directory-path/filename/nickname [password]

@@ -1,0 +1,84 @@
+<*
+Use `import std::os;` to access the target-specific declarations supported by your build.
+*>
+module std::os;
+
+  <*
+    Platform type from `std::os`. Use `os::DylibOpenOptions` for the target ABI instead of assuming a fixed layout.
+  *>
+  bitstruct DylibOpenOptions;
+
+  <*
+    Use the named platform constant `os::DLOPEN_SUPPORTED`. A target definition is `$feat(WIN32) || $feat(POSIX)`.
+  *>
+  const DLOPEN_SUPPORTED;
+
+  <*
+    Failure indicating dylib not found. Match `DYLIB_NOT_FOUND` when handling an optional result from `std::os`.
+  *>
+  excuse DYLIB_NOT_FOUND;
+
+  <*
+    Failure indicating symbol not found. Match `SYMBOL_NOT_FOUND` when handling an optional result from `std::os`.
+  *>
+  excuse SYMBOL_NOT_FOUND;
+
+  <*
+    Call `dlopen` from `std::os`. Check the target feature before relying on this platform API.
+  *>
+  fn DylibHandle dlopen(ZString name, DylibOpenOptions opts = {});
+
+  <*
+    Call `dlopen_any` from `std::os`. Check the target feature before relying on this platform API.
+  *>
+  fn DylibHandle? dlopen_any(ZString... names, DylibOpenOptions opts = {});
+
+  <*
+    @ensure !!return
+  *>
+  fn DylibHandle? dlopen_try(ZString name, DylibOpenOptions opts = {});
+
+  <*
+    Call `num_cpu` from `std::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX, ANDROID)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  fn int num_cpu();
+
+  <*
+    Call `DylibHandle.close` from `std::os`. Check the target feature before relying on this platform API.
+  *>
+  fn void DylibHandle.close(&self);
+
+  <*
+    Exit the process with a given exit code. This will typically call 'exit' in LibC
+  *>
+  fn void exit(int result);
+
+  <*
+    Exit the process with a given exit code. This will typically call '_Exit' in LibC
+    usually bypassing '@finalizer' functions.
+  *>
+  fn void fastexit(int result);
+
+  <*
+    @require [handle] !!handle : "Handle must be initialized"
+    @require [name] name != null : "The name may not be empty"
+
+    @return "The symbol if found"
+  *>
+  fn void* dlsym(DylibHandle handle, ZString name);
+
+  <*
+    @require [handle] !!handle : "Handle must be initialized"
+    @require [name] name != null : "The name may not be empty"
+
+    @return "The symbol if found"
+    @ensure return != null
+  *>
+  fn void*? dlsym_try(DylibHandle handle, ZString name);
+
+  <*
+    Platform type from `std::os`. Use `os::DylibHandle` for the target ABI instead of assuming a fixed layout.
+  *>
+  typedef DylibHandle;

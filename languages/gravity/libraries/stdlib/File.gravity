@@ -1,0 +1,62 @@
+/// Optional runtime file module. Use `File.open` to perform several operations on one handle.
+class File {
+  /// Read the file size in bytes before allocating storage.
+  /// @return Int
+  static func size(path) {}
+
+  /// Check whether a path exists. A subsequent open can still fail.
+  /// @return Bool
+  static func exists(path) {}
+
+  /// Remove the file at the supplied path. Verify the path before calling.
+  static func delete(path) {}
+
+  /// Read an entire file by name. Use a handle for incremental reads.
+  /// @return String
+  static func read(path) {}
+
+  /// Write the supplied text at the given path. Existing contents may be replaced.
+  static func write(path, text) {}
+
+  /// Combine a filename and directory using the runtime's path convention.
+  /// @return String
+  static func buildpath(file, path) {}
+
+  /// Test whether the named filesystem entry is a directory.
+  /// @return Bool
+  static func is_directory(path) {}
+
+  /// Create a directory. Its parent must be accessible to the process.
+  static func directory_create(path) {}
+
+  /// Visit entries with the closure. Set `recursive` to include subdirectories.
+  /// @return Int
+  static func directory_scan(path, recursive, callback) {}
+
+  /// Open a stream. For example, `File.open("data.txt", "r")` requests read access. Close the returned handle after use.
+  /// @return File
+  static func open(path, mode) {}
+
+  /// Read up to a delimiter. Pass a newline to process a text file line by line.
+  /// @return String
+  func read(separator) {}
+
+  /// Write text to the open stream. Flush before another reader needs the output.
+  func write(text) {}
+
+  /// Move the file position relative to the origin specified by the second integer.
+  func seek(offset, whence) {}
+
+  /// Inspect the end-of-file flag after a read.
+  /// @return Bool
+  func eof() {}
+
+  /// Inspect the stream's error indicator after a failed operation.
+  func error() {}
+
+  /// Send buffered output to the underlying stream without closing the handle.
+  func flush() {}
+
+  /// Release the stream. Open a new handle for subsequent operations.
+  func close() {}
+}

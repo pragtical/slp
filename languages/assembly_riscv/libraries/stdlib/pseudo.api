@@ -1,0 +1,695 @@
+--- Branch if the source is equal to zero.
+---@instruction beqz
+---@syntax beqz xs1, label
+---@provider RISC-V · assembler pseudo-instruction
+---@example beqz a1, target
+
+--- Branch if the source is greater than or equal to zero.
+---@instruction bgez
+---@syntax bgez xs1, label
+---@provider RISC-V · assembler pseudo-instruction
+---@example bgez a1, target
+
+--- Branch if the first signed integer is greater than the second.
+---@instruction bgt
+---@syntax bgt xs1, xs2, label
+---@provider RISC-V · assembler pseudo-instruction
+---@example bgt a1, a2, target
+
+--- Branch if the first unsigned integer is greater than the second.
+---@instruction bgtu
+---@syntax bgtu xs1, xs2, label
+---@provider RISC-V · assembler pseudo-instruction
+---@example bgtu a1, a2, target
+
+--- Branch if the source is greater than zero.
+---@instruction bgtz
+---@syntax bgtz xs1, label
+---@provider RISC-V · assembler pseudo-instruction
+---@example bgtz a1, target
+
+--- Branch if the first signed integer is less than or equal to the second.
+---@instruction ble
+---@syntax ble xs1, xs2, label
+---@provider RISC-V · assembler pseudo-instruction
+---@example ble a1, a2, target
+
+--- Branch if the first unsigned integer is less than or equal to the second.
+---@instruction bleu
+---@syntax bleu xs1, xs2, label
+---@provider RISC-V · assembler pseudo-instruction
+---@example bleu a1, a2, target
+
+--- Branch if the source is less than or equal to zero.
+---@instruction blez
+---@syntax blez xs1, label
+---@provider RISC-V · assembler pseudo-instruction
+---@example blez a1, target
+
+--- Branch if the source is less than zero.
+---@instruction bltz
+---@syntax bltz xs1, label
+---@provider RISC-V · assembler pseudo-instruction
+---@example bltz a1, target
+
+--- Branch if the source is not equal to zero.
+---@instruction bnez
+---@syntax bnez xs1, label
+---@provider RISC-V · assembler pseudo-instruction
+---@example bnez a1, target
+
+--- Sign-extend the low 32 bits on RV64. If the assembler lacks this alias, use `c.addiw xd, 0`.
+---@instruction c.sext.w
+---@syntax c.sext.w xd
+---@provider RISC-V · assembler pseudo-instruction
+---@example c.sext.w a0
+
+--- Emit the compressed all-zero illegal instruction.
+---@instruction c.unimp
+---@syntax c.unimp
+---@provider RISC-V · assembler pseudo-instruction
+---@example c.unimp
+
+--- Call a procedure, saving the return address in `ra`.
+---@instruction call
+---@syntax call label
+---@provider RISC-V · assembler pseudo-instruction
+---@example call target
+
+--- Clear selected bits in the CSR using a register.
+---@instruction csrc
+---@syntax csrc csr, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example csrc fcsr, a1
+
+--- Clear selected bits in the CSR using an unsigned five-bit immediate.
+---@instruction csrci
+---@syntax csrci csr, imm
+---@provider RISC-V · assembler pseudo-instruction
+---@example csrci fcsr, 1
+
+--- Read a control and status register without writing to it.
+---@instruction csrr
+---@syntax csrr xd, csr
+---@provider RISC-V · assembler pseudo-instruction
+---@example csrr a0, fcsr
+
+--- Set selected bits in the CSR using a register.
+---@instruction csrs
+---@syntax csrs csr, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example csrs fcsr, a1
+
+--- Set selected bits in the CSR using an unsigned five-bit immediate.
+---@instruction csrsi
+---@syntax csrsi csr, imm
+---@provider RISC-V · assembler pseudo-instruction
+---@example csrsi fcsr, 1
+
+--- Write a new value to the CSR using a register.
+---@instruction csrw
+---@syntax csrw csr, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example csrw fcsr, a1
+
+--- Write a new value to the CSR using an unsigned five-bit immediate.
+---@instruction csrwi
+---@syntax csrwi csr, imm
+---@provider RISC-V · assembler pseudo-instruction
+---@example csrwi fcsr, 1
+
+--- Clear the sign bit of a double-precision value.
+---@instruction fabs.d
+---@syntax fabs.d fd, fs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fabs.d fa0, fa1
+
+--- Clear the sign bit of a half-precision value.
+---@instruction fabs.h
+---@syntax fabs.h fd, fs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fabs.h fa0, fa1
+
+--- Clear the sign bit of a quadruple-precision value.
+---@instruction fabs.q
+---@syntax fabs.q fd, fs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fabs.q fa0, fa1
+
+--- Clear the sign bit of a single-precision value.
+---@instruction fabs.s
+---@syntax fabs.s fd, fs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fabs.s fa0, fa1
+
+--- Test whether the first double-precision value is at least the second.
+---@instruction fge.d
+---@syntax fge.d xd, fs1, fs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example fge.d a0, fa1, fa2
+
+--- Test whether the first half-precision value is at least the second.
+---@instruction fge.h
+---@syntax fge.h xd, fs1, fs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example fge.h a0, fa1, fa2
+
+--- Test whether the first quadruple-precision value is at least the second.
+---@instruction fge.q
+---@syntax fge.q xd, fs1, fs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example fge.q a0, fa1, fa2
+
+--- Test whether the first single-precision value is at least the second.
+---@instruction fge.s
+---@syntax fge.s xd, fs1, fs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example fge.s a0, fa1, fa2
+
+--- Test whether the first double-precision value exceeds the second.
+---@instruction fgt.d
+---@syntax fgt.d xd, fs1, fs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example fgt.d a0, fa1, fa2
+
+--- Test whether the first half-precision value exceeds the second.
+---@instruction fgt.h
+---@syntax fgt.h xd, fs1, fs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example fgt.h a0, fa1, fa2
+
+--- Test whether the first quadruple-precision value exceeds the second.
+---@instruction fgt.q
+---@syntax fgt.q xd, fs1, fs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example fgt.q a0, fa1, fa2
+
+--- Test whether the first single-precision value exceeds the second.
+---@instruction fgt.s
+---@syntax fgt.s xd, fs1, fs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example fgt.s a0, fa1, fa2
+
+--- Copy a double-precision value without conversion.
+---@instruction fmv.d
+---@syntax fmv.d fd, fs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fmv.d fa0, fa1
+
+--- Copy a half-precision value without conversion.
+---@instruction fmv.h
+---@syntax fmv.h fd, fs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fmv.h fa0, fa1
+
+--- Copy a quadruple-precision value without conversion.
+---@instruction fmv.q
+---@syntax fmv.q fd, fs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fmv.q fa0, fa1
+
+--- Copy a single-precision value without conversion.
+---@instruction fmv.s
+---@syntax fmv.s fd, fs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fmv.s fa0, fa1
+
+--- Copy the low 32 bits into a floating-point register.
+---@instruction fmv.s.x
+---@syntax fmv.s.x fd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fmv.s.x fa0, a1
+
+--- Copy floating-point bits to a sign-extended integer register.
+---@instruction fmv.x.s
+---@syntax fmv.x.s xd, fs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fmv.x.s a0, fa1
+
+--- Invert the sign bit of a double-precision value.
+---@instruction fneg.d
+---@syntax fneg.d fd, fs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fneg.d fa0, fa1
+
+--- Invert the sign bit of a half-precision value.
+---@instruction fneg.h
+---@syntax fneg.h fd, fs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fneg.h fa0, fa1
+
+--- Invert the sign bit of a quadruple-precision value.
+---@instruction fneg.q
+---@syntax fneg.q fd, fs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fneg.q fa0, fa1
+
+--- Invert the sign bit of a single-precision value.
+---@instruction fneg.s
+---@syntax fneg.s fd, fs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fneg.s fa0, fa1
+
+--- Read the floating-point control and status register.
+---@instruction frcsr
+---@syntax frcsr xd
+---@provider RISC-V · assembler pseudo-instruction
+---@example frcsr a0
+
+--- Read the accrued exception flags.
+---@instruction frflags
+---@syntax frflags xd
+---@provider RISC-V · assembler pseudo-instruction
+---@example frflags a0
+
+--- Read the rounding mode.
+---@instruction frrm
+---@syntax frrm xd
+---@provider RISC-V · assembler pseudo-instruction
+---@example frrm a0
+
+--- Replace the floating-point control and status register and return the previous value.
+---@instruction fscsr
+---@syntax fscsr xd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fscsr a0, a1
+
+--- Replace the accrued exception flags and return the previous value.
+---@instruction fsflags
+---@syntax fsflags xd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fsflags a0, a1
+
+--- Replace the accrued exception flags with an immediate and return the previous value.
+---@instruction fsflagsi
+---@syntax fsflagsi xd, imm
+---@provider RISC-V · assembler pseudo-instruction
+---@example fsflagsi a0, 1
+
+--- Replace the rounding mode and return the previous value.
+---@instruction fsrm
+---@syntax fsrm xd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example fsrm a0, a1
+
+--- Replace the rounding mode with an immediate and return the previous value.
+---@instruction fsrmi
+---@syntax fsrmi xd, imm
+---@provider RISC-V · assembler pseudo-instruction
+---@example fsrmi a0, 1
+
+--- Jump to a PC-relative label without linking.
+---@instruction j
+---@syntax j label
+---@provider RISC-V · assembler pseudo-instruction
+---@example j target
+
+--- Jump to the address in a register without recording a return address.
+---@instruction jr
+---@syntax jr xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example jr a1
+
+--- Jump to a distant label using the specified scratch register.
+---@instruction jump
+---@syntax jump label, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example jump target, a1
+
+--- Load the address of a symbol using the current position-independence mode.
+---@instruction la
+---@syntax la xd, symbol
+---@provider RISC-V · assembler pseudo-instruction
+---@example la a0, value
+
+--- Load a global address through the global offset table.
+---@instruction lga
+---@syntax lga xd, symbol
+---@provider RISC-V · assembler pseudo-instruction
+---@example lga a0, value
+
+--- Materialize an integer constant using one or more instructions.
+---@instruction li
+---@syntax li xd, imm
+---@provider RISC-V · assembler pseudo-instruction
+---@example li a0, 1
+
+--- Load a local symbol address relative to the program counter.
+---@instruction lla
+---@syntax lla xd, symbol
+---@provider RISC-V · assembler pseudo-instruction
+---@example lla a0, value
+
+--- Copy a general-purpose register.
+---@instruction mv
+---@syntax mv xd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example mv a0, a1
+
+--- Subtract the source from zero.
+---@instruction neg
+---@syntax neg xd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example neg a0, a1
+
+--- Negate the low word and sign-extend the result on RV64.
+---@instruction negw
+---@syntax negw xd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example negw a0, a1
+
+--- Leave architectural state unchanged apart from advancing the PC.
+---@instruction nop
+---@syntax nop
+---@provider RISC-V · assembler pseudo-instruction
+---@example nop
+
+--- Invert every source bit.
+---@instruction not
+---@syntax not xd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example not a0, a1
+
+--- Read the cycle counter.
+---@instruction rdcycle
+---@syntax rdcycle xd
+---@provider RISC-V · assembler pseudo-instruction
+---@example rdcycle a0
+
+--- Read the high word of the cycle counter on RV32.
+---@instruction rdcycleh
+---@syntax rdcycleh xd
+---@provider RISC-V · assembler pseudo-instruction
+---@example rdcycleh a0
+
+--- Read the retired instruction count.
+---@instruction rdinstret
+---@syntax rdinstret xd
+---@provider RISC-V · assembler pseudo-instruction
+---@example rdinstret a0
+
+--- Read the high word of the retired instruction count on RV32.
+---@instruction rdinstreth
+---@syntax rdinstreth xd
+---@provider RISC-V · assembler pseudo-instruction
+---@example rdinstreth a0
+
+--- Read the time counter.
+---@instruction rdtime
+---@syntax rdtime xd
+---@provider RISC-V · assembler pseudo-instruction
+---@example rdtime a0
+
+--- Read the high word of the time counter on RV32.
+---@instruction rdtimeh
+---@syntax rdtimeh xd
+---@provider RISC-V · assembler pseudo-instruction
+---@example rdtimeh a0
+
+--- Return to the address held in `ra`.
+---@instruction ret
+---@syntax ret
+---@provider RISC-V · assembler pseudo-instruction
+---@example ret
+
+--- Historical spelling of `ebreak`.
+---@instruction sbreak
+---@syntax sbreak
+---@provider RISC-V · assembler pseudo-instruction
+---@example sbreak
+
+--- Historical spelling of `ecall`.
+---@instruction scall
+---@syntax scall
+---@provider RISC-V · assembler pseudo-instruction
+---@example scall
+
+--- Write 1 if the source is equal to zero, otherwise write 0.
+---@instruction seqz
+---@syntax seqz xd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example seqz a0, a1
+
+--- Sign-extend the low word.
+---@instruction sext.w
+---@syntax sext.w xd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example sext.w a0, a1
+
+--- Set xd to 1 when the first signed integer exceeds the second, otherwise 0.
+---@instruction sgt
+---@syntax sgt xd, xs1, xs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example sgt a0, a1, a2
+
+--- Set xd to 1 when the first unsigned integer exceeds the second, otherwise 0.
+---@instruction sgtu
+---@syntax sgtu xd, xs1, xs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example sgtu a0, a1, a2
+
+--- Write 1 if the source is greater than zero, otherwise write 0.
+---@instruction sgtz
+---@syntax sgtz xd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example sgtz a0, a1
+
+--- Write 1 if the source is less than zero, otherwise write 0.
+---@instruction sltz
+---@syntax sltz xd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example sltz a0, a1
+
+--- Write 1 if the source is not equal to zero, otherwise write 0.
+---@instruction snez
+---@syntax snez xd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example snez a0, a1
+
+--- Jump to a procedure without replacing the caller's return address.
+---@instruction tail
+---@syntax tail label
+---@provider RISC-V · assembler pseudo-instruction
+---@example tail target
+
+--- Emit an intentionally illegal instruction.
+---@instruction unimp
+---@syntax unimp
+---@provider RISC-V · assembler pseudo-instruction
+---@example unimp
+
+--- Clear the sign bit of each floating-point element.
+---@instruction vfabs.v
+---@syntax vfabs.v vd, vs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example vfabs.v v8, v24
+
+--- Invert each floating-point sign bit without rounding.
+---@instruction vfneg.v
+---@syntax vfneg.v vd, vs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example vfneg.v v8, v24
+
+--- Alias of `vfredusum.vs`. Sum active floating-point elements without requiring element order.
+---@instruction vfredsum.vs
+---@syntax vfredsum.vs vd, vs2, vs1[, v0.t]
+---@provider RISC-V · V
+---@example vfredsum.vs v8, v24, v16, v0.t
+
+--- Alias of `vfwredusum.vs`. Sum floating-point elements in a wide accumulator in unspecified order.
+---@instruction vfwredsum.vs
+---@syntax vfwredsum.vs vd, vs2, vs1[, v0.t]
+---@provider RISC-V · V
+---@example vfwredsum.vs v8, v24, v16, v0.t
+
+--- Alias of `vl1re8.v`. Loads 1 segment of 8-bit elements from memory starting at address in xs1 register with stride in xs2, using vector mask vm, and stores results in vector register vd. The effective element width is 8 bits.
+---@instruction vl1r.v
+---@syntax vl1r.v vd, (xs1)
+---@provider RISC-V · V
+---@example vl1r.v v8, (a1)
+
+--- Alias of `vl2re8.v`. Loads 2 segments of 8-bit elements from memory starting at address in xs1 register with stride in xs2, using vector mask vm, and stores results in vector register vd. The effective element width is 8 bits.
+---@instruction vl2r.v
+---@syntax vl2r.v vd, (xs1)
+---@provider RISC-V · V
+---@example vl2r.v v8, (a1)
+
+--- Alias of `vl4re8.v`. Loads 4 segments of 8-bit elements from memory starting at address in xs1 register with stride in xs2, using vector mask vm, and stores results in vector register vd. The effective element width is 8 bits.
+---@instruction vl4r.v
+---@syntax vl4r.v vd, (xs1)
+---@provider RISC-V · V
+---@example vl4r.v v8, (a1)
+
+--- Alias of `vl8re8.v`. Loads 8 segments of 8-bit elements from memory starting at address in xs1 register with stride in xs2, using vector mask vm, and stores results in vector register vd. The effective element width is 8 bits.
+---@instruction vl8r.v
+---@syntax vl8r.v vd, (xs1)
+---@provider RISC-V · V
+---@example vl8r.v v8, (a1)
+
+--- Alias of `vlm.v`. Loads a vector mask from memory starting at address in xs1 register and stores it in vector register vd. This operation is used to load previously saved vector masks.
+---@instruction vle1.v
+---@syntax vle1.v vd, (xs1)
+---@provider RISC-V · V
+---@example vle1.v v8, (a1)
+
+--- Alias of `vmandn.mm`. Keep mask bits set in vs2 and clear in vs1.
+---@instruction vmandnot.mm
+---@syntax vmandnot.mm vd, vs2, vs1
+---@provider RISC-V · V
+---@example vmandnot.mm v8, v24, v16
+
+--- Clear all active mask bits by XORing the mask with itself.
+---@instruction vmclr.m
+---@syntax vmclr.m vd
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmclr.m v8
+
+--- Compare floating-point lanes for greater than or equal and write a mask.
+---@instruction vmfge.vv
+---@syntax vmfge.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmfge.vv v8, v24, v16, v0.t
+
+--- Compare floating-point lanes for greater than and write a mask.
+---@instruction vmfgt.vv
+---@syntax vmfgt.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmfgt.vv v8, v24, v16, v0.t
+
+--- Copy the active bits of the source mask.
+---@instruction vmmv.m
+---@syntax vmmv.m vd, vs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmmv.m v8, v24
+
+--- Invert each active bit in the source mask.
+---@instruction vmnot.m
+---@syntax vmnot.m vd, vs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmnot.m v8, v24
+
+--- Alias of `vmorn.mm`. Set bits that are set in vs2 or clear in vs1.
+---@instruction vmornot.mm
+---@syntax vmornot.mm vd, vs2, vs1
+---@provider RISC-V · V
+---@example vmornot.mm v8, v24, v16
+
+--- Set all active mask bits using mask XNOR.
+---@instruction vmset.m
+---@syntax vmset.m vd
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmset.m v8
+
+--- Write a mask where the signed elements of vs2 are greater than or equal to imm.
+---@instruction vmsge.vi
+---@syntax vmsge.vi vd, vs2, imm[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmsge.vi v8, v24, 1, v0.t
+
+--- Write a mask where the signed elements of vs2 are greater than or equal to vs1.
+---@instruction vmsge.vv
+---@syntax vmsge.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmsge.vv v8, v24, v16, v0.t
+
+--- Write a mask where the signed elements of vs2 are greater than or equal to xs1. A masked comparison writing v0 needs a temporary mask register.
+---@instruction vmsge.vx
+---@syntax vmsge.vx vd, vs2, xs1[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmsge.vx v8, v24, a1, v0.t
+
+--- Write a mask where the unsigned elements of vs2 are greater than or equal to imm.
+---@instruction vmsgeu.vi
+---@syntax vmsgeu.vi vd, vs2, imm[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmsgeu.vi v8, v24, 1, v0.t
+
+--- Write a mask where the unsigned elements of vs2 are greater than or equal to vs1.
+---@instruction vmsgeu.vv
+---@syntax vmsgeu.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmsgeu.vv v8, v24, v16, v0.t
+
+--- Write a mask where the unsigned elements of vs2 are greater than or equal to xs1. A masked comparison writing v0 needs a temporary mask register.
+---@instruction vmsgeu.vx
+---@syntax vmsgeu.vx vd, vs2, xs1[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmsgeu.vx v8, v24, a1, v0.t
+
+--- Write a mask where the signed elements of vs2 are greater than vs1.
+---@instruction vmsgt.vv
+---@syntax vmsgt.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmsgt.vv v8, v24, v16, v0.t
+
+--- Write a mask where the unsigned elements of vs2 are greater than vs1.
+---@instruction vmsgtu.vv
+---@syntax vmsgtu.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmsgtu.vv v8, v24, v16, v0.t
+
+--- Write a mask where the signed elements of vs2 are less than imm.
+---@instruction vmslt.vi
+---@syntax vmslt.vi vd, vs2, imm[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmslt.vi v8, v24, 1, v0.t
+
+--- Write a mask where the unsigned elements of vs2 are less than imm.
+---@instruction vmsltu.vi
+---@syntax vmsltu.vi vd, vs2, imm[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vmsltu.vi v8, v24, 1, v0.t
+
+--- Narrow integer elements by keeping their low half.
+---@instruction vncvt.x.x.w
+---@syntax vncvt.x.x.w vd, vs2[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vncvt.x.x.w v8, v24, v0.t
+
+--- Negate each integer lane by subtracting it from zero.
+---@instruction vneg.v
+---@syntax vneg.v vd, vs2
+---@provider RISC-V · assembler pseudo-instruction
+---@example vneg.v v8, v24
+
+--- Flip the bits of each active lane using an exclusive OR with -1.
+---@instruction vnot.v
+---@syntax vnot.v vd, vs2[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vnot.v v8, v24, v0.t
+
+--- Alias of `vcpop.m`. Count active set bits in a mask and write the count to an integer register.
+---@instruction vpopc.m
+---@syntax vpopc.m xd, vs2[, v0.t]
+---@provider RISC-V · V
+---@example vpopc.m a0, v24, v0.t
+
+--- Alias of `vsm.v`. Stores a vector mask from vector register vs2 to memory starting at address in xs1 register. This operation is used to save vector masks for later restoration.
+---@instruction vse1.v
+---@syntax vse1.v vs3, (xs1)
+---@provider RISC-V · V
+---@example vse1.v v8, (a1)
+
+--- Widen integer elements by sign extension.
+---@instruction vwcvt.x.x.v
+---@syntax vwcvt.x.x.v vd, vs2[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vwcvt.x.x.v v8, v24, v0.t
+
+--- Widen integer elements by zero extension.
+---@instruction vwcvtu.x.x.v
+---@syntax vwcvtu.x.x.v vd, vs2[, v0.t]
+---@provider RISC-V · assembler pseudo-instruction
+---@example vwcvtu.x.x.v v8, v24, v0.t
+
+--- Zero-extend the low byte.
+---@instruction zext.b
+---@syntax zext.b xd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example zext.b a0, a1
+
+--- Zero-extend the low word.
+---@instruction zext.w
+---@syntax zext.w xd, xs1
+---@provider RISC-V · assembler pseudo-instruction
+---@example zext.w a0, a1

@@ -1,0 +1,176 @@
+<*
+  Use `import std::thread::cpu;` for CPU support. The module provides `native_cpu`.
+*>
+module std::thread::cpu;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_DEBUG;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_HW;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_KERN;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_MACHDEP;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_MAXID;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_NET;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_UNSPEC;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_USER;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_VFS;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_VM;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_BUS_FREQ;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_BYTEORDER;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_CACHELINE;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_CPU_FREQ;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_DISKNAMES;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_DISKSTATS;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_EPOCH;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_FLOATINGPT;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_L1DCACHESIZE;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_L1ICACHESIZE;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_L2CACHESIZE;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_L2SETTINGS;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_L3CACHESIZE;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_L3SETTINGS;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_MACHINE;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_MACHINE_ARCH;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_MAXID;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_MODEL;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_NCPU;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_PAGESIZE;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_PHYSMEM;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_USERMEM;
+
+  <*
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_VECTORUNIT;
+
+  <*
+    For environments with an undefined way of fetching the number of CPUs, simply return 1.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  fn int native_cpu();

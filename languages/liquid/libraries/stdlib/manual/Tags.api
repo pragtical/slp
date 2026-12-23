@@ -1,0 +1,59 @@
+--- Creates a new named variable.
+---@keyword assign
+---@example {% assign my_variable = false %} {% if my_variable != true %} This statement is valid. {% endif %}
+
+--- Captures the string inside of the opening and closing tags and assigns it to a variable. Variables created using capture are stored as strings.
+---@keyword capture
+---@example {% capture my_variable %}I am being captured.{% endcapture %} {{ my_variable }}
+
+--- Allows you to leave un-rendered code inside a Liquid template. Any text within the opening and closing comment blocks will not be printed, and any Liquid code within will not be executed.
+---@keyword comment
+---@example {% assign verb = "turned" %} {% comment %} {% assign verb = "converted" %} {% endcomment %} Anything you put between {% comment %} and {% endcomment %} tags is {{ verb }} into a comment.
+
+--- Loops through a group of strings and prints them in the order that they were passed as arguments. Each time cycle is called, the next string argument is printed.
+---@keyword cycle
+---@example {% cycle "one", "two", "three" %} {% cycle "one", "two", "three" %} {% cycle "one", "two", "three" %} {% cycle "one", "two", "three" %}
+
+--- Creates and outputs a new number variable with initial value -1. On subsequent calls, it decreases its value by one and outputs the new value.
+---@keyword decrement
+---@example {% decrement variable %} {% decrement variable %} {% decrement variable %}
+
+--- Outputs an expression in the rendered HTML. This is identical to wrapping an expression in {{ and }}, but works inside liquid tags and supports filters.
+---@keyword echo
+---@example {% liquid for product in collection.products echo product.title | capitalize endfor %}
+
+--- Repeatedly executes a block of code. For a full list of attributes available within a for loop, refer to the forloop object.
+---@keyword for
+---@example {% for product in collection.products %} {{ product.title }} {% endfor %}
+
+--- Executes a block of code only if a certain condition is true.
+---@keyword if
+---@example {% if product.title == "Awesome Shoes" %} These shoes are awesome! {% endif %}
+
+--- The include tag is deprecated; please use render instead.
+---@keyword include
+---@example {% include "template-name" %}
+
+--- Creates and outputs a new number variable with initial value 0. On subsequent calls, it increases its value by one and outputs the new value.
+---@keyword increment
+---@example {% increment my_counter %} {% increment my_counter %} {% increment my_counter %}
+
+--- Encloses multiple tags within one set of delimiters, to allow writing Liquid logic more concisely.
+---@keyword liquid
+---@example {% liquid case section.blocks.size when 1 assign column_size = '' when 2 assign column_size = 'one-half' when 3 assign column_size = 'one-third' else assign column_size = 'one-quarter' endcase %}
+
+--- Temporarily disables tag processing. This is useful for generating certain content that uses conflicting syntax, such as Mustache or Handlebars.
+---@keyword raw
+---@example {% raw %} In Handlebars, {{ this }} will be HTML-escaped, but {{{ that }}} will not. {% endraw %}
+
+--- Insert the rendered content of another template within the current template.
+---@keyword render
+---@example {% render "template-name" %}
+
+--- Generates an HTML table. Must be wrapped in opening <table> and closing </table> HTML tags. For a full list of attributes available within a tablerow loop, refer to the tablerowloop object.
+---@keyword tablerow
+---@example <table> {% tablerow product in collection.products %} {{ product.title }} {% endtablerow %} </table>
+
+--- The opposite of if – executes a block of code only if a certain condition is not met.
+---@keyword unless
+---@example {% unless product.title == "Awesome Shoes" %} These shoes are not awesome. {% endunless %}

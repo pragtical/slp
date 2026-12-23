@@ -1,0 +1,981 @@
+--- Add corresponding bfloat16 floating-point elements from two packed sources.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vaddbf16
+---@syntax vaddbf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vaddbf16 xmm0, xmm1, xmm2
+
+--- Compare two scalar bfloat16 values and update arithmetic flags.
+---@instruction vcomisbf16
+---@syntax vcomisbf16 xmm, xmm/m16
+---@provider NASM · AVX10_2
+---@example vcomisbf16 xmm0, xmm1
+
+--- Compare scalar doubles and update flags with extended exception control.
+---@instruction vcomxsd
+---@syntax vcomxsd xmm, xmm/m64{sae}
+---@provider NASM · AVX10_2
+---@example vcomxsd xmm0, xmm1
+
+--- Compare scalar half precision and update flags with extended exception control.
+---@instruction vcomxsh
+---@syntax vcomxsh xmm, xmm/m16{sae}
+---@provider NASM · AVX10_2
+---@example vcomxsh xmm0, xmm1
+
+--- Compare scalar singles and update flags with extended exception control.
+---@instruction vcomxss
+---@syntax vcomxss xmm, xmm/m32{sae}
+---@provider NASM · AVX10_2
+---@example vcomxss xmm0, xmm1
+
+--- Convert packed half-precision values to BF8.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvt2ph2bf8
+---@syntax vcvt2ph2bf8 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvt2ph2bf8 xmm0, xmm1, xmm2
+
+--- Convert packed half-precision values to BF8 and saturation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvt2ph2bf8s
+---@syntax vcvt2ph2bf8s xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvt2ph2bf8s xmm0, xmm1, xmm2
+
+--- Convert packed half-precision values to HF8.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvt2ph2hf8
+---@syntax vcvt2ph2hf8 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvt2ph2hf8 xmm0, xmm1, xmm2
+
+--- Convert packed half-precision values to HF8 and saturation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvt2ph2hf8s
+---@syntax vcvt2ph2hf8s xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvt2ph2hf8s xmm0, xmm1, xmm2
+
+--- Convert two packed single-precision sources to half precision.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX10_2`
+---@instruction vcvt2ps2phx
+---@syntax vcvt2ps2phx xmm{k}{z}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX10_2
+---@example vcvt2ps2phx xmm0, xmm1, xmm2
+
+--- Convert packed bfloat16 to signed bytes with saturation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvtbf162ibs
+---@syntax vcvtbf162ibs xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvtbf162ibs xmm0, xmm1
+
+--- Convert packed bfloat16 to unsigned bytes with saturation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvtbf162iubs
+---@syntax vcvtbf162iubs xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvtbf162iubs xmm0, xmm1
+
+--- Convert packed half-precision values to BF8 with a rounding bias.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `ymm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvtbiasph2bf8
+---@syntax vcvtbiasph2bf8 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvtbiasph2bf8 xmm0, xmm1, xmm2
+
+--- Convert packed half-precision values to BF8 with a rounding bias and saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `ymm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvtbiasph2bf8s
+---@syntax vcvtbiasph2bf8s xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvtbiasph2bf8s xmm0, xmm1, xmm2
+
+--- Convert packed half-precision values to HF8 with a rounding bias.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `ymm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvtbiasph2hf8
+---@syntax vcvtbiasph2hf8 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvtbiasph2hf8 xmm0, xmm1, xmm2
+
+--- Convert packed half-precision values to HF8 with a rounding bias and saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `ymm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvtbiasph2hf8s
+---@syntax vcvtbiasph2hf8s xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvtbiasph2hf8s xmm0, xmm1, xmm2
+
+--- Expand packed HF8 floating-point values to half precision.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, xmm/m128 · AVX10_2`
+--- - `zmm{k}{z}, ymm/m256 · AVX10_2`
+---@instruction vcvthf82ph
+---@syntax vcvthf82ph xmm{k}{z}, xmm/m64
+---@provider NASM · AVX10_2
+---@example vcvthf82ph xmm0, xmm1
+
+--- Convert packed half-precision values to BF8.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `ymm{k}{z}, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvtph2bf8
+---@syntax vcvtph2bf8 xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvtph2bf8 xmm0, xmm1
+
+--- Convert packed half-precision values to BF8 and saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `ymm{k}{z}, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvtph2bf8s
+---@syntax vcvtph2bf8s xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvtph2bf8s xmm0, xmm1
+
+--- Convert packed half-precision values to HF8.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `ymm{k}{z}, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvtph2hf8
+---@syntax vcvtph2hf8 xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvtph2hf8 xmm0, xmm1
+
+--- Convert packed half-precision values to HF8 and saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `ymm{k}{z}, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvtph2hf8s
+---@syntax vcvtph2hf8s xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvtph2hf8s xmm0, xmm1
+
+--- Convert packed half precision to signed bytes with saturation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst{er} · AVX10_2`
+---@instruction vcvtph2ibs
+---@syntax vcvtph2ibs xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvtph2ibs xmm0, xmm1
+
+--- Convert packed half precision to unsigned bytes with saturation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst{er} · AVX10_2`
+---@instruction vcvtph2iubs
+---@syntax vcvtph2iubs xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvtph2iubs xmm0, xmm1
+
+--- Convert packed singles to signed bytes with saturation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m32bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m32bcst{er} · AVX10_2`
+---@instruction vcvtps2ibs
+---@syntax vcvtps2ibs xmm{k}{z}, xmm/m128/m32bcst
+---@provider NASM · AVX10_2
+---@example vcvtps2ibs xmm0, xmm1
+
+--- Convert packed singles to unsigned bytes with saturation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m32bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m32bcst{er} · AVX10_2`
+---@instruction vcvtps2iubs
+---@syntax vcvtps2iubs xmm{k}{z}, xmm/m128/m32bcst
+---@provider NASM · AVX10_2
+---@example vcvtps2iubs xmm0, xmm1
+
+--- Convert packed bfloat16 to signed bytes with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvttbf162ibs
+---@syntax vcvttbf162ibs xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvttbf162ibs xmm0, xmm1
+
+--- Convert packed bfloat16 to unsigned bytes with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst · AVX10_2`
+---@instruction vcvttbf162iubs
+---@syntax vcvttbf162iubs xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvttbf162iubs xmm0, xmm1
+
+--- Convert packed doubles to signed doublewords with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, ymm/m256/m64bcst · AVX10_2`
+--- - `ymm{k}{z}, zmm/m512/m64bcst{sae} · AVX10_2`
+---@instruction vcvttpd2dqs
+---@syntax vcvttpd2dqs xmm{k}{z}, xmm/m128/m64bcst
+---@provider NASM · AVX10_2
+---@example vcvttpd2dqs xmm0, xmm1
+
+--- Convert packed doubles to signed quadwords with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m64bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m64bcst{sae} · AVX10_2`
+---@instruction vcvttpd2qqs
+---@syntax vcvttpd2qqs xmm{k}{z}, xmm/m128/m64bcst
+---@provider NASM · AVX10_2
+---@example vcvttpd2qqs xmm0, xmm1
+
+--- Convert packed doubles to unsigned doublewords with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, ymm/m256/m64bcst · AVX10_2`
+--- - `ymm{k}{z}, zmm/m512/m64bcst{sae} · AVX10_2`
+---@instruction vcvttpd2udqs
+---@syntax vcvttpd2udqs xmm{k}{z}, xmm/m128/m64bcst
+---@provider NASM · AVX10_2
+---@example vcvttpd2udqs xmm0, xmm1
+
+--- Convert packed doubles to unsigned quadwords with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m64bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m64bcst{sae} · AVX10_2`
+---@instruction vcvttpd2uqqs
+---@syntax vcvttpd2uqqs xmm{k}{z}, xmm/m128/m64bcst
+---@provider NASM · AVX10_2
+---@example vcvttpd2uqqs xmm0, xmm1
+
+--- Convert packed half precision to signed bytes with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst{sae} · AVX10_2`
+---@instruction vcvttph2ibs
+---@syntax vcvttph2ibs xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvttph2ibs xmm0, xmm1
+
+--- Convert packed half precision to unsigned bytes with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst{sae} · AVX10_2`
+---@instruction vcvttph2iubs
+---@syntax vcvttph2iubs xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vcvttph2iubs xmm0, xmm1
+
+--- Convert packed singles to signed doublewords with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m32bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m32bcst{sae} · AVX10_2`
+---@instruction vcvttps2dqs
+---@syntax vcvttps2dqs xmm{k}{z}, xmm/m128/m32bcst
+---@provider NASM · AVX10_2
+---@example vcvttps2dqs xmm0, xmm1
+
+--- Convert packed singles to signed bytes with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m32bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m32bcst{sae} · AVX10_2`
+---@instruction vcvttps2ibs
+---@syntax vcvttps2ibs xmm{k}{z}, xmm/m128/m32bcst
+---@provider NASM · AVX10_2
+---@example vcvttps2ibs xmm0, xmm1
+
+--- Convert packed singles to unsigned bytes with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m32bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m32bcst{sae} · AVX10_2`
+---@instruction vcvttps2iubs
+---@syntax vcvttps2iubs xmm{k}{z}, xmm/m128/m32bcst
+---@provider NASM · AVX10_2
+---@example vcvttps2iubs xmm0, xmm1
+
+--- Convert packed singles to signed quadwords with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, xmm/m128/m32bcst · AVX10_2`
+--- - `zmm{k}{z}, ymm/m256/m32bcst{sae} · AVX10_2`
+---@instruction vcvttps2qqs
+---@syntax vcvttps2qqs xmm{k}{z}, xmm/m64/m32bcst
+---@provider NASM · AVX10_2
+---@example vcvttps2qqs xmm0, xmm1
+
+--- Convert packed singles to unsigned doublewords with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m32bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m32bcst{sae} · AVX10_2`
+---@instruction vcvttps2udqs
+---@syntax vcvttps2udqs xmm{k}{z}, xmm/m128/m32bcst
+---@provider NASM · AVX10_2
+---@example vcvttps2udqs xmm0, xmm1
+
+--- Convert packed singles to unsigned quadwords with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, xmm/m128/m32bcst · AVX10_2`
+--- - `zmm{k}{z}, ymm/m256/m32bcst{sae} · AVX10_2`
+---@instruction vcvttps2uqqs
+---@syntax vcvttps2uqqs xmm{k}{z}, xmm/m64/m32bcst
+---@provider NASM · AVX10_2
+---@example vcvttps2uqqs xmm0, xmm1
+
+--- Convert scalar doubles to a signed integer with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `r32, xmm/m64{sae} · AVX10_2`
+---@instruction vcvttsd2sis
+---@syntax vcvttsd2sis r64, xmm/m64{sae}
+---@provider NASM · AVX10_2 + LONG + X86_64
+---@example vcvttsd2sis rax, xmm1
+
+--- Convert scalar doubles to an unsigned integer with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `r32, xmm/m64{sae} · AVX10_2`
+---@instruction vcvttsd2usis
+---@syntax vcvttsd2usis r64, xmm/m64{sae}
+---@provider NASM · AVX10_2 + LONG + X86_64
+---@example vcvttsd2usis rax, xmm1
+
+--- Convert scalar singles to a signed integer with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `r32, xmm/m32{sae} · AVX10_2`
+---@instruction vcvttss2sis
+---@syntax vcvttss2sis r64, xmm/m32{sae}
+---@provider NASM · AVX10_2 + LONG + X86_64
+---@example vcvttss2sis rax, xmm1
+
+--- Convert scalar singles to an unsigned integer with saturation and truncation.
+---
+--- Other operand forms
+---
+--- - `r32, xmm/m32{sae} · AVX10_2`
+---@instruction vcvttss2usis
+---@syntax vcvttss2usis r64, xmm/m32{sae}
+---@provider NASM · AVX10_2 + LONG + X86_64
+---@example vcvttss2usis rax, xmm1
+
+--- Divide Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vdivbf16
+---@syntax vdivbf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vdivbf16 xmm0, xmm1, xmm2
+
+--- Accumulate half-precision dot products in single-precision lanes.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX10_2`
+---@instruction vdpphps
+---@syntax vdpphps xmm{k}{z}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX10_2
+---@example vdpphps xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vfmadd132bf16
+---@syntax vfmadd132bf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vfmadd132bf16 xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vfmadd213bf16
+---@syntax vfmadd213bf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vfmadd213bf16 xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vfmadd231bf16
+---@syntax vfmadd231bf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vfmadd231bf16 xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vfmsub132bf16
+---@syntax vfmsub132bf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vfmsub132bf16 xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vfmsub213bf16
+---@syntax vfmsub213bf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vfmsub213bf16 xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vfmsub231bf16
+---@syntax vfmsub231bf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vfmsub231bf16 xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vfnmadd132bf16
+---@syntax vfnmadd132bf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vfnmadd132bf16 xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vfnmadd213bf16
+---@syntax vfnmadd213bf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vfnmadd213bf16 xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vfnmadd231bf16
+---@syntax vfnmadd231bf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vfnmadd231bf16 xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vfnmsub132bf16
+---@syntax vfnmsub132bf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vfnmsub132bf16 xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vfnmsub213bf16
+---@syntax vfnmsub213bf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vfnmsub213bf16 xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vfnmsub231bf16
+---@syntax vfnmsub231bf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vfnmsub231bf16 xmm0, xmm1, xmm2
+
+--- Test Class of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm/m256/m16bcst, imm8 · AVX10_2`
+--- - `k{k}, zmm/m512/m16bcst, imm8 · AVX10_2`
+---@instruction vfpclassbf16
+---@syntax vfpclassbf16 k{k}, xmm/m128/m16bcst, imm8
+---@provider NASM · AVX10_2
+---@example vfpclassbf16 k1, xmm1, 1
+
+--- Extract Exponents of Packed bfloat16 Floating-Point Values as bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst · AVX10_2`
+---@instruction vgetexpbf16
+---@syntax vgetexpbf16 xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vgetexpbf16 xmm0, xmm1
+
+--- Extract Normalized Mantissas from Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst, imm8 · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst, imm8 · AVX10_2`
+---@instruction vgetmantbf16
+---@syntax vgetmantbf16 xmm{k}{z}, xmm/m128/m16bcst, imm8
+---@provider NASM · AVX10_2
+---@example vgetmantbf16 xmm0, xmm1, 1
+
+--- Return Maximum Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vmaxbf16
+---@syntax vmaxbf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vmaxbf16 xmm0, xmm1, xmm2
+
+--- Return Minimum Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vminbf16
+---@syntax vminbf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vminbf16 xmm0, xmm1, xmm2
+
+--- Select minima or maxima of packed bfloat16 according to the immediate control bits.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst, imm8 · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst, imm8 · AVX10_2`
+---@instruction vminmaxbf16
+---@syntax vminmaxbf16 xmm{k}{z}, xmm, xmm/m128/m16bcst, imm8
+---@provider NASM · AVX10_2
+---@example vminmaxbf16 xmm0, xmm1, xmm2, 1
+
+--- Select minima or maxima of packed doubles according to the immediate control bits.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst, imm8 · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{sae}, imm8 · AVX10_2`
+---@instruction vminmaxpd
+---@syntax vminmaxpd xmm{k}{z}, xmm, xmm/m128/m64bcst, imm8
+---@provider NASM · AVX10_2
+---@example vminmaxpd xmm0, xmm1, xmm2, 1
+
+--- Select minima or maxima of packed half precision according to the immediate control bits.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst, imm8 · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst{sae}, imm8 · AVX10_2`
+---@instruction vminmaxph
+---@syntax vminmaxph xmm{k}{z}, xmm, xmm/m128/m16bcst, imm8
+---@provider NASM · AVX10_2
+---@example vminmaxph xmm0, xmm1, xmm2, 1
+
+--- Select minima or maxima of packed singles according to the immediate control bits.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst, imm8 · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst{sae}, imm8 · AVX10_2`
+---@instruction vminmaxps
+---@syntax vminmaxps xmm{k}{z}, xmm, xmm/m128/m32bcst, imm8
+---@provider NASM · AVX10_2
+---@example vminmaxps xmm0, xmm1, xmm2, 1
+
+--- Select minima or maxima of scalar doubles according to the immediate control bits.
+---@instruction vminmaxsd
+---@syntax vminmaxsd xmm{k}{z}, xmm, xmm/m64{sae}, imm8
+---@provider NASM · AVX10_2
+---@example vminmaxsd xmm0, xmm1, xmm2, 1
+
+--- Select minima or maxima of scalar half precision according to the immediate control bits.
+---@instruction vminmaxsh
+---@syntax vminmaxsh xmm{k}{z}, xmm, xmm/m16{sae}, imm8
+---@provider NASM · AVX10_2
+---@example vminmaxsh xmm0, xmm1, xmm2, 1
+
+--- Select minima or maxima of scalar singles according to the immediate control bits.
+---@instruction vminmaxss
+---@syntax vminmaxss xmm{k}{z}, xmm, xmm/m32{sae}, imm8
+---@provider NASM · AVX10_2
+---@example vminmaxss xmm0, xmm1, xmm2, 1
+
+--- Multiply Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vmulbf16
+---@syntax vmulbf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vmulbf16 xmm0, xmm1, xmm2
+
+--- Packed Dot Product of Signed-by-Singed Byte subvectors into Doubleword.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX + AVXVNNIINT8`
+--- - `ymm, ymm, ymm/m256 · AVX + AVXVNNIINT8`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX10_2 + AVX10_VNNIINT`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX10_2 + AVX10_VNNIINT`
+---@instruction vpdpbssd
+---@syntax vpdpbssd xmm{k}{z}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX10_2 + AVX10_VNNIINT
+---@example vpdpbssd xmm0, xmm1, xmm2
+
+--- Packed Dot Product of Signed-by-Singed Byte subvectors into Doubleword with Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX + AVXVNNIINT8`
+--- - `ymm, ymm, ymm/m256 · AVX + AVXVNNIINT8`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX10_2 + AVX10_VNNIINT`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX10_2 + AVX10_VNNIINT`
+---@instruction vpdpbssds
+---@syntax vpdpbssds xmm{k}{z}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX10_2 + AVX10_VNNIINT
+---@example vpdpbssds xmm0, xmm1, xmm2
+
+--- Packed Dot Product of Signed-by-Unsinged Byte subvectors into Doubleword.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX + AVXVNNIINT8`
+--- - `ymm, ymm, ymm/m256 · AVX + AVXVNNIINT8`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX10_2 + AVX10_VNNIINT`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX10_2 + AVX10_VNNIINT`
+---@instruction vpdpbsud
+---@syntax vpdpbsud xmm{k}{z}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX10_2 + AVX10_VNNIINT
+---@example vpdpbsud xmm0, xmm1, xmm2
+
+--- Packed Dot Product of Signed-by-Unsinged Byte subvectors into Doubleword with Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX + AVXVNNIINT8`
+--- - `ymm, ymm, ymm/m256 · AVX + AVXVNNIINT8`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX10_2 + AVX10_VNNIINT`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX10_2 + AVX10_VNNIINT`
+---@instruction vpdpbsuds
+---@syntax vpdpbsuds xmm{k}{z}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX10_2 + AVX10_VNNIINT
+---@example vpdpbsuds xmm0, xmm1, xmm2
+
+--- Packed Dot Product of Unsigned-by-Unsinged Byte subvectors into Doubleword.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX + AVXVNNIINT8`
+--- - `ymm, ymm, ymm/m256 · AVX + AVXVNNIINT8`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX10_2 + AVX10_VNNIINT`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX10_2 + AVX10_VNNIINT`
+---@instruction vpdpbuud
+---@syntax vpdpbuud xmm{k}{z}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX10_2 + AVX10_VNNIINT
+---@example vpdpbuud xmm0, xmm1, xmm2
+
+--- Packed Dot Product of Unsigned-by-Unsinged Byte subvectors into Doubleword with Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX + AVXVNNIINT8`
+--- - `ymm, ymm, ymm/m256 · AVX + AVXVNNIINT8`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX10_2 + AVX10_VNNIINT`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX10_2 + AVX10_VNNIINT`
+---@instruction vpdpbuuds
+---@syntax vpdpbuuds xmm{k}{z}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX10_2 + AVX10_VNNIINT
+---@example vpdpbuuds xmm0, xmm1, xmm2
+
+--- Packed Dot Product of Signed-by-Unsigned Word subvectors into Doubleword.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX + AVXVNNIINT16`
+--- - `ymm, ymm, ymm/m256 · AVX + AVXVNNIINT16`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX10_2 + AVX10_VNNIINT`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX10_2 + AVX10_VNNIINT`
+---@instruction vpdpwsud
+---@syntax vpdpwsud xmm{k}{z}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX10_2 + AVX10_VNNIINT
+---@example vpdpwsud xmm0, xmm1, xmm2
+
+--- Packed Dot Product of Signed-by-Unsigned Word subvectors into Doubleword with Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX + AVXVNNIINT16`
+--- - `ymm, ymm, ymm/m256 · AVX + AVXVNNIINT16`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX10_2 + AVX10_VNNIINT`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX10_2 + AVX10_VNNIINT`
+---@instruction vpdpwsuds
+---@syntax vpdpwsuds xmm{k}{z}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX10_2 + AVX10_VNNIINT
+---@example vpdpwsuds xmm0, xmm1, xmm2
+
+--- Packed Dot Product of Unsigned-by-Signed Word subvectors into Doubleword.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX + AVXVNNIINT16`
+--- - `ymm, ymm, ymm/m256 · AVX + AVXVNNIINT16`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX10_2 + AVX10_VNNIINT`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX10_2 + AVX10_VNNIINT`
+---@instruction vpdpwusd
+---@syntax vpdpwusd xmm{k}{z}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX10_2 + AVX10_VNNIINT
+---@example vpdpwusd xmm0, xmm1, xmm2
+
+--- Packed Dot Product of Unsigned-by-Signed Word subvectors into Doubleword with Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX + AVXVNNIINT16`
+--- - `ymm, ymm, ymm/m256 · AVX + AVXVNNIINT16`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX10_2 + AVX10_VNNIINT`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX10_2 + AVX10_VNNIINT`
+---@instruction vpdpwusds
+---@syntax vpdpwusds xmm{k}{z}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX10_2 + AVX10_VNNIINT
+---@example vpdpwusds xmm0, xmm1, xmm2
+
+--- Packed Dot Product of Unsigned-by-Unsigned Word subvectors into Doubleword.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX + AVXVNNIINT16`
+--- - `ymm, ymm, ymm/m256 · AVX + AVXVNNIINT16`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX10_2 + AVX10_VNNIINT`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX10_2 + AVX10_VNNIINT`
+---@instruction vpdpwuud
+---@syntax vpdpwuud xmm{k}{z}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX10_2 + AVX10_VNNIINT
+---@example vpdpwuud xmm0, xmm1, xmm2
+
+--- Packed Dot Product of Unsigned-by-Unsigned Word subvectors into Doubleword with Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX + AVXVNNIINT16`
+--- - `ymm, ymm, ymm/m256 · AVX + AVXVNNIINT16`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX10_2 + AVX10_VNNIINT`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX10_2 + AVX10_VNNIINT`
+---@instruction vpdpwuuds
+---@syntax vpdpwuuds xmm{k}{z}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX10_2 + AVX10_VNNIINT
+---@example vpdpwuuds xmm0, xmm1, xmm2
+
+--- Compute Approximate Reciprocals of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst · AVX10_2`
+---@instruction vrcpbf16
+---@syntax vrcpbf16 xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vrcpbf16 xmm0, xmm1
+
+--- Perform Reduction Transformation on Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst, imm8 · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst, imm8 · AVX10_2`
+---@instruction vreducebf16
+---@syntax vreducebf16 xmm{k}{z}, xmm/m128/m16bcst, imm8
+---@provider NASM · AVX10_2
+---@example vreducebf16 xmm0, xmm1, 1
+
+--- Round Packed bfloat16 Floating-Point Values To Include A Given Number Of Fraction Bits.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst, imm8 · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst, imm8 · AVX10_2`
+---@instruction vrndscalebf16
+---@syntax vrndscalebf16 xmm{k}{z}, xmm/m128/m16bcst, imm8
+---@provider NASM · AVX10_2
+---@example vrndscalebf16 xmm0, xmm1, 1
+
+--- Compute Reciprocals of Square Roots of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst · AVX10_2`
+---@instruction vrsqrtbf16
+---@syntax vrsqrtbf16 xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vrsqrtbf16 xmm0, xmm1
+
+--- Scale Packed bfloat16 Floating-Point Values With bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vscalefbf16
+---@syntax vscalefbf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vscalefbf16 xmm0, xmm1, xmm2
+
+--- Compute Square Roots of Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm/m512/m16bcst · AVX10_2`
+---@instruction vsqrtbf16
+---@syntax vsqrtbf16 xmm{k}{z}, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vsqrtbf16 xmm0, xmm1
+
+--- Subtract Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm{k}{z}, ymm, ymm/m256/m16bcst · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512/m16bcst · AVX10_2`
+---@instruction vsubbf16
+---@syntax vsubbf16 xmm{k}{z}, xmm, xmm/m128/m16bcst
+---@provider NASM · AVX10_2
+---@example vsubbf16 xmm0, xmm1, xmm2
+
+--- Compare scalar doubles and update flags with extended exception control.
+---@instruction vucomxsd
+---@syntax vucomxsd xmm, xmm/m64{sae}
+---@provider NASM · AVX10_2
+---@example vucomxsd xmm0, xmm1
+
+--- Compare scalar half precision and update flags with extended exception control.
+---@instruction vucomxsh
+---@syntax vucomxsh xmm, xmm/m16{sae}
+---@provider NASM · AVX10_2
+---@example vucomxsh xmm0, xmm1
+
+--- Compare scalar singles and update flags with extended exception control.
+---@instruction vucomxss
+---@syntax vucomxss xmm, xmm/m32{sae}
+---@provider NASM · AVX10_2
+---@example vucomxss xmm0, xmm1

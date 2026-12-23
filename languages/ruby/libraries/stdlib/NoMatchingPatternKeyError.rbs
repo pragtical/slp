@@ -1,0 +1,12 @@
+# Raised when a required key is missing during hash pattern matching. Inspect `key` and `matchee` to diagnose it.
+class NoMatchingPatternKeyError < NoMatchingPatternError
+
+  # Construct a new `NoMatchingPatternKeyError` exception with the given message, matchee and key.
+  def initialize: (?string message, matchee: M, key: K) -> void
+
+  # Return the matchee associated with this NoMatchingPatternKeyError exception.
+  def matchee: () -> M
+
+  # Return the key caused this NoMatchingPatternKeyError exception.
+  def key: () -> K
+end

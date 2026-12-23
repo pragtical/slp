@@ -1,0 +1,58 @@
+--- Import `sass:math` to perform numeric calculations and inspect units.
+---@module math
+---@container math
+---@requires sass:math @use "sass:math";
+
+--- Compute the absolute value of a number.
+---@function abs(number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Round toward positive infinity.
+---@function ceil(number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Round toward negative infinity.
+---@function floor(number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Return the closest integer, retaining the unit. For example, `math.round(2.7px)` yields `3px`.
+---@function round(number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Divide two numbers and cancel matching units. Use `math.div(12px, 3)` for a result of `4px`.
+---@function div(number1, number2)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Select the largest of the supplied values.
+---@function max(numbers...)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Select the smallest of the supplied values.
+---@function min(numbers...)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Raise the base to a power.
+---@function pow(base, exponent)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number
+
+--- Compute a square root.
+---@function sqrt(number)
+---@scope math
+---@requires sass:math @use "sass:math";
+---@return number

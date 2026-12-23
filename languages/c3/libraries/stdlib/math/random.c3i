@@ -1,0 +1,1172 @@
+<*
+Randoms:
+General usage -
+1. Create a Random (see std/math/random for various alternatives), or pick DefaultRandom
+2. Define it : `DefaultRandom my_random;`
+3. Seed it: `random::seed(&my_random, some_seed);` or : `rand::seed_entropy(&my_random);`
+4. Use it with the functions in random: `float random_float = random::next_float(&my_random);`
+
+For just a simple integer between 0 and n (not including n), you can use `rand(n)`.
+*>
+module std::math::random;
+
+  <*
+    Alias for `Sfc64Random` in `std::math::random`.
+  *>
+  alias DefaultRandom;
+
+  <*
+    Alias for `Xoroshiro{1024, XorshiftType.PLUS_PLUS}` in `std::math::random`.
+  *>
+  alias Xoroshiro1024pp;
+
+  <*
+    Alias for `Xoroshiro{1024, XorshiftType.STAR}` in `std::math::random`.
+  *>
+  alias Xoroshiro1024s;
+
+  <*
+    Alias for `Xoroshiro{1024, XorshiftType.STAR_STAR}` in `std::math::random`.
+  *>
+  alias Xoroshiro1024ss;
+
+  <*
+    Alias for `Xoroshiro{128, XorshiftType.PLUS}` in `std::math::random`.
+  *>
+  alias Xoroshiro128p;
+
+  <*
+    Alias for `Xoroshiro{128, XorshiftType.PLUS_PLUS}` in `std::math::random`.
+  *>
+  alias Xoroshiro128pp;
+
+  <*
+    Alias for `Xoroshiro{128, XorshiftType.STAR_STAR}` in `std::math::random`.
+  *>
+  alias Xoroshiro128ss;
+
+  <*
+    Alias for `Xoroshiro{64, XorshiftType.STAR}` in `std::math::random`.
+  *>
+  alias Xoroshiro64s;
+
+  <*
+    Alias for `Xoroshiro{64, XorshiftType.STAR_STAR}` in `std::math::random`.
+  *>
+  alias Xoroshiro64ss;
+
+  <*
+    Alias for `Xoshiro{128, XorshiftType.PLUS}` in `std::math::random`.
+  *>
+  alias Xoshiro128p;
+
+  <*
+    Alias for `Xoshiro{128, XorshiftType.PLUS_PLUS}` in `std::math::random`.
+  *>
+  alias Xoshiro128pp;
+
+  <*
+    Alias for `Xoshiro{128, XorshiftType.STAR_STAR}` in `std::math::random`.
+  *>
+  alias Xoshiro128ss;
+
+  <*
+    Alias for `Xoshiro{256, XorshiftType.PLUS}` in `std::math::random`.
+  *>
+  alias Xoshiro256p;
+
+  <*
+    Alias for `Xoshiro{256, XorshiftType.PLUS_PLUS}` in `std::math::random`.
+  *>
+  alias Xoshiro256pp;
+
+  <*
+    Alias for `Xoshiro{256, XorshiftType.STAR_STAR}` in `std::math::random`.
+  *>
+  alias Xoshiro256ss;
+
+  <*
+    Alias for `Xoshiro{512, XorshiftType.PLUS}` in `std::math::random`.
+  *>
+  alias Xoshiro512p;
+
+  <*
+    Alias for `Xoshiro{512, XorshiftType.PLUS_PLUS}` in `std::math::random`.
+  *>
+  alias Xoshiro512pp;
+
+  <*
+    Alias for `Xoshiro{512, XorshiftType.STAR_STAR}` in `std::math::random`.
+  *>
+  alias Xoshiro512ss;
+  <*
+    Golden ratio 64 in `math/random`, defined as `0x9e3779b97f4a7c15UL`.
+  *>
+  const ulong GOLDEN_RATIO_64;
+  <*
+    Silver ratio 64 in `math/random`, defined as `0x6a09e667f3bcc909UL`.
+  *>
+  const ulong SILVER_RATIO_64;
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Lcg128Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Lcg16Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Lcg32Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Lcg64Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Mcg128Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Mcg16Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Mcg32Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Mcg64Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Msws128Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Msws16Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Msws32Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Msws64Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Msws8Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Pcg128Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Pcg16Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Pcg32Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Pcg64Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Sfc128Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Sfc16Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Sfc32Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Sfc64Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char Sfc8Random.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char SimpleRandom.next_byte(&self);
+
+  <*
+    Advance the generator and return eight pseudorandom bits. Use `next_bytes` to fill a buffer.
+  *>
+  fn char SplitMix64.next_byte(&self);
+
+  <*
+    Availability: `@feat(!FREESTANDING_WASM)` or `@feat(FREESTANDING_WASM)`.
+  *>
+  fn char[8 * 4] entropy();
+  <*
+    Rnd for `math/random`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/math/random.c3#L96)
+  *>
+  fn double rnd();
+
+  <*
+    Get a default random value between 0 and range (not including range)
+  *>
+  fn int rand(int range);
+
+  <*
+    Get a random in the range, both included.
+    @require max >= min
+  *>
+  fn int rand_in_range(int min, int max);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Lcg128Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Lcg16Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Lcg32Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Lcg64Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Mcg128Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Mcg16Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Mcg32Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Mcg64Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Msws128Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Msws16Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Msws32Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Msws64Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Msws8Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Pcg128Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Pcg16Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Pcg32Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Pcg64Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Sfc128Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Sfc16Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Sfc32Random.next_int(&sfc);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Sfc64Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint Sfc8Random.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint SimpleRandom.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 32-bit unsigned value.
+  *>
+  fn uint SplitMix64.next_int(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Lcg128Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Lcg16Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Lcg32Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Lcg64Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Mcg128Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Mcg16Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Mcg32Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Mcg64Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Msws128Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Msws16Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Msws32Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Msws64Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Msws8Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Pcg128Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Pcg16Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Pcg32Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Pcg64Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Sfc128Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Sfc16Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Sfc32Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Sfc64Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 Sfc8Random.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 SimpleRandom.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 128-bit unsigned value.
+  *>
+  fn uint128 SplitMix64.next_int128(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Lcg128Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Lcg16Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Lcg32Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Lcg64Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Mcg128Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Mcg16Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Mcg32Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Mcg64Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Msws128Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Msws16Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Msws32Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Msws64Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Msws8Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Pcg128Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Pcg16Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Pcg32Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Pcg64Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Sfc128Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Sfc16Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Sfc32Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Sfc64Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong Sfc8Random.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong SimpleRandom.next_long(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 64-bit unsigned value.
+  *>
+  fn ulong SplitMix64.next_long(&self);
+
+  <*
+    Magic numbers sourced from our friends at openjdk - where a lot of this Xorshift stuff lives.
+    See: https://github.com/openjdk/jdk/blob/814b7f5d2a76288b6a8d6510a10c0241fdb727d0/src/java.base/share/classes/jdk/internal/util/random/RandomSupport.java#L811
+  *>
+  fn ulong mix_stafford13(ulong z);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Lcg128Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Lcg16Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Lcg32Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Lcg64Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Mcg128Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Mcg16Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Mcg32Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Mcg64Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Msws128Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Msws16Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Msws32Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Msws64Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Msws8Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Pcg128Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Pcg16Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Pcg32Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Pcg64Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Sfc128Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Sfc16Random.next_short(&seed);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Sfc32Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Sfc64Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort Sfc8Random.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort SimpleRandom.next_short(&self);
+
+  <*
+    Advance the generator and return a pseudorandom 16-bit unsigned value.
+  *>
+  fn ushort SplitMix64.next_short(&self);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Lcg128Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Lcg128Random.set_seed(&self, char[] input);
+
+  <*
+    Fill the supplied byte slice in place, advancing the generator's state. Seed the generator before the first call.
+  *>
+  fn void Lcg16Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Lcg16Random.set_seed(&self, char[] seed);
+
+  <*
+    Fill the supplied byte slice in place, advancing the generator's state. Seed the generator before the first call.
+  *>
+  fn void Lcg32Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Lcg32Random.set_seed(&self, char[] seed);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Lcg64Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Lcg64Random.set_seed(&self, char[] seed);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Mcg128Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Mcg128Random.set_seed(&self, char[] seed);
+
+  <*
+    Fill the supplied byte slice in place, advancing the generator's state. Seed the generator before the first call.
+  *>
+  fn void Mcg16Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Mcg16Random.set_seed(&self, char[] seed);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Mcg32Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Mcg32Random.set_seed(&self, char[] seed);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Mcg64Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Mcg64Random.set_seed(&self, char[] seed);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Msws128Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Msws128Random.set_seed(&self, char[] input);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Msws16Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Msws16Random.set_seed(&self, char[] input);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Msws32Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Msws32Random.set_seed(&self, char[] input);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Msws64Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Msws64Random.set_seed(&self, char[] input);
+
+  <*
+    Fill the supplied byte slice in place, advancing the generator's state. Seed the generator before the first call.
+  *>
+  fn void Msws8Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Msws8Random.set_seed(&self, char[] input);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Pcg128Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Pcg128Random.set_seed(&self, char[] input);
+
+  <*
+    Fill the supplied byte slice in place, advancing the generator's state. Seed the generator before the first call.
+  *>
+  fn void Pcg16Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Pcg16Random.set_seed(&self, char[] input);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Pcg32Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Pcg32Random.set_seed(&self, char[] input);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Pcg64Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Pcg64Random.set_seed(&self, char[] input);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Sfc128Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Sfc128Random.set_seed(&self, char[] input);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Sfc16Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Sfc16Random.set_seed(&self, char[] input);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Sfc32Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Sfc32Random.set_seed(&self, char[] input);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void Sfc64Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Sfc64Random.set_seed(&self, char[] input);
+
+  <*
+    Fill the supplied byte slice in place, advancing the generator's state. Seed the generator before the first call.
+  *>
+  fn void Sfc8Random.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void Sfc8Random.set_seed(&self, char[] input);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void SimpleRandom.next_bytes(&self, char[] bytes);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void SimpleRandom.set_seed(&self, char[] seed);
+
+  <*
+    @require bytes.len > 0
+  *>
+  fn void SplitMix64.next_bytes(&self, char[] bytes);
+
+  <*
+    Directly set the underlying `ulong` so as to manually initialize or seed the PRNG.
+  *>
+  fn void SplitMix64.set(&self, ulong state);
+
+  <*
+    Initialize the generator from the supplied bytes. Reuse a seed with the same generator to reproduce its sequence.
+  *>
+  fn void SplitMix64.set_seed(&self, char[] seed);
+
+  <*
+    @param [in] input
+    @param [inout] out_buffer
+  *>
+  fn void seeder(char[] input, char[] out_buffer);
+
+  <*
+    Seed the default random function.
+  *>
+  fn void srand(ulong seed);
+  <*
+    Represents random in `math/random`. Refer to the type as `Random` in declarations that use this module.
+  *>
+  interface Random;
+  <*
+    Test whether the input is random under the rules of `math/random`.
+  *>
+  macro bool is_random(random);
+
+  <*
+    Get 'true' or 'false'
+
+    @require is_random(random)
+  *>
+  macro bool next_bool(random);
+
+  <*
+    Get a double between 0 and 1.0, not including 1.0.
+
+    @require is_random(random)
+  *>
+  macro double next_double(random);
+
+  <*
+    Get a float between 0 and 1.0, not including 1.0.
+
+    @require is_random(random)
+  *>
+  macro float next_float(random);
+
+  <*
+    Get the next value between 0 and range (not including range).
+
+    @require is_random(random)
+    @require range > 0
+  *>
+  macro int next(random, int range);
+
+  <*
+    Get a random in the range [min, max], both included.
+
+    @require is_random(random)
+    @require max >= min && (long)max - min < int::max : "Invalid range"
+  *>
+  macro int next_in_range(random, int min, int max);
+  <*
+    Make seed for `math/random`. Usage: `random::make_seed(Type, input)`.
+  *>
+  macro make_seed($Type, char[] input);
+  <*
+    Convert short to int.
+  *>
+  macro uint @short_to_int(#function);
+  <*
+    Convert long to int128.
+  *>
+  macro uint128 @long_to_int128(#function);
+  <*
+    Perform to long on multiprecision integer values.
+  *>
+  macro ulong @int_to_long(#function);
+  <*
+    Convert char to short.
+  *>
+  macro ushort @char_to_short(#function);
+  <*
+    Convert random value to bytes.
+  *>
+  macro void @random_value_to_bytes(#function, char[] bytes);
+  <*
+    Xorshift seed from input for `math/random`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/math/random/math.xoshiro.c3#L21)
+  *>
+  macro void @xorshift_seed_from_input(#xorshift_instance, sz $bits, seed);
+
+  <*
+    @require is_random(random)
+  *>
+  macro void seed(random, seed);
+
+  <*
+    Seed the random with some best effort entropy.
+
+    @require is_random(random)
+  *>
+  macro void seed_entropy(random);
+  <*
+    Represents msws128 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  struct Msws128Random;
+  <*
+    Represents msws16 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  struct Msws16Random;
+  <*
+    Represents msws32 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  struct Msws32Random;
+  <*
+    Represents msws64 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  struct Msws64Random;
+  <*
+    Represents msws8 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  struct Msws8Random;
+  <*
+    Represents lcg128 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Lcg128Random;
+  <*
+    Represents lcg16 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Lcg16Random;
+  <*
+    Represents lcg32 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Lcg32Random;
+  <*
+    Represents lcg64 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Lcg64Random;
+  <*
+    Represents mcg128 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Mcg128Random;
+  <*
+    Represents mcg16 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Mcg16Random;
+  <*
+    Represents mcg32 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Mcg32Random;
+  <*
+    Represents mcg64 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Mcg64Random;
+  <*
+    Represents pcg128 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Pcg128Random;
+  <*
+    Represents pcg16 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Pcg16Random;
+  <*
+    Represents pcg32 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Pcg32Random;
+  <*
+    Represents pcg64 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Pcg64Random;
+  <*
+    Represents sfc128 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Sfc128Random;
+  <*
+    Represents sfc16 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Sfc16Random;
+  <*
+    Represents sfc32 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Sfc32Random;
+  <*
+    Represents sfc64 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Sfc64Random;
+  <*
+    Represents sfc8 random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef Sfc8Random;
+  <*
+    Represents simple random in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef SimpleRandom;
+  <*
+    Represents split mix64 in `math/random`. Available operations include `next_byte`, `next_int` and `next_int128`.
+  *>
+  typedef SplitMix64;

@@ -1,0 +1,424 @@
+--- This directive appeared in version 1.11.8.
+--- Valid contexts: `http, server, location`.
+---@directive absolute_redirect
+---@syntax absolute_redirect on | off;
+
+--- This directive appeared in version 0.8.11.
+--- Valid contexts: `http, server, location`.
+---@directive aio
+---@syntax aio on | off | threads[=pool];
+
+--- This directive appeared in version 1.9.13.
+--- Valid contexts: `http, server, location`.
+---@directive aio_write
+---@syntax aio_write on | off;
+
+--- Defines a replacement for the specified location. For example, with the following configuration
+--- Valid contexts: `location`.
+---@directive alias
+---@syntax alias path;
+
+--- This directive appeared in version 1.17.10.
+--- Valid contexts: `http, server, location`.
+---@directive auth_delay
+---@syntax auth_delay time;
+
+--- Allows disabling chunked transfer encoding in HTTP/1.1. It may come in handy when using a software failing to support chunked encoding despite the standard’s requirement.
+--- Valid contexts: `http, server, location`.
+---@directive chunked_transfer_encoding
+---@syntax chunked_transfer_encoding on | off;
+
+--- Sets buffer size for reading client request body. In case the request body is larger than the buffer, the whole body or only its part is written to a temporary file. By default, buffer size is equal to two memory pages. This is 8K on x86, other 32-bit platforms, and x86-64. It is usually 16K on other 64-bit platforms.
+--- Valid contexts: `http, server, location`.
+---@directive client_body_buffer_size
+---@syntax client_body_buffer_size size;
+
+--- This directive appeared in version 1.31.5.
+--- Valid contexts: `http, server`.
+---@directive client_body_early_read
+---@syntax client_body_early_read string ...;
+
+--- Determines whether nginx should save the entire client request body into a file. This directive can be used during debugging, or when using the $request_body_file variable, or the $r->request_body_file method of the module ngx_http_perl_module.
+--- Valid contexts: `http, server, location`.
+---@directive client_body_in_file_only
+---@syntax client_body_in_file_only on | clean | off;
+
+--- Determines whether nginx should save the entire client request body in a single buffer. The directive is recommended when using the $request_body variable, to save the number of copy operations involved.
+--- Valid contexts: `http, server, location`.
+---@directive client_body_in_single_buffer
+---@syntax client_body_in_single_buffer on | off;
+
+--- Defines a directory for storing temporary files holding client request bodies. Up to three-level subdirectory hierarchy can be used under the specified directory. For example, in the following configuration
+--- Valid contexts: `http, server, location`.
+---@directive client_body_temp_path
+---@syntax client_body_temp_path path [level1 [level2 [level3]]];
+
+--- Defines a timeout for reading client request body. The timeout is set only for a period between two successive read operations, not for the transmission of the whole request body. If a client does not transmit anything within this time, the request is terminated with the 408 (Request Time-out) error.
+--- Valid contexts: `http, server, location`.
+---@directive client_body_timeout
+---@syntax client_body_timeout time;
+
+--- Sets buffer size for reading client request header. For most requests, a buffer of 1K bytes is enough. However, if a request includes long cookies, or comes from a WAP client, it may not fit into 1K. If a request line or a request header field does not fit into this buffer then larger buffers, configured by the large_client_header_buffers directive, are allocated.
+--- Valid contexts: `http, server`.
+---@directive client_header_buffer_size
+---@syntax client_header_buffer_size size;
+
+--- Defines a timeout for reading client request header. If a client does not transmit the entire header within this time, the request is terminated with the 408 (Request Time-out) error.
+--- Valid contexts: `http, server`.
+---@directive client_header_timeout
+---@syntax client_header_timeout time;
+
+--- Sets the maximum allowed size of the client request body. If the size in a request exceeds the configured value, the 413 (Request Entity Too Large) error is returned to the client. Please be aware that browsers cannot correctly display this error. Setting size to 0 disables checking of client request body size.
+--- Valid contexts: `http, server, location`.
+---@directive client_max_body_size
+---@syntax client_max_body_size size;
+
+--- Allows accurate tuning of per-connection memory allocations. This directive has minimal impact on performance and should not generally be used. By default, the size is equal to 256 bytes on 32-bit platforms and 512 bytes on 64-bit platforms.
+--- Valid contexts: `http, server`.
+---@directive connection_pool_size
+---@syntax connection_pool_size size;
+
+--- Defines the default MIME type of a response. Mapping of file name extensions to MIME types can be set with the types directive.
+--- Valid contexts: `http, server, location`.
+---@directive default_type
+---@syntax default_type mime-type;
+
+--- This directive appeared in version 0.7.7.
+--- Valid contexts: `http, server, location`.
+---@directive directio
+---@syntax directio size | off;
+
+--- This directive appeared in version 0.8.11.
+--- Valid contexts: `http, server, location`.
+---@directive directio_alignment
+---@syntax directio_alignment size;
+
+--- This directive appeared in version 1.1.15.
+--- Valid contexts: `http, server, location`.
+---@directive disable_symlinks
+---@syntax disable_symlinks off;disable_symlinks on | if_not_owner [from=part];
+
+--- This directive appeared in version 1.29.0.
+--- Valid contexts: `http, server, location`.
+---@directive early_hints
+---@syntax early_hints string ...;
+
+--- This directive appeared in version 1.29.8.
+--- Valid contexts: `http, server, location`.
+---@directive error_log_tag
+---@syntax error_log_tag name value;
+
+--- Defines the URI that will be shown for the specified errors. A uri value can contain variables.
+--- Valid contexts: `http, server, location, if in location`.
+---@directive error_page
+---@syntax error_page code ... [=[response]] uri;
+
+--- This directive appeared in version 1.3.3.
+--- Valid contexts: `http, server, location`.
+---@directive etag
+---@syntax etag on | off;
+
+--- Provides the configuration file context in which the HTTP server directives are specified.
+--- Valid contexts: `main`.
+---@directive http
+---@syntax http { ... }
+
+--- This directive appeared in version 0.7.24.
+--- Valid contexts: `http, server, location`.
+---@directive if_modified_since
+---@syntax if_modified_since off | exact | before;
+
+--- Controls whether header fields with invalid names should be ignored. Valid names are composed of English letters, digits, hyphens, and possibly underscores (as controlled by the underscores_in_headers directive).
+--- Valid contexts: `http, server`.
+---@directive ignore_invalid_headers
+---@syntax ignore_invalid_headers on | off;
+
+--- Specifies that a given location can only be used for internal requests. For external requests, the client error 404 (Not Found) is returned. Internal requests are the following:
+--- Valid contexts: `location`.
+---@directive internal
+---@syntax internal;
+
+--- Disables keep-alive connections with misbehaving browsers. The browser parameters specify which browsers will be affected. The value msie6 disables keep-alive connections with old versions of MSIE, once a POST request is received. The value safari disables keep-alive connections with Safari and Safari-like browsers on macOS and macOS-like operating systems. The value none enables keep-alive connections with all browsers.
+--- Valid contexts: `http, server, location`.
+---@directive keepalive_disable
+---@syntax keepalive_disable none | browser ...;
+
+--- This directive appeared in version 1.27.4.
+--- Valid contexts: `http, server, location`.
+---@directive keepalive_min_timeout
+---@syntax keepalive_min_timeout timeout;
+
+--- This directive appeared in version 0.8.0.
+--- Valid contexts: `http, server, location`.
+---@directive keepalive_requests
+---@syntax keepalive_requests number;
+
+--- This directive appeared in version 1.19.10.
+--- Valid contexts: `http, server, location`.
+---@directive keepalive_time
+---@syntax keepalive_time time;
+
+--- The first parameter sets a timeout during which a keep-alive client connection will stay open on the server side. The zero value disables keep-alive client connections. The optional second parameter sets a value in the “Keep-Alive: timeout=time” response header field. Two parameters may differ.
+--- Valid contexts: `http, server, location`.
+---@directive keepalive_timeout
+---@syntax keepalive_timeout timeout [header_timeout];
+
+--- Sets the maximum number and size of buffers used for reading large client request header. A request line cannot exceed the size of one buffer, or the 414 (Request-URI Too Large) error is returned to the client. A request header field cannot exceed the size of one buffer as well, or the 400 (Bad Request) error is returned to the client. Buffers are allocated only on demand. By default, the buffer size is equal to 8K bytes. If after the end of request processing a connection is transitioned into the keep-alive state, these buffers are released.
+--- Valid contexts: `http, server`.
+---@directive large_client_header_buffers
+---@syntax large_client_header_buffers number size;
+
+--- Limits allowed HTTP methods inside a location. The method parameter can be one of the following: GET, HEAD, POST, PUT, DELETE, MKCOL, COPY, MOVE, OPTIONS, PROPFIND, PROPPATCH, LOCK, UNLOCK, or PATCH. Allowing the GET method makes the HEAD method also allowed. Access to other methods can be limited using the ngx_http_access_module, ngx_http_auth_basic_module, and ngx_http_auth_jwt_module (1.13.10) modules directives:
+--- Valid contexts: `location`.
+---@directive limit_except
+---@syntax limit_except method ... { ... }
+
+--- Limits the rate of response transmission to a client. The rate is specified in bytes per second. The zero value disables rate limiting. The limit is set per a request, and so if a client simultaneously opens two connections, the overall rate will be twice as much as the specified limit.
+--- Valid contexts: `http, server, location, if in location`.
+---@directive limit_rate
+---@syntax limit_rate rate;
+
+--- This directive appeared in version 0.8.0.
+--- Valid contexts: `http, server, location, if in location`.
+---@directive limit_rate_after
+---@syntax limit_rate_after size;
+
+--- This directive appeared in versions 1.1.0 and 1.0.6.
+--- Valid contexts: `http, server, location`.
+---@directive lingering_close
+---@syntax lingering_close off | on | always;
+
+--- When lingering_close is in effect, this directive specifies the maximum time during which nginx will process (read and ignore) additional data coming from a client. After that, the connection will be closed, even if there will be more data.
+--- Valid contexts: `http, server, location`.
+---@directive lingering_time
+---@syntax lingering_time time;
+
+--- When lingering_close is in effect, this directive specifies the maximum waiting time for more client data to arrive. If data are not received during this time, the connection is closed. Otherwise, the data are read and ignored, and nginx starts waiting for more data again. The “wait-read-ignore” cycle is repeated, but no longer than specified by the lingering_time directive.
+--- Valid contexts: `http, server, location`.
+---@directive lingering_timeout
+---@syntax lingering_timeout time;
+
+--- Sets the address and port for IP, or the path for a UNIX-domain socket on which the server will accept requests. Both address and port, or only address or only port can be specified. An address may also be a hostname, for example:
+--- Valid contexts: `server`.
+---@directive listen
+---@syntax listen address[:port] [default_server] [ssl] [http2 | quic] [proxy_protocol] [setfib=number] [fastopen=number] [backlog=number] [rcvbuf=size] [sndbuf=size] [accept_filter=filter] [deferred] [bind] [ipv6only=on|off] [reuseport] [multipath] [so_keepalive=on|off|[keepidle]:[keepintvl]:[keepcnt]];listen port [default_server] [ssl] [http2 | quic] [proxy_protocol] [setfib=number] [fastopen=number] [backlog=number] [rcvbuf=size] [sndbuf=size] [accept_filter=filter] [deferred] [bind] [ipv6only=on|off] [reuseport] [multipath] [so_keepalive=on|off|[keepidle]:[keepintvl]:[keepcnt]];listen unix:path [default_server] [ssl] [http2 | quic] [proxy_protocol] [backlog=number] [rcvbuf=size] [sndbuf=size] [accept_filter=filter] [deferred] [bind] [so_keepalive=on|off|[keepidle]:[keepintvl]:[keepcnt]];
+
+--- Sets configuration depending on a request URI or the value of a variable (1.31.5).
+--- Valid contexts: `server, location`.
+---@directive location
+---@syntax location [ = | ~ | ~* | ^~ ] uri { ... }location $variable { ... }location @name { ... }
+
+--- Enables or disables logging of errors about not found files into error_log.
+--- Valid contexts: `http, server, location`.
+---@directive log_not_found
+---@syntax log_not_found on | off;
+
+--- Enables or disables logging of subrequests into access_log.
+--- Valid contexts: `http, server, location`.
+---@directive log_subrequest
+---@syntax log_subrequest on | off;
+
+--- This directive appeared in version 1.29.8.
+--- Valid contexts: `http, server`.
+---@directive max_headers
+---@syntax max_headers number;
+
+--- This directive appeared in version 1.1.2.
+--- Valid contexts: `http, server, location`.
+---@directive max_ranges
+---@syntax max_ranges number;
+
+--- Enables or disables compression of two or more adjacent slashes in a URI into a single slash.
+--- Valid contexts: `http, server`.
+---@directive merge_slashes
+---@syntax merge_slashes on | off;
+
+--- Enables or disables adding comments to responses for MSIE clients with status greater than 400 to increase the response size to 512 bytes.
+--- Valid contexts: `http, server, location`.
+---@directive msie_padding
+---@syntax msie_padding on | off;
+
+--- Enables or disables issuing refreshes instead of redirects for MSIE clients.
+--- Valid contexts: `http, server, location`.
+---@directive msie_refresh
+---@syntax msie_refresh on | off;
+
+--- This directive appeared in version 1.11.8.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_core_module
+---@syntax absolute_redirect on | off;
+
+--- Configures a cache that can store:
+--- Valid contexts: `http, server, location`.
+---@directive open_file_cache
+---@syntax open_file_cache off;open_file_cache max=N [inactive=time];
+
+--- Enables or disables caching of file lookup errors by open_file_cache.
+--- Valid contexts: `http, server, location`.
+---@directive open_file_cache_errors
+---@syntax open_file_cache_errors on | off;
+
+--- Sets the minimum number of file accesses during the period configured by the inactive parameter of the open_file_cache directive, required for a file descriptor to remain open in the cache.
+--- Valid contexts: `http, server, location`.
+---@directive open_file_cache_min_uses
+---@syntax open_file_cache_min_uses number;
+
+--- Sets a time after which open_file_cache elements should be validated.
+--- Valid contexts: `http, server, location`.
+---@directive open_file_cache_valid
+---@syntax open_file_cache_valid time;
+
+--- Sets the number and size of the buffers used for reading a response from a disk.
+--- Valid contexts: `http, server, location`.
+---@directive output_buffers
+---@syntax output_buffers number size;
+
+--- Enables or disables specifying the port in absolute redirects issued by nginx.
+--- Valid contexts: `http, server, location`.
+---@directive port_in_redirect
+---@syntax port_in_redirect on | off;
+
+--- If possible, the transmission of client data will be postponed until nginx has at least size bytes of data to send. The zero value disables postponing data transmission.
+--- Valid contexts: `http, server, location`.
+---@directive postpone_output
+---@syntax postpone_output size;
+
+--- Sets the amount of pre-reading for the kernel when working with file.
+--- Valid contexts: `http, server, location`.
+---@directive read_ahead
+---@syntax read_ahead size;
+
+--- Enables or disables doing several redirects using the error_page directive. The number of such redirects is limited.
+--- Valid contexts: `http, server, location`.
+---@directive recursive_error_pages
+---@syntax recursive_error_pages on | off;
+
+--- Allows accurate tuning of per-request memory allocations. This directive has minimal impact on performance and should not generally be used.
+--- Valid contexts: `http, server`.
+---@directive request_pool_size
+---@syntax request_pool_size size;
+
+--- Enables or disables resetting timed out connections and connections closed with the non-standard code 444 (1.15.2). The reset is performed as follows. Before closing a socket, the SO_LINGER option is set on it with a timeout value of 0. When the socket is closed, TCP RST is sent to the client, and all memory occupied by this socket is released. This helps avoid keeping an already closed socket with filled buffers in a FIN_WAIT1 state for a long time.
+--- Valid contexts: `http, server, location`.
+---@directive reset_timedout_connection
+---@syntax reset_timedout_connection on | off;
+
+--- Configures name servers used to resolve names of upstream servers into addresses, for example:
+--- Valid contexts: `http, server, location`.
+---@directive resolver
+---@syntax resolver address ... [valid=time] [ipv4=on|off] [ipv6=on|off] [status_zone=zone];
+
+--- Sets a timeout for name resolution, for example:
+--- Valid contexts: `http, server, location`.
+---@directive resolver_timeout
+---@syntax resolver_timeout time;
+
+--- Sets the root directory for requests. For example, with the following configuration
+--- Valid contexts: `http, server, location, if in location`.
+---@directive root
+---@syntax root path;
+
+--- Allows access if all (all) or at least one (any) of the ngx_http_access_module, ngx_http_auth_basic_module, ngx_http_auth_request_module, ngx_http_auth_jwt_module (1.13.10), or ngx_http_auth_oidc_module (1.27.4) modules allow access.
+--- Valid contexts: `http, server, location`.
+---@directive satisfy
+---@syntax satisfy all | any;
+
+--- If the directive is set to a non-zero value, nginx will try to minimize the number of send operations on client sockets by using either NOTE_LOWAT flag of the kqueue method or the SO_SNDLOWAT socket option. In both cases the specified size is used.
+--- Valid contexts: `http, server, location`.
+---@directive send_lowat
+---@syntax send_lowat size;
+
+--- Sets a timeout for transmitting a response to the client. The timeout is set only between two successive write operations, not for the transmission of the whole response. If the client does not receive anything within this time, the connection is closed.
+--- Valid contexts: `http, server, location`.
+---@directive send_timeout
+---@syntax send_timeout time;
+
+--- Enables or disables the use of sendfile().
+--- Valid contexts: `http, server, location, if in location`.
+---@directive sendfile
+---@syntax sendfile on | off;
+
+--- Limits the amount of data that can be transferred in a single sendfile() call. Without the limit, one fast connection may seize the worker process entirely.
+--- Valid contexts: `http, server, location`.
+---@directive sendfile_max_chunk
+---@syntax sendfile_max_chunk size;
+
+--- Sets configuration for a virtual server. There is no clear separation between IP-based (based on the IP address) and name-based (based on the “Host” request header field) virtual servers. Instead, the listen directives describe all addresses and ports that should accept connections for the server, and the server_name directive lists all server names. Example configurations are provided in the “How nginx processes a request” document.
+--- Valid contexts: `http`.
+---@directive server
+---@syntax server { ... }
+
+--- Sets names of a virtual server, for example:
+--- Valid contexts: `server`.
+---@directive server_name
+---@syntax server_name name ...;
+
+--- Enables or disables the use of the primary server name, specified by the server_name directive, in absolute redirects issued by nginx. When the use of the primary server name is disabled, the name from the “Host” request header field is used. If this field is not present, the IP address of the server is used.
+--- Valid contexts: `http, server, location`.
+---@directive server_name_in_redirect
+---@syntax server_name_in_redirect on | off;
+
+--- Sets the bucket size for the server names hash tables. The default value depends on the size of the processor’s cache line. The details of setting up hash tables are provided in a separate document.
+--- Valid contexts: `http`.
+---@directive server_names_hash_bucket_size
+---@syntax server_names_hash_bucket_size size;
+
+--- Sets the maximum size of the server names hash tables. The details of setting up hash tables are provided in a separate document.
+--- Valid contexts: `http`.
+---@directive server_names_hash_max_size
+---@syntax server_names_hash_max_size size;
+
+--- Enables or disables emitting nginx version on error pages and in the “Server” response header field.
+--- Valid contexts: `http, server, location`.
+---@directive server_tokens
+---@syntax server_tokens on | off | build | string;
+
+--- This directive appeared in version 1.13.10.
+--- Valid contexts: `http, server, location`.
+---@directive subrequest_output_buffer_size
+---@syntax subrequest_output_buffer_size size;
+
+--- Enables or disables the use of the TCP_NODELAY option. The option is enabled when a connection is transitioned into the keep-alive state. Additionally, it is enabled on SSL connections, for unbuffered proxying, and for WebSocket proxying.
+--- Valid contexts: `http, server, location`.
+---@directive tcp_nodelay
+---@syntax tcp_nodelay on | off;
+
+--- Enables or disables the use of the TCP_NOPUSH socket option on FreeBSD or the TCP_CORK socket option on Linux. The options are enabled only when sendfile is used. Enabling the option allows
+--- Valid contexts: `http, server, location`.
+---@directive tcp_nopush
+---@syntax tcp_nopush on | off;
+
+--- Checks the existence of files in the specified order and uses the first found file for request processing; the processing is performed in the current context. The path to a file is constructed from the file parameter according to the root and alias directives. It is possible to check directory’s existence by specifying a slash at the end of a name, e.g. “$uri/”. If none of the files were found, an internal redirect to the uri specified in the last parameter is made. For example:
+--- Valid contexts: `server, location`.
+---@directive try_files
+---@syntax try_files file ... uri;try_files file ... =code;
+
+--- Maps file name extensions to MIME types of responses. Extensions are case-insensitive. Several extensions can be mapped to one type, for example:
+--- Valid contexts: `http, server, location`.
+---@directive types
+---@syntax types { ... }
+
+--- Sets the bucket size for the types hash tables. The details of setting up hash tables are provided in a separate document.
+--- Valid contexts: `http, server, location`.
+---@directive types_hash_bucket_size
+---@syntax types_hash_bucket_size size;
+
+--- Sets the maximum size of the types hash tables. The details of setting up hash tables are provided in a separate document.
+--- Valid contexts: `http, server, location`.
+---@directive types_hash_max_size
+---@syntax types_hash_max_size size;
+
+--- Enables or disables the use of underscores in client request header fields. When the use of underscores is disabled, request header fields whose names contain underscores are marked as invalid and become subject to the ignore_invalid_headers directive.
+--- Valid contexts: `http, server`.
+---@directive underscores_in_headers
+---@syntax underscores_in_headers on | off;
+
+--- Sets the bucket size for the variables hash table. The details of setting up hash tables are provided in a separate document.
+--- Valid contexts: `http`.
+---@directive variables_hash_bucket_size
+---@syntax variables_hash_bucket_size size;
+
+--- Sets the maximum size of the variables hash table. The details of setting up hash tables are provided in a separate document.
+--- Valid contexts: `http`.
+---@directive variables_hash_max_size
+---@syntax variables_hash_max_size size;

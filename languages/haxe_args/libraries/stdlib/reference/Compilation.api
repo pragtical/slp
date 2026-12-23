@@ -1,0 +1,87 @@
+--- Add a directory to find source files. Use `-p <path>`.
+---@directive -p
+---@syntax -p <path>
+
+--- Add a directory to find source files. Use `--class-path <path>`.
+---@directive --class-path
+---@syntax --class-path <path>
+
+--- Add a directory to find source files. Use `-cp <path>`.
+---@directive -cp
+---@syntax -cp <path>
+
+--- Select startup class. Use `-m <class>`.
+---@directive -m
+---@syntax -m <class>
+
+--- Select startup class. Use `--main <class>`.
+---@directive --main
+---@syntax --main <class>
+
+--- Select startup class. Use `-main <class>`.
+---@directive -main
+---@syntax -main <class>
+
+--- Use a haxelib library. Use `-L <name[:ver]>`.
+---@directive -L
+---@syntax -L <name[:ver]>
+
+--- Use a haxelib library. Use `--library <name[:ver]>`.
+---@directive --library
+---@syntax --library <name[:ver]>
+
+--- Use a haxelib library. Use `-lib <name[:ver]>`.
+---@directive -lib
+---@syntax -lib <name[:ver]>
+
+--- Define a conditional compilation flag. Use `-D <var[=value]>`.
+---@directive -D
+---@syntax -D <var[=value]>
+
+--- Define a conditional compilation flag. Use `--define <var[=value]>`.
+---@directive --define
+---@syntax --define <var[=value]>
+
+--- Add a named resource file. Use `-r <file>[@name]`.
+---@directive -r
+---@syntax -r <file>[@name]
+
+--- Add a named resource file. Use `--resource <file>[@name]`.
+---@directive --resource
+---@syntax --resource <file>[@name]
+
+--- Add a named resource file. Use `-resource <file>[@name]`.
+---@directive -resource
+---@syntax -resource <file>[@name]
+
+--- Run the specified command after successful compilation. Use `--cmd <command>`.
+---@directive --cmd
+---@syntax --cmd <command>
+
+--- Run the specified command after successful compilation. Use `-cmd <command>`.
+---@directive -cmd
+---@syntax -cmd <command>
+
+--- Remap a package to another one. Use `--remap <package:target>`.
+---@directive --remap
+---@syntax --remap <package:target>
+
+--- Call the given macro before typing anything else. Use `--macro <macro>`.
+---@directive --macro
+---@syntax --macro <macro>
+
+--- Set current working directory. Use `-C <directory>`.
+---@directive -C
+---@syntax -C <directory>
+
+--- Set current working directory. Use `--cwd <directory>`.
+---@directive --cwd
+---@syntax --cwd <directory>
+
+--- Pass --global argument to haxelib. Use `--haxelib-global`.
+---@directive --haxelib-global
+---@syntax --haxelib-global
+
+--- Enable or disable specific warnings. Use `-w <warning list>`.
+---@directive -w
+---@syntax -w <warning list>

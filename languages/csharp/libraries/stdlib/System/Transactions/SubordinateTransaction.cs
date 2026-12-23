@@ -1,0 +1,10 @@
+using System.Transactions;
+
+/// <summary>Represents a non-rooted transaction that can be delegated. This class cannot be inherited.</summary>
+public class SubordinateTransaction : Transaction {
+
+  /// <summary>Initializes a new instance of the `System.Transactions.SubordinateTransaction` class.</summary>
+  /// <param name="isoLevel">The isolation level of the transaction.</param>
+  /// <param name="superior">A `System.Transactions.ISimpleTransactionSuperior`.</param>
+  public SubordinateTransaction(IsolationLevel isoLevel, ISimpleTransactionSuperior superior);
+}

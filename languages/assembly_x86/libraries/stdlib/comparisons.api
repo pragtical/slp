@@ -1,0 +1,3097 @@
+--- Compare Packed bfloat16 Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m16bcst, imm8 · AVX10_2`
+--- - `k{k}, zmm, zmm/m512/m16bcst, imm8 · AVX10_2`
+---@instruction vcmpbf16
+---@syntax vcmpbf16 k{k}, xmm, xmm/m128/m16bcst, imm8
+---@provider NASM · AVX10_2
+---@example vcmpbf16 k1, xmm1, xmm2, 1
+
+--- Compare packed doubles for equal, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+---@instruction vcmpeq_oqpd
+---@syntax vcmpeq_oqpd k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vcmpeq_oqpd k1, xmm1, xmm2
+
+--- Compare packed singles for equal, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+---@instruction vcmpeq_oqps
+---@syntax vcmpeq_oqps k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vcmpeq_oqps k1, xmm1, xmm2
+
+--- Compare scalar doubles for equal, ordered, quiet.
+---@instruction vcmpeq_oqsd
+---@syntax vcmpeq_oqsd k{k}, xmm, xmm/m64{sae}
+---@provider NASM · AVX512
+---@example vcmpeq_oqsd k1, xmm1, xmm2
+
+--- Compare scalar singles for equal, ordered, quiet.
+---@instruction vcmpeq_oqss
+---@syntax vcmpeq_oqss k{k}, xmm, xmm/m32{sae}
+---@provider NASM · AVX512
+---@example vcmpeq_oqss k1, xmm1, xmm2
+
+--- Compare packed doubles for equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpeq_ospd
+---@syntax vcmpeq_ospd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeq_ospd xmm0, xmm1, xmm2
+
+--- Compare packed singles for equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpeq_osps
+---@syntax vcmpeq_osps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeq_osps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpeq_ossd
+---@syntax vcmpeq_ossd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeq_ossd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpeq_osss
+---@syntax vcmpeq_osss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeq_osss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpeq_uqpd
+---@syntax vcmpeq_uqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeq_uqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpeq_uqps
+---@syntax vcmpeq_uqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeq_uqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpeq_uqsd
+---@syntax vcmpeq_uqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeq_uqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpeq_uqss
+---@syntax vcmpeq_uqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeq_uqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpeq_uspd
+---@syntax vcmpeq_uspd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeq_uspd xmm0, xmm1, xmm2
+
+--- Compare packed singles for equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpeq_usps
+---@syntax vcmpeq_usps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeq_usps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpeq_ussd
+---@syntax vcmpeq_ussd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeq_ussd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpeq_usss
+---@syntax vcmpeq_usss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeq_usss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpeqpd
+---@syntax vcmpeqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpeqps
+---@syntax vcmpeqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpeqsd
+---@syntax vcmpeqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpeqss
+---@syntax vcmpeqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpeqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for always false, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpfalse_oqpd
+---@syntax vcmpfalse_oqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpfalse_oqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for always false, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpfalse_oqps
+---@syntax vcmpfalse_oqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpfalse_oqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for always false, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpfalse_oqsd
+---@syntax vcmpfalse_oqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpfalse_oqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for always false, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpfalse_oqss
+---@syntax vcmpfalse_oqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpfalse_oqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for always false, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpfalse_ospd
+---@syntax vcmpfalse_ospd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpfalse_ospd xmm0, xmm1, xmm2
+
+--- Compare packed singles for always false, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpfalse_osps
+---@syntax vcmpfalse_osps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpfalse_osps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for always false, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpfalse_ossd
+---@syntax vcmpfalse_ossd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpfalse_ossd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for always false, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpfalse_osss
+---@syntax vcmpfalse_osss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpfalse_osss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for always false.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpfalsepd
+---@syntax vcmpfalsepd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpfalsepd xmm0, xmm1, xmm2
+
+--- Compare packed singles for always false.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpfalseps
+---@syntax vcmpfalseps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpfalseps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for always false.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpfalsesd
+---@syntax vcmpfalsesd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpfalsesd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for always false.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpfalsess
+---@syntax vcmpfalsess xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpfalsess xmm0, xmm1, xmm2
+
+--- Compare packed doubles for greater or equal, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpge_oqpd
+---@syntax vcmpge_oqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpge_oqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for greater or equal, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpge_oqps
+---@syntax vcmpge_oqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpge_oqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for greater or equal, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpge_oqsd
+---@syntax vcmpge_oqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpge_oqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for greater or equal, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpge_oqss
+---@syntax vcmpge_oqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpge_oqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for greater or equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpge_ospd
+---@syntax vcmpge_ospd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpge_ospd xmm0, xmm1, xmm2
+
+--- Compare packed singles for greater or equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpge_osps
+---@syntax vcmpge_osps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpge_osps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for greater or equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpge_ossd
+---@syntax vcmpge_ossd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpge_ossd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for greater or equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpge_osss
+---@syntax vcmpge_osss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpge_osss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpgepd
+---@syntax vcmpgepd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgepd xmm0, xmm1, xmm2
+
+--- Compare packed singles for greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpgeps
+---@syntax vcmpgeps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgeps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpgesd
+---@syntax vcmpgesd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgesd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpgess
+---@syntax vcmpgess xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgess xmm0, xmm1, xmm2
+
+--- Compare packed doubles for greater, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpgt_oqpd
+---@syntax vcmpgt_oqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgt_oqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for greater, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpgt_oqps
+---@syntax vcmpgt_oqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgt_oqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for greater, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpgt_oqsd
+---@syntax vcmpgt_oqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgt_oqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for greater, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpgt_oqss
+---@syntax vcmpgt_oqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgt_oqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for greater, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpgt_ospd
+---@syntax vcmpgt_ospd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgt_ospd xmm0, xmm1, xmm2
+
+--- Compare packed singles for greater, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpgt_osps
+---@syntax vcmpgt_osps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgt_osps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for greater, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpgt_ossd
+---@syntax vcmpgt_ossd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgt_ossd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for greater, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpgt_osss
+---@syntax vcmpgt_osss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgt_osss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpgtpd
+---@syntax vcmpgtpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgtpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpgtps
+---@syntax vcmpgtps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgtps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpgtsd
+---@syntax vcmpgtsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgtsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpgtss
+---@syntax vcmpgtss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpgtss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for less or equal, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmple_oqpd
+---@syntax vcmple_oqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmple_oqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for less or equal, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmple_oqps
+---@syntax vcmple_oqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmple_oqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for less or equal, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmple_oqsd
+---@syntax vcmple_oqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmple_oqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for less or equal, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmple_oqss
+---@syntax vcmple_oqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmple_oqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for less or equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmple_ospd
+---@syntax vcmple_ospd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmple_ospd xmm0, xmm1, xmm2
+
+--- Compare packed singles for less or equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmple_osps
+---@syntax vcmple_osps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmple_osps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for less or equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmple_ossd
+---@syntax vcmple_ossd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmple_ossd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for less or equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmple_osss
+---@syntax vcmple_osss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmple_osss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmplepd
+---@syntax vcmplepd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmplepd xmm0, xmm1, xmm2
+
+--- Compare packed singles for less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpleps
+---@syntax vcmpleps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpleps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmplesd
+---@syntax vcmplesd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmplesd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpless
+---@syntax vcmpless xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpless xmm0, xmm1, xmm2
+
+--- Compare packed doubles for less, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmplt_oqpd
+---@syntax vcmplt_oqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmplt_oqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for less, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmplt_oqps
+---@syntax vcmplt_oqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmplt_oqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for less, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmplt_oqsd
+---@syntax vcmplt_oqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmplt_oqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for less, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmplt_oqss
+---@syntax vcmplt_oqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmplt_oqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for less, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmplt_ospd
+---@syntax vcmplt_ospd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmplt_ospd xmm0, xmm1, xmm2
+
+--- Compare packed singles for less, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmplt_osps
+---@syntax vcmplt_osps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmplt_osps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for less, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmplt_ossd
+---@syntax vcmplt_ossd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmplt_ossd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for less, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmplt_osss
+---@syntax vcmplt_osss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmplt_osss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for less.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpltpd
+---@syntax vcmpltpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpltpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for less.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpltps
+---@syntax vcmpltps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpltps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for less.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpltsd
+---@syntax vcmpltsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpltsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for less.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpltss
+---@syntax vcmpltss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpltss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not equal, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpneq_oqpd
+---@syntax vcmpneq_oqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_oqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not equal, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpneq_oqps
+---@syntax vcmpneq_oqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_oqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not equal, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpneq_oqsd
+---@syntax vcmpneq_oqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_oqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not equal, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpneq_oqss
+---@syntax vcmpneq_oqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_oqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpneq_ospd
+---@syntax vcmpneq_ospd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_ospd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpneq_osps
+---@syntax vcmpneq_osps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_osps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpneq_ossd
+---@syntax vcmpneq_ossd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_ossd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not equal, ordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpneq_osss
+---@syntax vcmpneq_osss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_osss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpneq_uqpd
+---@syntax vcmpneq_uqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_uqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpneq_uqps
+---@syntax vcmpneq_uqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_uqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpneq_uqsd
+---@syntax vcmpneq_uqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_uqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpneq_uqss
+---@syntax vcmpneq_uqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_uqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpneq_uspd
+---@syntax vcmpneq_uspd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_uspd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpneq_usps
+---@syntax vcmpneq_usps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_usps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpneq_ussd
+---@syntax vcmpneq_ussd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_ussd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpneq_usss
+---@syntax vcmpneq_usss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneq_usss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpneqpd
+---@syntax vcmpneqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpneqps
+---@syntax vcmpneqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpneqsd
+---@syntax vcmpneqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpneqss
+---@syntax vcmpneqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpneqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not greater or equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnge_uqpd
+---@syntax vcmpnge_uqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnge_uqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not greater or equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnge_uqps
+---@syntax vcmpnge_uqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnge_uqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not greater or equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpnge_uqsd
+---@syntax vcmpnge_uqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnge_uqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not greater or equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpnge_uqss
+---@syntax vcmpnge_uqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnge_uqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not greater or equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnge_uspd
+---@syntax vcmpnge_uspd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnge_uspd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not greater or equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnge_usps
+---@syntax vcmpnge_usps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnge_usps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not greater or equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpnge_ussd
+---@syntax vcmpnge_ussd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnge_ussd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not greater or equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpnge_usss
+---@syntax vcmpnge_usss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnge_usss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpngepd
+---@syntax vcmpngepd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngepd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpngeps
+---@syntax vcmpngeps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngeps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpngesd
+---@syntax vcmpngesd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngesd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpngess
+---@syntax vcmpngess xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngess xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not greater, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpngt_uqpd
+---@syntax vcmpngt_uqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngt_uqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not greater, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpngt_uqps
+---@syntax vcmpngt_uqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngt_uqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not greater, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpngt_uqsd
+---@syntax vcmpngt_uqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngt_uqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not greater, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpngt_uqss
+---@syntax vcmpngt_uqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngt_uqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not greater, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpngt_uspd
+---@syntax vcmpngt_uspd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngt_uspd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not greater, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpngt_usps
+---@syntax vcmpngt_usps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngt_usps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not greater, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpngt_ussd
+---@syntax vcmpngt_ussd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngt_ussd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not greater, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpngt_usss
+---@syntax vcmpngt_usss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngt_usss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpngtpd
+---@syntax vcmpngtpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngtpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpngtps
+---@syntax vcmpngtps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngtps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpngtsd
+---@syntax vcmpngtsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngtsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpngtss
+---@syntax vcmpngtss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpngtss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not less or equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnle_uqpd
+---@syntax vcmpnle_uqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnle_uqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not less or equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnle_uqps
+---@syntax vcmpnle_uqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnle_uqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not less or equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpnle_uqsd
+---@syntax vcmpnle_uqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnle_uqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not less or equal, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpnle_uqss
+---@syntax vcmpnle_uqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnle_uqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not less or equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnle_uspd
+---@syntax vcmpnle_uspd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnle_uspd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not less or equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnle_usps
+---@syntax vcmpnle_usps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnle_usps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not less or equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpnle_ussd
+---@syntax vcmpnle_ussd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnle_ussd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not less or equal, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpnle_usss
+---@syntax vcmpnle_usss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnle_usss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnlepd
+---@syntax vcmpnlepd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnlepd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnleps
+---@syntax vcmpnleps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnleps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpnlesd
+---@syntax vcmpnlesd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnlesd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpnless
+---@syntax vcmpnless xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnless xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not less, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnlt_uqpd
+---@syntax vcmpnlt_uqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnlt_uqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not less, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnlt_uqps
+---@syntax vcmpnlt_uqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnlt_uqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not less, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpnlt_uqsd
+---@syntax vcmpnlt_uqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnlt_uqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not less, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpnlt_uqss
+---@syntax vcmpnlt_uqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnlt_uqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not less, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnlt_uspd
+---@syntax vcmpnlt_uspd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnlt_uspd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not less, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnlt_usps
+---@syntax vcmpnlt_usps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnlt_usps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not less, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpnlt_ussd
+---@syntax vcmpnlt_ussd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnlt_ussd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not less, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpnlt_usss
+---@syntax vcmpnlt_usss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnlt_usss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for not less.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnltpd
+---@syntax vcmpnltpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnltpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for not less.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpnltps
+---@syntax vcmpnltps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnltps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for not less.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpnltsd
+---@syntax vcmpnltsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnltsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for not less.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpnltss
+---@syntax vcmpnltss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpnltss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for ordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpord_qpd
+---@syntax vcmpord_qpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpord_qpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for ordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpord_qps
+---@syntax vcmpord_qps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpord_qps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for ordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpord_qsd
+---@syntax vcmpord_qsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpord_qsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for ordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpord_qss
+---@syntax vcmpord_qss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpord_qss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for ordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpord_spd
+---@syntax vcmpord_spd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpord_spd xmm0, xmm1, xmm2
+
+--- Compare packed singles for ordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpord_sps
+---@syntax vcmpord_sps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpord_sps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for ordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpord_ssd
+---@syntax vcmpord_ssd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpord_ssd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for ordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpord_sss
+---@syntax vcmpord_sss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpord_sss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for ordered.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpordpd
+---@syntax vcmpordpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpordpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for ordered.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpordps
+---@syntax vcmpordps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpordps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for ordered.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpordsd
+---@syntax vcmpordsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpordsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for ordered.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpordss
+---@syntax vcmpordss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpordss xmm0, xmm1, xmm2
+
+--- Compare Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst, imm8 · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst, imm8 · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae}, imm8 · AVX512`
+--- - `ymm, ymm, ymm/m256, imm8 · AVX + SANDYBRIDGE`
+---@instruction vcmppd
+---@syntax vcmppd xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmppd xmm0, xmm1, xmm2, 1
+
+--- Compare Packed Half-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m16bcst, imm8 · AVX512FP16 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m16bcst{sae}, imm8 · AVX512FP16`
+---@instruction vcmpph
+---@syntax vcmpph k{k}, xmm, xmm/m128/m16bcst, imm8
+---@provider NASM · AVX512FP16 + AVX512VL
+---@example vcmpph k1, xmm1, xmm2, 1
+
+--- Compare Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae}, imm8 · AVX512`
+--- - `ymm, ymm, ymm/m256, imm8 · AVX + SANDYBRIDGE`
+---@instruction vcmpps
+---@syntax vcmpps xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpps xmm0, xmm1, xmm2, 1
+
+--- Compare Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae}, imm8 · AVX512`
+---@instruction vcmpsd
+---@syntax vcmpsd xmm, xmm, xmm/m64, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpsd xmm0, xmm1, xmm2, 1
+
+--- Compare Scalar Half-Precision Floating-Point Values.
+---@instruction vcmpsh
+---@syntax vcmpsh k{k}, xmm, xmm/m16{sae}, imm8
+---@provider NASM · AVX512FP16
+---@example vcmpsh k1, xmm1, xmm2, 1
+
+--- Compare Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae}, imm8 · AVX512`
+---@instruction vcmpss
+---@syntax vcmpss xmm, xmm, xmm/m32, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpss xmm0, xmm1, xmm2, 1
+
+--- Compare packed doubles for always true, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmptrue_uqpd
+---@syntax vcmptrue_uqpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmptrue_uqpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for always true, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmptrue_uqps
+---@syntax vcmptrue_uqps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmptrue_uqps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for always true, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmptrue_uqsd
+---@syntax vcmptrue_uqsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmptrue_uqsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for always true, unordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmptrue_uqss
+---@syntax vcmptrue_uqss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmptrue_uqss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for always true, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmptrue_uspd
+---@syntax vcmptrue_uspd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmptrue_uspd xmm0, xmm1, xmm2
+
+--- Compare packed singles for always true, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmptrue_usps
+---@syntax vcmptrue_usps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmptrue_usps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for always true, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmptrue_ussd
+---@syntax vcmptrue_ussd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmptrue_ussd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for always true, unordered, signaling.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmptrue_usss
+---@syntax vcmptrue_usss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmptrue_usss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for always true.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmptruepd
+---@syntax vcmptruepd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmptruepd xmm0, xmm1, xmm2
+
+--- Compare packed singles for always true.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmptrueps
+---@syntax vcmptrueps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmptrueps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for always true.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmptruesd
+---@syntax vcmptruesd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmptruesd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for always true.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmptruess
+---@syntax vcmptruess xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmptruess xmm0, xmm1, xmm2
+
+--- Compare packed doubles for unordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpunord_qpd
+---@syntax vcmpunord_qpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpunord_qpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for unordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpunord_qps
+---@syntax vcmpunord_qps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpunord_qps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for unordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpunord_qsd
+---@syntax vcmpunord_qsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpunord_qsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for unordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpunord_qss
+---@syntax vcmpunord_qss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpunord_qss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for unordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpunord_spd
+---@syntax vcmpunord_spd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpunord_spd xmm0, xmm1, xmm2
+
+--- Compare packed singles for unordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpunord_sps
+---@syntax vcmpunord_sps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpunord_sps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for unordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpunord_ssd
+---@syntax vcmpunord_ssd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpunord_ssd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for unordered, ordered, quiet.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpunord_sss
+---@syntax vcmpunord_sss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpunord_sss xmm0, xmm1, xmm2
+
+--- Compare packed doubles for unordered.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpunordpd
+---@syntax vcmpunordpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpunordpd xmm0, xmm1, xmm2
+
+--- Compare packed singles for unordered.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vcmpunordps
+---@syntax vcmpunordps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpunordps xmm0, xmm1, xmm2
+
+--- Compare scalar doubles for unordered.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vcmpunordsd
+---@syntax vcmpunordsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpunordsd xmm0, xmm1, xmm2
+
+--- Compare scalar singles for unordered.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcmpunordss
+---@syntax vcmpunordss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcmpunordss xmm0, xmm1, xmm2
+
+--- Compare Packed Signed Byte Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256, imm8 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512, imm8 · AVX512BW`
+---@instruction vpcmpb
+---@syntax vpcmpb k{k}, xmm, xmm/m128, imm8
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpb k1, xmm1, xmm2, 1
+
+--- Compare Packed Signed Doubleword Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst, imm8 · AVX512`
+---@instruction vpcmpd
+---@syntax vpcmpd k{k}, xmm, xmm/m128/m32bcst, imm8
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpd k1, xmm1, xmm2, 1
+
+--- Compare Packed Byte Data for Equality.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpcmpeqb
+---@syntax vpcmpeqb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpcmpeqb xmm0, xmm1, xmm2
+
+--- Compare Packed Doubleword Data for Equality.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpcmpeqd
+---@syntax vpcmpeqd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpcmpeqd xmm0, xmm1, xmm2
+
+--- Compare Packed Quadword Data for Equality.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpcmpeqq
+---@syntax vpcmpeqq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpcmpeqq xmm0, xmm1, xmm2
+
+--- Compare unsigned bytes for equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpequb
+---@syntax vpcmpequb k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpequb k1, xmm1, xmm2
+
+--- Compare unsigned doublewords for equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpequd
+---@syntax vpcmpequd k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpequd k1, xmm1, xmm2
+
+--- Compare unsigned quadwords for equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpequq
+---@syntax vpcmpequq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpequq k1, xmm1, xmm2
+
+--- Compare unsigned words for equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpequw
+---@syntax vpcmpequw k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpequw k1, xmm1, xmm2
+
+--- Compare Packed Word Data for Equality.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpcmpeqw
+---@syntax vpcmpeqw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpcmpeqw xmm0, xmm1, xmm2
+
+--- Packed Compare Explicit Length Strings, Return Index.
+---@instruction vpcmpestri
+---@syntax vpcmpestri xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpcmpestri xmm0, xmm1, 1
+
+--- Packed Compare Explicit Length Strings, Return Mask.
+---@instruction vpcmpestrm
+---@syntax vpcmpestrm xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpcmpestrm xmm0, xmm1, 1
+
+--- Compare signed bytes for greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpgeb
+---@syntax vpcmpgeb k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpgeb k1, xmm1, xmm2
+
+--- Compare signed doublewords for greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpged
+---@syntax vpcmpged k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpged k1, xmm1, xmm2
+
+--- Compare signed quadwords for greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpgeq
+---@syntax vpcmpgeq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpgeq k1, xmm1, xmm2
+
+--- Compare unsigned bytes for greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpgeub
+---@syntax vpcmpgeub k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpgeub k1, xmm1, xmm2
+
+--- Compare unsigned doublewords for greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpgeud
+---@syntax vpcmpgeud k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpgeud k1, xmm1, xmm2
+
+--- Compare unsigned quadwords for greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpgeuq
+---@syntax vpcmpgeuq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpgeuq k1, xmm1, xmm2
+
+--- Compare unsigned words for greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpgeuw
+---@syntax vpcmpgeuw k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpgeuw k1, xmm1, xmm2
+
+--- Compare signed words for greater or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpgew
+---@syntax vpcmpgew k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpgew k1, xmm1, xmm2
+
+--- Compare Packed Signed Byte Integers for Greater Than.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpcmpgtb
+---@syntax vpcmpgtb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpcmpgtb xmm0, xmm1, xmm2
+
+--- Compare Packed Signed Doubleword Integers for Greater Than.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpcmpgtd
+---@syntax vpcmpgtd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpcmpgtd xmm0, xmm1, xmm2
+
+--- Compare Packed Data for Greater Than.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpcmpgtq
+---@syntax vpcmpgtq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpcmpgtq xmm0, xmm1, xmm2
+
+--- Compare unsigned bytes for greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpgtub
+---@syntax vpcmpgtub k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpgtub k1, xmm1, xmm2
+
+--- Compare unsigned doublewords for greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpgtud
+---@syntax vpcmpgtud k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpgtud k1, xmm1, xmm2
+
+--- Compare unsigned quadwords for greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpgtuq
+---@syntax vpcmpgtuq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpgtuq k1, xmm1, xmm2
+
+--- Compare unsigned words for greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpgtuw
+---@syntax vpcmpgtuw k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpgtuw k1, xmm1, xmm2
+
+--- Compare Packed Signed Word Integers for Greater Than.
+---
+--- Other operand forms
+---
+--- - `k{k}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpcmpgtw
+---@syntax vpcmpgtw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpcmpgtw xmm0, xmm1, xmm2
+
+--- Packed Compare Implicit Length Strings, Return Index.
+---@instruction vpcmpistri
+---@syntax vpcmpistri xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpcmpistri xmm0, xmm1, 1
+
+--- Packed Compare Implicit Length Strings, Return Mask.
+---@instruction vpcmpistrm
+---@syntax vpcmpistrm xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpcmpistrm xmm0, xmm1, 1
+
+--- Compare signed bytes for less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpleb
+---@syntax vpcmpleb k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpleb k1, xmm1, xmm2
+
+--- Compare signed doublewords for less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpled
+---@syntax vpcmpled k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpled k1, xmm1, xmm2
+
+--- Compare signed quadwords for less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpleq
+---@syntax vpcmpleq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpleq k1, xmm1, xmm2
+
+--- Compare unsigned bytes for less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpleub
+---@syntax vpcmpleub k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpleub k1, xmm1, xmm2
+
+--- Compare unsigned doublewords for less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpleud
+---@syntax vpcmpleud k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpleud k1, xmm1, xmm2
+
+--- Compare unsigned quadwords for less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpleuq
+---@syntax vpcmpleuq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpleuq k1, xmm1, xmm2
+
+--- Compare unsigned words for less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpleuw
+---@syntax vpcmpleuw k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpleuw k1, xmm1, xmm2
+
+--- Compare signed words for less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmplew
+---@syntax vpcmplew k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmplew k1, xmm1, xmm2
+
+--- Compare signed bytes for less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpltb
+---@syntax vpcmpltb k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpltb k1, xmm1, xmm2
+
+--- Compare signed doublewords for less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpltd
+---@syntax vpcmpltd k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpltd k1, xmm1, xmm2
+
+--- Compare signed quadwords for less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpltq
+---@syntax vpcmpltq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpltq k1, xmm1, xmm2
+
+--- Compare unsigned bytes for less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpltub
+---@syntax vpcmpltub k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpltub k1, xmm1, xmm2
+
+--- Compare unsigned doublewords for less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpltud
+---@syntax vpcmpltud k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpltud k1, xmm1, xmm2
+
+--- Compare unsigned quadwords for less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpltuq
+---@syntax vpcmpltuq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpltuq k1, xmm1, xmm2
+
+--- Compare unsigned words for less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpltuw
+---@syntax vpcmpltuw k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpltuw k1, xmm1, xmm2
+
+--- Compare signed words for less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpltw
+---@syntax vpcmpltw k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpltw k1, xmm1, xmm2
+
+--- Compare signed bytes for not equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpneqb
+---@syntax vpcmpneqb k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpneqb k1, xmm1, xmm2
+
+--- Compare signed doublewords for not equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpneqd
+---@syntax vpcmpneqd k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpneqd k1, xmm1, xmm2
+
+--- Compare signed quadwords for not equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpneqq
+---@syntax vpcmpneqq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpneqq k1, xmm1, xmm2
+
+--- Compare unsigned bytes for not equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpnequb
+---@syntax vpcmpnequb k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpnequb k1, xmm1, xmm2
+
+--- Compare unsigned doublewords for not equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpnequd
+---@syntax vpcmpnequd k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpnequd k1, xmm1, xmm2
+
+--- Compare unsigned quadwords for not equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpnequq
+---@syntax vpcmpnequq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpnequq k1, xmm1, xmm2
+
+--- Compare unsigned words for not equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpnequw
+---@syntax vpcmpnequw k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpnequw k1, xmm1, xmm2
+
+--- Compare signed words for not equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpneqw
+---@syntax vpcmpneqw k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpneqw k1, xmm1, xmm2
+
+--- Compare signed bytes for not greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpngtb
+---@syntax vpcmpngtb k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpngtb k1, xmm1, xmm2
+
+--- Compare signed doublewords for not greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpngtd
+---@syntax vpcmpngtd k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpngtd k1, xmm1, xmm2
+
+--- Compare signed quadwords for not greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpngtq
+---@syntax vpcmpngtq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpngtq k1, xmm1, xmm2
+
+--- Compare unsigned bytes for not greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpngtub
+---@syntax vpcmpngtub k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpngtub k1, xmm1, xmm2
+
+--- Compare unsigned doublewords for not greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpngtud
+---@syntax vpcmpngtud k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpngtud k1, xmm1, xmm2
+
+--- Compare unsigned quadwords for not greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpngtuq
+---@syntax vpcmpngtuq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpngtuq k1, xmm1, xmm2
+
+--- Compare unsigned words for not greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpngtuw
+---@syntax vpcmpngtuw k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpngtuw k1, xmm1, xmm2
+
+--- Compare signed words for not greater.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpngtw
+---@syntax vpcmpngtw k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpngtw k1, xmm1, xmm2
+
+--- Compare signed bytes for not less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpnleb
+---@syntax vpcmpnleb k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpnleb k1, xmm1, xmm2
+
+--- Compare signed doublewords for not less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpnled
+---@syntax vpcmpnled k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpnled k1, xmm1, xmm2
+
+--- Compare signed quadwords for not less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpnleq
+---@syntax vpcmpnleq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpnleq k1, xmm1, xmm2
+
+--- Compare unsigned bytes for not less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpnleub
+---@syntax vpcmpnleub k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpnleub k1, xmm1, xmm2
+
+--- Compare unsigned doublewords for not less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpnleud
+---@syntax vpcmpnleud k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpnleud k1, xmm1, xmm2
+
+--- Compare unsigned quadwords for not less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpnleuq
+---@syntax vpcmpnleuq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpnleuq k1, xmm1, xmm2
+
+--- Compare unsigned words for not less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpnleuw
+---@syntax vpcmpnleuw k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpnleuw k1, xmm1, xmm2
+
+--- Compare signed words for not less or equal.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpnlew
+---@syntax vpcmpnlew k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpnlew k1, xmm1, xmm2
+
+--- Compare signed bytes for not less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpnltb
+---@syntax vpcmpnltb k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpnltb k1, xmm1, xmm2
+
+--- Compare signed doublewords for not less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpnltd
+---@syntax vpcmpnltd k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpnltd k1, xmm1, xmm2
+
+--- Compare signed quadwords for not less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpnltq
+---@syntax vpcmpnltq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpnltq k1, xmm1, xmm2
+
+--- Compare unsigned bytes for not less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpnltub
+---@syntax vpcmpnltub k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpnltub k1, xmm1, xmm2
+
+--- Compare unsigned doublewords for not less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpcmpnltud
+---@syntax vpcmpnltud k{k}, xmm, xmm/m128/m32bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpnltud k1, xmm1, xmm2
+
+--- Compare unsigned quadwords for not less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpcmpnltuq
+---@syntax vpcmpnltuq k{k}, xmm, xmm/m128/m64bcst
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpnltuq k1, xmm1, xmm2
+
+--- Compare unsigned words for not less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpnltuw
+---@syntax vpcmpnltuw k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpnltuw k1, xmm1, xmm2
+
+--- Compare signed words for not less.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpcmpnltw
+---@syntax vpcmpnltw k{k}, xmm, xmm/m128
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpnltw k1, xmm1, xmm2
+
+--- Compare Packed Signed Quadword Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst, imm8 · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst, imm8 · AVX512`
+---@instruction vpcmpq
+---@syntax vpcmpq k{k}, xmm, xmm/m128/m64bcst, imm8
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpq k1, xmm1, xmm2, 1
+
+--- Compare Packed Unsigned Byte Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256, imm8 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512, imm8 · AVX512BW`
+---@instruction vpcmpub
+---@syntax vpcmpub k{k}, xmm, xmm/m128, imm8
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpub k1, xmm1, xmm2, 1
+
+--- Compare Packed Unsigned Doubleword Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m32bcst, imm8 · AVX512`
+---@instruction vpcmpud
+---@syntax vpcmpud k{k}, xmm, xmm/m128/m32bcst, imm8
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpud k1, xmm1, xmm2, 1
+
+--- Compare Packed Unsigned Quadword Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256/m64bcst, imm8 · AVX512 + AVX512VL`
+--- - `k{k}, zmm, zmm/m512/m64bcst, imm8 · AVX512`
+---@instruction vpcmpuq
+---@syntax vpcmpuq k{k}, xmm, xmm/m128/m64bcst, imm8
+---@provider NASM · AVX512 + AVX512VL
+---@example vpcmpuq k1, xmm1, xmm2, 1
+
+--- Compare Packed Unsigned Word Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256, imm8 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512, imm8 · AVX512BW`
+---@instruction vpcmpuw
+---@syntax vpcmpuw k{k}, xmm, xmm/m128, imm8
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpuw k1, xmm1, xmm2, 1
+
+--- Compare Packed Signed Word Values.
+---
+--- Other operand forms
+---
+--- - `k{k}, ymm, ymm/m256, imm8 · AVX512BW + AVX512VL`
+--- - `k{k}, zmm, zmm/m512, imm8 · AVX512BW`
+---@instruction vpcmpw
+---@syntax vpcmpw k{k}, xmm, xmm/m128, imm8
+---@provider NASM · AVX512BW + AVX512VL
+---@example vpcmpw k1, xmm1, xmm2, 1

@@ -1,0 +1,24 @@
+# Import `sync/atomic` and use `atomic.` to access its exports.
+atomic = import("sync/atomic")
+
+# Int is an integer several routines may read and write at once.
+#
+# hits = atomic.Int(0)
+# ... in every routine:
+# hits.Add(1)
+# ... after they are done:
+# hits.Load()
+#
+# The cell is eight bytes the collector owns, so an Int costs nothing to get
+# rid of: it goes when nothing holds it, like any other value.
+Int = fn(v) {}
+
+# Bool is a flag several routines may read and write at once, an Int holding
+# 0 or 1.
+#
+# stop = atomic.Bool(false)
+# ... one routine:
+# stop.Store(true)
+# ... the others:
+# if stop.Load() { return }
+Bool = fn(v) {}

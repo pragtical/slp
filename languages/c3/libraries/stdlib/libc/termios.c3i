@@ -1,0 +1,193 @@
+<*
+Use `import libc::termios;` to access the target-specific declarations supported by your build.
+*>
+module libc::termios;
+
+  <*
+    Alias for `char` in `libc::termios`.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)` or `@feat(OPENBSD)`.
+  *>
+  alias Cc;
+
+  <*
+    Platform type from `libc::termios`. Use `termios::Tc_cflags` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)` or `@feat(OPENBSD)`.
+  *>
+  bitstruct Tc_cflags;
+
+  <*
+    Platform type from `libc::termios`. Use `termios::Tc_iflags` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)` or `@feat(OPENBSD)`.
+  *>
+  bitstruct Tc_iflags;
+
+  <*
+    Platform type from `libc::termios`. Use `termios::Tc_lflags` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)` or `@feat(OPENBSD)`.
+  *>
+  bitstruct Tc_lflags;
+
+  <*
+    Platform type from `libc::termios`. Use `termios::Tc_oflags` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)` or `@feat(OPENBSD)`.
+  *>
+  bitstruct Tc_oflags;
+
+  <*
+    Use the named platform constant `termios::NCCS`. A target definition is `20`.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)` or `@feat(OPENBSD)`.
+  *>
+  const CInt NCCS;
+
+  <*
+    Platform type from `libc::termios`. Use `termios::Control_Char` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)` or `@feat(OPENBSD)`.
+  *>
+  constset Control_Char;
+
+  <*
+    Platform type from `libc::termios`. Use `termios::Speed` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)` or `@feat(OPENBSD)`.
+  *>
+  constset Speed;
+
+  <*
+    Platform type from `libc::termios`. Use `termios::T_bsdly` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)`.
+  *>
+  constset T_bsdly;
+
+  <*
+    Platform type from `libc::termios`. Use `termios::T_crdly` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)`.
+  *>
+  constset T_crdly;
+
+  <*
+    Platform type from `libc::termios`. Use `termios::T_csize` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)` or `@feat(OPENBSD)`.
+  *>
+  constset T_csize;
+
+  <*
+    Platform type from `libc::termios`. Use `termios::T_ffdly` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)`.
+  *>
+  constset T_ffdly;
+
+  <*
+    Platform type from `libc::termios`. Use `termios::T_nldly` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)`.
+  *>
+  constset T_nldly;
+
+  <*
+    Platform type from `libc::termios`. Use `termios::T_tabdly` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)`.
+  *>
+  constset T_tabdly;
+
+  <*
+    Platform type from `libc::termios`. Use `termios::T_vtdly` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)`.
+  *>
+  constset T_vtdly;
+
+  <*
+    Platform type from `libc::termios`. Use `termios::Tcactions` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)` or `@feat(OPENBSD)`.
+  *>
+  constset Tcactions;
+
+  <*
+    Call `Termios.get_ispeed` from `libc::termios`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX, MACOS, OPENBSD)`.
+  *>
+  fn Speed Termios.get_ispeed(&self);
+
+  <*
+    Call `Termios.get_ospeed` from `libc::termios`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX, MACOS, OPENBSD)`.
+  *>
+  fn Speed Termios.get_ospeed(&self);
+
+  <*
+    Call `Termios.get_attr` from `libc::termios`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX, MACOS, OPENBSD)`.
+  *>
+  fn int Termios.get_attr(&self, Fd fd);
+
+  <*
+    Call `Termios.set_attr` from `libc::termios`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX, MACOS, OPENBSD)`.
+  *>
+  fn int Termios.set_attr(&self, Fd fd, Tcactions optional_actions);
+
+  <*
+    Call `Termios.set_ispeed` from `libc::termios`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX, MACOS, OPENBSD)`.
+  *>
+  fn int Termios.set_ispeed(&self, Speed speed);
+
+  <*
+    Call `Termios.set_ospeed` from `libc::termios`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX, MACOS, OPENBSD)`.
+  *>
+  fn int Termios.set_ospeed(&self, Speed speed);
+
+  <*
+    Call `drain` from `libc::termios`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX, MACOS, OPENBSD)`.
+  *>
+  fn int drain(Fd fd);
+
+  <*
+    Call `flow` from `libc::termios`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX, MACOS, OPENBSD)`.
+  *>
+  fn int flow(Fd fd, int action);
+
+  <*
+    Call `flush` from `libc::termios`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX, MACOS, OPENBSD)`.
+  *>
+  fn int flush(Fd fd, int queue_selector);
+
+  <*
+    Call `send_break` from `libc::termios`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX, MACOS, OPENBSD)`.
+  *>
+  fn int send_break(Fd fd, int duration);
+
+  <*
+    Platform type from `libc::termios`. Use `termios::Termios` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)` or `@feat(OPENBSD)`.
+  *>
+  struct Termios;

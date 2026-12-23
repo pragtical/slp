@@ -1,0 +1,31 @@
+# Import `encoding/xml` and use `xml.` to access its exports.
+xml = import("encoding/xml")
+
+# Node builds an element. Exported because a program that writes XML rather
+# than reading it has to make one.
+Node = fn(name) {}
+
+# Use `xml.Parser(src)` after importing `encoding/xml`.
+Parser = fn(src) {}
+
+# Parse reads a document and gives back its root element.
+Parse = fn(src) {}
+
+# Child is the first child element called name, and null when there is none.
+Child = fn(node, name) {}
+
+# All is every child element called name, in the order they were written.
+All = fn(node, name) {}
+
+# Get is the value of an attribute, and "" when it is not there. An attribute
+# written empty and one that is absent are told apart by node.Attr.
+Get = fn(node, name) {}
+
+# Escape makes a string safe between tags and inside an attribute value. A
+# string with nothing to escape comes back as it was, without a copy.
+Escape = fn(s) {}
+
+# String writes a node back out. Attributes come out in the order keys gives
+# them and not the order they were written: XML says an attribute list is a
+# set, and this holds one.
+String = fn(node) {}

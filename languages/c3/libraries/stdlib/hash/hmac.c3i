@@ -1,0 +1,80 @@
+<*
+  Use `import std::hash::hmac;` for hmac support. The module provides `hash`, `hkdf_extract`, `hkdf` and `hkdf_expand`.
+*>
+module std::hash::hmac;
+  <*
+    Finish processing the accumulated input and return the digest. Initialize a new state before processing another message.
+  *>
+  fn char[HASH_BYTES] Hmac.final(&self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  fn char[HASH_BYTES] hash(char[] key, char[] message);
+
+  <*
+    HKDF-Extract (RFC 5869 section 2.2). Extracts a fixed-length
+    pseudorandom key from the input keying material.
+
+    An empty salt is equivalent to HASH_BYTES zero octets.
+    A random salt of HASH_BYTES length is recommended when available.
+
+    @param [in] ikm : "Input keying material"
+    @param [in] salt : "Optional salt, any length"
+    @return "The pseudorandom key (PRK)"
+  *>
+  fn char[HASH_BYTES] hkdf_extract(char[] ikm, char[] salt = { });
+  <*
+    Remove all current entries so the collection can be reused.
+  *>
+  fn void Hmac.clear(&self);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void Hmac.init(&self, char[] key);
+  <*
+    Incorporate the next chunk of input into the running state before finalization.
+  *>
+  fn void Hmac.update(&self, char[] data);
+
+  <*
+    HKDF (RFC 5869): Extract then Expand. Zeroes the intermediate PRK before returning.
+
+    @param [in] ikm : "Input keying material"
+    @param [out] okm : "Output keying material"
+    @param [in] salt : "Optional salt, any length"
+    @param [in] info : "Optional application-specific context information"
+
+    @require okm.len <= 255 * HASH_BYTES : "Output is too large"
+  *>
+  fn void hkdf(char[] ikm, char[] okm, char[] salt = { }, char[] info = { });
+
+  <*
+    HKDF-Expand (RFC 5869 section 2.3). Fills `okm` entirely.
+
+    `prk` should be obtained from `hkdf_extract`, or be an existing
+    cryptographically strong key (RFC 5869 section 3.3).
+
+    @param [in] prk : "Pseudorandom key, at least HASH_BYTES bytes long"
+    @param [out] okm : "Output keying material"
+    @param [in] info : "Optional application-specific context information"
+
+    @require prk.len >= HASH_BYTES : "PRK must be at least one hash output long"
+    @require okm.len <= 255 * HASH_BYTES : "Output is too large"
+    @require okm.ptr + okm.len <= prk.ptr || prk.ptr + prk.len <= okm.ptr : "okm must not overlap prk"
+    @require info.len == 0 || okm.ptr + okm.len <= info.ptr || info.ptr + info.len <= okm.ptr : "okm must not overlap info"
+  *>
+  fn void hkdf_expand(char[] prk, char[] okm, char[] info = { });
+
+  <*
+    @require output.len > 0 : "Output must be greater than zero"
+    @require output.len < int::max / HASH_BYTES : "Output is too large"
+  *>
+  fn void pbkdf2(char[] pw, char[] salt, int iterations, char[] output);
+  <*
+    Apply derive to the running state for `hash/hmac`. Keep the same algorithm variant across all chunks.
+  *>
+  macro void @derive(Hmac *hmac_start, char[] salt, int iterations, sz index, char[] out);
+  <*
+    Represents hmac in `hash/hmac`. Pass to `std.hash.hmac.@derive()`.
+  *>
+  struct Hmac;

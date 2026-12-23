@@ -1,0 +1,386 @@
+<*
+  Use `import std::thread;` for thread support. The module provides `OnceFn`, `ThreadFn`, `ThreadPoolTaskFn` and `MutexType`.
+*>
+module std::thread;
+
+  <*
+    Alias for `fn void()` in `std::thread`.
+  *>
+  alias OnceFn;
+
+  <*
+    Alias for `fn int(void* arg)` in `std::thread`.
+  *>
+  alias ThreadFn;
+
+  <*
+    Alias for `fn void(void* arg)` in `std::thread`.
+
+    Availability: `@feat(!OLD_THREADPOOL)`.
+  *>
+  alias ThreadPoolTaskFn;
+  <*
+    Represents mutex type in `thread`. Refer to the type as `MutexType` in declarations that use this module.
+  *>
+  bitstruct MutexType;
+
+  <*
+    Availability: `@feat(!OLD_THREADPOOL)`.
+  *>
+  enum ThreadPoolState;
+  <*
+    Represents thread priority in `thread`. Pass to `Thread.set_priority()`.
+  *>
+  enum ThreadPriority;
+
+  <*
+    Failure indicating channel blocked. Match `CHANNEL_BLOCKED` when handling an optional result from `std::thread`.
+  *>
+  excuse CHANNEL_BLOCKED;
+
+  <*
+    Failure indicating channel closed. Match `CHANNEL_CLOSED` when handling an optional result from `std::thread`.
+  *>
+  excuse CHANNEL_CLOSED;
+
+  <*
+    Failure indicating channel empty. Match `CHANNEL_EMPTY` when handling an optional result from `std::thread`.
+  *>
+  excuse CHANNEL_EMPTY;
+
+  <*
+    Failure indicating init failed. Match `INIT_FAILED` when handling an optional result from `std::thread`.
+  *>
+  excuse INIT_FAILED;
+
+  <*
+    Failure indicating interrupted. Match `INTERRUPTED` when handling an optional result from `std::thread`.
+  *>
+  excuse INTERRUPTED;
+
+  <*
+    Failure indicating invalid thread settings. Match `INVALID_THREAD_SETTINGS` when handling an optional result from `std::thread`.
+  *>
+  excuse INVALID_THREAD_SETTINGS;
+
+  <*
+    Failure indicating lock timeout. Match `LOCK_TIMEOUT` when handling an optional result from `std::thread`.
+  *>
+  excuse LOCK_TIMEOUT;
+
+  <*
+    Failure indicating pool shutdown. Match `POOL_SHUTDOWN` when handling an optional result from `std::thread`.
+  *>
+  excuse POOL_SHUTDOWN;
+
+  <*
+    Failure indicating pool spawn failed. Match `POOL_SPAWN_FAILED` when handling an optional result from `std::thread`.
+  *>
+  excuse POOL_SPAWN_FAILED;
+
+  <*
+    Failure indicating thread not found. Match `THREAD_NOT_FOUND` when handling an optional result from `std::thread`.
+  *>
+  excuse THREAD_NOT_FOUND;
+
+  <*
+    Failure indicating thread queue full. Match `THREAD_QUEUE_FULL` when handling an optional result from `std::thread`.
+  *>
+  excuse THREAD_QUEUE_FULL;
+
+  <*
+    Failure indicating wait timeout. Match `WAIT_TIMEOUT` when handling an optional result from `std::thread`.
+  *>
+  excuse WAIT_TIMEOUT;
+
+  <*
+    The number of workers currently executing a job (neither idle nor exited).
+
+    @require self.state != NO_INIT : "ThreadPool is not initialized"
+
+    Availability: `@feat(!OLD_THREADPOOL)`.
+  *>
+  fn int ThreadPool.busy_count(&self);
+
+  <*
+    The number of worker threads currently alive (busy or idle).
+
+    @require self.state != NO_INIT : "ThreadPool is not initialized"
+
+    Availability: `@feat(!OLD_THREADPOOL)`.
+  *>
+  fn int ThreadPool.worker_count(&self);
+
+  <*
+    The number of jobs currently waiting in the queue.
+
+    @require self.state != NO_INIT : "ThreadPool is not initialized"
+
+    Availability: `@feat(!OLD_THREADPOOL)`.
+  *>
+  fn sz ThreadPool.queue_count(&self);
+
+  <*
+    Stop accepting new work, let the queued jobs finish, then join all workers and
+    release resources. Safe to call on an uninitialized or already shut-down pool.
+
+    Availability: `@feat(!OLD_THREADPOOL)`.
+  *>
+  fn void ThreadPool.destroy(&self);
+
+  <*
+    Stop accepting new work, discard any queued jobs, then join all workers and release
+    resources. Jobs already running are allowed to finish. Safe to call on an
+    uninitialized or already shut-down pool.
+
+    Availability: `@feat(!OLD_THREADPOOL)`.
+  *>
+  fn void ThreadPool.destroy_now(&self);
+
+  <*
+    Submit work to the pool. Blocks if the queue is full (only possible with a bounded
+    queue). The caller owns the lifetime of `arg`; it must remain valid until the work
+    function has finished using it.
+
+    @param task_fn : "Function to run on a worker thread"
+    @param [inout] arg : "Pointer passed to func"
+
+    @return? thread::POOL_SHUTDOWN : "If the pool is shutting down"
+    @return? thread::POOL_SPAWN_FAILED : "If a new worker was needed and could not be created"
+
+    @require self.state != NO_INIT : "ThreadPool is not initialized"
+
+    Availability: `@feat(!OLD_THREADPOOL)`.
+  *>
+  fn void? ThreadPool.add_task(&self, ThreadPoolTaskFn task_fn, void* arg);
+
+  <*
+    Initialize a ThreadPool. Workers are not spawned until the first submission.
+
+    @param [&inout] allocator : "Allocator for the slot table and the work queue"
+    @param max_threads : "Maximum number of worker threads alive at any one time"
+    @param queue_capacity : "Pending jobs allowed while all workers are busy. 0 = unbounded"
+    @param keep_alive : "Idle workers exit after this duration. 0 = workers never exit on idle"
+    @param thread_settings : "Settings applied to each spawned worker thread"
+
+    @require self.state == NO_INIT : "ThreadPool was already initialized"
+    @require max_threads > 0 : "max_threads must be at least 1"
+    @require max_threads < 0x10000 : "max_threads must be less than 65536"
+    @require queue_capacity >= 0 : "queue_capacity must be 0 or higher"
+    @require keep_alive >= (Duration)0 : "keep_alive must be 0 or higher"
+
+    Availability: `@feat(!OLD_THREADPOOL)`.
+  *>
+  fn void? ThreadPool.init(&self, Allocator allocator, int max_threads, sz queue_capacity = 0, Duration keep_alive = time::MIN, ThreadSettings thread_settings = {});
+
+  <*
+    Eagerly spawn up to `count` workers (capped at max_threads) so they are ready
+    before the first submission.
+
+    @param count : "The number of workers to spin up"
+    @require self.state != NO_INIT : "ThreadPool is not initialized"
+
+    Availability: `@feat(!OLD_THREADPOOL)`.
+  *>
+  fn void? ThreadPool.prewarm(&self, int count);
+
+  <*
+    Submit work without blocking. Returns THREAD_QUEUE_FULL if the queue is at capacity.
+
+    @param task_fn : "Function to run on a worker thread"
+    @param [inout] arg : "Pointer passed to func"
+
+    @return? thread::THREAD_QUEUE_FULL : "If the queue is at capacity"
+    @return? thread::POOL_SHUTDOWN : "If the pool is shutting down"
+    @return? thread::POOL_SPAWN_FAILED : "If a new worker was needed and could not be created"
+
+    @require self.state != NO_INIT : "ThreadPool is not initialized"
+
+    Availability: `@feat(!OLD_THREADPOOL)`.
+  *>
+  fn void? ThreadPool.try_add_task(&self, ThreadPoolTaskFn task_fn, void* arg);
+  <*
+    Returns `(Thread)os::native_thread_current()`.
+  *>
+  macro Thread current();
+  <*
+    Test whether initialization has established the state required by subsequent operations.
+  *>
+  macro bool Mutex.is_initialized(mutex);
+  <*
+    Acquire the lock if it is available without waiting. Release it only after a successful acquisition.
+  *>
+  macro bool Mutex.try_lock(&mutex);
+  <*
+    Returns `NativeThread.equals(thread, other)`.
+  *>
+  macro bool Thread.equals(thread, Thread other);
+  <*
+    Set priority for `Thread`. Returns `NativeThread.set_priority(&thread, priority)`.
+  *>
+  macro bool Thread.set_priority(thread, ThreadPriority priority);
+  <*
+    Acquire the lock if it is available without waiting. Release it only after a successful acquisition.
+  *>
+  macro bool TimedMutex.try_lock(&mutex);
+
+  <*
+    @return? THREAD_NOT_FOUND : "If the thread cannot be found."
+  *>
+  macro int? Thread.join(thread);
+  <*
+    Acquire the lock around the supplied body and release it when control leaves the protected block.
+  *>
+  macro void Mutex.@in_lock(&mutex; @body);
+  <*
+    Release the resources held by this instance. Outstanding references to its internal storage become invalid.
+  *>
+  macro void Mutex.destroy(&mutex);
+  <*
+    Release a lock held by the current execution context so a waiting thread can acquire it.
+  *>
+  macro void Mutex.unlock(&mutex);
+  <*
+    Equivalent to `NativeOnceFlag.call_once((NativeOnceFlag*)flag, func)`.
+  *>
+  macro void OnceFlag.call(&flag, OnceFn func);
+  <*
+    Release the resources held by this instance. Outstanding references to its internal storage become invalid.
+  *>
+  macro void TimedMutex.destroy(&mutex);
+  <*
+    Release a lock held by the current execution context so a waiting thread can acquire it.
+  *>
+  macro void TimedMutex.unlock(&mutex);
+  <*
+    Exit for `thread`. Usage: `thread::exit(result)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/threads/thread.c3#L134)
+  *>
+  macro void exit(int result);
+  <*
+    Fence for `thread`. Usage: `thread::fence(ordering)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/threads/thread.c3#L70)
+  *>
+  macro void fence(AtomicOrdering $ordering);
+  <*
+    Equivalent to `os::native_thread_yield()`.
+  *>
+  macro void yield();
+  <*
+    Returns `NativeConditionVariable.broadcast((NativeConditionVariable*)cond)`.
+  *>
+  macro void? ConditionVariable.broadcast(&cond);
+  <*
+    Release the resources held by this instance. Outstanding references to its internal storage become invalid. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  macro void? ConditionVariable.destroy(&cond);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  macro void? ConditionVariable.init(&cond);
+  <*
+    Returns `NativeConditionVariable.signal((NativeConditionVariable*)cond)`.
+  *>
+  macro void? ConditionVariable.signal(&cond);
+  <*
+    Returns `NativeConditionVariable.wait((NativeConditionVariable*)cond, (NativeMutex*)mutex)`.
+  *>
+  macro void? ConditionVariable.wait(&cond, Mutex* mutex);
+
+  <*
+    @require $defined(Duration d = #ms_or_duration) ||| $defined(ulong l = #ms_or_duration)
+    @return? thread::WAIT_TIMEOUT
+  *>
+  macro void? ConditionVariable.wait_timeout(&cond, Mutex* mutex, #ms_or_duration);
+
+  <*
+    @return? thread::WAIT_TIMEOUT
+  *>
+  macro void? ConditionVariable.wait_until(&cond, Mutex* mutex, Time time);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  macro void? Mutex.init(&mutex);
+  <*
+    Acquire exclusive ownership of the lock. Pair each successful acquisition with `unlock`. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  macro void? Mutex.lock(&mutex);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  macro void? RecursiveMutex.init(&mutex);
+
+  <*
+    Create and start a thread.
+
+    @require thread_fn != null : "A non null thread function is required"
+    @return? thread::INIT_FAILED, thread::INVALID_THREAD_SETTINGS
+  *>
+  macro void? Thread.create(&thread, ThreadFn thread_fn, void* arg, ThreadSettings settings = {});
+  <*
+    Returns `NativeThread.detach(thread)`.
+  *>
+  macro void? Thread.detach(thread);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  macro void? TimedMutex.init(&mutex);
+  <*
+    Acquire exclusive ownership of the lock. Pair each successful acquisition with `unlock`. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  macro void? TimedMutex.lock(&mutex);
+  <*
+    Returns `NativeTimedMutex.lock_timeout((NativeTimedMutex*)mutex, ms)`.
+  *>
+  macro void? TimedMutex.lock_timeout(&mutex, long ms);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  macro void? TimedRecursiveMutex.init(&mutex);
+  <*
+    Returns `os::native_sleep_nano(d.to_nano())`.
+  *>
+  macro void? sleep(Duration d);
+  <*
+    Returns `sleep(time::ms(ms))`.
+  *>
+  macro void? sleep_ms(long ms);
+  <*
+    Returns `os::native_sleep_nano(ns)`.
+  *>
+  macro void? sleep_ns(NanoDuration ns);
+
+  <*
+    Availability: `@feat(!OLD_THREADPOOL)`.
+  *>
+  struct ThreadPool;
+  <*
+    Represents thread settings in `thread`. Pass to `ThreadPool.init()` and `Thread.create()`.
+  *>
+  struct ThreadSettings;
+  <*
+    Represents condition variable in `thread`. Available operations include `broadcast`, `destroy` and `init`.
+  *>
+  typedef ConditionVariable;
+  <*
+    Represents mutex in `thread`. Pass to `ConditionVariable.wait()` and `ConditionVariable.wait_timeout()`.
+  *>
+  typedef Mutex;
+  <*
+    Represents once flag in `thread`. Available operations include `call`.
+  *>
+  typedef OnceFlag;
+  <*
+    Represents recursive mutex in `thread`. Available operations include `init`.
+  *>
+  typedef RecursiveMutex;
+  <*
+    Represents thread in `thread`. Returned by `std.thread.current()`.
+  *>
+  typedef Thread;
+  <*
+    Represents timed mutex in `thread`. Available operations include `try_lock`, `destroy` and `unlock`.
+  *>
+  typedef TimedMutex;
+  <*
+    Represents timed recursive mutex in `thread`. Available operations include `init`.
+  *>
+  typedef TimedRecursiveMutex;

@@ -1,0 +1,14 @@
+--- Allows access for the specified network or address. If the special value unix: is specified (1.5.1), allows access for all UNIX-domain sockets.
+--- Valid contexts: `http, server, location, limit_except`.
+---@directive allow
+---@syntax allow address | CIDR | unix: | all;
+
+--- Denies access for the specified network or address. If the special value unix: is specified (1.5.1), denies access for all UNIX-domain sockets.
+--- Valid contexts: `http, server, location, limit_except`.
+---@directive deny
+---@syntax deny address | CIDR | unix: | all;
+
+--- Allows access for the specified network or address. If the special value unix: is specified (1.5.1), allows access for all UNIX-domain sockets.
+--- Valid contexts: `http, server, location, limit_except`.
+---@directive ngx_http_access_module
+---@syntax allow address | CIDR | unix: | all;

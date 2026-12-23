@@ -1,0 +1,49 @@
+import std/math;
+
+/// Access `math.E` from `std/math`.
+pub const E: float64;
+
+/// Access `math.PI` from `std/math`.
+pub const PI: float64;
+
+/// Access `math.PI_2` from `std/math`.
+pub const PI_2: float64;
+
+/// Access `math.PI_4` from `std/math`.
+pub const PI_4: float64;
+
+/// Access `math.PHI` from `std/math`.
+pub const PHI: float64;
+
+/// Access `math.TAU` from `std/math`.
+pub const TAU: float64;
+
+/// Access `math.SQRT2` from `std/math`.
+pub const SQRT2: float64;
+
+/// Access `math.SQRT_E` from `std/math`.
+pub const SQRT_E: float64;
+
+/// Access `math.SQRT_PI` from `std/math`.
+pub const SQRT_PI: float64;
+
+/// Access `math.SQRT_TAU` from `std/math`.
+pub const SQRT_TAU: float64;
+
+/// Access `math.SQRT_PHI` from `std/math`.
+pub const SQRT_PHI: float64;
+
+/// Access `math.LN2` from `std/math`.
+pub const LN2: float64;
+
+/// Access `math.LOG2_E` from `std/math`.
+pub const LOG2_E: float64;
+
+/// Access `math.LN10` from `std/math`.
+pub const LN10: float64;
+
+/// Access `math.LOG10_E` from `std/math`.
+pub const LOG10_E: float64;
+
+/// Returns the number of digits in the number passed.
+pub func count_digits(number: int) -> int;

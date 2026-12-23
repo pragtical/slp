@@ -1,0 +1,57 @@
+--- Define a virtual server.
+---@directive server
+
+--- Bind a server to an address and port.
+---@directive listen
+
+--- Names matched by this virtual server.
+---@directive server_name
+
+--- Select a configuration by request URI.
+---@directive location
+
+--- Base directory for matching URI paths.
+---@directive root
+
+--- Index names to try for directory requests.
+---@directive index
+
+--- Check candidate paths before applying the fallback.
+---@directive try_files
+
+--- Send requests to an upstream URL.
+---@directive proxy_pass
+
+--- Set a request header forwarded upstream.
+---@directive proxy_set_header
+
+--- Load additional configuration files.
+---@directive include
+
+--- Define a group of backend servers.
+---@directive upstream
+
+--- Toggle gzip.
+---@property gzip
+---@value on
+---@value off
+
+--- Toggle autoindex.
+---@property autoindex
+---@value on
+---@value off
+
+--- Toggle sendfile.
+---@property sendfile
+---@value on
+---@value off
+
+--- Toggle proxy buffering.
+---@property proxy_buffering
+---@value on
+---@value off
+
+--- Toggle tcp nodelay.
+---@property tcp_nodelay
+---@value on
+---@value off

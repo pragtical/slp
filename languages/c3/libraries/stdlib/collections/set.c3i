@@ -1,0 +1,715 @@
+<*
+  Use `import std::collections::set;` for set support. The module provides `LINKEDONHEAP`, `Entry`, `HashSet` and `HashSetIterator`.
+*>
+module std::collections::set;
+
+  <*
+    Alias for `ORDEREDONHEAP` in `std::collections::set`.
+  *>
+  alias LINKEDONHEAP;
+  <*
+    Set heap allocator in `collections/set`, defined as `(Allocator)&dummy`.
+  *>
+  const Allocator SET_HEAP_ALLOCATOR;
+  <*
+    Tree heap allocator in `collections/set`, defined as `(Allocator)&dummy`.
+  *>
+  const Allocator TREE_HEAP_ALLOCATOR;
+
+  <*
+    Copy the ONHEAP allocator to initialize to a set that is heap allocated
+  *>
+  const HashSet ONHEAP;
+  <*
+    Orderedonheap constant used by `collections/set`. Refer to the named constant so the value follows the selected target.
+  *>
+  const OrderedSet ORDEREDONHEAP;
+
+  <*
+    Copy the ONHEAP allocator to initialize to a set that is heap allocated
+  *>
+  const TreeSet TREEONHEAP;
+  <*
+    Default load factor in `collections/set`, defined as `0.75`.
+  *>
+  const float DEFAULT_LOAD_FACTOR;
+  <*
+    Default initial capacity in `collections/set`, defined as `16`.
+  *>
+  const int DEFAULT_INITIAL_CAPACITY;
+  <*
+    Maximum capacity in `collections/set`, defined as `1 << 30`.
+  *>
+  const int MAXIMUM_CAPACITY;
+
+  <*
+    Return this set - other, so (A & ~B)
+
+    @param [&in] other : "The other set to compare with"
+    @param [&inout] allocator : "Allocator for the new set"
+    @return "A new set containing elements in this set but not in the other"
+  *>
+  fn HashSet HashSet.difference(&self, Allocator allocator, HashSet* other);
+
+  <*
+    Returns the intersection of the two sets (A & B)
+
+    @param [&in] other : "The other set to intersect with"
+    @param [&inout] allocator : "Allocator for the new set"
+    @return "A new set containing the intersection of both sets"
+  *>
+  fn HashSet HashSet.intersection(&self, Allocator allocator, HashSet* other);
+
+  <*
+    Returns the union of two sets (A | B)
+
+    @param [&in] other : "The other set to union with"
+    @param [&inout] allocator : "Allocator for the new set"
+    @return "A new set containing the union of both sets"
+  *>
+  fn HashSet HashSet.set_union(&self, Allocator allocator, HashSet* other);
+
+  <*
+    Return (A ^ B)
+
+    @param [&in] other : "The other set to compare with"
+    @param [&inout] allocator : "Allocator for the new set"
+    @return "A new set containing elements in this set or the other, but not both"
+  *>
+  fn HashSet HashSet.symmetric_difference(&self, Allocator allocator, HashSet* other);
+  <*
+    Returns `self.difference(tmem, other) @inline`.
+  *>
+  fn HashSet HashSet.tdifference(&self, HashSet* other);
+  <*
+    Returns `self.intersection(tmem, other)`.
+  *>
+  fn HashSet HashSet.tintersection(&self, HashSet* other);
+  <*
+    Returns `self.set_union(tmem, other)`.
+  *>
+  fn HashSet HashSet.tset_union(&self, HashSet* other);
+  <*
+    Returns `self.symmetric_difference(tmem, other) @inline`.
+  *>
+  fn HashSet HashSet.tsymmetric_difference(&self, HashSet* other);
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Set was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn HashSet* HashSet.init(&self, Allocator allocator, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @param [&in] other_set : "The set to copy from."
+    @require !self.is_initialized() : "Set was already initialized"
+  *>
+  fn HashSet* HashSet.init_from_set(&self, Allocator allocator, HashSet* other_set);
+
+  <*
+    @param [in] values : "The values for the HashSet"
+    @param [&inout] allocator : "The allocator to use"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Set was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn HashSet* HashSet.init_from_values(&self, Allocator allocator, Value[] values, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Set was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn HashSet* HashSet.tinit(&self, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @param [&in] other_set : "The set to copy from."
+    @require !set.is_initialized() : "Set was already initialized"
+  *>
+  fn HashSet* HashSet.tinit_from_set(&set, HashSet* other_set);
+
+  <*
+    @param [in] values : "The values for the HashSet entries"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Set was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn HashSet* HashSet.tinit_from_values(&self, Value[] values, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+  <*
+    Create an iterator over the collection. Avoid inserting or deleting entries during traversal.
+  *>
+  fn HashSetIterator HashSet.iter(&set);
+
+  <*
+    Return this set - other, so (A & ~B)
+
+    @param [&in] other : "The other set to compare with"
+    @param [&inout] allocator : "Allocator for the new set"
+    @return "A new set containing elements in this set but not in the other"
+  *>
+  fn OrderedSet OrderedSet.difference(&self, Allocator allocator, OrderedSet* other);
+
+  <*
+    Returns the intersection of the two sets (A & B)
+
+    @param [&in] other : "The other set to intersect with"
+    @param [&inout] allocator : "Allocator for the new set"
+    @return "A new set containing the intersection of both sets"
+  *>
+  fn OrderedSet OrderedSet.intersection(&self, Allocator allocator, OrderedSet* other);
+
+  <*
+    Returns the union of two sets (A | B)
+
+    @param [&in] other : "The other set to union with"
+    @param [&inout] allocator : "Allocator for the new set"
+    @return "A new set containing the union of both sets"
+  *>
+  fn OrderedSet OrderedSet.set_union(&self, Allocator allocator, OrderedSet* other);
+
+  <*
+    Return (A ^ B)
+
+    @param [&in] other : "The other set to compare with"
+    @param [&inout] allocator : "Allocator for the new set"
+    @return "A new set containing elements in this set or the other, but not both"
+  *>
+  fn OrderedSet OrderedSet.symmetric_difference(&self, Allocator allocator, OrderedSet* other);
+  <*
+    Returns `self.difference(tmem, other) @inline`.
+  *>
+  fn OrderedSet OrderedSet.tdifference(&self, OrderedSet* other);
+  <*
+    Returns `self.intersection(tmem, other) @inline`.
+  *>
+  fn OrderedSet OrderedSet.tintersection(&self, OrderedSet* other);
+  <*
+    Returns `self.set_union(tmem, other) @inline`.
+  *>
+  fn OrderedSet OrderedSet.tset_union(&self, OrderedSet* other);
+  <*
+    Returns `self.symmetric_difference(tmem, other) @inline`.
+  *>
+  fn OrderedSet OrderedSet.tsymmetric_difference(&self, OrderedSet* other);
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Set was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn OrderedSet* OrderedSet.init(&self, Allocator allocator, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @param [&in] other_set : "The set to copy from."
+    @require !self.is_initialized() : "Set was already initialized"
+  *>
+  fn OrderedSet* OrderedSet.init_from_set(&self, Allocator allocator, OrderedSet* other_set);
+
+  <*
+    @param [in] values : "The values for the OrderedSet"
+    @param [&inout] allocator : "The allocator to use"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Set was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn OrderedSet* OrderedSet.init_from_values(&self, Allocator allocator, Value[] values, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Set was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn OrderedSet* OrderedSet.tinit(&self, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @param [&in] other_set : "The set to copy from."
+    @require !set.is_initialized() : "Set was already initialized"
+  *>
+  fn OrderedSet* OrderedSet.tinit_from_set(&set, OrderedSet* other_set);
+
+  <*
+    @param [in] values : "The values for the OrderedSet entries"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Set was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  fn OrderedSet* OrderedSet.tinit_from_values(&self, Value[] values, sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+  <*
+    Create an iterator over the collection. Avoid inserting or deleting entries during traversal.
+  *>
+  fn OrderedSetIterator OrderedSet.iter(&set);
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @require !self.is_initialized() : "TreeSet was already initialized"
+  *>
+  fn TreeSet* TreeSet.init(&self, Allocator allocator);
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @param [&in] other_tree : "The tree to copy from."
+    @require !self.is_initialized() : "TreeSet was already initialized"
+  *>
+  fn TreeSet* TreeSet.init_from_tree(&self, Allocator allocator, TreeSet* other_tree);
+
+  <*
+    @param [in] values : "The values to initialize the tree with"
+    @param [&inout] allocator : "The allocator to use"
+    @require !self.is_initialized() : "TreeSet was already initialized"
+  *>
+  fn TreeSet* TreeSet.init_from_values(&self, Allocator allocator, TreeValue[] values);
+
+  <*
+    @require !self.is_initialized() : "TreeSet was already initialized"
+  *>
+  fn TreeSet* TreeSet.tinit(&self);
+
+  <*
+    @param [&in] other_tree : "The tree to copy from."
+    @require !self.is_initialized() : "TreeSet was already initialized"
+  *>
+  fn TreeSet* TreeSet.tinit_from_tree(&self, TreeSet* other_tree);
+
+  <*
+    @param [in] values : "The values to initialize the tree with"
+    @require !self.is_initialized() : "TreeSet was already initialized"
+  *>
+  fn TreeSet* TreeSet.tinit_from_values(&self, TreeValue[] values);
+  <*
+    Create an iterator over the collection. Avoid inserting or deleting entries during traversal.
+  *>
+  fn TreeSetIterator TreeSet.iter(&self);
+
+  <*
+    @return? NOT_FOUND
+  *>
+  fn TreeValue*? TreeSetIterator.get(&self);
+  <*
+    Collect the map values into a slice in traversal order. Repeated values are retained.
+  *>
+  fn TreeValue[] TreeSet.tvalues(&self);
+  <*
+    Values for `TreeSet`. The allocator determines the lifetime of the returned storage. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/treeset.c3#L281)
+  *>
+  fn TreeValue[] TreeSet.values(&self, Allocator allocator);
+  <*
+    Returns `self.current ? &self.current.value : NOT_FOUND~`.
+  *>
+  fn Value*? OrderedSetIterator.get(&self);
+  <*
+    Advance the iterator and retrieve its next entry. Check for exhaustion before using the result.
+  *>
+  fn Value? HashSetIterator.next(&self);
+  <*
+    Collect the map values into a slice in traversal order. Repeated values are retained.
+  *>
+  fn Value[] HashSet.tvalues(&self);
+  <*
+    Values for `HashSet`. The allocator determines the lifetime of the returned storage. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/hashset.c3#L339)
+  *>
+  fn Value[] HashSet.values(&self, Allocator allocator);
+
+  <*
+    @param value : "The value to add"
+    @return "true if the value didn't exist in the set"
+  *>
+  fn bool HashSet.add(&set, Value value);
+
+  <*
+    Check if the set contains the given value.
+
+    @param value : "The value to check"
+    @return "true if it exists in the set"
+  *>
+  fn bool HashSet.contains(&set, Value value);
+
+  <*
+    Check if the set is empty
+
+    @return "true if it is empty"
+    @pure
+  *>
+  fn bool HashSet.is_empty(&set);
+
+  <*
+    Has this hash set been initialized yet?
+
+    @param [&in] set : "The hash set we are testing"
+    @return "Returns true if it has been initialized, false otherwise"
+  *>
+  fn bool HashSet.is_initialized(&set);
+
+  <*
+    Check if this hash set is a subset of another set.
+
+    @param [&in] other : "The other set to check against"
+    @return "True if all elements of this set are in the other set"
+  *>
+  fn bool HashSet.is_subset(&self, HashSet* other);
+
+  <*
+    @param value : "The value to add"
+    @return "true if the value didn't exist in the set"
+  *>
+  fn bool OrderedSet.add(&set, Value value);
+
+  <*
+    Check if the set contains the given value.
+
+    @param value : "The value to check"
+    @return "true if it exists in the set"
+  *>
+  fn bool OrderedSet.contains(&set, Value value);
+
+  <*
+    Check if the set is empty
+
+    @return "true if it is empty"
+    @pure
+  *>
+  fn bool OrderedSet.is_empty(&set);
+
+  <*
+    Has this linked hash set been initialized yet?
+
+    @param [&in] set : "The linked hash set we are testing"
+    @return "Returns true if it has been initialized, false otherwise"
+  *>
+  fn bool OrderedSet.is_initialized(&set);
+
+  <*
+    Check if this hash set is a subset of another set.
+
+    @param [&in] other : "The other set to check against"
+    @return "True if all elements of this set are in the other set"
+  *>
+  fn bool OrderedSet.is_subset(&self, OrderedSet* other);
+  <*
+    Test whether the iterator can yield another entry before calling `next`.
+  *>
+  fn bool OrderedSetIterator.has_next(&self);
+  <*
+    Advance the iterator and retrieve its next entry. Check for exhaustion before using the result.
+  *>
+  fn bool OrderedSetIterator.next(&self);
+
+  <*
+    Add a value to the tree.
+    @param value
+    @return "true if the value was added, false if it was already present"
+  *>
+  fn bool TreeSet.add(&self, TreeValue value);
+  <*
+    Test whether the supplied value occurs in the input.
+  *>
+  fn bool TreeSet.contains(&self, TreeValue value);
+  <*
+    Test whether the collection contains no entries. This is independent of allocated capacity.
+  *>
+  fn bool TreeSet.is_empty(&self);
+
+  <*
+    Has the tree been initialized yet?
+    @param [&in] self : "The tree to check"
+    @return "true if the tree has been initialized, false otherwise"
+  *>
+  fn bool TreeSet.is_initialized(&self);
+  <*
+    Advance the iterator and retrieve its next entry. Check for exhaustion before using the result.
+  *>
+  fn bool TreeSetIterator.next(&self);
+
+  <*
+    Add all elements in the slice to the set.
+
+    @param [in] list
+    @return "The number of new elements added"
+    @ensure total <= list.len
+  *>
+  fn int OrderedSet.add_all(&set, Value[] list);
+
+  <*
+    @param [&in] other
+    @return "The number of new elements added"
+    @ensure return <= other.count
+  *>
+  fn int OrderedSet.add_all_from(&set, OrderedSet* other);
+  <*
+    Remove the supplied values from the receiver. Values that are already absent do not need to be inserted first.
+  *>
+  fn int OrderedSet.remove_all(&set, Value[] values);
+
+  <*
+    Remove each value supplied by the other collection. For sets the result counts the values actually removed.
+    @param [&in] other : "Other set"
+  *>
+  fn int OrderedSet.remove_all_from(&set, OrderedSet* other);
+
+  <*
+    Add all elements in the slice to the set.
+
+    @param [in] list
+    @return "The number of new elements added"
+    @ensure total <= list.len
+  *>
+  fn sz HashSet.add_all(&set, Value[] list);
+
+  <*
+    @param [&in] other
+    @return "The number of new elements added"
+    @ensure return <= other.count
+  *>
+  fn sz HashSet.add_all_from(&set, HashSet* other);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz HashSet.len(&self);
+  <*
+    Remove the supplied values from the receiver. Values that are already absent do not need to be inserted first.
+  *>
+  fn sz HashSet.remove_all(&set, Value[] values);
+
+  <*
+    Remove each value supplied by the other collection. For sets the result counts the values actually removed.
+    @param [&in] other : "Other set"
+  *>
+  fn sz HashSet.remove_all_from(&set, HashSet* other);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz HashSetIterator.len(&self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz OrderedSet.len(&self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz OrderedSetIterator.len(&self);
+
+  <*
+    Add all values from a slice to the tree.
+    @param [in] values
+    @return "the number of values added"
+    @ensure return <= values.len
+  *>
+  fn sz TreeSet.add_all(&self, TreeValue[] values);
+
+  <*
+    Add all values from another tree to this tree.
+    @param [&in] other
+    @return "the number of values added"
+    @ensure return <= other.count
+  *>
+  fn sz TreeSet.add_all_from(&self, TreeSet* other);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz TreeSet.len(&self);
+
+  <*
+    Remove all values from a slice from the tree.
+    @param [in] values
+    @return "the number of values removed"
+    @ensure return <= values.len
+  *>
+  fn sz TreeSet.remove_all(&self, TreeValue[] values);
+
+  <*
+    Remove all values from another tree from this tree.
+    @param [&in] other
+    @return "the number of values removed"
+    @ensure return <= other.count
+  *>
+  fn sz TreeSet.remove_all_from(&self, TreeSet* other);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz TreeSetIterator.len(&self);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? HashSet.to_format(&self, Formatter* f);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? OrderedSet.to_format(&self, Formatter* f);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? TreeSet.to_format(&self, Formatter* f);
+
+  <*
+    Clear all elements from the set while keeping the underlying storage
+
+    @ensure set.count == 0
+  *>
+  fn void HashSet.clear(&set);
+
+  <*
+    Free all memory allocated by the hash set.
+  *>
+  fn void HashSet.free(&set);
+
+  <*
+    @require capacity > 0 : "Expected positive capacity"
+  *>
+  fn void HashSet.reserve(&set, int capacity);
+
+  <*
+    Clear all elements from the set while keeping the underlying storage
+
+    @ensure set.count == 0
+  *>
+  fn void OrderedSet.clear(&set);
+
+  <*
+    Free all memory allocated by the hash set.
+  *>
+  fn void OrderedSet.free(&set);
+  <*
+    Ensure space for the requested number of entries without changing the logical size.
+  *>
+  fn void OrderedSet.reserve(&set, int capacity);
+  <*
+    Remove all current entries so the collection can be reused.
+  *>
+  fn void TreeSet.clear(&self);
+
+  <*
+    Free all nodes in the tree.
+    @ensure self.is_empty()
+  *>
+  fn void TreeSet.free(&self);
+
+  <*
+    Remove a single value from the set.
+
+    @param value : "The value to remove"
+    @return? NOT_FOUND : "If the entry is not found"
+  *>
+  fn void? HashSet.remove(&set, Value value);
+
+  <*
+    Remove a single value from the set.
+
+    @param value : "The value to remove"
+    @return? NOT_FOUND : "If the entry is not found"
+  *>
+  fn void? OrderedSet.remove(&set, Value value);
+
+  <*
+    Remove a value from the tree.
+    @param value
+    @return? tree_remove_and_rebalance!
+  *>
+  fn void? TreeSet.remove(&self, TreeValue value);
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Set was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  macro HashSet* HashSet.init_with_values(&self, Allocator allocator, ..., sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Set was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  macro HashSet* HashSet.tinit_with_values(&self, ..., sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    Iterate over all the values in the set
+  *>
+  macro HashSet.@each(set; @body(value));
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Set was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  macro OrderedSet* OrderedSet.init_with_values(&self, Allocator allocator, ..., sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    @require capacity > 0 : "The capacity must be 1 or higher"
+    @require load_factor > 0.0 && load_factor <= 1 : "The load factor must be higher than 0 and less or equal to 1"
+    @require !self.is_initialized() : "Set was already initialized"
+    @require capacity <= MAXIMUM_CAPACITY : "Capacity cannot exceed maximum"
+  *>
+  macro OrderedSet* OrderedSet.tinit_with_values(&self, ..., sz capacity = DEFAULT_INITIAL_CAPACITY, float load_factor = DEFAULT_LOAD_FACTOR);
+
+  <*
+    Iterate over all the values in the set
+  *>
+  macro OrderedSet.@each(set; @body(value));
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @require !self.is_initialized() : "TreeSet was already initialized"
+  *>
+  macro TreeSet* TreeSet.init_with_values(&self, Allocator allocator, ...);
+
+  <*
+    @require !self.is_initialized() : "TreeSet was already initialized"
+  *>
+  macro TreeSet* TreeSet.tinit_with_values(&self, ...);
+
+  <*
+    Iterate over all values in the tree
+  *>
+  macro void TreeSet.@each(tree; @body(value));
+  <*
+    Represents entry in `collections/set`. Refer to the type as `Entry` in declarations that use this module.
+  *>
+  struct Entry;
+  <*
+    Represents hash set in `collections/set`. Available operations include `difference`, `intersection` and `set_union`.
+  *>
+  struct HashSet;
+  <*
+    Represents hash set iterator in `collections/set`. Returned by `HashSet.iter()`.
+  *>
+  struct HashSetIterator;
+  <*
+    Represents linked entry in `collections/set`. Refer to the type as `LinkedEntry` in declarations that use this module.
+  *>
+  struct LinkedEntry;
+  <*
+    Represents node in `collections/set`. Refer to the type as `Node` in declarations that use this module.
+  *>
+  struct Node;
+  <*
+    Represents ordered set in `collections/set`. Available operations include `difference`, `intersection` and `set_union`.
+  *>
+  struct OrderedSet;
+  <*
+    Represents ordered set iterator in `collections/set`. Returned by `OrderedSet.iter()`.
+  *>
+  struct OrderedSetIterator;
+  <*
+    Represents tree set in `collections/set`. Available operations include `init`, `init_from_tree` and `init_from_values`.
+  *>
+  struct TreeSet;
+  <*
+    Represents tree set iterator in `collections/set`. Returned by `TreeSet.iter()`.
+  *>
+  struct TreeSetIterator;

@@ -1,0 +1,6 @@
+--- The head element represents a collection of metadata for the Document.
+---@element head
+
+--- The URIs of one or more metadata profiles, separated by white space.
+---@attribute profile
+---@scope head

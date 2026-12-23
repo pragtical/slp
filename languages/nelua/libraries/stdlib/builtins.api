@@ -1,0 +1,11 @@
+--- Write the arguments to standard output and finish the line. Separate multiple values with commas in the call.
+---@function print(values: ...)
+---@return void
+
+--- Check an invariant and stop with a message if it fails. Use a message that identifies the violated assumption.
+---@function assert(condition: boolean, message: string)
+---@return void
+
+--- Check a runtime condition. Avoid side effects in the condition because checks can be disabled in optimized builds.
+---@function check(condition: boolean)
+---@return void

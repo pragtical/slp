@@ -1,0 +1,8 @@
+import 'dart:io';
+
+/// Represents credentials for authentication in HttpClient.
+///
+/// Subtypes of HttpClientCredentials can be passed to HttpClient.addCredentials or HttpClient.addProxyCredentials.
+class HttpClientCredentials {
+
+}

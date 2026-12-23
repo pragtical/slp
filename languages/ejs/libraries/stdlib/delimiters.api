@@ -1,0 +1,14 @@
+--- Open a scriptlet and remove the whitespace immediately preceding the tag.
+---@keyword <%_
+
+--- Emit a literal opening tag in the rendered output. Use it to show template syntax on a page.
+---@keyword <%%
+
+--- Emit a literal closing tag in the rendered output.
+---@keyword %%>
+
+--- End the current tag and remove the immediately following newline.
+---@keyword -%>
+
+--- End the current tag and remove all following whitespace.
+---@keyword _%>

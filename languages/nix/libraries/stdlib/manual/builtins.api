@@ -1,0 +1,574 @@
+--- Abort Nix expression evaluation and print the error message s.
+--- `builtins.abort s`
+---@function abort(s)
+---@scope builtins
+
+--- Return the sum of the numbers e1 and e2.
+--- `builtins.add e1 e2`
+---@function add(e1, e2)
+---@scope builtins
+
+--- Create a copy of the given string where a single constant string context element is turned into a derivation deep string context element.
+--- `builtins.addDrvOutputDependencies s`
+---@function addDrvOutputDependencies(s)
+---@scope builtins
+
+--- Return true if the function pred returns true for all elements of list, and false otherwise.
+--- `builtins.all pred list`
+---@function all(pred, list)
+---@scope builtins
+
+--- Return true if the function pred returns true for at least one element of list, and false otherwise.
+--- `builtins.any pred list`
+---@function any(pred, list)
+---@scope builtins
+
+--- Return the names of the attributes in the set set in an alphabetically sorted list. For instance, builtins.attrNames { y = 1; x = "foo"; } evaluates to [ "x" "y" ].
+--- `builtins.attrNames set`
+---@function attrNames(set)
+---@scope builtins
+
+--- Return the values of the attributes in the set set in the order corresponding to the sorted attribute names.
+--- `builtins.attrValues set`
+---@function attrValues(set)
+---@scope builtins
+
+--- Return the base name of either a path value x or a string x, depending on which type is passed, and according to the following rules.
+--- `builtins.baseNameOf x`
+---@function baseNameOf(x)
+---@scope builtins
+
+--- Return the bitwise AND of the integers e1 and e2.
+--- `builtins.bitAnd e1 e2`
+---@function bitAnd(e1, e2)
+---@scope builtins
+
+--- Return the bitwise OR of the integers e1 and e2.
+--- `builtins.bitOr e1 e2`
+---@function bitOr(e1, e2)
+---@scope builtins
+
+--- Return the bitwise XOR of the integers e1 and e2.
+--- `builtins.bitXor e1 e2`
+---@function bitXor(e1, e2)
+---@scope builtins
+
+--- In debug mode (enabled using --debugger), pause Nix expression evaluation and enter the REPL. Otherwise, return the argument v.
+--- `builtins.break v`
+---@function break(v)
+---@scope builtins
+
+--- Contains all the built-in functions and values.
+--- `builtins.builtins`
+---@constant builtins
+---@scope builtins
+
+--- Collect each attribute named attr from a list of attribute sets. Attrsets that don't contain the named attribute are ignored. For example,
+--- `builtins.catAttrs attr list`
+---@function catAttrs(attr, list)
+---@scope builtins
+
+--- Rounds and converts number to the next higher NixInt value if possible, i.e. ceil *number* >= *number* and ceil *number* - *number* < 1.
+--- `builtins.ceil number`
+---@function ceil(number)
+---@scope builtins
+
+--- Compare two strings representing versions and return -1 if version s1 is older than version s2, 0 if they are the same, and 1 if s1 is newer than s2. The version comparison algorithm is the same as the one used by nix-env -u.
+--- `builtins.compareVersions s1 s2`
+---@function compareVersions(s1, s2)
+---@scope builtins
+
+--- Concatenate a list of lists into a single list.
+--- `builtins.concatLists lists`
+---@function concatLists(lists)
+---@scope builtins
+
+--- This function is equivalent to builtins.concatLists (map f list) but is more efficient.
+--- `builtins.concatMap f list`
+---@function concatMap(f, list)
+---@scope builtins
+
+--- Concatenate a list of strings with a separator between each element, e.g. concatStringsSep "/" ["usr" "local" "bin"] == "usr/local/bin".
+--- `builtins.concatStringsSep separator list`
+---@function concatStringsSep(separator, list)
+---@scope builtins
+
+--- Return the specified representation of a hash string, based on the attributes presented in args:
+--- `builtins.convertHash args`
+---@function convertHash(args)
+---@scope builtins
+
+--- The value of the eval-system or else system configuration option.
+--- `builtins.currentSystem`
+---@constant currentSystem
+---@scope builtins
+
+--- Return the Unix time at first evaluation. Repeated references to that name re-use the initially obtained value.
+--- `builtins.currentTime`
+---@constant currentTime
+---@scope builtins
+
+--- This is like seq e1 e2, except that e1 is evaluated deeply: if it’s a list or set, its elements or attributes are also evaluated recursively.
+--- `builtins.deepSeq e1 e2`
+---@function deepSeq(e1, e2)
+---@scope builtins
+
+--- Return the directory part of the string s, that is, everything before the final slash in the string. This is similar to the GNU dirname command.
+--- `builtins.dirOf s`
+---@function dirOf(s)
+---@scope builtins
+
+--- Return the quotient of the numbers e1 and e2.
+--- `builtins.div e1 e2`
+---@function div(e1, e2)
+---@scope builtins
+
+--- Return true if a value equal to x occurs in the list xs, and false otherwise.
+--- `builtins.elem x xs`
+---@function elem(x, xs)
+---@scope builtins
+
+--- Return element n from the list xs. Elements are counted starting from 0. A fatal error occurs if the index is out of bounds.
+--- `builtins.elemAt xs n`
+---@function elemAt(xs, n)
+---@scope builtins
+
+--- Primitive value.
+--- `builtins.false`
+---@constant false
+---@scope builtins
+
+--- Evaluate `builtins.fetchClosure args` in a Nix expression.
+--- `builtins.fetchClosure args`
+---@function fetchClosure(args)
+---@scope builtins
+
+--- Fetch a path from git. args can be a URL, in which case the HEAD of the repo at that URL is fetched. Otherwise, it can be an attribute with the following attributes (all except url optional):
+--- `builtins.fetchGit args`
+---@function fetchGit(args)
+---@scope builtins
+
+--- Download the specified URL, unpack it and return the path of the unpacked tree. The file must be a tape archive (.tar) compressed with gzip, bzip2 or xz. If the tarball consists of a single directory, then the top-level path component of the files in the tarball is removed. The typical use of the function is to obtain external Nix expression dependencies, such as a particular version of Nixpkgs, e.g.
+--- `builtins.fetchTarball args`
+---@function fetchTarball(args)
+---@scope builtins
+
+--- Evaluate `builtins.fetchTree input` in a Nix expression.
+--- `builtins.fetchTree input`
+---@function fetchTree(input)
+---@scope builtins
+
+--- Download the specified URL and return the path of the downloaded file. arg can be either a string denoting the URL, or an attribute set with the following attributes:
+--- `builtins.fetchurl arg`
+---@function fetchurl(arg)
+---@scope builtins
+
+--- Return a list consisting of the elements of list for which the function f returns true.
+--- `builtins.filter f list`
+---@function filter(f, list)
+---@scope builtins
+
+--- Evaluate `builtins.filterSource e1 e2` in a Nix expression.
+--- `builtins.filterSource e1 e2`
+---@function filterSource(e1, e2)
+---@scope builtins
+
+--- Find lookup-path in search-path.
+--- `builtins.findFile search-path lookup-path`
+---@function findFile(search-path, lookup-path)
+---@scope builtins
+
+--- Evaluate `builtins.flakeRefToString attrs` in a Nix expression.
+--- `builtins.flakeRefToString attrs`
+---@function flakeRefToString(attrs)
+---@scope builtins
+
+--- Rounds and converts number to the next lower NixInt value if possible, i.e. floor *number* <= *number* and *number* - floor *number* < 1.
+--- `builtins.floor number`
+---@function floor(number)
+---@scope builtins
+
+--- Reduce a list by applying a binary operator, from left to right, e.g. foldl' op nul [x0 x1 x2 ...] = op (op (op nul x0) x1) x2) ....
+--- `builtins.foldl' op nul list`
+---@function foldl'(op, nul, list)
+---@scope builtins
+
+--- Convert a JSON string to a Nix value. For example,
+--- `builtins.fromJSON e`
+---@function fromJSON(e)
+---@scope builtins
+
+--- Convert a TOML string to a Nix value. For example,
+--- `builtins.fromTOML e`
+---@function fromTOML(e)
+---@scope builtins
+
+--- Return a set containing the names of the formal arguments expected by the function f. The value of each attribute is a Boolean denoting whether the corresponding argument has a default value. For instance, functionArgs ({ x, y ? 123}: ...) = { x = false; y = true; }.
+--- `builtins.functionArgs f`
+---@function functionArgs(f)
+---@scope builtins
+
+--- builtins.genericClosure iteratively computes the transitive closure over an arbitrary relation defined by a function.
+--- `builtins.genericClosure attrset`
+---@function genericClosure(attrset)
+---@scope builtins
+
+--- Generate list of size length, with each element i equal to the value returned by generator i. For example,
+--- `builtins.genList generator length`
+---@function genList(generator, length)
+---@scope builtins
+
+--- getAttr returns the attribute named s from set. Evaluation aborts if the attribute doesn’t exist. This is a dynamic version of the . operator, since s is an expression rather than an identifier.
+--- `builtins.getAttr s set`
+---@function getAttr(s, set)
+---@scope builtins
+
+--- Return the string context of s.
+--- `builtins.getContext s`
+---@function getContext(s)
+---@scope builtins
+
+--- getEnv returns the value of the environment variable s, or an empty string if the variable doesn’t exist. This function should be used with care, as it can introduce all sorts of nasty environment dependencies in your Nix expression.
+--- `builtins.getEnv s`
+---@function getEnv(s)
+---@scope builtins
+
+--- Evaluate `builtins.getFlake args` in a Nix expression.
+--- `builtins.getFlake args`
+---@function getFlake(args)
+---@scope builtins
+
+--- Groups elements of list together by the string returned from the function f called on each element. It returns an attribute set where each attribute value contains the elements of list that are mapped to the same corresponding attribute name returned by f.
+--- `builtins.groupBy f list`
+---@function groupBy(f, list)
+---@scope builtins
+
+--- hasAttr returns true if set has an attribute named s, and false otherwise. This is a dynamic version of the ? operator, since s is an expression rather than an identifier.
+--- `builtins.hasAttr s set`
+---@function hasAttr(s, set)
+---@scope builtins
+
+--- Return true if string s has a non-empty context. The context can be obtained with getContext.
+--- `builtins.hasContext s`
+---@function hasContext(s)
+---@scope builtins
+
+--- Return a base-16 representation of the cryptographic hash of the file at path p. The hash algorithm specified by type must be one of "md5", "sha1", "sha256" or "sha512".
+--- `builtins.hashFile type p`
+---@function hashFile(type, p)
+---@scope builtins
+
+--- Return a base-16 representation of the cryptographic hash of string s. The hash algorithm specified by type must be one of "md5", "sha1", "sha256" or "sha512".
+--- `builtins.hashString type s`
+---@function hashString(type, s)
+---@scope builtins
+
+--- Return the first element of a list; abort evaluation if the argument isn’t a list or is an empty list. You can test whether a list is empty by comparing it with [].
+--- `builtins.head list`
+---@function head(list)
+---@scope builtins
+
+--- Load, parse, and return the Nix expression in the file path.
+--- `builtins.import path`
+---@function import(path)
+---@scope builtins
+
+--- Return a set consisting of the attributes in the set e2 which have the same name as some attribute in e1.
+--- `builtins.intersectAttrs e1 e2`
+---@function intersectAttrs(e1, e2)
+---@scope builtins
+
+--- Return true if e evaluates to a set, and false otherwise.
+--- `builtins.isAttrs e`
+---@function isAttrs(e)
+---@scope builtins
+
+--- Return true if e evaluates to a bool, and false otherwise.
+--- `builtins.isBool e`
+---@function isBool(e)
+---@scope builtins
+
+--- Return true if e evaluates to a float, and false otherwise.
+--- `builtins.isFloat e`
+---@function isFloat(e)
+---@scope builtins
+
+--- Return true if e evaluates to a function, and false otherwise.
+--- `builtins.isFunction e`
+---@function isFunction(e)
+---@scope builtins
+
+--- Return true if e evaluates to an integer, and false otherwise.
+--- `builtins.isInt e`
+---@function isInt(e)
+---@scope builtins
+
+--- Return true if e evaluates to a list, and false otherwise.
+--- `builtins.isList e`
+---@function isList(e)
+---@scope builtins
+
+--- Return true if e evaluates to null, and false otherwise.
+--- `builtins.isNull e`
+---@function isNull(e)
+---@scope builtins
+
+--- Return true if e evaluates to a path, and false otherwise.
+--- `builtins.isPath e`
+---@function isPath(e)
+---@scope builtins
+
+--- Return true if e evaluates to a string, and false otherwise.
+--- `builtins.isString e`
+---@function isString(e)
+---@scope builtins
+
+--- The current version of the Nix language.
+--- `builtins.langVersion`
+---@constant langVersion
+---@scope builtins
+
+--- Return the length of the list e.
+--- `builtins.length e`
+---@function length(e)
+---@scope builtins
+
+--- Return true if the value e1 is less than the value e2, and false otherwise. Evaluation aborts if either e1 or e2 does not evaluate to a number, string or path. Furthermore, it aborts if e2 does not match e1's type according to the aforementioned classification of number, string or path.
+--- `builtins.lessThan e1 e2`
+---@function lessThan(e1, e2)
+---@scope builtins
+
+--- Construct a set from a list specifying the names and values of each attribute. Each element of the list should be a set consisting of a string-valued attribute name specifying the name of the attribute, and an attribute value specifying its value.
+--- `builtins.listToAttrs e`
+---@function listToAttrs(e)
+---@scope builtins
+
+--- Apply the function f to each element in the list list. For example,
+--- `builtins.map f list`
+---@function map(f, list)
+---@scope builtins
+
+--- Apply function f to every element of attrset. For example,
+--- `builtins.mapAttrs f attrset`
+---@function mapAttrs(f, attrset)
+---@scope builtins
+
+--- Returns a list if the extended POSIX regular expression regex matches str precisely, otherwise returns null. Each item in the list is a regex group.
+--- `builtins.match regex str`
+---@function match(regex, str)
+---@scope builtins
+
+--- Return the product of the numbers e1 and e2.
+--- `builtins.mul e1 e2`
+---@function mul(e1, e2)
+---@scope builtins
+
+--- A list of search path entries used to resolve lookup paths. Its value is primarily determined by the nix-path configuration setting, which are
+--- `builtins.nixPath`
+---@constant nixPath
+---@scope builtins
+
+--- The version of Nix.
+--- `builtins.nixVersion`
+---@constant nixVersion
+---@scope builtins
+
+--- Primitive value.
+--- `builtins.null`
+---@constant null
+---@scope builtins
+
+--- Evaluate `builtins.outputOf derivation-reference output-name` in a Nix expression.
+--- `builtins.outputOf derivation-reference output-name`
+---@function outputOf(derivation-reference, output-name)
+---@scope builtins
+
+--- Split the string s into a package name and version. The package name is everything up to but not including the first dash not followed by a letter, and the version is everything following that dash. The result is returned in a set { name, version }. Thus, builtins.parseDrvName "nix-0.12pre12876" returns { name = "nix"; version = "0.12pre12876"; }.
+--- `builtins.parseDrvName s`
+---@function parseDrvName(s)
+---@scope builtins
+
+--- Evaluate `builtins.parseFlakeRef flake-ref` in a Nix expression.
+--- `builtins.parseFlakeRef flake-ref`
+---@function parseFlakeRef(flake-ref)
+---@scope builtins
+
+--- Given a predicate function pred, this function returns an attrset containing a list named right, containing the elements in list for which pred returned true, and a list named wrong, containing the elements for which it returned false. For example,
+--- `builtins.partition pred list`
+---@function partition(pred, list)
+---@scope builtins
+
+--- An enrichment of the built-in path type, based on the attributes present in args. All are optional except path:
+--- `builtins.path args`
+---@function path(args)
+---@scope builtins
+
+--- Return true if the path path exists at evaluation time, and false otherwise.
+--- `builtins.pathExists path`
+---@function pathExists(path)
+---@scope builtins
+
+--- Return an output placeholder string for the specified output that will be substituted by the corresponding output path at build time.
+--- `builtins.placeholder output`
+---@function placeholder(output)
+---@scope builtins
+
+--- Return the contents of the directory path as a set mapping directory entries to the corresponding file type. For instance, if directory A contains a regular file B and another directory C, then builtins.readDir ./A returns the set
+--- `builtins.readDir path`
+---@function readDir(path)
+---@scope builtins
+
+--- Return the contents of the file path as a string.
+--- `builtins.readFile path`
+---@function readFile(path)
+---@scope builtins
+
+--- Determine the directory entry type of a filesystem node, being one of "directory", "regular", "symlink", or "unknown".
+--- `builtins.readFileType p`
+---@function readFileType(p)
+---@scope builtins
+
+--- Remove the attributes listed in list from set. The attributes don’t have to exist in set. For instance,
+--- `builtins.removeAttrs set list`
+---@function removeAttrs(set, list)
+---@scope builtins
+
+--- Given string s, replace every occurrence of the strings in from with the corresponding string in to.
+--- `builtins.replaceStrings from to s`
+---@function replaceStrings(from, to, s)
+---@scope builtins
+
+--- Load, parse, and return the Nix expression in the file path, with the attributes from scope available as variables in the lexical scope of the imported file.
+--- `builtins.scopedImport scope path`
+---@function scopedImport(scope, path)
+---@scope builtins
+
+--- Evaluate e1, then evaluate and return e2. This ensures that a computation is strict in the value of e1.
+--- `builtins.seq e1 e2`
+---@function seq(e1, e2)
+---@scope builtins
+
+--- Return list in sorted order. It repeatedly calls the function comparator with two elements. The comparator should return true if the first element is less than the second, and false otherwise. For example,
+--- `builtins.sort comparator list`
+---@function sort(comparator, list)
+---@scope builtins
+
+--- Returns a list composed of non matched strings interleaved with the lists of the extended POSIX regular expression regex matches of str. Each item in the lists of matched sequences is a regex group.
+--- `builtins.split regex str`
+---@function split(regex, str)
+---@scope builtins
+
+--- Split a string representing a version into its components, by the same version splitting logic underlying the version comparison in nix-env -u.
+--- `builtins.splitVersion s`
+---@function splitVersion(s)
+---@scope builtins
+
+--- Logical file system location of the Nix store currently in use.
+--- `builtins.storeDir`
+---@constant storeDir
+---@scope builtins
+
+--- This function allows you to define a dependency on an already existing store path. For example, the derivation attribute src = builtins.storePath /nix/store/f1d18v1y…-source causes the derivation to depend on the specified path, which must exist or be substitutable. Note that this differs from a plain path (e.g. src = /nix/store/f1d18v1y…-source) in that the latter causes the path to be copied again to the Nix store, resulting in a new path (e.g. /nix/store/ld01dnzc…-source-source).
+--- `builtins.storePath path`
+---@function storePath(path)
+---@scope builtins
+
+--- Return the number of bytes of the string e. If e is not a string, evaluation is aborted.
+--- `builtins.stringLength e`
+---@function stringLength(e)
+---@scope builtins
+
+--- Return the difference between the numbers e1 and e2.
+--- `builtins.sub e1 e2`
+---@function sub(e1, e2)
+---@scope builtins
+
+--- Return the substring of s from byte position start (zero-based) up to but not including start + len. If start is greater than the length of the string, an empty string is returned. If start + len lies beyond the end of the string or len is -1, only the substring up to the end of the string is returned. start must be non-negative. For example,
+--- `builtins.substring start len s`
+---@function substring(start, len, s)
+---@scope builtins
+
+--- Return the list without its first item; abort evaluation if the argument isn’t a list or is an empty list.
+--- `builtins.tail list`
+---@function tail(list)
+---@scope builtins
+
+--- Throw an error message s. This usually aborts Nix expression evaluation, but in nix-env -qa and other commands that try to evaluate a set of derivations to get information about those derivations, a derivation that throws an error is silently skipped (which is not the case for abort).
+--- `builtins.throw s`
+---@function throw(s)
+---@scope builtins
+
+--- Store the string s in a file in the Nix store and return its path. The file has suffix name. This file can be used as an input to derivations. One application is to write builders “inline”. For instance, the following Nix expression combines the Nix expression for GNU Hello and its build script into one file:
+--- `builtins.toFile name s`
+---@function toFile(name, s)
+---@scope builtins
+
+--- Return a string containing a JSON representation of e. Strings, integers, floats, booleans, nulls and lists are mapped to their JSON equivalents. Sets (except derivations) are represented as objects. Derivations are translated to a JSON string containing the derivation’s output path. Paths are copied to the store and represented as a JSON string of the resulting store path.
+--- `builtins.toJSON e`
+---@function toJSON(e)
+---@scope builtins
+
+--- DEPRECATED. Use /. + "/path" to convert a string into an absolute path. For relative paths, use ./. + "/path".
+--- `builtins.toPath s`
+---@function toPath(s)
+---@scope builtins
+
+--- Convert the expression e to a string. e can be:
+--- `builtins.toString e`
+---@function toString(e)
+---@scope builtins
+
+--- Return a string containing an XML representation of e. The main application for toXML is to communicate information with the builder in a more structured format than plain environment variables.
+--- `builtins.toXML e`
+---@function toXML(e)
+---@scope builtins
+
+--- Evaluate e1 and print its abstract syntax representation on standard error. Then return e2. This function is useful for debugging.
+--- `builtins.trace e1 e2`
+---@function trace(e1, e2)
+---@scope builtins
+
+--- Evaluate e1 and print its abstract syntax representation on standard error if --trace-verbose is enabled. Then return e2. This function is useful for debugging.
+--- `builtins.traceVerbose e1 e2`
+---@function traceVerbose(e1, e2)
+---@scope builtins
+
+--- Primitive value.
+--- `builtins.true`
+---@constant true
+---@scope builtins
+
+--- Try to shallowly evaluate e. 
+--- `builtins.tryEval e`
+---@function tryEval(e)
+---@scope builtins
+
+--- Return a string representing the type of the value e, namely "int", "bool", "string", "path", "null", "set", "list", "lambda" or "float".
+--- `builtins.typeOf e`
+---@function typeOf(e)
+---@scope builtins
+
+--- Create a copy of the given string where every derivation deep string context element is turned into a constant string context element.
+--- `builtins.unsafeDiscardOutputDependency s`
+---@function unsafeDiscardOutputDependency(s)
+---@scope builtins
+
+--- Discard the string context from a value that can be coerced to a string.
+--- `builtins.unsafeDiscardStringContext s`
+---@function unsafeDiscardStringContext(s)
+---@scope builtins
+
+--- unsafeGetAttrPos returns the position of the attribute named s from set. This is used by Nixpkgs to provide location information in error messages.
+--- `builtins.unsafeGetAttrPos s set`
+---@function unsafeGetAttrPos(s, set)
+---@scope builtins
+
+--- Evaluate e1, which must be a string, and print it on standard error as a warning. Then return e2. This function is useful for non-critical situations where attention is advisable.
+--- `builtins.warn e1 e2`
+---@function warn(e1, e2)
+---@scope builtins
+
+--- Transpose a list of attribute sets into an attribute set of lists, then apply mapAttrs.
+--- `builtins.zipAttrsWith f list`
+---@function zipAttrsWith(f, list)
+---@scope builtins

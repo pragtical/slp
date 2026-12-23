@@ -1,0 +1,202 @@
+--- Returns the absolute value of a number.
+---@function abs(input)
+---@example {{ -17 | abs }} {{ 4 | abs }}
+
+--- Adds the specified string to the end of another string.
+---@function append(input, value)
+---@example {{ "/my/fancy/url" | append: ".html" }}
+
+--- Limits a number to a minimum value.
+---@function at_least(input, minimum)
+---@example {{ 4 | at_least: 5 }} {{ 4 | at_least: 3 }}
+
+--- Limits a number to a maximum value.
+---@function at_most(input, maximum)
+---@example {{ 4 | at_most: 5 }} {{ 4 | at_most: 3 }}
+
+--- Makes the first character of a string capitalized and converts the remaining characters to lowercase.
+---@function capitalize(input)
+---@example {{ "title" | capitalize }}
+
+--- Rounds an input up to the nearest whole number. Liquid tries to convert the input to a number before the filter is applied.
+---@function ceil(input)
+---@example {{ 1.2 | ceil }} {{ 2.0 | ceil }} {{ 183.357 | ceil }}
+
+--- Removes any nil values from an array.
+---@function compact(input)
+---@example {% assign site_categories = site.pages | map: "category" %} {% for category in site_categories %} - {{ category }} {% endfor %}
+
+--- Concatenates (joins together) multiple arrays. The resulting array contains all the items from the input arrays.
+---@function concat(input, array)
+
+--- Converts a timestamp into another date format. The format for this syntax is the same as strftime. The input uses the same format as Ruby’s Time.parse.
+---@function date(input, format)
+---@example {{ article.published_at | date: "%a, %b %d, %y" }}
+
+--- Sets a default value for any variable with no assigned value. default will show its value if the input is nil, false, or empty.
+---@function default(input, fallback, allow_false)
+---@example {{ product_price | default: 2.99 }}
+
+--- Divides a number by another number.
+---@function divided_by(input, divisor)
+---@example {{ 16 | divided_by: 4 }} {{ 5 | divided_by: 3 }}
+
+--- Makes each character in a string lowercase. It has no effect on strings which are already all lowercase.
+---@function downcase(input)
+---@example {{ "Parker Moore" | downcase }}
+
+--- Escapes a string by replacing characters with escape sequences (so that the string can be used in a URL, for example). It doesn’t change strings that don’t have anything to escape.
+---@function escape(input)
+---@example {{ "Have you read 'James & the Giant Peach'?" | escape }}
+
+--- Escapes a string without changing existing escaped entities. It doesn’t change strings that don’t have anything to escape.
+---@function escape_once(input)
+---@example {{ "1 < 2 & 3" | escape_once }}
+
+--- Returns the first item of an array.
+---@function first(input)
+---@example {{ "Ground control to Major Tom." | split: " " | first }}
+
+--- Rounds an input down to the nearest whole number. Liquid tries to convert the input to a number before the filter is applied.
+---@function floor(input)
+---@example {{ 1.2 | floor }} {{ 2.0 | floor }} {{ 183.357 | floor }}
+
+--- Combines the items in an array into a single string using the argument as a separator.
+---@function join(input, separator)
+---@example {% assign beatles = "John, Paul, George, Ringo" | split: ", " %} {{ beatles | join: " and " }}
+
+--- Returns the last item of an array.
+---@function last(input)
+---@example {{ "Ground control to Major Tom." | split: " " | last }}
+
+--- Removes all whitespace (tabs, spaces, and newlines) from the left side of a string. It does not affect spaces between words.
+---@function lstrip(input)
+---@example {{ " So much room for activities " | lstrip }}!
+
+--- Creates an array of values by extracting the values of a named property from another object.
+---@function map(input, property)
+---@example {% assign all_categories = site.pages | map: "category" %} {% for item in all_categories %} - {{ item }} {% endfor %}
+
+--- Subtracts a number from another number.
+---@function minus(input, number)
+---@example {{ 4 | minus: 2 }} {{ 16 | minus: 4 }} {{ 183.357 | minus: 12 }}
+
+--- Returns the remainder of a division operation.
+---@function modulo(input, divisor)
+---@example {{ 3 | modulo: 2 }} {{ 24 | modulo: 7 }} {{ 183.357 | modulo: 12 }}
+
+--- Inserts an HTML line break (<br />) in front of each newline (\n) in a string.
+---@function newline_to_br(input)
+---@example {% capture string_with_newlines %} Hello there {% endcapture %} {{ string_with_newlines | newline_to_br }}
+
+--- Adds a number to another number.
+---@function plus(input, number)
+---@example {{ 4 | plus: 2 }} {{ 16 | plus: 4 }} {{ 183.357 | plus: 12 }}
+
+--- Adds the specified string to the beginning of another string.
+---@function prepend(input, value)
+---@example {{ "apples, oranges, and bananas" | prepend: "Some fruit: " }}
+
+--- Removes every occurrence of the specified substring from a string.
+---@function remove(input, text)
+---@example {{ "I strained to see the train through the rain" | remove: "rain" }}
+
+--- Removes only the first occurrence of the specified substring from a string.
+---@function remove_first(input, text)
+---@example {{ "I strained to see the train through the rain" | remove_first: "rain" }}
+
+--- Removes only the last occurrence of the specified substring from a string.
+---@function remove_last(input, text)
+---@example {{ "I strained to see the train through the rain" | remove_last: "rain" }}
+
+--- Replaces every occurrence of the first argument in a string with the second argument.
+---@function replace(input, text, replacement)
+---@example {{ "Take my protein pills and put my helmet on" | replace: "my", "your" }}
+
+--- Replaces only the first occurrence of the first argument in a string with the second argument.
+---@function replace_first(input, text, replacement)
+---@example {{ "Take my protein pills and put my helmet on" | replace_first: "my", "your" }}
+
+--- Replaces only the last occurrence of the first argument in a string with the second argument.
+---@function replace_last(input, text, replacement)
+---@example {{ "Take my protein pills and put my helmet on" | replace_last: "my", "your" }}
+
+--- Reverses the order of the items in an array. reverse cannot reverse a string.
+---@function reverse(input)
+---@example {% assign my_array = "apples, oranges, peaches, plums" | split: ", " %} {{ my_array | reverse | join: ", " }}
+
+--- Rounds a number to the nearest integer or, if a number is passed as an argument, to that number of decimal places.
+---@function round(input, places)
+---@example {{ 1.2 | round }} {{ 2.7 | round }} {{ 183.357 | round: 2 }}
+
+--- Removes all whitespace (tabs, spaces, and newlines) from the right side of a string. It does not affect spaces between words.
+---@function rstrip(input)
+---@example {{ " So much room for activities " | rstrip }}!
+
+--- Returns the number of characters in a string or the number of items in an array.
+---@function size(input)
+---@example {{ "Ground control to Major Tom." | size }}
+
+--- Returns a substring of one character or series of array items beginning at the index specified by the first argument. An optional second argument specifies the length of the substring or number of array items to be returned.
+---@function slice(input, start, length)
+---@example {{ "Liquid" | slice: 0 }}
+
+--- Sorts items in an array in case-sensitive order.
+---@function sort(input, property)
+---@example {% assign my_array = "zebra, octopus, giraffe, Sally Snake" | split: ", " %} {{ my_array | sort | join: ", " }}
+
+--- Sorts items in an array in case-insensitive order.
+---@function sort_natural(input, property)
+---@example {% assign my_array = "zebra, octopus, giraffe, Sally Snake" | split: ", " %} {{ my_array | sort_natural | join: ", " }}
+
+--- Divides a string into an array using the argument as a separator. split is commonly used to convert comma-separated items from a string to an array.
+---@function split(input, separator)
+---@example {% assign beatles = "John, Paul, George, Ringo" | split: ", " %} {% for member in beatles %} {{ member }} {% endfor %}
+
+--- Removes all whitespace (tabs, spaces, and newlines) from both the left and right sides of a string. It does not affect spaces between words.
+---@function strip(input)
+---@example {{ " So much room for activities " | strip }}!
+
+--- Removes any HTML tags from a string.
+---@function strip_html(input)
+---@example {{ "Have <em>you</em> read <strong>Ulysses</strong>?" | strip_html }}
+
+--- Removes any newline characters (line breaks) from a string.
+---@function strip_newlines(input)
+---@example {% capture string_with_newlines %} Hello there {% endcapture %} {{ string_with_newlines | strip_newlines }}
+
+--- Sums all items in an array.
+---@function sum(input)
+---@example {% assign total_quantity = collection.products | sum: "quantity" %} {{ total_quantity }}
+
+--- Multiplies a number by another number.
+---@function times(input, number)
+---@example {{ 3 | times: 2 }} {{ 24 | times: 7 }} {{ 183.357 | times: 12 }}
+
+--- Shortens a string down to the number of characters passed as an argument. If the specified number of characters is less than the length of the string, an ellipsis (…) is appended to the string and is included in the character count.
+---@function truncate(input, length, ending)
+---@example {{ "Ground control to Major Tom." | truncate: 20 }}
+
+--- Shortens a string down to the number of words passed as an argument. If the specified number of words is less than the number of words in the string, an ellipsis (…) is appended to the string.
+---@function truncatewords(input, count, ending)
+---@example {{ "Ground control to Major Tom." | truncatewords: 3 }}
+
+--- Removes any duplicate items in an array.
+---@function uniq(input)
+---@example {% assign my_array = "ants, bugs, bees, bugs, ants" | split: ", " %} {{ my_array | uniq | join: ", " }}
+
+--- Makes each character in a string uppercase. It has no effect on strings which are already all uppercase.
+---@function upcase(input)
+---@example {{ "Parker Moore" | upcase }}
+
+--- Decodes a string that has been encoded as a URL or by url_encode.
+---@function url_decode(input)
+---@example {{ "%27Stop%21%27+said+Fred" | url_decode }}
+
+--- Converts any URL-unsafe characters in a string into percent-encoded characters.
+---@function url_encode(input)
+---@example {{ "john@liquid.com" | url_encode }}
+
+--- Creates an array including only the objects with a given property value, or any truthy value by default.
+---@function where(input, property, value)
+---@example All products: {% for product in products %} - {{ product.title }} {% endfor %} {% assign kitchen_products = products | where: "type", "kitchen" %} Kitchen products: {% for product in kitchen_products %} - {{ product.title }} {% endfor %}

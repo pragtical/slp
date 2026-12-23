@@ -1,0 +1,19 @@
+use File::Basename;
+=pod
+
+Extract the final path component, optionally removing a matching suffix.
+
+Returns: C<string>
+
+=cut
+=head2 basename(path, suffixes...)
+
+use File::Basename;
+=pod
+
+Extract the containing directory using platform-specific path rules.
+
+Returns: C<string>
+
+=cut
+=head2 dirname(path)

@@ -1,0 +1,28 @@
+--- Opaque object representing an external program
+---@class program
+---@container program
+
+--- Returns an array containing the command(s) for the program.
+---@method cmd_array()
+---@scope program
+---@return array[str]
+
+--- Return whether lookup succeeded. Check this before using an optional result.
+---@method found()
+---@scope program
+---@return bool
+
+--- Return the absolute path of this build output or program.
+---@method full_path()
+---@scope program
+---@return str
+
+--- *Deprecated:* Use `program.full_path` instead.
+---@method path()
+---@scope program
+---@return str
+
+--- The version number as a string, for example `1.2.8`.
+---@method version()
+---@scope program
+---@return str

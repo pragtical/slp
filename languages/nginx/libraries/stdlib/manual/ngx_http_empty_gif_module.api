@@ -1,0 +1,9 @@
+--- Turns on module processing in a surrounding location.
+--- Valid contexts: `location`.
+---@directive empty_gif
+---@syntax empty_gif;
+
+--- Turns on module processing in a surrounding location.
+--- Valid contexts: `location`.
+---@directive ngx_http_empty_gif_module
+---@syntax empty_gif;

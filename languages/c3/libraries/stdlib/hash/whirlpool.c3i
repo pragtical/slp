@@ -1,0 +1,56 @@
+<*
+  Use `import std::hash::whirlpool;` for whirlpool support. The module provides `HmacWhirlpool`, `hmac`, `pbkdf2` and `hash`.
+*>
+module std::hash::whirlpool;
+
+  <*
+    Alias for `Hmac { Whirlpool, HASH_SIZE, BLOCK_SIZE }` in `std::hash::whirlpool`.
+  *>
+  alias HmacWhirlpool;
+
+  <*
+    Alias for `hmac::hash { Whirlpool, HASH_SIZE, BLOCK_SIZE }` in `std::hash::whirlpool`.
+  *>
+  alias hmac;
+
+  <*
+    Alias for `hmac::pbkdf2 { Whirlpool, HASH_SIZE, BLOCK_SIZE }` in `std::hash::whirlpool`.
+  *>
+  alias pbkdf2;
+  <*
+    Block 128 in `hash/whirlpool`, defined as `64 / int128::size`.
+  *>
+  const BLOCK_128;
+  <*
+    Block size in `hash/whirlpool`, defined as `64`.
+  *>
+  const BLOCK_SIZE;
+  <*
+    Hash size in `hash/whirlpool`, defined as `64`.
+  *>
+  const HASH_SIZE;
+  <*
+    Rounds in `hash/whirlpool`, defined as `10`.
+  *>
+  const ROUNDS;
+  <*
+    Finish processing the accumulated input and return the digest. Initialize a new state before processing another message.
+  *>
+  fn char[HASH_SIZE] Whirlpool.final(&self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  fn char[HASH_SIZE] hash(char[] data);
+
+  <*
+    @require data.len <= sz::max : "Update with smaller slices"
+  *>
+  fn void Whirlpool.update(&self, char[] data);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  macro void Whirlpool.init(&self);
+  <*
+    Represents whirlpool in `hash/whirlpool`. Available operations include `final`, `update` and `init`.
+  *>
+  struct Whirlpool;

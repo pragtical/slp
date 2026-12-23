@@ -1,0 +1,29 @@
+--- Adds the specified charset to the “Content-Type” response header field. If this charset is different from the charset specified in the source_charset directive, a conversion is performed.
+--- Valid contexts: `http, server, location, if in location`.
+---@directive charset
+---@syntax charset charset | off;
+
+--- Describes the conversion table from one charset to another. A reverse conversion table is built using the same data. Character codes are given in hexadecimal. Missing characters in the range 80-FF are replaced with “?”. When converting from UTF-8, characters missing in a one-byte charset are replaced with “&#XXXX;”.
+--- Valid contexts: `http`.
+---@directive charset_map
+---@syntax charset_map charset1 charset2 { ... }
+
+--- This directive appeared in version 0.7.9.
+--- Valid contexts: `http, server, location`.
+---@directive charset_types
+---@syntax charset_types mime-type ...;
+
+--- Adds the specified charset to the “Content-Type” response header field. If this charset is different from the charset specified in the source_charset directive, a conversion is performed.
+--- Valid contexts: `http, server, location, if in location`.
+---@directive ngx_http_charset_module
+---@syntax charset charset | off;
+
+--- Determines whether a conversion should be performed for answers received from a proxied or a FastCGI/uwsgi/SCGI/gRPC server when the answers already carry a charset in the “Content-Type” response header field. If conversion is enabled, a charset specified in the received response is used as a source charset.
+--- Valid contexts: `http, server, location, if in location`.
+---@directive override_charset
+---@syntax override_charset on | off;
+
+--- Defines the source charset of a response. If this charset is different from the charset specified in the charset directive, a conversion is performed.
+--- Valid contexts: `http, server, location, if in location`.
+---@directive source_charset
+---@syntax source_charset charset;

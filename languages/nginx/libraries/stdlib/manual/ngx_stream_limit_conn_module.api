@@ -1,0 +1,24 @@
+--- Sets the shared memory zone and the maximum allowed number of connections for a given key value. When this limit is exceeded, the server will close the connection. For example, the directives
+--- Valid contexts: `stream, server`.
+---@directive limit_conn
+---@syntax limit_conn zone number;
+
+--- This directive appeared in version 1.17.6.
+--- Valid contexts: `stream, server`.
+---@directive limit_conn_dry_run
+---@syntax limit_conn_dry_run on | off;
+
+--- Sets the desired logging level for cases when the server limits the number of connections.
+--- Valid contexts: `stream, server`.
+---@directive limit_conn_log_level
+---@syntax limit_conn_log_level info | notice | warn | error;
+
+--- Sets parameters for a shared memory zone that will keep states for various keys. In particular, the state includes the current number of connections. The key can contain text, variables, and their combinations (1.11.2). Connections with an empty key value are not accounted. Usage example:
+--- Valid contexts: `stream`.
+---@directive limit_conn_zone
+---@syntax limit_conn_zone key zone=name:size;
+
+--- Sets the shared memory zone and the maximum allowed number of connections for a given key value. When this limit is exceeded, the server will close the connection. For example, the directives
+--- Valid contexts: `stream, server`.
+---@directive ngx_stream_limit_conn_module
+---@syntax limit_conn zone number;

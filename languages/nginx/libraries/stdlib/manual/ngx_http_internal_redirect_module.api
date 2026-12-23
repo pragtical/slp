@@ -1,0 +1,9 @@
+--- Sets the URI for internal redirection of the request. It is also possible to use a named location instead of the URI. The uri value can contain variables. If the uri value is empty, then the redirect will not be made.
+--- Valid contexts: `server, location`.
+---@directive internal_redirect
+---@syntax internal_redirect uri;
+
+--- Sets the URI for internal redirection of the request. It is also possible to use a named location instead of the URI. The uri value can contain variables. If the uri value is empty, then the redirect will not be made.
+--- Valid contexts: `server, location`.
+---@directive ngx_http_internal_redirect_module
+---@syntax internal_redirect uri;

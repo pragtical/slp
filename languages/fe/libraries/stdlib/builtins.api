@@ -1,0 +1,98 @@
+--- Bind a name in this environment. `(let total 0)` creates a local counter.
+---@function let(symbol, value)
+
+--- Update an existing binding or create a global if none exists.
+--- For example, `(= total (+ total 1))` increments the counter.
+---@function =(symbol, value)
+
+--- Evaluate the result for the first true condition. Supply a final
+--- fallback expression for the case where every condition is false.
+---@function if(condition, then, else...)
+
+--- Create a closure. `(= square (fn (x) (* x x)))` binds a reusable function.
+---@function fn(parameters, body...)
+---@return function
+
+--- Create a macro. Its arguments are unevaluated forms and its result
+--- is expanded in the calling environment.
+---@function mac(parameters, body...)
+---@return macro
+
+--- Repeat the body while the condition is true. Make sure the loop
+--- advances, for example `(while (< i n) (= i (+ i 1)))`.
+---@function while(condition, body...)
+
+--- Return a literal expression. `(quote (a b))` is shorthand-compatible
+--- with `'(a b)` and does not call `a`.
+---@function quote(value)
+
+--- Evaluate expressions in order until one is false or the list ends.
+---@function and(expressions...)
+
+--- Stop at the first truthy result. Use `(or provided default)` to
+--- supply a fallback when `provided` is `nil`.
+---@function or(expressions...)
+
+--- Evaluate several expressions as one form and return the final result.
+---@function do(expressions...)
+
+--- Build a pair. `(cons 1 '(2 3))` adds 1 to the front of a list.
+---@function cons(first, rest)
+---@return pair
+
+--- Read the first element of a pair. `(car '(1 2))` yields `1`.
+---@function car(pair)
+---@return value
+
+--- Read a pair's tail. `(cdr '(1 2))` yields `(2)`.
+---@function cdr(pair)
+---@return value
+
+--- Replace a pair's first element in place. Aliases observe the change.
+---@function setcar(pair, value)
+
+--- Replace a pair's tail. Use `nil` to terminate a list at this pair.
+---@function setcdr(pair, value)
+
+--- Construct a list of evaluated arguments. `(list 1 (+ 1 1))` yields `(1 2)`.
+---@function list(values...)
+---@return list
+
+--- Test for `nil`. All other values, including numeric zero, are truthy.
+---@function not(value)
+---@return boolean
+
+--- Compare numbers and strings by value. Pairs require object identity.
+---@function is(a, b)
+---@return boolean
+
+--- Test whether a value is not a pair. The empty list counts as an atom.
+---@function atom(value)
+---@return boolean
+
+--- Print the values separated by spaces and finish the line.
+---@function print(values...)
+
+--- Test whether the first number is smaller than the second.
+---@function <(a, b)
+---@return boolean
+
+--- Accept equal numbers as well as increasing pairs.
+---@function <=(a, b)
+---@return boolean
+
+--- Sum the arguments. `(+ 2 3 4)` yields `9`.
+---@function +(numbers...)
+---@return number
+
+--- Subtract each following number from the first, from left to right.
+---@function -(first, rest...)
+---@return number
+
+--- Multiply the arguments. `(* width height)` gives a rectangle's area.
+---@function *(numbers...)
+---@return number
+
+--- Divide from left to right. Check divisors for zero first.
+---@function /(first, divisors...)
+---@return number

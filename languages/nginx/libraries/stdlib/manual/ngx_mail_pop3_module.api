@@ -1,0 +1,14 @@
+--- Sets permitted methods of authentication for POP3 clients. Supported methods are:
+--- Valid contexts: `mail, server`.
+---@directive ngx_mail_pop3_module
+---@syntax pop3_auth method ...;
+
+--- Sets permitted methods of authentication for POP3 clients. Supported methods are:
+--- Valid contexts: `mail, server`.
+---@directive pop3_auth
+---@syntax pop3_auth method ...;
+
+--- Sets the POP3 protocol extensions list that is passed to the client in response to the CAPA command. The authentication methods specified in the pop3_auth directive (SASL extension) and STLS are automatically added to this list depending on the starttls directive value.
+--- Valid contexts: `mail, server`.
+---@directive pop3_capabilities
+---@syntax pop3_capabilities extension ...;

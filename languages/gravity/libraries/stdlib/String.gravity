@@ -1,0 +1,55 @@
+/// Immutable UTF-8 string. Use `bytes` when allocating a buffer for the encoded text.
+class String {
+  /// Number of characters. Check for zero before indexing the first character.
+  /// @return Int
+  var length;
+
+  /// Length of the UTF-8 representation in bytes. A character may occupy multiple bytes.
+  /// @return Int
+  var bytes;
+
+  /// Locate the first occurrence of a substring. A missing match returns `null`.
+  func index(text) {}
+
+  /// Check for a contiguous substring, for example `"hello".contains("ell")`.
+  /// @return Bool
+  func contains(text) {}
+
+  /// Return a string with occurrences of the search text replaced.
+  /// @return String
+  func replace(search, replacement) {}
+
+  /// Count occurrences of the supplied substring.
+  /// @return Int
+  func count(text) {}
+
+  /// Concatenate a string with itself the requested number of times.
+  /// @return String
+  func repeat(count) {}
+
+  /// Return an uppercase copy without changing this string.
+  /// @return String
+  func upper() {}
+
+  /// Return a lowercase copy without changing this string.
+  /// @return String
+  func lower() {}
+
+  /// Separate the string into parts. For example, `"a,b".split(",")` produces two fields.
+  /// @return List
+  func split(separator) {}
+
+  /// Invoke a closure while traversing this string.
+  func loop(closure) {}
+
+  /// Interpret the text as a number. Validate the input before performing arithmetic.
+  func number() {}
+
+  /// Remove whitespace from both ends while retaining spaces between words.
+  /// @return String
+  func trim() {}
+
+  /// Read the raw string representation for displaying escaped characters.
+  /// @return String
+  func raw() {}
+}

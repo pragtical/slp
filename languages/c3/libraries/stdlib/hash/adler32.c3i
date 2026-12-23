@@ -1,0 +1,32 @@
+<*
+  Use `import std::hash::adler32;` for adler32 support. The module provides `hash` and `Adler32`.
+*>
+module std::hash::adler32;
+  <*
+    Finish processing the accumulated input and return the digest. Initialize a new state before processing another message.
+  *>
+  fn uint Adler32.final(&self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  fn uint hash(char[] data);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void Adler32.init(&self);
+
+  <*
+    Adds `data` to the checksum.
+
+    The data is processed in blocks of at most NMAX bytes, so the modulo is applied
+    once per block instead of once per byte. Full 16 byte groups use portable vectors.
+  *>
+  fn void Adler32.update(&self, char[] data);
+  <*
+    Apply update byte to the running state for `hash/adler32`. Keep the same algorithm variant across all chunks.
+  *>
+  fn void Adler32.update_byte(&self, char c);
+  <*
+    Represents adler32 in `hash/adler32`. Available operations include `final`, `init` and `update`.
+  *>
+  struct Adler32;

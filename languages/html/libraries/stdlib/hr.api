@@ -1,0 +1,22 @@
+--- The hr element represents a paragraph-level thematic break, e.g. a scene change in a story, or a transition to another topic within a section of a reference book.
+---@element hr
+
+--- Sets the alignment of the rule on the page. If no value is specified, the default value is `left`.
+---@attribute align
+---@scope hr
+
+--- Sets the color of the rule through color name or hexadecimal value.
+---@attribute color
+---@scope hr
+
+--- Sets the rule to have no shading.
+---@attribute noshade
+---@scope hr
+
+--- Sets the height, in pixels, of the rule.
+---@attribute size
+---@scope hr
+
+--- Sets the length of the rule on the page through a pixel or percentage value.
+---@attribute width
+---@scope hr

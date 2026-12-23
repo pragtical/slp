@@ -1,0 +1,36 @@
+--- Create an associative object from alternating key and value arguments.
+--- Access a named property with `obj.name` or a computed key with `obj[key]`.
+---@function Object(Key, Value, ...)
+---@return Object
+---@example point := Object("x", 10, "y", 20)
+
+--- Build a sequence with consecutive integer keys starting at one.
+--- Use `Push` to append an item and `Pop` to remove the final item.
+---@function Array(Values...)
+---@return Array
+---@example colors := Array("red", "green")
+
+--- A collection of keyed values. Use `HasKey` to distinguish missing fields
+--- from fields whose value is the empty string.
+---@class Object
+---@container Object
+
+--- A stream returned by `FileOpen`. Check the result before reading or
+--- writing, then call `Close()` when the stream is no longer needed.
+---@class File
+---@container File
+
+--- A callable reference returned by `Func`. Use `Bind` to prepare a callback
+--- with some of the arguments already supplied.
+---@class Func
+---@container Func
+
+--- A keyboard input collector. Set options before calling `Start()`.
+--- Inspect `EndReason` after `Wait()` finishes.
+---@class InputHook
+---@container InputHook
+
+--- An iterator returned by `_NewEnum()`. Its `Next` method supplies the
+--- current key and value until the sequence is exhausted.
+---@class Enum
+---@container Enum

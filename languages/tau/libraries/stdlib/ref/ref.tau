@@ -1,0 +1,5 @@
+# Import `ref` and use `ref.` to access its exports.
+ref = import("ref")
+
+# New returns a cell holding v, readable and writable as its field .v.
+New = fn(v) {}

@@ -1,0 +1,124 @@
+--- Set accidental style to `style`.
+--- Arguments `(symbol-list?)`.
+---@function accidentalStyle(style)
+---@syntax \accidentalStyle style
+
+--- Move the ambitus after the break-align symbol `target`.
+--- Arguments `(symbol?)`.
+---@function ambitusAfter(target)
+---@syntax \ambitusAfter target
+
+--- Let `\arpeggio` produce a wavy line with an up arrow.
+--- Arguments `()`.
+---@function arpeggioArrowUp()
+---@syntax \arpeggioArrowUp 
+
+--- Let `\arpeggio` produce a wavy line with a down arrow.
+--- Arguments `()`.
+---@function arpeggioArrowDown()
+---@syntax \arpeggioArrowDown 
+
+--- Let `\arpeggio` produce a wavy line without an arrow.
+--- Arguments `()`.
+---@function arpeggioNormal()
+---@syntax \arpeggioNormal 
+
+--- Let `\arpeggio` produce a square bracket.
+--- Arguments `()`.
+---@function arpeggioBracket()
+---@syntax \arpeggioBracket 
+
+--- Let `\arpeggio` produce a vertical slur.
+--- Arguments `()`.
+---@function arpeggioParenthesis()
+---@syntax \arpeggioParenthesis 
+
+--- Let `\arpeggio` produce a dashed vertical slur.
+--- Arguments `()`.
+---@function arpeggioParenthesisDashed()
+---@syntax \arpeggioParenthesisDashed 
+
+--- Define bar line settings for bar line `bar`.
+--- Arguments `(string? list?)`.
+---@function defineBarLine(bar, glyph-list)
+---@syntax \defineBarLine bar glyph-list
+
+--- Re-order break-align symbols.
+--- Arguments `((vector? all-visible) symbol? symbol? symbol?)`.
+---@function breakAlignInsert(positions, symbol-to-move, sorting-symbol, anchor-symbol)
+---@syntax \breakAlignInsert positions symbol-to-move sorting-symbol anchor-symbol
+
+--- Set the default note head style to a diamond-shaped style.
+--- Arguments `()`.
+---@function harmonicsOn()
+---@syntax \harmonicsOn 
+
+--- Print `note` with a diamond-shaped note head.
+--- Arguments `(ly:music?)`.
+---@function harmonicNote(note)
+---@syntax \harmonicNote note
+
+--- Output `incipit-music` as an incipit.
+--- Arguments `((number? 0) ly:music?)`.
+---@function incipit(offset, incipit-music)
+---@syntax \incipit offset incipit-music
+
+--- Set the default note head style to a triangle-shaped style.
+--- Arguments `()`.
+---@function palmMuteOn()
+---@syntax \palmMuteOn 
+
+--- Print `note` with a triangle-shaped note head.
+--- Arguments `(ly:music?)`.
+---@function palmMute(note)
+---@syntax \palmMute note
+
+--- Override the part-combiner mode with `type`.
+--- Arguments `((symbol?))`.
+---@function partCombineForce(type)
+---@syntax \partCombineForce type
+
+--- Set up a custom dash pattern style for phrasing slurs.
+--- Arguments `(number? number?)`.
+---@function phrasingSlurDashPattern(dash-fraction, dash-period)
+---@syntax \phrasingSlurDashPattern dash-fraction dash-period
+
+--- Generate links to LilyPond source code in music output.
+--- Arguments `()`.
+---@function pointAndClickOn()
+---@syntax \pointAndClickOn 
+
+--- Suppress links to LilyPond source code in music output.
+--- Arguments `()`.
+---@function pointAndClickOff()
+---@syntax \pointAndClickOff 
+
+--- Generate point-and-click info for music of type `types` only.
+--- Arguments `(symbol-list-or-symbol?)`.
+---@function pointAndClickTypes(types)
+---@syntax \pointAndClickTypes types
+
+--- Set up a custom dash pattern style for slurs.
+--- Arguments `(number? number?)`.
+---@function slurDashPattern(dash-fraction, dash-period)
+---@syntax \slurDashPattern dash-fraction dash-period
+
+--- Start a highlight with color `color`.
+--- Arguments `(color?)`.
+---@function staffHighlight(color)
+---@syntax \staffHighlight color
+
+--- Set up a custom dash pattern style for ties.
+--- Arguments `(number? number?)`.
+---@function tieDashPattern(dash-fraction, dash-period)
+---@syntax \tieDashPattern dash-fraction dash-period
+
+--- Allow the volta bracket hook being drawn over bar line `bar`.
+--- Arguments `(string?)`.
+---@function allowVoltaHook(bar)
+---@syntax \allowVoltaHook bar
+
+--- Print `note` with a cross-shaped note head.
+--- Arguments `(ly:music?)`.
+---@function xNote(note)
+---@syntax \xNote note

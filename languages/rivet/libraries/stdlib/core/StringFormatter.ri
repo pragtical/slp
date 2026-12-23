@@ -1,0 +1,4 @@
+/// Use `StringFormatter` from `core`.
+pub struct StringFormatter {
+
+}

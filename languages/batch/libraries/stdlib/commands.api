@@ -1,0 +1,207 @@
+--- Display extension mappings. Use `assoc .txt` to inspect one mapping and an empty right side to remove it.
+---@keyword assoc
+---@syntax assoc [.ext[=filetype]]
+
+--- Retained for DOS script compatibility. In Windows command scripts it does not enable extended Ctrl+C checks.
+---@keyword break
+---@syntax break [on/off]
+
+--- Print the current directory or change it. Use `cd /d "%~dp0"` to switch to the script’s drive and directory.
+---@keyword cd
+---@option /d Change both drive and directory, for example `cd /d D:\src`.
+---@syntax cd [/d] [path]
+
+--- Alias of `cd`. Use `chdir ..` to move to the parent directory.
+---@keyword chdir
+---@option /d Change both drive and directory, for example `cd /d D:\src`.
+---@syntax chdir [/d] [path]
+
+--- Clear the console display. Redirecting output can change this behavior.
+---@keyword cls
+
+--- Set console background and foreground using hexadecimal digits. `color 0A` selects green on black.
+---@keyword color
+---@syntax color [backgroundForeground]
+
+--- Copy files or concatenate sources separated by `+`. Use `/b` for binary data and `/-y` to request overwrite confirmation.
+---@keyword copy
+---@option /y Suppress the overwrite prompt.
+---@option /-y Prompt before overwriting a file.
+---@option /a Treat files as text up to the end-of-file marker.
+---@option /b Copy binary data, including end-of-file bytes.
+---@option /v Verify that data was written correctly.
+---@option /z Enable restartable network copies.
+---@option /d Allow the destination to be decrypted.
+---@option /l Copy the symbolic link itself.
+---@syntax copy [/a] [/b] source [destination]
+
+--- Read the system date without prompting with `date /t`. Setting the date requires appropriate permissions.
+---@keyword date
+---@option /t Print the date without prompting for a new value.
+---@syntax date [/t] [date]
+
+--- Permanently delete matching files. Inspect the matches with `dir` first and use `/p` for confirmation.
+---@keyword del
+---@option /p Prompt before deleting each file.
+---@option /f Force deletion of read-only files.
+---@option /s Delete matching files from subdirectories.
+---@option /q Disable confirmation prompts.
+---@option /a Select files by attribute.
+---@syntax del [/p] [/f] [/s] [/q] names
+
+--- List directory contents. Use `dir /b /a-d` for a plain list of files without directory entries.
+---@keyword dir
+---@option /a Filter by attributes. For example, `dir /a:d` lists directories.
+---@option /b List bare names without headings or summaries.
+---@option /s Include matching entries in all subdirectories.
+---@option /o Select the sort order, such as `/o:n` for names.
+---@option /p Pause after each screen.
+---@option /w Use a wide listing.
+---@option /d Sort the wide listing by column.
+---@option /q Show file owners.
+---@option /r Include alternate data streams.
+---@option /x Display short file names alongside long ones.
+---@option /t Choose the timestamp to display and sort by.
+---@option /l Use lowercase names.
+---@option /n Put names at the right of the long listing.
+---@option /c Group thousands in file sizes.
+---@option /-c Disable digit grouping.
+---@option /4 Show four-digit years.
+---@syntax dir [path] [/a] [/b] [/s] [/o]
+
+--- Print a line or control command tracing. `@echo off` hides subsequent commands. `echo(` prints a blank line.
+---@keyword echo
+---@syntax echo [message]
+
+--- Alias of `del`. Use `/p` to request confirmation before each deletion.
+---@keyword erase
+---@option /p Prompt before deleting each file.
+---@option /f Force deletion of read-only files.
+---@option /s Delete matching files from subdirectories.
+---@option /q Disable confirmation prompts.
+---@option /a Select files by attribute.
+---@syntax erase [/p] names
+
+--- Repeat a command for every item in a set. Batch files use doubled percent signs, as in `for %%F in (*.txt) do echo %%F`.
+---@keyword for
+---@option /d Match directories instead of files.
+---@option /r Walk a directory tree recursively.
+---@option /l Iterate over a numeric range with `(start,step,end)`.
+---@option /f Parse lines from files, strings or command output.
+---@syntax for %%variable in (set) do command
+
+--- Display or set the command that opens a registered file type. Pair with `assoc` to inspect an extension.
+---@keyword ftype
+---@syntax ftype [filetype[=command]]
+
+--- Select a command by condition. `if errorlevel 1` matches exit codes of one or greater. Keep `else` on the closing parenthesis line.
+---@keyword if
+---@option /i Ignore case in string comparisons.
+---@syntax if [not] condition command [else command]
+
+--- Create a directory. With command extensions enabled, intermediate directories are created too.
+---@keyword md
+---@syntax md path
+
+--- Create a directory. Quote paths containing spaces, as in `mkdir "build output"`.
+---@keyword mkdir
+---@syntax mkdir path
+
+--- Create a symbolic link. `/D` selects a directory link, `/J` a junction and `/H` a hard link.
+---@keyword mklink
+---@option /d Create a directory symbolic link.
+---@option /h Create a hard link to a file.
+---@option /j Create a directory junction.
+---@syntax mklink [/d] [/h] [/j] link target
+
+--- Move files or rename a directory. Use `/-y` to request confirmation before replacing a destination.
+---@keyword move
+---@option /y Suppress the overwrite prompt.
+---@option /-y Prompt before overwriting a file.
+---@syntax move source destination
+
+--- Show or set the executable search path. `path %PATH%;C:\tools` appends a directory.
+---@keyword path
+---@syntax path [directory[;...]]
+
+--- Wait for a key press before continuing to the next line.
+---@keyword pause
+
+--- Restore the last directory saved by `pushd`. A temporary drive mapped for a network path is released.
+---@keyword popd
+
+--- Customize the prompt. `prompt $P$G` displays the path followed by a greater-than sign.
+---@keyword prompt
+---@syntax prompt [text]
+
+--- Save the current directory and switch to a new one. Pair with `popd` when done.
+---@keyword pushd
+---@syntax pushd path
+
+--- Remove an empty directory. `/s` also removes its contents, so check the path before using it.
+---@keyword rd
+---@option /s Remove the directory tree, including its contents.
+---@option /q With `/s`, suppress the confirmation prompt.
+---@syntax rd [/s] [/q] directory
+
+--- Introduce a comment in a batch file. Avoid unescaped redirection operators in the text.
+---@keyword rem
+---@syntax rem text
+
+--- Rename a file without changing its directory or drive.
+---@keyword ren
+---@syntax ren path newname
+
+--- Alias of `ren`. Use wildcards to change extensions, as in `rename *.log *.old`.
+---@keyword rename
+---@syntax rename source newname
+
+--- Remove a directory. The default requires the directory to be empty.
+---@keyword rmdir
+---@option /s Remove the directory tree, including its contents.
+---@option /q With `/s`, suppress the confirmation prompt.
+---@syntax rmdir [/s] [/q] directory
+
+--- Read or set variables. `set "name=value"` avoids trailing spaces. Use `/a` for arithmetic and `/p` for input.
+---@keyword set
+---@option /a Evaluate an arithmetic expression.
+---@option /p Read a line into a variable, optionally showing a prompt.
+---@syntax set [name[=value]]
+
+--- Start a program in a separate process. Supply an empty title before a quoted executable path and `/wait` to wait for exit.
+---@keyword start
+---@option /wait Wait for the new process to exit.
+---@option /b Start without opening another command window.
+---@option /d Set the initial working directory.
+---@option /i Use the original environment passed to cmd.exe.
+---@option /min Start minimized.
+---@option /max Start maximized.
+---@option /low Start at idle priority.
+---@option /normal Start at normal priority.
+---@option /high Start at high priority.
+---@option /affinity Set a hexadecimal processor affinity mask.
+---@syntax start ["title"] [/wait] [command [arguments]]
+
+--- Show local time with `time /t`. Omitting `/t` prompts for a new system time.
+---@keyword time
+---@option /t Print the time without prompting for a new value.
+---@syntax time [/t] [time]
+
+--- Change the console window title for this command session.
+---@keyword title
+---@syntax title text
+
+--- Display a text file on standard output. Quote paths containing spaces.
+---@keyword type
+---@syntax type filename
+
+--- Print the running Windows version.
+---@keyword ver
+
+--- Show or change the write verification setting.
+---@keyword verify
+---@syntax verify [on/off]
+
+--- Print a drive’s volume label and serial number.
+---@keyword vol
+---@syntax vol [drive:]

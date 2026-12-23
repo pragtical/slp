@@ -1,0 +1,93 @@
+--- Vertical double bar (ordinary). Delimiters, for how to use the mathtools package to create flexibly-sized norm symbols.
+---@directive Vert
+---@syntax \Vert
+
+--- o H@'acek (check, caron) accent.
+---@directive v
+---@syntax \v
+
+--- Expands to the value of the counter counter. (Note that the name of a counter does not begin with a backslash.)
+---@directive value
+---@syntax \value{counter}
+
+--- , Empty set symbol. Similar: \emptyset. Related: \revemptyset. NeedsAMSSymb
+---@directive vanothing
+---@syntax \vanothing
+
+--- Small letter script epsilon (ordinary). This is more widely used in mathematics than the non-variant lunate epsilon form \epsilon . Related: set membership \in.
+---@directive varepsilon
+---@syntax \varepsilon
+
+--- Variant on the lowercase Greek letter (ordinary). The non-variant form is \phi .
+---@directive varphi
+---@syntax \varphi
+
+--- Variant on the lowercase Greek letter (ordinary). The non-variant form is \pi .
+---@directive varpi
+---@syntax \varpi
+
+--- Variant on the lowercase Greek letter (ordinary). The non-variant form is \rho .
+---@directive varrho
+---@syntax \varrho
+
+--- Variant on the lowercase Greek letter (ordinary). The non-variant form is \sigma .
+---@directive varsigma
+---@syntax \varsigma
+
+--- Variant on the lowercase Greek letter (ordinary). The non-variant form is \theta .
+---@directive vartheta
+---@syntax \vartheta
+
+--- Align the baseline of the bottom line in the minipage with the baseline of the surrounding text (plain TeX's \vbox).
+---@directive vbox
+---@syntax \vbox
+
+--- Provable; turnstile, vertical and a dash (relation). Similar: turnstile rotated a half-circle \dashv.
+---@directive vdash
+---@syntax \vdash
+
+--- Vertical ellipsis, . See the above array example for a usage.
+---@directive vdots
+---@syntax \vdots
+
+--- Math vector symbol
+---@directive vec
+---@syntax \vec
+
+--- Draw a line ending in an arrow. The slope of that line is: it vertically rises y_rise for every horizontal x_run. The travel is the total horizontal change---it is not the length of the vector, it is the change in x. In the special case of vertical vectors, if (x_run,y_rise)=(0,1), then travel gives the change in y.
+---@directive vector
+---@syntax \vector(x_run,y_rise){travel}
+
+--- Logical or; a downwards v shape (binary). Related: logical and \wedge. Similar: variable-sized operator \bigvee.
+---@directive vee
+---@syntax \vee
+
+--- Typeset literal-text as it is input, including special characters and spaces, using the typewriter (\tt) font.
+---@directive verb
+---@syntax \verb char literal-text char
+---@example \verb* char literal-text char
+
+--- Single line vertical bar (ordinary). For ``such that'', as in the definition of a set, use \mid because it is a relation. Delimiters, for how to use the mathtools package to create flexibly-sized absolute-value symbols.
+---@directive vert
+---@syntax \vert
+
+--- End the current paragraph and insert a vertical rubber length that is infinite, so it can stretch or shrink as far as needed (Lengths).
+---@directive vfill
+---@syntax \vfill
+
+--- Draw a vertical line in a tabular or array environment extending the full height and depth of an entry's row. Can also be used in an @-expression, although its synonym vertical bar | is more common. This command is rarely used in the body of a table; typically a table's vertical lines are specified in tabular's cols argument and overridden as needed with \multicolumn (tabular).
+---@directive vline
+---@syntax \vline
+
+--- The \phantom command creates a box with the same height, depth, and width as subformula, but empty. That is, this command causes LaTeX to typeset the space but not fill it with the material. Here LaTeX will put a blank line that is the correct width for the answer, but will not show that answer.
+---@directive vphantom
+---@syntax \vphantom{subformula}
+
+--- Add the vertical space length. The length can be positive, negative, or zero. It is a rubber length---it may contain a plus
+---@directive vspace
+---@syntax \vspace{length}
+---@example \vspace*{length}
+
+--- Align the baseline of the top line in the minipage with the baseline of the surrounding text (plain TeX's \vtop).
+---@directive vtop
+---@syntax \vtop

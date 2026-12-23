@@ -1,0 +1,9 @@
+--- Add `shape-definition` as a chord shape.
+--- Arguments `(symbol? pair? string-or-pair?)`.
+---@function addChordShape(key-symbol, tuning, shape-definition)
+---@syntax \addChordShape key-symbol tuning shape-definition
+
+--- Add a predefined fret diagram to `fretboard-table`.
+--- Arguments `(hash-table? ly:music? pair? string-or-pair?)`.
+---@function storePredefinedDiagram(fretboard-table, chord, tuning, diagram-definition)
+---@syntax \storePredefinedDiagram fretboard-table chord tuning diagram-definition

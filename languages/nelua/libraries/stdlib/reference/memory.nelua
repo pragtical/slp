@@ -1,0 +1,63 @@
+require 'memory'
+
+--- Namespace for memory module.
+global memory: type = @record{}
+
+--- Copies `n` bytes from memory pointed by `src` into memory pointed by `dest`.
+--- If `n` is zero, then nothing is done.
+function memory.copy(dest: pointer, src: pointer, n: usize): void
+
+--- Copies `n` bytes from memory pointed by `src` into memory pointed by `dest`.
+--- The memory region may overlap.
+--- If `n` is zero, then nothing is done.
+function memory.move(dest: pointer, src: pointer, n: usize): void
+
+--- Fills first `n` bytes of the memory pointed by `dest` with the byte `x`.
+--- If `n` is zero, then nothing is done.
+function memory.set(dest: pointer, x: byte, n: usize): void
+
+--- Fills first `n` bytes of the memory pointed by `dest` with zeros.
+--- If `n` is zero, then nothing is done.
+function memory.zero(dest: pointer, n: usize): void
+
+--- Compares the first `n` bytes of the memory areas pointed by `a` and `b`.
+---
+--- Returns an integer less than, equal to, or greater than zero if the first `n` bytes
+--- of `a` is found, respectively, to be less than, to match, or be greater than the first `n` bytes of `b`.
+function memory.compare(a: pointer, b: pointer, n: usize): int32
+
+--- Check if the first `n` bytes of the memory areas pointed by `a` and `b` are equal.
+---
+--- Returns `true` if the first `n` bytes of `a` is equal to the first `n` bytes of `b.
+function memory.equals(a: pointer, b: pointer, n: usize): boolean
+
+--- Scan first `n` bytes from memory pointed by `src` for the first instance of byte `x`.
+---
+--- Returns a pointer to the matching byte when found, otherwise `nilptr`.
+function memory.scan(src: pointer, x: byte, n: usize): pointer
+
+--- Scan first `haystacksize` bytes from memory pointed by `haystack` for the first instance of
+--- the chunk of memory in the region determined by `needle` and `needlesize`.
+function memory.find(haystack: pointer, haystacksize: usize, needle: pointer, needlesize: usize): pointer
+
+--- Like `memory.copy` but operate over spans.
+function memory.spancopy(dest: an_span, src: an_span): void
+
+--- Like `memory.move` but operate over spans.
+function memory.spanmove(dest: an_span, src: an_span): void
+
+--- Like `memory.set` but operate over spans.
+function memory.spanset(dest: an_span, x: auto): void
+
+--- Like `memory.zero` but operate over spans.
+function memory.spanzero(dest: an_span): void
+
+--- Like `memory.compare` but operate over spans.
+function memory.spancompare(a: an_span, b: an_span): int32
+
+--- Like `memory.equals` but operate over spans.
+function memory.spanequals(a: an_span, b: an_span): boolean
+
+--- Scan span `s` for value `x` and returns its respective index.
+--- In case `x` is not found -1 is returned.
+function memory.spanfind(s: an_span, x: auto): isize

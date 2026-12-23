@@ -1,0 +1,25 @@
+--- Build an object from named fields. For example, `object(width=20, height=10)`.
+--- Requires an OpenSCAD build with object support.
+---@function object(key=value, ...)
+---@return object
+
+--- Check whether `arg` is an object before accessing its named fields.
+--- Requires a build with object support.
+---@function is_object(arg)
+---@return bool
+
+--- Check for a field by name, for example `has_key(part, "width")`.
+--- Requires a build with object support.
+---@function has_key(object, key)
+---@return bool
+
+--- Read text bounds and advance for the given font and layout. Use the
+--- same parameters as `text()` for measuring a label before placing it.
+--- Requires a build with text metrics.
+---@function textmetrics(text, size, font, direction, language, script, halign, valign, spacing, em)
+---@return object
+
+--- Obtain ascent, descent and other layout metrics for a font.
+--- Match the size and font used to draw the text. Requires font metrics support.
+---@function fontmetrics(size, font, em)
+---@return object

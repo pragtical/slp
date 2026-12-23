@@ -1,0 +1,17 @@
+--- Third-level ATX heading.
+---@directive ###
+
+--- Block quote marker.
+---@directive >
+
+--- Thematic break or underline for a second-level heading.
+---@directive ---
+
+--- Fence a code sample. Put the language after the opening fence.
+---@directive ```
+
+--- Inline link.
+---@directive [text](url)
+
+--- Inline image with alternative text.
+---@directive ![alt](url)

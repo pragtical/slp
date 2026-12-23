@@ -1,0 +1,65 @@
+import std/process;
+
+/// Returns the OS-assigned process identifier associated with this
+/// process.
+pub func id() -> uint32;
+
+/// Terminates current thread execution immediately after displaying a
+/// message, followed by a backtrace.
+pub func panic(s: string := "", args: ...Stringable) -> never;
+
+/// Terminates the process in an abnormal fashion.
+///
+/// The function will never return and will immediately terminate the
+/// current process in a platform specific "abnormal" manner.
+///
+/// The process's termination will be similar to that from the C `abort()`
+/// function. On Unix, the process will terminate with signal `SIGABRT`,
+/// which typically means that the shell prints "Aborted".
+pub func abort() -> never;
+
+/// Terminates the current process with the specified exit code.
+///
+/// This function will never return and will immediately terminate the
+/// current process. The exit code is passed through to the underlying
+/// OS and will be available for consumption by another process.
+pub func exit(code: int32 := 0) -> never;
+
+/// Returns the absolute path of the current working directory.
+pub func get_cwd() -> !string;
+
+/// Returns the path name of the executable that started the current process.
+pub func executable() -> !string;
+
+/// Access `process.args` from `std/process`.
+pub var args;
+
+/// Access `process.wd_at_startup` from `std/process`.
+pub var wd_at_startup;
+
+/// Access `process.executable_dir` from `std/process`.
+pub var executable_dir;
+
+/// Use `NotADirectoryError` from `std/process`.
+pub struct NotADirectoryError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `process.set_cwd(p: string)`. Handle errors with `catch` or propagate them to the caller.
+pub func set_cwd(p: string) -> !;
+
+/// Access `process.output` from `std/process`.
+pub output: string;
+
+/// Access `process.exit_code` from `std/process`.
+pub exit_code: int32;
+
+/// Convert the value to `string`.
+pub func to_string(self) -> string;
+
+/// Starts the specified command, waits for it to complete, and returns
+/// both its output and the exit code.
+pub func execute(cmd: string) -> !Result;

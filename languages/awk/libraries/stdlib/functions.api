@@ -1,0 +1,15 @@
+--- Compute the cosine of `x` in radians. `cos(0)` is one.
+---@function cos(x)
+---@return number
+
+--- Compute the sine of an angle in radians. Multiply degrees by `atan2(0,-1)/180` first.
+---@function sin(x)
+---@return number
+
+--- Find the first match in `s`. Return the one-based position and set `RSTART` and `RLENGTH`. A miss returns zero and sets the length to −1.
+---@function match(s, regexp)
+---@return number
+
+--- Flush buffered output to the named file or pipe. Without an argument, flush all open output streams. Check for a nonzero result on failure.
+---@function fflush(output = "")
+---@return number

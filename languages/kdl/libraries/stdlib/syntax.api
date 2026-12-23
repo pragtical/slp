@@ -1,0 +1,29 @@
+--- Comment out one node, argument, property or child block while keeping the surrounding structure.
+---@keyword /-
+
+--- Start a line comment. A newline ends the current node unless explicitly escaped.
+---@keyword //
+
+--- Start a block comment. Nested block comments are allowed. Close with `*/`.
+---@keyword /*
+
+--- Terminate a node before starting the next one on the same line.
+---@keyword ;
+
+--- Continue a node onto the next line. Only whitespace and comments may follow the backslash before the line break.
+---@keyword \
+
+--- Begin a hexadecimal integer. Underscores may group the digits.
+---@keyword 0x
+
+--- Begin an octal integer. For example, `0o755` is a common spelling for a mode.
+---@keyword 0o
+
+--- Begin a binary integer, for example `0b1010`.
+---@keyword 0b
+
+--- Begin a multiline string. The indentation of the closing delimiter sets the common prefix.
+---@keyword """
+
+--- Begin a raw string. Use matching hash counts before the opening quote and after the closing quote.
+---@keyword #"

@@ -1,0 +1,68 @@
+--- Immutable text. Use a quoted literal to create it and store the result of transformations such as `s.lower`.
+---@class string
+---@container string
+
+--- Number of characters. Check for zero before indexing a string.
+---@property len
+---@scope string
+---@type number
+
+--- Produce a lowercase copy. Use it on both operands for a case-insensitive comparison.
+---@property lower
+---@scope string
+---@type string
+
+--- Return an uppercase copy while leaving the original text unchanged.
+---@property upper
+---@scope string
+---@type string
+
+--- Separate text into parts at matching delimiters.
+---@method split(delimiter = " ", maxCount = -1)
+---@scope string
+---@return list
+
+--- Substitute occurrences of a substring. Supply `maxCount` to stop after a fixed number of replacements.
+---@method replace(old, new, maxCount = null)
+---@scope string
+---@return string
+
+--- Find the position of the first occurrence of a value.
+---@method indexOf(value, after = null)
+---@scope string
+---@return number
+
+--- Test a key or index before accessing it. A present key can still contain `null`.
+---@method hasIndex(index)
+---@scope string
+---@return number
+
+--- List valid indices or keys. Use `for key in obj.indexes` to visit stored entries.
+---@method indexes()
+---@scope string
+---@return list
+
+--- Insert a value at an index. Strings produce a new string while list insertion changes the list.
+---@method insert(index, value)
+---@scope string
+---@return value
+
+--- Read the Unicode value of the first character. Check `len` before indexing an empty string.
+---@method code()
+---@scope string
+---@return number
+
+--- Parse the numeric value at the start of the string. For example, `"12".val` returns 12.
+---@method val()
+---@scope string
+---@return number
+
+--- Remove an entry by index or key. On a string, return text with the specified substring removed.
+---@method remove(k)
+---@scope string
+---@return value
+
+--- Collect the stored values into a list. For a string, this produces individual characters.
+---@method values()
+---@scope string
+---@return list

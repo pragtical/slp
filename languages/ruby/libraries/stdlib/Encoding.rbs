@@ -1,0 +1,48 @@
+# An Encoding instance represents a character encoding usable in Ruby. It is defined as a constant under the Encoding namespace. It has a name and, optionally, aliases:
+class Encoding
+
+  # Restore an encoding by name from its marshalled representation.
+  def self._load: (T) -> T
+
+  # Returns the locale charmap name. It returns nil if no appropriate information.
+  def self.locale_charmap: () -> String
+
+  # Returns the hash of available encoding alias and original encoding name.
+  def self.aliases: () -> Hash[String, String]
+
+  # Checks the compatibility of two objects.
+  def self.compatible?: (untyped obj1, untyped obj2) -> Encoding?
+
+  # Returns default external encoding.
+  def self.default_external: () -> Encoding
+
+  # Returns default internal encoding. Strings will be transcoded to the default internal encoding in the following places if the default internal encoding is not nil:
+  def self.default_internal: () -> Encoding?
+
+  # Search the encoding with specified *name*. *name* should be a string.
+  def self.find: (encoding enc) -> Encoding?
+
+  # Returns the list of loaded encodings.
+  def self.list: () -> Array[Encoding]
+
+  # Returns the list of available encoding names.
+  def self.name_list: () -> Array[String]
+
+  # Returns whether ASCII-compatible or not.
+  def ascii_compatible?: () -> bool
+
+  # Returns true for dummy encodings. A dummy encoding is an encoding for which character handling is not properly implemented. It is used for stateful encodings.
+  def dummy?: () -> bool
+
+  # Returns a string which represents the encoding for programmers.
+  def inspect: () -> String
+
+  # Returns the name of the encoding.
+  def name: () -> String
+
+  # Returns the list of name and aliases of the encoding.
+  def names: () -> Array[String]
+
+  # Alias for `name`. Returns the name of the encoding.
+  def to_s: () -> ::String
+end

@@ -1,0 +1,4 @@
+--- Format output through the imported C library.
+---@function printf(format, ...)
+---@requires LibC #import "LibC";
+---@return int32

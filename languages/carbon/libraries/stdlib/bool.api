@@ -1,0 +1,3 @@
+--- Boolean type with values `true` and `false`.
+---@type bool
+---@container bool

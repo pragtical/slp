@@ -1,0 +1,31 @@
+--- Logical and (binary). Synonym: \land. See also logical or \vee. Similar: variable-sized operator \bigwedge.
+---@directive wedge
+---@syntax \wedge
+
+--- Math wide hat accent
+---@directive widehat
+---@syntax \widehat
+
+--- Math wide tilde accent
+---@directive widetilde
+---@syntax \widetilde
+
+--- In the width argument you can use the following lengths that refer to the dimension of the box that LaTeX gets on typesetting text: \width, \height, \depth, \totalheight (this is the box's height plus its depth). For example, to make a box with the text stretched to double the natural size you can say this.
+---@directive width
+---@syntax \width
+
+--- Write string to the log file.
+---@directive wlog
+---@syntax \wlog{string}
+
+--- Weierstrass p (ordinary).
+---@directive wp
+---@syntax \wp
+
+--- Wreath product (binary).
+---@directive wr
+---@syntax \wr
+
+--- Write string to the log file, to the terminal, or to a file opened by \openout. For instance, \write6 writes to text stream number 6.
+---@directive write
+---@syntax \write number{string}

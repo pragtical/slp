@@ -1,0 +1,50 @@
+# Import `math` and use `math.` to access its exports.
+math = import("math")
+
+# Use `math.Pi` after importing `math`.
+Pi = 3.141592653589793
+
+# Use `math.E` after importing `math`.
+E = 2.718281828459045
+
+# Use `math.Sqrt2` after importing `math`.
+Sqrt2 = 1.4142135623730951
+
+# Use `math.SqrtPi` after importing `math`.
+SqrtPi = 1.772453850905516
+
+# Use `math.Ln2` after importing `math`.
+Ln2 = 0.6931471805599453
+
+# Use `math.Ln10` after importing `math`.
+Ln10 = 2.302585092994046
+
+# MaxInt is the largest integer that fits in a tau int, MinInt the smallest.
+MaxInt = 9223372036854775807
+
+# Abs is the absolute value, an integer staying an integer: it is the one case
+# where going through a float would lose the largest values.
+Abs = fn(x) {}
+
+# Inf returns positive infinity, or negative when sign is negative. A division
+# is how a float says it, and there is no function to ask for one.
+Inf = fn(sign) {}
+
+# NaN returns a value that is not a number, and IsNaN is how to recognise one:
+# != does not follow IEEE here, so x != x is not the test it is in C.
+NaN = fn() {}
+
+# Use `math.IsNaN(x)` after importing `math`.
+IsNaN = fn(x) {}
+
+# Use `math.IsInf(x)` after importing `math`.
+IsInf = fn(x) {}
+
+# Use `math.Min(a, b)` after importing `math`.
+Min = fn(a, b) {}
+
+# Use `math.Max(a, b)` after importing `math`.
+Max = fn(a, b) {}
+
+# Signum is -1, 0 or 1, following the sign of x.
+Signum = fn(x) {}

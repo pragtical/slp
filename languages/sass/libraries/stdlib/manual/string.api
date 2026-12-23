@@ -1,0 +1,64 @@
+--- Load `@use "sass:string";` before accessing this module.
+---@module string
+---@container string
+---@requires sass:string @use "sass:string";
+
+--- Returns $string as a quoted string.
+---@function quote($string)
+---@scope string
+---@requires sass:string @use "sass:string";
+---@return string
+
+--- Returns the first index of $substring in $string, or null if $string doesn’t contain $substring.
+---@function index($string, $substring)
+---@scope string
+---@requires sass:string @use "sass:string";
+---@return number
+
+--- Returns a copy of $string with $insert inserted at $index.
+---@function insert($string, $insert, $index)
+---@scope string
+---@requires sass:string @use "sass:string";
+---@return string
+
+--- Returns the number of characters in $string.
+---@function length($string)
+---@scope string
+---@requires sass:string @use "sass:string";
+---@return number
+
+--- Returns the slice of $string starting at index $start-at and ending at index $end-at (both inclusive).
+---@function slice($string, $start-at, $end-at: -1)
+---@scope string
+---@requires sass:string @use "sass:string";
+---@return string
+
+--- Returns a bracketed, comma-separated list of substrings of $string that are separated by $separator. The $separators aren’t included in these substrings.
+---@function split($string, $separator, $limit: null)
+---@scope string
+---@requires sass:string @use "sass:string";
+---@return list
+
+--- Returns a copy of $string with the ASCII letters converted to upper case.
+---@function to-upper-case($string)
+---@scope string
+---@requires sass:string @use "sass:string";
+---@return string
+
+--- Returns a copy of $string with the ASCII letters converted to lower case.
+---@function to-lower-case($string)
+---@scope string
+---@requires sass:string @use "sass:string";
+---@return string
+
+--- Returns a randomly-generated unquoted string that’s guaranteed to be a valid CSS identifier and to be unique within the current Sass compilation.
+---@function unique-id()
+---@scope string
+---@requires sass:string @use "sass:string";
+---@return string
+
+--- Returns $string as an unquoted string. This can produce strings that aren’t valid CSS, so use with caution.
+---@function unquote($string)
+---@scope string
+---@requires sass:string @use "sass:string";
+---@return string

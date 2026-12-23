@@ -1,0 +1,43 @@
+--- Count up or down using separate rising-edge inputs. Call the instance every scan to detect edges.
+---@class CTUD
+---@container CTUD
+
+--- Increment on a rising edge.
+---@property CU
+---@scope CTUD
+---@type BOOL
+
+--- Clear the count to zero.
+---@property R
+---@scope CTUD
+---@type BOOL
+
+--- Decrement on a rising edge.
+---@property CD
+---@scope CTUD
+---@type BOOL
+
+--- Load the preset value into the current count.
+---@property LD
+---@scope CTUD
+---@type BOOL
+
+--- Upper threshold for the counter.
+---@property PV
+---@scope CTUD
+---@type INT
+
+--- Current count after this call.
+---@property CV
+---@scope CTUD
+---@type INT
+
+--- True when the count reaches or exceeds the preset.
+---@property QU
+---@scope CTUD
+---@type BOOL
+
+--- True when the count is zero or less.
+---@property QD
+---@scope CTUD
+---@type BOOL

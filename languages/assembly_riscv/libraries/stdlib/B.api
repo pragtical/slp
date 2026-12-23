@@ -1,0 +1,59 @@
+--- Performs the bitwise logical AND operation between `xs1` and the bitwise inversion of `xs2`.
+---@instruction andn
+---@syntax andn xd, xs1, xs2
+---@provider RISC-V · B
+---@example andn a0, a1, a2
+
+--- Performs the bitwise logical OR operation between xs1 and the bitwise inversion of xs2.
+---@instruction orn
+---@syntax orn xd, xs1, xs2
+---@provider RISC-V · B
+---@example orn a0, a1, a2
+
+--- Reverses the order of the bytes in xs1.
+---@instruction rev8
+---@syntax rev8 xd, xs1
+---@provider RISC-V · B
+---@example rev8 a0, a1
+
+--- Performs a rotate left of xs1 by the amount in least-significant `log2(XLEN)` bits of xs2.
+---@instruction rol
+---@syntax rol xd, xs1, xs2
+---@provider RISC-V · B
+---@example rol a0, a1, a2
+
+--- Performs a rotate left of the least-significant word of xs1 by the amount in least-significant 5 bits of xs2. The resulting word value is sign-extended by copying bit 31 to all of the more-significant bits.
+---@instruction rolw
+---@syntax rolw xd, xs1, xs2
+---@provider RISC-V · B
+---@example rolw a0, a1, a2
+
+--- Performs a rotate right of xs1 by the amount in least-significant `log2(XLEN)` bits of xs2.
+---@instruction ror
+---@syntax ror xd, xs1, xs2
+---@provider RISC-V · B
+---@example ror a0, a1, a2
+
+--- Performs a rotate right of xs1 by the amount in the least-significant log2(XLEN) bits of shamt. For RV32, the encodings corresponding to shamt[5]=1 are reserved.
+---@instruction rori
+---@syntax rori xd, xs1, shamt
+---@provider RISC-V · B
+---@example rori a0, a1, 2
+
+--- Performs a rotate right on the least-significant word of xs1 by the amount in the least-significant log2(XLEN) bits of shamt. The resulting word value is sign-extended by copying bit 31 to all of the more-significant bits.
+---@instruction roriw
+---@syntax roriw xd, xs1, shamt
+---@provider RISC-V · B
+---@example roriw a0, a1, 2
+
+--- Performs a rotate right on the least-significant word of xs1 by the amount in least-significant 5 bits of xs2. The resultant word is sign-extended by copying bit 31 to all of the more-significant bits.
+---@instruction rorw
+---@syntax rorw xd, xs1, xs2
+---@provider RISC-V · B
+---@example rorw a0, a1, a2
+
+--- Performs the bit-wise exclusive-NOR operation on xs1 and xs2.
+---@instruction xnor
+---@syntax xnor xd, xs1, xs2
+---@provider RISC-V · B
+---@example xnor a0, a1, a2

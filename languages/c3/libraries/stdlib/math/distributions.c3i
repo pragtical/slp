@@ -1,0 +1,303 @@
+<*
+This module provides a comprehensive set of continuous and discrete
+probability distributions with support for PDF, CDF, inverse CDF,
+random sampling, mean, and variance calculations.
+*>
+module std::math::distributions;
+
+  <*
+    @require n >= 0 : "Number of trials must be non-negative."
+    @require p >= 0.0 && p <= 1.0 : "Probability must be between 0 and 1."
+  *>
+  fn BinomialDist binomial(int n, double p);
+
+  <*
+    @require k > 0.0 : "Degrees of freedom must be positive"
+  *>
+  fn ChiSquaredDist chi_squared(double k);
+
+  <*
+    @require lambda > 0.0 : "Rate parameter must be positive."
+  *>
+  fn ExponentialDist exponential(double lambda = 1.0);
+
+  <*
+    @require d1 > 0.0 && d2 > 0.0 : "Degrees of freedom must be positive."
+  *>
+  fn FDist f_distribution(double d1, double d2);
+
+  <*
+    @require sigma > 0.0 : "Standard deviation must be positive"
+  *>
+  fn NormalDist normal(double mu = 0.0, double sigma = 1.0);
+
+  <*
+    @require lambda > 0.0 : "Rate parameter must be positive."
+  *>
+  fn PoissonDist poisson(double lambda);
+
+  <*
+    @require df > 0.0 : "Degrees of freedom must be positive."
+  *>
+  fn TDist t_distribution(double df);
+
+  <*
+    @require b > a : "Upper bound must be greater than lower bound."
+  *>
+  fn UniformDist uniform(double a, double b);
+  <*
+    Evaluate the cumulative probability up to the specified value of the distribution.
+  *>
+  fn double BinomialDist.cdf(&self, int k);
+  <*
+    Return the expected value of the distribution. Returns `(double)self.n * self.p`.
+  *>
+  fn double BinomialDist.mean(&self);
+  <*
+    Return the probability mass assigned to this discrete outcome.
+  *>
+  fn double BinomialDist.pmf(&self, int k);
+  <*
+    Return the expected squared deviation from the mean. Returns `(double)self.n * self.p * (1.0 - self.p)`.
+  *>
+  fn double BinomialDist.variance(&self);
+  <*
+    Evaluate the cumulative probability up to the specified value of the distribution.
+  *>
+  fn double ChiSquaredDist.cdf(&self, double x);
+  <*
+    Return the expected value of the distribution. Returns `self.k`.
+  *>
+  fn double ChiSquaredDist.mean(&self);
+  <*
+    Return the probability density at this point. Integrate over an interval to obtain its probability.
+  *>
+  fn double ChiSquaredDist.pdf(&self, double x);
+
+  <*
+    @require p >= 0.0 && p <= 1.0 : "Probability must be between 0 and 1."
+  *>
+  fn double ChiSquaredDist.quantile(&self, double p);
+  <*
+    Draw a sample using the configured distribution parameters and supplied random source.
+  *>
+  fn double ChiSquaredDist.random(&self, Random rand);
+  <*
+    Return the expected squared deviation from the mean. Returns `2.0 * self.k`.
+  *>
+  fn double ChiSquaredDist.variance(&self);
+  <*
+    Evaluate the cumulative probability up to the specified value of the distribution.
+  *>
+  fn double ExponentialDist.cdf(&self, double x);
+
+  <*
+    @require self.lambda > 0.0 : "Rate parameter must be positive."
+  *>
+  fn double ExponentialDist.mean(&self);
+  <*
+    Return the probability density at this point. Integrate over an interval to obtain its probability.
+  *>
+  fn double ExponentialDist.pdf(&self, double x);
+
+  <*
+    @require p >= 0.0 && p <= 1.0 : "Probability must be between 0 and 1."
+    @require self.lambda > 0.0 : "Rate parameter must be positive."
+  *>
+  fn double ExponentialDist.quantile(&self, double p);
+
+  <*
+    @require self.lambda > 0.0 : "Rate parameter must be positive."
+  *>
+  fn double ExponentialDist.random(&self, Random rand);
+
+  <*
+    @require self.lambda > 0.0 : "Rate parameter must be positive."
+  *>
+  fn double ExponentialDist.variance(&self);
+  <*
+    Evaluate the cumulative probability up to the specified value of the distribution.
+  *>
+  fn double FDist.cdf(&self, double x);
+  <*
+    Return the expected value of the distribution.
+  *>
+  fn double FDist.mean(&self);
+  <*
+    Return the probability density at this point. Integrate over an interval to obtain its probability.
+  *>
+  fn double FDist.pdf(&self, double x);
+
+  <*
+    @require p >= 0.0 && p <= 1.0 : "Probability must be between 0 and 1."
+  *>
+  fn double FDist.quantile(&self, double p);
+  <*
+    Draw a sample using the configured distribution parameters and supplied random source.
+  *>
+  fn double FDist.random(&self, Random rand);
+  <*
+    Return the expected squared deviation from the mean.
+  *>
+  fn double FDist.variance(&self);
+  <*
+    Evaluate the cumulative probability up to the specified value of the distribution.
+  *>
+  fn double NormalDist.cdf(&self, double x);
+  <*
+    Return the expected value of the distribution. Returns `self.mu`.
+  *>
+  fn double NormalDist.mean(&self);
+  <*
+    Return the probability density at this point. Integrate over an interval to obtain its probability.
+  *>
+  fn double NormalDist.pdf(&self, double x);
+
+  <*
+    @require p >= 0.0 && p <= 1.0 : "Probability must be between 0 and 1."
+  *>
+  fn double NormalDist.quantile(&self, double p);
+  <*
+    Draw a sample using the configured distribution parameters and supplied random source.
+  *>
+  fn double NormalDist.random(&self, Random rand);
+  <*
+    Return the expected squared deviation from the mean. Returns `self.sigma * self.sigma`.
+  *>
+  fn double NormalDist.variance(&self);
+  <*
+    Evaluate the cumulative probability up to the specified value of the distribution.
+  *>
+  fn double PoissonDist.cdf(&self, int k);
+  <*
+    Return the expected value of the distribution. Returns `self.lambda`.
+  *>
+  fn double PoissonDist.mean(&self);
+  <*
+    Return the probability mass assigned to this discrete outcome.
+  *>
+  fn double PoissonDist.pmf(&self, int k);
+  <*
+    Return the expected squared deviation from the mean. Returns `self.lambda`.
+  *>
+  fn double PoissonDist.variance(&self);
+  <*
+    Evaluate the cumulative probability up to the specified value of the distribution.
+  *>
+  fn double TDist.cdf(&self, double x);
+  <*
+    Return the expected value of the distribution.
+  *>
+  fn double TDist.mean(&self);
+  <*
+    Return the probability density at this point. Integrate over an interval to obtain its probability.
+  *>
+  fn double TDist.pdf(&self, double x);
+
+  <*
+    @require p >= 0.0 && p <= 1.0 : "Probability must be between 0 and 1."
+  *>
+  fn double TDist.quantile(&self, double p);
+  <*
+    Draw a sample using the configured distribution parameters and supplied random source.
+  *>
+  fn double TDist.random(&self, Random rand);
+  <*
+    Return the expected squared deviation from the mean.
+  *>
+  fn double TDist.variance(&self);
+  <*
+    Evaluate the cumulative probability up to the specified value of the distribution.
+  *>
+  fn double UniformDist.cdf(&self, double x);
+  <*
+    Return the expected value of the distribution. Returns `(self.a + self.b) / 2.0`.
+  *>
+  fn double UniformDist.mean(&self);
+  <*
+    Return the probability density at this point. Integrate over an interval to obtain its probability.
+  *>
+  fn double UniformDist.pdf(&self, double x);
+
+  <*
+    @require p >= 0.0 && p <= 1.0 : "Probability must be between 0 and 1."
+  *>
+  fn double UniformDist.quantile(&self, double p);
+  <*
+    Draw a sample using the configured distribution parameters and supplied random source.
+  *>
+  fn double UniformDist.random(&self, Random rand);
+  <*
+    Return the expected squared deviation from the mean.
+  *>
+  fn double UniformDist.variance(&self);
+
+  <*
+    @require p >= 0.0 && p <= 1.0 : "Probability must be between 0 and 1."
+  *>
+  fn int BinomialDist.quantile(&self, double p);
+  <*
+    Draw a sample using the configured distribution parameters and supplied random source.
+  *>
+  fn int BinomialDist.random(&self, Random rand);
+
+  <*
+    @require p >= 0.0 && p <= 1.0 : "Probability must be between 0 and 1."
+  *>
+  fn int PoissonDist.quantile(&self, double p);
+  <*
+    Draw a sample using the configured distribution parameters and supplied random source.
+  *>
+  fn int PoissonDist.random(&self, Random rand);
+  <*
+    Represents continuous distribution in `math/distributions`. Refer to the type as `ContinuousDistribution` in declarations that use this module.
+  *>
+  interface ContinuousDistribution;
+  <*
+    Represents discrete distribution in `math/distributions`. Refer to the type as `DiscreteDistribution` in declarations that use this module.
+  *>
+  interface DiscreteDistribution;
+  <*
+    Represents distribution in `math/distributions`. Refer to the type as `Distribution` in declarations that use this module.
+  *>
+  interface Distribution;
+
+  <*
+    Binomial distribution
+  *>
+  struct BinomialDist;
+
+  <*
+    Chi-squared distribution
+  *>
+  struct ChiSquaredDist;
+
+  <*
+    Exponential distribution
+  *>
+  struct ExponentialDist;
+
+  <*
+    F-distribution
+  *>
+  struct FDist;
+
+  <*
+    Normal (Gaussian) distribution
+  *>
+  struct NormalDist;
+
+  <*
+    Poisson distribution
+  *>
+  struct PoissonDist;
+
+  <*
+    Student's t-distribution
+  *>
+  struct TDist;
+
+  <*
+    Uniform distribution over [a, b]
+  *>
+  struct UniformDist;

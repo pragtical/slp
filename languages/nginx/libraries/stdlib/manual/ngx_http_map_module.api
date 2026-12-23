@@ -1,0 +1,19 @@
+--- Creates a new variable whose value depends on values of one or more of the source variables specified in the first parameter.
+--- Valid contexts: `http`.
+---@directive map
+---@syntax map string $variable { ... }
+
+--- Sets the bucket size for the map variables hash tables. Default value depends on the processor’s cache line size. The details of setting up hash tables are provided in a separate document.
+--- Valid contexts: `http`.
+---@directive map_hash_bucket_size
+---@syntax map_hash_bucket_size size;
+
+--- Sets the maximum size of the map variables hash tables. The details of setting up hash tables are provided in a separate document.
+--- Valid contexts: `http`.
+---@directive map_hash_max_size
+---@syntax map_hash_max_size size;
+
+--- Creates a new variable whose value depends on values of one or more of the source variables specified in the first parameter.
+--- Valid contexts: `http`.
+---@directive ngx_http_map_module
+---@syntax map string $variable { ... }

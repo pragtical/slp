@@ -1,0 +1,14 @@
+--- The output element represents the result of a calculation performed by the application, or the result of a user action.
+---@element output
+
+--- A space-separated list of other elements’ `id`s, indicating that those elements contributed input values to (or otherwise affected) the calculation.
+---@attribute for
+---@scope output
+
+--- The form element that this element is associated with (its "form owner"). The value of the attribute must be an `id` of a form element in the same document. If this attribute is not specified, the output element must be a descendant of a form element. This attribute enables you to place output elements anywhere within a document, not just as descendants of their form elements.
+---@attribute form
+---@scope output
+
+--- The name of the element, exposed in the `HTMLFormElement` API.
+---@attribute name
+---@scope output

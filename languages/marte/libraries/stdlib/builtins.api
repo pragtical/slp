@@ -1,0 +1,30 @@
+--- Class registered for this configuration object.
+---@property Class
+
+--- Container of processing functions.
+---@property Functions
+
+--- Signals read by a function.
+---@property InputSignals
+
+--- Signals produced by a function.
+---@property OutputSignals
+
+--- Data source associated with a signal.
+---@property DataSource
+
+--- Element count of the signal.
+---@property NumberOfElements
+
+--- Signal element type.
+---@property Type
+---@value uint8
+---@value uint16
+---@value uint32
+---@value uint64
+---@value int8
+---@value int16
+---@value int32
+---@value int64
+---@value float32
+---@value float64

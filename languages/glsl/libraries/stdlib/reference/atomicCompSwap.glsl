@@ -1,0 +1,7 @@
+/// atomicCompSwap performs an atomic comparison of compare with the contents of mem. If the content of mem is equal to compare, then the content of data is written into mem, otherwise the content of mem is unmodifed. The function returns the original content of mem regardless of the outcome of the comparison. The contents of the memory being updated by the atomic operation are guaranteed not to be modified by any other assignment or atomic memory function in any shader invocation between the time the original value is read and the time the new value is written.
+/// [GLSL reference](https://registry.khronos.org/OpenGL-Refpages/gl4/html/atomicCompSwap.xhtml)
+int atomicCompSwap(inout int mem, int compare, int data);
+
+/// atomicCompSwap performs an atomic comparison of compare with the contents of mem. If the content of mem is equal to compare, then the content of data is written into mem, otherwise the content of mem is unmodifed. The function returns the original content of mem regardless of the outcome of the comparison. The contents of the memory being updated by the atomic operation are guaranteed not to be modified by any other assignment or atomic memory function in any shader invocation between the time the original value is read and the time the new value is written.
+/// [GLSL reference](https://registry.khronos.org/OpenGL-Refpages/gl4/html/atomicCompSwap.xhtml)
+uint atomicCompSwap(inout uint mem, uint compare, uint data);

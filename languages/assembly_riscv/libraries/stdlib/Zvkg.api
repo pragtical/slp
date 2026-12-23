@@ -1,0 +1,11 @@
+--- Performs a single iteration of the GHASH algorithm.
+---@instruction vghsh.vv
+---@syntax vghsh.vv vd, vs2, vs1
+---@provider RISC-V · Zvkg
+---@example vghsh.vv v8, v24, v16
+
+--- Multiplies the 128-bit element groups in vd (multiplier) and vs2 (multiplicand) over GF(2^128^) and writes the product to vd.
+---@instruction vgmul.vv
+---@syntax vgmul.vv vd, vs2
+---@provider RISC-V · Zvkg
+---@example vgmul.vv v8, v24

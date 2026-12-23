@@ -1,0 +1,28 @@
+Adapted from the LaTeX2e unofficial reference manual (June 2026).
+https://ctan.org/pkg/latex2e-help-texinfo
+
+Copyright 2007, 2008, 2009, 2010, 2011, 2012, 2013,
+2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024,
+2025, 2026 Karl Berry.@*
+Copyright 1988, 1994, 2007 Stephen Gilmore.@*
+Copyright 1994, 1995, 1996 Torsten Martinsen.
+
+@comment start of License
+Permission is granted to make and distribute verbatim copies of
+this manual provided the copyright notice and this permission notice
+are preserved on all copies.
+
+@ignore
+Permission is granted to process this file through TeX and print the
+results, provided the printed document carries copying permission
+notice identical to this one except for the removal of this paragraph
+(this paragraph not being relevant to the printed manual).
+@end ignore
+
+Permission is granted to copy and distribute modified versions of this
+manual under the conditions for verbatim copying, provided that the entire
+resulting derived work is distributed under the terms of a permission
+notice identical to this one.
+
+Permission is granted to copy and distribute translations of this manual
+into another language, under the above conditions for modified versions.

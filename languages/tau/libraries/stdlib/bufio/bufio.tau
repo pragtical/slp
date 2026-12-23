@@ -1,0 +1,17 @@
+# Import `bufio` and use `bufio.` to access its exports.
+bufio = import("bufio")
+
+# NewReader wraps r so that it can be read a line or a byte at a time.
+NewReader = fn(r, size) {}
+
+# NewScanner returns something to walk the lines of r with:
+#
+# s = bufio.NewScanner(f)
+# for s.Scan() {
+# println(s.Text())
+# }
+NewScanner = fn(r) {}
+
+# NewWriter wraps w so that small writes are put together into big ones.
+# Nothing reaches w until the buffer is full or Flush is called.
+NewWriter = fn(w, size) {}

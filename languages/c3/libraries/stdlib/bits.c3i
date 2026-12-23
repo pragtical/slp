@@ -1,0 +1,644 @@
+<*
+  Use `import std::bits;` for bits support. The module provides `bswap` and `reverse`.
+*>
+module std::bits;
+
+  <*
+    @require types::is_intlike($Typeof(i)) : `The input must be an integer or integer vector`
+  *>
+  macro bswap(i);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro char char.fshl(hi, char lo, char shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro char char.fshr(hi, char lo, char shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro char char.rotl(self, char shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro char char.rotr(self, char shift);
+
+  <*
+    Call `hi.fshl(lo, shift)` on a `char[<*>]` receiver. Computes `$$fshl(hi, lo, shift)`.
+  *>
+  macro char[<*>] char[<*>].fshl(hi, char[<*>] lo, char[<*>] shift);
+
+  <*
+    Call `hi.fshr(lo, shift)` on a `char[<*>]` receiver. Computes `$$fshr(hi, lo, shift)`.
+  *>
+  macro char[<*>] char[<*>].fshr(hi, char[<*>] lo, char[<*>] shift);
+
+  <*
+    Call `self.rotl(shift)` on a `char[<*>]` receiver. Computes `$$fshl(self, self, shift)`.
+  *>
+  macro char[<*>] char[<*>].rotl(self, char[<*>] shift);
+
+  <*
+    Call `self.rotr(shift)` on a `char[<*>]` receiver. Computes `$$fshr(self, self, shift)`.
+  *>
+  macro char[<*>] char[<*>].rotr(self, char[<*>] shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro ichar ichar.fshl(hi, ichar lo, ichar shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro ichar ichar.fshr(hi, ichar lo, ichar shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro ichar ichar.rotl(self, ichar shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro ichar ichar.rotr(self, ichar shift);
+
+  <*
+    Call `hi.fshl(lo, shift)` on a `ichar[<*>]` receiver. Computes `$$fshl(hi, lo, shift)`.
+  *>
+  macro ichar[<*>] ichar[<*>].fshl(hi, ichar[<*>] lo, ichar[<*>] shift);
+
+  <*
+    Call `hi.fshr(lo, shift)` on a `ichar[<*>]` receiver. Computes `$$fshr(hi, lo, shift)`.
+  *>
+  macro ichar[<*>] ichar[<*>].fshr(hi, ichar[<*>] lo, ichar[<*>] shift);
+
+  <*
+    Call `self.rotl(shift)` on a `ichar[<*>]` receiver. Computes `$$fshl(self, self, shift)`.
+  *>
+  macro ichar[<*>] ichar[<*>].rotl(self, ichar[<*>] shift);
+
+  <*
+    Call `self.rotr(shift)` on a `ichar[<*>]` receiver. Computes `$$fshr(self, self, shift)`.
+  *>
+  macro ichar[<*>] ichar[<*>].rotr(self, ichar[<*>] shift);
+  <*
+    Count consecutive zero bits starting at the most significant end.
+  *>
+  macro int char.clz(self);
+  <*
+    Count consecutive zero bits starting at the least significant end.
+  *>
+  macro int char.ctz(self);
+  <*
+    Count the one bits in the binary representation.
+  *>
+  macro int char.popcount(self);
+
+  <*
+    Call `self.clz()` on a `char[<*>]` receiver. Computes `(int)$$clz(self)`.
+  *>
+  macro int char[<*>].clz(self);
+
+  <*
+    Call `self.ctz()` on a `char[<*>]` receiver. Computes `(int)$$ctz(self)`.
+  *>
+  macro int char[<*>].ctz(self);
+
+  <*
+    Call `self.popcount()` on a `char[<*>]` receiver. Computes `(int)$$popcount(self)`.
+  *>
+  macro int char[<*>].popcount(self);
+  <*
+    Count consecutive zero bits starting at the most significant end.
+  *>
+  macro int ichar.clz(self);
+  <*
+    Count consecutive zero bits starting at the least significant end.
+  *>
+  macro int ichar.ctz(self);
+  <*
+    Count the one bits in the binary representation.
+  *>
+  macro int ichar.popcount(self);
+
+  <*
+    Call `self.clz()` on a `ichar[<*>]` receiver. Computes `(int)$$clz(self)`.
+  *>
+  macro int ichar[<*>].clz(self);
+
+  <*
+    Call `self.ctz()` on a `ichar[<*>]` receiver. Computes `(int)$$ctz(self)`.
+  *>
+  macro int ichar[<*>].ctz(self);
+
+  <*
+    Call `self.popcount()` on a `ichar[<*>]` receiver. Computes `(int)$$popcount(self)`.
+  *>
+  macro int ichar[<*>].popcount(self);
+  <*
+    Count consecutive zero bits starting at the most significant end.
+  *>
+  macro int int.clz(self);
+  <*
+    Count consecutive zero bits starting at the least significant end.
+  *>
+  macro int int.ctz(self);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro int int.fshl(hi, int lo, int shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro int int.fshr(hi, int lo, int shift);
+  <*
+    Count the one bits in the binary representation.
+  *>
+  macro int int.popcount(self);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro int int.rotl(self, int shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro int int.rotr(self, int shift);
+  <*
+    Count consecutive zero bits starting at the most significant end.
+  *>
+  macro int int128.clz(self);
+  <*
+    Count consecutive zero bits starting at the least significant end.
+  *>
+  macro int int128.ctz(self);
+  <*
+    Count the one bits in the binary representation.
+  *>
+  macro int int128.popcount(self);
+
+  <*
+    Call `self.clz()` on a `int128[<*>]` receiver. Computes `(int)$$clz(self)`.
+  *>
+  macro int int128[<*>].clz(self);
+
+  <*
+    Call `self.ctz()` on a `int128[<*>]` receiver. Computes `(int)$$ctz(self)`.
+  *>
+  macro int int128[<*>].ctz(self);
+
+  <*
+    Call `self.popcount()` on a `int128[<*>]` receiver. Computes `(int)$$popcount(self)`.
+  *>
+  macro int int128[<*>].popcount(self);
+
+  <*
+    Call `self.clz()` on a `int[<*>]` receiver. Computes `(int)$$clz(self)`.
+  *>
+  macro int int[<*>].clz(self);
+
+  <*
+    Call `self.ctz()` on a `int[<*>]` receiver. Computes `(int)$$ctz(self)`.
+  *>
+  macro int int[<*>].ctz(self);
+
+  <*
+    Call `self.popcount()` on a `int[<*>]` receiver. Computes `(int)$$popcount(self)`.
+  *>
+  macro int int[<*>].popcount(self);
+  <*
+    Count consecutive zero bits starting at the most significant end.
+  *>
+  macro int long.clz(self);
+  <*
+    Count consecutive zero bits starting at the least significant end.
+  *>
+  macro int long.ctz(self);
+  <*
+    Count the one bits in the binary representation.
+  *>
+  macro int long.popcount(self);
+
+  <*
+    Call `self.clz()` on a `long[<*>]` receiver. Computes `(int)$$clz(self)`.
+  *>
+  macro int long[<*>].clz(self);
+
+  <*
+    Call `self.ctz()` on a `long[<*>]` receiver. Computes `(int)$$ctz(self)`.
+  *>
+  macro int long[<*>].ctz(self);
+
+  <*
+    Call `self.popcount()` on a `long[<*>]` receiver. Computes `(int)$$popcount(self)`.
+  *>
+  macro int long[<*>].popcount(self);
+  <*
+    Count consecutive zero bits starting at the most significant end.
+  *>
+  macro int short.clz(self);
+  <*
+    Count consecutive zero bits starting at the least significant end.
+  *>
+  macro int short.ctz(self);
+  <*
+    Count the one bits in the binary representation.
+  *>
+  macro int short.popcount(self);
+
+  <*
+    Call `self.clz()` on a `short[<*>]` receiver. Computes `(int)$$clz(self)`.
+  *>
+  macro int short[<*>].clz(self);
+
+  <*
+    Call `self.ctz()` on a `short[<*>]` receiver. Computes `(int)$$ctz(self)`.
+  *>
+  macro int short[<*>].ctz(self);
+
+  <*
+    Call `self.popcount()` on a `short[<*>]` receiver. Computes `(int)$$popcount(self)`.
+  *>
+  macro int short[<*>].popcount(self);
+  <*
+    Count consecutive zero bits starting at the most significant end.
+  *>
+  macro int uint.clz(self);
+  <*
+    Count consecutive zero bits starting at the least significant end.
+  *>
+  macro int uint.ctz(self);
+  <*
+    Count the one bits in the binary representation.
+  *>
+  macro int uint.popcount(self);
+  <*
+    Count consecutive zero bits starting at the most significant end.
+  *>
+  macro int uint128.clz(self);
+  <*
+    Count consecutive zero bits starting at the least significant end.
+  *>
+  macro int uint128.ctz(self);
+  <*
+    Count the one bits in the binary representation.
+  *>
+  macro int uint128.popcount(self);
+
+  <*
+    Call `self.clz()` on a `uint128[<*>]` receiver. Computes `(int)$$clz(self)`.
+  *>
+  macro int uint128[<*>].clz(self);
+
+  <*
+    Call `self.ctz()` on a `uint128[<*>]` receiver. Computes `(int)$$ctz(self)`.
+  *>
+  macro int uint128[<*>].ctz(self);
+
+  <*
+    Call `self.popcount()` on a `uint128[<*>]` receiver. Computes `(int)$$popcount(self)`.
+  *>
+  macro int uint128[<*>].popcount(self);
+
+  <*
+    Call `self.clz()` on a `uint[<*>]` receiver. Computes `(int)$$clz(self)`.
+  *>
+  macro int uint[<*>].clz(self);
+
+  <*
+    Call `self.ctz()` on a `uint[<*>]` receiver. Computes `(int)$$ctz(self)`.
+  *>
+  macro int uint[<*>].ctz(self);
+
+  <*
+    Call `self.popcount()` on a `uint[<*>]` receiver. Computes `(int)$$popcount(self)`.
+  *>
+  macro int uint[<*>].popcount(self);
+  <*
+    Count consecutive zero bits starting at the most significant end.
+  *>
+  macro int ulong.clz(self);
+  <*
+    Count consecutive zero bits starting at the least significant end.
+  *>
+  macro int ulong.ctz(self);
+  <*
+    Count the one bits in the binary representation.
+  *>
+  macro int ulong.popcount(self);
+
+  <*
+    Call `self.clz()` on a `ulong[<*>]` receiver. Computes `(int)$$clz(self)`.
+  *>
+  macro int ulong[<*>].clz(self);
+
+  <*
+    Call `self.ctz()` on a `ulong[<*>]` receiver. Computes `(int)$$ctz(self)`.
+  *>
+  macro int ulong[<*>].ctz(self);
+
+  <*
+    Call `self.popcount()` on a `ulong[<*>]` receiver. Computes `(int)$$popcount(self)`.
+  *>
+  macro int ulong[<*>].popcount(self);
+
+  <*
+    Call `self.clz()` on a `ushort[<*>]` receiver. Computes `(int)$$clz(self)`.
+  *>
+  macro int ushort[<*>].clz(self);
+
+  <*
+    Call `self.ctz()` on a `ushort[<*>]` receiver. Computes `(int)$$ctz(self)`.
+  *>
+  macro int ushort[<*>].ctz(self);
+
+  <*
+    Call `self.popcount()` on a `ushort[<*>]` receiver. Computes `(int)$$popcount(self)`.
+  *>
+  macro int ushort[<*>].popcount(self);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro int128 int128.fshl(hi, int128 lo, int128 shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro int128 int128.fshr(hi, int128 lo, int128 shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro int128 int128.rotl(self, int128 shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro int128 int128.rotr(self, int128 shift);
+
+  <*
+    Call `hi.fshl(lo, shift)` on a `int128[<*>]` receiver. Computes `$$fshl(hi, lo, shift)`.
+  *>
+  macro int128[<*>] int128[<*>].fshl(hi, int128[<*>] lo, int128[<*>] shift);
+
+  <*
+    Call `hi.fshr(lo, shift)` on a `int128[<*>]` receiver. Computes `$$fshr(hi, lo, shift)`.
+  *>
+  macro int128[<*>] int128[<*>].fshr(hi, int128[<*>] lo, int128[<*>] shift);
+
+  <*
+    Call `self.rotl(shift)` on a `int128[<*>]` receiver. Computes `$$fshl(self, self, shift)`.
+  *>
+  macro int128[<*>] int128[<*>].rotl(self, int128[<*>] shift);
+
+  <*
+    Call `self.rotr(shift)` on a `int128[<*>]` receiver. Computes `$$fshr(self, self, shift)`.
+  *>
+  macro int128[<*>] int128[<*>].rotr(self, int128[<*>] shift);
+
+  <*
+    Call `hi.fshl(lo, shift)` on a `int[<*>]` receiver. Computes `$$fshl(hi, lo, shift)`.
+  *>
+  macro int[<*>] int[<*>].fshl(hi, int[<*>] lo, int[<*>] shift);
+
+  <*
+    Call `hi.fshr(lo, shift)` on a `int[<*>]` receiver. Computes `$$fshr(hi, lo, shift)`.
+  *>
+  macro int[<*>] int[<*>].fshr(hi, int[<*>] lo, int[<*>] shift);
+
+  <*
+    Call `self.rotl(shift)` on a `int[<*>]` receiver. Computes `$$fshl(self, self, shift)`.
+  *>
+  macro int[<*>] int[<*>].rotl(self, int[<*>] shift);
+
+  <*
+    Call `self.rotr(shift)` on a `int[<*>]` receiver. Computes `$$fshr(self, self, shift)`.
+  *>
+  macro int[<*>] int[<*>].rotr(self, int[<*>] shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro long long.fshl(hi, long lo, long shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro long long.fshr(hi, long lo, long shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro long long.rotl(self, long shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro long long.rotr(self, long shift);
+
+  <*
+    Call `hi.fshl(lo, shift)` on a `long[<*>]` receiver. Computes `$$fshl(hi, lo, shift)`.
+  *>
+  macro long[<*>] long[<*>].fshl(hi, long[<*>] lo, long[<*>] shift);
+
+  <*
+    Call `hi.fshr(lo, shift)` on a `long[<*>]` receiver. Computes `$$fshr(hi, lo, shift)`.
+  *>
+  macro long[<*>] long[<*>].fshr(hi, long[<*>] lo, long[<*>] shift);
+
+  <*
+    Call `self.rotl(shift)` on a `long[<*>]` receiver. Computes `$$fshl(self, self, shift)`.
+  *>
+  macro long[<*>] long[<*>].rotl(self, long[<*>] shift);
+
+  <*
+    Call `self.rotr(shift)` on a `long[<*>]` receiver. Computes `$$fshr(self, self, shift)`.
+  *>
+  macro long[<*>] long[<*>].rotr(self, long[<*>] shift);
+
+  <*
+    @require types::is_intlike($Typeof(i)) : `The input must be an integer or integer vector`
+  *>
+  macro reverse(i);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro short short.fshl(hi, short lo, short shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro short short.fshr(hi, short lo, short shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro short short.rotl(self, short shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro short short.rotr(self, short shift);
+
+  <*
+    Call `hi.fshl(lo, shift)` on a `short[<*>]` receiver. Computes `$$fshl(hi, lo, shift)`.
+  *>
+  macro short[<*>] short[<*>].fshl(hi, short[<*>] lo, short[<*>] shift);
+
+  <*
+    Call `hi.fshr(lo, shift)` on a `short[<*>]` receiver. Computes `$$fshr(hi, lo, shift)`.
+  *>
+  macro short[<*>] short[<*>].fshr(hi, short[<*>] lo, short[<*>] shift);
+
+  <*
+    Call `self.rotl(shift)` on a `short[<*>]` receiver. Computes `$$fshl(self, self, shift)`.
+  *>
+  macro short[<*>] short[<*>].rotl(self, short[<*>] shift);
+
+  <*
+    Call `self.rotr(shift)` on a `short[<*>]` receiver. Computes `$$fshr(self, self, shift)`.
+  *>
+  macro short[<*>] short[<*>].rotr(self, short[<*>] shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro uint uint.fshl(hi, uint lo, uint shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro uint uint.fshr(hi, uint lo, uint shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro uint uint.rotl(self, uint shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro uint uint.rotr(self, uint shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro uint128 uint128.fshl(hi, uint128 lo, uint128 shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro uint128 uint128.fshr(hi, uint128 lo, uint128 shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro uint128 uint128.rotl(self, uint128 shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro uint128 uint128.rotr(self, uint128 shift);
+
+  <*
+    Call `hi.fshl(lo, shift)` on a `uint128[<*>]` receiver. Computes `$$fshl(hi, lo, shift)`.
+  *>
+  macro uint128[<*>] uint128[<*>].fshl(hi, uint128[<*>] lo, uint128[<*>] shift);
+
+  <*
+    Call `hi.fshr(lo, shift)` on a `uint128[<*>]` receiver. Computes `$$fshr(hi, lo, shift)`.
+  *>
+  macro uint128[<*>] uint128[<*>].fshr(hi, uint128[<*>] lo, uint128[<*>] shift);
+
+  <*
+    Call `self.rotl(shift)` on a `uint128[<*>]` receiver. Computes `$$fshl(self, self, shift)`.
+  *>
+  macro uint128[<*>] uint128[<*>].rotl(self, uint128[<*>] shift);
+
+  <*
+    Call `self.rotr(shift)` on a `uint128[<*>]` receiver. Computes `$$fshr(self, self, shift)`.
+  *>
+  macro uint128[<*>] uint128[<*>].rotr(self, uint128[<*>] shift);
+
+  <*
+    Call `hi.fshl(lo, shift)` on a `uint[<*>]` receiver. Computes `$$fshl(hi, lo, shift)`.
+  *>
+  macro uint[<*>] uint[<*>].fshl(hi, uint[<*>] lo, uint[<*>] shift);
+
+  <*
+    Call `hi.fshr(lo, shift)` on a `uint[<*>]` receiver. Computes `$$fshr(hi, lo, shift)`.
+  *>
+  macro uint[<*>] uint[<*>].fshr(hi, uint[<*>] lo, uint[<*>] shift);
+
+  <*
+    Call `self.rotl(shift)` on a `uint[<*>]` receiver. Computes `$$fshl(self, self, shift)`.
+  *>
+  macro uint[<*>] uint[<*>].rotl(self, uint[<*>] shift);
+
+  <*
+    Call `self.rotr(shift)` on a `uint[<*>]` receiver. Computes `$$fshr(self, self, shift)`.
+  *>
+  macro uint[<*>] uint[<*>].rotr(self, uint[<*>] shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro ulong ulong.fshl(hi, ulong lo, ulong shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro ulong ulong.fshr(hi, ulong lo, ulong shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro ulong ulong.rotl(self, ulong shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro ulong ulong.rotr(self, ulong shift);
+
+  <*
+    Call `hi.fshl(lo, shift)` on a `ulong[<*>]` receiver. Computes `$$fshl(hi, lo, shift)`.
+  *>
+  macro ulong[<*>] ulong[<*>].fshl(hi, ulong[<*>] lo, ulong[<*>] shift);
+
+  <*
+    Call `hi.fshr(lo, shift)` on a `ulong[<*>]` receiver. Computes `$$fshr(hi, lo, shift)`.
+  *>
+  macro ulong[<*>] ulong[<*>].fshr(hi, ulong[<*>] lo, ulong[<*>] shift);
+
+  <*
+    Call `self.rotl(shift)` on a `ulong[<*>]` receiver. Computes `$$fshl(self, self, shift)`.
+  *>
+  macro ulong[<*>] ulong[<*>].rotl(self, ulong[<*>] shift);
+
+  <*
+    Call `self.rotr(shift)` on a `ulong[<*>]` receiver. Computes `$$fshr(self, self, shift)`.
+  *>
+  macro ulong[<*>] ulong[<*>].rotr(self, ulong[<*>] shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro ushort ushort.fshl(hi, ushort lo, ushort shift);
+  <*
+    Funnel shift two concatenated bit patterns, selecting a word from the shifted result.
+  *>
+  macro ushort ushort.fshr(hi, ushort lo, ushort shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro ushort ushort.rotl(self, ushort shift);
+  <*
+    Rotate the bit pattern in the indicated direction. Bits shifted out of one end reappear at the other.
+  *>
+  macro ushort ushort.rotr(self, ushort shift);
+  <*
+    Count consecutive zero bits starting at the most significant end.
+  *>
+  macro ushort.clz(self);
+  <*
+    Count consecutive zero bits starting at the least significant end.
+  *>
+  macro ushort.ctz(self);
+  <*
+    Count the one bits in the binary representation.
+  *>
+  macro ushort.popcount(self);
+
+  <*
+    Call `hi.fshl(lo, shift)` on a `ushort[<*>]` receiver. Computes `$$fshl(hi, lo, shift)`.
+  *>
+  macro ushort[<*>] ushort[<*>].fshl(hi, ushort[<*>] lo, ushort[<*>] shift);
+
+  <*
+    Call `hi.fshr(lo, shift)` on a `ushort[<*>]` receiver. Computes `$$fshr(hi, lo, shift)`.
+  *>
+  macro ushort[<*>] ushort[<*>].fshr(hi, ushort[<*>] lo, ushort[<*>] shift);
+
+  <*
+    Call `self.rotl(shift)` on a `ushort[<*>]` receiver. Computes `$$fshl(self, self, shift)`.
+  *>
+  macro ushort[<*>] ushort[<*>].rotl(self, ushort[<*>] shift);
+
+  <*
+    Call `self.rotr(shift)` on a `ushort[<*>]` receiver. Computes `$$fshr(self, self, shift)`.
+  *>
+  macro ushort[<*>] ushort[<*>].rotr(self, ushort[<*>] shift);

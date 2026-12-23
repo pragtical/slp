@@ -1,0 +1,83 @@
+--- Apply the SHA-256 sig0 transformation.
+---@instruction sha256sig0
+---@syntax sha256sig0 xd, xs1
+---@provider RISC-V · Zknh
+---@example sha256sig0 a0, a1
+
+--- Apply the SHA-256 sig1 transformation.
+---@instruction sha256sig1
+---@syntax sha256sig1 xd, xs1
+---@provider RISC-V · Zknh
+---@example sha256sig1 a0, a1
+
+--- Apply the SHA-256 sum0 transformation.
+---@instruction sha256sum0
+---@syntax sha256sum0 xd, xs1
+---@provider RISC-V · Zknh
+---@example sha256sum0 a0, a1
+
+--- Apply the SHA-256 sum1 transformation.
+---@instruction sha256sum1
+---@syntax sha256sum1 xd, xs1
+---@provider RISC-V · Zknh
+---@example sha256sum1 a0, a1
+
+--- Apply the SHA-512 sig0 transformation.
+---@instruction sha512sig0
+---@syntax sha512sig0 xd, xs1
+---@provider RISC-V · Zknh · RV64
+---@example sha512sig0 a0, a1
+
+--- Apply the SHA-512 sig0h transformation.
+---@instruction sha512sig0h
+---@syntax sha512sig0h xd, xs1, xs2
+---@provider RISC-V · Zknh · RV32
+---@example sha512sig0h a0, a1, a2
+
+--- Apply the SHA-512 sig0l transformation.
+---@instruction sha512sig0l
+---@syntax sha512sig0l xd, xs1, xs2
+---@provider RISC-V · Zknh · RV32
+---@example sha512sig0l a0, a1, a2
+
+--- Apply the SHA-512 sig1 transformation.
+---@instruction sha512sig1
+---@syntax sha512sig1 xd, xs1
+---@provider RISC-V · Zknh · RV64
+---@example sha512sig1 a0, a1
+
+--- Apply the SHA-512 sig1h transformation.
+---@instruction sha512sig1h
+---@syntax sha512sig1h xd, xs1, xs2
+---@provider RISC-V · Zknh · RV32
+---@example sha512sig1h a0, a1, a2
+
+--- Apply the SHA-512 sig1l transformation.
+---@instruction sha512sig1l
+---@syntax sha512sig1l xd, xs1, xs2
+---@provider RISC-V · Zknh · RV32
+---@example sha512sig1l a0, a1, a2
+
+--- Apply the SHA-512 sum0 transformation.
+---@instruction sha512sum0
+---@syntax sha512sum0 xd, xs1
+---@provider RISC-V · Zknh · RV64
+---@example sha512sum0 a0, a1
+
+--- Apply the SHA-512 sum0r transformation.
+---@instruction sha512sum0r
+---@syntax sha512sum0r xd, xs1, xs2
+---@provider RISC-V · Zknh · RV32
+---@example sha512sum0r a0, a1, a2
+
+--- Apply the SHA-512 sum1 transformation.
+---@instruction sha512sum1
+---@syntax sha512sum1 xd, xs1
+---@provider RISC-V · Zknh · RV64
+---@example sha512sum1 a0, a1
+
+--- Apply the SHA-512 sum1r transformation.
+---@instruction sha512sum1r
+---@syntax sha512sum1r xd, xs1, xs2
+---@provider RISC-V · Zknh · RV32
+---@example sha512sum1r a0, a1, a2

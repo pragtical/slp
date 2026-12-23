@@ -1,0 +1,32 @@
+--- Select a LaTeX document class.
+---@directive documentclass
+
+--- Load a package in the preamble.
+---@directive usepackage
+
+--- Open an environment.
+---@directive begin
+
+--- Close an environment.
+---@directive end
+
+--- Begin a numbered section.
+---@directive section
+
+--- Begin a subsection.
+---@directive subsection
+
+--- Define a cross-reference label.
+---@directive label
+
+--- Insert the number associated with a label.
+---@directive ref
+
+--- Cite a bibliography entry.
+---@directive cite
+
+--- Read another TeX source file.
+---@directive input
+
+--- Place an image with the graphicx package.
+---@directive includegraphics

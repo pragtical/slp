@@ -1,0 +1,19 @@
+--- The maximum size (in bytes) of a document to be placed in the cache
+--- Module `mod_cache_disk`.
+---@directive CacheMaxFileSize
+---@syntax CacheMaxFileSize bytes
+
+--- The minimum size (in bytes) of a document to be placed in the cache
+--- Module `mod_cache_disk`.
+---@directive CacheMinFileSize
+---@syntax CacheMinFileSize bytes
+
+--- The minimum size (in bytes) of the document to read and be cached before sending the data downstream
+--- Module `mod_cache_disk`.
+---@directive CacheReadSize
+---@syntax CacheReadSize bytes
+
+--- The minimum time (in milliseconds) that should elapse while reading before data is sent downstream
+--- Module `mod_cache_disk`.
+---@directive CacheReadTime
+---@syntax CacheReadTime milliseconds

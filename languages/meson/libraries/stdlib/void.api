@@ -1,0 +1,3 @@
+--- Indicates that the function does not return anything. Similar to `void` in C and C++
+---@class void
+---@container void

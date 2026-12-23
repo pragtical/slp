@@ -1,0 +1,304 @@
+--- Insert Ł in text mode. Terminate the control word with `{}` before another letter.
+---@directive L
+---@syntax \L
+
+--- Select the LARGE font size within the current group. The document class determines its point size.
+---@directive LARGE
+---@syntax {\LARGE Text}
+
+--- The LaTeX logo.
+---@directive LaTeX
+---@syntax \LaTeX
+
+--- The LaTeX2e logo.
+---@directive LaTeXe
+---@syntax \LaTeXe
+
+--- uppercase Greek letter (ordinary).
+---@directive Lambda
+---@syntax \Lambda
+
+--- Select the Large font size within the current group. The document class determines its point size.
+---@directive Large
+---@syntax {\Large Text}
+
+--- Get the name of the most recently declared encoding. The \DeclareFontEncoding command stores the name so that it can be retrieved with this command (\DeclareFontEncoding).
+---@directive LastDeclaredEncoding
+---@syntax \LastDeclaredEncoding
+
+--- Is implied by, double-line left arrow (relation). Similar: single-line left arrow \leftarrow.
+---@directive Leftarrow
+---@syntax \Leftarrow
+
+--- Bi-implication; double-line double-headed arrow (relation). Similar: single-line double headed arrow \leftrightarrow.
+---@directive Leftrightarrow
+---@syntax \Leftrightarrow
+
+--- Load a class, as with \documentclass[options-list]{class-name}[release-date]. An example: \LoadClass[twoside]{article}.
+---@directive LoadClass
+---@syntax \LoadClass[options-list]{class-name}[release-date]
+
+--- Load a class, as with \documentclass[options-list]{class-name}[release-date]. An example: \LoadClass[twoside]{article}.
+---@directive LoadClassWithOptions
+---@syntax \LoadClassWithOptions{class-name}[release-date]
+
+--- Insert ł in text mode. Terminate the control word with `{}` before another letter.
+---@directive l
+---@syntax \l
+
+--- Assign a reference number to key. In ordinary text \label{key} assigns to key the number of the current sectional unit. Inside an environment with numbering, such as a table or theorem environment, \label{key} assigns to key the number of that environment. Retrieve the assigned number with the \ref{key} command (\ref).
+---@directive label
+---@syntax \label{key}
+
+--- enumerate labelenumi enumerate labelenumii enumerate labelenumiii enumerate labelenumiv To change the format of the label use \renewcommand (\newcommand & \renewcommand) on the commands \labelenumi through \labelenumiv. For instance, this first level list will be labelled with uppercase letters, in boldface, and without a trailing period.
+---@directive labelenumi
+---@syntax \labelenumi
+
+--- enumerate labelenumi enumerate labelenumii enumerate labelenumiii enumerate labelenumiv To change the format of the label use \renewcommand (\newcommand & \renewcommand) on the commands \labelenumi through \labelenumiv. For instance, this first level list will be labelled with uppercase letters, in boldface, and without a trailing period.
+---@directive labelenumii
+---@syntax \labelenumii
+
+--- enumerate labelenumi enumerate labelenumii enumerate labelenumiii enumerate labelenumiv To change the format of the label use \renewcommand (\newcommand & \renewcommand) on the commands \labelenumi through \labelenumiv. For instance, this first level list will be labelled with uppercase letters, in boldface, and without a trailing period.
+---@directive labelenumiii
+---@syntax \labelenumiii
+
+--- enumerate labelenumi enumerate labelenumii enumerate labelenumiii enumerate labelenumiv To change the format of the label use \renewcommand (\newcommand & \renewcommand) on the commands \labelenumi through \labelenumiv. For instance, this first level list will be labelled with uppercase letters, in boldface, and without a trailing period.
+---@directive labelenumiv
+---@syntax \labelenumiv
+
+--- The \labelformat command defines reftext to be output when the countername is referenced with \ref or \Ref. Within reftext, the value of countername can be inserted as #1 (\newcommand & \renewcommand).
+---@directive labelformat
+---@syntax \labelformat{countername}{reftext}
+
+--- itemize labelitemi itemize labelitemii itemize labelitemiii itemize labelitemiv The itemize environment uses the commands \labelitemi through \labelitemiv to produce the default label (note the convention of lowercase roman numerals at the end of the command names that signify the nesting level). These are the default marks at each level.
+---@directive labelitemi
+---@syntax \labelitemi
+
+--- itemize labelitemi itemize labelitemii itemize labelitemiii itemize labelitemiv The itemize environment uses the commands \labelitemi through \labelitemiv to produce the default label (note the convention of lowercase roman numerals at the end of the command names that signify the nesting level). These are the default marks at each level.
+---@directive labelitemii
+---@syntax \labelitemii
+
+--- itemize labelitemi itemize labelitemii itemize labelitemiii itemize labelitemiv The itemize environment uses the commands \labelitemi through \labelitemiv to produce the default label (note the convention of lowercase roman numerals at the end of the command names that signify the nesting level). These are the default marks at each level.
+---@directive labelitemiii
+---@syntax \labelitemiii
+
+--- itemize labelitemi itemize labelitemii itemize labelitemiii itemize labelitemiv The itemize environment uses the commands \labelitemi through \labelitemiv to produce the default label (note the convention of lowercase roman numerals at the end of the command names that signify the nesting level). These are the default marks at each level.
+---@directive labelitemiv
+---@syntax \labelitemiv
+
+--- list labelsep Horizontal space between the label and text of an item. The default for LaTeX's article, book, and report classes is 0.5em.
+---@directive labelsep
+---@syntax \labelsep
+
+--- list labelwidth Horizontal width. The box containing the label is nominally this wide. If \makelabel returns text that is wider than this then the first line of the item will be indented to make room for this extra material. If \makelabel returns text of width less than or equal to \labelwidth then LaTeX's default is that the label is typeset flush right in a box of this width.
+---@directive labelwidth
+---@syntax \labelwidth
+
+--- Lowercase Greek letter (ordinary).
+---@directive lambda
+---@syntax \lambda
+
+--- Logical and (binary). Synonym: \wedge. See also logical or \lor.
+---@directive land
+---@syntax \land
+
+--- Left angle, or sequence, bracket (opening). Similar: less-than <. Matches \rangle.
+---@directive langle
+---@syntax \langle
+
+--- Select the large font size within the current group. The document class determines its point size.
+---@directive large
+---@syntax {\large Text}
+
+--- Left curly brace (opening). Synonym: \{. Matches \rbrace.
+---@directive lbrace
+---@syntax \lbrace
+
+--- Left square bracket (opening). Synonym: [. Matches \rbrack.
+---@directive lbrack
+---@syntax \lbrack
+
+--- Left ceiling bracket, like a square bracket but with the bottom shaved off (opening). Matches \rceil.
+---@directive lceil
+---@syntax \lceil
+
+--- Ellipsis on the baseline, . Used as: \( x_0,\ldots x_{n-1} \). Another example is the above array example. Synonyms are \mathellipsis and \dots. A synonym from the amsmath package is \hdots.
+---@directive ldots
+---@syntax \ldots
+
+--- Less than or equal to (relation). This is a synonym for \leq.
+---@directive le
+---@syntax \le
+
+--- Squiggly right arrow (relation). To get this symbol outside of math mode you can put \newcommand*{\Leadsto}{\ensuremath{\leadsto}} in the preamble and then use \Leadsto instead.
+---@directive leadsto
+---@syntax \leadsto
+
+--- Make matching parentheses, braces, or other delimiters. LaTeX makes the delimiters tall enough to just cover the size of the formula that they enclose.
+---@directive left
+---@syntax \left delimiter1 ... \right delimiter2
+
+--- Single-line left arrow (relation). Synonym: \gets. Similar: double-line left arrow \Leftarrow.
+---@directive leftarrow
+---@syntax \leftarrow
+
+--- The command \lefteqn is used for splitting long formulas across lines. It typesets its argument in display style flush left in a box of zero width.
+---@directive lefteqn
+---@syntax \lefteqn
+
+--- Single-line left harpoon, barb under bar (relation).
+---@directive leftharpoondown
+---@syntax \leftharpoondown
+
+--- Single-line left harpoon, barb over bar (relation).
+---@directive leftharpoonup
+---@syntax \leftharpoonup
+
+--- itemize leftmargin itemize leftmargini itemize leftmarginii itemize leftmarginiii itemize leftmarginiv itemize leftmarginv itemize leftmarginvi The distance between the left margin of the enclosing environment and the left margin of the itemize list is determined by the parameters \leftmargini through \leftmarginvi. (This also uses the convention of using lowercase roman numerals at the end of the command name to denote the nesting level.) The defaults are: 2.5em in level 1 (2em in two-column mode), 2.2em in level 2, 1.87em in level 3, and 1.7em in level 4, with smaller values for more deeply nested levels. The margin parameters must be overridden before the list starts.
+---@directive leftmargin
+---@syntax \leftmargin
+
+--- itemize leftmargin itemize leftmargini itemize leftmarginii itemize leftmarginiii itemize leftmarginiv itemize leftmarginv itemize leftmarginvi The distance between the left margin of the enclosing environment and the left margin of the itemize list is determined by the parameters \leftmargini through \leftmarginvi. (This also uses the convention of using lowercase roman numerals at the end of the command name to denote the nesting level.) The defaults are: 2.5em in level 1 (2em in two-column mode), 2.2em in level 2, 1.87em in level 3, and 1.7em in level 4, with smaller values for more deeply nested levels. The margin parameters must be overridden before the list starts.
+---@directive leftmargini
+---@syntax \leftmargini
+
+--- itemize leftmargin itemize leftmargini itemize leftmarginii itemize leftmarginiii itemize leftmarginiv itemize leftmarginv itemize leftmarginvi The distance between the left margin of the enclosing environment and the left margin of the itemize list is determined by the parameters \leftmargini through \leftmarginvi. (This also uses the convention of using lowercase roman numerals at the end of the command name to denote the nesting level.) The defaults are: 2.5em in level 1 (2em in two-column mode), 2.2em in level 2, 1.87em in level 3, and 1.7em in level 4, with smaller values for more deeply nested levels. The margin parameters must be overridden before the list starts.
+---@directive leftmarginii
+---@syntax \leftmarginii
+
+--- itemize leftmargin itemize leftmargini itemize leftmarginii itemize leftmarginiii itemize leftmarginiv itemize leftmarginv itemize leftmarginvi The distance between the left margin of the enclosing environment and the left margin of the itemize list is determined by the parameters \leftmargini through \leftmarginvi. (This also uses the convention of using lowercase roman numerals at the end of the command name to denote the nesting level.) The defaults are: 2.5em in level 1 (2em in two-column mode), 2.2em in level 2, 1.87em in level 3, and 1.7em in level 4, with smaller values for more deeply nested levels. The margin parameters must be overridden before the list starts.
+---@directive leftmarginiii
+---@syntax \leftmarginiii
+
+--- itemize leftmargin itemize leftmargini itemize leftmarginii itemize leftmarginiii itemize leftmarginiv itemize leftmarginv itemize leftmarginvi The distance between the left margin of the enclosing environment and the left margin of the itemize list is determined by the parameters \leftmargini through \leftmarginvi. (This also uses the convention of using lowercase roman numerals at the end of the command name to denote the nesting level.) The defaults are: 2.5em in level 1 (2em in two-column mode), 2.2em in level 2, 1.87em in level 3, and 1.7em in level 4, with smaller values for more deeply nested levels. The margin parameters must be overridden before the list starts.
+---@directive leftmarginiv
+---@syntax \leftmarginiv
+
+--- itemize leftmargin itemize leftmargini itemize leftmarginii itemize leftmarginiii itemize leftmarginiv itemize leftmarginv itemize leftmarginvi The distance between the left margin of the enclosing environment and the left margin of the itemize list is determined by the parameters \leftmargini through \leftmarginvi. (This also uses the convention of using lowercase roman numerals at the end of the command name to denote the nesting level.) The defaults are: 2.5em in level 1 (2em in two-column mode), 2.2em in level 2, 1.87em in level 3, and 1.7em in level 4, with smaller values for more deeply nested levels. The margin parameters must be overridden before the list starts.
+---@directive leftmarginv
+---@syntax \leftmarginv
+
+--- itemize leftmargin itemize leftmargini itemize leftmarginii itemize leftmarginiii itemize leftmarginiv itemize leftmarginv itemize leftmarginvi The distance between the left margin of the enclosing environment and the left margin of the itemize list is determined by the parameters \leftmargini through \leftmarginvi. (This also uses the convention of using lowercase roman numerals at the end of the command name to denote the nesting level.) The defaults are: 2.5em in level 1 (2em in two-column mode), 2.2em in level 2, 1.87em in level 3, and 1.7em in level 4, with smaller values for more deeply nested levels. The margin parameters must be overridden before the list starts.
+---@directive leftmarginvi
+---@syntax \leftmarginvi
+
+--- Single-line double-headed arrow (relation). Similar: double-line double headed arrow \Leftrightarrow.
+---@directive leftrightarrow
+---@syntax \leftrightarrow
+
+--- Less than or equal to (relation). This is a synonym for \le.
+---@directive leq
+---@syntax \leq
+
+--- Left floor bracket (opening). Matches: \floor.
+---@directive lfloor
+---@syntax \lfloor
+
+--- Base 2 logarithm \lg
+---@directive lg
+---@syntax \lg
+
+--- Arrowhead, that is, triangle, pointing left (binary). For the normal subgroup symbol you should load amssymb and use \vartriangleleft (which is a relation and so gives better spacing).
+---@directive lhd
+---@syntax \lhd
+
+--- Limit \lim
+---@directive lim
+---@syntax \lim
+
+--- Limit inferior \liminf
+---@directive liminf
+---@syntax \liminf
+
+--- Limit superior \limsup
+---@directive limsup
+---@syntax \limsup
+
+--- Draw a line. It slopes such that it vertically rises y_rise for every horizontal x_run. The travel is the total horizontal change---it is not the length of the vector, it is the change in x. In the special case of vertical lines, where (x_run,y_rise)=(0,1), the travel gives the change in y.
+---@directive line
+---@syntax \line(x_run,y_rise){travel}
+
+--- Encourage or discourage a line break. The optional zero-to-four is an integer lying between 0 and 4 that allows you to soften the instruction. The default is 4, so that without the optional argument these commands entirely force or prevent the break. But for instance, \nolinebreak[1] is a suggestion that another place may be better. The higher the number, the more insistent the request. Both commands are fragile (\protect).
+---@directive linebreak
+---@syntax \linebreak
+---@example \linebreak[zero-to-four]
+
+--- The process for making paragraphs is that when a new line is added, if the depth of the previous line plus the height of the new line is less than \baselineskip then TeX inserts vertical glue to make up the difference. There are two fine points. The first is that if the lines would be too close together, closer than \lineskiplimit, then TeX instead uses \lineskip as the interline glue. The second is that TeX doesn't actually use the depth of the previous line. Instead it uses \prevdepth, which usually contains that depth. But at the beginning of the paragraph (or any vertical list) or just after a rule, \prevdepth has the value -1000pt and this special value tells TeX not to insert any interline glue at the paragraph start.
+---@directive lineskip
+---@syntax \lineskip
+
+--- The process for making paragraphs is that when a new line is added, if the depth of the previous line plus the height of the new line is less than \baselineskip then TeX inserts vertical glue to make up the difference. There are two fine points. The first is that if the lines would be too close together, closer than \lineskiplimit, then TeX instead uses \lineskip as the interline glue. The second is that TeX doesn't actually use the depth of the previous line. Instead it uses \prevdepth, which usually contains that depth. But at the beginning of the paragraph (or any vertical list) or just after a rule, \prevdepth has the value -1000pt and this special value tells TeX not to insert any interline glue at the paragraph start.
+---@directive lineskiplimit
+---@syntax \lineskiplimit
+
+--- Equivalent to \renewcommand{\baselinestretch}{factor}, and therefore must be followed by \selectfont to have any effect. Best specified in the preamble. \baselineskip & \baselinestretch, for using setspace package instead.
+---@directive linespread
+---@syntax \linespread
+
+--- Declares the thickness of subsequent horizontal and vertical lines in a picture to be dim, which must be a positive length (Lengths). It differs from \thinlines and \thicklines in that it does not affect the thickness of slanted lines, circles, or ovals (\oval).
+---@directive linethickness
+---@syntax \linethickness{dim}
+
+--- page layout parameters linewidth Width of the current line, decreased for each nested list (list). That is, the nominal value for \linewidth is to equal \textwidth but for each nested list the \linewidth is decreased by the sum of that list's \leftmargin and \rightmargin (itemize).
+---@directive linewidth
+---@syntax \linewidth
+
+--- Produce a table of contents, or list of figures, or list of tables. Put the command in the input file where you want the table or list to go. You do not type the entries; for example, typically the table of contents entries are automatically generated from the sectioning commands \chapter, etc.
+---@directive listoffigures
+---@syntax \listoffigures
+
+--- Produce a table of contents, or list of figures, or list of tables. Put the command in the input file where you want the table or list to go. You do not type the entries; for example, typically the table of contents entries are automatically generated from the sectioning commands \chapter, etc.
+---@directive listoftables
+---@syntax \listoftables
+
+--- list listparindent Horizontal space of additional line indentation, beyond \leftmargin, for second and subsequent paragraphs within a list item. A negative value makes this an ``outdent''. Its default value is 0pt.
+---@directive listparindent
+---@syntax \listparindent
+
+--- Much less than (relation). Similar: much greater than \gg.
+---@directive ll
+---@syntax \ll
+
+--- Natural logarithm \ln
+---@directive ln
+---@syntax \ln
+
+--- Logical negation (ordinary). Synonym: \neg.
+---@directive lnot
+---@syntax \lnot
+
+--- The text appears centered at the bottom of the page. It only appears if the page style is firstpage.
+---@directive location
+---@syntax \location{text}
+
+--- Logarithm \log
+---@directive log
+---@syntax \log
+
+--- The starred form of these two forbids the arguments from containing multiple paragraphs of text, i.e., a blank line or a \par token. (In plain TeX terms, the resulting commands are not \long.) With the default form, arguments can be multiple paragraphs.
+---@directive long
+---@syntax \long
+
+--- Long single-line left arrow (relation). Similar: long double-line left arrow \Longleftarrow.
+---@directive longleftarrow
+---@syntax \longleftarrow
+
+--- Long single-line double-headed arrow (relation). Similar: long double-line double-headed arrow \Longleftrightarrow.
+---@directive longleftrightarrow
+---@syntax \longleftrightarrow
+
+--- Long single-line left arrow starting with vertical bar (relation). Similar: shorter version \mapsto.
+---@directive longmapsto
+---@syntax \longmapsto
+
+--- Long single-line right arrow (relation). Similar: long double-line right arrow \Longrightarrow.
+---@directive longrightarrow
+---@syntax \longrightarrow
+
+--- Logical or (binary). Synonym: \vee. See also logical and \land.
+---@directive lor
+---@syntax \lor
+
+--- ` Left (opening) quote.
+---@directive lq
+---@syntax \lq

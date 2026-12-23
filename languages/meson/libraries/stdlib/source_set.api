@@ -1,0 +1,27 @@
+--- Collect source files conditionally. Call `apply` after adding all rules.
+---@class source_set
+---@container source_set
+
+--- Append source files or conditional rules before applying the configuration.
+---@method add(...sources: file)
+---@scope source_set
+---@kwarg when: array[str]
+---@kwarg if_true: array[file]
+---@kwarg if_false: array[file]
+---@return void
+
+--- Collect potential source files across all branches without applying a configuration.
+---@method all_sources()
+---@scope source_set
+---@return array[file]
+
+--- Collect dependencies mentioned by any branch of this source set.
+---@method all_dependencies()
+---@scope source_set
+---@return array[dep]
+
+--- Select the sources and dependencies that match the supplied configuration.
+---@method apply(configuration: cfg_data)
+---@scope source_set
+---@kwarg strict: bool
+---@return source_files

@@ -1,0 +1,14 @@
+# Import `encoding/hex` and use `hex.` to access its exports.
+hex = import("encoding/hex")
+
+# EncodedLen is how long the encoding of n bytes is.
+EncodedLen = fn(n) {}
+
+# DecodedLen is how many bytes n hexadecimal digits stand for.
+DecodedLen = fn(n) {}
+
+# EncodeToString returns the hexadecimal form of data, a string or bytes.
+EncodeToString = fn(data) {}
+
+# DecodeString returns the bytes the hexadecimal string s stands for.
+DecodeString = fn(s) {}

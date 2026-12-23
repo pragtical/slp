@@ -1,0 +1,255 @@
+--- Paragraph sign (pilcrow).
+---@directive P
+---@syntax \P
+
+--- For \ClassError and \PackageError the message is error-text, followed by TeX's `?' error prompt. If the user then asks for help by typing h, they see help-text.
+---@directive PackageError
+---@syntax \PackageError
+
+--- For \ClassError and \PackageError the message is error-text, followed by TeX's `?' error prompt. If the user then asks for help by typing h, they see help-text.
+---@directive PackageInfo
+---@syntax \PackageInfo
+
+--- For \ClassError and \PackageError the message is error-text, followed by TeX's `?' error prompt. If the user then asks for help by typing h, they see help-text.
+---@directive PackageNote
+---@syntax \PackageNote
+
+--- For \ClassError and \PackageError the message is error-text, followed by TeX's `?' error prompt. If the user then asks for help by typing h, they see help-text.
+---@directive PackageNoteNoLine
+---@syntax \PackageNoteNoLine
+
+--- For \ClassError and \PackageError the message is error-text, followed by TeX's `?' error prompt. If the user then asks for help by typing h, they see help-text.
+---@directive PackageWarning
+---@syntax \PackageWarning
+
+--- For \ClassError and \PackageError the message is error-text, followed by TeX's `?' error prompt. If the user then asks for help by typing h, they see help-text.
+---@directive PackageWarningNoLine
+---@syntax \PackageWarningNoLine
+
+--- Adds the options in the comma-separated list options to the options used by any future \RequirePackage or \usepackage command for the class clsname or the package pkgname, respectively.
+---@directive PassOptionsToClass
+---@syntax \PassOptionsToClass{options}{clsname}
+
+--- Adds the options in the comma-separated list options to the options used by any future \RequirePackage or \usepackage command for the class clsname or the package pkgname, respectively.
+---@directive PassOptionsToPackage
+---@syntax \PassOptionsToPackage{option}{pkgname}
+
+--- Uppercase Greek letter (ordinary).
+---@directive Phi
+---@syntax \Phi
+
+--- uppercase Greek letter (ordinary).
+---@directive Pi
+---@syntax \Pi
+
+--- Probability \Pr
+---@directive Pr
+---@syntax \Pr
+
+--- Execute the code for each option that the user has invoked. Invoke it in the class file as \ProcessOptions\relax (because of the existence of the starred version, described below).
+---@directive ProcessOptions
+---@syntax \ProcessOptions\@options
+---@example \ProcessOptions*\@options
+
+--- Define the command \cmd, which will be specific to one encoding. The command name cmd must be preceded by a backslash, \. These commands can only appear in the preamble. Redefining \cmd does not cause an error. The defined command will be robust even if the code in defn is fragile (\protect).
+---@directive ProvideTextCommand
+---@syntax \ProvideTextCommand{\cmd}{encoding}{defn}
+---@example \ProvideTextCommand{\cmd}{encoding}[nargs]{defn}
+---@example \ProvideTextCommand{\cmd}{encoding}[nargs][optargdefault]{defn}
+
+--- Give a default definition for \cmd, for when that command is not defined in the encoding currently in force. This default should only use encodings known to be available.
+---@directive ProvideTextCommandDefault
+---@syntax \ProvideTextCommandDefault{\cmd}{defn}
+
+--- Identifies the class or package being defined, printing a message to the screen and the log file.
+---@directive ProvidesClass
+---@syntax \ProvidesClass{clsname}[release-date [info-text]]
+
+--- Declare a file other than the main class and package files, such as a configuration or font definition file. It writes the given information to the log file, essentially like \ProvidesClass and \ProvidesPackage (see the previous section).
+---@directive ProvidesFile
+---@syntax \ProvidesFile{filename}[info-text]
+
+--- Identifies the class or package being defined, printing a message to the screen and the log file.
+---@directive ProvidesPackage
+---@syntax \ProvidesPackage{pkgname}[release-date [info-text]]
+
+--- uppercase Greek letter (ordinary).
+---@directive Psi
+---@syntax \Psi
+
+--- Encourage or discourage a page break. The optional zero-to-four is an integer that allows you to soften the request. The default is 4, so that without the optional argument these commands entirely force or prevent the break. But for instance \nopagebreak[1] suggests to LaTeX that another spot might be preferable. The higher the number, the more insistent the request. Both commands are fragile (\protect).
+---@directive pagebreak
+---@syntax \pagebreak
+---@example \pagebreak[zero-to-four]
+
+--- Specifies the style of page numbers, and resets the page number. The numbering style is reflected on the page, and also in the table of contents and other page references. This declaration has global scope so its effect is not stopped by an end of group such as a closing brace
+---@directive pagenumbering
+---@syntax \pagenumbering{number-style}
+
+--- Produce the page number of the place in the text where the corresponding \label{key} command appears.
+---@directive pageref
+---@syntax \pageref{key}
+
+--- Declaration that specifies how the page headers and footers are typeset, from the current page onwards.
+---@directive pagestyle
+---@syntax \pagestyle{style}
+
+--- page layout parameters paperheight The height of the paper, as distinct from the height of the print area. Normally set with a document class option, as in \documentclass[a4paper]{article} (Document class options).
+---@directive paperheight
+---@syntax \paperheight
+
+--- page layout parameters paperwidth The width of the paper, as distinct from the width of the print area. Normally set with a document class option, as in \documentclass[a4paper]{article} (Document class options).
+---@directive paperwidth
+---@syntax \paperwidth
+
+--- of one or more blank lines to a \par, Making paragraphs):
+---@directive par
+---@syntax \par
+
+--- Structure your text into divisions: parts, chapters, sections, etc. All sectioning commands have the same form, one of:
+---@directive paragraph
+---@syntax \paragraph
+
+--- Parallel (relation). Synonym: \|.
+---@directive parallel
+---@syntax \parallel
+
+--- Produce a box of text that is width wide. Use this command to make a box of small pieces of text, of a single paragraph. This command is fragile (\protect).
+---@directive parbox
+---@syntax \parbox{width}{contents}
+---@example \parbox[position]{width}{contents}
+---@example \parbox[position][height]{width}{contents}
+---@example \parbox[position][height][inner-pos]{width}{contents}
+
+--- By default, paragraphs are not indented in a minipage. Change that with a command such as \setlength{\parindent}{1pc} at the start of contents.
+---@directive parindent
+---@syntax \parindent
+
+--- list parsep Vertical space between paragraphs within an item. The defaults for the first three levels in LaTeX's article, book, and report classes at 10 point size are: 4pt plus2pt minus1pt, 2pt plus1pt minus1pt, and 0pt. The defaults at 11 point size are: 4.5pt plus2pt minus1pt, 2pt plus1pt minus1pt, and 0pt. The defaults at 12 point size are: 5pt plus2.5pt minus1pt, 2.5pt plus1pt minus1pt, and 0pt.
+---@directive parsep
+---@syntax \parsep
+
+--- Especially for lists with short items, it may be desirable to elide space between items. Here is an example defining an itemize* environment with no extra spacing between items, or between paragraphs within a single item (\parskip is not list-specific; \parindent & \parskip):
+---@directive parskip
+---@syntax \parskip
+
+--- Start a document part. The standard LaTeX classes book, report, and article, all have this command.
+---@directive part
+---@syntax \part{title}
+---@example \part*{title}
+---@example \part[toc-title]{title}
+
+--- Partial differential (ordinary).
+---@directive partial
+---@syntax \partial
+
+--- list partopsep Vertical space added, beyond \topsep+\parskip, to the top and bottom of the entire environment if the list instance is preceded by a blank line. (A blank line in the LaTeX source before the list changes spacing at both the top and bottom of the list; whether the line following the list is blank does not matter.)
+---@directive partopsep
+---@syntax \partopsep
+
+--- geometry When using one of the engines pdfLaTeX, LuaLaTeX, or XeLaTeX (TeX engines), options other than letterpaper set the print area but you must also set the physical paper size. Usually, the geometry package is the best way to do that; it provides flexible ways of setting the print area and physical page size. Otherwise, setting the paper size is engine-dependent. For example, with pdfLaTeX, you could include \pdfpagewidth=\paperwidth and \pdfpageheight=\paperheight in the preamble.
+---@directive pdfpageheight
+---@syntax \pdfpageheight
+
+--- geometry When using one of the engines pdfLaTeX, LuaLaTeX, or XeLaTeX (TeX engines), options other than letterpaper set the print area but you must also set the physical paper size. Usually, the geometry package is the best way to do that; it provides flexible ways of setting the print area and physical page size. Otherwise, setting the paper size is engine-dependent. For example, with pdfLaTeX, you could include \pdfpagewidth=\paperwidth and \pdfpageheight=\paperheight in the preamble.
+---@directive pdfpagewidth
+---@syntax \pdfpagewidth
+
+--- Perpendicular (relation). Similar: \bot uses the same glyph but the spacing is different because it is in the class
+---@directive perp
+---@syntax \perp
+
+--- The \phantom command creates a box with the same height, depth, and width as subformula, but empty. That is, this command causes LaTeX to typeset the space but not fill it with the material. Here LaTeX will put a blank line that is the correct width for the answer, but will not show that answer.
+---@directive phantom
+---@syntax \phantom{subformula}
+
+--- Lowercase Greek letter (ordinary). The variant form is \varphi .
+---@directive phi
+---@syntax \phi
+
+--- Lowercase Greek letter (ordinary). The variant form is \varpi .
+---@directive pi
+---@syntax \pi
+
+--- Plus or minus (binary).
+---@directive pm
+---@syntax \pm
+
+--- Parenthesized modulus, as used in \( 5\equiv 2\pmod 3 \) 5\equiv 2\pmod 3
+---@directive pmod
+---@syntax \pmod
+
+--- Restores the tab stop positions saved by the last \pushtabs.
+---@directive poptabs
+---@syntax \poptabs
+
+--- English pounds sterling.
+---@directive pounds
+---@syntax \pounds
+
+--- Precedes (relation). Similar: less than <.
+---@directive prec
+---@syntax \prec
+
+--- Precedes or equals (relation). Similar: less than or equals \leq.
+---@directive preceq
+---@syntax \preceq
+
+--- The process for making paragraphs is that when a new line is added, if the depth of the previous line plus the height of the new line is less than \baselineskip then TeX inserts vertical glue to make up the difference. There are two fine points. The first is that if the lines would be too close together, closer than \lineskiplimit, then TeX instead uses \lineskip as the interline glue. The second is that TeX doesn't actually use the depth of the previous line. Instead it uses \prevdepth, which usually contains that depth. But at the beginning of the paragraph (or any vertical list) or just after a rule, \prevdepth has the value -1000pt and this special value tells TeX not to insert any interline glue at the paragraph start.
+---@directive prevdepth
+---@syntax \prevdepth
+
+--- Prime, or minute in a time expression (ordinary). Typically used as a superscript: $f^\prime$; $f^\prime$ and $f'$ produce the same result. An advantage of the second is that $f'''$ produces the desired symbol, that is, the same result as $f^{\prime\prime\prime}$, but uses rather less typing. You can only use \prime in math mode. Using the right single quote ' in text mode produces a different character (apostrophe).
+---@directive prime
+---@syntax \prime
+
+--- The glossaries package allows you to make glossaries, including multiple glossaries, as well as lists of acronyms.
+---@directive printglossaries
+---@syntax \printglossaries
+
+--- Place the index into the output.
+---@directive printindex
+---@syntax \printindex
+
+--- Product (operator).
+---@directive prod
+---@syntax \prod
+
+--- Is proportional to (relation)
+---@directive propto
+---@syntax \propto
+
+--- All LaTeX commands are either fragile or robust. A fragile command can break when it is used in the argument to certain other commands, typically those that write material to the table of contents, the cross reference file, etc. To prevent fragile commands from causing errors, one solution is to precede them with the command \protect.
+---@directive protect
+---@syntax \protect
+
+--- The third, \protected@write, is like the second except that you can use \protect to avoid expansion. The extra first argument allows you to locally insert extra definitions to make more macros protected or to have some other special definition for the write.
+---@directive protected
+---@syntax \protected
+
+--- Defines a command, as long as no command of this name already exists. If no command of this name already exists then this has the same effect as \newcommand. If a command of this name already exists then this definition does nothing. This is particularly useful in a file that may be loaded more than once, such as a style file. \newcommand & \renewcommand, for the description of the arguments.
+---@directive providecommand
+---@syntax \providecommand{\cmd}{defn}
+---@example \providecommand{\cmd}[nargs]{defn}
+---@example \providecommand{\cmd}[nargs][optargdefault]{defn}
+---@example \providecommand*{\cmd}{defn}
+
+--- Related to this, the etoolbox package offers three commands and their starred forms: \newrobustcmd(*) \renewrobustcmd(*), and \providerobustcmd(*). They are similar to \newcommand, \renewcommand, and \providecommand and their own starred forms, but define a robust cmd. They have two possible advantages compared to \DeclareRobustCommand:
+---@directive providerobustcmd
+---@syntax \providerobustcmd
+
+--- Add a postscript. This command is optional and usually is used after \closing.
+---@directive ps
+---@syntax \ps{text}
+
+--- Lowercase Greek letter (ordinary).
+---@directive psi
+---@syntax \psi
+
+--- Saves all current tab stop positions. Useful for temporarily changing tab stop positions in the middle of a tabbing environment.
+---@directive pushtabs
+---@syntax \pushtabs
+
+--- Place content at the coordinate (xcoord,ycoord). See the discussion of coordinates and \unitlength in picture. The content is processed in LR mode (Modes) so it cannot contain line breaks.
+---@directive put
+---@syntax \put(xcoord,ycoord){content}

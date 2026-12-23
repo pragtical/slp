@@ -1,0 +1,32 @@
+/// Cooperative execution context. Calling a suspended fiber resumes its closure.
+class Fiber {
+  /// Create a suspended fiber. Use `call()` when its first step should run.
+  /// @return Fiber
+  static func create(closure) {}
+
+  /// Suspend and return control to the calling fiber.
+  static func yield() {}
+
+  /// Suspend this fiber for a requested interval in seconds.
+  static func yieldWaitTime(seconds) {}
+
+  /// Stop execution of the active fiber with a diagnostic message.
+  static func abort(message) {}
+
+  /// Start or resume a fiber. Execution returns to the caller on a yield or completion.
+  func call() {}
+
+  /// Resume with error handling so the caller can inspect a failure.
+  func try() {}
+
+  /// Read the current execution state of this fiber.
+  func status() {}
+
+  /// Check whether the fiber finished before trying to resume it.
+  /// @return Bool
+  func isDone() {}
+
+  /// Inspect the elapsed time associated with this fiber.
+  /// @return Float
+  func elapsedTime() {}
+}

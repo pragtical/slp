@@ -1,0 +1,47 @@
+<*
+  Use `import std::hash::md5;` for md5 support. The module provides `HmacMd5`, `hmac`, `pbkdf2` and `hash`.
+*>
+module std::hash::md5;
+
+  <*
+    Alias for `Hmac{Md5, HASH_BYTES, BLOCK_BYTES}` in `std::hash::md5`.
+  *>
+  alias HmacMd5;
+
+  <*
+    Alias for `hmac::hash{Md5, HASH_BYTES, BLOCK_BYTES}` in `std::hash::md5`.
+  *>
+  alias hmac;
+
+  <*
+    Alias for `hmac::pbkdf2{Md5, HASH_BYTES, BLOCK_BYTES}` in `std::hash::md5`.
+  *>
+  alias pbkdf2;
+  <*
+    Block bytes in `hash/md5`, defined as `64`.
+  *>
+  const BLOCK_BYTES;
+  <*
+    Hash bytes in `hash/md5`, defined as `16`.
+  *>
+  const HASH_BYTES;
+  <*
+    Finish processing the accumulated input and return the digest. Initialize a new state before processing another message.
+  *>
+  fn char[HASH_BYTES] Md5.final(&ctx);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  fn char[HASH_BYTES] hash(char[] data);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void Md5.init(&self);
+  <*
+    Incorporate the next chunk of input into the running state before finalization.
+  *>
+  fn void Md5.update(&ctx, char[] data);
+  <*
+    Represents md5 in `hash/md5`. Available operations include `final`, `init` and `update`.
+  *>
+  struct Md5;

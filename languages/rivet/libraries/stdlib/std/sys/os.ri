@@ -1,0 +1,24 @@
+import std/sys;
+
+/// Use `OS` from `std/sys`.
+pub enum OS {
+
+  /// Use `OS.Linux` to select this variant.
+  Linux,
+
+  /// Use `OS.Windows` to select this variant.
+  Windows,
+
+  /// Use `OS.Macos` to select this variant.
+  Macos,
+
+  /// Use `OS.from_string(name: string)`. Returns `OS`. Check for `none` before accessing the result.
+  pub func from_string(name: string) -> ?OS;
+
+  /// Convert the value to `string`.
+  pub func to_string(&self) -> string;
+
+}
+
+/// Returns the current operating system.
+pub func os() -> OS;

@@ -1,0 +1,29 @@
+--- `hinval.gvma` has the same semantics as `sinval.vma` except that it combines with `sfence.w.inval` and `sfence.inval.ir` to replace `hfence.gvma` and uses VMID instead of ASID.
+---@instruction hinval.gvma
+---@syntax hinval.gvma xs1, xs2
+---@provider RISC-V · Svinval
+---@example hinval.gvma a1, a2
+
+--- `hinval.vvma` has the same semantics as `sinval.vma` except that it combines with `sfence.w.inval` and `sfence.inval.ir` to replace `hfence.vvma`.
+---@instruction hinval.vvma
+---@syntax hinval.vvma xs1, xs2
+---@provider RISC-V · Svinval
+---@example hinval.vvma a1, a2
+
+--- The `sfence.inval.ir` instruction guarantees that any previous `sinval.vma` instructions executed by the current hart are ordered before subsequent implicit references by that hart to the memory-management data structures.
+---@instruction sfence.inval.ir
+---@syntax sfence.inval.ir
+---@provider RISC-V · Svinval
+---@example sfence.inval.ir
+
+--- The `sfence.w.inval` instruction guarantees that any previous stores already visible to the current RISC-V hart are ordered before subsequent `sinval.vma` instructions executed by the same hart.
+---@instruction sfence.w.inval
+---@syntax sfence.w.inval
+---@provider RISC-V · Svinval
+---@example sfence.w.inval
+
+--- The `sinval.vma` instruction invalidates any address-translation cache entries that an `sfence.vma` instruction with the same values of xs1 and xs2 would invalidate.
+---@instruction sinval.vma
+---@syntax sinval.vma xs1, xs2
+---@provider RISC-V · Svinval
+---@example sinval.vma a1, a2

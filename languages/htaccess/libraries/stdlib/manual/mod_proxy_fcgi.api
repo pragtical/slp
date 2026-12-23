@@ -1,0 +1,9 @@
+--- Specify the type of backend FastCGI application
+--- Module `mod_proxy_fcgi`.
+---@directive ProxyFCGIBackendType
+---@syntax ProxyFCGIBackendType FPM|GENERIC
+
+--- Allow variables sent to FastCGI servers to be fixed up
+--- Module `mod_proxy_fcgi`.
+---@directive ProxyFCGISetEnvIf
+---@syntax ProxyFCGISetEnvIf conditional-expression [!]environment-variable-name [value-expression]

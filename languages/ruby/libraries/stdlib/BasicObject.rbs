@@ -1,0 +1,24 @@
+# `BasicObject` is the parent class of all classes in Ruby. In particular, `BasicObject` is the parent class of class Object, which is itself the default parent class of every Ruby class:
+class BasicObject
+
+  # Returns an integer identifier for `obj`.
+  def __id__: () -> Integer
+
+  # Invokes the method identified by *symbol*, passing it any arguments specified. When the method is identified by a string, the string is converted to a symbol.
+  def __send__: (interned name, *untyped, **untyped) ?{ (?) -> untyped } -> untyped
+
+  # Alias for `==`. Equality --- At the Object level, #== returns `true` only if `obj` and `other` are the same object. Typically, this method is overridden in descendant classes to provide class-specific meaning.
+  def equal?: (untyped other) -> bool
+
+  # Evaluates a string containing Ruby source code, or the given block, within the context of the receiver (*obj*). In order to set the context, the variable `self` is set to *obj* while the code is executing, giving the code access to *obj*'s instance variables and private methods.
+  def instance_eval: (string code, ?string filename, ?int lineno) -> untyped
+
+  # Evaluates a string containing Ruby source code, or the given block, within the context of the receiver (*obj*). In order to set the context, the variable `self` is set to *obj* while the code is executing, giving the code access to *obj*'s instance variables and private methods.
+  def instance_eval: () { (self) [self: self] -> U } -> U
+
+  # Executes the given block within the context of the receiver (*obj*). In order to set the context, the variable `self` is set to *obj* while the code is executing, giving the code access to *obj*'s instance variables. Arguments are passed as block parameters.
+  def instance_exec: (*untyped, **untyped) { (?) [self: self] -> U } -> U
+
+  # Returns a new BasicObject.
+  def initialize: () -> void
+end

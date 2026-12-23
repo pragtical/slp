@@ -1,0 +1,23 @@
+--- Loop over values yielded by a Lua iterator.
+---@function each(bindings, ...)
+---@return macro
+
+--- Build a sequence from the results of successive loop iterations.
+---@function icollect(bindings, expression)
+---@return table
+
+--- Build a table from the key and value produced by each iteration.
+---@function collect(bindings, key-and-value)
+---@return table
+
+--- Evaluate the body when the condition is truthy.
+---@function when(condition, ...)
+---@return macro
+
+--- Bind leading arguments and return a function for the remaining ones.
+---@function partial(f, ...)
+---@return function
+
+--- Define a function that checks required arguments.
+---@function lambda(args, ...)
+---@return function

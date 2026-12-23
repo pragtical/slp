@@ -1,0 +1,25 @@
+<*
+  Use `import std::io::file::mmap;` for mmap support. The module provides `FileMmap`.
+*>
+module std::io::file::mmap;
+
+  <*
+    Provides a slice of bytes to the expected mapped range discarding the extra bytes due to misaligment of offset and/or size.
+
+    @return "Slice of the mapped range where the first byte matches the file's byte at the offset specified to File::file_mmap()"
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn char[] FileMmap.bytes(&self);
+
+  <*
+    Destroys the underlying VirtualMemory object ie. calls munmap()"
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn void? FileMmap.destroy(&self);
+
+  <*
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  struct FileMmap;

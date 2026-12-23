@@ -1,0 +1,23 @@
+--- Generate metadata for downstream users of a library via `import('pkgconfig')`.
+---@module pkgconfig
+---@container pkgconfig
+---@requires pkgconfig pkgconfig = import('pkgconfig')
+
+--- Create a pkg-config file for the library. Supply private dependencies for consumers linking statically.
+---@method generate(library?: lib)
+---@scope pkgconfig
+---@requires pkgconfig pkgconfig = import('pkgconfig')
+---@kwarg name: str
+---@kwarg description: str
+---@kwarg version: str
+---@kwarg filebase: str
+---@kwarg libraries: array[library]
+---@kwarg libraries_private: array[library]
+---@kwarg requires: array[dep]
+---@kwarg requires_private: array[dep]
+---@kwarg subdirs: array[str]
+---@kwarg variables: dict
+---@kwarg extra_cflags: array[str]
+---@kwarg install_dir: str
+---@kwarg url: str
+---@return void

@@ -1,0 +1,20 @@
+<*
+  Use `import std::crypto::aes256;` for aes256 support. The module provides `decrypt`, `encrypt`, `tdecrypt` and `tencrypt`.
+*>
+module std::crypto::aes256;
+  <*
+    Decrypt for `crypto/aes256`. The allocator determines the lifetime of the returned storage.
+  *>
+  fn char[] decrypt(Allocator allocator, char[32]* key, char[aes::BLOCKLEN] iv, char[] data);
+  <*
+    Encrypt for `crypto/aes256`. The allocator determines the lifetime of the returned storage.
+  *>
+  fn char[] encrypt(Allocator allocator, char[32]* key, char[aes::BLOCKLEN] iv, char[] data);
+  <*
+    Tdecrypt for `crypto/aes256`. Usage: `aes256::tdecrypt(key, iv, data)`.
+  *>
+  fn char[] tdecrypt(char[32]* key, char[aes::BLOCKLEN] iv, char[] data);
+  <*
+    Tencrypt for `crypto/aes256`. Usage: `aes256::tencrypt(key, iv, data)`.
+  *>
+  fn char[] tencrypt(char[32]* key, char[aes::BLOCKLEN] iv, char[] data);

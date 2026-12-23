@@ -1,0 +1,109 @@
+import std/flag;
+
+/// Access `flag.MAX_ARGS_NUMBER` from `std/flag`.
+pub const MAX_ARGS_NUMBER;
+
+/// Access `flag.space` from `std/flag`.
+pub var space;
+
+/// Data object storing information about a defined flag.
+pub struct Flag {
+
+  /// Convert the value to `string`.
+  pub func to_string(&self) -> string;
+
+}
+
+/// This structure is created with `mut parser := flag.FlagParser.new(args)`,
+/// The returned instance can be further customised by calling various methods,
+/// for specifying the accepted options and their values. The user should finally
+/// call `rest := parser.finalize()!` to get the rest of the non optional arguments
+/// (if there are any left).
+pub struct FlagParser {
+
+  /// Create a new flag parser for the given args.
+  pub func new(args: [:]string) -> Self;
+
+  /// Set the application name to be used in 'usage' output.
+  pub func set_application_name(mut self, name: string);
+
+  /// Set the application short description to be used in 'usage' output.
+  pub func set_application_short_description(mut self, desc: string);
+
+  /// Appends to the application description lines, shown in the help/usage screen.
+  pub func add_description(mut self, desc: string);
+
+  /// Set the application version to be used in 'usage' output.
+  pub func set_version(mut self, version: string);
+
+  /// Sets the description field of the parser. This field is usually shown when the
+  /// `--help` option is given to the program.
+  pub func set_arguments_description(mut self, description: string);
+
+  /// Restricts the list of free arguments (non options) to be at least `n` in length.
+  /// If the user gives less free arguments to the program, the parser will return an
+  /// error.
+  pub func set_limit_free_args_to_at_least(mut self, n: uint) -> !;
+
+  /// Restricts the list of free arguments (non options) to be at exactly `n` in length.
+  /// If the user gives more or less free arguments to the program, the parser will return
+  /// an error.
+  pub func set_limit_free_args_to_exactly(mut self, n: uint) -> !;
+
+  /// Restricts the list of free arguments (non options) to be between `min` and `max`
+  /// in length. If the user gives more or less free arguments to the program, the parser
+  /// will return an error.
+  pub func set_limit_free_args(mut self, min: uint, max: uint) -> !;
+
+  /// Add an usage example. All examples will be listed in the help screen. If you
+  /// do not give any examples, then a default usage will be shown, based on whether
+  /// the application takes options and expects additional parameters.
+  pub func add_usage_example(mut self, example: string);
+
+  /// Add a footnote, that will be shown at the bottom of the help screen.
+  pub func add_footer(mut self, footer: string);
+
+  /// In most cases you do not need the first argument for flag parsing.
+  pub func skip_executable(mut self);
+
+  /// If your program has sub commands, that have their own arguments, you can call
+  /// `.allow_unknown_args()`, so that the subcommand arguments (which generally are
+  /// not known to your parent program), will not cause the validation in `.finalize()`
+  /// to fail.
+  pub func allow_unknown_args(mut self);
+
+  /// Returns an option with the bool value of the given command line flag, named `name`.
+  /// When the flag is not given by the user, it returns `none`.
+  pub func bool_flag(mut self, name: string, abbr: uint8, usage: string) -> ?bool;
+
+  /// Returns an option with the integer value, associated with the flag in `name`.
+  /// When the flag is not given by the user, it returns `none`.
+  pub func int_flag(mut self, name: string, abbr: uint8, usage: string) -> ?int;
+
+  /// Returns an option with the string value, associated with the flag in `name`.
+  /// When the flag is not given by the user, it returns `none`.
+  pub func string_flag(mut self, name: string, abbr: uint8, usage: string) -> ?string;
+
+  /// Returns a nicely formatted usage screen, containing all the possible options, as
+  /// well as the description for the program. That screen is usually shown when the
+  /// `--help` option is given to the program.
+  pub func usage(self) -> string;
+
+  /// Returns all remaining arguments (non options).
+  /// The remaining arguments are returned in the same order they are defined on the
+  /// command line. If additional flags are found, i.e. (things starting with `--` or
+  /// `-`), it returns an error.
+  /// Call .finalize() after all arguments are defined.
+  pub func finalize(mut self) -> ![]string;
+
+  /// Returns all remaining parameters.
+  /// Call `.remaining_parameters()` *AFTER* you have defined all options that your
+  /// program needs. `.remaining_parameters()` will also print any parsing errors and
+  /// stop the program. Use `.finalize()` instead, if you want more control over the
+  /// error handling.
+  pub func remaining_parameters(mut self) -> []string;
+
+}
+
+/// Use `flag.index_of(slice: [:]string, value: string)`. Returns `uint`. Check for `none` before accessing the result.
+pub func index_of(slice: [:]string, value: string) -> ?uint;

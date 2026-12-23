@@ -1,0 +1,24 @@
+--- Sets environment variables conditional on HTTP User-Agent
+--- Module `mod_setenvif`. Requires `AllowOverride FileInfo`.
+---@directive BrowserMatch
+---@syntax BrowserMatch regex [!]env-variable[=value] [[!]env-variable[=value]] ...
+
+--- Sets environment variables conditional on User-Agent without respect to case
+--- Module `mod_setenvif`. Requires `AllowOverride FileInfo`.
+---@directive BrowserMatchNoCase
+---@syntax BrowserMatchNoCase regex [!]env-variable[=value] [[!]env-variable[=value]] ...
+
+--- Sets environment variables based on attributes of the request
+--- Module `mod_setenvif`. Requires `AllowOverride FileInfo`.
+---@directive SetEnvIf
+---@syntax SetEnvIf attribute regex [!]env-variable[=value] [[!]env-variable[=value]] ...
+
+--- Sets environment variables based on an ap_expr expression
+--- Module `mod_setenvif`. Requires `AllowOverride FileInfo`.
+---@directive SetEnvIfExpr
+---@syntax SetEnvIfExpr expr [!]env-variable[=value] [[!]env-variable[=value]] ...
+
+--- Sets environment variables based on attributes of the request without respect to case
+--- Module `mod_setenvif`. Requires `AllowOverride FileInfo`.
+---@directive SetEnvIfNoCase
+---@syntax SetEnvIfNoCase attribute regex [!]env-variable[=value] [[!]env-variable[=value]] ...

@@ -1,0 +1,14 @@
+# Import `buffer` and use `buffer.` to access its exports.
+buffer = import("buffer")
+
+# Builder accumulates strings.
+#
+# b = buffer.Builder()
+# b.Write("hello ")
+# b.Write("world")
+# b.String()
+Builder = fn() {}
+
+# Buffer accumulates bytes. Read and Write make it usable wherever a stream
+# of bytes is expected.
+Buffer = fn() {}

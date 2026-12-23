@@ -1,0 +1,5 @@
+# Provide an enumerable whose block receives a yielder each time traversal starts.
+class Enumerator::Generator < Enumerable,Object
+  # Run the generator block and forward each yielded value to the caller.
+  def each: () { (Elem) -> void } -> void
+end

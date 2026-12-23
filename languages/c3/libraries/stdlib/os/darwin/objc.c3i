@@ -1,0 +1,298 @@
+<*
+Use `import std::os::darwin::objc;` to access the target-specific declarations supported by your build.
+*>
+module std::os::darwin::objc;
+
+  <*
+    Alias for `fn void(ObjId, ObjSel, bool)` in `std::os::darwin::objc`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias ObjcVoidBool;
+
+  <*
+    Alias for `fn ObjId(ObjId, ObjSel)` in `std::os::darwin::objc`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias SendId;
+
+  <*
+    Alias for `fn void(ObjId, ObjSel)` in `std::os::darwin::objc`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias SendVoid;
+
+  <*
+    Alias for `objc_autoreleasePoolPop` in `std::os::darwin::objc`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias pool_pop;
+
+  <*
+    Alias for `objc_autoreleasePoolPush` in `std::os::darwin::objc`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias pool_push;
+
+  <*
+    Call `nsobject` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjClass nsobject();
+
+  <*
+    Call `ObjClass.alloc` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjId ObjClass.alloc(self);
+
+  <*
+    Call `alloc` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjId alloc(ObjClass cls);
+
+  <*
+    Call `alloc_by_name` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjId alloc_by_name(ZString name);
+
+  <*
+    Call `retain` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjId retain(ObjId id);
+
+  <*
+    Call `release` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn void release(ObjId id);
+
+  <*
+    Call `@class` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro ObjClass @class(ZString $class);
+
+  <*
+    Call `ObjClass.new_subclass` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro ObjClass ObjClass.new_subclass(self, ZString name, sz extra_bytes = 0);
+
+  <*
+    Call `ObjClass.superclass` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro ObjClass ObjClass.superclass(self);
+
+  <*
+    Call `class` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro ObjClass class(ZString c);
+
+  <*
+    Call `ObjClass.send` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro ObjClass.send(self, $RType, ZString $selector, ...);
+
+  <*
+    Call `ObjClass.send_void` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro ObjClass.send_void(self, ZString $selector, ...);
+
+  <*
+    Call `class_get_list` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro ObjClass[] class_get_list(Allocator allocator);
+
+  <*
+    Call `ObjId.retain` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro ObjId ObjId.retain(self);
+
+  <*
+    Call `ObjId.send` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro ObjId.send(self, $RType, ZString $selector, ...);
+
+  <*
+    Call `ObjId.send_void` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro ObjId.send_void(self, ZString $selector, ...);
+
+  <*
+    Call `ObjId.get_ivar` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro ObjIvar ObjId.get_ivar(self, ZString name, void* value);
+
+  <*
+    Call `ObjId.set_ivar` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro ObjIvar ObjId.set_ivar(self, ZString name, void* value);
+
+  <*
+    Call `ObjClass.method` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro ObjMethod ObjClass.method(self, ObjSel name);
+
+  <*
+    Call `ObjClass.get_method_implementation` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro SendId ObjClass.get_method_implementation(self, ObjSel sel);
+
+  <*
+    Call `ObjClass.name` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro ZString ObjClass.name(self);
+
+  <*
+    Call `ObjClass.add_ivar` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro bool ObjClass.add_ivar(self, ZString name, $Type, ZString encoding);
+
+  <*
+    Call `ObjClass.add_method` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro bool ObjClass.add_method(self, ZString name, void* imp, ZString encoding);
+
+  <*
+    Call `ObjClass.equals` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro bool ObjClass.equals(ObjClass a, ObjClass b);
+
+  <*
+    Call `ObjClass.responds_to` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro bool ObjClass.responds_to(self, ObjSel sel);
+
+  <*
+    Call `ObjSel.equals` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro bool ObjSel.equals(ObjSel a, ObjSel b);
+
+  <*
+    Call `msg_send` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro msg_send(id, $FunctionType, ZString $selector, ...);
+
+  <*
+    Call `send` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro send(id, $RType, ZString $selector, ...);
+
+  <*
+    Call `send_void` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro send_void(id, ZString $selector, ...);
+
+  <*
+    Call `@autoreleasepool` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro void @autoreleasepool(;@body());
+
+  <*
+    Call `ObjId.release` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro void ObjId.release(self);
+
+  <*
+    Call `register_new_subclass` from `std::os::darwin::objc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  macro void register_new_subclass(ObjClass cls);
+
+  <*
+    Platform type from `std::os::darwin::objc`. Use `objc::ObjClass` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef ObjClass;
+
+  <*
+    Platform type from `std::os::darwin::objc`. Use `objc::ObjId` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef ObjId;
+
+  <*
+    Platform type from `std::os::darwin::objc`. Use `objc::ObjIvar` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef ObjIvar;
+
+  <*
+    Platform type from `std::os::darwin::objc`. Use `objc::ObjMethod` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef ObjMethod;
+
+  <*
+    Platform type from `std::os::darwin::objc`. Use `objc::ObjSel` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef ObjSel;

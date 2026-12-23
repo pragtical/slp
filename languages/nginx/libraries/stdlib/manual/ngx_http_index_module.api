@@ -1,0 +1,9 @@
+--- Defines files that will be used as an index. The file name can contain variables. Files are checked in the specified order. The last element of the list can be a file with an absolute path. Example:
+--- Valid contexts: `http, server, location`.
+---@directive index
+---@syntax index file ...;
+
+--- Defines files that will be used as an index. The file name can contain variables. Files are checked in the specified order. The last element of the list can be a file with an absolute path. Example:
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_index_module
+---@syntax index file ...;

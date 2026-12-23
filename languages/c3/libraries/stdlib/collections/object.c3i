@@ -1,0 +1,344 @@
+<*
+  Use `import std::collections::object;` for object support. The module provides `new_array`, `new_bool`, `new_float` and `new_int`.
+*>
+module std::collections::object;
+  <*
+    False object constant used by `collections/object`. Refer to the named constant so the value follows the selected target.
+  *>
+  const Object FALSE_OBJECT;
+  <*
+    Null object constant used by `collections/object`. Refer to the named constant so the value follows the selected target.
+  *>
+  const Object NULL_OBJECT;
+  <*
+    True object constant used by `collections/object`. Refer to the named constant so the value follows the selected target.
+  *>
+  const Object TRUE_OBJECT;
+
+  <*
+    @require self.is_indexable()
+  *>
+  fn Object* Object.get_at(&self, sz index);
+  <*
+    Read or create obj for `Object`.
+  *>
+  fn Object* Object.get_or_create_obj(&self, String key);
+  <*
+    New array for `collections/object`. The allocator determines the lifetime of the returned storage. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/object.c3#L84)
+  *>
+  fn Object* new_array(Allocator allocator);
+  <*
+    Returns `b ? &TRUE_OBJECT : &FALSE_OBJECT`.
+  *>
+  fn Object* new_bool(bool b);
+  <*
+    New float for `collections/object`. The allocator determines the lifetime of the returned storage. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/object.c3#L107)
+  *>
+  fn Object* new_float(Allocator allocator, double f);
+  <*
+    New int for `collections/object`. The allocator determines the lifetime of the returned storage. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/object.c3#L96)
+  *>
+  fn Object* new_int(Allocator allocator, int128 i);
+  <*
+    Returns `&NULL_OBJECT`.
+  *>
+  fn Object* new_null();
+  <*
+    New obj for `collections/object`. The allocator determines the lifetime of the returned storage. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/object.c3#L79)
+  *>
+  fn Object* new_obj(Allocator allocator);
+  <*
+    New string for `collections/object`. The allocator determines the lifetime of the returned storage. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/object.c3#L112)
+  *>
+  fn Object* new_string(Allocator allocator, String s);
+
+  <*
+    @require self.is_keyable()
+  *>
+  fn Object*? Object.get(&self, String key);
+
+  <*
+    @require self.is_keyable()
+  *>
+  fn String? Object.get_string(&self, String key);
+
+  <*
+    @require self.is_indexable()
+  *>
+  fn String? Object.get_string_at(&self, sz index);
+
+  <*
+    Unmarshal a parsed dynamic Object* into a given type
+
+    #### Example:
+    ```
+    struct User { String name; int age; }
+    Object* dom = json::tparse(`{"name":"Alice","age":30}`)!;
+    User user = object::unmarshal{User}(tmem, dom)!!;
+    ```
+
+    **Note** slice allocations are cleaned up on malformed data, unlike unmarshal_to.
+
+    @param allocator : "The allocator to use for slice allocations"
+    @param obj : "The Object* dynamic DOM tree"
+
+    @return? encoding::MALFORMED_DATA : "If the the output can't be populated with the object"
+  *>
+  fn Type? unmarshal(Allocator allocator, Object* obj);
+  <*
+    Check whether the receiver contains key before accessing it. Returns `(self.type != void) && self.is_map() && self.map.has_key(key)`.
+  *>
+  fn bool Object.has_key(&self, String key);
+  <*
+    Test whether the input is array under the rules of `collections/object`. Returns `self.type == ObjectInternalList`.
+  *>
+  fn bool Object.is_array(&self);
+  <*
+    Test whether the input is bool under the rules of `collections/object`. Returns `self.type == bool`.
+  *>
+  fn bool Object.is_bool(&self);
+  <*
+    Test whether the collection contains no entries. This is independent of allocated capacity.
+  *>
+  fn bool Object.is_empty(&self);
+  <*
+    Test whether the input is enum under the rules of `collections/object`. Returns `self.type.kind == ENUM`.
+  *>
+  fn bool Object.is_enum(&self);
+  <*
+    Test whether the input is float under the rules of `collections/object`. Returns `self.type == double`.
+  *>
+  fn bool Object.is_float(&self);
+  <*
+    Test whether the input is indexable under the rules of `collections/object`. Returns `self.is_empty() || self.is_array()`.
+  *>
+  fn bool Object.is_indexable(&self);
+  <*
+    Test whether the input is int under the rules of `collections/object`. Returns `self.type == int128`.
+  *>
+  fn bool Object.is_int(&self);
+  <*
+    Test whether the input is keyable under the rules of `collections/object`. Returns `self.is_map()`.
+  *>
+  fn bool Object.is_keyable(&self);
+  <*
+    Test whether the input is map under the rules of `collections/object`. Returns `self.type == ObjectInternalMap || self.type == void`.
+  *>
+  fn bool Object.is_map(&self);
+  <*
+    Test whether the input is null under the rules of `collections/object`. Returns `self == &NULL_OBJECT`.
+  *>
+  fn bool Object.is_null(&self);
+  <*
+    Test whether the input is string under the rules of `collections/object`. Returns `self.type == String`.
+  *>
+  fn bool Object.is_string(&self);
+
+  <*
+    @require self.is_keyable()
+  *>
+  fn bool? Object.get_bool(&self, String key);
+
+  <*
+    @require self.is_indexable()
+  *>
+  fn bool? Object.get_bool_at(&self, sz index);
+  <*
+    Read char for `Object`. Returns `_get_integer(self, char, key)`.
+  *>
+  fn char? Object.get_char(&self, String key);
+  <*
+    Look up the element at the supplied index and read its value as `char`. Check the optional result before using it.
+  *>
+  fn char? Object.get_char_at(&self, sz index);
+
+  <*
+    @require self.is_keyable()
+  *>
+  fn double? Object.get_float(&self, String key);
+
+  <*
+    @require self.is_indexable()
+  *>
+  fn double? Object.get_float_at(&self, sz index);
+  <*
+    Read ichar for `Object`. Returns `_get_integer(self, ichar, key)`.
+  *>
+  fn ichar? Object.get_ichar(&self, String key);
+  <*
+    Look up the element at the supplied index and read its value as `ichar`. Check the optional result before using it.
+  *>
+  fn ichar? Object.get_ichar_at(&self, sz index);
+  <*
+    Read int128 for `Object`. Returns `_get_integer(self, int128, key)`.
+  *>
+  fn int128? Object.get_int128(&self, String key);
+  <*
+    Look up the element at the supplied index and read its value as `int128`. Check the optional result before using it.
+  *>
+  fn int128? Object.get_int128_at(&self, sz index);
+  <*
+    Read int for `Object`. Returns `_get_integer(self, int, key)`.
+  *>
+  fn int? Object.get_int(&self, String key);
+  <*
+    Look up the element at the supplied index and read its value as `int`. Check the optional result before using it.
+  *>
+  fn int? Object.get_int_at(&self, sz index);
+  <*
+    Read long for `Object`. Returns `_get_integer(self, long, key)`.
+  *>
+  fn long? Object.get_long(&self, String key);
+  <*
+    Look up the element at the supplied index and read its value as `long`. Check the optional result before using it.
+  *>
+  fn long? Object.get_long_at(&self, sz index);
+  <*
+    Read short for `Object`. Returns `_get_integer(self, short, key)`.
+  *>
+  fn short? Object.get_short(&self, String key);
+  <*
+    Look up the element at the supplied index and read its value as `short`. Check the optional result before using it.
+  *>
+  fn short? Object.get_short_at(&self, sz index);
+
+  <*
+    @require self.is_indexable()
+  *>
+  fn sz Object.get_len(&self);
+
+  <*
+    @return "the number of elements in the object if it is a map or array."
+
+    @require self.is_map() || self.is_array()
+  *>
+  fn sz Object.len(&self);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? Object.to_format(&self, Formatter* formatter);
+  <*
+    Read uint128 for `Object`. Returns `_get_integer(self, uint128, key)`.
+  *>
+  fn uint128? Object.get_uint128(&self, String key);
+  <*
+    Look up the element at the supplied index and read its value as `uint128`. Check the optional result before using it.
+  *>
+  fn uint128? Object.get_uint128_at(&self, sz index);
+  <*
+    Read uint for `Object`. Returns `_get_integer(self, uint, key)`.
+  *>
+  fn uint? Object.get_uint(&self, String key);
+  <*
+    Look up the element at the supplied index and read its value as `uint`. Check the optional result before using it.
+  *>
+  fn uint? Object.get_uint_at(&self, sz index);
+  <*
+    Read ulong for `Object`. Returns `_get_integer(self, ulong, key)`.
+  *>
+  fn ulong? Object.get_ulong(&self, String key);
+  <*
+    Look up the element at the supplied index and read its value as `ulong`. Check the optional result before using it.
+  *>
+  fn ulong? Object.get_ulong_at(&self, sz index);
+  <*
+    Read ushort for `Object`. Returns `_get_integer(self, ushort, key)`.
+  *>
+  fn ushort? Object.get_ushort(&self, String key);
+  <*
+    Look up the element at the supplied index and read its value as `ushort`. Check the optional result before using it.
+  *>
+  fn ushort? Object.get_ushort_at(&self, sz index);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void Object.free(&self);
+
+  <*
+    @require self.is_indexable()
+  *>
+  fn void Object.push_object(&self, Object* to_append);
+
+  <*
+    @require self.is_indexable()
+  *>
+  fn void Object.set_object_at(&self, sz index, Object* to_set);
+  <*
+    Walk the contained objects and release their owned allocations before releasing the outer object.
+  *>
+  fn void recursively_free(Allocator allocator, FreeType* val);
+
+  <*
+    @require self.is_indexable()
+    @ensure return != null
+  *>
+  macro Object* Object.push(&self, value);
+  <*
+    Set for `Object`. Usage: `value.set(key, value)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/object.c3#L292)
+  *>
+  macro Object* Object.set(&self, String key, value);
+
+  <*
+    @require self.is_indexable()
+  *>
+  macro Object* Object.set_at(&self, sz index, value);
+
+  <*
+    @require @kindof(e) == ENUM
+  *>
+  macro Object* new_enum(Allocator allocator, e);
+
+  <*
+    @require self.is_keyable()
+    @require $EnumType::kind == ENUM
+  *>
+  macro Object.get_enum(&self, $EnumType, String key);
+
+  <*
+    @require self.is_indexable()
+    @require $EnumType::kind == ENUM
+  *>
+  macro Object.get_enum_at(&self, $EnumType, sz index);
+  <*
+    Convert the input to value.
+  *>
+  macro Object.to_value(&self, $Type, strict = true);
+
+  <*
+    @require $Type::kind.is_int() : "Expected an integer type."
+  *>
+  macro get_integer_value(Object* value, $Type);
+
+  <*
+    Iterate over all key/value pairs in this object when it is a map.
+    Does nothing if the object is not a map.
+  *>
+  macro void Object.@each_entry(&self; @body(String key, Object* value));
+
+  <*
+    Unmarshal a parsed dynamic Object* into a typed native C3 value.
+
+    #### Example:
+    ```
+    struct User { String name; int age; }
+    Object* dom = json::tparse(`{"name":"Alice","age":30}`)!;
+    User user;
+    object::unmarshal_to(tmem, dom, &user)!;
+    ```
+
+    **Note** slice allocations are not cleaned up on malformed data, and the
+    unmarshalled data will be partially allocated. `object::recursively_free` can be used
+    to clear such data.
+
+    @param allocator : "The allocator to use for slice allocations"
+    @param obj : "The Object* dynamic DOM tree"
+    @param out_ref : "The struct to unmarshal to"
+
+    @return? encoding::MALFORMED_DATA : "If the the output can't be populated with the object"
+    @require $defined(*out_ref) : "Expected a pointer"
+  *>
+  macro void? unmarshal_to(Allocator allocator, Object* obj, out_ref);
+  <*
+    Represents object in `collections/object`. Pass to `std.collections.object.unmarshal()` and `std.collections.object.get_integer_value()`.
+  *>
+  struct Object;

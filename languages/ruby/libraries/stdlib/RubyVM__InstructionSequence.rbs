@@ -1,0 +1,45 @@
+# The InstructionSequence class represents a compiled sequence of instructions for the Virtual Machine used in MRI. Not all implementations of Ruby may implement this class, and for the implementations that implement it, the methods defined and behavior of the methods can change in any version.
+class RubyVM::InstructionSequence < Object
+
+  # Returns the absolute path of this instruction sequence.
+  def absolute_path: () -> String?
+
+  # Returns the base label of this instruction sequence.
+  def base_label: () -> String
+
+  # Returns the instruction sequence as a `String` in human readable form.
+  def disasm: () -> String
+
+  # Returns the instruction sequence as a `String` in human readable form.
+  def disassemble: () -> String
+
+  # Iterate all direct child instruction sequences. Iteration order is implementation/version defined so that people should not rely on the order.
+  def each_child: () -> RubyVM::InstructionSequence
+
+  # Evaluates the instruction sequence and returns the result.
+  def eval: () -> untyped
+
+  # Returns the number of the first source line where the instruction sequence was loaded from.
+  def first_lineno: () -> Integer
+
+  # Returns a human-readable string representation of this instruction sequence, including the #label and #path.
+  def inspect: () -> String
+
+  # Returns the label of this instruction sequence.
+  def label: () -> String
+
+  # Returns the path of this instruction sequence.
+  def path: () -> String
+
+  # It returns recorded script lines if it is available. The script lines are not limited to the iseq range, but are entire lines of the source file.
+  def script_lines: () -> Array[String]?
+
+  # Returns an Array with 14 elements representing the instruction sequence with the following data:
+  def to_a: () -> Array[untyped]
+
+  # Returns serialized iseq binary format data as a String object. A corresponding iseq object is created by RubyVM::InstructionSequence.load_from_binary() method.
+  def to_binary: () -> String
+
+  # Return trace points in the instruction sequence. Return an array of [line, event_symbol] pair.
+  def trace_points: () -> Array[untyped]
+end

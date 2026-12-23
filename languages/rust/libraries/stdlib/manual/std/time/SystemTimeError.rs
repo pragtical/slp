@@ -1,0 +1,63 @@
+use std::time::SystemTimeError;
+
+/// An error returned from the duration_since and elapsed methods on SystemTime, used to learn how far in the opposite direction a system time lies.
+impl SystemTimeError {
+
+  /// Use `std::time::SystemTimeError::borrow(&self)` to obtain `&T`.
+  pub fn borrow(&self) -> &T { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::borrow_mut(&mut self)` to obtain `&mut T`.
+  pub fn borrow_mut(&mut self) -> &mut T { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::cause(&self)` to obtain `Option<&dyn Error>`.
+  pub fn cause(&self) -> Option<&dyn Error> { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::clone(&self)` to obtain `Self`.
+  pub fn clone(&self) -> Self { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::clone_from(&mut self, source: &Self)` to obtain `()`.
+  pub fn clone_from(&mut self, source: &Self) -> () { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::clone_into(&self, target: &mut T)` to obtain `()`.
+  pub fn clone_into(&self, target: &mut T) -> () { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::clone_to_uninit(&self, dest: *mut u8)` to obtain `()`.
+  pub fn clone_to_uninit(&self, dest: *mut u8) -> () { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::description(&self)` to obtain `&str`.
+  pub fn description(&self) -> &str { unimplemented!() }
+
+  /// Returns the positive duration which represents how far forward the second system time was from the first.
+  pub fn duration(&self) -> Duration { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::fmt(&self, f: &mut Formatter<'_>)` to obtain `Result`.
+  pub fn fmt(&self, f: &mut Formatter<'_>) -> Result { unimplemented!() }
+
+  /// Returns the argument unchanged.
+  pub fn from(t: T) -> T { unimplemented!() }
+
+  /// Calls U::from(self).
+  pub fn into(self) -> U { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::provide(&'a self, request: &mut Request<'a>)` to obtain `()`.
+  pub fn provide(&'a self, request: &mut Request<'a>) -> () { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::source(&self)` to obtain `Option<&(dyn Error + 'static)>`.
+  pub fn source(&self) -> Option<&(dyn Error + 'static)> { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::to_owned(&self)` to obtain `T`.
+  pub fn to_owned(&self) -> T { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::to_string(&self)` to obtain `String`.
+  pub fn to_string(&self) -> String { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::try_from(value: U)` to obtain `Result<T, !>`.
+  pub fn try_from(value: U) -> Result<T, !> { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::try_into(self)` to obtain `Result<U, <U as TryFrom<T>>::Error>`.
+  pub fn try_into(self) -> Result<U, <U as TryFrom<T>>::Error> { unimplemented!() }
+
+  /// Use `std::time::SystemTimeError::type_id(&self)` to obtain `TypeId`.
+  pub fn type_id(&self) -> TypeId { unimplemented!() }
+
+}

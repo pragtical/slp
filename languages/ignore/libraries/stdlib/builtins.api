@@ -1,0 +1,14 @@
+--- Re-include a previously ignored path.
+---@operator !
+
+--- Match zero or more directory levels between slashes.
+---@operator **
+
+--- Match characters within one path component.
+---@operator *
+
+--- Match a single non-separator character.
+---@operator ?
+
+--- Anchor a rule or restrict a trailing pattern to directories.
+---@operator /

@@ -1,0 +1,63 @@
+--- Load `@use "sass:list";` before accessing this module.
+---@module list
+---@container list
+---@requires sass:list @use "sass:list";
+
+--- Returns a copy of $list with $val added to the end.
+---@function append($list, $val, $separator: auto)
+---@scope list
+---@requires sass:list @use "sass:list";
+---@return list
+
+--- Returns the index of $value in $list.
+---@function index($list, $value)
+---@scope list
+---@requires sass:list @use "sass:list";
+---@return number | null
+
+--- Returns whether $list has square brackets.
+---@function is-bracketed($list)
+---@scope list
+---@requires sass:list @use "sass:list";
+---@return boolean
+
+--- Returns a new list containing the elements of $list1 followed by the elements of $list2.
+---@function join($list1, $list2, $separator: auto, $bracketed: auto)
+---@scope list
+---@requires sass:list @use "sass:list";
+---@return list
+
+--- Returns the length of $list.
+---@function length($list)
+---@scope list
+---@requires sass:list @use "sass:list";
+---@return number
+
+--- Returns the name of the separator used by $list, either space, comma, or slash.
+---@function separator($list)
+---@scope list
+---@requires sass:list @use "sass:list";
+---@return unquoted string
+
+--- Returns the element of $list at index $n.
+---@function nth($list, $n)
+---@scope list
+---@requires sass:list @use "sass:list";
+
+--- Returns a copy of $list with the element at index $n replaced with $value.
+---@function set-nth($list, $n, $value)
+---@scope list
+---@requires sass:list @use "sass:list";
+---@return list
+
+--- Returns a slash-separated list that contains $elements.
+---@function slash($elements...)
+---@scope list
+---@requires sass:list @use "sass:list";
+---@return list
+
+--- Combines every list in $lists into a single list of sub-lists.
+---@function zip($lists...)
+---@scope list
+---@requires sass:list @use "sass:list";
+---@return list

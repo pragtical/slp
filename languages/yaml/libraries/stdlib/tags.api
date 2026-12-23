@@ -1,0 +1,41 @@
+--- Declare the YAML version before a document start marker, for example `%YAML 1.2`.
+---@keyword %YAML
+
+--- Bind a tag handle to its prefix for the next document. End the directive block with `---`.
+---@keyword %TAG
+
+--- Force string interpretation. For example, `!!str 001` keeps the leading zeros.
+---@keyword !!str
+
+--- Resolve the scalar as an integer under the active schema.
+---@keyword !!int
+
+--- Resolve a floating-point scalar. The core schema includes `.inf` and `.nan`.
+---@keyword !!float
+
+--- Resolve a boolean scalar. Use `true` or `false` for portable core-schema input.
+---@keyword !!bool
+
+--- Represent an absent value explicitly. A quoted empty string remains distinct.
+---@keyword !!null
+
+--- Construct an ordered sequence, for example `!!seq [a, b]`.
+---@keyword !!seq
+
+--- Construct a mapping. Keys must be unique within the mapping.
+---@keyword !!map
+
+--- Attach an anchor to a node, for example `&defaults`. Refer to the anchored value later using an alias.
+---@keyword &
+
+--- Reference a previous anchor by name, for example `*defaults`.
+---@keyword *
+
+--- A question mark followed by whitespace introduces an explicit mapping key, including a collection.
+---@keyword ?
+
+--- Fold a block of prose and strip its final line break.
+---@keyword >-
+
+--- Fold a block of prose and keep its trailing line breaks.
+---@keyword >+

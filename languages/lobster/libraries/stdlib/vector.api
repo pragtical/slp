@@ -1,0 +1,18 @@
+--- A resizable sequence whose elements share a type. Build a vector with a literal such as `[1, 2, 3]`.
+---@class vector
+---@container vector
+
+--- Add a value at the end of the vector. The value must match the element type.
+---@method push(value)
+---@scope vector
+---@return void
+
+--- Remove and return the last element. Check the length first for a vector that may be empty.
+---@method pop()
+---@scope vector
+---@return T
+
+--- Read the element count. Subtract one for the last index of a nonempty vector.
+---@method len()
+---@scope vector
+---@return int

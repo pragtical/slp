@@ -1,0 +1,6 @@
+# Raised to stop the iteration, in particular by Enumerator#next. It is rescued by Kernel#loop.
+class StopIteration < IndexError
+
+  # Returns the return value of the iterator.
+  def result: () -> untyped
+end

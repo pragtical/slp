@@ -1,0 +1,24 @@
+--- Enables the MQTT protocol for the given virtual server.
+--- Valid contexts: `stream, server`.
+---@directive mqtt
+---@syntax mqtt on | off;
+
+--- This directive appeared in version 1.25.1.
+--- Valid contexts: `stream, server`.
+---@directive mqtt_buffers
+---@syntax mqtt_buffers number size;
+
+--- Sets the size of the buffer used for writing a modified message. By default, the buffer size is equal to one memory page. This is either 4K or 8K, depending on a platform. It can be made smaller, however.
+--- Valid contexts: `server`.
+---@directive mqtt_rewrite_buffer_size
+---@syntax mqtt_rewrite_buffer_size size;
+
+--- Sets the message field to the given value for CONNECT message. The following fields are supported: clientid, username, and password. The value can contain text, variables, and their combination.
+--- Valid contexts: `server`.
+---@directive mqtt_set_connect
+---@syntax mqtt_set_connect field value;
+
+--- Enables the MQTT protocol for the given virtual server.
+--- Valid contexts: `stream, server`.
+---@directive ngx_stream_mqtt_filter_module
+---@syntax mqtt on | off;

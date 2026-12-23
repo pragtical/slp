@@ -1,0 +1,172 @@
+--- Load `@use "sass:color";` before accessing this module.
+---@module color
+---@container color
+---@requires sass:color @use "sass:color";
+
+--- Increases or decreases one or more channels of $color by fixed amounts.
+---@function adjust($color, $red: null, $green: null, $blue: null, $hue: null, $saturation: null, $lightness: null, $whiteness: null, $blackness: null, $x: null, $y: null, $z: null, $chroma: null, $alpha: null, $space: null)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return color
+
+--- Sets one or more channels of a color to new values.
+---@function change($color, $red: null, $green: null, $blue: null, $hue: null, $saturation: null, $lightness: null, $whiteness: null, $blackness: null, $x: null, $y: null, $z: null, $chroma: null, $alpha: null, $space: null)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return color
+
+--- Returns the value of $channel in $space, which defaults to $color’s space. The $channel must be a quoted string, and the $space must be an unquoted string.
+---@function channel($color, $channel, $space: null)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return number
+
+--- Returns the complement of $color in $space.
+---@function complement($color, $space: null)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return color
+
+--- Returns a gray color with the same lightness as $color.
+---@function grayscale($color)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return color
+
+--- Returns an unquoted string that represents $color in the #AARRGGBB format expected by Internet Explorer’s -ms-filter property.
+---@function ie-hex-str($color)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return unquoted string
+
+--- Returns the inverse or negative of $color in $space.
+---@function invert($color, $weight: 100%, $space: null)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return color
+
+--- Returns whether $color is in a legacy color space.
+---@function is-legacy($color)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return boolean
+
+--- Returns whether $channel is missing in $color. The $channel must be a quoted string.
+---@function is-missing($color, $channel)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return boolean
+
+--- Returns whether $color’s $channel is powerless in $space, which defaults to $color’s space. The $channel must be a quoted string and the $space must be an unquoted string.
+---@function is-powerless($color, $channel, $space: null)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return boolean
+
+--- Returns a color that’s a mixture of $color1 and $color2 using $method, which is the name of a color space, optionally followed by a hue interpolation method if it’s a polar color space (hsl, hwb, lch, or oklch).
+---@function mix($color1, $color2, $weight: 50%, $method: null)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return color
+
+--- Returns whether $color1 and $color2 visually render as the same color. Unlike ==, this considers colors to be equivalent even if they’re in different color spaces as long as they represent the same color value in the xyz color space. This treats missing channels as equivalent to zero.
+---@function same($color1, $color2)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return boolean
+
+--- Fluidly scales one or more properties of $color.
+---@function scale($color, $red: null, $green: null, $blue: null, $saturation: null, $lightness: null, $whiteness: null, $blackness: null, $x: null, $y: null, $z: null, $chroma: null, $alpha: null, $space: null)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return color
+
+--- Returns the name of $color’s space as an unquoted string.
+---@function space($color)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return unquoted string
+
+--- Returns a visually similar color to $color in the gamut of $space, which defaults to $color’s space. If $color is already in-gamut for $space, it’s returned as-is. This always returns a color in $color’s original space. The $space must be an unquoted string.
+---@function to-gamut($color, $space: null, $method: null)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return color
+
+--- Converts $color into the given $space, which must be an unquoted string.
+---@function to-space($color, $space)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return color
+
+--- Returns the alpha channel of $color as a number between 0 and 1.
+---@function alpha($color)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return number
+
+--- Returns the HWB blackness of $color as a number between 0% and 100%.
+---@function blackness($color)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return number
+
+--- Returns the blue channel of $color as a number between 0 and 255.
+---@function blue($color)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return number
+
+--- Returns the green channel of $color as a number between 0 and 255.
+---@function green($color)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return number
+
+--- Returns the hue of $color as a number between 0deg and 360deg.
+---@function hue($color)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return number
+
+--- Returns the HSL lightness of $color as a number between 0% and 100%.
+---@function lightness($color)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return number
+
+--- Returns the red channel of $color as a number between 0 and 255.
+---@function red($color)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return number
+
+--- Returns the HSL saturation of $color as a number between 0% and 100%.
+---@function saturation($color)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return number
+
+--- Returns the HWB whiteness of $color as a number between 0% and 100%.
+---@function whiteness($color)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return number
+
+--- Combine hue, whiteness and blackness. Use percentages for the last two channels.
+---@function hwb($hue $whiteness $blackness)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return color
+
+--- Combine hue, whiteness and blackness. Use percentages for the last two channels.
+---@function hwb($hue $whiteness $blackness / $alpha)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return color
+
+--- Combine hue, whiteness and blackness. Use percentages for the last two channels.
+---@function hwb($hue, $whiteness, $blackness, $alpha: 1)
+---@scope color
+---@requires sass:color @use "sass:color";
+---@return color

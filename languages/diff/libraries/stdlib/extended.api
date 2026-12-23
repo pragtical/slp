@@ -1,0 +1,32 @@
+--- Record the previous octal file mode before a permissions change. A corresponding `new mode` line follows.
+---@keyword old mode
+
+--- Record the octal mode after a permissions change, for example `100755` for an executable regular file.
+---@keyword new mode
+
+--- Record the octal mode of a removed path before its deletion.
+---@keyword deleted file mode
+
+--- Introduce the mode of a file absent from the original tree.
+---@keyword new file mode
+
+--- Name the source of a copied file relative to the tree. Pair it with `copy to`.
+---@keyword copy from
+
+--- Give the destination of a copy. Extended headers omit the usual `a/` and `b/` prefixes.
+---@keyword copy to
+
+--- Name the original path of a moved file before `rename to`.
+---@keyword rename from
+
+--- Supply the destination of a rename relative to the repository root.
+---@keyword rename to
+
+--- Percentage of unchanged lines after a rename or copy. A value of `100%` denotes identical contents.
+---@keyword similarity index
+
+--- Percentage of lines rewritten between the two versions.
+---@keyword dissimilarity index
+
+--- Start a combined hunk for a two-parent merge. The header contains an old range for each parent and one new range.
+---@keyword @@@

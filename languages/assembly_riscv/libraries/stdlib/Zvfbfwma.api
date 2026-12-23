@@ -1,0 +1,11 @@
+--- Performs a BFloat16 multiply-accumulate operation on each element in vector register vs2 with scalar register rs1, accumulating results in vector register vd according to mask vm. This is a widening operation that produces single-precision results.
+---@instruction vfwmaccbf16.vf
+---@syntax vfwmaccbf16.vf vd, fs1, vs2[, v0.t]
+---@provider RISC-V · Zvfbfwma
+---@example vfwmaccbf16.vf v8, fa1, v24, v0.t
+
+--- Performs a BFloat16 multiply-accumulate operation on each element in vector register vs2 with the corresponding element in vector register vs1, accumulating results in vector register vd according to mask vm. This is a widening operation that produces single-precision results.
+---@instruction vfwmaccbf16.vv
+---@syntax vfwmaccbf16.vv vd, vs1, vs2[, v0.t]
+---@provider RISC-V · Zvfbfwma
+---@example vfwmaccbf16.vv v8, v16, v24, v0.t

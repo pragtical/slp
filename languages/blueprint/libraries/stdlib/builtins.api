@@ -1,0 +1,35 @@
+--- Select a namespace and its API version.
+---@keyword using
+
+--- Describe the widget tree of a composite widget.
+---@keyword template
+
+--- Keep a property synchronized with an expression.
+---@keyword bind
+
+--- List CSS classes for a widget.
+---@keyword styles
+
+--- Children of the current object.
+---@keyword children
+
+--- Layout direction of an orientable widget.
+---@property orientation
+---@value horizontal
+---@value vertical
+
+--- Horizontal alignment within the parent.
+---@property halign
+---@value fill
+---@value start
+---@value end
+---@value center
+---@value baseline
+
+--- Vertical alignment within the parent.
+---@property valign
+---@value fill
+---@value start
+---@value end
+---@value center
+---@value baseline

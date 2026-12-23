@@ -1,0 +1,20 @@
+--- Draw a quadratic Bezier curve whose control points are given by the three required arguments (x1,y1), (x2,y2), and (x3,y3). That is, the curve runs from (x1,y1) to (x3,y3), is quadratic, and is such that the tangent line at (x1,y1) passes through (x2,y2), as does the tangent line at (x3,y3).
+---@directive qbezier
+---@syntax \qbezier(x1,y1)(x2,y2)(x3,y3)
+---@example \qbezier[num](x1,y1)(x2,y2)(x3,y3)
+
+--- Insert a horizontal space of 1/2em, 1em, or 2em. The em is a length defined by a font designer, often thought of as being the width of a capital M. One advantage of describing space in ems is that it can be more portable across documents than an absolute measurement such as points (Lengths/em).
+---@directive qquad
+---@syntax \qquad
+
+--- Insert a horizontal space of 1/2em, 1em, or 2em. The em is a length defined by a font designer, often thought of as being the width of a capital M. One advantage of describing space in ems is that it can be more portable across documents than an absolute measurement such as points (Lengths/em).
+---@directive quad
+---@syntax \quad
+
+--- Insert „ in text mode. Terminate the control word with `{}` before another letter.
+---@directive quotedblbase
+---@syntax \quotedblbase
+
+--- Insert ‚ in text mode. Terminate the control word with `{}` before another letter.
+---@directive quotesinglbase
+---@syntax \quotesinglbase

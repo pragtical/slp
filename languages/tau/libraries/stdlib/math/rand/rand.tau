@@ -1,0 +1,44 @@
+# Import `math/rand` and use `rand.` to access its exports.
+rand = import("math/rand")
+
+# New returns a source of random numbers seeded with seed. Two sources with
+# the same seed give the same sequence.
+New = fn(seed) {}
+
+# Seed restarts the sequence of the module from seed, for a program that wants
+# the same numbers on every run. The state is written into the source that is
+# already there, since a function assigning to global would only be writing to
+# a name of its own.
+Seed = fn(seed) {}
+
+# Use `rand.Int()` after importing `math/rand`.
+Int = fn() {}
+
+# Use `rand.Intn(n)` after importing `math/rand`.
+Intn = fn(n) {}
+
+# Use `rand.Float()` after importing `math/rand`.
+Float = fn() {}
+
+# Use `rand.Bool()` after importing `math/rand`.
+Bool = fn() {}
+
+# Use `rand.Bytes(n)` after importing `math/rand`.
+Bytes = fn(n) {}
+
+# Use `rand.Perm(n)` after importing `math/rand`.
+Perm = fn(n) {}
+
+# Use `rand.Shuffle(xs)` after importing `math/rand`.
+Shuffle = fn(xs) {}
+
+# Use `rand.Choice(xs)` after importing `math/rand`.
+Choice = fn(xs) {}
+
+# Crypto returns n bytes from the system generator, the ones to use for keys,
+# tokens and passwords. Unlike the rest of the module it can fail, when
+# /dev/urandom isn't there.
+#
+# ponytail: /dev/urandom rather than getrandom(2), so no C is needed. On
+# Windows it fails, which is where a sys_getrandom would have to go.
+Crypto = fn(n) {}

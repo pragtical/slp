@@ -1,0 +1,9 @@
+--- Enables or disables module processing in a surrounding location.
+--- Valid contexts: `location`.
+---@directive ngx_http_random_index_module
+---@syntax random_index on | off;
+
+--- Enables or disables module processing in a surrounding location.
+--- Valid contexts: `location`.
+---@directive random_index
+---@syntax random_index on | off;

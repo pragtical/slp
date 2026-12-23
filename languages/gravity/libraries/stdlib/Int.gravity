@@ -1,0 +1,22 @@
+/// Gravity integer value. Numeric bounds depend on the runtime build.
+class Int {
+  /// Lower numeric limit exposed by the runtime.
+  /// @return Int
+  static var min;
+
+  /// Upper numeric limit exposed by the runtime.
+  /// @return Int
+  static var max;
+
+  /// Convert degrees to radians. For example, `180.radians` is approximately π.
+  /// @return Float
+  var radians;
+
+  /// Convert radians to degrees for display.
+  /// @return Float
+  var degrees;
+
+  /// Return a random integer between two integer bounds.
+  /// @return Int
+  static func random(low, high) {}
+}

@@ -1,0 +1,52 @@
+--- Load `@use "sass:selector";` before accessing this module.
+---@module selector
+---@container selector
+---@requires sass:selector @use "sass:selector";
+
+--- Returns whether the selector $super matches all the elements that the selector $sub matches.
+---@function is-superselector($super, $sub)
+---@scope selector
+---@requires sass:selector @use "sass:selector";
+---@return boolean
+
+--- Combines $selectors without descendant combinators—that is, without whitespace between them.
+---@function append($selectors...)
+---@scope selector
+---@requires sass:selector @use "sass:selector";
+---@return selector
+
+--- Extends $selector as with the @extend rule.
+---@function extend($selector, $extendee, $extender)
+---@scope selector
+---@requires sass:selector @use "sass:selector";
+---@return selector
+
+--- Combines $selectors as though they were nested within one another in the stylesheet.
+---@function nest($selectors...)
+---@scope selector
+---@requires sass:selector @use "sass:selector";
+---@return selector
+
+--- Returns $selector in the selector value format.
+---@function parse($selector)
+---@scope selector
+---@requires sass:selector @use "sass:selector";
+---@return selector
+
+--- Returns a copy of $selector with all instances of $original replaced by $replacement.
+---@function replace($selector, $original, $replacement)
+---@scope selector
+---@requires sass:selector @use "sass:selector";
+---@return selector
+
+--- Returns a selector that matches only elements matched by both $selector1 and $selector2.
+---@function unify($selector1, $selector2)
+---@scope selector
+---@requires sass:selector @use "sass:selector";
+---@return selector | null
+
+--- Returns a list of simple selectors in $selector.
+---@function simple-selectors($selector)
+---@scope selector
+---@requires sass:selector @use "sass:selector";
+---@return list

@@ -1,0 +1,66 @@
+# The GC module provides an interface to Ruby's mark-and-sweep garbage collection mechanism.
+class GC
+
+  # Sets or gets information about the current GC config.
+  def self.config: () -> Hash[Symbol, untyped]
+
+  # Sets or gets information about the current GC config.
+  def self.config: (Hash[Symbol, untyped]) -> Hash[Symbol, untyped]
+
+  # Returns the number of times GC has occurred since the process started.
+  def self.count: () -> Integer
+
+  # Disables garbage collection, returning `true` if garbage collection was already disabled.
+  def self.disable: () -> bool
+
+  # Enables garbage collection, returning `true` if garbage collection was previously disabled.
+  def self.enable: () -> bool
+
+  # Initiates garbage collection, even if manually disabled.
+  def self.start: (?immediate_sweep: boolish, ?immediate_mark: boolish, ?full_mark: boolish) -> nil
+
+  # Returns a Hash containing information about the GC.
+  def self.stat: (?Hash[Symbol, untyped]? hash) -> Hash[Symbol, untyped]
+
+  # Returns a Hash containing information about the GC.
+  def self.stat: (Symbol key) -> Integer
+
+  # Returns the measure_total_time flag (default: `true`). Note that measurement can affect the application's performance.
+  def self.measure_total_time: () -> bool
+
+  # Returns whether or not automatic compaction has been enabled.
+  def self.auto_compact: () -> bool
+
+  # Returns information for heaps in the GC.
+  def self.stat_heap: (?Integer? heap_name, ?Hash[Symbol, untyped]? hash) -> Hash[Symbol, untyped]
+
+  # Returns information for heaps in the GC.
+  def self.stat_heap: (Integer heap_name, Symbol key) -> Integer
+
+  # Returns information about object moved in the most recent GC compaction.
+  def self.latest_compact_info: () -> compact_info
+
+  # Returns the current status of GC stress mode.
+  def self.stress: () -> (Integer | bool)
+
+  # Returns the measured GC total time in nanoseconds.
+  def self.total_time: () -> Integer
+
+  # This function compacts objects together in Ruby's heap. It eliminates unused space (or fragmentation) in the heap by moving objects in to that unused space. This function returns a hash which contains statistics about which objects were moved. See `GC.latest_gc_info` for details about compaction statistics.
+  def self.compact: () -> compact_info
+
+  # Verify compaction reference consistency.
+  def self.verify_compaction_references: (?toward: :empty | untyped, ?double_heap: boolish, ?expand_heap: boolish) -> compact_info
+
+  # Verify internal consistency.
+  def self.verify_internal_consistency: () -> nil
+
+  # Returns information about the most recent garbage collection.
+  def self.latest_gc_info: (?Hash[Symbol, untyped]? hash) -> Hash[Symbol, untyped]
+
+  # Returns information about the most recent garbage collection.
+  def self.latest_gc_info: (Symbol key) -> untyped
+
+  # Alias of GC.start
+  def garbage_collect: (?immediate_sweep: boolish immediate_sweep, ?immediate_mark: boolish immediate_mark, ?full_mark: boolish full_mark) -> nil
+end

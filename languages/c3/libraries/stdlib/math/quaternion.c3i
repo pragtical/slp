@@ -1,0 +1,158 @@
+<*
+  Use `import std::math::quaternion;` for quaternion support. The module provides `Quat`, `Quaternion`, `Quaternionf` and `from_axis_angle`.
+*>
+module std::math::quaternion;
+
+  <*
+    Alias for `QuaternionNumber {float}` in `std::math::quaternion`.
+  *>
+  alias Quat;
+
+  <*
+    Alias for `QuaternionNumber {double}` in `std::math::quaternion`.
+  *>
+  alias Quaternion;
+
+  <*
+    Alias for `QuaternionNumber {float}` in `std::math::quaternion`.
+  *>
+  alias Quaternionf;
+  <*
+    Identity constant used by `math/quaternion`. Refer to the named constant so the value follows the selected target.
+  *>
+  const QuaternionNumber IDENTITY;
+  <*
+    Return the conjugate, preserving the real part and reversing the sign of the imaginary components.
+  *>
+  fn QuaternionNumber QuaternionNumber.conjugate(self);
+  <*
+    Invert for `QuaternionNumber`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/math/quaternion.c3#L52)
+  *>
+  fn QuaternionNumber QuaternionNumber.invert(self);
+  <*
+    Compute the product.
+  *>
+  fn QuaternionNumber QuaternionNumber.mul(self, QuaternionNumber b);
+  <*
+    Interpolate between two orientations. Spherical interpolation follows the rotation arc while normalized linear interpolation renormalizes a linear blend.
+  *>
+  fn QuaternionNumber QuaternionNumber.nlerp(self, QuaternionNumber q2, Real amount);
+  <*
+    Interpolate between two orientations. Spherical interpolation follows the rotation arc while normalized linear interpolation renormalizes a linear blend.
+  *>
+  fn QuaternionNumber QuaternionNumber.slerp(self, QuaternionNumber q2, Real amount);
+  <*
+    Transform for `QuaternionNumber`. Usage: `value.transform(transform)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/math/quaternion.c3#L60)
+  *>
+  fn QuaternionNumber QuaternionNumber.transform(self, Matrix4x4{Real} transform);
+  <*
+    Construct `QuaternionNumber` from axis angle.
+  *>
+  fn QuaternionNumber from_axis_angle(Real[<3>] axis, Real angle);
+  <*
+    Extract the orientation using the specified Euler angle order. Angles are measured in radians.
+  *>
+  fn QuaternionNumber from_euler(Real pitch, Real yaw, Real roll);
+
+  <*
+    Create a quaternion transform from `from` to `to`, assuming they are not parallel and that they are
+    normalized. Use `from_rotation` for non-normalized vectors.
+
+    @require from.is_normalized() : "Expected 'from' to be normalized"
+    @require to.is_normalized() : "Expected 'to' to be normalized"
+    @ensure return.is_normalized()
+  *>
+  fn QuaternionNumber from_normalized_rotation(Real[<3>] from, Real[<3>] to);
+
+  <*
+    Create a quaternion transform from `from` to `to`, assuming they are not parallel.
+    Use `from_normalized_rotation` for normalized vectors.
+
+    @ensure return.is_normalized()
+  *>
+  fn QuaternionNumber from_rotation(Real[<3>] from, Real[<3>] to);
+  <*
+    Apply the quaternion’s rotation to the three-dimensional vector. Use a unit quaternion for a pure rotation.
+  *>
+  fn Real[<3>] QuaternionNumber.rotate_vec3(self, Real[<3>] vector);
+
+  <*
+    Get the Euler angles equivalent to quaternion (roll, pitch, yaw)
+
+    @require math::is_approx(self.length_sq(), 1, QUATERNION_EPSILON) : "Expected a normalized quaternion"
+    @return "a vector containing { roll, pitch, yaw }"
+  *>
+  fn Real[<3>] QuaternionNumber.to_euler(self);
+
+  <*
+    @return "First 3 components is the axis, the last component is the angle"
+  *>
+  fn Real[<4>] QuaternionNumber.to_axis_angle(self);
+  <*
+    Test whether the input is normalized under the rules of `math/quaternion`. Returns `self.v.is_normalized()`.
+  *>
+  fn bool QuaternionNumber.is_normalized(self);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? QuaternionNumber.to_format(&self, Formatter* f);
+  <*
+    Convert the input to matrix.
+  *>
+  macro Matrix4x4{Real} QuaternionNumber.to_matrix(&self);
+  <*
+    Add corresponding components.
+  *>
+  macro QuaternionNumber QuaternionNumber.add(self, QuaternionNumber b);
+  <*
+    Add each for `QuaternionNumber`. Usage: `value.add_each(b)`.
+  *>
+  macro QuaternionNumber QuaternionNumber.add_each(self, Real b);
+  <*
+    Interpolate linearly between the endpoints. A factor of zero selects the first and one selects the second.
+  *>
+  macro QuaternionNumber QuaternionNumber.lerp(self, QuaternionNumber q2, Real amount);
+  <*
+    Reverse the sign of each component.
+  *>
+  macro QuaternionNumber QuaternionNumber.negate(self);
+  <*
+    Return a vector with unit length in the same direction. Check for zero length before normalizing.
+  *>
+  macro QuaternionNumber QuaternionNumber.normalize(self);
+  <*
+    Apply a scale factor along each coordinate axis.
+  *>
+  macro QuaternionNumber QuaternionNumber.scale(self, Real s);
+  <*
+    Subtract corresponding components.
+  *>
+  macro QuaternionNumber QuaternionNumber.sub(self, QuaternionNumber b);
+  <*
+    Sub each for `QuaternionNumber`. Usage: `value.sub_each(b)`.
+  *>
+  macro QuaternionNumber QuaternionNumber.sub_each(self, Real b);
+  <*
+    Convert the input to angle. Equivalent to `2 * math::acos(self.v.w)`.
+  *>
+  macro QuaternionNumber.to_angle(self);
+  <*
+    Compute the magnitude of the input from the sum of squared components. Returns `self.v.length()`.
+  *>
+  macro Real QuaternionNumber.length(self);
+  <*
+    Returns `self.v.length_sq()`.
+  *>
+  macro Real QuaternionNumber.length_sq(self);
+  <*
+    Compare corresponding components for equality. For approximate floating-point comparisons use a tolerance.
+  *>
+  macro bool QuaternionNumber.equals(self, QuaternionNumber other);
+  <*
+    Compare corresponding components for inequality. For approximate floating-point comparisons use a tolerance.
+  *>
+  macro bool QuaternionNumber.not_equals(self, QuaternionNumber other);
+  <*
+    Represents quaternion number in `math/quaternion`. Returned by `std.math.quaternion.from_axis_angle()` and `std.math.quaternion.from_euler()`.
+  *>
+  union QuaternionNumber;

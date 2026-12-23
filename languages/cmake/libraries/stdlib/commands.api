@@ -1,0 +1,2438 @@
+--- Add preprocessor definitions to the compilation of source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_compile_definitions.html)
+---@function add_compile_definitions(<definition> ...)
+
+--- Add options to the compilation of source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_compile_options.html)
+---@function add_compile_options(<option> ...)
+
+--- Add a custom build rule to the generated build system.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_custom_command.html)
+---@function add_custom_command(OUTPUT <output1> [<output2> ...] COMMAND <command1> [ARGS] [<args1>...] [...])
+
+--- Add a custom build rule to the generated build system.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_custom_command.html)
+---@function add_custom_command(TARGET <target> PRE_BUILD | PRE_LINK | POST_BUILD [...])
+
+--- Add a custom build rule to the generated build system.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_custom_command.html)
+---@function add_custom_command(OUTPUT <output1> [<output2> ...] COMMAND <command1> [ARGS] [<args1>...] [COMMAND <command2> [ARGS] [<args2>...]] ... [MAIN_DEPENDENCY depend] [DEPENDS <depends>...] [BYPRODUCTS <files>...] [IMPLICIT_DEPENDS <lang1> <depend1> [<lang2> <depend2>] ...] [WORKING_DIRECTORY <dir>] [COMMENT <comment>] [DEPFILE <depfile>] [JOB_POOL <job_pool>] [JOB_SERVER_AWARE <bool>] [VERBATIM] [APPEND] [USES_TERMINAL] [CODEGEN] [COMMAND_EXPAND_LISTS] [DEPENDS_EXPLICIT_ONLY])
+
+--- Add a custom build rule to the generated build system.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_custom_command.html)
+---@function add_custom_command(TARGET <target> PRE_BUILD | PRE_LINK | POST_BUILD COMMAND <command1> [ARGS] [<args1>...] [COMMAND <command2> [ARGS] [<args2>...]] ... [BYPRODUCTS <files>...] [WORKING_DIRECTORY <dir>] [COMMENT <comment>] [VERBATIM] [COMMAND_EXPAND_LISTS] [USES_TERMINAL])
+
+--- Add a custom template rule to the generated build system.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_custom_rule.html)
+---@function add_custom_rule(<name> OUTPUT <output1> [<output2> ...] COMMAND <command1> [<args1>...] [...])
+
+--- Add a custom template rule to the generated build system.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_custom_rule.html)
+---@function add_custom_rule(<name> FROM_RULE <rule> [...])
+
+--- Add a custom template rule to the generated build system.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_custom_rule.html)
+---@function add_custom_rule(<name> OUTPUT <output1> [<output2> ...] COMMAND <command1> [<args1>...] [COMMAND <command2> [<args2>...]] ... [DEPENDS <depends>...] [BYPRODUCTS <files>...] [DEPFILE <depfile>] [CONFIGURATOR [FOR_FILE_SET <configurator>] [FOR_SOURCE <configurator>]] [GLOBAL])
+
+--- Add a custom template rule to the generated build system.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_custom_rule.html)
+---@function add_custom_rule(swig OUTPUT "<OUTFILE_DIR>/<BASE_NAME>${OUTFILE_EXT}" COMMAND ${SWIG_EXECUTABLE} "<SOURCE>" "<OUTFILE_DIR>/<BASE_NAME>${OUTFILE_EXT}" ${SWIG_LANGUAGE} <COMPILE_OPTIONS> CONFIGURATOR FOR_FILE_SET fileset_configurator FOR_SOURCE source_configurator)
+
+--- Add a custom template rule to the generated build system.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_custom_rule.html)
+---@function add_custom_rule(<name> FROM_RULE <rule> [CONFIGURATOR [FOR_FILE_SET <configurator> [CHAIN|OVERRIDE]] [FOR_SOURCE <configurator> [CHAIN|OVERRIDE]]] [GLOBAL])
+
+--- Add a target with no output so it will always be built.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_custom_target.html)
+---@function add_custom_target(Name [ALL] [command1 [<args1>...]] [COMMAND command2 [<args2>...]] ... [DEPENDS <depend>...] [BYPRODUCTS <file>...] [WORKING_DIRECTORY <dir>] [COMMENT <comment>] [JOB_POOL <job_pool>] [JOB_SERVER_AWARE <bool>] [VERBATIM] [USES_TERMINAL] [COMMAND_EXPAND_LISTS] [SOURCES <source>...])
+
+--- Add `-D` define flags to the compilation of source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_definitions.html)
+---@function add_definitions(-DFOO -DBAR ...)
+
+--- Add a dependency between top-level targets.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_dependencies.html)
+---@function add_dependencies(<target> <target-dependency>...)
+
+--- Add an executable to the project using the specified source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_executable.html)
+---@function add_executable(<name> <options>... <sources>...)
+---@value WIN32
+---@value MACOSX_BUNDLE
+---@value EXCLUDE_FROM_ALL
+---@value IMPORTED
+---@value ALIAS
+
+--- Add an executable to the project using the specified source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_executable.html)
+---@function add_executable(<name> IMPORTED [GLOBAL])
+---@value WIN32
+---@value MACOSX_BUNDLE
+---@value EXCLUDE_FROM_ALL
+---@value IMPORTED
+---@value ALIAS
+
+--- Add an executable to the project using the specified source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_executable.html)
+---@function add_executable(<name> ALIAS <target>)
+---@value WIN32
+---@value MACOSX_BUNDLE
+---@value EXCLUDE_FROM_ALL
+---@value IMPORTED
+---@value ALIAS
+
+--- Add a library to the project using the specified source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_library.html)
+---@function add_library(<name> [<type>] [EXCLUDE_FROM_ALL] <sources>...)
+---@value STATIC
+---@value SHARED
+---@value MODULE
+---@value OBJECT
+---@value INTERFACE
+---@value IMPORTED
+---@value ALIAS
+---@value EXCLUDE_FROM_ALL
+
+--- Add a library to the project using the specified source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_library.html)
+---@function add_library(<name> OBJECT <sources>...)
+---@value STATIC
+---@value SHARED
+---@value MODULE
+---@value OBJECT
+---@value INTERFACE
+---@value IMPORTED
+---@value ALIAS
+---@value EXCLUDE_FROM_ALL
+
+--- Add a library to the project using the specified source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_library.html)
+---@function add_library(<name> INTERFACE)
+---@value STATIC
+---@value SHARED
+---@value MODULE
+---@value OBJECT
+---@value INTERFACE
+---@value IMPORTED
+---@value ALIAS
+---@value EXCLUDE_FROM_ALL
+
+--- Add a library to the project using the specified source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_library.html)
+---@function add_library(<name> INTERFACE [EXCLUDE_FROM_ALL] <sources>...)
+---@value STATIC
+---@value SHARED
+---@value MODULE
+---@value OBJECT
+---@value INTERFACE
+---@value IMPORTED
+---@value ALIAS
+---@value EXCLUDE_FROM_ALL
+
+--- Add a library to the project using the specified source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_library.html)
+---@function add_library(<name> INTERFACE SYMBOLIC)
+---@value STATIC
+---@value SHARED
+---@value MODULE
+---@value OBJECT
+---@value INTERFACE
+---@value IMPORTED
+---@value ALIAS
+---@value EXCLUDE_FROM_ALL
+
+--- Add a library to the project using the specified source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_library.html)
+---@function add_library(<name> <type> IMPORTED [GLOBAL])
+---@value STATIC
+---@value SHARED
+---@value MODULE
+---@value OBJECT
+---@value INTERFACE
+---@value IMPORTED
+---@value ALIAS
+---@value EXCLUDE_FROM_ALL
+
+--- Add a library to the project using the specified source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_library.html)
+---@function add_library(<name> ALIAS <target>)
+---@value STATIC
+---@value SHARED
+---@value MODULE
+---@value OBJECT
+---@value INTERFACE
+---@value IMPORTED
+---@value ALIAS
+---@value EXCLUDE_FROM_ALL
+
+--- Add options to the link step for executable, shared library or module library targets in the current directory and below that are added after this command is invoked.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_link_options.html)
+---@function add_link_options(<option> ...)
+
+--- Add a subdirectory to the build.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_subdirectory.html)
+---@function add_subdirectory(source_dir [binary_dir] [EXCLUDE_FROM_ALL] [SYSTEM])
+
+--- Add a test to the project to be run by `ctest(1)`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_test.html)
+---@function add_test(NAME <name> COMMAND <command> [<arg>...] [CONFIGURATIONS <config>...] [WORKING_DIRECTORY <dir>] [COMMAND_EXPAND_LISTS] [BUILD_DEPENDS <dependencies>...])
+
+--- Add a test to the project to be run by `ctest(1)`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/add_test.html)
+---@function add_test(<name> <command> [<arg>...])
+
+--- Find all source files in a directory.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/aux_source_directory.html)
+---@function aux_source_directory(<dir> <variable>)
+
+--- Evaluate a group of commands with a dedicated variable and/or policy scope.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/block.html)
+---@function block([SCOPE_FOR [DIAGNOSTICS] [POLICIES] [VARIABLES]] [PROPAGATE <var-name>...])
+
+--- Break from an enclosing foreach or while loop.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/break.html)
+---@function break()
+
+--- Get a command line to build the current project. This is mainly intended for internal use by the `CTest` module.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/build_command.html)
+---@function build_command(<variable> [CONFIGURATION <config>] [PARALLEL_LEVEL <parallel>] [TARGET <target>] [PROJECT_NAME <projname>] # legacy, causes warning )
+
+--- Get a command line to build the current project. This is mainly intended for internal use by the `CTest` module.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/build_command.html)
+---@function build_command(<cachevariable> <makecommand>)
+
+--- Disallowed since version 3.0. See CMake Policy `CMP0036`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/build_name.html)
+---@function build_name(variable)
+
+--- Manage CMake Diagnostic settings. See the `cmake-diagnostics(7)` manual for a list of available categories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_diagnostic.html)
+---@function cmake_diagnostic(SET <category> <action> [RECURSE])
+
+--- Manage CMake Diagnostic settings. See the `cmake-diagnostics(7)` manual for a list of available categories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_diagnostic.html)
+---@function cmake_diagnostic(PROMOTE <category> <action> [NO_RECURSE])
+
+--- Manage CMake Diagnostic settings. See the `cmake-diagnostics(7)` manual for a list of available categories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_diagnostic.html)
+---@function cmake_diagnostic(DEMOTE <category> <action> [NO_RECURSE])
+
+--- Manage CMake Diagnostic settings. See the `cmake-diagnostics(7)` manual for a list of available categories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_diagnostic.html)
+---@function cmake_diagnostic(GET <diagnostic> <out-var>)
+
+--- Manage CMake Diagnostic settings. See the `cmake-diagnostics(7)` manual for a list of available categories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_diagnostic.html)
+---@function cmake_diagnostic(SET CMD_<CATEGORY> <action> [RECURSE])
+
+--- Manage CMake Diagnostic settings. See the `cmake-diagnostics(7)` manual for a list of available categories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_diagnostic.html)
+---@function cmake_diagnostic(PROMOTE CMD_<CATEGORY> <action> [NO_RECURSE])
+
+--- Manage CMake Diagnostic settings. See the `cmake-diagnostics(7)` manual for a list of available categories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_diagnostic.html)
+---@function cmake_diagnostic(DEMOTE CMD_<CATEGORY> <action> [NO_RECURSE])
+
+--- Enables interacting with the `CMake file API <cmake-file-api(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_file_api.html)
+---@function cmake_file_api(QUERY ...)
+
+--- Enables interacting with the `CMake file API <cmake-file-api(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_file_api.html)
+---@function cmake_file_api( QUERY API_VERSION <version> [CODEMODEL <versions>...] [CACHE <versions>...] [CMAKEFILES <versions>...] [TOOLCHAINS <versions>...] )
+
+--- Query various host system information.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_host_system_information.html)
+---@function cmake_host_system_information(RESULT <variable> QUERY [FROM_SYSROOT <bool>] <key> ...)
+
+--- Query various host system information.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_host_system_information.html)
+---@function cmake_host_system_information(RESULT <variable> QUERY WINDOWS_REGISTRY <key> ...)
+
+--- Query various host system information.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_host_system_information.html)
+---@function cmake_host_system_information(RESULT <variable> QUERY WINDOWS_REGISTRY <key> [VALUE_NAMES|SUBKEYS|VALUE <name>] [VIEW (64|32|64_32|32_64|HOST|TARGET|BOTH)] [SEPARATOR <separator>] [ERROR_VARIABLE <result>])
+
+--- Enables interacting with the `CMake Instrumentation API <cmake-instrumentation(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_instrumentation.html)
+---@function cmake_instrumentation( API_VERSION <version> DATA_VERSION <version> [HOOKS <hooks>...] [OPTIONS <options>...] [CALLBACK <callback>] [CUSTOM_CONTENT <name> <type> <content>] )
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(CALL <command> [<arg>...])
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(EVAL CODE <code>...)
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(DEFER <options>... CALL <command> [<arg>...])
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(SET_DEPENDENCY_PROVIDER <command> SUPPORTED_METHODS <methods>...)
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(GET_MESSAGE_LOG_LEVEL <out-var>)
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(EXIT <exit-code>)
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(TRACE <boolean> ...)
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(PRINT_TARGETS <filter>...)
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(PRINT_VARIABLES [{ ALL [<filter>...] | NAMED <vars>... }])
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(PRINT_PROPERTIES TARGETS <PRINT_PROPERTIES-TARGETS_>_ <targets>... <options>... [{ ALL [<filter>] | NAMED <properties>... }])
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(PRINT_PROPERTIES { SOURCES <PRINT_PROPERTIES-SOURCES_>_ <sources>... | DIRECTORIES <PRINT_PROPERTIES-DIRECTORIES_>_ <dirs>... | TESTS <PRINT_PROPERTIES-TESTS_>_ <tests>... | CACHE_ENTRIES <PRINT_PROPERTIES-CACHE_ENTRIES_>_ <entries>... } NAMED <properties>...)
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(DEFER [DIRECTORY <dir>] GET_CALL_IDS <var>)
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(DEFER [DIRECTORY <dir>] GET_CALL <id> <var>)
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(DEFER [DIRECTORY <dir>] CANCEL_CALL <id>...)
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(GET_MESSAGE_LOG_LEVEL <output_variable>)
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(PRINT_PROPERTIES TARGETS <targets>... <options>... [{ ALL [<filter>] | NAMED <properties>... }])
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(PRINT_PROPERTIES SOURCES <sources>... NAMED <properties>...)
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(PRINT_PROPERTIES DIRECTORIES <dirs>... NAMED <properties>...)
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(PRINT_PROPERTIES TESTS <tests>... NAMED <properties>...)
+
+--- Call meta-operations on CMake commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_language.html)
+---@function cmake_language(PRINT_PROPERTIES CACHE_ENTRIES <entries>... NAMED <properties>...)
+
+--- Require a minimum version of cmake.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_minimum_required.html)
+---@function cmake_minimum_required(VERSION <min>[...<policy_max>] [FATAL_ERROR])
+
+--- Parse function or macro arguments.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_parse_arguments.html)
+---@function cmake_parse_arguments(<prefix> <options> <one_value_keywords> <multi_value_keywords> <args>...)
+
+--- Parse function or macro arguments.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_parse_arguments.html)
+---@function cmake_parse_arguments(PARSE_ARGV <N> <prefix> <options> <one_value_keywords> <multi_value_keywords>)
+
+--- Parse function or macro arguments.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_parse_arguments.html)
+---@function cmake_parse_arguments(PARSE_ARGN <prefix> <options> <one_value_keywords> <multi_value_keywords>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> ROOT_NAME <GET ... ROOT_NAME_> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> ROOT_DIRECTORY <GET ... ROOT_DIRECTORY_> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> ROOT_PATH <GET ... ROOT_PATH_> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> FILENAME <GET ... FILENAME_> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> EXTENSION <GET ... EXTENSION_> [LAST_ONLY] <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> STEM <GET ... STEM_> [LAST_ONLY] <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> RELATIVE_PART <GET ... RELATIVE_PART_> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> PARENT_PATH <GET ... PARENT_PATH_> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(HAS_ROOT_NAME <path-var> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(HAS_ROOT_DIRECTORY <path-var> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(HAS_ROOT_PATH <path-var> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(HAS_FILENAME <path-var> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(HAS_EXTENSION <path-var> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(HAS_STEM <path-var> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(HAS_RELATIVE_PART <path-var> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(HAS_PARENT_PATH <path-var> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(IS_ABSOLUTE <path-var> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(IS_RELATIVE <path-var> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(IS_PREFIX <path-var> <input> [NORMALIZE] <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(COMPARE <input1> <op> <input2> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(SET <path-var> [NORMALIZE] <input>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(APPEND <path-var> [<input>...] [OUTPUT_VARIABLE <out-var>])
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(APPEND_STRING <path-var> [<input>...] [OUTPUT_VARIABLE <out-var>])
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(REMOVE_FILENAME <path-var> [OUTPUT_VARIABLE <out-var>])
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(REPLACE_FILENAME <path-var> <input> [OUTPUT_VARIABLE <out-var>])
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(REMOVE_EXTENSION <path-var> [LAST_ONLY] [OUTPUT_VARIABLE <out-var>])
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(REPLACE_EXTENSION <path-var> [LAST_ONLY] <input> [OUTPUT_VARIABLE <out-var>])
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(NORMAL_PATH <path-var> [OUTPUT_VARIABLE <out-var>])
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(RELATIVE_PATH <path-var> [BASE_DIRECTORY <input>] [OUTPUT_VARIABLE <out-var>])
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(ABSOLUTE_PATH <path-var> [BASE_DIRECTORY <input>] [NORMALIZE] [OUTPUT_VARIABLE <out-var>])
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(NATIVE_PATH <path-var> [NORMALIZE] <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(CONVERT <input> TO_CMAKE_PATH_LIST <CONVERT ... TO_CMAKE_PATH_LIST_> <out-var> [NORMALIZE])
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(CONVERT <input> TO_NATIVE_PATH_LIST <CONVERT ... TO_NATIVE_PATH_LIST_> <out-var> [NORMALIZE])
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(HASH <path-var> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> ROOT_NAME <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> ROOT_DIRECTORY <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> ROOT_PATH <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> FILENAME <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> EXTENSION [LAST_ONLY] <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> STEM [LAST_ONLY] <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> RELATIVE_PART <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(GET <path-var> PARENT_PATH <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(COMPARE <input1> EQUAL <input2> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(COMPARE <input1> NOT_EQUAL <input2> <out-var>)
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(CONVERT <input> TO_CMAKE_PATH_LIST <out-var> [NORMALIZE])
+
+--- This command is for the manipulation of paths. Only syntactic aspects of paths are handled, there is no interaction of any kind with any underlying file system. The path may represent a non-existing path or even one that is not allowed to exist on the current file system or platform. For operations that do interact with the filesystem, see the `file` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+---@function cmake_path(CONVERT <input> TO_NATIVE_PATH_LIST <out-var> [NORMALIZE])
+
+--- Process pkg-config format package files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_pkg_config.html)
+---@function cmake_pkg_config(EXTRACT <package> [<version>] [...])
+
+--- Process pkg-config format package files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_pkg_config.html)
+---@function cmake_pkg_config(POPULATE <package> [<version>] [...])
+
+--- Process pkg-config format package files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_pkg_config.html)
+---@function cmake_pkg_config(IMPORT <package> [<version>] [...])
+
+--- Process pkg-config format package files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_pkg_config.html)
+---@function cmake_pkg_config(EXTRACT <package> [<version>] [REQUIRED] [EXACT] [QUIET] [SYSTEM_INCLUDE_DIRS <path>...] [SYSTEM_LIBRARY_DIRS <path>...] [ALLOW_SYSTEM_INCLUDES <bool>] [ALLOW_SYSTEM_LIBS <bool>] [STRICTNESS <mode>] [ENV_MODE <mode>] [PC_LIBDIR <path>...] [PC_PATH <path>...] [DISABLE_UNINSTALLED <bool>] [PC_SYSROOT_DIR <path>] [TOP_BUILD_DIR <path>])
+
+--- Process pkg-config format package files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_pkg_config.html)
+---@function cmake_pkg_config(POPULATE <package> [<version>] [REQUIRED] [EXACT] [QUIET] [PREFIX <prefix>] [BIND_PC_REQUIRES <<name>=<target>>...] [STRICTNESS <mode>] [ENV_MODE <mode>] [PC_LIBDIR <path>...] [PC_PATH <path>...] [DISABLE_UNINSTALLED <bool>] [PC_SYSROOT_DIR <path>] [TOP_BUILD_DIR <path>])
+
+--- Process pkg-config format package files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_pkg_config.html)
+---@function cmake_pkg_config(IMPORT <package> [<version>] [REQUIRED] [EXACT] [QUIET] [NAME <name>] [PREFIX <prefix>] [BIND_PC_REQUIRES <<name>=<target>>...] [STRICTNESS <mode>] [ENV_MODE <mode>] [PC_LIBDIR <path>...] [PC_PATH <path>...] [DISABLE_UNINSTALLED <bool>] [PC_SYSROOT_DIR <path>] [TOP_BUILD_DIR <path>])
+
+--- Manage CMake Policy settings. See the `cmake-policies(7)` manual for defined policies.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/cmake_policy.html)
+---@function cmake_policy(PUSH)
+---@value SET
+---@value GET
+---@value VERSION
+---@value PUSH
+---@value POP
+
+--- Copy a file to another location and modify its contents.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/configure_file.html)
+---@function configure_file(<input> <output> [NO_SOURCE_PERMISSIONS | USE_SOURCE_PERMISSIONS | FILE_PERMISSIONS <permissions>...] [COPYONLY] [ESCAPE_QUOTES] [@ONLY] [NEWLINE_STYLE [UNIX|DOS|WIN32|LF|CRLF]])
+
+--- Continue to the top of enclosing foreach or while loop.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/continue.html)
+---@function continue()
+
+--- Create a test driver program that links together many small tests into a single executable. This is useful when building static executables with large libraries to shrink the total required size.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/create_test_sourcelist.html)
+---@function create_test_sourcelist(<sourceListName> <driverName> <test>... <options>...)
+
+--- Perform the `CTest Build Step` as a `Dashboard Client`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_build.html)
+---@function ctest_build([BUILD <build-dir>] [APPEND] [CONFIGURATION <config>] [PARALLEL_LEVEL <parallel>] [FLAGS <flags>] [PROJECT_NAME <project-name>] [TARGET <target-name>] [NUMBER_ERRORS <num-err-var>] [NUMBER_WARNINGS <num-warn-var>] [RETURN_VALUE <result-var>] [CAPTURE_CMAKE_ERROR <result-var>] [PRESET <preset>] [PRESETS_FILE <file>] )
+
+--- Perform the `CTest Configure Step` as a `Dashboard Client`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_configure.html)
+---@function ctest_configure([BUILD <build-dir>] [SOURCE <source-dir>] [APPEND] [OPTIONS <options>] [RETURN_VALUE <result-var>] [QUIET] [CAPTURE_CMAKE_ERROR <result-var>] [PRESET <preset>] [PRESETS_FILE <file>] )
+
+--- Perform the `CTest Coverage Step` as a `Dashboard Client`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_coverage.html)
+---@function ctest_coverage([BUILD <build-dir>] [APPEND] [LABELS <label>...] [RETURN_VALUE <result-var>] [CAPTURE_CMAKE_ERROR <result-var>] [QUIET] )
+
+--- Empties the binary directory.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_empty_binary_directory.html)
+---@function ctest_empty_binary_directory(<directory>)
+
+--- Perform the `CTest MemCheck Step` as a `Dashboard Client`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_memcheck.html)
+---@function ctest_memcheck([BUILD <build-dir>] [APPEND] [START <start-number>] [END <end-number>] [STRIDE <stride-number>] [EXCLUDE <exclude-regex>] [INCLUDE <include-regex>] [EXCLUDE_LABEL <label-exclude-regex>...] [INCLUDE_LABEL <label-include-regex>...] [EXCLUDE_FIXTURE <regex>] [EXCLUDE_FIXTURE_SETUP <regex>] [EXCLUDE_FIXTURE_CLEANUP <regex>] [PARALLEL_LEVEL <level>] [RESOURCE_SPEC_FILE <file>] [TEST_LOAD <threshold>] [SCHEDULE_RANDOM <ON|OFF>] [STOP_ON_FAILURE] [STOP_TIME <time-of-day>] [RETURN_VALUE <result-var>] [CAPTURE_CMAKE_ERROR <result-var>] [REPEAT <mode>:<n>] [OUTPUT_JUNIT <file>] [PRESET <preset>] [PRESETS_FILE <path>] [DEFECT_COUNT <defect-count-var>] [QUIET] )
+
+--- Read CTestCustom files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_read_custom_files.html)
+---@function ctest_read_custom_files(<directory>...)
+
+--- Run a `ctest -S` script.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_run_script.html)
+---@function ctest_run_script([NEW_PROCESS] <script-file>... [RETURN_VALUE <result-var>] )
+
+--- Sleep for some amount of time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_sleep.html)
+---@function ctest_sleep(<seconds>)
+
+--- Sleep for some amount of time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_sleep.html)
+---@function ctest_sleep(<time1> <duration> <time2>)
+
+--- Perform the `CTest Start Step` as a `Dashboard Client`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_start.html)
+---@function ctest_start(<model> [<source> [<binary>]] [GROUP <group>] [QUIET])
+
+--- Perform the `CTest Start Step` as a `Dashboard Client`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_start.html)
+---@function ctest_start([<model> [<source> [<binary>]]] [GROUP <group>] APPEND [QUIET])
+
+--- Perform the `CTest Submit Step` as a `Dashboard Client`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_submit.html)
+---@function ctest_submit([PARTS <part>...] [FILES <file>...] [SUBMIT_URL <url>] [BUILD_ID <result-var>] [HTTPHEADER <header>] [RETRY_COUNT <count>] [RETRY_DELAY <delay>] [RETURN_VALUE <result-var>] [CAPTURE_CMAKE_ERROR <result-var>] [QUIET] )
+
+--- Perform the `CTest Submit Step` as a `Dashboard Client`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_submit.html)
+---@function ctest_submit(HTTPHEADER "Authorization: Bearer <auth-token>")
+
+--- Perform the `CTest Submit Step` as a `Dashboard Client`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_submit.html)
+---@function ctest_submit(CDASH_UPLOAD <file> [CDASH_UPLOAD_TYPE <type>] [SUBMIT_URL <url>] [BUILD_ID <result-var>] [HTTPHEADER <header>] [RETRY_COUNT <count>] [RETRY_DELAY <delay>] [RETURN_VALUE <result-var>] [QUIET])
+
+--- Perform the `CTest Test Step` as a `Dashboard Client`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_test.html)
+---@function ctest_test([BUILD <build-dir>] [APPEND] [START <start-number>] [END <end-number>] [STRIDE <stride-number>] [EXCLUDE <exclude-regex>] [INCLUDE <include-regex>] [EXCLUDE_LABEL <label-exclude-regex>...] [INCLUDE_LABEL <label-include-regex>...] [EXCLUDE_FROM_FILE <filename>] [INCLUDE_FROM_FILE <filename>] [EXCLUDE_FIXTURE <regex>] [EXCLUDE_FIXTURE_SETUP <regex>] [EXCLUDE_FIXTURE_CLEANUP <regex>] [PARALLEL_LEVEL [<level>]] [RESOURCE_SPEC_FILE <file>] [TEST_LOAD <threshold>] [SCHEDULE_RANDOM <ON|OFF>] [STOP_ON_FAILURE] [STOP_TIME <time-of-day>] [RETURN_VALUE <result-var>] [CAPTURE_CMAKE_ERROR <result-var>] [REPEAT <mode>:<n>] [OUTPUT_JUNIT <file>] [PRESET <preset>] [PRESETS_FILE <file>] [QUIET] )
+
+--- Perform the `CTest Update Step` as a `Dashboard Client`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_update.html)
+---@function ctest_update([SOURCE <source-dir>] [RETURN_VALUE <result-var>] [VERSION_ONLY] [VERSION_OVERRIDE <version>] [CAPTURE_CMAKE_ERROR <result-var>] [QUIET])
+
+--- Upload files to a dashboard server as a `Dashboard Client`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/ctest_upload.html)
+---@function ctest_upload(FILES <file>... [QUIET] [CAPTURE_CMAKE_ERROR <result-var>])
+
+--- Define and document custom properties.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/define_property.html)
+---@function define_property(<GLOBAL | DIRECTORY | TARGET | SOURCE | TEST | VARIABLE | CACHED_VARIABLE> PROPERTY <name> [INHERITED] [BRIEF_DOCS <brief-doc> [<docs>...]] [FULL_DOCS <full-doc> [<docs>...]] [INITIALIZE_FROM_VARIABLE <variable>])
+
+--- Register tests with names and properties discovered at test time by `ctest(1)`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/discover_tests.html)
+---@function discover_tests(COMMAND <command> [<arg>...] [COMMAND_EXPAND_LISTS] [CONFIGURATIONS <config>...] DISCOVERY_ARGS <arg>... DISCOVERY_MATCH <regex> [DISCOVERY_PROPERTIES <key> <value> [<key> <value>]...] TEST_NAME <replacement> TEST_ARGS <replacement>... [TEST_PROPERTIES <key> <replacement> [<key> <replacement>]...] [BUILD_DEPENDS <dependencies>...] )
+
+--- Starts the else portion of an if block.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/else.html)
+---@function else([<condition>])
+
+--- Starts an elseif portion of an if block.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/elseif.html)
+---@function elseif(<condition>)
+
+--- Enable languages (CXX/C/OBJC/OBJCXX/Fortran/etc)
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/enable_language.html)
+---@function enable_language(<lang>... [OPTIONAL])
+
+--- Enables testing for the current directory and below:
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/enable_testing.html)
+---@function enable_testing()
+
+--- Ends a list of commands in a `block` and removes the scopes created by the `block` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/endblock.html)
+---@function endblock()
+
+--- Ends a list of commands in a foreach block.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/endforeach.html)
+---@function endforeach([<loop_var>])
+
+--- Ends a list of commands in a function block.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/endfunction.html)
+---@function endfunction([<name>])
+
+--- Ends a list of commands in an if block.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/endif.html)
+---@function endif([<condition>])
+
+--- Ends a list of commands in a macro block.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/endmacro.html)
+---@function endmacro([<name>])
+
+--- Ends a list of commands in a while block.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/endwhile.html)
+---@function endwhile([<condition>])
+
+--- Use the `execute_process` command instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/exec_program.html)
+---@function exec_program( <executable> [<working-dir>] [ARGS <arguments-to-executable>...] [OUTPUT_VARIABLE <var>] [RETURN_VALUE <var>] )
+
+--- Use the `execute_process` command instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/exec_program.html)
+---@function exec_program( some_command ${dir} ARGS arg_1 arg_2 args "\"<quoted-arg>\"" OUTPUT_VARIABLE output RETURN_VALUE result )
+
+--- Execute one or more child processes.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/execute_process.html)
+---@function execute_process(COMMAND <cmd1> [<arguments>] [COMMAND <cmd2> [<arguments>]]... [WORKING_DIRECTORY <directory>] [TIMEOUT <seconds>] [RESULT_VARIABLE <variable>] [RESULTS_VARIABLE <variable>] [OUTPUT_VARIABLE <variable>] [ERROR_VARIABLE <variable>] [INPUT_FILE <file>] [OUTPUT_FILE <file>] [ERROR_FILE <file>] [OUTPUT_QUIET] [ERROR_QUIET] [COMMAND_ECHO <where>] [OUTPUT_STRIP_TRAILING_WHITESPACE] [ERROR_STRIP_TRAILING_WHITESPACE] [ENCODING <name>] [ENVIRONMENT <variable=value>...] [ENVIRONMENT_MODIFICATION <env-mod-op>...] [ECHO_OUTPUT_VARIABLE] [ECHO_ERROR_VARIABLE] [COMMAND_ERROR_IS_FATAL <ANY|LAST|NONE>])
+
+--- Export targets or packages for outside projects to use them directly from the current project's build tree, without installation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/export.html)
+---@function export(TARGETS <target>... [...])
+
+--- Export targets or packages for outside projects to use them directly from the current project's build tree, without installation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/export.html)
+---@function export(EXPORT <export-name> [...])
+
+--- Export targets or packages for outside projects to use them directly from the current project's build tree, without installation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/export.html)
+---@function export(PACKAGE <PackageName>)
+
+--- Export targets or packages for outside projects to use them directly from the current project's build tree, without installation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/export.html)
+---@function export(SETUP <export-name> [...])
+
+--- Export targets or packages for outside projects to use them directly from the current project's build tree, without installation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/export.html)
+---@function export(PACKAGE_INFO <package-name> [...])
+
+--- Export targets or packages for outside projects to use them directly from the current project's build tree, without installation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/export.html)
+---@function export(SBOM <sbom-name> [...])
+
+--- Export targets or packages for outside projects to use them directly from the current project's build tree, without installation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/export.html)
+---@function export(TARGETS <target>... [NAMESPACE <namespace>] [APPEND] FILE <filename> [EXPORT_LINK_INTERFACE_LIBRARIES] [CXX_MODULES_DIRECTORY <directory>])
+
+--- Export targets or packages for outside projects to use them directly from the current project's build tree, without installation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/export.html)
+---@function export(TARGETS <target>... ANDROID_MK <filename>)
+
+--- Export targets or packages for outside projects to use them directly from the current project's build tree, without installation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/export.html)
+---@function export(EXPORT <export-name> [NAMESPACE <namespace>] [FILE <filename>] [CXX_MODULES_DIRECTORY <directory>] [EXPORT_PACKAGE_DEPENDENCIES])
+
+--- Export targets or packages for outside projects to use them directly from the current project's build tree, without installation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/export.html)
+---@function export(PACKAGE_INFO <package-name> EXPORT <export-name> [PROJECT <project-name>|NO_PROJECT_METADATA] [APPENDIX <appendix-name>] [LOWER_CASE_FILE] [VERSION <version> [COMPAT_VERSION <version>] [VERSION_SCHEMA <string>]] [DEFAULT_TARGETS <target>...] [DEFAULT_CONFIGURATIONS <config>...] [LICENSE <license-string>] [DEFAULT_LICENSE <license-string>] [DESCRIPTION <description-string>] [HOMEPAGE_URL <url-string>] [CXX_MODULES_DIRECTORY <directory>])
+
+--- Export targets or packages for outside projects to use them directly from the current project's build tree, without installation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/export.html)
+---@function export(SBOM <sbom-name> EXPORTS <export-names>... [FORMAT <string>] [PROJECT <project-name>|NO_PROJECT_METADATA] [VERSION <major>[.<minor>[.<patch>[.<tweak>]]]] [DATA_LICENSE <license-string>] [DEFAULT_LICENSE <license-string>] [DESCRIPTION <description-string>] [HOMEPAGE_URL <url-string>] [PACKAGE_URL <url-string>])
+
+--- Export targets or packages for outside projects to use them directly from the current project's build tree, without installation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/export.html)
+---@function export(SETUP <export-name> [PACKAGE_DEPENDENCY <dep> [ENABLED (<bool-true>|<bool-false>|AUTO)] [EXTRA_ARGS <args>...] ] [...] [TARGET <target> [XCFRAMEWORK_LOCATION <location>] ] [...] )
+
+--- Disallowed since version 3.0. See CMake Policy `CMP0033`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/export_library_dependencies.html)
+---@function export_library_dependencies(<file> [APPEND])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(READ <filename> <out-var> [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(STRINGS <filename> <out-var> [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(\<HASH\> <filename> <out-var>)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(TIMESTAMP <filename> <out-var> [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(DIFFERENT <out-var> FILES <file1> <file2>)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file({WRITE | APPEND} <filename> <content>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file({TOUCH | TOUCH_NOCREATE} <file>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(GENERATE OUTPUT <output-file> [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(CONFIGURE OUTPUT <output-file> CONTENT <content> [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file({GLOB | GLOB_RECURSE} <out-var> [...] <globbing-expr>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(MAKE_DIRECTORY <directories>... [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file({REMOVE | REMOVE_RECURSE } <files>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(RENAME <oldname> <newname> [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(COPY_FILE <oldname> <newname> [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file({COPY | INSTALL} <file>... DESTINATION <dir> [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(SIZE <filename> <out-var>)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(READ_SYMLINK <linkname> <out-var> [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(CREATE_LINK <original> <linkname> [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(CHMOD <files>... <directories>... PERMISSIONS <permissions>... [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(CHMOD_RECURSE <files>... <directories>... PERMISSIONS <permissions>... [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(REAL_PATH <path> <out-var> [BASE_DIRECTORY <dir>] [EXPAND_TILDE])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(RELATIVE_PATH <out-var> <directory> <file>)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file({TO_CMAKE_PATH | TO_NATIVE_PATH} <path> <out-var>)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(DOWNLOAD <url> [<file>] [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(UPLOAD <file> <url> [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(LOCK <path> [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(ARCHIVE_CREATE OUTPUT <archive> PATHS <paths>... [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(ARCHIVE_EXTRACT INPUT <archive> [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(READ <filename> <variable> [OFFSET <offset>] [LIMIT <max-in>] [HEX])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(STRINGS <filename> <variable> <options>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(<HASH> <filename> <variable>)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(TIMESTAMP <filename> <variable> [<format>] [UTC])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(DIFFERENT <variable> FILES <file1> <file2>)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(WRITE <filename> <content>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(APPEND <filename> <content>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(TOUCH <files>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(TOUCH_NOCREATE <files>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(GENERATE OUTPUT <output-file> <INPUT <input-file>|CONTENT <content>> [CONDITION <expression>] [TARGET <target>] [NO_SOURCE_PERMISSIONS | USE_SOURCE_PERMISSIONS | FILE_PERMISSIONS <permissions>...] [NEWLINE_STYLE [UNIX|DOS|WIN32|LF|CRLF]])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(CONFIGURE OUTPUT <output-file> CONTENT <content> [ESCAPE_QUOTES] [@ONLY] [NEWLINE_STYLE [UNIX|DOS|WIN32|LF|CRLF]])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(GLOB <variable> [LIST_DIRECTORIES true|false] [RELATIVE <path>] [CONFIGURE_DEPENDS] <globbing-expressions>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(GLOB_RECURSE <variable> [FOLLOW_SYMLINKS] [LIST_DIRECTORIES true|false] [RELATIVE <path>] [CONFIGURE_DEPENDS] <globbing-expressions>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(MAKE_DIRECTORY <directories>... [RESULT <result>])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(REMOVE <files>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(REMOVE_RECURSE <files>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(RENAME <oldname> <newname> [RESULT <result>] [NO_REPLACE])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(COPY_FILE <oldname> <newname> [RESULT <result>] [ONLY_IF_DIFFERENT] [INPUT_MAY_BE_RECENT])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(<COPY|INSTALL> <files>... DESTINATION <dir> [NO_SOURCE_PERMISSIONS | USE_SOURCE_PERMISSIONS] [FILE_PERMISSIONS <permissions>...] [DIRECTORY_PERMISSIONS <permissions>...] [FOLLOW_SYMLINK_CHAIN] [FILES_MATCHING] [[PATTERN <pattern> | REGEX <regex>] [EXCLUDE] [PERMISSIONS <permissions>...]] [...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(SIZE <filename> <variable>)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(READ_SYMLINK <linkname> <variable> [RESULT <result>])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(CREATE_LINK <original> <linkname> [RESULT <result>] [COPY_ON_ERROR] [SYMBOLIC])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(CHMOD <files>... <directories>... [PERMISSIONS <permissions>...] [FILE_PERMISSIONS <permissions>...] [DIRECTORY_PERMISSIONS <permissions>...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(CHMOD_RECURSE <files>... <directories>... [PERMISSIONS <permissions>...] [FILE_PERMISSIONS <permissions>...] [DIRECTORY_PERMISSIONS <permissions>...])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(RELATIVE_PATH <variable> <directory> <file>)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(TO_CMAKE_PATH "<path>" <variable>)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(TO_NATIVE_PATH "<path>" <variable>)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(DOWNLOAD <url> [<file>] <options>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(UPLOAD <file> <url> <options>...)
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(DOWNLOAD <url> HTTPHEADER "Authorization: Bearer <auth-token>" HTTPHEADER "UserAgent: Mozilla/5.0")
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(LOCK <path> [DIRECTORY] [RELEASE] [GUARD <FUNCTION|FILE|PROCESS>] [RESULT_VARIABLE <variable>] [TIMEOUT <seconds>])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(ARCHIVE_CREATE OUTPUT <archive> PATHS <paths>... [FORMAT <format>] [COMPRESSION <compression> [COMPRESSION_LEVEL <compression-level>]] [ENCODING <encoding>] [MTIME <mtime>] [THREADS <number>] [WORKING_DIRECTORY <dir>] [PATTERNS_EXCLUDE <pattern>...] [VERBOSE])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(ARCHIVE_EXTRACT INPUT <archive> [DESTINATION <dir>] [ENCODING <encoding>] [PATTERNS <pattern>...] [PATTERNS_EXCLUDE <pattern>...] [LIST_ONLY] [VERBOSE] [TOUCH])
+
+--- File manipulation command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/file.html)
+---@function file(GET_RUNTIME_DEPENDENCIES [RESOLVED_DEPENDENCIES_VAR <deps_var>] [UNRESOLVED_DEPENDENCIES_VAR <unresolved_deps_var>] [CONFLICTING_DEPENDENCIES_PREFIX <conflicting_deps_prefix>] [EXECUTABLES <executable_files>...] [LIBRARIES <library_files>...] [MODULES <module_files>...] [DIRECTORIES <directories>...] [BUNDLE_EXECUTABLE <bundle_executable_file>] [PRE_INCLUDE_REGEXES <regexes>...] [PRE_EXCLUDE_REGEXES <regexes>...] [POST_INCLUDE_REGEXES <regexes>...] [POST_EXCLUDE_REGEXES <regexes>...] [POST_INCLUDE_FILES <files>...] [POST_EXCLUDE_FILES <files>...] )
+
+--- Search for a file and cache its full path. Test the result before use because a failed lookup ends in `-NOTFOUND`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/find_file.html)
+---@function find_file(<VAR> <name> [<path>...])
+
+--- Search for a file and cache its full path. Test the result before use because a failed lookup ends in `-NOTFOUND`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/find_file.html)
+---@function find_file( <VAR> {<name> | NAMES <name>...} [HINTS {<path> | ENV <var>}...] [PATHS {<path> | ENV <var>}...] [REGISTRY_VIEW {64|32|64_32|32_64|HOST|TARGET|BOTH}] [PATH_SUFFIXES <suffix>...] [VALIDATOR <function>] [DOC "cache documentation string"] [NO_CACHE] [REQUIRED|OPTIONAL] [NO_DEFAULT_PATH] [NO_PACKAGE_ROOT_PATH] [NO_CMAKE_PATH] [NO_CMAKE_ENVIRONMENT_PATH] [NO_SYSTEM_ENVIRONMENT_PATH] [NO_CMAKE_SYSTEM_PATH] [NO_CMAKE_INSTALL_PREFIX] [CMAKE_FIND_ROOT_PATH_BOTH | ONLY_CMAKE_FIND_ROOT_PATH | NO_CMAKE_FIND_ROOT_PATH] )
+
+--- Search for a library and cache its full path for use in `target_link_libraries`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/find_library.html)
+---@function find_library(<VAR> <name> [<path>...])
+
+--- Search for a library and cache its full path for use in `target_link_libraries`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/find_library.html)
+---@function find_library( <VAR> {<name> | NAMES <name>... [NAMES_PER_DIR]} [HINTS {<path> | ENV <var>}...] [PATHS {<path> | ENV <var>}...] [REGISTRY_VIEW {64|32|64_32|32_64|HOST|TARGET|BOTH}] [PATH_SUFFIXES <suffix>...] [VALIDATOR <function>] [DOC "cache documentation string"] [NO_CACHE] [REQUIRED|OPTIONAL] [NO_DEFAULT_PATH] [NO_PACKAGE_ROOT_PATH] [NO_CMAKE_PATH] [NO_CMAKE_ENVIRONMENT_PATH] [NO_SYSTEM_ENVIRONMENT_PATH] [NO_CMAKE_SYSTEM_PATH] [NO_CMAKE_INSTALL_PREFIX] [CMAKE_FIND_ROOT_PATH_BOTH | ONLY_CMAKE_FIND_ROOT_PATH | NO_CMAKE_FIND_ROOT_PATH] )
+
+--- Find a package (usually provided by something external to the project), and load its package-specific details. Calls to this command can also be intercepted by `dependency providers <dependency_providers>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/find_package.html)
+---@function find_package(<PackageName> [<version>] [REQUIRED] [COMPONENTS <components>...])
+---@value REQUIRED
+---@value QUIET
+---@value COMPONENTS
+---@value OPTIONAL_COMPONENTS
+---@value CONFIG
+---@value MODULE
+---@value EXACT
+---@value NO_MODULE
+---@value GLOBAL
+
+--- Find a package (usually provided by something external to the project), and load its package-specific details. Calls to this command can also be intercepted by `dependency providers <dependency_providers>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/find_package.html)
+---@function find_package(<PackageName> [<version>] [EXACT] [QUIET] [MODULE] [REQUIRED|OPTIONAL] [[COMPONENTS] <component>...] [OPTIONAL_COMPONENTS <component>...] [REGISTRY_VIEW {64|32|64_32|32_64|HOST|TARGET|BOTH}] [GLOBAL] [NO_POLICY_SCOPE] [BYPASS_PROVIDER] [UNWIND_INCLUDE])
+---@value REQUIRED
+---@value QUIET
+---@value COMPONENTS
+---@value OPTIONAL_COMPONENTS
+---@value CONFIG
+---@value MODULE
+---@value EXACT
+---@value NO_MODULE
+---@value GLOBAL
+
+--- Find a package (usually provided by something external to the project), and load its package-specific details. Calls to this command can also be intercepted by `dependency providers <dependency_providers>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/find_package.html)
+---@function find_package(<PackageName> [version] [EXACT] [QUIET] [REQUIRED|OPTIONAL] [[COMPONENTS] <component>...] [OPTIONAL_COMPONENTS <component>...] [CONFIG|NO_MODULE] [GLOBAL] [NO_POLICY_SCOPE] [BYPASS_PROVIDER] [NAMES <name>...] [CONFIGS <config>...] [HINTS <path>...] [PATHS <path>...] [REGISTRY_VIEW {64|32|64_32|32_64|HOST|TARGET|BOTH}] [PATH_SUFFIXES <suffix>...] [NO_DEFAULT_PATH] [NO_PACKAGE_ROOT_PATH] [NO_CMAKE_PATH] [NO_CMAKE_ENVIRONMENT_PATH] [NO_SYSTEM_ENVIRONMENT_PATH] [NO_CMAKE_PACKAGE_REGISTRY] [NO_CMAKE_BUILDS_PATH] # Deprecated; does nothing. [NO_CMAKE_SYSTEM_PATH] [NO_CMAKE_INSTALL_PREFIX] [NO_CMAKE_SYSTEM_PACKAGE_REGISTRY] [CMAKE_FIND_ROOT_PATH_BOTH | ONLY_CMAKE_FIND_ROOT_PATH | NO_CMAKE_FIND_ROOT_PATH])
+---@value REQUIRED
+---@value QUIET
+---@value COMPONENTS
+---@value OPTIONAL_COMPONENTS
+---@value CONFIG
+---@value MODULE
+---@value EXACT
+---@value NO_MODULE
+---@value GLOBAL
+
+--- Find a package (usually provided by something external to the project), and load its package-specific details. Calls to this command can also be intercepted by `dependency providers <dependency_providers>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/find_package.html)
+---@function find_package(<PackageName> PATHS <paths>... NO_DEFAULT_PATH)
+---@value REQUIRED
+---@value QUIET
+---@value COMPONENTS
+---@value OPTIONAL_COMPONENTS
+---@value CONFIG
+---@value MODULE
+---@value EXACT
+---@value NO_MODULE
+---@value GLOBAL
+
+--- Find a package (usually provided by something external to the project), and load its package-specific details. Calls to this command can also be intercepted by `dependency providers <dependency_providers>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/find_package.html)
+---@function find_package(<PackageName>)
+---@value REQUIRED
+---@value QUIET
+---@value COMPONENTS
+---@value OPTIONAL_COMPONENTS
+---@value CONFIG
+---@value MODULE
+---@value EXACT
+---@value NO_MODULE
+---@value GLOBAL
+
+--- Locate the directory containing a named file. Test the result before adding it to include paths.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/find_path.html)
+---@function find_path(<VAR> <name> [<path>...])
+
+--- Locate the directory containing a named file. Test the result before adding it to include paths.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/find_path.html)
+---@function find_path( <VAR> {<name> | NAMES <name>...} [HINTS {<path> | ENV <var>}...] [PATHS {<path> | ENV <var>}...] [REGISTRY_VIEW {64|32|64_32|32_64|HOST|TARGET|BOTH}] [PATH_SUFFIXES <suffix>...] [VALIDATOR <function>] [DOC "cache documentation string"] [NO_CACHE] [REQUIRED|OPTIONAL] [NO_DEFAULT_PATH] [NO_PACKAGE_ROOT_PATH] [NO_CMAKE_PATH] [NO_CMAKE_ENVIRONMENT_PATH] [NO_SYSTEM_ENVIRONMENT_PATH] [NO_CMAKE_SYSTEM_PATH] [NO_CMAKE_INSTALL_PREFIX] [CMAKE_FIND_ROOT_PATH_BOTH | ONLY_CMAKE_FIND_ROOT_PATH | NO_CMAKE_FIND_ROOT_PATH] )
+
+--- Locate an executable and cache its path. Validate the result before calling `execute_process`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/find_program.html)
+---@function find_program(<VAR> <name> [<path>...])
+
+--- Locate an executable and cache its path. Validate the result before calling `execute_process`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/find_program.html)
+---@function find_program( <VAR> {<name> | NAMES <name>... [NAMES_PER_DIR]} [HINTS {<path> | ENV <var>}...] [PATHS {<path> | ENV <var>}...] [REGISTRY_VIEW {64|32|64_32|32_64|HOST|TARGET|BOTH}] [PATH_SUFFIXES <suffix>...] [VALIDATOR <function>] [DOC "cache documentation string"] [NO_CACHE] [REQUIRED|OPTIONAL] [NO_DEFAULT_PATH] [NO_PACKAGE_ROOT_PATH] [NO_CMAKE_PATH] [NO_CMAKE_ENVIRONMENT_PATH] [NO_SYSTEM_ENVIRONMENT_PATH] [NO_CMAKE_SYSTEM_PATH] [NO_CMAKE_INSTALL_PREFIX] [CMAKE_FIND_ROOT_PATH_BOTH | ONLY_CMAKE_FIND_ROOT_PATH | NO_CMAKE_FIND_ROOT_PATH] )
+
+--- Create FLTK user interfaces Wrappers.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/fltk_wrap_ui.html)
+---@function fltk_wrap_ui(resultingLibraryName source1 source2 ... sourceN)
+
+--- Evaluate a group of commands for each value in a list.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/foreach.html)
+---@function foreach(<loop_var> <items>)
+
+--- Evaluate a group of commands for each value in a list.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/foreach.html)
+---@function foreach(<loop_var> RANGE <stop>)
+
+--- Evaluate a group of commands for each value in a list.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/foreach.html)
+---@function foreach(<loop_var> RANGE <start> <stop> [<step>])
+
+--- Evaluate a group of commands for each value in a list.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/foreach.html)
+---@function foreach(<loop_var> IN [LISTS [<lists>]] [ITEMS [<items>]])
+
+--- Evaluate a group of commands for each value in a list.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/foreach.html)
+---@function foreach(<loop_var>... IN ZIP_LISTS <lists>)
+
+--- Start recording a function for later invocation as a command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/function.html)
+---@function function(<name> [<arg1> ...])
+
+--- Get a global property of the CMake instance.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/get_cmake_property.html)
+---@function get_cmake_property(<variable> <property>)
+
+--- Get a property of `DIRECTORY` scope.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/get_directory_property.html)
+---@function get_directory_property(<variable> [DIRECTORY <dir>] <prop-name>)
+
+--- Get a property of `DIRECTORY` scope.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/get_directory_property.html)
+---@function get_directory_property(<variable> [DIRECTORY <dir>] DEFINITION <var-name>)
+
+--- Get a specific component of a full filename.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/get_filename_component.html)
+---@function get_filename_component(<var> <FileName> <mode> [CACHE])
+
+--- Get a specific component of a full filename.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/get_filename_component.html)
+---@function get_filename_component(<var> <FileName> <mode> [BASE_DIR <dir>] [CACHE])
+
+--- Get a specific component of a full filename.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/get_filename_component.html)
+---@function get_filename_component(<var> <FileName> PROGRAM [PROGRAM_ARGS <arg_var>] [CACHE])
+
+--- get_property(<variable> <GLOBAL | DIRECTORY [<dir>] | RULE <rule> | TARGET <target> | FILE_SET <file_set> TARGET <target> | SOURCE <source> [DIRECTORY <dir> | TARGET_DIRECTORY <target>] | INSTALL <file> | TEST <test> [DIRECTORY <dir>] | CACHE <entry> | VARIABLE> PROPERTY <name> [SET | DEFINED | BRIEF_DOCS | FULL_DOCS])
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/get_property.html)
+---@function get_property(<variable> <GLOBAL | DIRECTORY [<dir>] | RULE <rule> | TARGET <target> | FILE_SET <file_set> TARGET <target> | SOURCE <source> [DIRECTORY <dir> | TARGET_DIRECTORY <target>] | INSTALL <file> | TEST <test> [DIRECTORY <dir>] | CACHE <entry> | VARIABLE> PROPERTY <name> [SET | DEFINED | BRIEF_DOCS | FULL_DOCS])
+
+--- Get a property for a source file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/get_source_file_property.html)
+---@function get_source_file_property(<variable> <file> [DIRECTORY <dir> | TARGET_DIRECTORY <target>] <property>)
+
+--- Get a property from a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/get_target_property.html)
+---@function get_target_property(<variable> <target> <property>)
+
+--- Get a property of the test.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/get_test_property.html)
+---@function get_test_property(<test> <property> [DIRECTORY <dir>] <variable>)
+
+--- Conditionally execute a group of commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/if.html)
+---@function if(<condition>)
+
+--- Load and run CMake code from a file or module.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/include.html)
+---@function include(<file|module> [OPTIONAL] [RESULT_VARIABLE <var>] [NO_POLICY_SCOPE] [NO_DIAGNOSTIC_SCOPE])
+
+--- Add include directories to the build.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/include_directories.html)
+---@function include_directories([AFTER|BEFORE] [SYSTEM] dir1 [dir2 ...])
+
+--- Include an external Microsoft project file in the solution file produced by `Visual Studio Generators`. Ignored on other generators.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/include_external_msproject.html)
+---@function include_external_msproject(projectname location [TYPE projectTypeGUID] [GUID projectGUID] [PLATFORM platformName] dep1 dep2 ...)
+
+--- Provides an include guard for the file currently being processed by CMake.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/include_guard.html)
+---@function include_guard([DIRECTORY|GLOBAL])
+
+--- Set the regular expression used for dependency checking.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/include_regular_expression.html)
+---@function include_regular_expression(regex_match [regex_complain])
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(TARGETS <target>... [...])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(IMPORTED_RUNTIME_ARTIFACTS <target>... [...])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install({FILES | PROGRAMS} <file>... [...])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(DIRECTORY <dir>... [...])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(SCRIPT <file> [...])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(CODE <code> [...])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(EXPORT <export-name> [...])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(PACKAGE_INFO <package-name> [...])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(RUNTIME_DEPENDENCY_SET <set-name> [...])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(SBOM <sbom-name> [...])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(TARGETS <target>... [EXPORT <export-name>] [RUNTIME_DEPENDENCIES <arg>...|RUNTIME_DEPENDENCY_SET <set-name>] [RUNTIME_DEPENDENCY_TARGETS] [<artifact-option>...] [<artifact-kind> <artifact-option>...]... [INCLUDES DESTINATION [<dir> ...]] )
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(TARGETS ... RUNTIME_DEPENDENCY_SET <set-name>)
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(RUNTIME_DEPENDENCY_SET <set-name> <arg>...)
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(IMPORTED_RUNTIME_ARTIFACTS <target>... [RUNTIME_DEPENDENCY_SET <set-name>] [[LIBRARY|RUNTIME|FRAMEWORK|BUNDLE] [DESTINATION <dir>] [PERMISSIONS <permission>...] [CONFIGURATIONS <config>...] [COMPONENT <component>] [OPTIONAL] [EXCLUDE_FROM_ALL] ]... )
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(FILES <file>... [...])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(PROGRAMS <program>... [...])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(<FILES|PROGRAMS> <file>... TYPE <type> | DESTINATION <dir> [PERMISSIONS <permission>...] [CONFIGURATIONS <config>...] [COMPONENT <component>] [BUILD_DEPENDS <dependency>...] [RENAME <name>] [OPTIONAL] [EXCLUDE_FROM_ALL])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(DIRECTORY <dir>... TYPE <type> | DESTINATION <dir> [FILE_PERMISSIONS <permission>...] [DIRECTORY_PERMISSIONS <permission>...] [USE_SOURCE_PERMISSIONS] [OPTIONAL] [MESSAGE_NEVER] [CONFIGURATIONS <config>...] [COMPONENT <component>] [EXCLUDE_FROM_ALL] [BUILD_DEPENDS <dependency>...] [FILES_MATCHING] [<match-rule> <match-option>...]... )
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install({ SCRIPT <file> | CODE <code> }... [ALL_COMPONENTS | COMPONENT <component>] [BUILD_DEPENDS <dependency>...] [EXCLUDE_FROM_ALL])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(EXPORT <export-name> DESTINATION <dir> [NAMESPACE <namespace>] [FILE <name>.cmake] [PERMISSIONS <permission>...] [CONFIGURATIONS <config>...] [CXX_MODULES_DIRECTORY <directory>] [EXPORT_LINK_INTERFACE_LIBRARIES] [COMPONENT <component>] [EXCLUDE_FROM_ALL] [EXPORT_PACKAGE_DEPENDENCIES])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(EXPORT_ANDROID_MK <export-name> DESTINATION <dir> [...])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(PACKAGE_INFO <package-name> EXPORT <export-name> [PROJECT <project-name>|NO_PROJECT_METADATA] [APPENDIX <appendix-name>] [DESTINATION <dir>] [LOWER_CASE_FILE] [VERSION <version> [COMPAT_VERSION <version>] [VERSION_SCHEMA <string>]] [DEFAULT_TARGETS <target>...] [DEFAULT_CONFIGURATIONS <config>...] [LICENSE <license-string>] [DEFAULT_LICENSE <license-string>] [DESCRIPTION <description-string>] [HOMEPAGE_URL <url-string>] [PERMISSIONS <permission>...] [CONFIGURATIONS <config>...] [CXX_MODULES_DIRECTORY <directory>] [COMPONENT <component>] [EXCLUDE_FROM_ALL])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(RUNTIME_DEPENDENCY_SET <set-name> [[LIBRARY|RUNTIME|FRAMEWORK] [DESTINATION <dir>] [PERMISSIONS <permission>...] [CONFIGURATIONS <config>...] [COMPONENT <component>] [NAMELINK_COMPONENT <component>] [OPTIONAL] [EXCLUDE_FROM_ALL] ]... [PRE_INCLUDE_REGEXES <regex>...] [PRE_EXCLUDE_REGEXES <regex>...] [POST_INCLUDE_REGEXES <regex>...] [POST_EXCLUDE_REGEXES <regex>...] [POST_INCLUDE_FILES <file>...] [POST_EXCLUDE_FILES <file>...] [DIRECTORIES <dir>...] )
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Specify rules to run at install time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install.html)
+---@function install(SBOM <sbom-name> EXPORTS <export-names>... [PROJECT <project-name>|NO_PROJECT_METADATA] [DESTINATION <dir>] [VERSION <major>[.<minor>[.<patch>[.<tweak>]]]] [DATA_LICENSE <license-string>] [DEFAULT_LICENSE <license-string>] [DESCRIPTION <description-string>] [HOMEPAGE_URL <url-string>] [PACKAGE_URL <url-string>] [FORMAT <string>])
+---@value TARGETS
+---@value IMPORTED_RUNTIME_ARTIFACTS
+---@value FILES
+---@value PROGRAMS
+---@value DIRECTORY
+---@value SCRIPT
+---@value CODE
+---@value EXPORT
+---@value RUNTIME_DEPENDENCY_SET
+
+--- Use the `install(FILES)` command instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install_files.html)
+---@function install_files(<dir> extension file file ...)
+
+--- Use the `install(FILES)` command instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install_files.html)
+---@function install_files(<dir> regexp)
+
+--- Use the `install(FILES)` command instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install_files.html)
+---@function install_files(<dir> FILES file file ...)
+
+--- Use the `install(PROGRAMS)` command instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install_programs.html)
+---@function install_programs(<dir> file1 file2 [file3 ...])
+
+--- Use the `install(PROGRAMS)` command instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install_programs.html)
+---@function install_programs(<dir> FILES file1 [file2 ...])
+
+--- Use the `install(PROGRAMS)` command instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install_programs.html)
+---@function install_programs(<dir> regexp)
+
+--- Use the `install(TARGETS)` command instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/install_targets.html)
+---@function install_targets(<dir> [RUNTIME_DIRECTORY dir] target target)
+
+--- Add directories in which the linker will look for libraries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/link_directories.html)
+---@function link_directories([AFTER|BEFORE] directory1 [directory2 ...])
+
+--- Link libraries to all targets added later.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/link_libraries.html)
+---@function link_libraries([item1 [item2 [...]]] [[debug|optimized|general] <item>] ...)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(LENGTH <list> <out-var>)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(GET <list> <element index> [<index> ...] <out-var>)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(JOIN <list> <glue> <out-var>)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(SUBLIST <list> <begin> <length> <out-var>)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(FIND <list> <value> <out-var>)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(APPEND <list> [<element>...])
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(FILTER <list> <INCLUDE|EXCLUDE> <MODE>)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(INSERT <list> <index> [<element>...])
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(POP_BACK <list> [<out-var>...])
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(POP_FRONT <list> [<out-var>...])
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(PREPEND <list> [<element>...])
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(REMOVE_ITEM <list> <value>...)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(REMOVE_AT <list> <index>...)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(REMOVE_DUPLICATES <list>)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(TRANSFORM <list> <ACTION> [...])
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(REVERSE <list>)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(SORT <list> [...])
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(LENGTH <list> <output variable>)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(GET <list> <element index> [<element index> ...] <output variable>)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(SUBLIST <list> <begin> <length> <output variable>)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(FIND <list> <value> <output variable>)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(APPEND <list> [<element> ...])
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(FILTER <list> <INCLUDE|EXCLUDE> REGEX <regular_expression>)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(FILTER <list> <INCLUDE|EXCLUDE> PREDICATE <function>)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(INSERT <list> <element_index> <element> [<element> ...])
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(PREPEND <list> [<element> ...])
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(REMOVE_ITEM <list> <value> [<value> ...])
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(REMOVE_AT <list> <index> [<index> ...])
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(TRANSFORM <list> <ACTION> [<SELECTOR>] [OUTPUT_VARIABLE <output variable>])
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(TRANSFORM <list> (APPEND|PREPEND) <value> ...)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(TRANSFORM <list> (TOLOWER|TOUPPER) ...)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(TRANSFORM <list> STRIP ...)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(TRANSFORM <list> GENEX_STRIP ...)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(TRANSFORM <list> REPLACE <regular_expression> <replace_expression> ...)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(TRANSFORM <list> APPLY <function> ...)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(TRANSFORM <list> <ACTION> AT <index> [<index> ...] ...)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(TRANSFORM <list> <ACTION> FOR <start> <stop> [<step>] ...)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(TRANSFORM <list> <ACTION> REGEX <regular_expression> ...)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(TRANSFORM <list> <ACTION> PREDICATE <function> ...)
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(SORT <list> [COMPARE <compare>] [CASE <case>] [ORDER <order>])
+
+--- Operations on `semicolon-separated lists <CMake Language Lists>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/list.html)
+---@function list(SORT <list> COMPARATOR <function> [CASE <case>] [ORDER <order>])
+
+--- Load in the values from another project's `CMakeCache.txt` cache file. This is useful for projects that depend on another project built in a separate directory tree.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/load_cache.html)
+---@function load_cache(<build-dir> READ_WITH_PREFIX <prefix> <entry>...)
+
+--- Load in the values from another project's `CMakeCache.txt` cache file. This is useful for projects that depend on another project built in a separate directory tree.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/load_cache.html)
+---@function load_cache(<build-dir> [EXCLUDE <entry>...] [INCLUDE_INTERNALS <entry>...])
+
+--- Disallowed since version 3.0. See CMake Policy `CMP0031`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/load_command.html)
+---@function load_command(COMMAND_NAME <loc1> [loc2 ...])
+
+--- Start recording a macro for later invocation as a command
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/macro.html)
+---@function macro(<name> [<arg1> ...])
+
+--- Use the `file(MAKE_DIRECTORY)` command instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/make_directory.html)
+---@function make_directory(directory)
+
+--- Mark cmake cached variables as advanced.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/mark_as_advanced.html)
+---@function mark_as_advanced([CLEAR|FORCE] <var1> ...)
+
+--- Perform mathematical operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/math.html)
+---@function math(EXPR <variable> "<expression>" [OUTPUT_FORMAT <format>])
+
+--- Perform mathematical operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/math.html)
+---@function math(INCREMENT <variable>)
+
+--- Perform mathematical operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/math.html)
+---@function math(DECREMENT <variable>)
+
+--- `General messages` message([<mode>] "message text" ...)
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/message.html)
+---@function message([<mode>] "message text" ...)
+---@value FATAL_ERROR
+---@value SEND_ERROR
+---@value WARNING
+---@value AUTHOR_WARNING
+---@value DEPRECATION
+---@value NOTICE
+---@value STATUS
+---@value VERBOSE
+---@value DEBUG
+---@value TRACE
+---@value CHECK_START
+---@value CHECK_PASS
+---@value CHECK_FAIL
+
+--- `General messages` message([<mode>] "message text" ...)
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/message.html)
+---@function message(<checkState> "message text" ...)
+---@value FATAL_ERROR
+---@value SEND_ERROR
+---@value WARNING
+---@value AUTHOR_WARNING
+---@value DEPRECATION
+---@value NOTICE
+---@value STATUS
+---@value VERBOSE
+---@value DEBUG
+---@value TRACE
+---@value CHECK_START
+---@value CHECK_PASS
+---@value CHECK_FAIL
+
+--- `General messages` message([<mode>] "message text" ...)
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/message.html)
+---@function message(CONFIGURE_LOG <text>...)
+---@value FATAL_ERROR
+---@value SEND_ERROR
+---@value WARNING
+---@value AUTHOR_WARNING
+---@value DEPRECATION
+---@value NOTICE
+---@value STATUS
+---@value VERBOSE
+---@value DEBUG
+---@value TRACE
+---@value CHECK_START
+---@value CHECK_PASS
+---@value CHECK_FAIL
+
+--- `General messages` message([<mode>] "message text" ...)
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/message.html)
+---@function message(<checkState> "message" ...)
+---@value FATAL_ERROR
+---@value SEND_ERROR
+---@value WARNING
+---@value AUTHOR_WARNING
+---@value DEPRECATION
+---@value NOTICE
+---@value STATUS
+---@value VERBOSE
+---@value DEBUG
+---@value TRACE
+---@value CHECK_START
+---@value CHECK_PASS
+---@value CHECK_FAIL
+
+--- Provide a boolean option that the user can optionally select.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/option.html)
+---@function option(<variable> "<help_text>" [value])
+---@value ON
+---@value OFF
+
+--- Disallowed since version 3.0. See CMake Policy `CMP0032`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/output_required_files.html)
+---@function output_required_files(srcfile outputfile)
+
+--- Set the name of the project.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/project.html)
+---@function project(<PROJECT-NAME> [<language-name>...])
+---@value LANGUAGES
+---@value VERSION
+---@value DESCRIPTION
+---@value HOMEPAGE_URL
+
+--- Set the name of the project.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/project.html)
+---@function project(<PROJECT-NAME> [VERSION <major>[.<minor>[.<patch>[.<tweak>]]]] [COMPAT_VERSION <major>[.<minor>[.<patch>[.<tweak>]]]] [SPDX_LICENSE <license-string>] [DESCRIPTION <description-string>] [HOMEPAGE_URL <url-string>] [LANGUAGES <language-name>...])
+---@value LANGUAGES
+---@value VERSION
+---@value DESCRIPTION
+---@value HOMEPAGE_URL
+
+--- This command was originally added to support Qt 3 before the `add_custom_command()` command was sufficiently mature. The `FindQt4` module provides the `qt4_wrap_cpp()` macro, which should be used instead for Qt 4 projects. For projects using Qt 5 or later, use the equivalent macro provided by Qt itself (e.g. Qt 5 provides `qt5_wrap_cpp() <https://doc.qt.io/archives/qt-5.15/qtcore-cmake-qt5-wrap-cpp.html>`).
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/qt_wrap_cpp.html)
+---@function qt_wrap_cpp(resultingLibraryName DestName SourceLists ...)
+
+--- This command was originally added to support Qt 3 before the `add_custom_command()` command was sufficiently mature. The `FindQt4` module provides the `qt4_wrap_ui()` macro, which should be used instead for Qt 4 projects. For projects using Qt 5 or later, use the equivalent macro provided by Qt itself (e.g. Qt 5 provides `qt5_wrap_ui()`).
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/qt_wrap_ui.html)
+---@function qt_wrap_ui(resultingLibraryName HeadersDestName SourcesDestName SourceLists ...)
+
+--- Use the `list(REMOVE_ITEM)` command instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/remove.html)
+---@function remove(VAR VALUE VALUE ...)
+
+--- Removes compile definitions added by `add_compile_definitions`, or `add_definitions`:
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/remove_definitions.html)
+---@function remove_definitions([<definitions>...])
+
+--- Return from a file, directory or function.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/return.html)
+---@function return([PROPAGATE <var-name>...])
+
+--- Parse command-line arguments into a semicolon-separated list.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/separate_arguments.html)
+---@function separate_arguments(<variable> <mode> [PROGRAM [SEPARATE_ARGS]] <args>)
+
+--- Parse command-line arguments into a semicolon-separated list.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/separate_arguments.html)
+---@function separate_arguments(<var>)
+
+--- Set a normal, cache, or environment variable to a given value. See the `cmake-language(7) variables <CMake Language Variables>` documentation for the scopes and interaction of normal variables and cache entries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/set.html)
+---@function set(<variable> <value>... [PARENT_SCOPE])
+
+--- Set a normal, cache, or environment variable to a given value. See the `cmake-language(7) variables <CMake Language Variables>` documentation for the scopes and interaction of normal variables and cache entries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/set.html)
+---@function set(CACHE{<variable>} [TYPE <type>] [HELP <helpstring>...] [FORCE] VALUE [<value>...])
+
+--- Set a normal, cache, or environment variable to a given value. See the `cmake-language(7) variables <CMake Language Variables>` documentation for the scopes and interaction of normal variables and cache entries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/set.html)
+---@function set(<variable> <value>... CACHE <type> <docstring> [FORCE])
+
+--- Set a normal, cache, or environment variable to a given value. See the `cmake-language(7) variables <CMake Language Variables>` documentation for the scopes and interaction of normal variables and cache entries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/set.html)
+---@function set(ENV{<variable>} [<value>])
+
+--- Set properties of the current directory and subdirectories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/set_directory_properties.html)
+---@function set_directory_properties(PROPERTIES <prop1> <value1> [<prop2> <value2>] ...)
+
+--- Set a named property in a given scope.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/set_property.html)
+---@function set_property({GLOBAL | DIRECTORY [<dir>] | RULE <rule>... | TARGET <target>... | FILE_SET <file_set>... TARGET <target> | SOURCE <source>... [DIRECTORY <dirs> ...] [TARGET_DIRECTORY <targets>...] | INSTALL <file>... | TEST <test>... [DIRECTORY <dir>] | CACHE <entry>...} [APPEND] [APPEND_STRING] PROPERTY <name> [<value>...])
+
+--- Source files can have properties that affect how they are built.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/set_source_files_properties.html)
+---@function set_source_files_properties(<files> ... [DIRECTORY <dirs> ...] [TARGET_DIRECTORY <targets> ...] PROPERTIES <prop1> <value1> [<prop2> <value2>] ...)
+
+--- Targets can have properties that affect how they are built.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/set_target_properties.html)
+---@function set_target_properties(<targets> ... PROPERTIES <prop1> <value1> [<prop2> <value2>] ...)
+
+--- Set a property of the tests.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/set_tests_properties.html)
+---@function set_tests_properties(<tests>... [DIRECTORY <dir>] PROPERTIES <prop1> <value1> [<prop2> <value2>]...)
+
+--- Set the given variable to the name of the computer.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/site_name.html)
+---@function site_name(variable)
+
+--- Define a grouping for source files in IDE project generation. There are two different signatures to create source groups.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/source_group.html)
+---@function source_group(\<group\> [FILES <src>...] [REGULAR_EXPRESSION <regex>] [FILE_SETS <fileset>... TARGET <target>]...)
+
+--- Define a grouping for source files in IDE project generation. There are two different signatures to create source groups.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/source_group.html)
+---@function source_group(TREE <root> [PREFIX <prefix>] [FILES <src>...])
+
+--- Define a grouping for source files in IDE project generation. There are two different signatures to create source groups.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/source_group.html)
+---@function source_group(TREE <root> PREFIX sources\\inc ...)
+
+--- Define a grouping for source files in IDE project generation. There are two different signatures to create source groups.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/source_group.html)
+---@function source_group(<group> [FILES <src>...] [REGULAR_EXPRESSION <regex>] [FILE_SETS <fileset>... TARGET <target>]...)
+
+--- Define a grouping for source files in IDE project generation. There are two different signatures to create source groups.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/source_group.html)
+---@function source_group(<name> <regex>)
+
+--- Define a grouping for source files in IDE project generation. There are two different signatures to create source groups.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/source_group.html)
+---@function source_group(<name> REGULAR_EXPRESSION <regex>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(FIND <string> <substring> <out-var> [...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(REPLACE <match-string> <replace-string> <out-var> <input>...)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(REGEX MATCH <match-regex> <out-var> <input>...)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(REGEX MATCHALL <match-regex> <out-var> <input>...)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(REGEX REPLACE <match-regex> <replace-expr> <out-var> <input>...)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(APPEND <string-var> [<input>...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(PREPEND <string-var> [<input>...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(CONCAT <out-var> [<input>...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JOIN <glue> <out-var> [<input>...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(TOLOWER <string> <out-var>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(TOUPPER <string> <out-var>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(LENGTH <string> <out-var>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(SUBSTRING <string> <begin> <length> <out-var>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(STRIP <string> <out-var>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(GENEX_STRIP <string> <out-var>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(REPEAT <string> <count> <out-var>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(REGEX QUOTE <out-var> <input>...)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(COMPARE <op> <string1> <string2> <out-var>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(\<HASH\> <out-var> <input>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(ASCII <number>... <out-var>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(HEX <string> <out-var>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(CONFIGURE <string> <out-var> [...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(MAKE_C_IDENTIFIER <string> <out-var>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(RANDOM [<option>...] <out-var>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(TIMESTAMP <out-var> [<format string>] [UTC])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(UUID <out-var> ...)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-var>] {GET <JSON-GET_>_ | GET_RAW <JSON-GET-RAW_>_ | TYPE <JSON-TYPE_>_ | LENGTH <JSON-LENGTH_>_} <json-string> [<member|index> ...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-var>] ARRAY_SPLIT <JSON-ARRAY_SPLIT_>_ <json-string> [<member|index> ...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-var>] REMOVE <JSON-REMOVE_>_ <json-string> <member|index> [<member|index> ...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-var>] MEMBER <JSON-MEMBER_>_ <json-string> [<member|index> ...] <index>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-var>] SET <JSON-SET_>_ <json-string> <member|index> [<member|index> ...] <value>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-var>] EQUAL <JSON-EQUAL_>_ <json-string1> <json-string2>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-var>] PARTIAL_EQUAL <JSON-EQUAL_>_ <json-string1> <json-string2>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-var>] STRING_ENCODE <STRING-ENCODE_>_ <string>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(FIND <string> <substring> <output_variable> [REVERSE])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(REPLACE <match_string> <replace_string> <output_variable> <input> [<input>...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(REGEX MATCH <regular_expression> <output_variable> <input> [<input>...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(REGEX MATCHALL <regular_expression> <output_variable> <input> [<input>...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(REGEX REPLACE <regular_expression> <replacement_expression> <output_variable> <input> [<input>...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(APPEND <string_variable> [<input>...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(PREPEND <string_variable> [<input>...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(CONCAT <output_variable> [<input>...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JOIN <glue> <output_variable> [<input>...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(TOLOWER <string> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(TOUPPER <string> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(LENGTH <string> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(SUBSTRING <string> <begin> <length> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(STRIP <string> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(GENEX_STRIP <string> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(REPEAT <string> <count> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(COMPARE LESS <string1> <string2> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(COMPARE GREATER <string1> <string2> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(COMPARE EQUAL <string1> <string2> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(COMPARE NOTEQUAL <string1> <string2> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(COMPARE LESS_EQUAL <string1> <string2> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(COMPARE GREATER_EQUAL <string1> <string2> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(<HASH> <output_variable> <input>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(ASCII <number> [<number> ...] <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(HEX <string> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(CONFIGURE <string> <output_variable> [@ONLY] [ESCAPE_QUOTES])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(MAKE_C_IDENTIFIER <string> <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(RANDOM [LENGTH <length>] [ALPHABET <alphabet>] [RANDOM_SEED <seed>] <output_variable>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(TIMESTAMP <output_variable> [<format_string>] [UTC])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(UUID <output_variable> NAMESPACE <namespace> NAME <name> TYPE <MD5|SHA1> [UPPER])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-variable>] GET <json-string> [<member|index> ...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-variable>] GET_RAW <json-string> [<member|index> ...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-variable>] TYPE <json-string> [<member|index> ...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-var>] MEMBER <json-string> [<member|index> ...] <index>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-variable>] LENGTH <json-string> [<member|index> ...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-variable>] ARRAY_SPLIT <json-string> [<member|index> ...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-variable>] REMOVE <json-string> <member|index> [<member|index> ...])
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-variable>] SET <json-string> <member|index> [<member|index> ...] <value>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-var>] EQUAL <json-string1> <json-string2>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-var>] PARTIAL_EQUAL <json-pattern> <json-actual>)
+
+--- String operations.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/string.html)
+---@function string(JSON <out-var> [ERROR_VARIABLE <error-var>] STRING_ENCODE <string>)
+
+--- Disallowed since version 3.0. See CMake Policy `CMP0029`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/subdir_depends.html)
+---@function subdir_depends(subdir dep1 dep2 ...)
+
+--- Use the `add_subdirectory` command instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/subdirs.html)
+---@function subdirs(dir1 dir2 ...[EXCLUDE_FROM_ALL exclude_dir1 exclude_dir2 ...] [PREORDER])
+
+--- Add compile definitions to a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_compile_definitions.html)
+---@function target_compile_definitions(<target> <INTERFACE|PUBLIC|PRIVATE> <definition>... [<INTERFACE|PUBLIC|PRIVATE> <definition>... ...])
+---@value PRIVATE
+---@value PUBLIC
+---@value INTERFACE
+
+--- Add expected compiler features to a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_compile_features.html)
+---@function target_compile_features(<target> {INTERFACE|PUBLIC|PRIVATE} <feature>... [{INTERFACE|PUBLIC|PRIVATE} <feature>...]...)
+---@value PRIVATE
+---@value PUBLIC
+---@value INTERFACE
+
+--- Add compile options to a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_compile_options.html)
+---@function target_compile_options(<target> [BEFORE] {INTERFACE|PUBLIC|PRIVATE} <item>... [{INTERFACE|PUBLIC|PRIVATE} <item>...]...)
+---@value BEFORE
+---@value PRIVATE
+---@value PUBLIC
+---@value INTERFACE
+
+--- Add include directories to a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_include_directories.html)
+---@function target_include_directories(<target> [SYSTEM] [AFTER|BEFORE] {INTERFACE|PUBLIC|PRIVATE} <dir... [{INTERFACE|PUBLIC|PRIVATE} <dir>...]...)
+---@value SYSTEM
+---@value AFTER
+---@value BEFORE
+---@value PRIVATE
+---@value PUBLIC
+---@value INTERFACE
+
+--- Add link directories to a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_link_directories.html)
+---@function target_link_directories(<target> [BEFORE] {INTERFACE|PUBLIC|PRIVATE} <dir>... [{INTERFACE|PUBLIC|PRIVATE} <dir>...]...)
+---@value BEFORE
+---@value PRIVATE
+---@value PUBLIC
+---@value INTERFACE
+
+--- Specify libraries or flags to use when linking a given target and/or its dependents. `Usage requirements <Target Usage Requirements>` from linked library targets will be propagated. Usage requirements of a target's dependencies affect compilation of its own sources.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_link_libraries.html)
+---@function target_link_libraries(<target> ... <item>... ...)
+---@value PRIVATE
+---@value PUBLIC
+---@value INTERFACE
+---@value debug
+---@value optimized
+---@value general
+
+--- Specify libraries or flags to use when linking a given target and/or its dependents. `Usage requirements <Target Usage Requirements>` from linked library targets will be propagated. Usage requirements of a target's dependencies affect compilation of its own sources.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_link_libraries.html)
+---@function target_link_libraries(<target> {INTERFACE|PUBLIC|PRIVATE} <item>... [{INTERFACE|PUBLIC|PRIVATE} <item>...]...)
+---@value PRIVATE
+---@value PUBLIC
+---@value INTERFACE
+---@value debug
+---@value optimized
+---@value general
+
+--- Specify libraries or flags to use when linking a given target and/or its dependents. `Usage requirements <Target Usage Requirements>` from linked library targets will be propagated. Usage requirements of a target's dependencies affect compilation of its own sources.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_link_libraries.html)
+---@function target_link_libraries(<target> <item>...)
+---@value PRIVATE
+---@value PUBLIC
+---@value INTERFACE
+---@value debug
+---@value optimized
+---@value general
+
+--- Specify libraries or flags to use when linking a given target and/or its dependents. `Usage requirements <Target Usage Requirements>` from linked library targets will be propagated. Usage requirements of a target's dependencies affect compilation of its own sources.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_link_libraries.html)
+---@function target_link_libraries(<target> <LINK_PRIVATE|LINK_PUBLIC> <lib>... [<LINK_PRIVATE|LINK_PUBLIC> <lib>...]...)
+---@value PRIVATE
+---@value PUBLIC
+---@value INTERFACE
+---@value debug
+---@value optimized
+---@value general
+
+--- Specify libraries or flags to use when linking a given target and/or its dependents. `Usage requirements <Target Usage Requirements>` from linked library targets will be propagated. Usage requirements of a target's dependencies affect compilation of its own sources.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_link_libraries.html)
+---@function target_link_libraries(<target> LINK_INTERFACE_LIBRARIES <item>...)
+---@value PRIVATE
+---@value PUBLIC
+---@value INTERFACE
+---@value debug
+---@value optimized
+---@value general
+
+--- Add options to the link step for an executable, shared library or module library target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_link_options.html)
+---@function target_link_options(<target> [BEFORE] {INTERFACE|PUBLIC|PRIVATE} <item>... [{INTERFACE|PUBLIC|PRIVATE} <item>...]...)
+---@value BEFORE
+---@value PRIVATE
+---@value PUBLIC
+---@value INTERFACE
+
+--- Add a list of header files to precompile.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_precompile_headers.html)
+---@function target_precompile_headers(<target> {INTERFACE|PUBLIC|PRIVATE} <header>... [{INTERFACE|PUBLIC|PRIVATE} <header>...]...)
+
+--- Add a list of header files to precompile.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_precompile_headers.html)
+---@function target_precompile_headers(myTarget PUBLIC project_header.h PRIVATE [["other_header.h"]] <unordered_map> )
+
+--- Add a list of header files to precompile.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_precompile_headers.html)
+---@function target_precompile_headers(<target> REUSE_FROM <other_target>)
+
+--- Add sources to a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_sources.html)
+---@function target_sources(<target> {INTERFACE|PUBLIC|PRIVATE} <source>... [{INTERFACE|PUBLIC|PRIVATE} <source>...]...)
+---@value PRIVATE
+---@value PUBLIC
+---@value INTERFACE
+---@value FILE_SET
+---@value TYPE
+---@value BASE_DIRS
+---@value FILES
+
+--- Add sources to a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/target_sources.html)
+---@function target_sources(<target> [{INTERFACE|PUBLIC|PRIVATE} [FILE_SET <set> [TYPE <type>] [BASE_DIRS <dirs>...] [FILES <files>...]]... ]...)
+---@value PRIVATE
+---@value PUBLIC
+---@value INTERFACE
+---@value FILE_SET
+---@value TYPE
+---@value BASE_DIRS
+---@value FILES
+
+--- Try building some code.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/try_compile.html)
+---@function try_compile(<compileResultVar> PROJECT <projectName> SOURCE_DIR <srcdir> [BINARY_DIR <bindir>] [TARGET <targetName>] [LOG_DESCRIPTION <text>] [NO_CACHE] [NO_LOG] [CMAKE_FLAGS <flags>...] [OUTPUT_VARIABLE <var>])
+
+--- Try building some code.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/try_compile.html)
+---@function try_compile(<compileResultVar> <bindir> <srcdir> <projectName> [<targetName>] [CMAKE_FLAGS <flags>...] [OUTPUT_VARIABLE <var>])
+
+--- Try building some code.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/try_compile.html)
+---@function try_compile(<compileResultVar> [SOURCES_TYPE <type>] {SOURCES <srcfile>... | SOURCE_FROM_CONTENT <name> <content> | SOURCE_FROM_VAR <name> <var> | SOURCE_FROM_FILE <name> <path> }... [LOG_DESCRIPTION <text>] [NO_CACHE] [NO_LOG] [CMAKE_FLAGS <flags>...] [COMPILE_DEFINITIONS <defs>...] [LINK_OPTIONS <options>...] [LINK_LIBRARIES <libs>...] [LINKER_LANGUAGE <lang>] [OUTPUT_VARIABLE <var>] [COPY_FILE <fileName> [COPY_FILE_ERROR <var>]] [<LANG>_STANDARD <std>] [<LANG>_STANDARD_REQUIRED <bool>] [SYCL_CXX_STANDARD <std>] [SYCL_CXX_STANDARD_REQUIRED <bool>] [<LANG>_EXTENSIONS <bool>] )
+
+--- Try building some code.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/try_compile.html)
+---@function try_compile(<compileResultVar> <bindir> {<srcfile>|SOURCES <srcfile>...} [CMAKE_FLAGS <flags>...] [COMPILE_DEFINITIONS <defs>...] [LINK_OPTIONS <options>...] [LINK_LIBRARIES <libs>...] [OUTPUT_VARIABLE <var>] [COPY_FILE <fileName> [COPY_FILE_ERROR <var>]] [<LANG>_STANDARD <std>] [<LANG>_STANDARD_REQUIRED <bool>] [SYCL_CXX_STANDARD <std>] [SYCL_CXX_STANDARD_REQUIRED <bool>] [<LANG>_EXTENSIONS <bool>] )
+
+--- Try compiling and then running some code.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/try_run.html)
+---@function try_run(<runResultVar> <compileResultVar> [SOURCES_TYPE <type>] {SOURCES <srcfile>... | SOURCE_FROM_CONTENT <name> <content> | SOURCE_FROM_VAR <name> <var> | SOURCE_FROM_FILE <name> <path> }... [LOG_DESCRIPTION <text>] [NO_CACHE] [NO_LOG] [CMAKE_FLAGS <flags>...] [COMPILE_DEFINITIONS <defs>...] [LINK_OPTIONS <options>...] [LINK_LIBRARIES <libs>...] [COMPILE_OUTPUT_VARIABLE <var>] [COPY_FILE <fileName> [COPY_FILE_ERROR <var>]] [<LANG>_STANDARD <std>] [<LANG>_STANDARD_REQUIRED <bool>] [<LANG>_EXTENSIONS <bool>] [RUN_OUTPUT_VARIABLE <var>] [RUN_OUTPUT_STDOUT_VARIABLE <var>] [RUN_OUTPUT_STDERR_VARIABLE <var>] [WORKING_DIRECTORY <var>] [ARGS <args>...] )
+
+--- Try compiling and then running some code.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/try_run.html)
+---@function try_run(<runResultVar> <compileResultVar> <bindir> {<srcfile>|SOURCES <srcfile>...} [CMAKE_FLAGS <flags>...] [COMPILE_DEFINITIONS <defs>...] [LINK_OPTIONS <options>...] [LINK_LIBRARIES <libs>...] [LINKER_LANGUAGE <lang>] [COMPILE_OUTPUT_VARIABLE <var>] [COPY_FILE <fileName> [COPY_FILE_ERROR <var>]] [<LANG>_STANDARD <std>] [<LANG>_STANDARD_REQUIRED <bool>] [<LANG>_EXTENSIONS <bool>] [RUN_OUTPUT_VARIABLE <var>] [OUTPUT_VARIABLE <var>] [WORKING_DIRECTORY <var>] [ARGS <args>...] )
+
+--- Unset a variable, cache variable, or environment variable.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/unset.html)
+---@function unset(<variable> [PARENT_SCOPE])
+
+--- Unset a variable, cache variable, or environment variable.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/unset.html)
+---@function unset(CACHE{<variable>})
+
+--- Unset a variable, cache variable, or environment variable.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/unset.html)
+---@function unset(<variable> CACHE)
+
+--- Unset a variable, cache variable, or environment variable.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/unset.html)
+---@function unset(ENV{<variable>})
+
+--- Disallowed since version 3.0. See CMake Policy `CMP0030`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/use_mangled_mesa.html)
+---@function use_mangled_mesa(PATH_TO_MESA OUTPUT_DIRECTORY)
+
+--- Disallowed since version 3.0. See CMake Policy `CMP0034`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/utility_source.html)
+---@function utility_source(cache_entry executable_name path_to_source [file1 file2 ...])
+
+--- Disallowed since version 3.0. See CMake Policy `CMP0035`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/variable_requires.html)
+---@function variable_requires(TEST_VARIABLE RESULT_VARIABLE REQUIRED_VARIABLE1 REQUIRED_VARIABLE2 ...)
+
+--- Watch the CMake variable for change.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/variable_watch.html)
+---@function variable_watch(<variable> [<command>])
+
+--- Evaluate a group of commands while a condition is true
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/while.html)
+---@function while(<condition>)
+
+--- Use the `file(WRITE)` command instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/command/write_file.html)
+---@function write_file(filename "message to write"... [APPEND])

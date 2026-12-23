@@ -1,0 +1,13 @@
+--- A length and a pointer to text storage. Use the recorded length when passing a string to a byte-oriented routine.
+---@class string
+---@container string
+
+--- Number of bytes of text available through the data pointer.
+---@property length
+---@scope string
+---@type int
+
+--- Pointer to the string's storage. Keep the backing memory alive and respect the recorded length.
+---@property data
+---@scope string
+---@type pointer

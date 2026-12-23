@@ -1,0 +1,261 @@
+<*
+XML 1.0 parser and writer based on yxml <https://dev.yorhel.nl/yxml>
+
+A native port of the yxml C library. It provides a low-level streaming
+parser (XmlReader) and a high-level DOM API (XmlDocument).
+
+Parser Characteristics:
+- Non-validating: Checks syntax/nesting but ignores DTD/Schema rules.
+- Byte-oriented: State-machine based, buffer-less design.
+- No core malloc: The internal engine requires no heap allocation.
+- ASCII-compatible: Works with UTF-8, ISO-8859-1, etc.
+
+What it DOES NOT do (Limitations):
+- No DTD/Schema validation.
+- No custom entity references (only standard &amp;, &lt;, etc.).
+- No namespace assistance (prefixes are kept in the name).
+- No XPath or XSLT.
+- No verification of Unicode ranges (assumes valid input).
+- No attribute uniqueness checks.
+- No household chores.
+
+API & Implementation:
+- XmlReader: Low-level streaming parser that works with any InStream.
+- XmlSerializer: XML serializer that integrates with any OutStream.
+- XmlDocument: High-level DOM API for loading, searching, and modifying XML.
+- Internal: The `internal::Parser` contains the core ported state-machine.
+
+Examples: https://github.com/c3lang/c3c/tree/master/resources/examples/xml/
+*>
+module std::encoding::xml;
+
+  <*
+    Alias for `fn bool(XmlNode* node)` in `std::encoding::xml`.
+  *>
+  alias NodeFilter;
+
+  <*
+    Alias for `$Typeof(InStream.read_byte)` in `std::encoding::xml`.
+  *>
+  alias ReadByteFn;
+
+  <*
+    Alias for `$Typeof(InStream.read)` in `std::encoding::xml`.
+  *>
+  alias ReadFn;
+
+  <*
+    Alias for `$Typeof(OutStream.write_byte)` in `std::encoding::xml`.
+  *>
+  alias WriteByteFn;
+
+  <*
+    Alias for `$Typeof(OutStream.write)` in `std::encoding::xml`.
+  *>
+  alias WriteFn;
+
+  <*
+    Alias for `List{XmlNode*}` in `std::encoding::xml`.
+  *>
+  alias XmlNodeList;
+  <*
+    Default stack size in `encoding/xml`, defined as `4096`.
+  *>
+  const sz DEFAULT_STACK_SIZE;
+  <*
+    Represents XML event kind in `encoding/xml`. Refer to the type as `XmlEventKind` in declarations that use this module.
+  *>
+  enum XmlEventKind;
+
+  <*
+    Failure indicating xml invalid ref. Match `XML_INVALID_REF` when handling an optional result from `std::encoding::xml`.
+  *>
+  excuse XML_INVALID_REF;
+
+  <*
+    Failure indicating xml stack overflow. Match `XML_STACK_OVERFLOW` when handling an optional result from `std::encoding::xml`.
+  *>
+  excuse XML_STACK_OVERFLOW;
+
+  <*
+    Failure indicating xml syntax. Match `XML_SYNTAX` when handling an optional result from `std::encoding::xml`.
+  *>
+  excuse XML_SYNTAX;
+
+  <*
+    Failure indicating xml tag mismatch. Match `XML_TAG_MISMATCH` when handling an optional result from `std::encoding::xml`.
+  *>
+  excuse XML_TAG_MISMATCH;
+  <*
+    Low level next for `XmlReader`. Updates `self.io_buf_len`, `self.io_buf_pos` and `self.peeked_res`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/encoding/xml.c3#L405)
+  *>
+  fn Ret? XmlReader.low_level_next(&self);
+  <*
+    Returns `self.attributes.get(key)`.
+  *>
+  fn String? XmlNode.attr(&self, String key);
+  <*
+    Text for `XmlNode`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/encoding/xml.c3#L274)
+  *>
+  fn String? XmlNode.text(&self);
+
+  <*
+    Loads and parses an XML document from a stream into a DOM tree.
+    @require stack_size >= 128 && stack_size < 2 << 29 : "Stack size should be between 128 and 2^30 bytes"
+  *>
+  fn XmlDocument*? load(Allocator allocator, InStream stream, sz stack_size = DEFAULT_STACK_SIZE);
+
+  <*
+    Parses an XML document from a string.
+  *>
+  fn XmlDocument*? parse(Allocator allocator, String s, sz stack_size = DEFAULT_STACK_SIZE);
+
+  <*
+    Loads and parses an XML document from a stream into a DOM tree using the temp allocator.
+  *>
+  fn XmlDocument*? tload(InStream stream, sz stack_size = DEFAULT_STACK_SIZE);
+
+  <*
+    Parses an XML document from a string using the temp allocator.
+  *>
+  fn XmlDocument*? tparse(String s, sz stack_size = DEFAULT_STACK_SIZE);
+  <*
+    Next event for `XmlReader`. Updates `self.peeked_res`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/encoding/xml.c3#L450)
+  *>
+  fn XmlEvent? XmlReader.next_event(&self);
+  <*
+    Construct an XML node of the indicated kind and attach it to the desired document or parent element.
+  *>
+  fn XmlNode* new_comment_node(XmlDocument *doc, String value);
+  <*
+    Construct an XML node of the indicated kind and attach it to the desired document or parent element.
+  *>
+  fn XmlNode* new_pi_node(XmlDocument *doc, String name, String value);
+  <*
+    Construct an XML node of the indicated kind and attach it to the desired document or parent element.
+  *>
+  fn XmlNode* new_start_node(XmlDocument *doc, String name);
+  <*
+    Construct an XML node of the indicated kind and attach it to the desired document or parent element.
+  *>
+  fn XmlNode* new_text_node(XmlDocument *doc, String text);
+  <*
+    Find for `XmlNode`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/encoding/xml.c3#L261)
+  *>
+  fn XmlNode*? XmlNode.find(&self, String name);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void XmlDocument.free(XmlDocument* self);
+  <*
+    Find all for `XmlNode`. Usage: `value.find_all(name, results)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/encoding/xml.c3#L249)
+  *>
+  fn void XmlNode.find_all(&self, String name, XmlNodeList* results);
+  <*
+    Find by filter for `XmlNode`. Usage: `value.find_by_filter(filter, results)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/encoding/xml.c3#L237)
+  *>
+  fn void XmlNode.find_by_filter(&self, NodeFilter filter, XmlNodeList* results);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void XmlNode.free(&self, Allocator allocator);
+  <*
+    Set attribute for `XmlNode`.
+  *>
+  fn void XmlNode.set_attr(&self, String key, String value);
+  <*
+    Set name for `XmlNode`.
+  *>
+  fn void XmlNode.set_name(&self, String name);
+  <*
+    Set text for `XmlNode`.
+  *>
+  fn void XmlNode.set_text(&self, String text);
+  <*
+    Set value for `XmlNode`.
+  *>
+  fn void XmlNode.set_value(&self, String value);
+  <*
+    Release the resources held by this instance. Outstanding references to its internal storage become invalid.
+  *>
+  fn void XmlReader.destroy(&self);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void XmlSerializer.init(&self, OutStream stream);
+  <*
+    Finish using the resource and release the underlying handle. Check for deferred output errors when closing a writer. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? XmlReader.close(&self);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void? XmlReader.init(&self, InStream stream, char[] stack, Allocator allocator = tmem);
+  <*
+    Attach a name and value to the current XML element before writing its content.
+  *>
+  fn void? XmlSerializer.add_attribute(&self, String name, String value);
+  <*
+    Add content for `XmlSerializer`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/encoding/xml.c3#L656)
+  *>
+  fn void? XmlSerializer.add_content(&self, char[] bytes);
+  <*
+    Append text as XML content while escaping characters that would otherwise be interpreted as markup.
+  *>
+  fn void? XmlSerializer.add_content_escaped(&self, String s);
+  <*
+    Write a complete XML element without child nodes or text.
+  *>
+  fn void? XmlSerializer.add_empty_element(&self, String name);
+  <*
+    Write XML markup verbatim. Use the escaped content writer for plain text.
+  *>
+  fn void? XmlSerializer.add_raw(&self, String s);
+  <*
+    Begin or finish serialization of an XML document. Complete all open elements before finishing the document.
+  *>
+  fn void? XmlSerializer.end_doc(&self);
+  <*
+    Open or close an XML element. Close nested elements in reverse order of creation.
+  *>
+  fn void? XmlSerializer.end_element(&self, String name, bool self_closing = false);
+  <*
+    Write the document or subtree to the provided output stream in XML syntax.
+  *>
+  fn void? XmlSerializer.serialize(&self, XmlDocument* doc);
+  <*
+    Write the document or subtree to the provided output stream in XML syntax.
+  *>
+  fn void? XmlSerializer.serialize_node(&self, XmlNode* node);
+  <*
+    Begin or finish serialization of an XML document. Complete all open elements before finishing the document.
+  *>
+  fn void? XmlSerializer.start_doc(&self, String version = "1.0", String encoding = "UTF-8");
+  <*
+    Open or close an XML element. Close nested elements in reverse order of creation.
+  *>
+  fn void? XmlSerializer.start_element(&self, String name);
+  <*
+    Write the document or subtree to the provided output stream in XML syntax.
+  *>
+  fn void? serialize(OutStream stream, XmlDocument* doc);
+  <*
+    Represents XML document in `encoding/xml`. Pass to `std.encoding.xml.new_comment_node()` and `std.encoding.xml.new_pi_node()`.
+  *>
+  struct XmlDocument;
+  <*
+    Represents XML event in `encoding/xml`. Returned by `XmlReader.next_event()`.
+  *>
+  struct XmlEvent;
+  <*
+    Represents XML node in `encoding/xml`. Pass to `XmlSerializer.serialize_node()`.
+  *>
+  struct XmlNode;
+  <*
+    Represents XML reader in `encoding/xml`. Available operations include `low_level_next`, `next_event` and `destroy`.
+  *>
+  struct XmlReader;
+  <*
+    Represents XML serializer in `encoding/xml`. Available operations include `init`, `add_attribute` and `add_content`.
+  *>
+  struct XmlSerializer;

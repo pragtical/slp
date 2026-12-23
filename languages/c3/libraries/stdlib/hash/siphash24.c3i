@@ -1,0 +1,15 @@
+<*
+Best for performance-critical applications.
+See std::hash::siphash for more information.
+*>
+module std::hash::siphash24;
+
+  <*
+    Alias for `SipHash { ulong, 2, 4 }` in `std::hash::siphash24`.
+  *>
+  alias SipHash24;
+
+  <*
+    Alias for `siphash::hash { ulong, 2, 4 }` in `std::hash::siphash24`.
+  *>
+  alias hash;

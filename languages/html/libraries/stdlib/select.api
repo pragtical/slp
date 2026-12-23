@@ -1,0 +1,96 @@
+--- The select element represents a control for selecting amongst a set of options.
+---@element select
+
+--- A `DOMString` providing a hint for a user agent's autocomplete feature. See The HTML autocomplete attribute for a complete list of values and details on how to use autocomplete.
+---@attribute autocomplete
+---@scope select
+---@value additional-name
+---@value address-level1
+---@value address-level2
+---@value address-level3
+---@value address-level4
+---@value address-line1
+---@value address-line2
+---@value address-line3
+---@value bday
+---@value bday-day
+---@value bday-month
+---@value bday-year
+---@value billing
+---@value cc-additional-name
+---@value cc-csc
+---@value cc-exp
+---@value cc-exp-month
+---@value cc-exp-year
+---@value cc-family-name
+---@value cc-given-name
+---@value cc-name
+---@value cc-number
+---@value cc-type
+---@value country
+---@value country-name
+---@value current-password
+---@value email
+---@value family-name
+---@value fax
+---@value given-name
+---@value home
+---@value honorific-prefix
+---@value honorific-suffix
+---@value impp
+---@value language
+---@value mobile
+---@value name
+---@value new-password
+---@value nickname
+---@value off
+---@value on
+---@value organization
+---@value organization-title
+---@value pager
+---@value photo
+---@value postal-code
+---@value sex
+---@value shipping
+---@value street-address
+---@value tel
+---@value tel-area-code
+---@value tel-country-code
+---@value tel-extension
+---@value tel-local
+---@value tel-local-prefix
+---@value tel-local-suffix
+---@value tel-national
+---@value transaction-amount
+---@value transaction-currency
+---@value url
+---@value username
+---@value work
+
+--- This Boolean attribute lets you specify that a form control should have input focus when the page loads. Only one form element in a document can have the `autofocus` attribute.
+---@attribute autofocus
+---@scope select
+
+--- This Boolean attribute indicates that the user cannot interact with the control. If this attribute is not specified, the control inherits its setting from the containing element, for example `fieldset`; if there is no containing element with the `disabled` attribute set, then the control is enabled.
+---@attribute disabled
+---@scope select
+
+--- This attribute lets you specify the form element to which the select element is associated (that is, its "form owner"). If this attribute is specified, its value must be the same as the `id` of a form element in the same document. This enables you to place select elements anywhere within a document, not just as descendants of their form elements.
+---@attribute form
+---@scope select
+
+--- This Boolean attribute indicates that multiple options can be selected in the list. If it is not specified, then only one option can be selected at a time. When `multiple` is specified, most browsers will show a scrolling list box instead of a single line dropdown.
+---@attribute multiple
+---@scope select
+
+--- This attribute is used to specify the name of the control.
+---@attribute name
+---@scope select
+
+--- A Boolean attribute indicating that an option with a non-empty string value must be selected.
+---@attribute required
+---@scope select
+
+--- If the control is presented as a scrolling list box (e.g. when `multiple` is specified), this attribute represents the number of rows in the list that should be visible at one time. Browsers are not required to present a select element as a scrolled list box. The default value is 0.
+---@attribute size
+---@scope select

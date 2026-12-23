@@ -1,0 +1,12 @@
+# Raised when the specified key is not found. It is a subclass of IndexError.
+class KeyError < IndexError
+
+  # Construct a new `KeyError` exception with the given message, receiver and key.
+  def initialize: (?string msg, ?receiver: R?, ?key: K?) -> void
+
+  # Return the key caused this KeyError exception.
+  def key: () -> K?
+
+  # Return the receiver associated with this KeyError exception.
+  def receiver: () -> R?
+end

@@ -1,0 +1,270 @@
+--- Copy a file to a new path or copy multiple sources into an existing directory. Use `cp -R assets public/` for a tree. A failed copy can leave a partial destination.
+---@function cp
+---@syntax cp [-fip] [-R [-H|-L|-P]] source... target
+---@provider POSIX.1-2024
+---@return status
+---@option -R Copy directories recursively, including hidden files.
+---@option -H With `-R`, follow symbolic links given as operands.
+---@option -L Follow symbolic links encountered during the copy.
+---@option -P Copy symbolic links themselves.
+---@option -p Preserve ownership, permission bits and timestamps where permitted.
+---@option -f If opening the destination fails, remove it and try again.
+---@option -i Ask before overwriting an existing file.
+---@option -a GNU archive mode. Copy recursively and preserve attributes and links.
+---@option --archive GNU archive mode. Copy recursively and preserve attributes and links.
+---@option -r GNU recursive copy. Prefer `-R` for portability.
+---@option --recursive GNU recursive copy. Prefer `-R` for portability.
+---@option --force GNU spelling of `-f`. Retry after removing an inaccessible destination.
+---@option --interactive GNU spelling of `-i`. Ask before overwriting.
+---@option --preserve GNU option to retain selected attributes, as in `--preserve=mode,timestamps`.
+---@option --parents GNU option to recreate the source path below the target directory.
+---@option --dereference GNU spelling of `-L`. Follow links.
+---@option --no-dereference GNU spelling of `-P`. Copy links as links.
+---@option -l GNU option to create hard links in place of regular file copies.
+---@option --link GNU option to create hard links in place of regular file copies.
+---@option -s GNU option to create symbolic links. Use absolute source names outside the current directory.
+---@option --symbolic-link GNU option to create symbolic links. Use absolute source names outside the current directory.
+---@option -n GNU option to skip existing files. Recent GNU releases recommend `--update=none`.
+---@option --no-clobber GNU option to skip existing files. Recent GNU releases recommend `--update=none`.
+---@option -u GNU option to copy when the destination is absent or older than the source.
+---@option --update GNU option to copy when the destination is absent or older than the source.
+---@option -v GNU option to show the files being copied.
+---@option --verbose GNU option to show the files being copied.
+---@option -t GNU option to give the destination directory before the source operands.
+---@option --target-directory GNU option to give the destination directory before the source operands.
+---@option -T GNU option to treat the last operand as a single destination path.
+---@option --no-target-directory GNU option to treat the last operand as a single destination path.
+---@option --reflink GNU option to request a copy-on-write clone where supported. Use `--reflink=auto` for fallback.
+---@option --help GNU option to display usage.
+---@option --version GNU option to display the installed version.
+
+--- Move or rename files. Multiple sources need a directory target. Moving between filesystems may involve a copy and removal.
+---@function mv
+---@syntax mv [-fi] source... target
+---@provider POSIX.1-2024
+---@return status
+---@option -i Ask before replacing an existing destination.
+---@option -f Do not prompt for confirmation before replacement.
+---@option -n GNU option to skip existing destinations.
+---@option --no-clobber GNU option to skip existing destinations.
+---@option -v GNU option to print each move.
+---@option --verbose GNU option to print each move.
+---@option -u GNU option to skip files when the destination is at least as new.
+---@option --update GNU option to skip files when the destination is at least as new.
+---@option -t GNU option to specify the destination before the sources.
+---@option --target-directory GNU option to specify the destination before the sources.
+---@option -T GNU option to treat the destination as a single path.
+---@option --no-target-directory GNU option to treat the destination as a single path.
+
+--- Remove directory entries. There is no undo. Use `rm -- -name` to protect a leading dash.
+---@function rm
+---@syntax rm [-dfiRrv] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -f Ignore missing operands and missing files and suppress prompts.
+---@option -i Ask before each removal.
+---@option -r Remove a directory and its contents recursively.
+---@option -R Remove a directory and its contents recursively.
+---@option -d Remove empty directories where supported.
+---@option -v Report each successful removal.
+---@option --recursive GNU option to descend into directories.
+---@option --interactive GNU option to request confirmation. Use `--interactive=once` for a single safety prompt.
+---@option --force GNU spelling of `-f`. Suppress prompts and ignore absent files.
+---@option --verbose GNU option to print removed names.
+
+--- Create directories, subject to the process file creation mask. Use `mkdir -p build/obj` for nested paths.
+---@function mkdir
+---@syntax mkdir [-p] [-m mode] directory...
+---@provider POSIX.1-2024
+---@return status
+---@option -p Create missing parents and accept existing directories.
+---@option -m Set the mode of the new directory, for example `-m 700`.
+---@option --parents GNU spelling of `-p`. Create missing parent directories.
+---@option --mode GNU option to set the mode.
+---@option -v GNU option to show created directories.
+---@option --verbose GNU option to show created directories.
+
+--- Remove empty directories. A directory containing hidden entries still counts as nonempty.
+---@function rmdir
+---@syntax rmdir [-p] directory...
+---@provider POSIX.1-2024
+---@return status
+---@option -p Also remove emptied parent directories along the path.
+
+--- Update timestamps, creating absent files unless disabled. Without a time operand use the current time.
+---@function touch
+---@syntax touch [-acm] [-d date|-r file|-t stamp] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -a Update access time.
+---@option -m Update modification time.
+---@option -c Do not create missing files.
+---@option -d Parse a date and time string.
+---@option -r Copy timestamps from the named reference file.
+---@option -t Use a numeric timestamp, for example `-t 202501010000`.
+
+--- Create another link to a file. Hard links require the same filesystem. A relative symbolic link resolves from its containing directory.
+---@function ln
+---@syntax ln [-fs] [-L|-P] source... target
+---@provider POSIX.1-2024
+---@return status
+---@option -s Store the source path as a symbolic link.
+---@option -f Remove an existing destination before linking.
+---@option -L Follow source symbolic links when creating hard links.
+---@option -P Hard-link the symbolic link itself.
+
+--- Create a single hard link. The new name must be unused and on the same filesystem.
+---@function link
+---@syntax link file newpath
+---@provider POSIX.1-2024
+---@return status
+
+--- Remove one directory entry. Open descriptors can keep its data alive.
+---@function unlink
+---@syntax unlink file
+---@provider POSIX.1-2024
+---@return status
+
+--- Print the path stored in a symbolic link. The returned path may be relative or point to an absent file.
+---@function readlink
+---@syntax readlink [-n] link
+---@provider POSIX.1-2024
+---@return status
+---@option -n Omit the trailing newline.
+---@option -f GNU option to resolve links and print an absolute path.
+---@option --canonicalize GNU option to resolve links and print an absolute path.
+
+--- Print a canonical absolute path with links resolved. Set the desired missing-file policy explicitly.
+---@function realpath
+---@syntax realpath [-E|-e] file
+---@provider POSIX.1-2024
+---@return status
+---@option -e Require every component to exist.
+---@option -E Allow the last component to be absent.
+
+--- Print the final path component, dropping a matching suffix. Use `basename "$file" .txt` to strip an extension.
+---@function basename
+---@syntax basename path [suffix]
+---@provider POSIX.1-2024
+---@return status
+
+--- Print the containing directory. A simple filename gives `.`.
+---@function dirname
+---@syntax dirname path
+---@provider POSIX.1-2024
+---@return status
+
+--- Check path components against naming and length limits. Success does not guarantee the file exists.
+---@function pathchk
+---@syntax pathchk [-pP] path...
+---@provider POSIX.1-2024
+---@return status
+---@option -p Check against portable filename characters and minimum limits.
+---@option -P Reject empty paths and components beginning with a dash.
+
+--- Create named pipes. Opening one end may block until a peer opens the other.
+---@function mkfifo
+---@syntax mkfifo [-m mode] path...
+---@provider POSIX.1-2024
+---@return status
+---@option -m Set permissions on new FIFOs.
+
+--- Change permission bits using octal or symbolic notation. Use `chmod u+x script` to grant the owner execute permission.
+---@function chmod
+---@syntax chmod [-R] mode file...
+---@provider POSIX.1-2024
+---@return status
+---@option -R Apply the mode recursively.
+
+--- Change file ownership. Changing the owner usually requires privilege. Use `owner:group` to change both.
+---@function chown
+---@syntax chown [-h] owner[:group] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -h Change the symbolic link itself.
+---@option -R Visit directories recursively.
+
+--- Assign files to a group by name or numeric ID. The owner may need membership in that group.
+---@function chgrp
+---@syntax chgrp [-h] group file...
+---@provider POSIX.1-2024
+---@return status
+---@option -h Change the symbolic link itself.
+---@option -R Visit directories recursively.
+
+--- List files or the contents of directories. Use `ls -la` to include hidden names and permissions. Avoid parsing display output as paths.
+---@function ls
+---@syntax ls [options] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -a Include names beginning with a dot.
+---@option -A Show hidden names except `.` and `..`.
+---@option -l Show mode, ownership, size and time.
+---@option -R Descend into subdirectories.
+---@option -d List directory entries themselves.
+---@option -t Sort by time, newest first.
+---@option -S Sort by size, largest first.
+---@option -r Reverse the order.
+---@option -1 Print one name per line.
+---@option -F Append indicators for directories and other file types.
+---@option -h GNU option to use readable size units with long or block listings.
+---@option --human-readable GNU option to use readable size units with long or block listings.
+---@option --color GNU option to color entries. Use `--color=auto` to detect a terminal.
+
+--- Walk directory trees and evaluate tests and actions. Quote wildcards in `find . -name '*.lua'` so the shell leaves them intact.
+---@function find
+---@syntax find [-H|-L] path... [expression]
+---@provider POSIX.1-2024
+---@return status
+---@option -H Follow symbolic links supplied as starting paths.
+---@option -L Follow links during traversal.
+---@option -name Match a filename against the following shell pattern.
+---@option -path Match the entire encountered path against a pattern.
+---@option -type Select file types, for example `-type d` for directories.
+---@option -print Print each matching path followed by a newline.
+---@option -print0 Terminate each result with NUL for use with `xargs -0`.
+---@option -prune Skip descending into the matching directory.
+---@option -exec Run a utility on matching paths. End with a quoted semicolon or `{} +`.
+---@option -mtime Test elapsed 24-hour periods since modification.
+
+--- Describe each file using filesystem metadata and content tests. Detection is heuristic.
+---@function file
+---@syntax file [-dh] [-m magic] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -h Inspect symbolic links themselves.
+---@option -m Read type tests from the next file.
+
+--- Show free and used filesystem space. Pass a path to select its filesystem.
+---@function df
+---@syntax df [-kP] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -k Report sizes in 1024-byte units.
+---@option -P Use a portable column layout.
+---@option -h GNU option to scale sizes for display.
+---@option --human-readable GNU option to scale sizes for display.
+
+--- Measure allocated disk space under each path. Sparse files can occupy less than their logical length.
+---@function du
+---@syntax du [-asxk] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -s Report just a total per operand.
+---@option -a Include individual files.
+---@option -x Stay on the starting filesystem.
+---@option -k Use 1024-byte units.
+---@option -h GNU option to scale each total.
+---@option --human-readable GNU option to scale each total.
+
+--- Copy blocks between streams. Use `dd if=input bs=512 count=1` to read one block. An output file may be truncated.
+---@function dd
+---@syntax dd [operand...]
+---@provider POSIX.1-2024
+---@return status
+
+--- Print a CRC and byte count for each file or standard input. Use the count to detect accidental truncation.
+---@function cksum
+---@syntax cksum [file...]
+---@provider POSIX.1-2024
+---@return status

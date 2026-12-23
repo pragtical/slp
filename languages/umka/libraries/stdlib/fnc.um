@@ -1,0 +1,11 @@
+// Array of any items.
+type Array* = []any
+
+// Computes the function `f` for each item `x` of the array `a^` and returns the array of results.
+fn (a: ^Array) transform*(f: fn (x: any): any): Array
+
+// Computes the function `f` for each item `x` of the array `a^` and returns the array of all the items of `a^` for which `f` evaluates to `true`.
+fn (a: ^Array) filter*(f: fn (x: any): bool): Array
+
+// Computes the function `f` for each item `y` of the array `a^` starting from index `i = 1` to `len(a^) - 1`. The previous result of `f` computed for items 1 to `i - 1` is passed as `x`. For `i = 1` it is assumed that `x = a[0]`. Returns the result of `f` computed for the last item of `a^`.
+fn (a: ^Array) reduce*(f: fn (x, y: any): any): any

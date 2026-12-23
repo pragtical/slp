@@ -1,0 +1,28 @@
+--- Count rising edges up to a preset. Call the instance every scan to detect edges.
+---@class CTU
+---@container CTU
+
+--- Increment on a rising edge.
+---@property CU
+---@scope CTU
+---@type BOOL
+
+--- Clear the count to zero.
+---@property R
+---@scope CTU
+---@type BOOL
+
+--- Upper threshold for the counter.
+---@property PV
+---@scope CTU
+---@type INT
+
+--- Current count after this call.
+---@property CV
+---@scope CTU
+---@type INT
+
+--- True when the count reaches or exceeds the preset.
+---@property Q
+---@scope CTU
+---@type BOOL

@@ -1,0 +1,221 @@
+--- Enter the alternate instruction set on Centaur processors with that mode enabled.
+---@instruction altinst
+---@syntax altinst
+---@provider iced · CENTAUR_AIS
+---@example altinst
+
+--- Process cipher blocks through the Zhaoxin GMI unit using the implicit buffer registers.
+---@instruction ccs_encrypt
+---@syntax ccs_encrypt
+---@provider iced · PADLOCK_GMI
+---@example ccs_encrypt
+
+--- Update a digest from the input buffer through the Zhaoxin GMI unit.
+---@instruction ccs_hash
+---@syntax ccs_hash
+---@provider iced · PADLOCK_GMI
+---@example ccs_hash
+
+--- Invalidate L1 lines tagged as message-passing buffer data on Intel SCC.
+---@instruction cl1invmb
+---@syntax cl1invmb
+---@provider iced · Intel SCC
+---@example cl1invmb
+
+--- Signal protected-mode entry to the 80287 without first waiting for pending exceptions.
+---@instruction fnsetpm
+---@syntax fnsetpm
+---@provider iced · Intel 80287
+---@example fnsetpm
+
+--- Read the coprocessor diagnostic word into AX without waiting for pending exceptions.
+---@instruction fnstdw
+---@syntax fnstdw ax
+---@provider iced · Intel 80387SL
+---@example fnstdw ax
+
+--- Read the coprocessor signature into AX without waiting for pending exceptions.
+---@instruction fnstsg
+---@syntax fnstsg ax
+---@provider iced · Intel 80387SL
+---@example fnstsg ax
+
+--- Round ST0 to an integer toward zero, ignoring the current rounding mode.
+---@instruction frichop
+---@syntax frichop
+---@provider iced · Cyrix x87
+---@example frichop
+
+--- Round ST0 to the nearest integer with ties going to the even integer.
+---@instruction frinear
+---@syntax frinear
+---@provider iced · Cyrix x87
+---@example frinear
+
+--- Round ST0 to the nearest integer with ties going away from zero.
+---@instruction frint2
+---@syntax frint2
+---@provider iced · Cyrix x87
+---@example frint2
+
+--- Return the coprocessor to real-address mode on the 80287XL.
+---@instruction frstpm
+---@syntax frstpm
+---@provider iced · Intel 80287XL
+---@example frstpm
+
+--- Wait for pending x87 exceptions and read the coprocessor diagnostic word into AX.
+---@instruction fstdw
+---@syntax fstdw ax
+---@provider iced · Intel 80387SL
+---@example fstdw ax
+
+--- Store ST0 into the selected x87 register and pop the stack using the obsolete alternate encoding.
+---@instruction fstpnce
+---@syntax fstpnce st(i)
+---@provider iced · FPU
+---@example fstpnce st1
+
+--- Wait for pending x87 exceptions and read the coprocessor signature into AX.
+---@instruction fstsg
+---@syntax fstsg ax
+---@provider iced · Intel 80387SL
+---@example fstsg ax
+
+--- Compare ST0 with zero, update the x87 condition codes and pop the stack.
+---@instruction ftstp
+---@syntax ftstp
+---@provider iced · Cyrix x87
+---@example ftstp
+
+--- Execute the SMX leaf selected by EAX with the 64-bit encoding of `getsec`.
+---@instruction getsecq
+---@syntax getsecq
+---@provider iced · SMX
+---@example getsecq
+
+--- Broadcast a translation invalidation to other processors. Use `tlbsync` to wait for completion.
+---@instruction invlpgb
+---@syntax invlpgb
+---@provider iced · INVLPGB
+---@example invlpgb
+
+--- Compare explicitly sized strings using RAX and RDX for lengths and return the selected index in ECX.
+---@instruction pcmpestri64
+---@syntax pcmpestri64 xmm1, xmm2/m128, imm8
+---@provider iced · SSE4_2
+---@example pcmpestri64 xmm1, xmm2, 0
+
+--- Compare explicitly sized strings using RAX and RDX for lengths and return a mask in XMM0.
+---@instruction pcmpestrm64
+---@syntax pcmpestrm64 xmm1, xmm2/m128, imm8
+---@provider iced · SSE4_2
+---@example pcmpestrm64 xmm1, xmm2, 0
+
+--- Split a 2 MiB reverse-map entry into 4 KiB entries on AMD SEV-SNP.
+---@instruction psmash
+---@syntax psmash
+---@provider iced · AMD SEV-SNP
+---@example psmash
+
+--- Read processor debugging state using an undocumented, model-specific encoding.
+---@instruction rdudbg
+---@syntax rdudbg
+---@provider iced · Undocumented
+---@example rdudbg
+
+--- Query an AMD reverse-map table entry for a physical page.
+---@instruction rmpquery
+---@syntax rmpquery
+---@provider iced · RMPQUERY
+---@example rmpquery
+
+--- Update the reverse-map table entry for a physical page on AMD SEV-SNP.
+---@instruction rmpupdate
+---@syntax rmpupdate
+---@provider iced · AMD SEV-SNP
+---@example rmpupdate
+
+--- Transfer control to a privileged Intel TDX module leaf from the host.
+---@instruction seamcall
+---@syntax seamcall
+---@provider iced · Intel TDX
+---@example seamcall
+
+--- Perform a SEAM service selected by the module inside SEAM root operation.
+---@instruction seamops
+---@syntax seamops
+---@provider iced · Intel TDX
+---@example seamops
+
+--- Return from SEAM root operation to the calling host.
+---@instruction seamret
+---@syntax seamret
+---@provider iced · Intel TDX
+---@example seamret
+
+--- Save the internal state of an 80286 to its fixed state area.
+---@instruction storeall
+---@syntax storeall
+---@provider iced · INTEL286_ONLY
+---@example storeall
+
+--- Return from a fast system call to a 64-bit user context using the SYSEXIT encoding with REX.W.
+---@instruction sysexitq
+---@syntax sysexitq
+---@provider iced · SEP
+---@example sysexitq
+
+--- Return from a system call to 64-bit user mode using RCX for the return address.
+---@instruction sysretq
+---@syntax sysretq
+---@provider iced · SYSCALL
+---@example sysretq
+
+--- Invoke a TDX module leaf from a trust domain.
+---@instruction tdcall
+---@syntax tdcall
+---@provider iced · Intel TDX
+---@example tdcall
+
+--- Wait for earlier `invlpgb` broadcast invalidations to finish.
+---@instruction tlbsync
+---@syntax tlbsync
+---@provider iced · INVLPGB
+---@example tlbsync
+
+--- Compare explicitly sized strings with 64-bit lengths and return an index in ECX using VEX encoding.
+---@instruction vpcmpestri64
+---@syntax vpcmpestri64 xmm1, xmm2/m128, imm8
+---@provider iced · AVX
+---@example vpcmpestri64 xmm1, xmm2, 0
+
+--- Compare explicitly sized strings with 64-bit lengths and return a mask in XMM0 using VEX encoding.
+---@instruction vpcmpestrm64
+---@syntax vpcmpestrm64 xmm1, xmm2/m128, imm8
+---@provider iced · AVX
+---@example vpcmpestrm64 xmm1, xmm2, 0
+
+--- Write processor debugging state using an undocumented, model-specific encoding.
+---@instruction wrudbg
+---@syntax wrudbg
+---@provider iced · Undocumented
+---@example wrudbg
+
+--- Update a SHA-512 digest using the PadLock hardware hashing engine.
+---@instruction xsha512
+---@syntax xsha512
+---@provider iced · PADLOCK_PHE
+---@example xsha512
+
+--- Alternate encoding for a PadLock SHA-512 digest update.
+---@instruction xsha512_alt
+---@syntax xsha512_alt
+---@provider iced · PADLOCK_PHE
+---@example xsha512_alt
+
+--- Alternate PadLock encoding for writing hardware-generated random bytes to the destination.
+---@instruction xstore_alt
+---@syntax xstore_alt
+---@provider iced · PADLOCK_RNG
+---@example xstore_alt

@@ -1,0 +1,341 @@
+--- Section sign.
+---@directive S
+---@syntax \S
+
+--- Insert SS in text mode. Terminate the control word with `{}` before another letter.
+---@directive SS
+---@syntax \SS
+
+--- LaTeX provides a package shellesc on top of the primitive \write18 command. Its primary purpose is to provide a command \ShellEscape which works identically on all TeX engines; LuaTeX intentionally did not retain \write18 as a way to invoke a shell command, so some engine-specific code is needed. The shellesc package also provides a command \DelayedShellEscape, executed at \output time, for the same reason.
+---@directive ShellEscape
+---@syntax \ShellEscape
+
+--- uppercase Greek letter (ordinary).
+---@directive Sigma
+---@syntax \Sigma
+
+--- A declaration \samepage and corresponding samepage environment try to only allow breaks between paragraphs. They are not perfectly reliable. For more on keeping material on the same page, see the FAQ entry https://texfaq.org/FAQ-nopagebrk.)
+---@directive samepage
+---@syntax \samepage
+
+--- Typeset text just as with \makebox (\mbox & \makebox) except that LaTeX does not output it but instead saves it in a box register referred to by a variable named box-cmd. The variable name box-cmd begins with a backslash, \. You must have previously allocated the box register box-cmd with \newsavebox (\newsavebox). The \sbox command is robust while \savebox is fragile (\protect).
+---@directive savebox
+---@syntax \savebox{box-cmd}{text}
+---@example \savebox{box-cmd}[width]{text}
+---@example \savebox{box-cmd}[width][pos]{text}
+
+--- Typeset text just as with \makebox (\mbox & \makebox) except that LaTeX does not output it but instead saves it in a box register referred to by a variable named box-cmd. The variable name box-cmd begins with a backslash, \. You must have previously allocated the box register box-cmd with \newsavebox (\newsavebox). The \sbox command is robust while \savebox is fragile (\protect).
+---@directive sbox
+---@syntax \sbox{box-cmd}{text}
+
+--- Small caps.
+---@directive sc
+---@syntax \sc
+
+--- Scale the material.
+---@directive scalebox
+---@syntax \scalebox{horizontal factor}{material}
+---@example \scalebox{horizontal factor}[vertical factor]{material}
+
+--- TeX determines a default math style but you can override it with a declaration of \displaystyle, or \textstyle, or \scriptstyle, or \scriptscriptstyle.
+---@directive scriptscriptstyle
+---@syntax \scriptscriptstyle
+
+--- Select the scriptsize font size within the current group. The document class determines its point size.
+---@directive scriptsize
+---@syntax {\scriptsize Text}
+
+--- TeX determines a default math style but you can override it with a declaration of \displaystyle, or \textstyle, or \scriptstyle, or \scriptscriptstyle.
+---@directive scriptstyle
+---@syntax \scriptstyle
+
+--- Small caps.
+---@directive scshape
+---@syntax \scshape
+
+--- Arrow pointing southeast (relation).
+---@directive searrow
+---@syntax \searrow
+
+--- Secant \sec
+---@directive sec
+---@syntax \sec
+
+--- Start a section. The standard LaTeX classes article, book, and report all have this command.
+---@directive section
+---@syntax \section{title}
+---@example \section*{title}
+---@example \section[toc-title]{title}
+
+--- babel polyglossia
+---@directive seename
+---@syntax \seename
+
+--- The effects of the font commands described above do not happen until \selectfont is called, as in \fontfamily{familyname}\selectfont. It is often useful to put this in a macro:@* \newcommand*{\myfont}{\fontfamily{familyname}\selectfont}@* (\newcommand & \renewcommand).
+---@directive selectfont
+---@syntax \selectfont
+
+--- Globally set the counter counter to have the value of the value argument, which must be an integer. Thus, you can set a counter's value as \setcounter{section}{5}. Note that the counter name does not start with a backslash.
+---@directive setcounter
+---@syntax \setcounter{counter}{value}
+
+--- Set the length \len to amount. The length name \len has to be a control sequence (Control sequences), and as such must begin with a backslash, \ under normal circumstances. The amount can be a rubber length (Lengths). It can be positive, negative or zero, and can be in any units that LaTeX understands (Units of length).
+---@directive setlength
+---@syntax \setlength{\len}{amount}
+
+--- Set difference, reverse solidus or reverse slash, like \ (binary). Similar: backslash \backslash and also \textbackslash outside of math mode.
+---@directive setminus
+---@syntax \setminus
+
+--- Set the length \len to the depth of box that LaTeX gets on typesetting the text argument. The length name \len has to be a control sequence (Control sequences), and as such must begin with a backslash, \ under normal circumstances.
+---@directive settodepth
+---@syntax \settodepth{\len}{text}
+
+--- Sets the length \len to the height of box that LaTeX gets on typesetting the text argument. The length name \len has to be a control sequence (Control sequences), and as such must begin with a backslash, \ under normal circumstances.
+---@directive settoheight
+---@syntax \settoheight{\len}{text}
+
+--- Set the length \len to the width of the box that LaTeX gets on typesetting the text argument. The length name \len has to be a control sequence (Control sequences), and as such must begin with a backslash, \ under normal circumstances.
+---@directive settowidth
+---@syntax \settowidth{\len}{text}
+
+--- Sans serif.
+---@directive sf
+---@syntax \sf
+
+--- Reset the LaTeX space factors to the default values (\spacefactor). The name comes from the name of the associated table mentioned above (Space factor description), which is \sfcode. It defines the space factor value for every character.
+---@directive sfcode
+---@syntax \sfcode
+
+--- Sans serif.
+---@directive sffamily
+---@syntax \sffamily
+
+--- Musical sharp (ordinary).
+---@directive sharp
+---@syntax \sharp
+
+--- With the second, string is stored on the current list of things (as a TeX ``whatsit'' item) and kept until the page is shipped out and likewise the macros are unexpanded until \shipout. At \shipout, string is fully expanded.
+---@directive shipout
+---@syntax \shipout
+
+--- Produce a vertical stack of objects.
+---@directive shortstack
+---@syntax \shortstack[position]{line 1 \\ ... }
+
+--- Lowercase Greek letter (ordinary). The variant form is \varsigma .
+---@directive sigma
+---@syntax \sigma
+
+--- The sender's name. This command is optional, although its inclusion is usual.
+---@directive signature
+---@syntax \signature
+
+--- Similar, in a relation (relation).
+---@directive sim
+---@syntax \sim
+
+--- Similar or equal to, in a relation (relation).
+---@directive simeq
+---@syntax \simeq
+
+--- Sine \sin
+---@directive sin
+---@syntax \sin
+
+--- Hyperbolic sine \sinh
+---@directive sinh
+---@syntax \sinh
+
+--- Slanted (oblique).
+---@directive sl
+---@syntax \sl
+
+--- The \slash command produces a / character and then a penalty of the same value as an explicit - character (\exhyphenpenalty). This allows TeX to break a line at the /, similar to a hyphen. Hyphenation is allowed in the word part preceding the /, but not after. For example:
+---@directive slash
+---@syntax \slash
+
+--- Declarations to make TeX more picky or less picky about line breaking. Declaring \fussy usually avoids too much space between words, at the cost of an occasional overfull box. Conversely, \sloppy avoids overfull boxes while suffering loose interword spacing.
+---@directive sloppy
+---@syntax \sloppy
+
+--- Slanted.
+---@directive slshape
+---@syntax \slshape
+
+--- Select the small font size within the current group. The document class determines its point size.
+---@directive small
+---@syntax {\small Text}
+
+--- Produce a vertical space that is big or medium-sized or small, and suggest to LaTeX that this is a good place to break the page. (The associated penalties are respectively 200, 100, and 50.)
+---@directive smallbreak
+---@syntax \smallbreak
+
+--- Integral sign that does not change to a larger size in a display (operator).
+---@directive smallint
+---@syntax \smallint
+
+--- Produce an amount of vertical space, large or medium-sized or small. These commands are fragile (\protect).
+---@directive smallskip
+---@syntax \smallskip
+
+--- The same as \vspace{\smallskipamount}, ordinarily about a quarter of a line space, with stretch and shrink. The default for the book and article classes is 3pt plus 1pt minus 1pt.
+---@directive smallskipamount
+---@syntax \smallskipamount
+
+--- Upward curving arc, smile (ordinary).
+---@directive smile
+---@syntax \smile
+
+--- Insert a space in text mode. Terminate the control word with `{}` before another letter.
+---@directive space
+---@syntax \space
+
+--- Influence LaTeX's stretching and shrinking of interword glue. With rare exceptions, only American English documents need this feature, and in those few cases where the defaults need to be overridden, the \@ command usually suffices.
+---@directive spacefactor
+---@syntax \spacefactor
+
+--- Spade card suit (ordinary).
+---@directive spadesuit
+---@syntax \spadesuit
+
+--- Square intersection symbol (binary). Similar: intersection cap.
+---@directive sqcap
+---@syntax \sqcap
+
+--- Square union symbol (binary). Similar: union cup. Related: variable-sized operator \bigsqcup.
+---@directive sqcup
+---@syntax \sqcup
+
+--- The square root, or optionally other roots, of arg. The optional argument root-number gives the root, i.e., enter the cube root of x+y as \sqrt[3]{x+y}. It comes out like this: \root 3 \of {x+y}.
+---@directive sqrt
+---@syntax \sqrt{arg}
+---@example \sqrt[root-number]{arg}
+
+--- , Square subset symbol (relation). Similar: subset \subset. NeedsAMSSymb
+---@directive sqsubset
+---@syntax \sqsubset
+
+--- Square subset or equal symbol (binary). Similar: subset or equal to \subseteq.
+---@directive sqsubseteq
+---@syntax \sqsubseteq
+
+--- , Square superset symbol (relation). Similar: superset \supset. NeedsAMSSymb
+---@directive sqsupset
+---@syntax \sqsupset
+
+--- Square superset or equal symbol (binary). Similar: superset or equal \supseteq.
+---@directive sqsupseteq
+---@syntax \sqsupseteq
+
+--- Insert ß in text mode. Terminate the control word with `{}` before another letter.
+---@directive ss
+---@syntax \ss
+
+--- Put text above relation. To put a function name above an arrow enter \stackrel{f}{\longrightarrow}. The result looks like this: \buildrel f \over \longrightarrow.
+---@directive stackrel
+---@syntax \stackrel{text}{relation}
+
+--- Five-pointed star, sometimes used as a general binary operation but sometimes reserved for cross-correlation (binary). Similar: the synonyms asterisk * and \ast, which are six-pointed, and more often appear as a superscript or subscript, as with the Kleene star.
+---@directive star
+---@syntax \star
+
+--- Customize the labels by redefining the commands \startlabels, \mlabel, and \returnaddress (and perhaps \name) in the preamble. The command \startlabels sets the width, height, number of columns, etc., of the page onto which the labels are printed. The command \mlabel{return address}{recipient address} produces two labels (or one, if you choose to ignore the return address) for each letter environment. The first argument, return address, is the value contained by the macro \returnaddress. The second argument, recipient address, is the value passed in the argument to the letter environment. By default \mlabel ignores the first argument, the return address, causing the default behavior described in the prior paragraph.
+---@directive startlabels
+---@syntax \startlabels
+
+--- Globally adds one to counter and resets all counters numbered within it. (For the definition of counters numbered within, \newcounter.)
+---@directive stepcounter
+---@syntax \stepcounter{counter}
+
+--- There are two other error scenarios. The first is that you forgot to include the \end{document} or misspelled it. In this case LaTeX gives you a * prompt. You can get back to the command line by typing \stop and RETURN; this command does its best to exit LaTeX immediately, whatever state it may be in.
+---@directive stop
+---@syntax \stop
+
+--- Produces a rubber length with zero natural length and number times \fill units of stretchability (Lengths). The number can be positive or negative. This command is robust (\protect).
+---@directive stretch
+---@syntax \stretch{number}
+
+--- Ensure that the current line has height at least 0.7\baselineskip and depth at least 0.3\baselineskip. Essentially, LaTeX inserts into the line a rectangle having zero width, \rule[-0.3\baselineskip]{0pt}{\baselineskip} (\rule). The \baselineskip changes with the current font or fontsize.
+---@directive strut
+---@syntax \strut
+
+--- However we cover the commands for completeness, and because the automated methods are based on these commands. There are three levels of entries. As the example shows, a main entry uses \item, subentries use \subitem, and the lowest level uses \subsubitem. Blank lines between entries have no effect. The example above includes \indexspace to produce vertical space in the output that some index styles use before the first entry starting with a new letter.
+---@directive subitem
+---@syntax \subitem
+
+--- Start a subsubsection, paragraph, or subparagraph. The standard LaTeX classes article, book, and report all have these commands, although they are not commonly used.
+---@directive subparagraph
+---@syntax \subparagraph{title}
+---@example \subparagraph*{title}
+---@example \subparagraph[toc-title]{title}
+
+--- Start a subsection. The standard LaTeX classes article, book, and report all have this command.
+---@directive subsection
+---@syntax \subsection{title}
+---@example \subsection*{title}
+---@example \subsection[toc-title]{title}
+
+--- Subset (occasionally, is implied by) (relation).
+---@directive subset
+---@syntax \subset
+
+--- Subset or equal to (relation).
+---@directive subseteq
+---@syntax \subseteq
+
+--- However we cover the commands for completeness, and because the automated methods are based on these commands. There are three levels of entries. As the example shows, a main entry uses \item, subentries use \subitem, and the lowest level uses \subsubitem. Blank lines between entries have no effect. The example above includes \indexspace to produce vertical space in the output that some index styles use before the first entry starting with a new letter.
+---@directive subsubitem
+---@syntax \subsubitem
+
+--- Structure your text into divisions: parts, chapters, sections, etc. All sectioning commands have the same form, one of:
+---@directive subsubsection
+---@syntax \subsubsection
+
+--- Comes after, succeeds (relation). Similar: is less than >.
+---@directive succ
+---@syntax \succ
+
+--- Succeeds or is equal to (relation). Similar: less than or equal to \leq.
+---@directive succeq
+---@syntax \succeq
+
+--- Summation (operator). Similar: Greek capital sigma \Sigma.
+---@directive sum
+---@syntax \sum
+
+--- Supremum
+---@directive sup
+---@syntax \sup
+
+--- \suppressfloats[t], which causes floats for the top position on this page to moved to the next page.
+---@directive suppressfloats
+---@syntax \suppressfloats
+
+--- Superset (relation).
+---@directive supset
+---@syntax \supset
+
+--- Superset or equal to (relation).
+---@directive supseteq
+---@syntax \supseteq
+
+--- Radical symbol (ordinary). The LaTeX command \sqrt{...} typesets the square root of the argument, with a bar that extends to cover the argument.
+---@directive surd
+---@syntax \surd
+
+--- Southwest-pointing arrow (relation).
+---@directive swarrow
+---@syntax \swarrow
+
+--- Another alternative to handling bold for OpenType math fonts is to use the \symbf (bold), \symbfit (bold italic), and related commands from the unicode-math package. These do not change the current font, but rather change the (Unicode) ``alphabet'' used, which in practice is more widely supported than a separate bold font. Many variations are possible, and so there are subtleties to getting the desired output. As usual, see the package documentation (https://ctan.org/pkg/unicode-math).
+---@directive symbf
+---@syntax \symbf
+
+--- Another alternative to handling bold for OpenType math fonts is to use the \symbf (bold), \symbfit (bold italic), and related commands from the unicode-math package. These do not change the current font, but rather change the (Unicode) ``alphabet'' used, which in practice is more widely supported than a separate bold font. Many variations are possible, and so there are subtleties to getting the desired output. As usual, see the package documentation (https://ctan.org/pkg/unicode-math).
+---@directive symbfit
+---@syntax \symbfit
+
+--- You can access any character of the current font using its number with the \symbol command. For example, the visible space character used in the \verb* command has the code decimal 32 in the standard Computer Modern typewriter font, so it can be typed as \symbol{32}.
+---@directive symbol
+---@syntax \symbol

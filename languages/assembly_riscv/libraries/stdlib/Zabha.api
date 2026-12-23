@@ -1,0 +1,479 @@
+--- Atomic fetch-and-add byte.
+---@instruction amoadd.b
+---@syntax amoadd.b xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoadd.b a0, a2, (a1)
+
+--- Atomic fetch-and-add byte (acquire).
+---@instruction amoadd.b.aq
+---@syntax amoadd.b.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoadd.b.aq a0, a2, (a1)
+
+--- Atomic fetch-and-add byte (acquire-release).
+---@instruction amoadd.b.aqrl
+---@syntax amoadd.b.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoadd.b.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-add byte (release).
+---@instruction amoadd.b.rl
+---@syntax amoadd.b.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoadd.b.rl a0, a2, (a1)
+
+--- Atomic fetch-and-add halfword.
+---@instruction amoadd.h
+---@syntax amoadd.h xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoadd.h a0, a2, (a1)
+
+--- Atomic fetch-and-add halfword (acquire).
+---@instruction amoadd.h.aq
+---@syntax amoadd.h.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoadd.h.aq a0, a2, (a1)
+
+--- Atomic fetch-and-add halfword (acquire-release).
+---@instruction amoadd.h.aqrl
+---@syntax amoadd.h.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoadd.h.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-add halfword (release).
+---@instruction amoadd.h.rl
+---@syntax amoadd.h.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoadd.h.rl a0, a2, (a1)
+
+--- Atomic fetch-and-and byte.
+---@instruction amoand.b
+---@syntax amoand.b xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoand.b a0, a2, (a1)
+
+--- Atomic fetch-and-and byte (acquire).
+---@instruction amoand.b.aq
+---@syntax amoand.b.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoand.b.aq a0, a2, (a1)
+
+--- Atomic fetch-and-and byte (acquire-release).
+---@instruction amoand.b.aqrl
+---@syntax amoand.b.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoand.b.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-and byte (release).
+---@instruction amoand.b.rl
+---@syntax amoand.b.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoand.b.rl a0, a2, (a1)
+
+--- Atomic fetch-and-and halfword.
+---@instruction amoand.h
+---@syntax amoand.h xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoand.h a0, a2, (a1)
+
+--- Atomic fetch-and-and halfword (acquire).
+---@instruction amoand.h.aq
+---@syntax amoand.h.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoand.h.aq a0, a2, (a1)
+
+--- Atomic fetch-and-and halfword (acquire-release).
+---@instruction amoand.h.aqrl
+---@syntax amoand.h.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoand.h.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-and halfword (release).
+---@instruction amoand.h.rl
+---@syntax amoand.h.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoand.h.rl a0, a2, (a1)
+
+--- Atomic compare-and-swap byte.
+---@instruction amocas.b
+---@syntax amocas.b xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amocas.b a0, a2, (a1)
+
+--- Atomic compare-and-swap byte (acquire).
+---@instruction amocas.b.aq
+---@syntax amocas.b.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amocas.b.aq a0, a2, (a1)
+
+--- Atomic compare-and-swap byte (acquire-release).
+---@instruction amocas.b.aqrl
+---@syntax amocas.b.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amocas.b.aqrl a0, a2, (a1)
+
+--- Atomic compare-and-swap byte (release).
+---@instruction amocas.b.rl
+---@syntax amocas.b.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amocas.b.rl a0, a2, (a1)
+
+--- Atomic compare-and-swap halfword.
+---@instruction amocas.h
+---@syntax amocas.h xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amocas.h a0, a2, (a1)
+
+--- Atomic compare-and-swap halfword (acquire).
+---@instruction amocas.h.aq
+---@syntax amocas.h.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amocas.h.aq a0, a2, (a1)
+
+--- Atomic compare-and-swap halfword (acquire-release).
+---@instruction amocas.h.aqrl
+---@syntax amocas.h.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amocas.h.aqrl a0, a2, (a1)
+
+--- Atomic compare-and-swap halfword (release).
+---@instruction amocas.h.rl
+---@syntax amocas.h.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amocas.h.rl a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the larger signed value. The destination receives the original memory value.
+---@instruction amomax.b
+---@syntax amomax.b xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomax.b a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the larger signed value with acquire ordering. The destination receives the original memory value.
+---@instruction amomax.b.aq
+---@syntax amomax.b.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomax.b.aq a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the larger signed value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amomax.b.aqrl
+---@syntax amomax.b.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomax.b.aqrl a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the larger signed value with release ordering. The destination receives the original memory value.
+---@instruction amomax.b.rl
+---@syntax amomax.b.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomax.b.rl a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the larger signed value. The destination receives the original memory value.
+---@instruction amomax.h
+---@syntax amomax.h xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomax.h a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the larger signed value with acquire ordering. The destination receives the original memory value.
+---@instruction amomax.h.aq
+---@syntax amomax.h.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomax.h.aq a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the larger signed value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amomax.h.aqrl
+---@syntax amomax.h.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomax.h.aqrl a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the larger signed value with release ordering. The destination receives the original memory value.
+---@instruction amomax.h.rl
+---@syntax amomax.h.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomax.h.rl a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the larger unsigned value. The destination receives the original memory value.
+---@instruction amomaxu.b
+---@syntax amomaxu.b xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomaxu.b a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the larger unsigned value with acquire ordering. The destination receives the original memory value.
+---@instruction amomaxu.b.aq
+---@syntax amomaxu.b.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomaxu.b.aq a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the larger unsigned value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amomaxu.b.aqrl
+---@syntax amomaxu.b.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomaxu.b.aqrl a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the larger unsigned value with release ordering. The destination receives the original memory value.
+---@instruction amomaxu.b.rl
+---@syntax amomaxu.b.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomaxu.b.rl a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the larger unsigned value. The destination receives the original memory value.
+---@instruction amomaxu.h
+---@syntax amomaxu.h xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomaxu.h a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the larger unsigned value with acquire ordering. The destination receives the original memory value.
+---@instruction amomaxu.h.aq
+---@syntax amomaxu.h.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomaxu.h.aq a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the larger unsigned value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amomaxu.h.aqrl
+---@syntax amomaxu.h.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomaxu.h.aqrl a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the larger unsigned value with release ordering. The destination receives the original memory value.
+---@instruction amomaxu.h.rl
+---@syntax amomaxu.h.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomaxu.h.rl a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the smaller signed value. The destination receives the original memory value.
+---@instruction amomin.b
+---@syntax amomin.b xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomin.b a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the smaller signed value with acquire ordering. The destination receives the original memory value.
+---@instruction amomin.b.aq
+---@syntax amomin.b.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomin.b.aq a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the smaller signed value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amomin.b.aqrl
+---@syntax amomin.b.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomin.b.aqrl a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the smaller signed value with release ordering. The destination receives the original memory value.
+---@instruction amomin.b.rl
+---@syntax amomin.b.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomin.b.rl a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the smaller signed value. The destination receives the original memory value.
+---@instruction amomin.h
+---@syntax amomin.h xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomin.h a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the smaller signed value with acquire ordering. The destination receives the original memory value.
+---@instruction amomin.h.aq
+---@syntax amomin.h.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomin.h.aq a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the smaller signed value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amomin.h.aqrl
+---@syntax amomin.h.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomin.h.aqrl a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the smaller signed value with release ordering. The destination receives the original memory value.
+---@instruction amomin.h.rl
+---@syntax amomin.h.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amomin.h.rl a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the smaller unsigned value. The destination receives the original memory value.
+---@instruction amominu.b
+---@syntax amominu.b xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amominu.b a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the smaller unsigned value with acquire ordering. The destination receives the original memory value.
+---@instruction amominu.b.aq
+---@syntax amominu.b.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amominu.b.aq a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the smaller unsigned value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amominu.b.aqrl
+---@syntax amominu.b.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amominu.b.aqrl a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the smaller unsigned value with release ordering. The destination receives the original memory value.
+---@instruction amominu.b.rl
+---@syntax amominu.b.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amominu.b.rl a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the smaller unsigned value. The destination receives the original memory value.
+---@instruction amominu.h
+---@syntax amominu.h xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amominu.h a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the smaller unsigned value with acquire ordering. The destination receives the original memory value.
+---@instruction amominu.h.aq
+---@syntax amominu.h.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amominu.h.aq a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the smaller unsigned value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amominu.h.aqrl
+---@syntax amominu.h.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amominu.h.aqrl a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the smaller unsigned value with release ordering. The destination receives the original memory value.
+---@instruction amominu.h.rl
+---@syntax amominu.h.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amominu.h.rl a0, a2, (a1)
+
+--- Atomic fetch-and-or byte.
+---@instruction amoor.b
+---@syntax amoor.b xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoor.b a0, a2, (a1)
+
+--- Atomic fetch-and-or byte (acquire).
+---@instruction amoor.b.aq
+---@syntax amoor.b.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoor.b.aq a0, a2, (a1)
+
+--- Atomic fetch-and-or byte (acquire-release).
+---@instruction amoor.b.aqrl
+---@syntax amoor.b.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoor.b.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-or byte (release).
+---@instruction amoor.b.rl
+---@syntax amoor.b.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoor.b.rl a0, a2, (a1)
+
+--- Atomic fetch-and-or halfword.
+---@instruction amoor.h
+---@syntax amoor.h xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoor.h a0, a2, (a1)
+
+--- Atomic fetch-and-or halfword (acquire).
+---@instruction amoor.h.aq
+---@syntax amoor.h.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoor.h.aq a0, a2, (a1)
+
+--- Atomic fetch-and-or halfword (acquire-release).
+---@instruction amoor.h.aqrl
+---@syntax amoor.h.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoor.h.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-or halfword (release).
+---@instruction amoor.h.rl
+---@syntax amoor.h.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoor.h.rl a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the source register value. The destination receives the original memory value.
+---@instruction amoswap.b
+---@syntax amoswap.b xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoswap.b a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the source register value with acquire ordering. The destination receives the original memory value.
+---@instruction amoswap.b.aq
+---@syntax amoswap.b.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoswap.b.aq a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the source register value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amoswap.b.aqrl
+---@syntax amoswap.b.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoswap.b.aqrl a0, a2, (a1)
+
+--- Atomically read the byte at the address in xs1 and store the source register value with release ordering. The destination receives the original memory value.
+---@instruction amoswap.b.rl
+---@syntax amoswap.b.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoswap.b.rl a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the source register value. The destination receives the original memory value.
+---@instruction amoswap.h
+---@syntax amoswap.h xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoswap.h a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the source register value with acquire ordering. The destination receives the original memory value.
+---@instruction amoswap.h.aq
+---@syntax amoswap.h.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoswap.h.aq a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the source register value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amoswap.h.aqrl
+---@syntax amoswap.h.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoswap.h.aqrl a0, a2, (a1)
+
+--- Atomically read the halfword at the address in xs1 and store the source register value with release ordering. The destination receives the original memory value.
+---@instruction amoswap.h.rl
+---@syntax amoswap.h.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoswap.h.rl a0, a2, (a1)
+
+--- Atomic fetch-and-xor byte.
+---@instruction amoxor.b
+---@syntax amoxor.b xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoxor.b a0, a2, (a1)
+
+--- Atomic fetch-and-xor byte (acquire).
+---@instruction amoxor.b.aq
+---@syntax amoxor.b.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoxor.b.aq a0, a2, (a1)
+
+--- Atomic fetch-and-xor byte (acquire-release).
+---@instruction amoxor.b.aqrl
+---@syntax amoxor.b.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoxor.b.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-xor byte (release).
+---@instruction amoxor.b.rl
+---@syntax amoxor.b.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoxor.b.rl a0, a2, (a1)
+
+--- Atomic fetch-and-xor halfword.
+---@instruction amoxor.h
+---@syntax amoxor.h xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoxor.h a0, a2, (a1)
+
+--- Atomic fetch-and-xor halfword (acquire).
+---@instruction amoxor.h.aq
+---@syntax amoxor.h.aq xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoxor.h.aq a0, a2, (a1)
+
+--- Atomic fetch-and-xor halfword (acquire-release).
+---@instruction amoxor.h.aqrl
+---@syntax amoxor.h.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoxor.h.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-xor halfword (release).
+---@instruction amoxor.h.rl
+---@syntax amoxor.h.rl xd, xs2, (xs1)
+---@provider RISC-V · Zabha
+---@example amoxor.h.rl a0, a2, (a1)

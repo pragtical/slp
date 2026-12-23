@@ -1,0 +1,41 @@
+--- Computes the dot product of four signed 8-bit elements from `vs2` and four signed 8-bit elements from `vs1` (both packed within the same 32-bit element group), sums the four products, and accumulates the signed 32-bit result into the corresponding 32-bit element of `vd`.
+---@instruction vdot4a.vv
+---@syntax vdot4a.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · Zvdot4a8i 0.1.0 (development)
+---@example vdot4a.vv v8, v24, v16, v0.t
+
+--- Computes the dot product of four signed 8-bit elements from `vs2` and four signed 8-bit elements packed/replicated from the scalar `xs1`, sums the four products, and accumulates the signed 32-bit result into the corresponding 32-bit element of `vd`.
+---@instruction vdot4a.vx
+---@syntax vdot4a.vx vd, vs2, xs1[, v0.t]
+---@provider RISC-V · Zvdot4a8i 0.1.0 (development)
+---@example vdot4a.vx v8, v24, a1, v0.t
+
+--- Computes the dot product of four signed 8-bit elements from `vs2` and four unsigned 8-bit elements from `vs1`, sums the four products, and accumulates the signed 32-bit result into the corresponding 32-bit element of `vd`.
+---@instruction vdot4asu.vv
+---@syntax vdot4asu.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · Zvdot4a8i 0.1.0 (development)
+---@example vdot4asu.vv v8, v24, v16, v0.t
+
+--- Computes the dot product of four signed 8-bit elements from `vs2` and four unsigned 8-bit elements packed/replicated from the scalar `xs1`, sums the four products, and accumulates the signed 32-bit result into the corresponding 32-bit element of `vd`.
+---@instruction vdot4asu.vx
+---@syntax vdot4asu.vx vd, vs2, xs1[, v0.t]
+---@provider RISC-V · Zvdot4a8i 0.1.0 (development)
+---@example vdot4asu.vx v8, v24, a1, v0.t
+
+--- Computes the dot product of four unsigned 8-bit elements from `vs2` and four unsigned 8-bit elements from `vs1`, sums the four products, and accumulates the unsigned 32-bit result into the corresponding 32-bit element of `vd`.
+---@instruction vdot4au.vv
+---@syntax vdot4au.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · Zvdot4a8i 0.1.0 (development)
+---@example vdot4au.vv v8, v24, v16, v0.t
+
+--- Computes the dot product of four unsigned 8-bit elements from `vs2` and four unsigned 8-bit elements packed/replicated from the scalar `xs1`, sums the four products, and accumulates the unsigned 32-bit result into the corresponding 32-bit element of `vd`.
+---@instruction vdot4au.vx
+---@syntax vdot4au.vx vd, vs2, xs1[, v0.t]
+---@provider RISC-V · Zvdot4a8i 0.1.0 (development)
+---@example vdot4au.vx v8, v24, a1, v0.t
+
+--- Computes the dot product of four unsigned 8-bit elements from `vs2` and four signed 8-bit elements packed/replicated from the scalar `xs1`, sums the four products, and accumulates the signed 32-bit result into the corresponding 32-bit element of `vd`.
+---@instruction vdot4aus.vx
+---@syntax vdot4aus.vx vd, vs2, xs1[, v0.t]
+---@provider RISC-V · Zvdot4a8i 0.1.0 (development)
+---@example vdot4aus.vx v8, v24, a1, v0.t

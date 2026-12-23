@@ -1,0 +1,11 @@
+--- Branch to PC + offset if the value in register xs1 is equal to the XLEN-bit comparand encoded by cimm.
+---@instruction beqi
+---@syntax beqi xs1, cimm, offset
+---@provider RISC-V · Zibi
+---@example beqi a1, 1, 8
+
+--- Branch to PC + offset if the value in register xs1 is not equal to the XLEN-bit comparand encoded by cimm.
+---@instruction bnei
+---@syntax bnei xs1, cimm, offset
+---@provider RISC-V · Zibi
+---@example bnei a1, 1, 8

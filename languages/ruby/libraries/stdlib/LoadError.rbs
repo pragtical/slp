@@ -1,0 +1,6 @@
+# Raised when a file required (a Ruby script, extension library, ...) fails to load.
+class LoadError < ScriptError
+
+  # the path that failed to load
+  def path: () -> String?
+end

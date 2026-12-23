@@ -1,0 +1,9 @@
+# The class of the singleton object `true`.
+class TrueClass
+
+  # Alias for `to_s`. Returns string `'true'`:
+  def inspect: () -> "true"
+
+  # Returns string `'true'`:
+  def to_s: () -> "true"
+end

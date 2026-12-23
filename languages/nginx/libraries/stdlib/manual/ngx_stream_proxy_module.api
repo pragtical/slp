@@ -1,0 +1,184 @@
+--- This directive appeared in version 1.9.2.
+--- Valid contexts: `stream, server`.
+---@directive ngx_stream_proxy_module
+---@syntax proxy_bind address [transparent] | off;
+
+--- This directive appeared in version 1.9.2.
+--- Valid contexts: `stream, server`.
+---@directive proxy_bind
+---@syntax proxy_bind address [transparent] | off;
+
+--- This directive appeared in version 1.29.3.
+--- Valid contexts: `stream, server`.
+---@directive proxy_bind_dynamic
+---@syntax proxy_bind_dynamic on | off;
+
+--- This directive appeared in version 1.9.4.
+--- Valid contexts: `stream, server`.
+---@directive proxy_buffer_size
+---@syntax proxy_buffer_size size;
+
+--- Defines a timeout for establishing a connection with a proxied server.
+--- Valid contexts: `stream, server`.
+---@directive proxy_connect_timeout
+---@syntax proxy_connect_timeout time;
+
+--- This directive appeared in version 1.9.3.
+--- Valid contexts: `stream, server`.
+---@directive proxy_download_rate
+---@syntax proxy_download_rate rate;
+
+--- This directive appeared in version 1.21.4.
+--- Valid contexts: `stream, server`.
+---@directive proxy_half_close
+---@syntax proxy_half_close on | off;
+
+--- When a connection to the proxied server cannot be established, determines whether a client connection will be passed to the next server.
+--- Valid contexts: `stream, server`.
+---@directive proxy_next_upstream
+---@syntax proxy_next_upstream on | off;
+
+--- Limits the time allowed to pass a connection to the next server. The 0 value turns off this limitation.
+--- Valid contexts: `stream, server`.
+---@directive proxy_next_upstream_timeout
+---@syntax proxy_next_upstream_timeout time;
+
+--- Limits the number of possible tries for passing a connection to the next server. The 0 value turns off this limitation.
+--- Valid contexts: `stream, server`.
+---@directive proxy_next_upstream_tries
+---@syntax proxy_next_upstream_tries number;
+
+--- Sets the address of a proxied server. The address can be specified as a domain name or IP address, and a port:
+--- Valid contexts: `server`.
+---@directive proxy_pass
+---@syntax proxy_pass address;
+
+--- This directive appeared in version 1.9.2.
+--- Valid contexts: `stream, server`.
+---@directive proxy_protocol
+---@syntax proxy_protocol on | off | v2;
+
+--- This directive appeared in version 1.15.7.
+--- Valid contexts: `stream, server`.
+---@directive proxy_requests
+---@syntax proxy_requests number;
+
+--- This directive appeared in version 1.9.13.
+--- Valid contexts: `stream, server`.
+---@directive proxy_responses
+---@syntax proxy_responses number;
+
+--- This directive appeared in version 1.15.8.
+--- Valid contexts: `stream, server`.
+---@directive proxy_session_drop
+---@syntax proxy_session_drop on | off;
+
+--- This directive appeared in version 1.15.6.
+--- Valid contexts: `stream, server`.
+---@directive proxy_socket_keepalive
+---@syntax proxy_socket_keepalive on | off;
+
+--- This directive appeared in version 1.31.3.
+--- Valid contexts: `stream, server`.
+---@directive proxy_socket_rcvbuf
+---@syntax proxy_socket_rcvbuf size;
+
+--- This directive appeared in version 1.31.3.
+--- Valid contexts: `stream, server`.
+---@directive proxy_socket_sndbuf
+---@syntax proxy_socket_sndbuf size;
+
+--- Enables the SSL/TLS protocol for connections to a proxied server.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl
+---@syntax proxy_ssl on | off;
+
+--- This directive appeared in version 1.31.0.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_alpn
+---@syntax proxy_ssl_alpn protocol ...;
+
+--- Specifies a file with the certificate in the PEM format used for authentication to a proxied server.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_certificate
+---@syntax proxy_ssl_certificate file;
+
+--- This directive appeared in version 1.27.4.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_certificate_cache
+---@syntax proxy_ssl_certificate_cache off;proxy_ssl_certificate_cache max=N [inactive=time] [valid=time];
+
+--- The value store:scheme:id can be specified instead of the file (1.29.0), which is used to load a secret key with a specified id and OpenSSL provider registered URI scheme, such as pkcs11.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_certificate_key
+---@syntax proxy_ssl_certificate_key file;
+
+--- Specifies the enabled ciphers for connections to a proxied server. The ciphers are specified in the format understood by the OpenSSL library.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_ciphers
+---@syntax proxy_ssl_ciphers ciphers;
+
+--- This directive appeared in version 1.19.4.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_conf_command
+---@syntax proxy_ssl_conf_command name value;
+
+--- Specifies a file with revoked certificates (CRL) in the PEM format used to verify the certificate of the proxied server. When using intermediate certificates, their CRLs should be specified in the same file.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_crl
+---@syntax proxy_ssl_crl file;
+
+--- This directive appeared in version 1.27.2.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_key_log
+---@syntax proxy_ssl_key_log path;
+
+--- Allows overriding the server name used to verify the certificate of the proxied server and to be passed through SNI when establishing a connection with the proxied server. The server name can also be specified using variables (1.11.3).
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_name
+---@syntax proxy_ssl_name name;
+
+--- Specifies a file with passphrases for secret keys where each passphrase is specified on a separate line. Passphrases are tried in turn when loading the key.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_password_file
+---@syntax proxy_ssl_password_file file;
+
+--- Enables the specified protocols for connections to a proxied server.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_protocols
+---@syntax proxy_ssl_protocols [SSLv2] [SSLv3] [TLSv1] [TLSv1.1] [TLSv1.2] [TLSv1.3];
+
+--- Enables or disables passing of the server name through TLS Server Name Indication extension (SNI, RFC 6066) when establishing a connection with the proxied server.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_server_name
+---@syntax proxy_ssl_server_name on | off;
+
+--- Determines whether SSL sessions can be reused when working with the proxied server. If the errors “digest check failed” appear in the logs, try disabling session reuse.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_session_reuse
+---@syntax proxy_ssl_session_reuse on | off;
+
+--- Specifies a file with trusted CA certificates in the PEM format used to verify the certificate of the proxied server.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_trusted_certificate
+---@syntax proxy_ssl_trusted_certificate file;
+
+--- Enables or disables verification of the proxied server certificate.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_verify
+---@syntax proxy_ssl_verify on | off;
+
+--- Sets the verification depth in the proxied server certificates chain.
+--- Valid contexts: `stream, server`.
+---@directive proxy_ssl_verify_depth
+---@syntax proxy_ssl_verify_depth number;
+
+--- Sets the timeout between two successive read or write operations on client or proxied server connections. If no data is transmitted within this time, the connection is closed.
+--- Valid contexts: `stream, server`.
+---@directive proxy_timeout
+---@syntax proxy_timeout timeout;
+
+--- This directive appeared in version 1.9.3.
+--- Valid contexts: `stream, server`.
+---@directive proxy_upload_rate
+---@syntax proxy_upload_rate rate;

@@ -1,0 +1,14 @@
+--- Pattern to filter the response content
+--- Module `mod_substitute`. Requires `AllowOverride FileInfo`.
+---@directive Substitute
+---@syntax Substitute s/pattern/substitution/[infq]
+
+--- Change the merge order of inherited patterns
+--- Module `mod_substitute`. Requires `AllowOverride FileInfo`.
+---@directive SubstituteInheritBefore
+---@syntax SubstituteInheritBefore on|off
+
+--- Set the maximum line size
+--- Module `mod_substitute`. Requires `AllowOverride FileInfo`.
+---@directive SubstituteMaxLineLength
+---@syntax SubstituteMaxLineLength bytes(b|B|k|K|m|M|g|G)

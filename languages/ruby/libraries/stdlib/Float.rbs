@@ -1,0 +1,186 @@
+# A Float object represents a sometimes-inexact real number using the native architecture's double-precision floating point representation.
+class Float < Numeric
+
+  # Returns the absolute value of `self`:
+  def abs: () -> Float
+
+  # Return the squared magnitude. For a real number this is equivalent to multiplying the value by itself.
+  def abs2: () -> Float
+
+  # Returns 0 if `self` is positive, Math::PI otherwise.
+  def angle: () -> (Integer | Float)
+
+  # Alias for `angle`. Returns 0 if `self` is positive, Math::PI otherwise.
+  def arg: () -> (::Integer | ::Float)
+
+  # Note that the limited precision of floating-point arithmetic may lead to surprising results: (2.1 / 0.7).ceil #=> 4 # Not 3 (because 2.1 / 0.7 # => 3.0000000000000004, not 3.0)
+  def ceil: () -> Integer
+
+  # Note that the limited precision of floating-point arithmetic may lead to surprising results: (2.1 / 0.7).ceil #=> 4 # Not 3 (because 2.1 / 0.7 # => 3.0000000000000004, not 3.0)
+  def ceil: (int digits) -> (Integer | Float)
+
+  # Returns a 2-element array containing `other` converted to a Float and `self`:
+  def coerce: (Numeric) -> [ Float, Float ]
+
+  # Return the complex conjugate. The imaginary part changes sign and a real number remains unchanged.
+  def conj: () -> Float
+
+  # Return the complex conjugate. The imaginary part changes sign and a real number remains unchanged.
+  def conjugate: () -> Float
+
+  # Returns the denominator (always positive). The result is machine dependent.
+  def denominator: () -> Integer
+
+  # Return the quotient rounded down to an integer. A zero divisor raises `ZeroDivisionError`.
+  def div: (Numeric) -> Integer
+
+  # Returns a 2-element array `[q, r]`, where
+  def divmod: (Integer | Float | Rational) -> [ Integer, Float ]
+
+  # Returns a 2-element array `[q, r]`, where
+  def divmod: (Numeric) -> [ Numeric, Numeric ]
+
+  # Return a shallow copy. Immutable numbers can return themselves.
+  def dup: () -> Float
+
+  # Returns `true` if `other` is a Float with the same value as `self`, `false` otherwise:
+  def eql?: (untyped) -> bool
+
+  # Returns the quotient from dividing `self` by `other`:
+  def fdiv: (Complex) -> Complex
+
+  # Returns the quotient from dividing `self` by `other`:
+  def fdiv: (Numeric) -> Float
+
+  # f = 2.0 # => 2.0 f.finite? # => true f = 1.0/0.0 # => Infinity f.finite? # => false f = -1.0/0.0 # => -Infinity f.finite? # => false f = 0.0/0.0 # => NaN f.finite? # => false
+  def finite?: () -> bool
+
+  # When `self` is non-zero and `ndigits` is positive, returns a float with `ndigits` digits after the decimal point (as available): f = 12345.6789 f.floor(1) # => 12345.6 f.floor(3) # => 12345.678 f.floor(30) # => 12345.6789 f = -12345.6789 f.floor(1) # => -12345.7 f.floor(3) # => -12345.679 f.floor(30) # => -12345.6789
+  def floor: () -> Integer
+
+  # When `self` is non-zero and `ndigits` is positive, returns a float with `ndigits` digits after the decimal point (as available): f = 12345.6789 f.floor(1) # => 12345.6 f.floor(3) # => 12345.678 f.floor(30) # => 12345.6789 f = -12345.6789 f.floor(1) # => -12345.7 f.floor(3) # => -12345.679 f.floor(30) # => -12345.6789
+  def floor: (int digits) -> (Integer | Numeric)
+
+  # Returns the integer hash value for `self`.
+  def hash: () -> Integer
+
+  # Form a purely imaginary number with this coefficient. For example, `2.i` represents `0+2i`.
+  def i: () -> Complex
+
+  # Return the imaginary component. A real numeric value has an imaginary part of zero.
+  def imag: () -> Integer
+
+  # Return the imaginary component. A real numeric value has an imaginary part of zero.
+  def imaginary: () -> Integer
+
+  # * 1, if `self` is `Infinity`. * -1 if `self` is `-Infinity`. * `nil`, otherwise.
+  def infinite?: () -> Integer?
+
+  # Alias for `to_s`. Returns a string containing a representation of `self`; depending of the value of `self`, the string representation may contain:
+  def inspect: () -> ::String
+
+  # Test whether the receiver represents an Integer object. A Float with a whole-number value still returns false.
+  def integer?: () -> bool
+
+  # Alias for `abs`. Returns the absolute value of `self`:
+  def magnitude: () -> ::Float
+
+  # For float `f` and real number `r`, these expressions are equivalent:
+  def modulo: (Numeric) -> Float
+
+  # f = -1.0 #=> -1.0 f.nan? #=> false f = 0.0/0.0 #=> NaN f.nan? #=> true
+  def nan?: () -> bool
+
+  # Returns `true` if `self` is less than 0, `false` otherwise.
+  def negative?: () -> bool
+
+  # Returns the next-larger representable Float.
+  def next_float: () -> Float
+
+  # Return the receiver unless it is zero, in which case return `nil`.
+  def nonzero?: () -> self?
+
+  # Returns the numerator. The result is machine dependent.
+  def numerator: () -> Integer
+
+  # Alias for `angle`. Returns 0 if `self` is positive, Math::PI otherwise.
+  def phase: () -> (::Integer | ::Float)
+
+  # Return a pair containing the magnitude and the argument in radians.
+  def polar: () -> [ Float, Integer | Float ]
+
+  # Returns `true` if `self` is greater than 0, `false` otherwise.
+  def positive?: () -> bool
+
+  # Returns the next-smaller representable Float.
+  def prev_float: () -> Float
+
+  # Returns the quotient from dividing `self` by `other`:
+  def quo: (Complex) -> Complex
+
+  # Returns the quotient from dividing `self` by `other`:
+  def quo: (Numeric) -> Float
+
+  # Returns a simpler approximation of the value (flt-|eps| <= result <= flt+|eps|). If the optional argument `eps` is not given, it will be chosen automatically.
+  def rationalize: (?Numeric eps) -> Rational
+
+  # Return the real component of this number.
+  def real: () -> Float
+
+  # Test whether the receiver is a real numeric type. A Complex object returns false even with zero imaginary part.
+  def real?: () -> true
+
+  # Return the real and imaginary components as an array in that order.
+  def rect: () -> [ Float, Numeric ]
+
+  # Alias for `rect`.
+  def rectangular: () -> [ ::Float, ::Numeric ]
+
+  # Compute the remainder after truncating division toward zero. A nonzero result has the dividend's sign.
+  def remainder: (Numeric) -> Float
+
+  # Returns `self` rounded to the nearest value with a precision of `ndigits` decimal digits.
+  def round: (?half: :up | :down | :even) -> Integer
+
+  # Returns `self` rounded to the nearest value with a precision of `ndigits` decimal digits.
+  def round: (int digits, ?half: :up | :down | :even) -> (Integer | Float)
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (?Numeric limit, ?Numeric step) { (Float) -> void } -> Float
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (?Numeric limit, ?Numeric step) -> Enumerator[Float, self]
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (?by: Numeric, ?to: Numeric) { (Float) -> void } -> Float
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (?by: Numeric, ?to: Numeric) -> Enumerator[Float, self]
+
+  # Convert to a complex number, using zero for the imaginary part of a real value.
+  def to_c: () -> Complex
+
+  # Returns `self` (which is already a Float).
+  def to_f: () -> Float
+
+  # Returns `self` truncated to an Integer.
+  def to_i: () -> Integer
+
+  # Alias for `to_i`. Returns `self` truncated to an Integer.
+  def to_int: () -> ::Integer
+
+  # Returns the value as a rational.
+  def to_r: () -> Rational
+
+  # Returns a string containing a representation of `self`; depending of the value of `self`, the string representation may contain:
+  def to_s: () -> String
+
+  # Returns `self` truncated (toward zero) to a precision of `ndigits` decimal digits.
+  def truncate: () -> Integer
+
+  # Returns `self` truncated (toward zero) to a precision of `ndigits` decimal digits.
+  def truncate: (Integer ndigits) -> (Integer | Float)
+
+  # Returns `true` if `self` is 0.0, `false` otherwise.
+  def zero?: () -> bool
+end

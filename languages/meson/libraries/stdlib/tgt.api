@@ -1,0 +1,3 @@
+--- Opaque base object for all Meson targets
+---@class tgt
+---@container tgt

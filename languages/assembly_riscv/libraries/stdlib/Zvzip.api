@@ -1,0 +1,29 @@
+--- Interleaves the even-indexed elements of two source vector register groups into the destination. All operands have EMUL=LMUL. For destination element index `i`, `vd[i] = vs2[i]` if `i` is even and `vd[i] = vs1[i-1]` if `i` is odd, producing `vd = [vs2[0], vs1[0], vs2[2], vs1[2], ...]`.
+---@instruction vpaire.vv
+---@syntax vpaire.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · Zvzip 0.3.0 (development)
+---@example vpaire.vv v8, v24, v16, v0.t
+
+--- Interleaves the odd-indexed elements of two source vector register groups into the destination.
+---@instruction vpairo.vv
+---@syntax vpairo.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · Zvzip 0.3.0 (development)
+---@example vpairo.vv v8, v24, v16, v0.t
+
+--- Extracts the even-indexed elements of source vector register group `vs2`, with EMUL=2*LMUL, into destination `vd`, with EMUL=LMUL.
+---@instruction vunzipe.v
+---@syntax vunzipe.v vd, vs2[, v0.t]
+---@provider RISC-V · Zvzip 0.3.0 (development)
+---@example vunzipe.v v8, v24, v0.t
+
+--- Extracts the odd-indexed elements of source vector register group `vs2`, with EMUL=2*LMUL, into destination `vd`, with EMUL=LMUL.
+---@instruction vunzipo.v
+---@syntax vunzipo.v vd, vs2[, v0.t]
+---@provider RISC-V · Zvzip 0.3.0 (development)
+---@example vunzipo.v v8, v24, v0.t
+
+--- Interleaves the elements of source vector register groups `vs2` and `vs1`, each with EMUL=LMUL/2, into destination `vd` with EMUL=LMUL.
+---@instruction vzip.vv
+---@syntax vzip.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · Zvzip 0.3.0 (development)
+---@example vzip.vv v8, v24, v16, v0.t

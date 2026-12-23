@@ -1,0 +1,12 @@
+<*
+  Use `import std::crypto::dh;` for dh support. The module provides `generate_secret` and `public_key`.
+*>
+module std::crypto::dh;
+  <*
+    Returns `y.mod_pow(x, p)`.
+  *>
+  fn BigInt generate_secret(BigInt p, BigInt x, BigInt y);
+  <*
+    Returns `g.mod_pow(x, p)`.
+  *>
+  fn BigInt public_key(BigInt p, BigInt g, BigInt x);

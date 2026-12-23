@@ -1,0 +1,714 @@
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `imm, r16, r/m16 · P6 + UNDOC`
+--- - `imm, r64, r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop
+---@syntax hint_nop imm, r32, r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop 0x1f, ecx, edx
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop0
+---@syntax hint_nop0 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop0 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop1
+---@syntax hint_nop1 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop1 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop10
+---@syntax hint_nop10 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop10 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop11
+---@syntax hint_nop11 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop11 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop12
+---@syntax hint_nop12 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop12 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop13
+---@syntax hint_nop13 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop13 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop14
+---@syntax hint_nop14 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop14 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop15
+---@syntax hint_nop15 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop15 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop16
+---@syntax hint_nop16 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop16 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop17
+---@syntax hint_nop17 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop17 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop18
+---@syntax hint_nop18 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop18 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop19
+---@syntax hint_nop19 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop19 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop2
+---@syntax hint_nop2 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop2 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop20
+---@syntax hint_nop20 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop20 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop21
+---@syntax hint_nop21 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop21 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop22
+---@syntax hint_nop22 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop22 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop23
+---@syntax hint_nop23 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop23 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop24
+---@syntax hint_nop24 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop24 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop25
+---@syntax hint_nop25 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop25 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop26
+---@syntax hint_nop26 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop26 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop27
+---@syntax hint_nop27 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop27 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop28
+---@syntax hint_nop28 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop28 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop29
+---@syntax hint_nop29 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop29 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop3
+---@syntax hint_nop3 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop3 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop30
+---@syntax hint_nop30 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop30 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop31
+---@syntax hint_nop31 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop31 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop32
+---@syntax hint_nop32 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop32 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop33
+---@syntax hint_nop33 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop33 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop34
+---@syntax hint_nop34 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop34 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop35
+---@syntax hint_nop35 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop35 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop36
+---@syntax hint_nop36 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop36 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop37
+---@syntax hint_nop37 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop37 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop38
+---@syntax hint_nop38 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop38 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop39
+---@syntax hint_nop39 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop39 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop4
+---@syntax hint_nop4 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop4 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop40
+---@syntax hint_nop40 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop40 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop41
+---@syntax hint_nop41 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop41 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop42
+---@syntax hint_nop42 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop42 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop43
+---@syntax hint_nop43 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop43 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop44
+---@syntax hint_nop44 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop44 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop45
+---@syntax hint_nop45 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop45 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop46
+---@syntax hint_nop46 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop46 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop47
+---@syntax hint_nop47 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop47 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop48
+---@syntax hint_nop48 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop48 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop49
+---@syntax hint_nop49 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop49 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop5
+---@syntax hint_nop5 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop5 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop50
+---@syntax hint_nop50 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop50 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop51
+---@syntax hint_nop51 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop51 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop52
+---@syntax hint_nop52 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop52 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop53
+---@syntax hint_nop53 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop53 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop54
+---@syntax hint_nop54 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop54 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop55
+---@syntax hint_nop55 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop55 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop56
+---@syntax hint_nop56 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop56 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop57
+---@syntax hint_nop57 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop57 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop58
+---@syntax hint_nop58 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop58 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop59
+---@syntax hint_nop59 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop59 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop6
+---@syntax hint_nop6 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop6 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop60
+---@syntax hint_nop60 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop60 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop61
+---@syntax hint_nop61 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop61 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop62
+---@syntax hint_nop62 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop62 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop63
+---@syntax hint_nop63 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop63 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop7
+---@syntax hint_nop7 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop7 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop8
+---@syntax hint_nop8 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop8 eax
+
+--- Reserved hint encoding. Acts as a no-op on processors supporting multibyte NOP.
+---
+--- Other operand forms
+---
+--- - `r/m16 · P6 + UNDOC`
+--- - `r/m64 · LONG + UNDOC + X86_64`
+---@instruction hint_nop9
+---@syntax hint_nop9 r/m32
+---@provider NASM · P6 + UNDOC
+---@example hint_nop9 eax

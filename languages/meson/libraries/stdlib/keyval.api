@@ -1,0 +1,10 @@
+--- Import a reader for simple configuration files containing `key=value` pairs.
+---@module keyval
+---@container keyval
+---@requires keyval keyval = import('keyval')
+
+--- Read the file into a dictionary. Values are strings, so convert them before arithmetic.
+---@method load(file: str)
+---@scope keyval
+---@requires keyval keyval = import('keyval')
+---@return dict[str]

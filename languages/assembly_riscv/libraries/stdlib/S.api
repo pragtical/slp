@@ -1,0 +1,11 @@
+--- Supervisor memory-management fence.
+---@instruction sfence.vma
+---@syntax sfence.vma xs1, xs2
+---@provider RISC-V · S
+---@example sfence.vma a1, a2
+
+--- Returns from supervisor mode after handling a trap.
+---@instruction sret
+---@syntax sret
+---@provider RISC-V · S
+---@example sret

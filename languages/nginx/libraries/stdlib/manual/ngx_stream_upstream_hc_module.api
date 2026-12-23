@@ -1,0 +1,19 @@
+--- Enables periodic health checks of the servers in a group.
+--- Valid contexts: `server`.
+---@directive health_check
+---@syntax health_check [parameters];
+
+--- Overrides the proxy_timeout value for health checks.
+--- Valid contexts: `stream, server`.
+---@directive health_check_timeout
+---@syntax health_check_timeout timeout;
+
+--- Defines the named test set used to verify server responses to health checks.
+--- Valid contexts: `stream`.
+---@directive match
+---@syntax match name { ... }
+
+--- Enables periodic health checks of the servers in a group.
+--- Valid contexts: `server`.
+---@directive ngx_stream_upstream_hc_module
+---@syntax health_check [parameters];

@@ -1,0 +1,20 @@
+--- Evaluate template code without inserting the result.
+---@directive <%
+
+--- Insert the expression result into the output.
+---@directive <%=
+
+--- Close the current code region.
+---@directive %>
+
+--- Render the element when the expression is truthy.
+---@attribute :if
+
+--- Render once per item in the comprehension.
+---@attribute :for
+
+--- Send a LiveView event on click.
+---@attribute phx-click
+
+--- Send a LiveView event when submitting the form.
+---@attribute phx-submit

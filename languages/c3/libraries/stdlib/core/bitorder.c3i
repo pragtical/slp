@@ -1,0 +1,116 @@
+<*
+  Use `import std::core::bitorder;` for bitorder support. The module provides `Int128BE`, `Int128LE`, `IntBE` and `IntLE`.
+*>
+module std::core::bitorder;
+  <*
+    Represents int128 be in `core/bitorder`. Refer to the type as `Int128BE` in declarations that use this module.
+  *>
+  bitstruct Int128BE;
+  <*
+    Represents int128 le in `core/bitorder`. Refer to the type as `Int128LE` in declarations that use this module.
+  *>
+  bitstruct Int128LE;
+  <*
+    Represents int be in `core/bitorder`. Refer to the type as `IntBE` in declarations that use this module.
+  *>
+  bitstruct IntBE;
+  <*
+    Represents int le in `core/bitorder`. Refer to the type as `IntLE` in declarations that use this module.
+  *>
+  bitstruct IntLE;
+  <*
+    Represents long be in `core/bitorder`. Refer to the type as `LongBE` in declarations that use this module.
+  *>
+  bitstruct LongBE;
+  <*
+    Represents long le in `core/bitorder`. Refer to the type as `LongLE` in declarations that use this module.
+  *>
+  bitstruct LongLE;
+  <*
+    Represents short be in `core/bitorder`. Refer to the type as `ShortBE` in declarations that use this module.
+  *>
+  bitstruct ShortBE;
+  <*
+    Represents short le in `core/bitorder`. Refer to the type as `ShortLE` in declarations that use this module.
+  *>
+  bitstruct ShortLE;
+  <*
+    Represents u int128 be in `core/bitorder`. Refer to the type as `UInt128BE` in declarations that use this module.
+  *>
+  bitstruct UInt128BE;
+  <*
+    Represents u int128 le in `core/bitorder`. Refer to the type as `UInt128LE` in declarations that use this module.
+  *>
+  bitstruct UInt128LE;
+  <*
+    Represents u int be in `core/bitorder`. Refer to the type as `UIntBE` in declarations that use this module.
+  *>
+  bitstruct UIntBE;
+  <*
+    Represents u int le in `core/bitorder`. Refer to the type as `UIntLE` in declarations that use this module.
+  *>
+  bitstruct UIntLE;
+  <*
+    Represents u long be in `core/bitorder`. Refer to the type as `ULongBE` in declarations that use this module.
+  *>
+  bitstruct ULongBE;
+  <*
+    Represents u long le in `core/bitorder`. Refer to the type as `ULongLE` in declarations that use this module.
+  *>
+  bitstruct ULongLE;
+  <*
+    Represents u short be in `core/bitorder`. Refer to the type as `UShortBE` in declarations that use this module.
+  *>
+  bitstruct UShortBE;
+  <*
+    Represents u short le in `core/bitorder`. Refer to the type as `UShortLE` in declarations that use this module.
+  *>
+  bitstruct UShortLE;
+  <*
+    Test whether the input is array or slice of char under the rules of `core/bitorder`.
+  *>
+  macro bool @is_array_or_slice_of_char(#bytes);
+  <*
+    Test whether the input is arrayptr or slice of char under the rules of `core/bitorder`.
+  *>
+  macro bool @is_arrayptr_or_slice_of_char(#bytes);
+  <*
+    Test whether the input is bitorder under the rules of `core/bitorder`.
+  *>
+  macro bool is_bitorder($Type);
+
+  <*
+    @require $defined(*bytes) : "Pointer must be possible to dereference"
+    @require types::is_intlike($Typeof(*bytes)) : "Type must be an integer or int vector"
+  *>
+  macro load_be(bytes);
+
+  <*
+    @require $defined(*bytes) : "Pointer must be possible to dereference"
+    @require types::is_intlike($Typeof(*bytes)) : "Type must be an integer or int vector"
+  *>
+  macro load_le(bytes);
+
+  <*
+    @require @is_array_or_slice_of_char(bytes) : "argument must be an array, a pointer to an array or a slice of char"
+    @require is_bitorder($Type) : "type must be a bitorder integer"
+    @require $defined(*bytes) ||| $defined(bytes[:$Type::size]) : "Data is too short to contain value"
+  *>
+  macro read(bytes, $Type);
+
+  <*
+    @require types::is_intlike($Typeof(value)) : "Type must be an integer or int vector"
+  *>
+  macro void store_be(void* dst, value);
+
+  <*
+    @require types::is_intlike($Typeof(value)) : "Type must be an integer or int vector"
+  *>
+  macro void store_le(void* dst, value);
+
+  <*
+    @require @is_arrayptr_or_slice_of_char(bytes) : "argument must be a pointer to an array or a slice of char"
+    @require is_bitorder($Type) : "type must be a bitorder integer"
+    @require $defined(*bytes) ||| $defined(bytes[:$Type::size]) : "Data is not sufficient to hold value"
+  *>
+  macro write(x, bytes, $Type);

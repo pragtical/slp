@@ -1,0 +1,46 @@
+<*
+Use `import std::os::android;` to access the target-specific declarations supported by your build.
+*>
+module std::os::android;
+
+  <*
+    Alias for `fn void(ZString abort_message)` in `std::os::android`.
+
+    Availability: `@feat(ANDROID)`.
+  *>
+  alias AborterFunction;
+
+  <*
+    Alias for `fn void(AndroidLogMessage* log_message)` in `std::os::android`.
+
+    Availability: `@feat(ANDROID)`.
+  *>
+  alias LoggerFunction;
+
+  <*
+    Platform type from `std::os::android`. Use `android::AndroidLogId` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(ANDROID)`.
+  *>
+  enum AndroidLogId;
+
+  <*
+    Platform type from `std::os::android`. Use `android::AndroidLogPriority` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(ANDROID)`.
+  *>
+  enum AndroidLogPriority;
+
+  <*
+    Call `log_id_is_valid` from `std::os::android`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(ANDROID)`.
+  *>
+  fn bool log_id_is_valid(AndroidLogId id);
+
+  <*
+    Platform type from `std::os::android`. Use `android::AndroidLogMessage` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(ANDROID)`.
+  *>
+  struct AndroidLogMessage;

@@ -1,0 +1,183 @@
+--- Return an angle in radians whose cosine is `x`. Use an argument between −1 and 1.
+---@function acos(x = 0)
+---@return number
+
+--- Return an angle in radians whose sine is `x`. Use an argument between −1 and 1.
+---@function asin(x = 0)
+---@return number
+
+--- Return the angle from the positive x-axis to `(x, y)` in radians, preserving the quadrant.
+---@function atan(y = 0, x = 1)
+---@return number
+
+--- Keep the bits set in both integers. `bitAnd(n, 255)` extracts the low byte.
+---@function bitAnd(i, j)
+---@return number
+
+--- Set each bit present in either integer to combine flags.
+---@function bitOr(i, j)
+---@return number
+
+--- Toggle bits of `i` selected by the mask `j`.
+---@function bitXor(i, j)
+---@return number
+
+--- Convert a Unicode code point to text. `char(65)` produces `"A"`.
+---@function char(codePoint)
+---@return string
+
+--- Read the Unicode value of the first character. Check `len` before indexing an empty string.
+---@function code(self)
+---@return number
+
+--- Compute cosine. Convert degrees by multiplying by `pi / 180`.
+---@function cos(radians)
+---@return number
+
+--- Access the function reference type map. Use `@f` to pass a function without invoking it.
+---@function funcRef()
+---@return map
+
+--- Compute a numeric hash for a value. Equality must still be checked when hashes coincide.
+---@function hash(obj)
+---@return number
+
+--- Test a key or index before accessing it. A present key can still contain `null`.
+---@function hasIndex(self, index)
+---@return number
+
+--- List valid indices or keys. Use `for key in obj.indexes` to visit stored entries.
+---@function indexes(self)
+---@return list
+
+--- Search for a value, optionally starting after the specified key. A miss returns `null`.
+---@function indexOf(self, value, after = null)
+---@return value
+
+--- Insert a value at an index. Strings produce a new string while list insertion changes the list.
+---@function insert(self, index, value)
+---@return value
+
+--- Return the intrinsics available in this host. Inspect this map for host extensions.
+---@function intrinsics()
+---@return map
+
+--- Convert list items to text and concatenate them with the chosen separator, as in `names.join(", ")`.
+---@function join(self, delimiter = " ")
+---@return string
+
+--- Access the list type map. Use `[]` to create an empty list.
+---@function list()
+---@return map
+
+--- Return the logarithm of a positive number in the specified base. `log(8, 2)` yields 3.
+---@function log(x, base = 10)
+---@return number
+
+--- Return a lowercase copy of the text. The original value remains unchanged.
+---@function lower(self)
+---@return string
+
+--- Access the map type. Use `{}` for a fresh, empty map.
+---@function map()
+---@return map
+
+--- Access the numeric type map for type checks or extensions.
+---@function number()
+---@return map
+
+--- Return the ratio of a circle’s circumference to its diameter. A full turn is `2 * pi` radians.
+---@function pi()
+---@return number
+
+--- Remove and return an item from the end of a list or one key from a map. Check `len` first.
+---@function pop(self)
+---@return value
+
+--- Remove and return the first list item. Pair with `push` to implement a queue. Map ordering is unspecified.
+---@function pull(self)
+---@return value
+
+--- Append an item to a list or add a key to a map. The receiver is modified.
+---@function push(self, value)
+---@return value
+
+--- Test whether two values refer to the same object. Distinct lists can have equal contents.
+---@function refEquals(a, b)
+---@return number
+
+--- Remove an entry by index or key. On a string, return text with the specified substring removed.
+---@function remove(self, k)
+---@return value
+
+--- Replace matching values up to the optional count. Save the returned value when working with strings.
+---@function replace(self, oldval, newval, maxCount = null)
+---@return value
+
+--- Round to the requested decimal place. Negative places round to tens, hundreds and higher powers of ten.
+---@function round(x, decimalPlaces = 0)
+---@return number
+
+--- Return −1 for a negative value, zero for zero and 1 for a positive value.
+---@function sign(x)
+---@return number
+
+--- Compute sine. `sin(pi / 2)` yields 1.
+---@function sin(radians)
+---@return number
+
+--- Take elements from the starting index up to the exclusive end. `slice("abcd", 1, 3)` yields `"bc"`.
+---@function slice(seq, from, to)
+---@return value
+
+--- Sort a list in place. Supply a field name for records and set `ascending` to zero for descending order.
+---@function sort(self, byKey = null, ascending = 1)
+---@return list
+
+--- Split text at a delimiter. A negative count allows all fields. `"a,b".split(",")` yields two items.
+---@function split(self, delimiter = " ", maxCount = -1)
+---@return list
+
+--- Read the active call stack to trace the source of a function call.
+---@function stackTrace()
+---@return list
+
+--- Access the string type map. Use `str(value)` for conversion.
+---@function string()
+---@return map
+
+--- Randomly reorder the stored values in place. Copy first to preserve their original order.
+---@function shuffle(self)
+---@return value
+
+--- Add the numeric values of a list or map. Divide by `len` only when the collection is nonempty.
+---@function sum(self)
+---@return number
+
+--- Return the tangent of an angle in radians. Values near odd multiples of `pi / 2` grow very large.
+---@function tan(radians)
+---@return number
+
+--- Read elapsed runtime in seconds. Subtract an earlier reading to measure a duration.
+---@function time()
+---@return number
+
+--- Return an uppercase copy of a string.
+---@function upper(self)
+---@return string
+
+--- Collect the stored values into a list. For a string, this produces individual characters.
+---@function values(self)
+---@return list
+
+--- Read version information for the interpreter and its host. Check fields before depending on host extensions.
+---@function version()
+---@return map
+
+--- Suspend execution for the requested number of seconds, allowing the host to continue processing events.
+---@function wait(seconds = 1)
+---@return null
+
+--- Return control to the host until the next execution slice without a timed delay.
+---@function yield()
+---@return null

@@ -1,0 +1,8 @@
+--- Object that stores the path to an existing file
+---@class file
+---@container file
+
+--- Return the absolute path of this build output or program.
+---@method full_path()
+---@scope file
+---@return str

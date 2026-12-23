@@ -1,0 +1,40 @@
+<*
+  Use `import std::time::clock;` for clock support. The module provides `now`.
+*>
+module std::time::clock;
+  <*
+    Far future in `time/clock`, defined as `(Clock)long::max`.
+  *>
+  const Clock FAR_FUTURE;
+  <*
+    Returns `self.add_nano_duration(duration.to_nano())`.
+  *>
+  fn Clock Clock.add_duration(self, Duration duration);
+  <*
+    Returns `(Clock)((NanoDuration)self + nano)`.
+  *>
+  fn Clock Clock.add_nano_duration(self, NanoDuration nano);
+  <*
+    Returns `self.sub_nano_duration(duration.to_nano())`.
+  *>
+  fn Clock Clock.sub_duration(self, Duration duration);
+  <*
+    Returns `(Clock)((NanoDuration)self - nano)`.
+  *>
+  fn Clock Clock.sub_nano_duration(self, NanoDuration nano);
+  <*
+    Now for `time/clock`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/time/clock.c3#L6)
+  *>
+  fn Clock now();
+  <*
+    Mark for `Clock`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/time/clock.c3#L15)
+  *>
+  fn NanoDuration Clock.mark(&self);
+  <*
+    Returns `(NanoDuration)self - (NanoDuration)other`.
+  *>
+  fn NanoDuration Clock.nano_diff(self, Clock other);
+  <*
+    Convert the input to now. Returns `(NanoDuration)now() - (NanoDuration)self`.
+  *>
+  fn NanoDuration Clock.to_now(self);

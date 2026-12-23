@@ -1,0 +1,720 @@
+<*
+  Use `import std::core::builtin;` for builtin support. The module provides `PanicFn`, `VoidFn`, `PrefetchLocality` and `print_backtrace`.
+*>
+module std::core::builtin;
+
+  <*
+    Alias for `fn void(String summary, String file, String function, int line, String fmt, any[] args)` in `std::core::builtin`.
+  *>
+  alias PanicFn;
+
+  <*
+    Alias for `fn void()` in `std::core::builtin`.
+  *>
+  alias VoidFn;
+  <*
+    Max frameaddress in `core/builtin`, defined as `128`.
+  *>
+  const MAX_FRAMEADDRESS;
+
+  <*
+    Locality for prefetch, levels 0 - 3, corresponding
+    to "extremely local" to "no locality"
+  *>
+  enum PrefetchLocality;
+
+  <*
+    Use `CAPACITY_EXCEEDED` when trying to add to a bounded list or similar.
+  *>
+  excuse CAPACITY_EXCEEDED;
+
+  <*
+    Use `NOT_FOUND` when trying to return a value from some collection but the element is missing.
+  *>
+  excuse NOT_FOUND;
+
+  <*
+    Use `NOT_IMPLEMENTED` when something is conditionally available.
+  *>
+  excuse NOT_IMPLEMENTED;
+
+  <*
+    Use `NO_MORE_ELEMENT` when reading the end of an iterator, or accessing a result out of bounds.
+  *>
+  excuse NO_MORE_ELEMENT;
+
+  <*
+    Use `TIMEOUT` when some time or counter limit has been exceeded.
+  *>
+  excuse TIMEOUT;
+
+  <*
+    Use `TYPE_MISMATCH` when an attempt at conversion fails.
+  *>
+  excuse TYPE_MISMATCH;
+  <*
+    Obtain the unqualified name of the supplied type for use in generated output.
+  *>
+  fn String fault.short_name(self);
+
+  <*
+    Availability: `@feat(LINUX, DARWIN, OPENBSD, WIN32)`.
+  *>
+  fn bool print_backtrace(String message, int backtraces_to_ignore, void *added_backtrace = null);
+  <*
+    Panic print backtrace count for `core/builtin`. Usage: `builtin::panic_print_backtrace_count(backtrace, backtraces_to_ignore)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/builtin_panic.c3#L35)
+  *>
+  fn int panic_print_backtrace_count(BacktraceList backtrace, int backtraces_to_ignore);
+  <*
+    Default panic for `core/builtin`. Usage: `builtin::default_panic(summary, file, function, line, fmt, args)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/builtin_panic.c3#L149)
+  *>
+  fn void default_panic(String summary, String file, String function, int line, String fmt, any[] args);
+  <*
+    Format the supplied message and arguments, then invoke the configured panic handler.
+  *>
+  fn void panicf(String fmt, String file, String function, int line, args...);
+  <*
+    Print panic for `core/builtin`. Usage: `builtin::print_panic(message, file, function, line)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/builtin_panic.c3#L140)
+  *>
+  fn void print_panic(String message, String file, String function, int line);
+
+  <*
+    Availability: `@feat(LINUX, ANDROID, DARWIN)`.
+  *>
+  fn void sig_bus_error(CInt i, void* info, void* context);
+
+  <*
+    Availability: `@feat(LINUX, ANDROID, DARWIN)`.
+  *>
+  fn void sig_illegal_instruction(CInt i, void* p1, void* context);
+
+  <*
+    Availability: `@feat(LINUX, ANDROID, DARWIN)`.
+  *>
+  fn void sig_panic(String message);
+
+  <*
+    Availability: `@feat(LINUX, ANDROID, DARWIN)`.
+  *>
+  fn void sig_segmentation_fault(CInt i, void* p1, void* context);
+
+  <*
+    Return the address of a value, if it's a temporary, create a temporary object
+    and take the address of it.
+
+    @param #val : "The expression to take the address of"
+    @return "A pointer to #val"
+  *>
+  macro @addr(#val);
+
+  <*
+    Mark an integer or bool as having an expected with a particular chance.
+
+    @return "true if it matches the expected value, false otherwise"
+
+    @require values::@is_int(#value) || values::@is_bool(#value)
+    @require $defined($Typeof(#value) v = expected)
+    @require $probability >= 0 && $probability <= 1.0
+  *>
+  macro @expect(#value, expected, $probability = 1.0);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro @generic_hash_core(h, value);
+
+  <*
+    @require types::is_numerical($Typeof($a))
+    @require values::@all_const(...$vaarg) : "All values must be constant"
+  *>
+  macro @max($a, ...);
+
+  <*
+    @require types::is_numerical($Typeof($a))
+    @require values::@all_const(...$vaarg) : "All values must be constant"
+  *>
+  macro @min($a, ...);
+
+  <*
+    Prefetch a pointer as a compiler hint.
+
+    @param [in] ptr : `Pointer to prefetch`
+    @param $locality : `Locality ranging from none to extremely local`
+    @param $write : `Prefetch for write, otherwise prefetch for read.`
+  *>
+  macro @prefetch(void* ptr, PrefetchLocality $locality = VERY_NEAR, bool $write = false);
+
+  <*
+    Returns a random value at compile time.
+
+    @ensure return >= 0.0 && return < 1.0
+    @return "A compile time random"
+  *>
+  macro @rnd();
+  <*
+    Transform the identifier’s word boundaries at compile time. Use the resulting spelling when generating identifiers.
+  *>
+  macro String @str_camelcase(String $str);
+  <*
+    Change the case of the initial character while preserving the remaining text.
+  *>
+  macro String @str_capitalize(String $str);
+  <*
+    Transform the identifier’s word boundaries at compile time. Use the resulting spelling when generating identifiers.
+  *>
+  macro String @str_constantcase(String $str);
+  <*
+    Convert the compile-time string to the requested letter case.
+  *>
+  macro String @str_lower(String $str);
+  <*
+    Transform the identifier’s word boundaries at compile time. Use the resulting spelling when generating identifiers.
+  *>
+  macro String @str_pascalcase(String $str);
+  <*
+    Replace occurrences of the search text in a compile-time string and return the resulting string.
+  *>
+  macro String @str_replace(String $str, String $pattern, String $replace, uint $limit = 0);
+  <*
+    Transform the identifier’s word boundaries at compile time. Use the resulting spelling when generating identifiers.
+  *>
+  macro String @str_snakecase(String $str);
+  <*
+    Change the case of the initial character while preserving the remaining text.
+  *>
+  macro String @str_uncapitalize(String $str);
+  <*
+    Convert the compile-time string to the requested letter case.
+  *>
+  macro String @str_upper(String $str);
+  <*
+    Obtain the unqualified name of the supplied type for use in generated output.
+  *>
+  macro String fault.@short_name($self);
+
+  <*
+    Take an "any" and return a new "any" based on the new type.
+
+    @param self : "The any to take the pointer from"
+    @param type : "The new type"
+    @return "The resulting any with pointer self.ptr and type type"
+  *>
+  macro any any.retype_to(self, typeid type);
+
+  <*
+    Convert an any to a given type, should always be the correct type.
+
+    @require self.type == $Type : "The 'any' contained an unexpected type."
+    @return "The value in the pointer"
+  *>
+  macro any.as(self, $Type);
+
+  <*
+    Create an any based on its inner type. E.g. a typedef to the type the typedef is
+    based on.
+
+    @param self : "The any to convert"
+    @return "The resulting any with with the inner type"
+
+    @require (bool)self.type : "A typed any was expected"
+  *>
+  macro any.as_inner(self);
+
+  <*
+    Convert an any to a given type, with a check.
+
+    @return "The value in the pointer"
+    @return? TYPE_MISMATCH : "If the type doesn't match the any"
+  *>
+  macro any.to(self, $Type);
+
+  <*
+    Create an "any" type from a given pointer and type
+
+    @param ptr : "The pointer, may be null"
+    @param type : "The type the any should have"
+    @return "The new any"
+  *>
+  macro any_make(void* ptr, typeid type);
+
+  <*
+    Convert an `any` type to a type, returning an failure if there is a type mismatch.
+
+    @param v : `the any to convert to the given type.`
+    @param $Type : `the type to convert to`
+    @return `The any.ptr converted to its type.`
+    @ensure $Typeof(return) == $Type*
+    @return? TYPE_MISMATCH
+  *>
+  macro anycast(any v, $Type);
+
+  <*
+    @param expr : "the expression to cast"
+    @param $Type : "the type to cast to"
+
+    @require @sizeof(expr) == $Type::size  : "Cannot bitcast between types of different size."
+    @ensure $Typeof(return) == $Type
+  *>
+  macro bitcast(expr, $Type);
+
+  <*
+    Compile-time check for whether a set of constants contains a certain expression.
+
+    @param $needle : "The expression whose value should be located."
+    @require @_all_const_in{$Typeof($needle)}(...$vaarg) : "All values must be constant"
+  *>
+  macro bool @in($needle, ...);
+
+  <*
+    Check an expression if it is true with a compiler hint how likely it is to be true.
+
+    @param #value : "expression to be marked likely"
+    @param $probability : "in the range 0 - 1"
+    @return "true if #value is true, false otherwise"
+
+    @require $probability >= 0 && $probability <= 1.0
+  *>
+  macro bool @likely(bool #value, $probability = 1.0);
+
+  <*
+    Check if an Optional expression holds a value or is empty, returning true
+    if it has a value.
+
+    @require @kindof(#expr) == OPTIONAL : `@ok expects an Optional value`
+  *>
+  macro bool @ok(#expr);
+
+  <*
+    Check an expression if it is true with a compiler hint how unlikely it is to be true.
+
+    @param #value : "expression to be marked unlikely"
+    @param $probability : "in the range 0 - 1"
+    @return "true if #value is true, false otherwise"
+
+    @require $probability >= 0 && $probability <= 1.0
+  *>
+  macro bool @unlikely(bool #value, $probability = 1.0);
+
+  <*
+    @require $defined(a == b) ||| $defined(a.equals(b)) ||| $defined(a.less(b)) ||| $defined(a.compare_to(b)) : `values must be equatable`
+  *>
+  macro bool equals(a, b);
+
+  <*
+    @require $defined(a < b) ||| $defined(a.less(b)) ||| $defined(a.compare_to(b))
+  *>
+  macro bool greater(a, b);
+
+  <*
+    @require $defined(a < b) ||| $defined(a.less(b)) ||| $defined(a.compare_to(b))
+  *>
+  macro bool greater_eq(a, b);
+
+  <*
+    @require $defined(a < b) ||| $defined(a.less(b)) ||| $defined(a.compare_to(b))
+  *>
+  macro bool less(a, b);
+
+  <*
+    @require $defined(a < b) ||| $defined(a.less(b)) ||| $defined(a.compare_to(b))
+  *>
+  macro bool less_eq(a, b);
+
+  <*
+    Determines whether all members of a struct/union type are trivially equatable (i.e., they all implement the `==` operator).
+
+    @require $defined($Type::members) : "Only types with members may be used here."
+  *>
+  macro bool may_member_eq($Type);
+
+  <*
+    Compare two structs of the same type memberwise, using each member's `==` overload.
+    Importantly, this comparison _ignores_ an existing `==` overload for the struct type itself.
+
+    @require may_member_eq($Typeof(left)) : "Only structs with members that are trivially equatable with `==` are supported."
+    @require @kindof(left) != POINTER && @kindof(right) != POINTER : "You cannot compare structures by reference. Dereference them first."
+    @require $Typeof(left) == $Typeof(right) : "Both input structures must be the same type."
+  *>
+  macro bool member_eq(left, right);
+
+  <*
+    Check if an Optional expression evaluates to a fault. If so, return true if it is the
+    expected fault, the optional if it is unexpected, or false if there was no fault and
+    the assign happened.
+
+    This can be used in like this:
+
+    while (true)
+    {
+    char[] data;
+    // Read until end of file
+    if (@try_catch(data, load_line(), io::EOF)!) break;
+    .. use data ..
+    }
+
+    In this example we read until we reach an EOF, which is expected. However, if we encounter some other
+    fault, we rethrow is. Without this macro, the code is instead written like:
+
+    while (true)
+    {
+    char[]? data;
+    data = load_line();
+    if (catch err = data)
+    {
+    if (err = io::EOF) break;
+    return err?
+    }
+    .. use data ..
+    }
+
+    @require $defined(#v = #v) : "#v must be a variable"
+    @require $defined(#expr!) : "Expected an optional expression"
+    @require $defined(#v = #expr!!)  : `Type of #expr must be an optional of #v's type`
+    @return "True if it was the expected fault, false if the variable was assigned, otherwise returns an optional."
+  *>
+  macro bool? @try_catch(#v, #expr, fault expected_fault);
+
+  <*
+    @require $defined(&#value, (char*)&#value) : "This must be a value that can be viewed as a char array"
+  *>
+  macro char[] @as_char_view(#value);
+
+  <*
+    Get an enum value given its name.
+
+    @param $Type : `The type of the enum`
+    @param [in] enum_name : `The name of the enum to search for`
+    @return "The enum value"
+    @return? NOT_FOUND : "If no match was found"
+
+    @require $Type::kind == ENUM : `Only enums may be used`
+    @ensure $Typeof(return) == $Type*
+  *>
+  macro enum_by_name($Type, String enum_name);
+
+  <*
+    Return the excuse in the Optional if it is Empty, otherwise
+    return a null fault.
+
+    @require @kindof(#expr) == OPTIONAL : `@catch expects an Optional value`
+  *>
+  macro fault @catch(#expr);
+
+  <*
+    Returns the count of leading zero bits from an integer at compile-time.
+
+    @param $value : "A compile time integer"
+    @return "The number of leading zeros"
+
+    @require types::is_int($Typeof($value)) : "Input value must be an integer"
+    @require @sizeof($value) * 8 <= 128 : "Input value must be 128 bits wide or lower"
+  *>
+  macro int @clz($value);
+
+  <*
+    @require $defined(a < b) ||| $defined(a.less(b)) ||| $defined(a.compare_to(b))
+  *>
+  macro int compare_to(a, b);
+  <*
+    Select the smallest or largest input respectively using the element ordering.
+  *>
+  macro max(x, ...);
+  <*
+    Select the smallest or largest input respectively using the element ordering.
+  *>
+  macro min(x, ...);
+
+  <*
+    Shuffle a vector by its index
+
+    int[<4>] a = { 1, 2, 3, 4 };
+    assert(swizzle(a, 0, 1, 1, 3) == (int[<4>]) { 1, 2, 2, 4 });
+  *>
+  macro swizzle(v, ...);
+
+  <*
+    Shuffle two vectors by a common index from arranging the vectors sequentially in memory
+
+    int[<4>] a = { 1, 2, 3, 4 };
+    int[<4>] b = { 100, 1000, 10000, 100000 };
+    assert(swizzle2(a, b, 0, 1, 4, 6, 2) == (int[<5>]) { 1, 2, 100, 10000, 3 });
+  *>
+  macro swizzle2(v, v2, ...);
+
+  <*
+    Return the bitsize of an expression, without evaluating the expression.
+
+    @return "The bitsize"
+  *>
+  macro sz @bitsizeof(#expr);
+  <*
+    Locate the requested text in a compile-time string for use in a macro or conditional declaration.
+  *>
+  macro sz @str_find(String $string, String $needle);
+
+  <*
+    Return the bitsize of a type.
+    @return "The bitsize"
+  *>
+  macro sz bitsizeof($Type);
+
+  <*
+    Return the typeid of an expression without evaluating it.
+
+    @return "The typeid"
+  *>
+  macro typeid @typeid(#value);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint @generic_hash(value);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint @str_hash(String $str);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint String.hash(String c);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint ZString.hash(ZString c);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint bool.hash(self);
+
+  <*
+    Call `self.hash()` on a `bool[*]` receiver. Computes `hash_array(self)`.
+  *>
+  macro uint bool[*].hash(&self);
+
+  <*
+    Call `self.hash()` on a `bool[<*>]` receiver. Computes `hash_vec(self)`.
+  *>
+  macro uint bool[<*>].hash(self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint char.hash(self);
+
+  <*
+    Call `self.hash()` on a `char[*]` receiver. Computes `hash_array(self)`.
+  *>
+  macro uint char[*].hash(&self);
+
+  <*
+    Call `self.hash()` on a `char[<*>]` receiver. Computes `hash_vec(self)`.
+  *>
+  macro uint char[<*>].hash(self);
+
+  <*
+    Call `c.hash()` on a `char[]` receiver. Computes `(uint)a5hash::hash(c)`.
+  *>
+  macro uint char[].hash(char[] c);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint ichar.hash(self);
+
+  <*
+    Call `self.hash()` on a `ichar[*]` receiver. Computes `hash_array(self)`.
+  *>
+  macro uint ichar[*].hash(&self);
+
+  <*
+    Call `self.hash()` on a `ichar[<*>]` receiver. Computes `hash_vec(self)`.
+  *>
+  macro uint ichar[<*>].hash(self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint int.hash(self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint int128.hash(self);
+
+  <*
+    Call `self.hash()` on a `int128[*]` receiver. Computes `hash_array(self)`.
+  *>
+  macro uint int128[*].hash(&self);
+
+  <*
+    Call `self.hash()` on a `int128[<*>]` receiver. Computes `hash_vec(self)`.
+  *>
+  macro uint int128[<*>].hash(self);
+
+  <*
+    Call `self.hash()` on a `int[*]` receiver. Computes `hash_array(self)`.
+  *>
+  macro uint int[*].hash(&self);
+
+  <*
+    Call `self.hash()` on a `int[<*>]` receiver. Computes `hash_vec(self)`.
+  *>
+  macro uint int[<*>].hash(self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint long.hash(self);
+
+  <*
+    Call `self.hash()` on a `long[*]` receiver. Computes `hash_array(self)`.
+  *>
+  macro uint long[*].hash(&self);
+
+  <*
+    Call `self.hash()` on a `long[<*>]` receiver. Computes `hash_vec(self)`.
+  *>
+  macro uint long[<*>].hash(self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint short.hash(self);
+
+  <*
+    Call `self.hash()` on a `short[*]` receiver. Computes `hash_array(self)`.
+  *>
+  macro uint short[*].hash(&self);
+
+  <*
+    Call `self.hash()` on a `short[<*>]` receiver. Computes `hash_vec(self)`.
+  *>
+  macro uint short[<*>].hash(self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint typeid.hash(typeid t);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint uint.hash(self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint uint128.hash(self);
+
+  <*
+    Call `self.hash()` on a `uint128[*]` receiver. Computes `hash_array(self)`.
+  *>
+  macro uint uint128[*].hash(&self);
+
+  <*
+    Call `self.hash()` on a `uint128[<*>]` receiver. Computes `hash_vec(self)`.
+  *>
+  macro uint uint128[<*>].hash(self);
+
+  <*
+    Call `self.hash()` on a `uint[*]` receiver. Computes `hash_array(self)`.
+  *>
+  macro uint uint[*].hash(&self);
+
+  <*
+    Call `self.hash()` on a `uint[<*>]` receiver. Computes `hash_vec(self)`.
+  *>
+  macro uint uint[<*>].hash(self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint ulong.hash(self);
+
+  <*
+    Call `self.hash()` on a `ulong[*]` receiver. Computes `hash_array(self)`.
+  *>
+  macro uint ulong[*].hash(&self);
+
+  <*
+    Call `self.hash()` on a `ulong[<*>]` receiver. Computes `hash_vec(self)`.
+  *>
+  macro uint ulong[<*>].hash(self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  macro uint ushort.hash(self);
+
+  <*
+    Call `self.hash()` on a `ushort[*]` receiver. Computes `hash_array(self)`.
+  *>
+  macro uint ushort[*].hash(&self);
+
+  <*
+    Call `self.hash()` on a `ushort[<*>]` receiver. Computes `hash_vec(self)`.
+  *>
+  macro uint ushort[<*>].hash(self);
+
+  <*
+    Hash the address of the pointer. The result depends on the address rather than the contents of the allocation.
+  *>
+  macro uint void*.hash(void* ptr);
+
+  <*
+    @require $defined(uptr[] x = { ...$vaarg }) : "Arguments must be convertible to uptr"
+  *>
+  macro uptr @syscall(...);
+
+  <*
+    Stores a variable on the stack, then restores it at the end of the
+    macro scope.
+
+    @param #variable : `the variable to store and restore`
+    @require $defined(#variable = #variable) : `Expected an actual variable`
+  *>
+  macro void @scope(#variable; @body);
+
+  <*
+    Swap two variables
+    @require $defined(#a = #b, #b = #a) : `The values must be mutually assignable`
+  *>
+  macro void @swap(#a, #b);
+  <*
+    Terminate the running process immediately. Normal cleanup may not run.
+  *>
+  macro void abort(String string = "Unrecoverable error reached", ...);
+
+  <*
+    Assert (always) that a condition is true. Otherwise call abort.
+
+    @param #value : "The expression to test"
+    @param $fmt : "The formatting string"
+    @param ... : "Arguments to the format string"
+  *>
+  macro void always_assert(bool #value, String $fmt = "", ...);
+
+  <*
+    Unconditionally break into an attached debugger when reached.
+  *>
+  macro void breakpoint();
+
+  <*
+    Marks the path as unreachable. This will panic in safe mode, and in fast will simply be assumed
+    never happens.
+    @param [in] string : "The panic message or format string"
+  *>
+  macro void unreachable(String string = "Unreachable statement reached.", ...);
+
+  <*
+    Marks the path as unsupported, this is similar to unreachable.
+    @param [in] string : "The error message"
+  *>
+  macro void unsupported(String string = "Unsupported function invoked");
+
+  <*
+    @require n >= 0
+  *>
+  macro void* get_frameaddress(int n);
+
+  <*
+    @require n >= 0
+  *>
+  macro void* get_returnaddress(int n);
+
+  <*
+    Check if an Optional expression evaluates to a fault. If so, return it;
+    else, assign the result to an expression.
+
+    @require $defined(#v = #v) : "#v must be a variable"
+    @require $defined(#expr!) : "Expected an optional expression"
+    @require $defined(#v = #expr!!)  : `Type of #expr must be an optional of #v's type`
+  *>
+  macro void? @try(#v, #expr);

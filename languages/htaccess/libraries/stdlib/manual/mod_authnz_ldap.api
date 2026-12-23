@@ -1,0 +1,89 @@
+--- Specifies the prefix for environment variables set during authorization
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPAuthorizePrefix
+---@syntax AuthLDAPAuthorizePrefix prefix
+
+--- Determines if other authentication providers are used when a user can be mapped to a DN but the server cannot successfully bind with the user's credentials.
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPBindAuthoritative
+---@syntax AuthLDAPBindAuthoritative off|on
+
+--- Optional DN to use in binding to the LDAP server
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPBindDN
+---@syntax AuthLDAPBindDN distinguished-name
+
+--- Password used in conjunction with the bind DN
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPBindPassword
+---@syntax AuthLDAPBindPassword password
+
+--- Use the authenticated user's credentials to perform authorization comparisons
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPCompareAsUser
+---@syntax AuthLDAPCompareAsUser on|off
+
+--- Use the LDAP server to compare the DNs
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPCompareDNOnServer
+---@syntax AuthLDAPCompareDNOnServer on|off
+
+--- When will the module de-reference aliases
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPDereferenceAliases
+---@syntax AuthLDAPDereferenceAliases never|searching|finding|always
+
+--- LDAP attributes used to identify the user members of groups.
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPGroupAttribute
+---@syntax AuthLDAPGroupAttribute attribute
+
+--- Use the DN of the client username when checking for group membership
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPGroupAttributeIsDN
+---@syntax AuthLDAPGroupAttributeIsDN on|off
+
+--- Determines if the server does the initial DN lookup using the basic authentication users' own username, instead of anonymously or with hard-coded credentials for the server
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPInitialBindAsUser
+---@syntax AuthLDAPInitialBindAsUser off|on
+
+--- Specifies the transformation of the basic authentication username to be used when binding to the LDAP server to perform a DN lookup
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPInitialBindPattern
+---@syntax AuthLDAPInitialBindPattern regex substitution
+
+--- Specifies the maximum sub-group nesting depth that will be evaluated before the user search is discontinued.
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPMaxSubGroupDepth
+---@syntax AuthLDAPMaxSubGroupDepth Number
+
+--- Use the value of the attribute returned during the user query to set the REMOTE_USER environment variable
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPRemoteUserAttribute
+---@syntax AuthLDAPRemoteUserAttribute uid
+
+--- Use the DN of the client username to set the REMOTE_USER environment variable
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPRemoteUserIsDN
+---@syntax AuthLDAPRemoteUserIsDN on|off
+
+--- Use the authenticated user's credentials to perform authorization searches
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPSearchAsUser
+---@syntax AuthLDAPSearchAsUser on|off
+
+--- Specifies the attribute labels, one value per directive line, used to distinguish the members of the current group that are groups.
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPSubGroupAttribute
+---@syntax AuthLDAPSubGroupAttribute attribute
+
+--- Specifies which LDAP objectClass values identify directory objects that are groups during sub-group processing.
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPSubGroupClass
+---@syntax AuthLDAPSubGroupClass LdapObjectClass
+
+--- URL specifying the LDAP search parameters
+--- Module `mod_authnz_ldap`. Requires `AllowOverride AuthConfig`.
+---@directive AuthLDAPURL
+---@syntax AuthLDAPURL url [NONE|SSL|TLS|STARTTLS]

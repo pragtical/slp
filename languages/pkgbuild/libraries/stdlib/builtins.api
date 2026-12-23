@@ -1,0 +1,45 @@
+--- Name of the package to build.
+---@variable pkgname
+
+--- Upstream version.
+---@variable pkgver
+
+--- Revision of the packaging for this version.
+---@variable pkgrel
+
+--- Supported target architectures.
+---@variable arch
+
+--- Runtime package dependencies.
+---@variable depends
+
+--- Packages needed only during the build.
+---@variable makedepends
+
+--- Files and URLs to retrieve before building.
+---@variable source
+
+--- Checksums in the same order as the sources.
+---@variable sha256sums
+
+--- Directory containing extracted sources.
+---@variable srcdir
+
+--- Staging root for the finished package.
+---@variable pkgdir
+
+--- Apply source patches before compiling.
+---@function prepare()
+---@return status
+
+--- Compile inside the source tree.
+---@function build()
+---@return status
+
+--- Run the upstream test suite.
+---@function check()
+---@return status
+
+--- Install the output under `$pkgdir`.
+---@function package()
+---@return status

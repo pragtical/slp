@@ -1,0 +1,389 @@
+--- This directive appeared in version 1.29.3.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_proxy_module
+---@syntax proxy_allow_upstream string ...;
+
+--- This directive appeared in version 1.29.3.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_allow_upstream
+---@syntax proxy_allow_upstream string ...;
+
+--- This directive appeared in version 0.8.22.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_bind
+---@syntax proxy_bind address [transparent] | off;
+
+--- This directive appeared in version 1.29.3.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_bind_dynamic
+---@syntax proxy_bind_dynamic on | off;
+
+--- Sets the size of the buffer used for reading the first part of the response received from the proxied server. This part usually contains a small response header; if it exceeds the buffer size, the response is considered invalid. By default, the buffer size is equal to one memory page. This is either 4K or 8K, depending on a platform. It can be made smaller, however.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_buffer_size
+---@syntax proxy_buffer_size size;
+
+--- Enables or disables buffering of responses from the proxied server.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_buffering
+---@syntax proxy_buffering on | off;
+
+--- Sets the number and size of the buffers used for reading a response from the proxied server, for a single connection. By default, the buffer size is equal to one memory page. This is either 4K or 8K, depending on a platform.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_buffers
+---@syntax proxy_buffers number size;
+
+--- When buffering of responses from the proxied server is enabled, limits the total size of buffers that can be busy sending a response to the client while the response is not yet fully read. In the meantime, the rest of the buffers can be used for reading the response and, if needed, buffering part of the response to a temporary file. By default, size is limited by the size of two buffers set by the proxy_buffer_size and proxy_buffers directives.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_busy_buffers_size
+---@syntax proxy_busy_buffers_size size;
+
+--- Defines a shared memory zone used for caching. The same zone can be used in several places. Parameter value can contain variables (1.7.9). The off parameter disables caching inherited from the previous configuration level.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache
+---@syntax proxy_cache zone | off;
+
+--- This directive appeared in version 1.11.10.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache_background_update
+---@syntax proxy_cache_background_update on | off;
+
+--- Defines conditions under which the response will not be taken from a cache. If at least one value of the string parameters is not empty and is not equal to “0” then the response will not be taken from the cache:
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache_bypass
+---@syntax proxy_cache_bypass string ...;
+
+--- This directive appeared in version 1.9.7.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache_convert_head
+---@syntax proxy_cache_convert_head on | off;
+
+--- Defines a key for caching, for example
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache_key
+---@syntax proxy_cache_key string;
+
+--- This directive appeared in version 1.1.12.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache_lock
+---@syntax proxy_cache_lock on | off;
+
+--- This directive appeared in version 1.7.8.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache_lock_age
+---@syntax proxy_cache_lock_age time;
+
+--- This directive appeared in version 1.1.12.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache_lock_timeout
+---@syntax proxy_cache_lock_timeout time;
+
+--- This directive appeared in version 1.11.6.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache_max_range_offset
+---@syntax proxy_cache_max_range_offset number;
+
+--- This directive appeared in version 0.7.59.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache_methods
+---@syntax proxy_cache_methods GET | HEAD | POST ...;
+
+--- Sets the number of requests after which the response will be cached.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache_min_uses
+---@syntax proxy_cache_min_uses number;
+
+--- Sets the path and other parameters of a cache. Cache data are stored in files. The file name in a cache is a result of applying the MD5 function to the cache key. The levels parameter defines hierarchy levels of a cache: from 1 to 3, each level accepts values 1 or 2. For example, in the following configuration
+--- Valid contexts: `http`.
+---@directive proxy_cache_path
+---@syntax proxy_cache_path path [levels=levels] [use_temp_path=on|off] keys_zone=name:size [inactive=time] [max_size=size] [min_free=size] [manager_files=number] [manager_sleep=time] [manager_threshold=time] [loader_files=number] [loader_sleep=time] [loader_threshold=time] [purger=on|off] [purger_files=number] [purger_sleep=time] [purger_threshold=time];
+
+--- This directive appeared in version 1.5.7.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache_purge
+---@syntax proxy_cache_purge string ...;
+
+--- This directive appeared in version 1.5.7.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache_revalidate
+---@syntax proxy_cache_revalidate on | off;
+
+--- Determines in which cases a stale cached response can be used during communication with the proxied server. The directive’s parameters match the parameters of the proxy_next_upstream directive.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache_use_stale
+---@syntax proxy_cache_use_stale error | timeout | invalid_header | updating | http_500 | http_502 | http_503 | http_504 | http_403 | http_404 | http_429 | off ...;
+
+--- Sets caching time for different response codes. For example, the following directives
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cache_valid
+---@syntax proxy_cache_valid [code ...] time;
+
+--- Defines a timeout for establishing a connection with a proxied server. It should be noted that this timeout cannot usually exceed 75 seconds.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_connect_timeout
+---@syntax proxy_connect_timeout time;
+
+--- This directive appeared in version 1.1.15.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cookie_domain
+---@syntax proxy_cookie_domain off;proxy_cookie_domain domain replacement;
+
+--- This directive appeared in version 1.19.3.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cookie_flags
+---@syntax proxy_cookie_flags off | cookie [flag ...];
+
+--- This directive appeared in version 1.1.15.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_cookie_path
+---@syntax proxy_cookie_path off;proxy_cookie_path path replacement;
+
+--- This directive appeared in version 1.7.7.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_force_ranges
+---@syntax proxy_force_ranges on | off;
+
+--- Sets the bucket size for hash tables used by the proxy_hide_header and proxy_set_header directives. The details of setting up hash tables are provided in a separate document.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_headers_hash_bucket_size
+---@syntax proxy_headers_hash_bucket_size size;
+
+--- Sets the maximum size of hash tables used by the proxy_hide_header and proxy_set_header directives. The details of setting up hash tables are provided in a separate document.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_headers_hash_max_size
+---@syntax proxy_headers_hash_max_size size;
+
+--- By default, nginx does not pass the header fields “Date”, “Server”, “X-Pad”, and “X-Accel-...” from the response of a proxied server to a client. The proxy_hide_header directive sets additional fields that will not be passed. If, on the contrary, the passing of fields needs to be permitted, the proxy_pass_header directive can be used.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_hide_header
+---@syntax proxy_hide_header field;
+
+--- This directive appeared in version 1.1.4.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_http_version
+---@syntax proxy_http_version 1.0 | 1.1 | 2;
+
+--- Determines whether the connection with a proxied server should be closed when a client closes the connection without waiting for a response.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ignore_client_abort
+---@syntax proxy_ignore_client_abort on | off;
+
+--- Disables processing of certain response header fields from the proxied server. The following fields can be ignored: “X-Accel-Redirect”, “X-Accel-Expires”, “X-Accel-Limit-Rate” (1.1.6), “X-Accel-Buffering” (1.1.6), “X-Accel-Charset” (1.1.6), “Expires”, “Cache-Control”, “Set-Cookie” (0.8.44), and “Vary” (1.7.7).
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ignore_headers
+---@syntax proxy_ignore_headers field ...;
+
+--- Determines whether proxied responses with codes greater than or equal to 300 should be passed to a client or be intercepted and redirected to nginx for processing with the error_page directive.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_intercept_errors
+---@syntax proxy_intercept_errors on | off;
+
+--- This directive appeared in version 1.7.7.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_limit_rate
+---@syntax proxy_limit_rate rate;
+
+--- When buffering of responses from the proxied server is enabled, and the whole response does not fit into the buffers set by the proxy_buffer_size and proxy_buffers directives, a part of the response can be saved to a temporary file. This directive sets the maximum size of the temporary file. The size of data written to the temporary file at a time is set by the proxy_temp_file_write_size directive.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_max_temp_file_size
+---@syntax proxy_max_temp_file_size size;
+
+--- Specifies the HTTP method to use in requests forwarded to the proxied server instead of the method from the client request. Parameter value can contain variables (1.11.6).
+--- Valid contexts: `http, server, location`.
+---@directive proxy_method
+---@syntax proxy_method method;
+
+--- Specifies in which cases a request should be passed to the next server:
+--- Valid contexts: `http, server, location`.
+---@directive proxy_next_upstream
+---@syntax proxy_next_upstream error | timeout | denied | invalid_header | http_500 | http_502 | http_503 | http_504 | http_403 | http_404 | http_429 | non_idempotent | off ...;
+
+--- This directive appeared in version 1.7.5.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_next_upstream_timeout
+---@syntax proxy_next_upstream_timeout time;
+
+--- This directive appeared in version 1.7.5.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_next_upstream_tries
+---@syntax proxy_next_upstream_tries number;
+
+--- Defines conditions under which the response will not be saved to a cache. If at least one value of the string parameters is not empty and is not equal to “0” then the response will not be saved:
+--- Valid contexts: `http, server, location`.
+---@directive proxy_no_cache
+---@syntax proxy_no_cache string ...;
+
+--- Sets the protocol and address of a proxied server and an optional URI to which a location should be mapped. As a protocol, “http” or “https” can be specified. The address can be specified as a domain name or IP address, and an optional port:
+--- Valid contexts: `location, if in location, limit_except`.
+---@directive proxy_pass
+---@syntax proxy_pass URL;
+
+--- Permits passing otherwise disabled header fields from a proxied server to a client.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_pass_header
+---@syntax proxy_pass_header field;
+
+--- Indicates whether the original request body is passed to the proxied server.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_pass_request_body
+---@syntax proxy_pass_request_body on | off;
+
+--- Indicates whether the header fields of the original request are passed to the proxied server.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_pass_request_headers
+---@syntax proxy_pass_request_headers on | off;
+
+--- This directive appeared in version 1.27.2.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_pass_trailers
+---@syntax proxy_pass_trailers on | off;
+
+--- Defines a timeout for reading a response from the proxied server. The timeout is set only between two successive read operations, not for the transmission of the whole response. If the proxied server does not transmit anything within this time, the connection is closed.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_read_timeout
+---@syntax proxy_read_timeout time;
+
+--- Sets the text that should be changed in the “Location” and “Refresh” header fields of a proxied server response. Suppose a proxied server returned the header field “Location: http://localhost:8000/two/some/uri/”. The directive
+--- Valid contexts: `http, server, location`.
+---@directive proxy_redirect
+---@syntax proxy_redirect default;proxy_redirect off;proxy_redirect redirect replacement;
+
+--- This directive appeared in version 1.7.11.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_request_buffering
+---@syntax proxy_request_buffering on | off;
+
+--- This directive appeared in version 1.29.3.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_request_dynamic
+---@syntax proxy_request_dynamic on | off;
+
+--- If the directive is set to a non-zero value, nginx will try to minimize the number of send operations on outgoing connections to a proxied server by using either NOTE_LOWAT flag of the kqueue method, or the SO_SNDLOWAT socket option, with the specified size.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_send_lowat
+---@syntax proxy_send_lowat size;
+
+--- Sets a timeout for transmitting a request to the proxied server. The timeout is set only between two successive write operations, not for the transmission of the whole request. If the proxied server does not receive anything within this time, the connection is closed.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_send_timeout
+---@syntax proxy_send_timeout time;
+
+--- Allows redefining the request body passed to the proxied server. The value can contain text, variables, and their combination.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_set_body
+---@syntax proxy_set_body value;
+
+--- Allows redefining or appending fields to the request header passed to the proxied server. The value can contain text, variables, and their combinations. These directives are inherited from the previous configuration level if and only if there are no proxy_set_header directives defined on the current level.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_set_header
+---@syntax proxy_set_header field value;
+
+--- This directive appeared in version 1.15.6.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_socket_keepalive
+---@syntax proxy_socket_keepalive on | off;
+
+--- This directive appeared in version 1.31.3.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_socket_rcvbuf
+---@syntax proxy_socket_rcvbuf size;
+
+--- This directive appeared in version 1.31.3.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_socket_sndbuf
+---@syntax proxy_socket_sndbuf size;
+
+--- This directive appeared in version 1.7.8.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_certificate
+---@syntax proxy_ssl_certificate file;
+
+--- This directive appeared in version 1.27.4.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_certificate_cache
+---@syntax proxy_ssl_certificate_cache off;proxy_ssl_certificate_cache max=N [inactive=time] [valid=time];
+
+--- This directive appeared in version 1.7.8.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_certificate_key
+---@syntax proxy_ssl_certificate_key file;
+
+--- This directive appeared in version 1.5.6.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_ciphers
+---@syntax proxy_ssl_ciphers ciphers;
+
+--- This directive appeared in version 1.19.4.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_conf_command
+---@syntax proxy_ssl_conf_command name value;
+
+--- This directive appeared in version 1.7.0.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_crl
+---@syntax proxy_ssl_crl file;
+
+--- This directive appeared in version 1.27.2.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_key_log
+---@syntax proxy_ssl_key_log path;
+
+--- This directive appeared in version 1.7.0.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_name
+---@syntax proxy_ssl_name name;
+
+--- This directive appeared in version 1.7.8.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_password_file
+---@syntax proxy_ssl_password_file file;
+
+--- This directive appeared in version 1.5.6.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_protocols
+---@syntax proxy_ssl_protocols [SSLv2] [SSLv3] [TLSv1] [TLSv1.1] [TLSv1.2] [TLSv1.3];
+
+--- This directive appeared in version 1.7.0.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_server_name
+---@syntax proxy_ssl_server_name on | off;
+
+--- Determines whether SSL sessions can be reused when working with the proxied server. If the errors “digest check failed” appear in the logs, try disabling session reuse.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_session_reuse
+---@syntax proxy_ssl_session_reuse on | off;
+
+--- This directive appeared in version 1.7.0.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_trusted_certificate
+---@syntax proxy_ssl_trusted_certificate file;
+
+--- This directive appeared in version 1.7.0.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_verify
+---@syntax proxy_ssl_verify on | off;
+
+--- This directive appeared in version 1.7.0.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_ssl_verify_depth
+---@syntax proxy_ssl_verify_depth number;
+
+--- Enables saving of files to a disk. The on parameter saves files with paths corresponding to the directives alias or root. The off parameter disables saving of files. In addition, the file name can be set explicitly using the string with variables:
+--- Valid contexts: `http, server, location`.
+---@directive proxy_store
+---@syntax proxy_store on | off | string;
+
+--- Sets access permissions for newly created files and directories, e.g.:
+--- Valid contexts: `http, server, location`.
+---@directive proxy_store_access
+---@syntax proxy_store_access users:permissions ...;
+
+--- Limits the size of data written to a temporary file at a time, when buffering of responses from the proxied server to temporary files is enabled. By default, size is limited by two buffers set by the proxy_buffer_size and proxy_buffers directives. The maximum size of a temporary file is set by the proxy_max_temp_file_size directive.
+--- Valid contexts: `http, server, location`.
+---@directive proxy_temp_file_write_size
+---@syntax proxy_temp_file_write_size size;
+
+--- Defines a directory for storing temporary files with data received from proxied servers. Up to three-level subdirectory hierarchy can be used underneath the specified directory. For example, in the following configuration
+--- Valid contexts: `http, server, location`.
+---@directive proxy_temp_path
+---@syntax proxy_temp_path path [level1 [level2 [level3]]];

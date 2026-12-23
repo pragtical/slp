@@ -1,0 +1,16 @@
+--- Return the given value if truthy. Otherwise raise an error using the optional message.
+---@function assert(v: T, message?: string)
+---@return T
+
+--- Inspect the Lua runtime type as a string. A Teal record backed by a table reports `"table"`.
+---@function type(v: any)
+---@return string
+
+--- Declare a structured type with named fields.
+---@keyword record
+
+--- Declare a closed set of string values.
+---@keyword enum
+
+--- Specify the shape a record must implement.
+---@keyword interface

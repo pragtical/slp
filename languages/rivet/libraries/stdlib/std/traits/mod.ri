@@ -1,0 +1,7 @@
+import std/traits;
+
+/// Access `traits.Stringable` from `std/traits`.
+pub alias Stringable := core.Stringable;
+
+/// Access `traits.Hashable` from `std/traits`.
+pub alias Hashable := core.Hashable;

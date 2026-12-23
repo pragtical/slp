@@ -1,0 +1,42 @@
+<*
+  Use `import std::core::string::iterator;` for iterator support. The module provides `StringIterator`.
+*>
+module std::core::string::iterator;
+
+  <*
+    Advance the iterator and return the next codepoint.
+
+    @param [&inout] self
+    @return "The next codepoint"
+    @return? NO_MORE_ELEMENT : "if there are no more codepoints"
+    @return? string::INVALID_UTF8 : "if the string contained an invalid UTF-8 sequence"
+  *>
+  fn Char32? StringIterator.next(&self);
+
+  <*
+    Return the next codepoint without advancing the iterator.
+
+    @param [&in] self
+    @return "The next codepoint"
+    @return? NO_MORE_ELEMENT : "if there are no more codepoints"
+    @return? string::INVALID_UTF8 : "if the string contained an invalid UTF-8 sequence"
+  *>
+  fn Char32? StringIterator.peek(&self);
+
+  <*
+    @param [&in] self
+    @return "true if there are more bytes left to decode"
+  *>
+  fn bool StringIterator.has_next(&self);
+
+  <*
+    Reset the iterator back to the start of the string, so `next()` starts over.
+
+    @param [&inout] self
+  *>
+  fn void StringIterator.reset(&self);
+
+  <*
+    StringIterator walks a UTF-8 encoded string one codepoint at a time.
+  *>
+  struct StringIterator;

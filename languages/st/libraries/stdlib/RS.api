@@ -1,0 +1,18 @@
+--- Reset-dominant latch. Resetting and setting together clears the output.
+---@class RS
+---@container RS
+
+--- Set the output while reset is false.
+---@property S
+---@scope RS
+---@type BOOL
+
+--- Clear the output even if set is true.
+---@property R1
+---@scope RS
+---@type BOOL
+
+--- Latched state after applying the inputs.
+---@property Q1
+---@scope RS
+---@type BOOL

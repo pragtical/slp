@@ -1,0 +1,263 @@
+<*
+Use `import std::os::macos;` to access the target-specific declarations supported by your build.
+*>
+module std::os::macos;
+
+  <*
+    Alias for `TISInputSource*` in `std::os::macos`.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  alias TISInputSourceRef;
+
+  <*
+    Use the named platform constant `macos::KEYBOARD_ISO`.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  const uint KEYBOARD_ISO;
+
+  <*
+    Use the named platform constant `macos::UC_KEY_ACTION_DOWN`. A target definition is `0`.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  const uint UC_KEY_ACTION_DOWN;
+
+  <*
+    Use the named platform constant `macos::UC_KEY_TRANSLATE_NO_DEAD_KEYS_BIT`. A target definition is `0`.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  const uint UC_KEY_TRANSLATE_NO_DEAD_KEYS_BIT;
+
+  <*
+    Use the named platform constant `macos::UC_KEY_TRANSLATE_NO_DEAD_KEYS_MASK`. A target definition is `1 << UC_KEY_TRANSLATE_NO_DEAD_KEYS_BIT`.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  const uint UC_KEY_TRANSLATE_NO_DEAD_KEYS_MASK;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSApplicationActivationPolicy` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSApplicationActivationPolicy;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSApplicationTerminateReply` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSApplicationTerminateReply;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSBackingStoreType` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSBackingStoreType;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSEventMask` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSEventMask;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSEventModifierFlags` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSEventModifierFlags;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSEventType` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSEventType;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSOpenGLContextParameter` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSOpenGLContextParameter;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSOpenGLPixelFormatAttribute` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSOpenGLPixelFormatAttribute;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSOpenGLProfileVersion` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSOpenGLProfileVersion;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSStatusItemLength` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSStatusItemLength;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSTrackingAreaOptions` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSTrackingAreaOptions;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSViewLayerContentsPlacement` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSViewLayerContentsPlacement;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSWindowButton` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSWindowButton;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSWindowCollectionBehavior` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSWindowCollectionBehavior;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSWindowLevel` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSWindowLevel;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSWindowStyleMask` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSWindowStyleMask;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::NSWindowTabbingMode` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  constset NSWindowTabbingMode;
+
+  <*
+    Call `nsevent_mask_from_type` from `std::os::macos`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  fn NSEventMask nsevent_mask_from_type(NSEventType type);
+
+  <*
+    Call `nsapplication` from `std::os::macos`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  fn ObjClass nsapplication();
+
+  <*
+    Call `nsbitmap_image_rep` from `std::os::macos`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  fn ObjClass nsbitmap_image_rep();
+
+  <*
+    Call `nscursor` from `std::os::macos`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  fn ObjClass nscursor();
+
+  <*
+    Call `nsevent` from `std::os::macos`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  fn ObjClass nsevent();
+
+  <*
+    Call `nsimage` from `std::os::macos`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  fn ObjClass nsimage();
+
+  <*
+    Call `nsopengl_context` from `std::os::macos`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  fn ObjClass nsopengl_context();
+
+  <*
+    Call `nsopengl_pixel_format` from `std::os::macos`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  fn ObjClass nsopengl_pixel_format();
+
+  <*
+    Call `nspasteboard` from `std::os::macos`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  fn ObjClass nspasteboard();
+
+  <*
+    Call `nsscreen` from `std::os::macos`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  fn ObjClass nsscreen();
+
+  <*
+    Call `nstracking_area` from `std::os::macos`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  fn ObjClass nstracking_area();
+
+  <*
+    Call `nsview` from `std::os::macos`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  fn ObjClass nsview();
+
+  <*
+    Call `nswindow` from `std::os::macos`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  fn ObjClass nswindow();
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::TISInputSource` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  typedef TISInputSource;
+
+  <*
+    Platform type from `std::os::macos`. Use `macos::UCKeyboardLayout` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(MACOS)`.
+  *>
+  typedef UCKeyboardLayout;

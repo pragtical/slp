@@ -1,0 +1,63 @@
+/// Mutable sequence with zero-based indexes. Create one with `var xs = [1, 2];`.
+class List {
+  /// Number of stored values. The last valid index is one less than this count.
+  /// @return Int
+  var count;
+
+  /// Join the text forms of the elements, inserting the separator between adjacent values.
+  /// @return String
+  func join(separator) {}
+
+  /// Append one value and return the new size. For example, `xs.push(3)` grows the list by one.
+  /// @return Int
+  func push(value) {}
+
+  /// Remove and return the last value. Check `count` first because an empty list raises an error.
+  func pop() {}
+
+  /// Check whether any list entry equals the supplied value.
+  /// @return Bool
+  func contains(value) {}
+
+  /// Remove an element and shift subsequent entries down. An out-of-bounds index raises an error.
+  /// @return List
+  func remove(index) {}
+
+  /// Find the position of the first matching entry, starting at index zero.
+  func indexOf(value) {}
+
+  /// Reverse the order in place. Use `reversed()` to preserve this list.
+  /// @return List
+  func reverse() {}
+
+  /// Return a copy with its entries in the opposite order.
+  /// @return List
+  func reversed() {}
+
+  /// Sort the list in place using the default ascending comparison.
+  /// @return List
+  func sort() {}
+
+  /// Pass a comparison closure to customize the order. Sorting modifies this list.
+  /// @return List
+  func sort(compare) {}
+
+  /// Create a sorted copy and leave the source order unchanged.
+  /// @return List
+  func sorted() {}
+
+  /// Create a copy sorted with the supplied comparison closure.
+  /// @return List
+  func sorted(compare) {}
+
+  /// Transform each element and collect the results, for example `xs.map(func(x) { return x * 2; })`.
+  /// @return List
+  func map(transform) {}
+
+  /// Collect elements for which the predicate returns true. The source remains available.
+  /// @return List
+  func filter(predicate) {}
+
+  /// Fold elements into one value. The closure receives the accumulator followed by the next item.
+  func reduce(initial, combine) {}
+}

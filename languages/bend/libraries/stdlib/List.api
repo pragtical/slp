@@ -1,0 +1,13 @@
+--- Recursive sequence with one constructor for a nonempty list and one for the empty list. Match on the constructor before taking the head.
+---@module List
+---@container List
+
+--- Construct a list by prepending `head` to the remaining list `tail`.
+---@function Cons(head, tail)
+---@scope List
+---@return List
+
+--- Empty list constructor. Use this as the terminating case when folding a list.
+---@property Nil
+---@scope List
+---@type List

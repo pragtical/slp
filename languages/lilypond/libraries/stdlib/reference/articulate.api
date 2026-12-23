@@ -1,0 +1,4 @@
+--- Adjust note durations for playback according to articulation marks. Wrap the music in `\articulate { ... }`.
+--- Arguments `(ly:music?)`.
+---@function articulate(music)
+---@syntax \articulate music

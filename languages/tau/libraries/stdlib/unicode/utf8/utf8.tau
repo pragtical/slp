@@ -1,0 +1,43 @@
+# Import `unicode/utf8` and use `utf8.` to access its exports.
+utf8 = import("unicode/utf8")
+
+# UTFMax is the most bytes one code point takes.
+UTFMax = 4
+
+# ValidRune reports whether r is a code point that can be encoded.
+ValidRune = fn(r) {}
+
+# RuneLen returns how many bytes the code point r takes, or -1 when it cannot
+# be encoded.
+RuneLen = fn(r) {}
+
+# EncodeRune returns the string of the code point r. An r that cannot be
+# encoded gives RuneError, as it does in Go.
+EncodeRune = fn(r) {}
+
+# DecodeRune returns [code point, bytes read] for the character starting at
+# offset i of s, which is a string or bytes. Bytes that are not valid UTF-8
+# decode to [RuneError, 1].
+DecodeRune = fn(s, i) {}
+
+# Runes returns the code points of s, one number per character.
+Runes = fn(s) {}
+
+# FromRunes returns the string of the code points in rs.
+FromRunes = fn(rs) {}
+
+# RuneCount returns how many characters s holds, which is len(s) only while
+# the text stays inside ASCII.
+RuneCount = fn(s) {}
+
+# Valid reports whether s is UTF-8 from end to end.
+Valid = fn(s) {}
+
+# RuneIndex returns the byte offset where character n starts, or -1 when the
+# string is shorter than that. It is what to feed slice when a position is
+# counted in characters rather than bytes.
+RuneIndex = fn(s, n) {}
+
+# Slice returns the characters of s from start to end, counted in characters
+# rather than bytes.
+Slice = fn(s, start, end) {}

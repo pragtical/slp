@@ -1,0 +1,24 @@
+--- Draws a filled oval shape.
+--- - x0: The x coordinate of the upper left corner.
+--- - y0: The y coordinate of the upper left corner.
+--- - x1: The x coordinate of the lower right corner.
+--- - y1: The y coordinate of the lower right corner.
+--- - col: The color of the oval. If omitted, the color from the draw state is used.
+---@function ovalfill( x0, y0, x1, y1, [col] )
+---@syntax ovalfill( x0, y0, x1, y1, [col] )
+
+--- Draws an empty oval shape.
+--- - x0: The x coordinate of the upper left corner.
+--- - y0: The y coordinate of the upper left corner.
+--- - x1: The x coordinate of the lower right corner.
+--- - y1: The y coordinate of the lower right corner.
+--- - col: The color of the oval's border. If omitted, the color from the draw state is used.
+---@function oval( x0, y0, x1, y1, [col] )
+---@syntax oval( x0, y0, x1, y1, [col] )
+
+--- Gets the ordinal (numeric) version of a character in a string.
+--- - str: The string whose character is to be converted to an ordinal.
+--- - index: The index of the character in the string. Default is 1, the first character.
+--- - return-value: The ordinal value of the character at index in str
+---@function ord( str, [index] )
+---@syntax ord( str, [index] )

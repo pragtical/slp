@@ -1,0 +1,9 @@
+--- Describes the dependency of values of the specified variable on the client IP address. By default, the address is taken from the $remote_addr variable, but it can also be taken from another variable, for example:
+--- Valid contexts: `stream`.
+---@directive geo
+---@syntax geo [$address] $variable { ... }
+
+--- Describes the dependency of values of the specified variable on the client IP address. By default, the address is taken from the $remote_addr variable, but it can also be taken from another variable, for example:
+--- Valid contexts: `stream`.
+---@directive ngx_stream_geo_module
+---@syntax geo [$address] $variable { ... }

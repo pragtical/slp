@@ -1,0 +1,39 @@
+import std/dynlib;
+
+/// Access `dynlib.shared_lib_extension` from `std/dynlib`.
+pub var shared_lib_extension;
+
+/// Returns a library name with the operating system specific extension for shared
+/// libraries.
+pub func library_name(libname: string) -> string;
+
+/// Use `SymbolNotFoundError` from `std/dynlib`.
+pub struct SymbolNotFoundError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `CannotLoadLibraryError` from `std/dynlib`.
+pub struct CannotLoadLibraryError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `dynlib.load(path: string, global_symbols: bool := false)`. Returns `Library`. Handle errors with `catch` or propagate them to the caller.
+pub func load(path: string, global_symbols: bool := false) -> !Library;
+
+/// Access `dynlib.path` from `std/dynlib`.
+pub path: string;
+
+/// Use `dynlib.address_of(self, symbol: string)`. Returns `rawptr`. Handle errors with `catch` or propagate them to the caller.
+pub func address_of(self, symbol: string) -> !rawptr;
+
+/// Use `dynlib.exists(self, symbol: string)`. Returns `bool`.
+pub func exists(self, symbol: string) -> bool;
+
+/// Use `dynlib.close(self)`.
+pub func close(self);

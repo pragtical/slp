@@ -1,0 +1,6 @@
+--- The br element represents a line break.
+---@element br
+
+--- Indicates where to begin the next line after the break.
+---@attribute clear
+---@scope br

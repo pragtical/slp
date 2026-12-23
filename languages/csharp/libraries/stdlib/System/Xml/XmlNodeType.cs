@@ -1,0 +1,59 @@
+using System.Xml;
+
+/// <summary>Specifies the type of node.</summary>
+public enum XmlNodeType {
+
+  /// <summary>This is returned by the `System.Xml.XmlReader` if a `Read` method has not been called.</summary>
+  None,
+
+  /// <summary>An element (for example, `&lt;item&gt;` ).</summary>
+  Element,
+
+  /// <summary>An attribute (for example, `id='123'` ).</summary>
+  Attribute,
+
+  /// <summary>The text content of a node. A `System.Xml.XmlNodeType.Text` node cannot have any child nodes. It can appear as the child node of the `System.Xml.XmlNodeType.Attribute`, `System.Xml.XmlNodeType.DocumentFragment`, `System.Xml.XmlNodeType.Element`, and `System.Xml.XmlNodeType.EntityReference` nodes.</summary>
+  Text,
+
+  /// <summary>A CDATA section (for example, `&lt;![CDATA[my escaped text]]&gt;` ).</summary>
+  CDATA,
+
+  /// <summary>A reference to an entity (for example, `&amp;num;` ).</summary>
+  EntityReference,
+
+  /// <summary>An entity declaration (for example, `&lt;!ENTITY...&gt;` ).</summary>
+  Entity,
+
+  /// <summary>A processing instruction (for example, `&lt;?pi test?&gt;` ).</summary>
+  ProcessingInstruction,
+
+  /// <summary>A comment (for example, `&lt;!-- my comment --&gt;` ).</summary>
+  Comment,
+
+  /// <summary>A document object that, as the root of the document tree, provides access to the entire XML document.</summary>
+  Document,
+
+  /// <summary>The document type declaration, indicated by the following tag (for example, `&lt;!DOCTYPE...&gt;` ).</summary>
+  DocumentType,
+
+  /// <summary>A document fragment.</summary>
+  DocumentFragment,
+
+  /// <summary>A notation in the document type declaration (for example, `&lt;!NOTATION...&gt;` ).</summary>
+  Notation,
+
+  /// <summary>White space between markup.</summary>
+  Whitespace,
+
+  /// <summary>White space between markup in a mixed content model or white space within the `xml:space="preserve"` scope.</summary>
+  SignificantWhitespace,
+
+  /// <summary>An end element tag (for example, `&lt;/item&gt;` ).</summary>
+  EndElement,
+
+  /// <summary>Returned when `XmlReader` gets to the end of the entity replacement as a result of a call to `System.Xml.XmlReader.ResolveEntity`.</summary>
+  EndEntity,
+
+  /// <summary>The XML declaration (for example, `&lt;?xml version='1.0'?&gt;` ). The `System.Xml.XmlNodeType.XmlDeclaration` node must be the first node in the document. It cannot have children. It is a child of the `System.Xml.XmlNodeType.Document` node. It can have attributes that provide version and encoding information.</summary>
+  XmlDeclaration,
+}

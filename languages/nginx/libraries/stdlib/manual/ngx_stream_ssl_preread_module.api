@@ -1,0 +1,9 @@
+--- Enables extracting information from the ClientHello message at the preread phase.
+--- Valid contexts: `stream, server`.
+---@directive ngx_stream_ssl_preread_module
+---@syntax ssl_preread on | off;
+
+--- Enables extracting information from the ClientHello message at the preread phase.
+--- Valid contexts: `stream, server`.
+---@directive ssl_preread
+---@syntax ssl_preread on | off;

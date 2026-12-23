@@ -1,0 +1,35 @@
+--- The CSRRC (Atomic Read and Clear Bits in CSR) instruction reads the value of the CSR, zero-extends the value to XLEN bits, and writes it to integer register `xd`.
+---@instruction csrrc
+---@syntax csrrc xd, csr, xs1
+---@provider RISC-V · Zicsr
+---@example csrrc a0, fcsr, a1
+
+--- The CSRRCI variant is similar to CSRRC, except this updates the CSR using an XLEN-bit value obtained by zero-extending a 5-bit unsigned immediate (imm[4:0]) field encoded in the `xs1` field instead of a value from an integer register.
+---@instruction csrrci
+---@syntax csrrci xd, csr, imm
+---@provider RISC-V · Zicsr
+---@example csrrci a0, fcsr, 1
+
+--- Atomically read and set bits in a CSR.
+---@instruction csrrs
+---@syntax csrrs xd, csr, xs1
+---@provider RISC-V · Zicsr
+---@example csrrs a0, fcsr, a1
+
+--- The CSRRSI variant is similar to CSRRS, except this updates the CSR using an XLEN-bit value obtained by zero-extending a 5-bit unsigned immediate (imm[4:0]) field encoded in the `xs1` field instead of a value from an integer register.
+---@instruction csrrsi
+---@syntax csrrsi xd, csr, imm
+---@provider RISC-V · Zicsr
+---@example csrrsi a0, fcsr, 1
+
+--- Atomically swap values in the CSRs and integer registers.
+---@instruction csrrw
+---@syntax csrrw xd, csr, xs1
+---@provider RISC-V · Zicsr
+---@example csrrw a0, fcsr, a1
+
+--- Atomically write CSR using a 5-bit immediate, and load the previous value into 'xd'.
+---@instruction csrrwi
+---@syntax csrrwi xd, csr, imm
+---@provider RISC-V · Zicsr
+---@example csrrwi a0, fcsr, 1

@@ -1,0 +1,483 @@
+<*
+  Use `import std::io::path;` for path support. The module provides `Path`, `PathList`, `PathWalker` and `TraverseCallback`.
+*>
+module std::io::path;
+
+  <*
+    Alias for `env::WIN32 ? PathWin : PathPosix` in `std::io::path`.
+  *>
+  alias Path;
+
+  <*
+    Alias for `List { Path }` in `std::io::path`.
+  *>
+  alias PathList;
+
+  <*
+    Alias for `fn bool? (Path, bool is_dir, void*)` in `std::io::path`.
+  *>
+  alias PathWalker;
+
+  <*
+    Alias for `fn bool? (Path, bool is_dir, any data)` in `std::io::path`.
+  *>
+  alias TraverseCallback;
+  <*
+    Default env in `io/path`, defined as `env::WIN32 ? PathEnv.WIN32 : PathEnv.POSIX`.
+  *>
+  const PathEnv DEFAULT_ENV;
+  <*
+    Preferred separator in `io/path`, defined as `env::WIN32 ? WIN32 : POSIX`.
+  *>
+  const PathSeparator PREFERRED_SEPARATOR;
+  <*
+    Reserved path char POSIX constant used by `io/path`. Refer to the named constant so the value follows the selected target.
+  *>
+  const bool[256] RESERVED_PATH_CHAR_POSIX;
+  <*
+    Reserved path char win32 constant used by `io/path`. Refer to the named constant so the value follows the selected target.
+  *>
+  const bool[256] RESERVED_PATH_CHAR_WIN32;
+  <*
+    Represents path separator in `io/path`. Refer to the type as `PathSeparator` in declarations that use this module.
+  *>
+  constset PathSeparator;
+  <*
+    Represents mkdir permissions in `io/path`. Pass to `std.io.path.mkdir()`.
+  *>
+  enum MkdirPermissions;
+  <*
+    Represents path env in `io/path`. Pass to `std.io.path.normalize()` and `std.io.path.is_reserved_path_char()`.
+  *>
+  enum PathEnv;
+
+  <*
+    Failure indicating invalid path. Match `INVALID_PATH` when handling an optional result from `std::io::path`.
+  *>
+  excuse INVALID_PATH;
+
+  <*
+    Failure indicating no parent. Match `NO_PARENT` when handling an optional result from `std::io::path`.
+  *>
+  excuse NO_PARENT;
+  <*
+    Resolve a relative path against a base directory to produce an absolute path. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn Path? Path.absolute(self, Allocator allocator);
+  <*
+    Resolve a relative path against a base directory to produce an absolute path. Returns `tnew(self).absolute(allocator)`.
+  *>
+  fn Path? String.to_absolute_path(self, Allocator allocator);
+  <*
+    Interpret the string as a path under the selected platform’s filename rules. Returns `new(allocator, self)`.
+  *>
+  fn Path? String.to_path(self, Allocator allocator);
+  <*
+    Interpret the string as a path under the selected platform’s filename rules. Returns `new(tmem, self)`.
+  *>
+  fn Path? String.to_tpath(self);
+  <*
+    Return the process’s current working directory. Relative paths are resolved against this directory. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn Path? cwd(Allocator allocator);
+  <*
+    Locate the desktop directory using the platform’s path conventions. Handle an unavailable directory before joining a filename.
+  *>
+  fn Path? desktop_directory(Allocator allocator);
+  <*
+    Locate the documents directory using the platform’s path conventions. Handle an unavailable directory before joining a filename.
+  *>
+  fn Path? documents_directory(Allocator allocator);
+  <*
+    Locate the downloads directory using the platform’s path conventions. Handle an unavailable directory before joining a filename.
+  *>
+  fn Path? downloads_directory(Allocator allocator);
+  <*
+    Construct `Path` from wstring. Returns `path::new(allocator, string::tfrom_wstring(path)!)`.
+  *>
+  fn Path? from_wstring(Allocator allocator, WString path);
+  <*
+    Locate the home directory using the platform’s path conventions. Handle an unavailable directory before joining a filename. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn Path? home_directory(Allocator allocator);
+  <*
+    Locate the music directory using the platform’s path conventions. Handle an unavailable directory before joining a filename. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn Path? music_directory(Allocator allocator);
+
+  <*
+    Creates a new path.
+
+    @return? INVALID_PATH : `if the path was invalid`
+  *>
+  fn Path? new(Allocator allocator, String path);
+  <*
+    Locate the pictures directory using the platform’s path conventions. Handle an unavailable directory before joining a filename.
+  *>
+  fn Path? pictures_directory(Allocator allocator);
+  <*
+    Locate the public share directory using the platform’s path conventions. Handle an unavailable directory before joining a filename.
+  *>
+  fn Path? public_share_directory(Allocator allocator);
+  <*
+    Locate the saved games directory using the platform’s path conventions. Handle an unavailable directory before joining a filename.
+  *>
+  fn Path? saved_games_directory(Allocator allocator);
+  <*
+    Locate the screenshots directory using the platform’s path conventions. Handle an unavailable directory before joining a filename.
+  *>
+  fn Path? screenshots_directory(Allocator allocator);
+  <*
+    Return the process’s current working directory. Relative paths are resolved against this directory. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn Path? tcwd();
+  <*
+    Locate the temp directory using the platform’s path conventions. Handle an unavailable directory before joining a filename. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn Path? temp_directory(Allocator allocator);
+  <*
+    Locate the templates directory using the platform’s path conventions. Handle an unavailable directory before joining a filename.
+  *>
+  fn Path? templates_directory(Allocator allocator);
+
+  <*
+    Creates a new path using the temp allocator.
+
+    @return? INVALID_PATH : `if the path was invalid`
+  *>
+  fn Path? tnew(String path);
+  <*
+    Locate the videos directory using the platform’s path conventions. Handle an unavailable directory before joining a filename. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn Path? videos_directory(Allocator allocator);
+
+  <*
+    List directory contents.
+
+    @param allocator : `The allocator for the returned list and paths`
+    @param dir : `The directory to list`
+    @param no_dirs : `Exclude directories from the result`
+    @param no_symlinks : `Exclude symbolic links from the result, where supported by the platform`
+    @param mask : `Optional pattern. Supports one '*' wildcard, for example "*.c3" or "foo*bar"`
+    @param recursive : `If true, recursively include entries in subdirectories`
+    @param relative : `If true, return paths relative to dir. Defaults to true`
+    @param rebase : `If non-empty, prepend this path to each returned entry`
+  *>
+  fn PathList? ls(Allocator allocator, Path dir, bool no_dirs = false, bool no_symlinks = false, String mask = "", bool recursive = false, bool relative = true, Path rebase = (Path)"");
+  <*
+    Create an independent copy in the selected storage. Temporary copies must not outlive the temporary allocator.
+  *>
+  fn PathPosix PathPosix.copy(self, Allocator allocator);
+  <*
+    Create an independent copy in the selected storage. Temporary copies must not outlive the temporary allocator.
+  *>
+  fn PathPosix PathPosix.tcopy(self);
+
+  <*
+    Append one or more strings to the current path.
+
+    @param [in] parts
+    @param extension : "The optional extension to append, automatically inserting a '.' if necessary."
+  *>
+  fn PathPosix? PathPosix.append(self, Allocator allocator, String... parts, String extension = "");
+
+  <*
+    Get the path of the parent. This does not allocate, but returns a slice
+    of the path itself.
+
+    @return `The parent of the path as a non-allocated path`
+    @return? NO_PARENT : `if this path does not have a parent`
+  *>
+  fn PathPosix? PathPosix.parent(self);
+  <*
+    Returns `self.append(tmem, ...parts, extension: extension)`.
+  *>
+  fn PathPosix? PathPosix.tappend(self, String... parts, String extension = "");
+  <*
+    Returns `(PathPosix)normalize(path.copy(allocator), POSIX)`.
+  *>
+  fn PathPosix? for_posix(Allocator allocator, String path);
+  <*
+    Create an independent copy in the selected storage. Temporary copies must not outlive the temporary allocator.
+  *>
+  fn PathWin PathWin.copy(self, Allocator allocator);
+  <*
+    Create an independent copy in the selected storage. Temporary copies must not outlive the temporary allocator.
+  *>
+  fn PathWin PathWin.tcopy(self);
+
+  <*
+    Append one or more strings to the current path.
+
+    @param [in] parts
+    @param extension : "The optional extension to append, automatically inserting a '.' if necessary."
+  *>
+  fn PathWin? PathWin.append(self, Allocator allocator, String... parts, String extension = "");
+
+  <*
+    Get the path of the parent. This does not allocate, but returns a slice
+    of the path itself.
+
+    @return `The parent of the path as a non-allocated path`
+    @return? NO_PARENT : `if this path does not have a parent`
+  *>
+  fn PathWin? PathWin.parent(self);
+  <*
+    Returns `self.append(tmem, ...parts, extension: extension)`.
+  *>
+  fn PathWin? PathWin.tappend(self, String... parts, String extension = "");
+  <*
+    Returns `(PathWin)normalize(path.copy(allocator), WIN32)`.
+  *>
+  fn PathWin? for_windows(Allocator allocator, String path);
+  <*
+    Return the final component of a path without its parent directories. Returns `_basename(self)`.
+  *>
+  fn String PathPosix.basename(self);
+  <*
+    Return the directory portion of a path, excluding the last component.
+  *>
+  fn String PathPosix.dirname(self);
+  <*
+    Locate the root directory using the platform’s path conventions. Handle an unavailable directory before joining a filename.
+  *>
+  fn String PathPosix.root_directory(self);
+  <*
+    Extract the volume portion of the path, such as a Windows drive prefix. Returns `""`.
+  *>
+  fn String PathPosix.volume_name(self);
+  <*
+    Return the final component of a path without its parent directories. Returns `_basename(self)`.
+  *>
+  fn String PathWin.basename(self);
+  <*
+    Return the directory portion of a path, excluding the last component.
+  *>
+  fn String PathWin.dirname(self);
+  <*
+    Locate the root directory using the platform’s path conventions. Handle an unavailable directory before joining a filename.
+  *>
+  fn String PathWin.root_directory(self);
+  <*
+    Extract the volume portion of the path, such as a Windows drive prefix.
+  *>
+  fn String PathWin.volume_name(self);
+  <*
+    Extract the filename extension from the final component. A path without an extension has no suffix. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn String? PathPosix.extension(self);
+  <*
+    Extract the filename extension from the final component. A path without an extension has no suffix. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn String? PathWin.extension(self);
+  <*
+    Return the final component of a path without its parent directories. Returns `tnew(self).basename().copy(allocator)`.
+  *>
+  fn String? String.file_basename(self, Allocator allocator);
+  <*
+    Return the final component of a path without its parent directories. Returns `self.file_basename(tmem)`.
+  *>
+  fn String? String.file_tbasename(self);
+  <*
+    Return the directory portion of a path, excluding the last component. Returns `tnew(self).dirname().copy(allocator)`.
+  *>
+  fn String? String.path_dirname(self, Allocator allocator);
+  <*
+    Return the directory portion of a path, excluding the last component. Returns `self.path_dirname(tmem)`.
+  *>
+  fn String? String.path_tdirname(self);
+  <*
+    Simplify lexical path components. Normalization alone does not establish that a file exists. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn String? normalize(String path_str, PathEnv path_env = DEFAULT_ENV);
+  <*
+    Test whether the end of the input matches the supplied suffix.
+  *>
+  fn bool PathCommon.has_suffix(self, String str);
+
+  <*
+    Test if the path has the given extension, so given the path /foo/bar.c3
+    this would be true matching the extension "c3"
+
+    @param [in] extension : `The extension name (not including the leading '.')`
+    @require extension.len > 0 : `The extension cannot be empty`
+    @return `true if the extension matches`
+  *>
+  fn bool PathPosix.has_extension(self, String extension);
+
+  <*
+    Test if the path has the given extension, so given the path C:\foo\bar.c3
+    this would be true matching the extension "c3"
+
+    @param [in] extension : `The extension name (not including the leading '.')`
+    @require extension.len > 0 : `The extension cannot be empty`
+    @return `true if the extension matches`
+  *>
+  fn bool PathWin.has_extension(self, String extension);
+  <*
+    Test whether the path currently resolves to a filesystem entry. An entry can change before a subsequent open.
+  *>
+  fn bool exists(Path path);
+  <*
+    Test the kind of entry at the supplied path. Handle failure to access the entry separately from a successful match.
+  *>
+  fn bool is_dir(Path path);
+  <*
+    Test the kind of entry at the supplied path. Handle failure to access the entry separately from a successful match.
+  *>
+  fn bool is_file(Path path);
+  <*
+    Test the kind of entry at the supplied path. Handle failure to access the entry separately from a successful match.
+  *>
+  fn bool is_link(Path path);
+
+  <*
+    Walk the path recursively. PathWalker is run on every file and
+    directory found. Return true to abort the walk.
+  *>
+  fn bool? Path.walk(self, PathWalker w, void* data);
+  <*
+    Test whether the path can be interpreted without the current working directory. Returns `self.len > 0 && self[0] == PathSeparator.POSIX`.
+  *>
+  fn bool? PathPosix.is_absolute(self);
+  <*
+    Test whether the path can be interpreted without the current working directory. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn bool? PathWin.is_absolute(self);
+  <*
+    Test whether the path can be interpreted without the current working directory. Returns `tnew(self).is_absolute()`.
+  *>
+  fn bool? String.is_absolute_path(self);
+
+  <*
+    Walk the path recursively. TraverseCallback is run for every file and
+    directory found. Return true to abort the walk.
+  *>
+  fn bool? traverse(Path path, TraverseCallback callback, any data);
+  <*
+    Return the size of the file in bytes. Handle inaccessible or missing paths before using the result.
+  *>
+  fn long? file_size(Path path);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void PathCommon.free(self, Allocator allocator);
+  <*
+    Returns `os::native_remove(path) @inline`.
+  *>
+  fn void? delete(PathCommon path);
+
+  <*
+    Like [rmdir] but deletes a directory even if it contains items.
+  *>
+  fn void? rmtree(Path path);
+
+  <*
+    Read the target of a symbolic link, without resolving or normalizing it.
+
+    On Windows, junctions are read as well, other reparse points return FILE_NOT_VALID.
+
+    @param link : `The symbolic link to read`
+    @require @is_pathlike(link) : "Expected a Path or String as link"
+    @return `The target of the link, exactly as stored`
+    @return? INVALID_PATH : `if the link path was empty or invalid`
+    @return? io::FILE_NOT_VALID : `if the path is not a symbolic link`
+    @return? io::FILE_NOT_FOUND : `if the path does not exist`
+    @return? io::NO_PERMISSION : `if the link could not be read due to missing permissions`
+    @return? io::NAME_TOO_LONG : `if the link path or target was too long`
+    @return? io::SYMLINK_FAILED : `if there were too many symbolic links in the link path`
+    @return? io::UNSUPPORTED_OPERATION : `if the platform does not support symbolic links`
+  *>
+  macro String? readlink(Allocator allocator, link);
+
+  <*
+    Like [readlink], using the temp allocator.
+
+    @require @is_pathlike(link) : "Expected a Path or String as link"
+  *>
+  macro String? treadlink(link);
+  <*
+    Test whether the input is pathlike under the rules of `io/path`.
+  *>
+  macro bool @is_pathlike(#path);
+  <*
+    Test whether the input is POSIX separator under the rules of `io/path`. Returns `c == '/'`.
+  *>
+  macro bool is_posix_separator(char c);
+  <*
+    Test whether the input is reserved path char under the rules of `io/path`.
+  *>
+  macro bool is_reserved_path_char(char c, PathEnv path_env = DEFAULT_ENV);
+  <*
+    Test whether the input is reserved win32 path char under the rules of `io/path`.
+  *>
+  macro bool is_reserved_win32_path_char(char c);
+  <*
+    Test whether the input is separator under the rules of `io/path`. Returns `c == '/' || (c == '\\' && path_env == WIN32)`.
+  *>
+  macro bool is_separator(char c, PathEnv path_env = DEFAULT_ENV);
+  <*
+    Test whether the input is win32 separator under the rules of `io/path`. Returns `c == '/' || c == '\\'`.
+  *>
+  macro bool is_win32_separator(char c);
+
+  <*
+    Create a directory on a given path, optionally recursive.
+
+    @param path : `The path to create`
+    @require @is_pathlike(path) : "Expected a Path or String to chdir"
+    @param recursive : `If directories in between should be created if they're missing, defaults to false`
+    @param permissions : `The permissions to set on the directory`
+  *>
+  macro bool? mkdir(path, bool recursive = false, MkdirPermissions permissions = NORMAL);
+
+  <*
+    Tries to delete directory, which must be empty.
+
+    @param path : `The path to delete`
+    @require @is_pathlike(path) : "Expected a Path or String to chdir"
+    @return `true if there was a directory to delete, false otherwise`
+    @return? INVALID_PATH : `if the path was invalid`
+  *>
+  macro bool? rmdir(path);
+
+  <*
+    @require @is_pathlike(path) : "Expected a Path or String to chdir"
+  *>
+  macro void? chdir(path);
+
+  <*
+    Create a symbolic link at `link` pointing to `target`.
+
+    The target is stored as given, without normalization, and does not need to exist.
+    On Windows, creating symbolic links may require Developer Mode or elevated privileges,
+    '/' in the target is stored as '\\', and whether the link is a directory link is decided
+    when it is created: a target that does not exist (yet) gives a file link.
+
+    @param target : `The path the link should point to, may be relative to the directory of the link`
+    @param link : `The path of the symbolic link to create`
+    @require @is_pathlike(target) : "Expected a Path or String as target"
+    @require @is_pathlike(link) : "Expected a Path or String as link"
+    @return? INVALID_PATH : `if the target was empty or the link path was invalid`
+    @return? io::ALREADY_EXISTS : `if something already exists at the link path`
+    @return? io::NO_PERMISSION : `if the link could not be created due to missing permissions`
+    @return? io::PARENT_DIR_MISSING : `if the directory the link should be created in does not exist`
+    @return? io::FILE_NOT_FOUND : `if a component of the link path is not a directory`
+    @return? io::NAME_TOO_LONG : `if the link path or target was too long`
+    @return? io::OUT_OF_SPACE : `if there was no space left to create the link`
+    @return? io::SYMLINK_FAILED : `if there were too many symbolic links in the link path`
+    @return? io::UNSUPPORTED_OPERATION : `if the platform does not support symbolic links`
+  *>
+  macro void? symlink(target, link);
+  <*
+    Represents path common in `io/path`. Pass to `std.io.path.delete()`.
+  *>
+  typedef PathCommon;
+  <*
+    Represents path POSIX in `io/path`. Returned by `std.io.path.for_posix()`.
+  *>
+  typedef PathPosix;
+  <*
+    Represents path win in `io/path`. Returned by `std.io.path.for_windows()`.
+  *>
+  typedef PathWin;

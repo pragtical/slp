@@ -1,0 +1,92 @@
+<*
+  Use `import std::core::sanitizer::tsan;` for tsan support. The module provides `mutex_pre_unlock`, `mutex_create`, `mutex_destroy` and `mutex_post_divert`.
+*>
+module std::core::sanitizer::tsan;
+  <*
+    Mutex linker init in `core/sanitizer/tsan`, defined as `(MutexFlags)1 << 0`.
+  *>
+  const MutexFlags MUTEX_LINKER_INIT;
+  <*
+    Mutex not static in `core/sanitizer/tsan`, defined as `(MutexFlags)1 << 8`.
+  *>
+  const MutexFlags MUTEX_NOT_STATIC;
+  <*
+    Mutex read lock in `core/sanitizer/tsan`, defined as `(MutexFlags)1 << 3`.
+  *>
+  const MutexFlags MUTEX_READ_LOCK;
+  <*
+    Mutex read reentrant in `core/sanitizer/tsan`, defined as `(MutexFlags)1 << 2`.
+  *>
+  const MutexFlags MUTEX_READ_REENTRANT;
+  <*
+    Mutex recursive lock in `core/sanitizer/tsan`, defined as `(MutexFlags)1 << 6`.
+  *>
+  const MutexFlags MUTEX_RECURSIVE_LOCK;
+  <*
+    Mutex recursive unlock in `core/sanitizer/tsan`, defined as `(MutexFlags)1 << 7`.
+  *>
+  const MutexFlags MUTEX_RECURSIVE_UNLOCK;
+  <*
+    Mutex try lock in `core/sanitizer/tsan`, defined as `(MutexFlags)1 << 4`.
+  *>
+  const MutexFlags MUTEX_TRY_LOCK;
+  <*
+    Mutex try lock failed in `core/sanitizer/tsan`, defined as `(MutexFlags)1 << 5`.
+  *>
+  const MutexFlags MUTEX_TRY_LOCK_FAILED;
+  <*
+    Mutex try read lock in `core/sanitizer/tsan`, defined as `MUTEX_READ_LOCK | MUTEX_TRY_LOCK`.
+  *>
+  const MutexFlags MUTEX_TRY_READ_LOCK;
+  <*
+    Mutex try read lock failed in `core/sanitizer/tsan`, defined as `MUTEX_TRY_READ_LOCK | MUTEX_TRY_LOCK_FAILED`.
+  *>
+  const MutexFlags MUTEX_TRY_READ_LOCK_FAILED;
+  <*
+    Mutex write reentrant in `core/sanitizer/tsan`, defined as `(MutexFlags)1 << 1`.
+  *>
+  const MutexFlags MUTEX_WRITE_REENTRANT;
+  <*
+    Notify the thread sanitizer of the pre unlock event for this mutex. Use the same mutex address for paired annotations.
+  *>
+  macro CInt mutex_pre_unlock(void* addr, MutexFlags flags);
+  <*
+    Notify the thread sanitizer of the create event for this mutex. Use the same mutex address for paired annotations.
+  *>
+  macro void mutex_create(void* addr, MutexFlags flags);
+  <*
+    Notify the thread sanitizer of the destroy event for this mutex. Use the same mutex address for paired annotations.
+  *>
+  macro void mutex_destroy(void* addr, MutexFlags flags);
+  <*
+    Notify the thread sanitizer of the post divert event for this mutex. Use the same mutex address for paired annotations.
+  *>
+  macro void mutex_post_divert(void* addr, MutexFlags flags);
+  <*
+    Notify the thread sanitizer of the post lock event for this mutex. Use the same mutex address for paired annotations.
+  *>
+  macro void mutex_post_lock(void* addr, MutexFlags flags, CInt recursion);
+  <*
+    Notify the thread sanitizer of the post signal event for this mutex. Use the same mutex address for paired annotations.
+  *>
+  macro void mutex_post_signal(void* addr, MutexFlags flags);
+  <*
+    Notify the thread sanitizer of the post unlock event for this mutex. Use the same mutex address for paired annotations.
+  *>
+  macro void mutex_post_unlock(void* addr, MutexFlags flags);
+  <*
+    Notify the thread sanitizer of the pre divert event for this mutex. Use the same mutex address for paired annotations.
+  *>
+  macro void mutex_pre_divert(void* addr, MutexFlags flags);
+  <*
+    Notify the thread sanitizer of the pre lock event for this mutex. Use the same mutex address for paired annotations.
+  *>
+  macro void mutex_pre_lock(void* addr, MutexFlags flags);
+  <*
+    Notify the thread sanitizer of the pre signal event for this mutex. Use the same mutex address for paired annotations.
+  *>
+  macro void mutex_pre_signal(void* addr, MutexFlags flags);
+  <*
+    Represents mutex flags in `core/sanitizer/tsan`. Pass to `std.core.sanitizer.tsan.mutex_pre_unlock()` and `std.core.sanitizer.tsan.mutex_create()`.
+  *>
+  typedef MutexFlags;

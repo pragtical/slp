@@ -1,0 +1,3 @@
+--- A placeholder representing all types. This includes builtin, as well as returned objects.
+---@class any
+---@container any

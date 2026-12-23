@@ -1,0 +1,274 @@
+--- Write files in order to standard output. A dash reads standard input. Use `cat first second >combined` with a distinct output path.
+---@function cat
+---@syntax cat [-u] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -u Write input without delaying output for buffering.
+---@option -n GNU option to number all lines.
+---@option --number GNU option to number all lines.
+---@option -b GNU option to number nonempty lines.
+---@option --number-nonblank GNU option to number nonempty lines.
+---@option -s GNU option to collapse adjacent blank lines.
+---@option --squeeze-blank GNU option to collapse adjacent blank lines.
+
+--- Print the beginning of each file. The default is ten lines.
+---@function head
+---@syntax head [-n count|-c bytes] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -n Set the number of lines.
+---@option -c Set the number of bytes.
+
+--- Print the end of a file. Use `tail -n +2` to skip a header line.
+---@function tail
+---@syntax tail [-f] [-n count|-c bytes] [file]
+---@provider POSIX.1-2024
+---@return status
+---@option -f Keep waiting for appended data.
+---@option -n Select a line count or a starting line with a leading plus.
+---@option -c Use a byte count or starting byte.
+---@option -F GNU option to follow a name across rotations and retry if missing.
+
+--- Copy standard input to standard output and each named file. Use `make | tee build.log` to retain output.
+---@function tee
+---@syntax tee [-ai] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -a Append instead of truncating.
+---@option -i Ignore interrupt signals.
+
+--- Count newlines, words and bytes in input. An unterminated last line contributes no newline.
+---@function wc
+---@syntax wc [-c|-m] [-lw] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -l Count newline characters.
+---@option -w Count whitespace-separated words.
+---@option -m Count characters in the active locale.
+---@option -c Count bytes.
+
+--- Print matching lines. Exit status 1 means no match. Use `grep -F 'a.b' file` for literal text.
+---@function grep
+---@syntax grep [-EF] [options] pattern [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -E Use extended regular expressions.
+---@option -F Match literal strings.
+---@option -i Ignore case.
+---@option -n Include line numbers.
+---@option -v Select nonmatching lines.
+---@option -x Require the entire line to match.
+---@option -q Stop after finding a match and suppress output.
+---@option -c Count selected lines per file.
+---@option -l Print names of files with matches.
+---@option -e Supply a pattern, including one starting with a dash.
+---@option -f Read patterns from a file.
+---@option -s Suppress diagnostics for missing or unreadable files.
+---@option -r GNU option to search below directories.
+---@option --recursive GNU option to search below directories.
+---@option --color GNU option to highlight matches, for example `--color=auto`.
+
+--- Edit input as a stream. Use `sed 's/old/new/g'` to replace every occurrence on each line. Output normally goes to standard output.
+---@function sed
+---@syntax sed [-En] script [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -E Use extended regular expressions.
+---@option -e Add an editing script.
+---@option -f Load commands from a script file.
+---@option -n Disable automatic printing. Use an explicit `p` command.
+---@option -i GNU option to rewrite input files. Backup suffix syntax varies across implementations.
+---@option --in-place GNU option to rewrite input files. Backup suffix syntax varies across implementations.
+
+--- Apply pattern and action pairs to records. Quote `awk '{print $1}'` to protect field references from shell expansion.
+---@function awk
+---@syntax awk [-F sep] [-v assignment] program [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -F Set the field separator.
+---@option -v Set a variable before the program starts.
+---@option -f Read the program from a file.
+
+--- Extract numbered fields, byte ranges or characters from lines. Positions begin at one.
+---@function cut
+---@syntax cut [-s] [-d delimiter] -f list [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -d Choose the field delimiter, normally a tab.
+---@option -f Select fields, for example `-f 1,3-5`.
+---@option -c Select character positions.
+---@option -b Select byte positions.
+---@option -s Skip lines without delimiters.
+
+--- Join corresponding lines horizontally. Use `paste -d , a b` to separate columns with commas.
+---@function paste
+---@syntax paste [-s] [-d list] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -s Join each file's lines into a single output line.
+---@option -d Cycle through the given delimiters.
+
+--- Sort lines using locale collation. Use `LC_ALL=C sort` for reproducible byte ordering.
+---@function sort
+---@syntax sort [options] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -u Keep one line for each equal sort key.
+---@option -r Reverse the sort order.
+---@option -n Compare numeric prefixes.
+---@option -k Specify a key, for example `-k 2,2`.
+---@option -t Choose the field separator.
+---@option -o Write to a named file.
+---@option -f Fold letter case.
+---@option -b Ignore leading blanks.
+---@option -m Merge sorted inputs.
+---@option -c Check ordering.
+
+--- Compare adjacent lines. Sort first to group repetitions that are separated in the input.
+---@function uniq
+---@syntax uniq [-cdu] [input [output]]
+---@provider POSIX.1-2024
+---@return status
+---@option -c Prefix each line with its occurrence count.
+---@option -d Show repeated groups only.
+---@option -u Show lines occurring once.
+
+--- Translate characters from standard input. Quote ranges, as in `tr '[:lower:]' '[:upper:]'`.
+---@function tr
+---@syntax tr [options] set1 [set2]
+---@provider POSIX.1-2024
+---@return status
+---@option -d Delete characters in the first set.
+---@option -s Squeeze consecutive occurrences into one.
+---@option -c Complement the first set of values.
+
+--- Combine lines sharing a key. Sort both inputs by their join fields first.
+---@function join
+---@syntax join [-t char] [-1 field] [-2 field] file1 file2
+---@provider POSIX.1-2024
+---@return status
+---@option -t Set the field separator.
+---@option -1 Choose the first input's key field.
+---@option -2 Choose the second input's key field.
+
+--- Compare sorted files and print lines unique to each and shared by both. Use `comm -12 a b` for common lines.
+---@function comm
+---@syntax comm [-123] file1 file2
+---@provider POSIX.1-2024
+---@return status
+---@option -1 Hide lines unique to the first input.
+---@option -2 Hide lines unique to the second input.
+---@option -3 Hide matching lines.
+
+--- Compare two byte streams. Status 0 means equal, 1 different and greater values indicate errors.
+---@function cmp
+---@syntax cmp [-ls] file1 file2
+---@provider POSIX.1-2024
+---@return status
+---@option -s Report only through the exit status on a difference.
+---@option -l Print byte offsets and octal values for differences.
+
+--- Describe changes between files or directories. Exit status 1 reports differences.
+---@function diff
+---@syntax diff [-bru] file1 file2
+---@provider POSIX.1-2024
+---@return status
+---@option -u Write a unified patch.
+---@option -U Write unified output with the requested number of context lines.
+---@option -r Descend into common subdirectories.
+---@option -b Ignore changes in amounts of whitespace.
+
+--- Apply a difference listing. Use `patch -p1 <change.diff` for paths with a leading directory. Inspect rejected hunks on failure.
+---@function patch
+---@syntax patch [-bNR] [-p count] [-i patchfile] [file]
+---@provider POSIX.1-2024
+---@return status
+---@option -p Remove leading path components.
+---@option -i Read the patch from a named file.
+---@option -R Apply the changes in reverse.
+---@option -b Keep a backup.
+
+--- Divide input into files with suffixes. Choose a fresh prefix to avoid replacing existing pieces.
+---@function split
+---@syntax split [-l lines|-b bytes] [file [prefix]]
+---@provider POSIX.1-2024
+---@return status
+---@option -l Limit lines per piece.
+---@option -b Limit bytes per piece.
+---@option -a Set suffix length.
+
+--- Split at line numbers or pattern matches. Each output gets a numbered name.
+---@function csplit
+---@syntax csplit [-ks] [-f prefix] file expression...
+---@provider POSIX.1-2024
+---@return status
+---@option -k Keep produced pieces if a later split fails.
+---@option -s Suppress byte counts.
+---@option -f Set the output prefix.
+
+--- Replace tabs with spaces at the specified stops. The default spacing is eight columns.
+---@function expand
+---@syntax expand [-t stops] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -t Specify an interval or list of tab positions.
+
+--- Replace suitable spaces with tabs. Only leading blanks are considered by default.
+---@function unexpand
+---@syntax unexpand [-a] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -a Process blanks throughout each line.
+
+--- Wrap input at a column width. Tabs affect column counts.
+---@function fold
+---@syntax fold [-bs] [-w width] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -b Count bytes instead of display columns.
+---@option -s Prefer a break at whitespace.
+---@option -w Choose the line width.
+
+--- Number lines by logical page. Use `nl -ba` to number blank lines too.
+---@function nl
+---@syntax nl [-b style] [file]
+---@provider POSIX.1-2024
+---@return status
+---@option -b Select the numbering policy for body lines.
+
+--- Display binary input as numeric values. Use `od -A x -t x1` for bytewise hexadecimal output.
+---@function od
+---@syntax od [-A base] [-t type] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -t Choose the data format.
+---@option -A Choose the address base.
+---@option -N Limit the byte count.
+---@option -j Skip input bytes.
+
+--- Print runs of printable characters from binary input. The default minimum length is four.
+---@function strings
+---@syntax strings [-a] [-n minimum] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -a Scan the whole file.
+---@option -n Choose the minimum string length.
+
+--- Read pairs describing precedence and emit a topological ordering. Cycles prevent a consistent ordering.
+---@function tsort
+---@syntax tsort [-w] [file]
+---@provider POSIX.1-2024
+---@return status
+
+--- Interpret the leading carriage-control character of each line for printing Fortran output. Requires the Fortran utilities option.
+---@function asa
+---@syntax asa [file...]
+---@provider POSIX.1-2024
+---@return status
+
+--- Paginate text for printing. Use `pr -t` to suppress headers and trailers on systems supporting this utility.
+---@function pr
+---@syntax pr [options] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -t Omit page headers and trailers.

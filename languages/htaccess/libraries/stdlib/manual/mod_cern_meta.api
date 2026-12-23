@@ -1,0 +1,14 @@
+--- Name of the directory to find CERN-style meta information files
+--- Module `mod_cern_meta`. Requires `AllowOverride Indexes`.
+---@directive MetaDir
+---@syntax MetaDir directory
+
+--- Activates CERN meta-file processing
+--- Module `mod_cern_meta`. Requires `AllowOverride Indexes`.
+---@directive MetaFiles
+---@syntax MetaFiles on|off
+
+--- File name suffix for the file containing CERN-style meta information
+--- Module `mod_cern_meta`. Requires `AllowOverride Indexes`.
+---@directive MetaSuffix
+---@syntax MetaSuffix suffix

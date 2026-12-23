@@ -1,0 +1,9 @@
+--- Sets whether authorization and authentication are passed to lower level modules
+--- Module `mod_auth_form`. Requires `AllowOverride AuthConfig`.
+---@directive AuthFormAuthoritative
+---@syntax AuthFormAuthoritative On|Off
+
+--- Sets the authentication provider(s) for this location
+--- Module `mod_auth_form`. Requires `AllowOverride AuthConfig`.
+---@directive AuthFormProvider
+---@syntax AuthFormProvider provider-name [provider-name] ...

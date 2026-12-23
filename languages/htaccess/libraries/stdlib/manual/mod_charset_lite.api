@@ -1,0 +1,14 @@
+--- Charset to translate into
+--- Module `mod_charset_lite`. Requires `AllowOverride FileInfo`.
+---@directive CharsetDefault
+---@syntax CharsetDefault charset
+
+--- Configures charset translation behavior
+--- Module `mod_charset_lite`. Requires `AllowOverride FileInfo`.
+---@directive CharsetOptions
+---@syntax CharsetOptions option [option] ...
+
+--- Source charset of files
+--- Module `mod_charset_lite`. Requires `AllowOverride FileInfo`.
+---@directive CharsetSourceEnc
+---@syntax CharsetSourceEnc charset

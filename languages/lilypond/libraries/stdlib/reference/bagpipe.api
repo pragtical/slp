@@ -1,0 +1,9 @@
+--- Override the horizontal extent of the next stem. Supply a pair of left and right offsets.
+--- Arguments `(pair?)`.
+---@function stemspace(extent)
+---@syntax \stemspace extent
+
+--- Typeset bagpipe grace notes with tighter spacing. Supply the notes in a music block.
+--- Arguments `(ly:music?)`.
+---@function pgrace(notes)
+---@syntax \pgrace notes

@@ -1,0 +1,9 @@
+# Raised when encountering Ruby code with an invalid syntax.
+class SyntaxError < ScriptError
+
+  # Construct a SyntaxError exception.
+  def initialize: (?string msg) -> void
+
+  # the path that failed to parse
+  def path: () -> String?
+end

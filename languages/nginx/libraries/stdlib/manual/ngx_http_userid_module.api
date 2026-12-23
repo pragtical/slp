@@ -1,0 +1,49 @@
+--- Enables or disables setting cookies and logging the received cookies:
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_userid_module
+---@syntax userid on | v1 | log | off;
+
+--- Enables or disables setting cookies and logging the received cookies:
+--- Valid contexts: `http, server, location`.
+---@directive userid
+---@syntax userid on | v1 | log | off;
+
+--- Defines a domain for which the cookie is set. The none parameter disables setting of a domain for the cookie.
+--- Valid contexts: `http, server, location`.
+---@directive userid_domain
+---@syntax userid_domain name | none;
+
+--- Sets a time during which a browser should keep the cookie. The parameter max will cause the cookie to expire on “31 Dec 2037 23:55:55 GMT”. The parameter off will cause the cookie to expire at the end of a browser session.
+--- Valid contexts: `http, server, location`.
+---@directive userid_expires
+---@syntax userid_expires time | max | off;
+
+--- This directive appeared in version 1.19.3.
+--- Valid contexts: `http, server, location`.
+---@directive userid_flags
+---@syntax userid_flags off | flag ...;
+
+--- If the parameter is not off, enables the cookie marking mechanism and sets the character used as a mark. This mechanism is used to add or change userid_p3p and/or a cookie expiration time while preserving the client identifier. A mark can be any letter of the English alphabet (case-sensitive), digit, or the “=” character.
+--- Valid contexts: `http, server, location`.
+---@directive userid_mark
+---@syntax userid_mark letter | digit | = | off;
+
+--- Sets the cookie name.
+--- Valid contexts: `http, server, location`.
+---@directive userid_name
+---@syntax userid_name name;
+
+--- Sets a value for the “P3P” header field that will be sent along with the cookie. If the directive is set to the special value none, the “P3P” header will not be sent in a response.
+--- Valid contexts: `http, server, location`.
+---@directive userid_p3p
+---@syntax userid_p3p string | none;
+
+--- Defines a path for which the cookie is set.
+--- Valid contexts: `http, server, location`.
+---@directive userid_path
+---@syntax userid_path path;
+
+--- If identifiers are issued by multiple servers (services), each service should be assigned its own number to ensure that client identifiers are unique. For version 1 cookies, the default value is zero. For version 2 cookies, the default value is the number composed from the last four octets of the server’s IP address.
+--- Valid contexts: `http, server, location`.
+---@directive userid_service
+---@syntax userid_service number;

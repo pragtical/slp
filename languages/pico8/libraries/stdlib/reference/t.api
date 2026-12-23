@@ -1,0 +1,44 @@
+--- Draws a textured line between two points, sampling the map for texture data.
+--- - x0: The x coordinate of the start of the line.
+--- - y0: The y coordinate of the start of the line.
+--- - x1: The x coordinate of the end of the line.
+--- - y1: The y coordinate of the end of the line.
+--- - mx: The x coordinate to begin sampling the map, expressed in (fractional) map tiles.
+--- - my: The y coordinate to begin sampling the map, expressed in (fractional) map tiles.
+--- - mdx: The amount to add to mx after each pixel is drawn, expressed in (fractional) map tiles. Default is 1/8 (move right one map pixel).
+--- - mdy: The amount to add to mx after each pixel is drawn, expressed in (fractional) map tiles. Default is 0 (a horizontal line).
+---@function tline()
+---@syntax New in PICO-8 0.2.0.
+
+--- Converts a string representation of a decimal, hexadecimal, or binary number to a number value.
+---@function tonum( str )
+---@syntax tonum( str )
+
+--- Returns the basic type of a given value as a string.
+---@function type( value )
+---@syntax type( value )
+
+--- Converts a non-string value to a string representation.
+--- - val: The value to convert.
+--- - usehex: If true, uses 32-bit unsigned fixed point hexadecimal notation for number values. The default is to use concise decimal notation for number values.
+---@function tostr( val, [usehex] )
+---@syntax tostr( val, [usehex] )
+
+--- Converts a non-string value to a string representation.
+---@function tostring( val )
+---@syntax tostring( val )
+
+--- Returns the amount of time since PICO-8 was last started, as a (fractional) number of seconds.
+---@function t( )
+---@syntax t( )
+
+--- Returns the amount of time since PICO-8 was last started, as a (fractional) number of seconds.
+---@function time( )
+---@syntax time( )
+
+--- Returns a description of the current call stack as a string.
+--- - coroutine: Optionally get the stack trace for a coroutine. Defaults to the current one or the main thread.
+--- - message: Adds the given string to the top of the trace report. Defaults to blank.
+--- - skip: Number of levels of the stack to skip. Defaults to 1, to skip the trace() call's own level.
+---@function trace( [coroutine,] [message,] [skip] )
+---@syntax trace( [coroutine,] [message,] [skip] )

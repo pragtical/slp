@@ -1,0 +1,37 @@
+<*
+  Use `import std::thread::pool;` for pool support. The module provides `ThreadPool`.
+*>
+module std::thread::pool;
+
+  <*
+    Availability: `@feat(OLD_THREADPOOL)`.
+  *>
+  alias ThreadPool;
+
+  <*
+    Stop all the threads and cleanup the pool.
+    Any pending work will be dropped.
+  *>
+  fn void ThreadPoolOld.destroy(&self);
+
+  <*
+    Join all threads in the pool.
+  *>
+  fn void ThreadPoolOld.join(&self);
+
+  <*
+    Push a new job to the pool.
+    Blocks the current thread if the queue is full.
+  *>
+  fn void ThreadPoolOld.push(&self, ThreadFn func, void* arg);
+
+  <*
+    Stop all the threads and cleanup the pool.
+    Any pending work will be processed.
+  *>
+  fn void ThreadPoolOld.stop_and_destroy(&self);
+
+  <*
+    @require !self.initialized : "ThreadPool must not be already initialized"
+  *>
+  fn void? ThreadPoolOld.init(&self, ThreadSettings thread_settings = {});

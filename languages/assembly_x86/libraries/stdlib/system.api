@@ -1,0 +1,357 @@
+--- Clear the alignment-check flag, disabling supervisor access to user pages under SMAP.
+---@instruction clac
+---@syntax clac
+---@provider NASM · PRIV + SMAP
+---@example clac
+
+--- Clear the AMD global interrupt flag.
+---@instruction clgi
+---@syntax clgi
+---@provider NASM · AMD + VMX
+---@example clgi
+
+--- Clear the task-switched flag in CR0.
+---@instruction clts
+---@syntax clts
+---@provider NASM · 286 + PRIV
+---@example clts
+
+--- Submit a supervisor work descriptor to a shared device queue.
+---
+--- Other operand forms
+---
+--- - `r16, m512 · ENQCMD + NOLONG + PRIV`
+--- - `r32, m512 · ENQCMD + NOLONG + PRIV`
+--- - `r32, m512 · ENQCMD + PRIV`
+--- - `r64, m512 · APX + ENQCMD + LONG + PRIV + X86_64`
+---@instruction enqcmds
+---@syntax enqcmds r64, m512
+---@provider NASM · ENQCMD + LONG + PRIV + X86_64
+---@example enqcmds rax, zword [rax]
+
+--- Return from a FRED event to supervisor mode.
+---@instruction erets
+---@syntax erets
+---@provider NASM · FRED + LONG + PRIV + X86_64
+---@example erets
+
+--- Return from a FRED event to user mode.
+---@instruction eretu
+---@syntax eretu
+---@provider NASM · FRED + LONG + PRIV + X86_64
+---@example eretu
+
+--- Suspend instruction execution until a qualifying event occurs.
+---@instruction hlt
+---@syntax hlt
+---@provider NASM · 8086 + PRIV
+---@example hlt
+
+--- Reset selected processor history using the mask in EAX.
+---
+--- Other operand forms
+---
+--- - `imm · HRESET + PRIV`
+---@instruction hreset
+---@syntax hreset imm, eax
+---@provider NASM · HRESET + PRIV
+---@example hreset 1, eax
+
+--- Invalidate internal caches without writing back modified data.
+---@instruction invd
+---@syntax invd
+---@provider NASM · 486 + PRIV
+---@example invd
+
+--- Invalidate translations derived from extended page tables.
+---
+--- Other operand forms
+---
+--- - `r32, m · NOLONG + VMX`
+--- - `r64, m128 · APX + LONG + VMX + X86_64`
+---@instruction invept
+---@syntax invept r64, m
+---@provider NASM · LONG + VMX + X86_64
+---@example invept rax, [rax]
+
+--- Invalidate cached translations for the page containing a linear address.
+---@instruction invlpg
+---@syntax invlpg m
+---@provider NASM · 486 + PRIV
+---@example invlpg [rax]
+
+--- Invalidate translations associated with a process context.
+---
+--- Other operand forms
+---
+--- - `r32, m128 · INVPCID + NOLONG + PRIV`
+--- - `r64, m128 · APX + INVPCID + LONG + PRIV + X86_64`
+---@instruction invpcid
+---@syntax invpcid r64, m128
+---@provider NASM · INVPCID + LONG + PRIV + X86_64
+---@example invpcid rax, oword [rax]
+
+--- Invalidate translations associated with a virtual processor ID.
+---
+--- Other operand forms
+---
+--- - `r32, m · NOLONG + VMX`
+--- - `r64, m128 · APX + LONG + VMX + X86_64`
+---@instruction invvpid
+---@syntax invvpid r64, m
+---@provider NASM · LONG + VMX + X86_64
+---@example invvpid rax, [rax]
+
+--- Load the global descriptor table register.
+---
+--- Other operand forms
+---
+--- - `m · 286 + PRIV`
+--- - `m · 386 + LONG + PRIV + X86_64`
+---@instruction lgdt
+---@syntax lgdt m
+---@provider NASM · 386 + PRIV
+---@example lgdt [rax]
+
+--- Load the interrupt descriptor table register.
+---
+--- Other operand forms
+---
+--- - `m · 286 + PRIV`
+--- - `m · 386 + LONG + PRIV + X86_64`
+---@instruction lidt
+---@syntax lidt m
+---@provider NASM · 386 + PRIV
+---@example lidt [rax]
+
+--- Load the kernel GS base from a descriptor.
+---@instruction lkgs
+---@syntax lkgs r/m16
+---@provider NASM · LKGS + LONG + PRIV + X86_64
+---@example lkgs ax
+
+--- Load the local descriptor table register.
+---
+--- Other operand forms
+---
+--- - `m16 · 286 + PRIV`
+--- - `r16 · 286 + PRIV`
+--- - `r64 · 386 + LONG + PRIV + X86_64`
+---@instruction lldt
+---@syntax lldt r32
+---@provider NASM · 386 + PRIV
+---@example lldt eax
+
+--- Set the machine status word from the low bits of the source.
+---@instruction lmsw
+---@syntax lmsw r/m16
+---@provider NASM · 286 + PRIV
+---@example lmsw ax
+
+--- Load the task register from a selector.
+---
+--- Other operand forms
+---
+--- - `m16 · 286 + PRIV`
+--- - `r16 · 286 + PRIV`
+--- - `r64 · 386 + LONG + PRIV + X86_64`
+---@instruction ltr
+---@syntax ltr r32
+---@provider NASM · 386 + PRIV
+---@example ltr eax
+
+--- Validate or invalidate a guest page in the reverse map table.
+---@instruction pvalidate
+---@syntax pvalidate
+---@provider NASM · AMD + VMX
+---@example pvalidate
+
+--- Read a model-specific register into EDX:EAX.
+---
+--- Other operand forms
+---
+--- - `r64, imm32 · LONG + MSR_IMM + PRIV + X86_64`
+---@instruction rdmsr
+---@syntax rdmsr
+---@provider NASM · PENT + PRIV
+---@example rdmsr
+
+--- Read a list of model-specific registers.
+---@instruction rdmsrlist
+---@syntax rdmsrlist
+---@provider NASM · LONG + MSRLIST + PRIV + X86_64
+---@example rdmsrlist
+
+--- Adjust access rights in an AMD reverse map table entry.
+---@instruction rmpadjust
+---@syntax rmpadjust
+---@provider NASM · AMD + VMX
+---@example rmpadjust
+
+--- Set the alignment-check flag for supervisor access to user memory.
+---@instruction stac
+---@syntax stac
+---@provider NASM · PRIV + SMAP
+---@example stac
+
+--- Set the AMD global interrupt flag.
+---@instruction stgi
+---@syntax stgi
+---@provider NASM · AMD + VMX
+---@example stgi
+
+--- Return to user mode from a SYSENTER handler.
+---@instruction sysexit
+---@syntax sysexit
+---@provider NASM · P6 + PRIV
+---@example sysexit
+
+--- Return from a SYSCALL handler to the saved user context.
+---@instruction sysret
+---@syntax sysret
+---@provider NASM · AMD + P6 + PRIV
+---@example sysret
+
+--- Request a service from a virtual machine monitor.
+---@instruction vmcall
+---@syntax vmcall
+---@provider NASM · VMX
+---@example vmcall
+
+--- Clear a virtual machine control structure and make it inactive.
+---@instruction vmclear
+---@syntax vmclear m
+---@provider NASM · VMX
+---@example vmclear [rax]
+
+--- Invoke a virtual machine function selected in EAX.
+---@instruction vmfunc
+---@syntax vmfunc
+---@provider NASM · VMX
+---@example vmfunc
+
+--- Request a guest exit for encrypted virtualization.
+---@instruction vmgexit
+---@syntax vmgexit
+---@provider NASM · AMD + VMX
+---@example vmgexit
+
+--- Enter a virtual machine for the first time with this control structure.
+---@instruction vmlaunch
+---@syntax vmlaunch
+---@provider NASM · VMX
+---@example vmlaunch
+
+--- Load guest state from a virtual machine control block.
+---@instruction vmload
+---@syntax vmload
+---@provider NASM · AMD + VMX
+---@example vmload
+
+--- Call an AMD virtual machine monitor.
+---@instruction vmmcall
+---@syntax vmmcall
+---@provider NASM · AMD + VMX
+---@example vmmcall
+
+--- Load the current virtual machine control structure pointer.
+---@instruction vmptrld
+---@syntax vmptrld m
+---@provider NASM · VMX
+---@example vmptrld [rax]
+
+--- Store the current virtual machine control structure pointer.
+---@instruction vmptrst
+---@syntax vmptrst m
+---@provider NASM · VMX
+---@example vmptrst [rax]
+
+--- Read a field of the current virtual machine control structure.
+---
+--- Other operand forms
+---
+--- - `r/m32, r32 · NOLONG + VMX`
+---@instruction vmread
+---@syntax vmread r/m64, r64
+---@provider NASM · LONG + VMX + X86_64
+---@example vmread rax, rcx
+
+--- Reenter a previously launched virtual machine.
+---@instruction vmresume
+---@syntax vmresume
+---@provider NASM · VMX
+---@example vmresume
+
+--- Run the guest described by an AMD virtual machine control block.
+---@instruction vmrun
+---@syntax vmrun
+---@provider NASM · AMD + VMX
+---@example vmrun
+
+--- Save guest state to an AMD virtual machine control block.
+---@instruction vmsave
+---@syntax vmsave
+---@provider NASM · AMD + VMX
+---@example vmsave
+
+--- Write a field of the current virtual machine control structure.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · NOLONG + VMX`
+---@instruction vmwrite
+---@syntax vmwrite r64, r/m64
+---@provider NASM · LONG + VMX + X86_64
+---@example vmwrite rax, rcx
+
+--- Leave VMX operation.
+---@instruction vmxoff
+---@syntax vmxoff
+---@provider NASM · VMX
+---@example vmxoff
+
+--- Enter VMX operation.
+---@instruction vmxon
+---@syntax vmxon m
+---@provider NASM · VMX
+---@example vmxon [rax]
+
+--- Write back modified cache lines and invalidate the caches.
+---@instruction wbinvd
+---@syntax wbinvd
+---@provider NASM · 486 + PRIV
+---@example wbinvd
+
+--- Write back modified cache lines without invalidating them.
+---@instruction wbnoinvd
+---@syntax wbnoinvd
+---@provider NASM · PRIV + WBNOINVD
+---@example wbnoinvd
+
+--- Write EDX:EAX to the model-specific register selected by ECX.
+---@instruction wrmsr
+---@syntax wrmsr
+---@provider NASM · PENT + PRIV
+---@example wrmsr
+
+--- Write a list of model-specific registers.
+---@instruction wrmsrlist
+---@syntax wrmsrlist
+---@provider NASM · LONG + MSRLIST + PRIV + X86_64
+---@example wrmsrlist
+
+--- Write a model-specific register without serialization.
+---
+--- Other operand forms
+---
+--- - `imm32, r64 · LONG + MSR_IMM + PRIV + X86_64`
+---@instruction wrmsrns
+---@syntax wrmsrns
+---@provider NASM · PRIV + WRMSRNS
+---@example wrmsrns
+
+--- Write the extended control register selected by ECX.
+---@instruction xsetbv
+---@syntax xsetbv
+---@provider NASM · NEHALEM + PRIV
+---@example xsetbv

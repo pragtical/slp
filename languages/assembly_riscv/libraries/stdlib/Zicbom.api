@@ -1,0 +1,17 @@
+--- Cleans an entire cache block globally throughout the system.
+---@instruction cbo.clean
+---@syntax cbo.clean (xs1)
+---@provider RISC-V · Zicbom
+---@example cbo.clean (a1)
+
+--- Flushes an entire cache block by cleaning it and then invalidating it in all caches.
+---@instruction cbo.flush
+---@syntax cbo.flush (xs1)
+---@provider RISC-V · Zicbom
+---@example cbo.flush (a1)
+
+--- Either invalidates or flushes (clean + invalidate) a cache block, depending on the current mode and value of `menvcfg.CBIE`, `senvcfg.CBIE`, and/or `henvcfg.CBIE`.
+---@instruction cbo.inval
+---@syntax cbo.inval (xs1)
+---@provider RISC-V · Zicbom
+---@example cbo.inval (a1)

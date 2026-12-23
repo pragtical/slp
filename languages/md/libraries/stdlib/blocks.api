@@ -1,0 +1,38 @@
+--- Start a level-one ATX heading with a hash and a space. Use up to six hashes for deeper sections.
+---@keyword #
+
+--- Start a level-two heading. Leave a space before the heading text.
+---@keyword ##
+
+--- Start a level-four heading. Optional closing hashes must follow whitespace.
+---@keyword ####
+
+--- Start a level-five heading with five hashes followed by a space.
+---@keyword #####
+
+--- Start a level-six heading. Additional hashes make an ordinary paragraph.
+---@keyword ######
+
+--- Underline a paragraph to make it a level-one Setext heading.
+---@keyword ===
+
+--- Begin a fenced code block. Add a language name and close with at least as many tildes.
+---@keyword ~~~
+
+--- Insert a thematic break on a line of its own. Spaces between the asterisks are allowed.
+---@keyword ***
+
+--- Insert a thematic break using three or more underscores.
+---@keyword ___
+
+--- Start an ordered list. Indent continuation blocks under the first character of the item.
+---@keyword 1.
+
+--- Start a bullet list item. Indent content to nest another list.
+---@keyword -
+
+--- Link to a reusable reference definition elsewhere in the document.
+---@keyword [text][ref]
+
+--- Define a reference link with a destination and optional title on the same or following line.
+---@keyword [ref]:

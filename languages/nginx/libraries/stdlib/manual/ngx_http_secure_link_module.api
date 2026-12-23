@@ -1,0 +1,19 @@
+--- Defines a string with variables from which the checksum value and lifetime of a link will be extracted.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_secure_link_module
+---@syntax secure_link expression;
+
+--- Defines a string with variables from which the checksum value and lifetime of a link will be extracted.
+--- Valid contexts: `http, server, location`.
+---@directive secure_link
+---@syntax secure_link expression;
+
+--- Defines an expression for which the MD5 hash value will be computed and compared with the value passed in a request.
+--- Valid contexts: `http, server, location`.
+---@directive secure_link_md5
+---@syntax secure_link_md5 expression;
+
+--- Defines a secret word used to check authenticity of requested links.
+--- Valid contexts: `location`.
+---@directive secure_link_secret
+---@syntax secure_link_secret word;

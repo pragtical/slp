@@ -1,0 +1,10 @@
+--- Create conditional groups of source files using `import('sourceset')`.
+---@module sourceset
+---@container sourceset
+---@requires sourceset sourceset = import('sourceset')
+
+--- Collect source files conditionally. Call `apply` after adding all rules.
+---@method source_set()
+---@scope sourceset
+---@requires sourceset sourceset = import('sourceset')
+---@return source_set

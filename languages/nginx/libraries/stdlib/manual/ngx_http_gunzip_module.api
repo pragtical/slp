@@ -1,0 +1,14 @@
+--- Enables or disables decompression of gzipped responses for clients that lack gzip support. If enabled, the following directives are also taken into account when determining if clients support gzip: gzip_http_version, gzip_proxied, and gzip_disable. See also the gzip_vary directive.
+--- Valid contexts: `http, server, location`.
+---@directive gunzip
+---@syntax gunzip on | off;
+
+--- Sets the number and size of buffers used to decompress a response. By default, the buffer size is equal to one memory page. This is either 4K or 8K, depending on a platform.
+--- Valid contexts: `http, server, location`.
+---@directive gunzip_buffers
+---@syntax gunzip_buffers number size;
+
+--- Enables or disables decompression of gzipped responses for clients that lack gzip support. If enabled, the following directives are also taken into account when determining if clients support gzip: gzip_http_version, gzip_proxied, and gzip_disable. See also the gzip_vary directive.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_gunzip_module
+---@syntax gunzip on | off;

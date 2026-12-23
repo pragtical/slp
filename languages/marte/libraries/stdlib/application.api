@@ -1,0 +1,44 @@
+--- Group named RealTimeState objects in a ReferenceContainer. Each state selects the threads that run together.
+---@property States
+
+--- Group the RealTimeThread objects that run in this state. Set each thread's `Functions` list in execution order.
+---@property Threads
+
+--- Group data sources that store or exchange signals. Reference them by name in the GAM's input and output signals.
+---@property Data
+
+--- Configure the scheduler that coordinates the application's state transitions and thread execution.
+---@property Scheduler
+
+--- Name the TimingDataSource used by the scheduler to report execution times. The name must match an object under `Data`.
+---@property TimingDataSource
+
+--- Select a real-time thread's allowed processors with an affinity bit mask. The low bit selects CPU zero.
+---@property CPUs
+---@example CPUs = 0x1
+
+--- Request the thread stack size in bytes. The permitted values depend on the operating system.
+---@property StackSize
+
+--- Specify the signal rank. Use zero for a scalar and one for a vector. Set `NumberOfElements` separately.
+---@property NumberOfDimensions
+
+--- Specify the number of consecutive samples to transfer on each cycle.
+---@property Samples
+---@example Samples = 1
+
+--- Request a synchronizing signal at the specified rate in hertz. Support depends on the data source.
+---@property Frequency
+
+--- Map a local signal to a differently named signal in the data source.
+---@property Alias
+
+--- Transfer only the selected inclusive ranges of array elements. Use zero-based indices.
+---@property Ranges
+---@example Ranges = {{0 3} {8 11}}
+
+--- Supply the initial signal value. Match the configured element type and shape.
+---@property Default
+
+--- Request triggering when the output is written. Check that the chosen data source implements this behavior.
+---@property Trigger

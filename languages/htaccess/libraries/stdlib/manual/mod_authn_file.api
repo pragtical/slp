@@ -1,0 +1,4 @@
+--- Sets the name of a text file containing the list of users and passwords for authentication
+--- Module `mod_authn_file`. Requires `AllowOverride AuthConfig`.
+---@directive AuthUserFile
+---@syntax AuthUserFile file-path

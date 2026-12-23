@@ -1,0 +1,80 @@
+--- o Long Hungarian umlaut accent.
+---@directive H
+---@syntax \H
+
+--- Select the Huge font size within the current group. The document class determines its point size.
+---@directive Huge
+---@syntax {\Huge Text}
+
+--- Math hat (circumflex) accent
+---@directive hat
+---@syntax \hat
+
+--- Planck constant over two pi (ordinary).
+---@directive hbar
+---@syntax \hbar
+
+--- page layout parameters headheight Height of the box that contains the running head. The default in the article, report, and book classes is 12pt, at all type sizes.
+---@directive headheight
+---@syntax \headheight
+
+--- page layout parameters headsep Vertical distance between the bottom of the header line and the top of the main text. The default in the article and report classes is 25pt. In the book class the default is: if the document is set at 10pt then it is 0.25in, and at 11pt or 12pt it is 0.275in.
+---@directive headsep
+---@syntax \headsep
+
+--- Heart card suit (ordinary).
+---@directive heartsuit
+---@syntax \heartsuit
+
+--- In the width argument you can use the following lengths that refer to the dimension of the box that LaTeX gets on typesetting text: \width, \height, \depth, \totalheight (this is the box's height plus its depth). For example, to make a box with the text stretched to double the natural size you can say this.
+---@directive height
+---@syntax \height
+
+--- Produce a rubber length which has no natural space but that can stretch horizontally as far as needed (Lengths).
+---@directive hfill
+---@syntax \hfill
+
+--- Draw a horizontal line the width of the enclosing tabular or array environment. It's most commonly used to draw a line at the top, bottom, and between the rows of a table.
+---@directive hline
+---@syntax \hline
+
+--- Homomorphism \hom
+---@directive hom
+---@syntax \hom
+
+--- Hooked left arrow (relation).
+---@directive hookleftarrow
+---@syntax \hookleftarrow
+
+--- Hooked right arrow (relation).
+---@directive hookrightarrow
+---@syntax \hookrightarrow
+
+--- The \phantom command creates a box with the same height, depth, and width as subformula, but empty. That is, this command causes LaTeX to typeset the space but not fill it with the material. Here LaTeX will put a blank line that is the correct width for the answer, but will not show that answer.
+---@directive hphantom
+---@syntax \hphantom{subformula}
+
+--- Produce an infinite horizontal rubber length (Lengths) that LaTeX fills with a rule (that is, a line) or with dots, instead of white space.
+---@directive hrulefill
+---@syntax \hrulefill
+
+--- page layout parameters hsize This entry is included for completeness: \hsize is the TeX primitive parameter used when text is broken into lines. It should not be used in normal LaTeX documents.
+---@directive hsize
+---@syntax \hsize
+
+--- Insert the amount length of horizontal space. The length can be positive, negative, or zero; adding a negative amount of space is like backspacing. It is a rubber length, that is, it may contain a plus or minus component, or both (Lengths). Because the space is stretchable and shrinkable, it is sometimes called glue.
+---@directive hspace
+---@syntax \hspace{length}
+---@example \hspace*{length}
+
+--- Produce a horizontal space that is infinitely shrinkable as well as infinitely stretchable (this command is a TeX primitive). LaTeX authors should reach first for the \makebox command to get the effects of \hss (\mbox & \makebox).
+---@directive hss
+---@syntax \hss
+
+--- Select the huge font size within the current group. The document class determines its point size.
+---@directive huge
+---@syntax {\huge Text}
+
+--- Declares allowed hyphenation points within the words in the list. The words in that list are separated by spaces. Show permitted points for hyphenation with an ASCII dash character, -.
+---@directive hyphenation
+---@syntax \hyphenation{word1 ...}

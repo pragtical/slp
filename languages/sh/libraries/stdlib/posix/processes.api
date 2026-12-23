@@ -1,0 +1,145 @@
+--- Print the environment or start a command with temporary changes. Use `env LC_ALL=C sort names` without changing the calling shell.
+---@function env
+---@syntax env [-i] [name=value ...] [command [arg...]]
+---@provider POSIX.1-2024
+---@return status
+---@option -i Start with an empty environment.
+---@option -u GNU option to remove one variable from the inherited environment.
+---@option --unset GNU option to remove one variable from the inherited environment.
+
+--- Run shell commands from a file or standard input. With `sh -c 'echo "$1"' label value`, the label becomes `$0`.
+---@function sh
+---@syntax sh [options] [script [arg...]]
+---@provider POSIX.1-2024
+---@return status
+---@option -c Interpret the next operand as command text.
+---@option -s Read commands from standard input.
+---@option -e Exit on an unhandled command failure, subject to shell control-flow rules.
+---@option -u Treat expansion of unset parameters as an error.
+---@option -x Trace expanded commands before execution.
+---@option -n Read commands without running them for a syntax check.
+---@option -i Start an interactive shell.
+---@option -o Select a named shell option.
+
+--- Append input items to command arguments in batches. Use `find . -type f -print0 | xargs -0 wc -l` for names containing whitespace.
+---@function xargs
+---@syntax xargs [options] [utility [arg...]]
+---@provider POSIX.1-2024
+---@return status
+---@option -0 Read NUL-delimited items literally.
+---@option -n Limit input arguments per invocation.
+---@option -I Substitute the specified marker in the command arguments.
+---@option -t Print each invocation to standard error.
+---@option -p Ask for confirmation before each invocation.
+---@option -s Limit command line length in bytes.
+---@option -r Skip invocation if there are no input items.
+---@option -P GNU option to run a limited number of invocations concurrently.
+
+--- Display a snapshot of processes. The default selection depends on the user and terminal.
+---@function ps
+---@syntax ps [options]
+---@provider POSIX.1-2024
+---@return status
+---@option -A Include every process.
+---@option -e Include every process.
+---@option -f Show a full listing with command arguments.
+---@option -p Select a list of process IDs.
+---@option -o Choose output fields, for example `-o pid,comm`.
+---@option -u Select processes by effective user.
+
+--- Run a utility with an adjusted scheduling preference. A positive increment normally reduces priority.
+---@function nice
+---@syntax nice [-n increment] utility [arg...]
+---@provider POSIX.1-2024
+---@return status
+---@option -n Add the signed increment to the current nice value.
+
+--- Change scheduling preference for existing processes. Absolute and relative priority syntax varies by system.
+---@function renice
+---@syntax renice [-g|-p|-u] -n increment id...
+---@provider POSIX.1-2024
+---@return status
+---@option -g Select process groups.
+---@option -p Select individual processes.
+---@option -u Select users.
+
+--- Run a command with hangups ignored. Redirect output explicitly and use `&` separately to run in the background.
+---@function nohup
+---@syntax nohup utility [arg...]
+---@provider POSIX.1-2024
+---@return status
+
+--- Delay execution for the specified interval. Use `sleep 2` to wait two seconds.
+---@function sleep
+---@syntax sleep seconds
+---@provider POSIX.1-2024
+---@return status
+
+--- Write elapsed time and CPU usage to standard error and return the utility's status. A shell keyword may take precedence.
+---@function time
+---@syntax time [-p] utility [arg...]
+---@provider POSIX.1-2024
+---@return status
+---@option -p Use the portable real, user and system time format.
+
+--- Limit a command's runtime. On timeout the usual exit status is 124. Introduced in POSIX.1-2024.
+---@function timeout
+---@syntax timeout [-fp] [-k time] [-s signal] duration utility [arg...]
+---@provider POSIX.1-2024
+---@return status
+---@option -k Send a kill signal after an additional grace interval.
+---@option -s Choose the initial signal instead of TERM.
+---@option -f Limit signaling to the immediate child in the POSIX form.
+---@option -p Preserve the child status in the POSIX form.
+---@option --foreground GNU option to keep the command in the foreground process group.
+---@option --preserve-status GNU option to return the child status on timeout.
+
+--- Schedule shell input for one execution at a later time. The service may restrict who can submit jobs.
+---@function at
+---@syntax at [-m] [-f file] timespec
+---@provider POSIX.1-2024
+---@return status
+---@option -f Read commands from the following file.
+---@option -m Mail a completion notice.
+---@option -l List queued jobs.
+---@option -r Remove a queued job by ID.
+
+--- Read shell commands from standard input and queue them for later execution according to system load policy.
+---@function batch
+---@syntax batch
+---@provider POSIX.1-2024
+---@return status
+
+--- Install a recurring job table. Use `crontab -l` to review the current entries before replacing them.
+---@function crontab
+---@syntax crontab [file]
+---@provider POSIX.1-2024
+---@return status
+---@option -e Open the job table in an editor.
+---@option -l Print the installed job table.
+---@option -r Remove the current job table.
+
+--- Identify processes using named files. Visibility depends on access rights and system support.
+---@function fuser
+---@syntax fuser [-cfu] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -u Include owning usernames.
+
+--- List System V interprocess communication objects on XSI systems. Select one facility to narrow the listing.
+---@function ipcs
+---@syntax ipcs [-qms] [options]
+---@provider POSIX.1-2024
+---@return status
+---@option -q Show message queues.
+---@option -m Show shared memory segments.
+---@option -s Show semaphore sets.
+
+--- Remove selected System V IPC objects on XSI systems. Verify identifiers with `ipcs` before removal.
+---@function ipcrm
+---@syntax ipcrm [options]
+---@provider POSIX.1-2024
+---@return status
+---@option -q Remove a message queue by ID.
+---@option -m Mark a shared memory segment for removal.
+---@option -s Remove a semaphore set by ID.

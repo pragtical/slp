@@ -1,0 +1,191 @@
+--- Evaluate multiple forms; return last value.
+---@function do(...)
+---@return macro
+
+--- Return multiple values from a function. Must be in tail position.
+---@function values(...)
+---@return macro
+
+--- Function syntax. May optionally include a name and docstring or a metadata table. If a name is provided, the function will be bound in the current scope. When called with the wrong number of args, excess args will be discarded and lacking args will be nil, use lambda for functions with nil checks.
+---@function fn(?name, args, ?docstring, ...)
+---@return macro
+
+--- Look up key1 in tbl table. If more args are provided, do a nested lookup.
+---@function .(tbl, key1, ...)
+---@return macro
+
+--- Set name as a global with val. Deprecated.
+---@function global(name, val)
+---@return macro
+
+--- Set a local variable or table field to a new value. Only works on table fields or locals declared with var.
+---@function set(name, val)
+---@return macro
+
+--- Introduce new top-level immutable local.
+---@function local(name, val)
+---@return macro
+
+--- Introduce new mutable local.
+---@function var(name, val)
+---@return macro
+
+--- Introduces a new scope in which a given set of local bindings are used.
+---@function let([name1, val1, ..., nameN, valN], ...)
+---@return macro
+
+--- Set the value of a table field. Usually better to use set.
+---@function tset(tbl, key1, ..., keyN, val)
+---@return macro
+
+--- Conditional form. Takes any number of condition/body pairs and evaluates the first body where the condition evaluates to truthy. Similar to cond in other lisps.
+---@function if(cond1, body1, ..., condN, bodyN)
+---@return macro
+
+--- The classic while loop. Evaluates body until a condition is non-truthy.
+---@function while(condition, ...)
+---@return macro
+
+--- Numeric loop construct. Evaluates body once for each value between start and stop (inclusive).
+---@function for([index, start, stop, ?step], ...)
+---@return macro
+
+--- Call the named method on tbl with the provided args. Method name doesn't have to be known at compile-time; if it is, use (tbl:method-name ...) instead.
+---@function :(tbl, method-name, ...)
+---@return macro
+
+--- Comment which will be emitted in Lua output.
+---@function comment(...)
+---@return macro
+
+--- Function literal shorthand; args are either $... OR $1, $2, etc.
+---@function hashfn(...)
+---@return macro
+
+--- Boolean operator; works the same as Lua but accepts more arguments.
+---@function and(a, b, ...)
+---@return macro
+
+--- Boolean operator; works the same as Lua but accepts more arguments.
+---@function or(a, b, ...)
+---@return macro
+
+--- Bitwise logical left shift of x by n bits. Only works in Lua 5.3+ or LuaJIT with the --use-bit-lib flag.
+---@function lshift(x, n)
+---@return macro
+
+--- Bitwise logical right shift of x by n bits. Only works in Lua 5.3+ or LuaJIT with the --use-bit-lib flag.
+---@function rshift(x, n)
+---@return macro
+
+--- Bitwise AND of any number of arguments. Only works in Lua 5.3+ or LuaJIT with the --use-bit-lib flag.
+---@function band(x1, x2, ...)
+---@return macro
+
+--- Bitwise OR of any number of arguments. Only works in Lua 5.3+ or LuaJIT with the --use-bit-lib flag.
+---@function bor(x1, x2, ...)
+---@return macro
+
+--- Bitwise XOR of any number of arguments. Only works in Lua 5.3+ or LuaJIT with the --use-bit-lib flag.
+---@function bxor(x1, x2, ...)
+---@return macro
+
+--- Bitwise negation; only works in Lua 5.3+ or LuaJIT with the --use-bit-lib flag.
+---@function bnot(x)
+---@return macro
+
+--- String concatenation operator; works the same as Lua but accepts more arguments.
+---@function ..(a, b, ...)
+---@return macro
+
+--- Logical operator; works the same as Lua.
+---@function not(x)
+---@return macro
+
+--- Returns the length of a table or string.
+---@function length(x)
+---@return macro
+
+--- Quasiquote the following form. Only works in macro/compiler scope.
+---@function quote(x)
+---@return macro
+
+--- Load given module and use its contents as macro definitions in current scope. Deprecated.
+---@function require-macros(macro-module-name)
+---@return macro
+
+--- Like require but load the target module during compilation and embed it in the Lua output. The module must be a string literal and resolvable at compile time.
+---@function include(module-name-literal)
+---@return macro
+
+--- Define all functions in the given table as macros local to the current scope.
+---@function macros(macro-table)
+---@return macro
+
+--- Assert that the body being called is in tail position.
+---@function tail!(body)
+---@return macro
+
+--- Evaluate to exactly n values. For example, (pick-values 2 ...) expands to (let [(_0_ _1_) ...] (values _0_ _1_))
+---@function pick-values(n, ...)
+---@return macro
+
+--- Evaluate the body at compile-time. Use the macro system instead if possible.
+---@function eval-compiler(...)
+---@return macro
+
+--- Evaluate the argument even if it's in a quoted form.
+---@function unquote(...)
+---@return macro
+
+--- Add the operands. For example, `(+ 1 2 3)` returns 6.
+---@function +(a, b, ...)
+---@return macro
+
+--- Raise a base to a power. For example, `(^ 2 3)` returns 8.
+---@function ^(a, b, ...)
+---@return macro
+
+--- Negate a single operand or subtract later operands from the first.
+---@function -(a, b, ...)
+---@return macro
+
+--- Multiply the operands. For example, `(* 2 3 4)` returns 24.
+---@function *(a, b, ...)
+---@return macro
+
+--- Return the remainder after floor division. `(% 5 2)` returns 1.
+---@function %(a, b, ...)
+---@return macro
+
+--- Divide the first operand by the rest. `(/ x)` returns the reciprocal.
+---@function /(a, b, ...)
+---@return macro
+
+--- Divide and round down. Requires a Lua target with floor division.
+---@function //(a, b, ...)
+---@return macro
+
+--- Test that the arguments are strictly decreasing.
+---@function >(a, b, ...)
+---@return macro
+
+--- Test that the arguments are strictly increasing.
+---@function <(a, b, ...)
+---@return macro
+
+--- Test that each argument is at least the next one.
+---@function >=(a, b, ...)
+---@return macro
+
+--- Test that each argument is at most the next one.
+---@function <=(a, b, ...)
+---@return macro
+
+--- Test whether all operands are equal. Use `(= x y)` to compare two values.
+---@function =(a, b, ...)
+---@return macro
+
+--- Return true if any two adjacent arguments differ.
+---@function not=(a, b, ...)
+---@return macro

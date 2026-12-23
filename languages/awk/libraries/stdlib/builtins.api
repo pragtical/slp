@@ -1,0 +1,90 @@
+--- Convert letters to lowercase.
+---@function tolower(s)
+---@return string
+
+--- Convert letters to uppercase.
+---@function toupper(s)
+---@return string
+
+--- Discard the fractional part toward zero. For example, `int(-1.9)` yields `-1`.
+---@function int(x)
+---@return number
+
+--- Compute a square root.
+---@function sqrt(x)
+---@return number
+
+--- Raise Euler’s number to a power.
+---@function exp(x)
+---@return number
+
+--- Compute the natural logarithm of a positive number. Divide by `log(10)` for base ten.
+---@function log(x)
+---@return number
+
+--- Draw a pseudorandom number from zero inclusive to one exclusive. Use `int(n * rand())` for an index below `n`.
+---@function rand()
+---@return number
+
+--- Reset the random sequence and return the old seed. Pass a fixed seed for reproducible results.
+---@function srand(seed)
+---@return number
+
+--- Return the angle of the point `(x, y)` in radians, preserving its quadrant.
+---@function atan2(y, x)
+---@return number
+
+--- Close a file or pipe opened by redirection. Use exactly the same path or command string used to open it.
+---@function close(expression)
+---@return number
+
+--- Run the command in the shell and return its status. Keep untrusted input out of command strings.
+---@function system(command)
+---@return number
+
+
+--- Field count of the current record.
+---@variable NF
+
+--- Record number across all input files.
+---@variable NR
+
+--- Record number within this file.
+---@variable FNR
+
+--- Input field separator.
+---@variable FS
+
+--- Output field separator.
+---@variable OFS
+
+--- Input record separator.
+---@variable RS
+
+--- Read the length of the sequence.
+---@function length(string)
+---@return number
+
+--- Extract up to `length` characters from a one-based position. Omit the length to read the remainder.
+---@function substr(string, start, length)
+---@return string
+
+--- Find a literal substring. The first position is 1 and a missing substring returns 0.
+---@function index(string, find)
+---@return number
+
+--- Separate text into parts at matching delimiters.
+---@function split(string, array, separator)
+---@return number
+
+--- Replace the first match in the target and return the substitution count. The default target is `$0`.
+---@function sub(regexp, replacement, target)
+---@return number
+
+--- Replace every match in the target and return the count. In the replacement, `&` stands for the matched text.
+---@function gsub(regexp, replacement, target)
+---@return number
+
+--- Format values without printing them. For example, `sprintf("%.2f", x)` keeps two decimal places.
+---@function sprintf(format, ...)
+---@return string

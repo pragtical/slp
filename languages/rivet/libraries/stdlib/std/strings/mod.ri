@@ -1,0 +1,12 @@
+import std/strings;
+
+/// Access `strings.Builder` from `std/strings`.
+pub alias Builder := core.StringBuilder;
+
+/// Uses levenshtein distance algorithm to calculate the distance between
+/// two strings (lower is closer).
+pub func levenshtein_distance(a: string, b: string) -> int32;
+
+/// Use levenshtein distance algorithm to calculate how similar two strings
+/// are as a percentage (higher is closer).
+pub func levenshtein_distance_percentage(a: string, b: string) -> float32;

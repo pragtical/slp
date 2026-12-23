@@ -1,0 +1,24 @@
+--- Sets the base URL for per-directory rewrites
+--- Module `mod_rewrite`. Requires `AllowOverride FileInfo`.
+---@directive RewriteBase
+---@syntax RewriteBase URL-path
+
+--- Defines a condition under which rewriting will take place
+--- Module `mod_rewrite`. Requires `AllowOverride FileInfo`.
+---@directive RewriteCond
+---@syntax RewriteCond TestString CondPattern [flags]
+
+--- Enables or disables runtime rewriting engine
+--- Module `mod_rewrite`. Requires `AllowOverride FileInfo`.
+---@directive RewriteEngine
+---@syntax RewriteEngine on|off
+
+--- Sets some special options for the rewrite engine
+--- Module `mod_rewrite`. Requires `AllowOverride FileInfo`.
+---@directive RewriteOptions
+---@syntax RewriteOptions Options
+
+--- Defines rules for the rewriting engine
+--- Module `mod_rewrite`. Requires `AllowOverride FileInfo`.
+---@directive RewriteRule
+---@syntax RewriteRule Pattern Substitution [flags]

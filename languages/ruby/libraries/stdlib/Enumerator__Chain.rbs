@@ -1,0 +1,12 @@
+# Enumerator::Chain is a subclass of Enumerator, which represents a chain of enumerables that works as a single enumerator.
+class Enumerator::Chain < Enumerator
+
+  # Generates a new enumerator object that iterates over the elements of given enumerable objects in sequence.
+  def initialize: (*_Each[Elem] enums) -> void
+
+  # Iterates over the elements of the first enumerable by calling the "each" method on it with the given arguments, then proceeds to the following enumerables in sequence until all of the enumerables are exhausted.
+  def each: () { (Elem) -> void } -> Enumerator::Chain
+
+  # Iterates over the elements of the first enumerable by calling the "each" method on it with the given arguments, then proceeds to the following enumerables in sequence until all of the enumerables are exhausted.
+  def each: () -> Enumerator[Elem, self]
+end

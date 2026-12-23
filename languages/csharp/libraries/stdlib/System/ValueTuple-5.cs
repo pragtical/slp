@@ -1,0 +1,51 @@
+using System;
+
+/// <summary>Represents a value tuple with 5 components.</summary>
+public struct ValueTuple<T1,T2,T3,T4,T5> {
+
+  /// <summary>Gets the value of the current `System.ValueTuple` instance's first element.</summary>
+  public T1 Item1;
+
+  /// <summary>Gets the value of the current `System.ValueTuple` instance's second element.</summary>
+  public T2 Item2;
+
+  /// <summary>Gets the value of the current `System.ValueTuple` instance's third element.</summary>
+  public T3 Item3;
+
+  /// <summary>Gets the value of the current `System.ValueTuple` instance's fourth element.</summary>
+  public T4 Item4;
+
+  /// <summary>Gets the value of the current `System.ValueTuple` instance's fifth element.</summary>
+  public T5 Item5;
+
+  /// <summary>Initializes a new `System.ValueTuple` instance.</summary>
+  /// <param name="item1">The value tuple's first element.</param>
+  /// <param name="item2">The value tuple's second element.</param>
+  /// <param name="item3">The value tuple's third element.</param>
+  /// <param name="item4">The value tuple's fourth element.</param>
+  /// <param name="item5">The value tuple's fifth element.</param>
+  public ValueTuple(T1 item1, T2 item2, T3 item3, T4 item4, T5 item5);
+
+  /// <summary>Compares the current `System.ValueTuple` instance to a specified `System.ValueTuple` instance.</summary>
+  /// <param name="other">The tuple to compare with this instance.</param>
+  /// <returns>A signed integer that indicates the relative position of this instance and `other` in the sort order, as shown in the following table. ``` Value`` Description```` A negative integer`` This instance precedes `other`.```` Zero`` This instance and `other` have the same position in the sort order.```` A positive integer`` This instance follows `other`.```</returns>
+  public int CompareTo(ValueTuple<T1,T2,T3,T4,T5> other);
+
+  /// <summary>Returns a value that indicates whether the current `System.ValueTuple` instance is equal to a specified object.</summary>
+  /// <param name="obj">The object to compare with this instance.</param>
+  /// <returns>`true` if the current instance is equal to the specified object; otherwise, `false`.</returns>
+  public bool Equals(object obj);
+
+  /// <summary>Returns a value that indicates whether the current `System.ValueTuple` instance is equal to a specified `System.ValueTuple` instance.</summary>
+  /// <param name="other">The value tuple to compare with this instance.</param>
+  /// <returns>`true` if the current instance is equal to the specified tuple; otherwise, `false`.</returns>
+  public bool Equals(ValueTuple<T1,T2,T3,T4,T5> other);
+
+  /// <summary>Calculates the hash code for the current `System.ValueTuple` instance.</summary>
+  /// <returns>The hash code for the current `System.ValueTuple` instance.</returns>
+  public int GetHashCode();
+
+  /// <summary>Returns a string that represents the value of this `System.ValueTuple` instance.</summary>
+  /// <returns>The string representation of this `System.ValueTuple` instance.</returns>
+  public string ToString();
+}

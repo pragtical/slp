@@ -1,0 +1,90 @@
+# MatchData encapsulates the result of matching a Regexp against string. It is returned by Regexp#match and String#match, and also stored in a global variable returned by Regexp.last_match.
+class MatchData
+
+  # Initialize a copy from another instance of the same type. Called as part of duplication.
+  def initialize_copy: (MatchData instance) -> MatchData
+
+  # Returns the offset (in characters) of the beginning of the specified match.
+  def begin: (capture backref) -> Integer?
+
+  # Returns the offset (in bytes) of the beginning of the specified match.
+  def bytebegin: (capture backref) -> Integer?
+
+  # Returns the offset (in bytes) of the end of the specified match.
+  def byteend: (capture backref) -> Integer?
+
+  # Returns a two-element array containing the beginning and ending byte-based offsets of the *n*th match. *n* can be a string or symbol to reference a named capture.
+  def byteoffset: (capture backref) -> ([ Integer, Integer ] | [ nil, nil ])
+
+  # Returns the array of captures, which are all matches except `m[0]`:
+  def captures: () -> Array[String?]
+
+  # Alias for `captures`. Returns the array of captures, which are all matches except `m[0]`:
+  def deconstruct: () -> ::Array[::String?]
+
+  # Returns a hash of the named captures for the given names.
+  def deconstruct_keys: (Array[Symbol]? array_of_names) -> Hash[Symbol, String?]
+
+  # Returns the offset (in characters) of the end of the specified match.
+  def end: (capture backref) -> Integer?
+
+  # Alias for `==`. Returns `true` if `object` is another MatchData object whose target string, regexp, match, and captures are the same as `self`, `false` otherwise.
+  def eql?: (::MatchData other) -> bool
+
+  # Alias for `==`. Returns `true` if `object` is another MatchData object whose target string, regexp, match, and captures are the same as `self`, `false` otherwise.
+  def eql?: (untyped) -> false
+
+  # Returns the integer hash value for `self`, based on the target string, regexp, match, and captures.
+  def hash: () -> Integer
+
+  # Returns a string representation of `self`:
+  def inspect: () -> String
+
+  # Alias for `size`. Returns size of the match array:
+  def length: () -> ::Integer
+
+  # Returns a hash of the named captures; each key is a capture name; each value is its captured string or `nil`:
+  def named_captures: () -> Hash[String, String?]
+
+  # Returns a hash of the named captures; each key is a capture name; each value is its captured string or `nil`:
+  def named_captures: (symbolize_names: true) -> Hash[Symbol, String?]
+
+  # Returns a hash of the named captures; each key is a capture name; each value is its captured string or `nil`:
+  def named_captures: (symbolize_names: boolish) -> Hash[String | Symbol, String?]
+
+  # Returns an array of the capture names (see [Named Captures](rdoc-ref:Regexp@Named+Captures)):
+  def names: () -> Array[String]
+
+  # Returns the matched substring corresponding to the given argument.
+  def match: (capture backref) -> String?
+
+  # Returns the length (in characters) of the matched substring corresponding to the given argument.
+  def match_length: (capture backref) -> Integer?
+
+  # Returns a 2-element array containing the beginning and ending offsets (in characters) of the specified match.
+  def offset: (capture backref) -> ([ Integer, Integer ] | [ nil, nil ])
+
+  # Returns the substring of the target string from the end of the first match in `self` (that is, `self[0]`) to the end of the string; equivalent to regexp global variable `$'`:
+  def post_match: () -> String
+
+  # Returns the substring of the target string from its beginning up to the first match in `self` (that is, `self[0]`); equivalent to regexp global variable `$``:
+  def pre_match: () -> String
+
+  # Returns the regexp that produced the match:
+  def regexp: () -> Regexp
+
+  # Returns size of the match array:
+  def size: () -> Integer
+
+  # Returns the target string if it was frozen; otherwise, returns a frozen copy of the target string:
+  def string: () -> String
+
+  # Returns the array of matches:
+  def to_a: () -> Array[String?]
+
+  # Returns the matched string:
+  def to_s: () -> String
+
+  # Returns match and captures at the given `indexes`, which may include any mixture of:
+  def values_at: (*capture | range[int?] backrefs) -> Array[String?]
+end

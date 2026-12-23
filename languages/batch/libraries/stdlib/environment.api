@@ -1,0 +1,23 @@
+--- Read the current directory with `%CD%`. It changes after `cd` or `pushd`.
+---@variable CD
+
+--- Current date in the system’s regional format. Avoid relying on fixed character offsets.
+---@variable DATE
+
+--- Current local time. Use `!TIME!` with delayed expansion for a fresh value in each loop iteration.
+---@variable TIME
+
+--- Expands to an integer from 0 through 32767. Use delayed expansion for repeated reads inside a block.
+---@variable RANDOM
+
+--- Exit status of the previous command. Capture it before executing another command that overwrites it.
+---@variable ERRORLEVEL
+
+--- Version number of the enabled command extensions. Use `if cmdextversion 2` to check support.
+---@variable CMDEXTVERSION
+
+--- Original command line used to launch this command interpreter, including switches.
+---@variable CMDCMDLINE
+
+--- Highest NUMA node number reported by Windows. Node numbering starts at zero.
+---@variable HIGHESTNUMANODENUMBER

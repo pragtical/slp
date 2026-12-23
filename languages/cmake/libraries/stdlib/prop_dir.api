@@ -1,0 +1,159 @@
+--- A `semicolon-separated list <CMake Language Lists>` of files or directories that will be removed as a part of the global `clean` target. It is useful for specifying generated files or directories that are used by multiple targets or by CMake itself, or that are generated in ways which cannot be captured as outputs or byproducts of custom commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/ADDITIONAL_CLEAN_FILES.html)
+---@property ADDITIONAL_CLEAN_FILES
+
+--- Use `ADDITIONAL_CLEAN_FILES` instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/ADDITIONAL_MAKE_CLEAN_FILES.html)
+---@property ADDITIONAL_MAKE_CLEAN_FILES
+
+--- This read-only directory property reports absolute path to the binary directory corresponding to the source on which it is read.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/BINARY_DIR.html)
+---@property BINARY_DIR
+
+--- This read-only directory property contains a `semicolon-separated list <CMake Language Lists>` of buildsystem targets added in the directory by calls to the `add_library`, `add_executable`, and `add_custom_target` commands. The list does not include any `Imported Targets` or `Alias Targets`, but does include `Interface Libraries`. Each entry in the list is the logical name of a target, suitable to pass to the `get_property` command `TARGET` option.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/BUILDSYSTEM_TARGETS.html)
+---@property BUILDSYSTEM_TARGETS
+
+--- List of cache variables available in the current directory.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/CACHE_VARIABLES.html)
+---@property CACHE_VARIABLES
+
+--- Set to true to tell `Makefile Generators` not to remove the outputs of custom commands for this directory during the `make clean` operation. This is ignored on other generators because it is not possible to implement.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/CLEAN_NO_CUSTOM.html)
+---@property CLEAN_NO_CUSTOM
+
+--- Tell CMake about additional input files to the configuration process. If any named file is modified the build system will re-run CMake to re-configure the file and generate the build system again.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/CMAKE_CONFIGURE_DEPENDS.html)
+---@property CMAKE_CONFIGURE_DEPENDS
+
+--- List of directory-scoped build time dependencies for tests.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/CMAKE_TEST_BUILD_DEPENDS.html)
+---@property CMAKE_TEST_BUILD_DEPENDS
+
+--- Preprocessor definitions for compiling a directory's sources.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/COMPILE_DEFINITIONS.html)
+---@property COMPILE_DEFINITIONS
+
+--- Ignored. See CMake Policy `CMP0043`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/COMPILE_DEFINITIONS_CONFIG.html)
+---@property COMPILE_DEFINITIONS_<CONFIG>
+
+--- List of options to pass to the compiler.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/COMPILE_OPTIONS.html)
+---@property COMPILE_OPTIONS
+
+--- For CMake 2.4 compatibility only. Use `COMPILE_DEFINITIONS` instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/DEFINITIONS.html)
+---@property DEFINITIONS
+
+--- Set this directory property to a true value on a subdirectory to exclude its targets from the "all" target of its ancestors. If excluded, running e.g. `make` in the parent directory will not build targets in the subdirectory by default. This does not affect the "all" target of the subdirectory itself. Running e.g. `make` inside the subdirectory will still build its targets.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/EXCLUDE_FROM_ALL.html)
+---@property EXCLUDE_FROM_ALL
+
+--- Specify `#include` line transforms for dependencies in a directory.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/IMPLICIT_DEPENDS_INCLUDE_TRANSFORM.html)
+---@property IMPLICIT_DEPENDS_INCLUDE_TRANSFORM
+
+--- This read-only directory property contains a `semicolon-separated list <CMake Language Lists>` of `Imported Targets` added in the directory by calls to the `add_library` and `add_executable` commands. Each entry in the list is the logical name of a target, suitable to pass to the `get_property` command `TARGET` option when called in the same directory.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/IMPORTED_TARGETS.html)
+---@property IMPORTED_TARGETS
+
+--- List of preprocessor include file search directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/INCLUDE_DIRECTORIES.html)
+---@property INCLUDE_DIRECTORIES
+
+--- Include file scanning regular expression.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/INCLUDE_REGULAR_EXPRESSION.html)
+---@property INCLUDE_REGULAR_EXPRESSION
+
+--- This directory property does not exist anymore.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/INTERPROCEDURAL_OPTIMIZATION.html)
+---@property INTERPROCEDURAL_OPTIMIZATION
+
+--- This directory property does not exist anymore.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/INTERPROCEDURAL_OPTIMIZATION_CONFIG.html)
+---@property INTERPROCEDURAL_OPTIMIZATION_<CONFIG>
+
+--- Specify a list of text labels associated with a directory and all of its subdirectories. This is equivalent to setting the `LABELS` target property and the `LABELS` test property on all targets and tests in the current directory and subdirectories. Note: Launchers must enabled to propagate labels to targets.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/LABELS.html)
+---@property LABELS
+
+--- List of linker search directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/LINK_DIRECTORIES.html)
+---@property LINK_DIRECTORIES
+
+--- List of options to use for the link step of shared library, module and executable targets as well as the device link step.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/LINK_OPTIONS.html)
+---@property LINK_OPTIONS
+
+--- The current stack of listfiles being processed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/LISTFILE_STACK.html)
+---@property LISTFILE_STACK
+
+--- This directory property does not exist anymore. See policy `CMP0217`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/MACROS.html)
+---@property MACROS
+
+--- Source directory that added current subdirectory.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/PARENT_DIRECTORY.html)
+---@property PARENT_DIRECTORY
+
+--- This read-only directory property contains a `semicolon-separated list <CMake Language Lists>` of rules added in the directory by calls to the `add_custom_rule` command. Each entry in the list is the logical name of a rule, suitable to pass to the `get_property` command `RULE` option when called in the same directory.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/RULES.html)
+---@property RULES
+
+--- Specify a launcher for compile rules.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/RULE_LAUNCH_COMPILE.html)
+---@property RULE_LAUNCH_COMPILE
+
+--- Specify a launcher for custom rules.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/RULE_LAUNCH_CUSTOM.html)
+---@property RULE_LAUNCH_CUSTOM
+
+--- Specify a launcher for link rules.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/RULE_LAUNCH_LINK.html)
+---@property RULE_LAUNCH_LINK
+
+--- This read-only directory property reports absolute path to the source directory on which it is read.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/SOURCE_DIR.html)
+---@property SOURCE_DIR
+
+--- This read-only directory property contains a `semicolon-separated list <CMake Language Lists>` of subdirectories processed so far by the `add_subdirectory` or `subdirs` commands. Each entry is the absolute path to the source directory (containing the `CMakeLists.txt` file). This is suitable to pass to the `get_property` command `DIRECTORY` option.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/SUBDIRECTORIES.html)
+---@property SUBDIRECTORIES
+
+--- This directory property is used to initialize the `SYSTEM` target property for non-imported targets created in that directory. It is set to true by `add_subdirectory` and `FetchContent_Declare` when the `SYSTEM` option is given as an argument to those commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/SYSTEM.html)
+---@property SYSTEM
+
+--- This read-only property holds a `semicolon-separated list <CMake Language Lists>` of tests defined so far, in the current directory, by the `add_test` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/TESTS.html)
+---@property TESTS
+
+--- Use the `TEST_INCLUDE_FILES` directory property instead, which supports specifying multiple files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/TEST_INCLUDE_FILE.html)
+---@property TEST_INCLUDE_FILE
+
+--- This directory property specifies a list of CMake scripts to be included and processed when `ctest` runs on the directory. Use absolute paths, to avoid ambiguity. Script files are included in the specified order.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/TEST_INCLUDE_FILES.html)
+---@property TEST_INCLUDE_FILES
+
+--- List of variables defined in the current directory.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/VARIABLES.html)
+---@property VARIABLES
+
+--- Specify a postSolution global section in Visual Studio.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/VS_GLOBAL_SECTION_POST_section.html)
+---@property VS_GLOBAL_SECTION_POST_<section>
+
+--- Specify a preSolution global section in Visual Studio.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/VS_GLOBAL_SECTION_PRE_section.html)
+---@property VS_GLOBAL_SECTION_PRE_<section>
+
+--- Specify solution level items included in the generated Visual Studio solution.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/VS_SOLUTION_ITEMS.html)
+---@property VS_SOLUTION_ITEMS
+
+--- Specify the default startup project in a Visual Studio solution.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_dir/VS_STARTUP_PROJECT.html)
+---@property VS_STARTUP_PROJECT

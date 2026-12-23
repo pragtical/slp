@@ -1,0 +1,95 @@
+--- Check whether the current position is at the end of the stream before reading another line.
+--- `IsAtEOF := File.AtEOF` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@property AtEOF
+---@syntax IsAtEOF := File.AtEOF
+---@scope File
+
+--- Flush buffered writes and close the file. Further operations require a new file object.
+--- `File.Close()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@method Close()
+---@syntax File.Close()
+---@scope File
+
+--- Select the character encoding used for text operations. Raw reads and writes bypass it.
+--- `CurrentEncoding := File.Encoding` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@property Encoding
+---@syntax CurrentEncoding := File.Encoding
+---@scope File
+
+--- Get the underlying Windows file handle. Keep the file object alive while using it.
+--- `Handle := File.Handle; Requires [v1.1.35+]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@property Handle
+---@syntax Handle := File.Handle; Requires [v1.1.35+]
+---@scope File
+
+--- Get the file size in bytes. Assigning a smaller length truncates the file.
+--- `CurrentSize := File.Length` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@property Length
+---@syntax CurrentSize := File.Length
+---@scope File
+
+--- Read or set the current byte position relative to the start of the file.
+--- `CurrentPos := File.Pos` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@property Pos
+---@syntax CurrentPos := File.Pos
+---@scope File
+
+--- Alias for Pos. A position of zero points to the start of the file.
+--- `CurrentPos := File.Position` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@property Position
+---@syntax CurrentPos := File.Position
+---@scope File
+
+--- Read up to the requested byte count without decoding text. Check the returned count for short reads.
+--- `BytesRead := File.RawRead(VarOrAddress, Bytes)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@method RawRead(VarOrAddress, Bytes)
+---@syntax BytesRead := File.RawRead(VarOrAddress, Bytes)
+---@scope File
+
+--- Write bytes from the buffer without text conversion. The supplied storage must cover the requested length.
+--- `BytesWritten := File.RawWrite(VarOrAddress, Bytes)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@method RawWrite(VarOrAddress, Bytes)
+---@syntax BytesWritten := File.RawWrite(VarOrAddress, Bytes)
+---@scope File
+
+--- Read up to the given number of characters. Omit the count to read the remaining text.
+--- `String := File.Read([Characters])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@method Read([Characters])
+---@syntax String := File.Read([Characters])
+---@scope File
+
+--- Read through the next line ending. The result includes the line terminator if present.
+--- `TextLine := File.ReadLine()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@method ReadLine()
+---@syntax TextLine := File.ReadLine()
+---@scope File
+
+--- Move by a signed byte distance from the selected origin. Use Tell to check the resulting position.
+--- `IsMoved := File.Seek(Distance [, Origin])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@method Seek(Distance [, Origin])
+---@syntax IsMoved := File.Seek(Distance [, Origin])
+---@scope File
+
+--- Get the current byte offset. Save it before reading if you need to seek back.
+--- `CurrentPos := File.Tell()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@method Tell()
+---@syntax CurrentPos := File.Tell()
+---@scope File
+
+--- Encode text with the current file encoding and return the number of bytes written.
+--- `BytesWritten := File.Write(String)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@method Write(String)
+---@syntax BytesWritten := File.Write(String)
+---@scope File
+
+--- Write text followed by a line ending. Omit the text to write a blank line.
+--- `BytesWritten := File.WriteLine([String])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@method WriteLine([String])
+---@syntax BytesWritten := File.WriteLine([String])
+---@scope File
+
+--- Access the native handle on older versions. Prefer Handle when available.
+--- `Handle := File.__Handle` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/File.htm)
+---@property __Handle
+---@syntax Handle := File.__Handle
+---@scope File

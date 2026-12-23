@@ -1,0 +1,5 @@
+--- Group following key and value pairs under a section.
+---@directive [section]
+
+--- Separate a key from its value.
+---@directive =

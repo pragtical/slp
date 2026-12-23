@@ -1,0 +1,24 @@
+--- The WebDAV specification only allows creating files in already existing directories. This directive allows creating all needed intermediate directories.
+--- Valid contexts: `http, server, location`.
+---@directive create_full_put_path
+---@syntax create_full_put_path on | off;
+
+--- Sets access permissions for newly created files and directories, e.g.:
+--- Valid contexts: `http, server, location`.
+---@directive dav_access
+---@syntax dav_access users:permissions ...;
+
+--- Allows the specified HTTP and WebDAV methods. The parameter off denies all methods processed by this module. The following methods are supported: PUT, DELETE, MKCOL, COPY, and MOVE.
+--- Valid contexts: `http, server, location`.
+---@directive dav_methods
+---@syntax dav_methods off | method ...;
+
+--- Allows the DELETE method to remove files provided that the number of elements in a request path is not less than the specified number. For example, the directive
+--- Valid contexts: `http, server, location`.
+---@directive min_delete_depth
+---@syntax min_delete_depth number;
+
+--- The WebDAV specification only allows creating files in already existing directories. This directive allows creating all needed intermediate directories.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_dav_module
+---@syntax create_full_put_path on | off;

@@ -1,0 +1,9 @@
+# SystemCallError is the base class for all low-level platform-dependent errors.
+class SystemCallError < StandardError
+
+  # If *errno* corresponds to a known system error code, constructs the appropriate Errno class for that error, otherwise constructs a generic SystemCallError object. The error number is subsequently available via the #errno method.
+  def initialize: (string msg, Integer errno) -> void
+
+  # Return this SystemCallError's error number.
+  def errno: () -> Integer
+end

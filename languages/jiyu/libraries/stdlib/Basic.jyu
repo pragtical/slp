@@ -1,0 +1,39 @@
+// Return a view of the input through the last path separator, including
+// that separator. For example, `basename("src/main.jyu")` returns `"src/"`.
+func basename(_s: string) -> string;
+
+// Allocate and copy the bytes of a string. The copy does not include
+// a trailing zero. Release the copied storage when finished.
+func copy_string(input: string) -> string;
+
+// Allocate a copy with a trailing zero terminator for use with C APIs.
+// Release the returned buffer once the C code no longer uses it.
+func to_c_string(input: string) -> c_string;
+
+// Count bytes up to the first zero. Pass a valid, terminated C string.
+func c_style_strlen(input: c_string) -> int64;
+
+// Wrap a C string without copying it. Keep the input alive while using
+// the returned view. Use `copy_string` to obtain an independent copy.
+func to_string(input: c_string) -> string;
+
+// Split on a single byte and keep empty fields. The resulting strings
+// refer to the original input. For example, `split("a,b", 44)` yields two fields.
+func split(input: string, delim: uint8) -> [] string;
+
+// Split at line feeds. A final newline produces a final empty string.
+// Carriage returns in CRLF input remain at the ends of the lines.
+func get_lines(input: string) -> [] string;
+
+// Read a file in binary mode, for example `read_entire_file("notes.txt")`.
+// Use a terminated path. Opening a missing file returns an empty string,
+// the same result as reading a zero-length file.
+func read_entire_file(path: string) -> string;
+
+// Get the executable path on Windows and macOS. The platform bindings use
+// a fixed-size buffer, so very long paths may be incomplete.
+func get_executable_path() -> string;
+
+// Change the process working directory on Windows or macOS. Relative file
+// operations now use that directory. This wrapper returns no status.
+func set_working_directory(path: string);

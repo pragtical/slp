@@ -1,0 +1,14 @@
+--- Container for both a static and shared library.
+---@class both_libs
+---@container both_libs
+---@extends lib
+
+--- Returns the stored shared library
+---@method get_shared_lib()
+---@scope both_libs
+---@return lib
+
+--- Returns the stored static library
+---@method get_static_lib()
+---@scope both_libs
+---@return lib

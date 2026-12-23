@@ -1,0 +1,23 @@
+--- On-delay timer. Call the instance each cycle. The output turns on only after a continuous true input for the preset time.
+---@class TON
+---@container TON
+
+--- Set true to start timing. A false input clears the output and elapsed time.
+---@property IN
+---@scope TON
+---@type BOOL
+
+--- Continuous time required before activation, for example `T#500ms`.
+---@property PT
+---@scope TON
+---@type TIME
+
+--- Set once the input has stayed true for the full preset. A falling edge clears it.
+---@property Q
+---@scope TON
+---@type BOOL
+
+--- Elapsed time since the input rose, limited to the preset time.
+---@property ET
+---@scope TON
+---@type TIME

@@ -1,0 +1,23 @@
+--- Set the dead code elimination mode (default std). Use `--dce [std|full|no]`.
+---@directive --dce
+---@syntax --dce [std|full|no]
+
+--- Set the dead code elimination mode (default std). Use `-dce [std|full|no]`.
+---@directive -dce
+---@syntax -dce [std|full|no]
+
+--- Don't compile trace calls in the program. Use `--no-traces`.
+---@directive --no-traces
+---@syntax --no-traces
+
+--- Compiles but does not generate any file. Use `--no-output`.
+---@directive --no-output
+---@syntax --no-output
+
+--- Disable inlining. Use `--no-inline`.
+---@directive --no-inline
+---@syntax --no-inline
+
+--- Disable code optimizations. Use `--no-opt`.
+---@directive --no-opt
+---@syntax --no-opt

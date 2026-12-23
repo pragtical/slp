@@ -1,0 +1,33 @@
+local Search = require "plugins.slp.importsearch"
+local Imports = require "plugins.slp.imports"
+
+return require("plugins.slp.scanners.language").build {
+  import_search = Search.new {
+    literal = true,
+    files = { "?" },
+    relative = true,
+  },
+  imports = { ["include"] = Imports.literal('^%s*%w+%s+"?([%w_./%-]+)') },
+  interpolation = {
+    {
+      unquoted = true,
+      quotes = { '"' },
+      escape = "\\",
+      { "${", "}", names = true },
+    },
+  },
+  levels = { section = 1 },
+  records = {
+    { "section", "^host%s+()([^%s]+)" },
+    { "section", "^match%s+()([^%c]+)" },
+    { "directive", "^()([%w_]+)" },
+  },
+  fold = true,
+  value_contexts = {
+    { pattern = "([%w_]+)%s*=%s*[%w_]*$" },
+    { pattern = "([%w_]+)%s+[%w_]*$" },
+  },
+  name = "SSH config",
+  style = "config",
+  comment = "#",
+}

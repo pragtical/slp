@@ -1,0 +1,14 @@
+--- Enables authorization based on the result of a subrequest and sets the URI to which the subrequest will be sent.
+--- Valid contexts: `http, server, location`.
+---@directive auth_request
+---@syntax auth_request uri | off;
+
+--- Sets the request variable to the given value after the authorization request completes. The value may contain variables from the authorization request, such as $upstream_http_*.
+--- Valid contexts: `http, server, location`.
+---@directive auth_request_set
+---@syntax auth_request_set $variable value;
+
+--- Enables authorization based on the result of a subrequest and sets the URI to which the subrequest will be sent.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_auth_request_module
+---@syntax auth_request uri | off;

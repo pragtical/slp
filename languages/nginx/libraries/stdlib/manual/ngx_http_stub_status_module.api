@@ -1,0 +1,9 @@
+--- The basic status information will be accessible from the surrounding location.
+--- Valid contexts: `server, location`.
+---@directive ngx_http_stub_status_module
+---@syntax stub_status;
+
+--- The basic status information will be accessible from the surrounding location.
+--- Valid contexts: `server, location`.
+---@directive stub_status
+---@syntax stub_status;

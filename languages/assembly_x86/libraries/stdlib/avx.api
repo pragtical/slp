@@ -1,0 +1,4418 @@
+--- Add Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vaddpd
+---@syntax vaddpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vaddpd xmm0, xmm1, xmm2
+
+--- Add corresponding single-precision floating-point elements from two packed sources.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst{er} · AVX512`
+---@instruction vaddps
+---@syntax vaddps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vaddps xmm0, xmm1, xmm2
+
+--- Add Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vaddsd
+---@syntax vaddsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vaddsd xmm0, xmm1, xmm2
+
+--- Add Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vaddss
+---@syntax vaddss xmm, xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vaddss xmm0, xmm1, xmm2
+
+--- Packed Double-FP Add/Subtract.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vaddsubpd
+---@syntax vaddsubpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vaddsubpd xmm0, xmm1, xmm2
+
+--- Packed Single-FP Add/Subtract.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vaddsubps
+---@syntax vaddsubps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vaddsubps xmm0, xmm1, xmm2
+
+--- Perform One Round of an AES Decryption Flow.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX512 + AVX512VL + VAES`
+--- - `ymm, ymm, ymm/m256 · AVX512 + AVX512VL + VAES`
+--- - `ymm, ymm, ymm/m256 · VAES`
+--- - `zmm, zmm, zmm/m512 · AVX512 + VAES`
+---@instruction vaesdec
+---@syntax vaesdec xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vaesdec xmm0, xmm1, xmm2
+
+--- Perform Last Round of an AES Decryption Flow.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX512 + AVX512VL + VAES`
+--- - `ymm, ymm, ymm/m256 · AVX512 + AVX512VL + VAES`
+--- - `ymm, ymm, ymm/m256 · VAES`
+--- - `zmm, zmm, zmm/m512 · AVX512 + VAES`
+---@instruction vaesdeclast
+---@syntax vaesdeclast xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vaesdeclast xmm0, xmm1, xmm2
+
+--- Perform One Round of an AES Encryption Flow.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX512 + AVX512VL + VAES`
+--- - `ymm, ymm, ymm/m256 · AVX512 + AVX512VL + VAES`
+--- - `ymm, ymm, ymm/m256 · VAES`
+--- - `zmm, zmm, zmm/m512 · AVX512 + VAES`
+---@instruction vaesenc
+---@syntax vaesenc xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vaesenc xmm0, xmm1, xmm2
+
+--- Perform Last Round of an AES Encryption Flow.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX512 + AVX512VL + VAES`
+--- - `ymm, ymm, ymm/m256 · AVX512 + AVX512VL + VAES`
+--- - `ymm, ymm, ymm/m256 · VAES`
+--- - `zmm, zmm, zmm/m512 · AVX512 + VAES`
+---@instruction vaesenclast
+---@syntax vaesenclast xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vaesenclast xmm0, xmm1, xmm2
+
+--- Perform the AES InvMixColumn Transformation.
+---@instruction vaesimc
+---@syntax vaesimc xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vaesimc xmm0, xmm1
+
+--- AES Round Key Generation Assist.
+---@instruction vaeskeygenassist
+---@syntax vaeskeygenassist xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vaeskeygenassist xmm0, xmm1, 1
+
+--- Bitwise Logical AND NOT of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512DQ + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512DQ + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512DQ`
+---@instruction vandnpd
+---@syntax vandnpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vandnpd xmm0, xmm1, xmm2
+
+--- Bitwise Logical AND NOT of Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512DQ + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512DQ + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512DQ`
+---@instruction vandnps
+---@syntax vandnps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vandnps xmm0, xmm1, xmm2
+
+--- Bitwise Logical AND of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512DQ + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512DQ + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512DQ`
+---@instruction vandpd
+---@syntax vandpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vandpd xmm0, xmm1, xmm2
+
+--- Bitwise Logical AND of Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512DQ + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512DQ + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512DQ`
+---@instruction vandps
+---@syntax vandps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vandps xmm0, xmm1, xmm2
+
+--- Load BF16 Element and Convert to FP32 Element With Broadcas.
+---
+--- Other operand forms
+---
+--- - `ymm, m16 · AVXNECONVERT`
+---@instruction vbcstnebf162ps
+---@syntax vbcstnebf162ps xmm, m16
+---@provider NASM · AVXNECONVERT
+---@example vbcstnebf162ps xmm0, word [rax]
+
+--- Broadcast a bfloat16 memory value converted to single precision.
+---
+--- Other operand forms
+---
+--- - `ymm, m16 · AVXNECONVERT`
+---@instruction vbcstnebf16ps
+---@syntax vbcstnebf16ps xmm, m16
+---@provider NASM · AVXNECONVERT
+---@example vbcstnebf16ps xmm0, word [rax]
+
+--- Load FP16 Element and Convert to FP32 Element with Broadcast.
+---
+--- Other operand forms
+---
+--- - `ymm, m16 · AVXNECONVERT`
+---@instruction vbcstnesh2ps
+---@syntax vbcstnesh2ps xmm, m16
+---@provider NASM · AVXNECONVERT
+---@example vbcstnesh2ps xmm0, word [rax]
+
+--- Blend Packed Double Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256, imm8 · AVX + SANDYBRIDGE`
+---@instruction vblendpd
+---@syntax vblendpd xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vblendpd xmm0, xmm1, xmm2, 1
+
+---  Blend Packed Single Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256, imm8 · AVX + SANDYBRIDGE`
+---@instruction vblendps
+---@syntax vblendps xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vblendps xmm0, xmm1, xmm2, 1
+
+---  Variable Blend Packed Double Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256, ymm · AVX + SANDYBRIDGE`
+---@instruction vblendvpd
+---@syntax vblendvpd xmm, xmm, xmm/m128, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vblendvpd xmm0, xmm1, xmm2, xmm3
+
+---  Variable Blend Packed Single Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256, ymm · AVX + SANDYBRIDGE`
+---@instruction vblendvps
+---@syntax vblendvps xmm, xmm, xmm/m128, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vblendvps xmm0, xmm1, xmm2, xmm3
+
+--- Broadcast 128 Bit of Floating-Point Data.
+---@instruction vbroadcastf128
+---@syntax vbroadcastf128 ymm, m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vbroadcastf128 ymm0, oword [rax]
+
+--- Broadcast 128 Bits of Integer Data.
+---@instruction vbroadcasti128
+---@syntax vbroadcasti128 ymm, m128
+---@provider NASM · AVX2
+---@example vbroadcasti128 ymm0, oword [rax]
+
+--- Broadcast Double-Precision Floating-Point Element.
+---
+--- Other operand forms
+---
+--- - `ymm, xmm · AVX2`
+--- - `ymm{k}{z}, m64 · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, xmm · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, m64 · AVX512`
+--- - `zmm{k}{z}, xmm · AVX512`
+---@instruction vbroadcastsd
+---@syntax vbroadcastsd ymm, m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vbroadcastsd ymm0, qword [rax]
+
+--- Broadcast Single-Precision Floating-Point Element.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm · AVX2`
+--- - `xmm{k}{z}, m32 · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, xmm · AVX512 + AVX512VL`
+--- - `ymm, m32 · AVX + SANDYBRIDGE`
+--- - `ymm, xmm · AVX2`
+--- - `ymm{k}{z}, m32 · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, xmm · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, m32 · AVX512`
+--- - `zmm{k}{z}, xmm · AVX512`
+---@instruction vbroadcastss
+---@syntax vbroadcastss xmm, m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vbroadcastss xmm0, dword [rax]
+
+--- Compare Scalar Ordered Double-Precision Floating-Point Values and Set EFLAGS.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m64{sae} · AVX512`
+---@instruction vcomisd
+---@syntax vcomisd xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcomisd xmm0, xmm1
+
+--- Compare Scalar Ordered Single-Precision Floating-Point Values and Set EFLAGS.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m32{sae} · AVX512`
+---@instruction vcomiss
+---@syntax vcomiss xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcomiss xmm0, xmm1
+
+--- Convert Packed Dword Integers to Packed Double-Precision FP Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m64/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, xmm/m128 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, ymm/m256/m32bcst{er} · AVX512`
+---@instruction vcvtdq2pd
+---@syntax vcvtdq2pd xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvtdq2pd xmm0, xmm1
+
+--- Convert Packed Dword Integers to Packed Single-Precision FP Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm/m512/m32bcst{er} · AVX512`
+---@instruction vcvtdq2ps
+---@syntax vcvtdq2ps xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvtdq2ps xmm0, xmm1
+
+--- Convert Even Elements of Packed BF16 Values to FP32 Values.
+---
+--- Other operand forms
+---
+--- - `ymm, m256 · AVXNECONVERT`
+---@instruction vcvtneebf162ps
+---@syntax vcvtneebf162ps xmm, m128
+---@provider NASM · AVXNECONVERT
+---@example vcvtneebf162ps xmm0, oword [rax]
+
+--- Convert Even Elements of Packed FP16 Values to FP32 Values.
+---
+--- Other operand forms
+---
+--- - `ymm, m256 · AVXNECONVERT`
+---@instruction vcvtneeph2ps
+---@syntax vcvtneeph2ps xmm, m128
+---@provider NASM · AVXNECONVERT
+---@example vcvtneeph2ps xmm0, oword [rax]
+
+--- Convert Odd Elements of Packed BF16 Values to FP32 Values.
+---
+--- Other operand forms
+---
+--- - `ymm, m256 · AVXNECONVERT`
+---@instruction vcvtneobf162ps
+---@syntax vcvtneobf162ps xmm, m128
+---@provider NASM · AVXNECONVERT
+---@example vcvtneobf162ps xmm0, oword [rax]
+
+--- Convert Odd Elements of Packed FP16 Values to FP32 Values.
+---
+--- Other operand forms
+---
+--- - `ymm, m256 · AVXNECONVERT`
+---@instruction vcvtneoph2ps
+---@syntax vcvtneoph2ps xmm, m128
+---@provider NASM · AVXNECONVERT
+---@example vcvtneoph2ps xmm0, oword [rax]
+
+--- Convert Packed Double-Precision FP Values to Packed Dword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, m128 · AVX + SANDYBRIDGE`
+--- - `xmm, m256 · AVX + SANDYBRIDGE`
+--- - `xmm, ymm · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vcvtpd2dq
+---@syntax vcvtpd2dq xmm, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvtpd2dq xmm0, xmm1
+
+--- Convert Packed Double-Precision FP Values to Packed Single-Precision FP Values.
+---
+--- Other operand forms
+---
+--- - `xmm, m128 · AVX + SANDYBRIDGE`
+--- - `xmm, m256 · AVX + SANDYBRIDGE`
+--- - `xmm, ymm · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vcvtpd2ps
+---@syntax vcvtpd2ps xmm, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvtpd2ps xmm0, xmm1
+
+--- Convert Packed Single-Precision FP Values to Packed Dword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm/m512/m32bcst{er} · AVX512`
+---@instruction vcvtps2dq
+---@syntax vcvtps2dq xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvtps2dq xmm0, xmm1
+
+--- Convert Packed Single-Precision FP Values to Packed Double-Precision FP Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m64/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, xmm/m128 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, ymm/m256/m32bcst{sae} · AVX512`
+---@instruction vcvtps2pd
+---@syntax vcvtps2pd xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvtps2pd xmm0, xmm1
+
+--- Convert Scalar Double-Precision FP Value to Integer.
+---
+--- Other operand forms
+---
+--- - `r32, xmm/m64{er} · AVX512`
+--- - `r64, xmm/m64 · AVX + LONG + SANDYBRIDGE + X86_64`
+--- - `r64, xmm/m64{er} · AVX512`
+---@instruction vcvtsd2si
+---@syntax vcvtsd2si r32, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvtsd2si eax, xmm1
+
+--- Convert Scalar Double-Precision FP Value to Scalar Single-Precision FP Value.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vcvtsd2ss
+---@syntax vcvtsd2ss xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvtsd2ss xmm0, xmm1, xmm2
+
+--- Convert Dword Integer to Scalar Double-Precision FP Value.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, m32 · AVX + SANDYBRIDGE`
+--- - `xmm, xmm, r/m32 · AVX512`
+--- - `xmm, xmm, r/m64 · AVX + LONG + SANDYBRIDGE + X86_64`
+--- - `xmm, xmm, r/m64{er} · AVX512`
+---@instruction vcvtsi2sd
+---@syntax vcvtsi2sd xmm, xmm, r/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvtsi2sd xmm0, xmm1, edx
+
+--- Convert Dword Integer to Scalar Single-Precision FP Value.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, m32 · AVX + SANDYBRIDGE`
+--- - `xmm, xmm, r/m32{er} · AVX512`
+--- - `xmm, xmm, r/m64 · AVX + LONG + SANDYBRIDGE + X86_64`
+--- - `xmm, xmm, r/m64{er} · AVX512`
+---@instruction vcvtsi2ss
+---@syntax vcvtsi2ss xmm, xmm, r/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvtsi2ss xmm0, xmm1, edx
+
+--- Convert Scalar Single-Precision FP Value to Scalar Double-Precision FP Value.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vcvtss2sd
+---@syntax vcvtss2sd xmm, xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvtss2sd xmm0, xmm1, xmm2
+
+--- Convert Scalar Single-Precision FP Value to Dword Integer.
+---
+--- Other operand forms
+---
+--- - `r32, xmm/m32{er} · AVX512`
+--- - `r64, xmm/m32 · AVX + LONG + SANDYBRIDGE + X86_64`
+--- - `r64, xmm/m32{er} · AVX512`
+---@instruction vcvtss2si
+---@syntax vcvtss2si r32, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvtss2si eax, xmm1
+
+--- Convert with Truncation Packed Double-Precision FP Values to Packed Dword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, m128 · AVX + SANDYBRIDGE`
+--- - `xmm, m256 · AVX + SANDYBRIDGE`
+--- - `xmm, ymm · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, zmm/m512/m64bcst{sae} · AVX512`
+---@instruction vcvttpd2dq
+---@syntax vcvttpd2dq xmm, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvttpd2dq xmm0, xmm1
+
+--- Convert with Truncation Packed Single-Precision FP Values to Packed Dword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm/m512/m32bcst{sae} · AVX512`
+---@instruction vcvttps2dq
+---@syntax vcvttps2dq xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvttps2dq xmm0, xmm1
+
+--- Convert with Truncation Scalar Double-Precision FP Value to Signed Integer.
+---
+--- Other operand forms
+---
+--- - `r32, xmm/m64{sae} · AVX512`
+--- - `r64, xmm/m64 · AVX + LONG + SANDYBRIDGE + X86_64`
+--- - `r64, xmm/m64{sae} · AVX512`
+---@instruction vcvttsd2si
+---@syntax vcvttsd2si r32, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvttsd2si eax, xmm1
+
+--- Convert with Truncation Scalar Single-Precision FP Value to Dword Integer.
+---
+--- Other operand forms
+---
+--- - `r32, xmm/m32{sae} · AVX512`
+--- - `r64, xmm/m32 · AVX + LONG + SANDYBRIDGE + X86_64`
+--- - `r64, xmm/m32{sae} · AVX512`
+---@instruction vcvttss2si
+---@syntax vcvttss2si r32, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vcvttss2si eax, xmm1
+
+--- Divide Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vdivpd
+---@syntax vdivpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vdivpd xmm0, xmm1, xmm2
+
+--- Divide Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst{er} · AVX512`
+---@instruction vdivps
+---@syntax vdivps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vdivps xmm0, xmm1, xmm2
+
+--- Divide Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vdivsd
+---@syntax vdivsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vdivsd xmm0, xmm1, xmm2
+
+--- Divide Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vdivss
+---@syntax vdivss xmm, xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vdivss xmm0, xmm1, xmm2
+
+--- Dot Product of Packed Double Precision Floating-Point Values.
+---@instruction vdppd
+---@syntax vdppd xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vdppd xmm0, xmm1, xmm2, 1
+
+--- Dot Product of Packed Single Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256, imm8 · AVX + SANDYBRIDGE`
+---@instruction vdpps
+---@syntax vdpps xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vdpps xmm0, xmm1, xmm2, 1
+
+--- Extract Packed Floating-Point Values.
+---@instruction vextractf128
+---@syntax vextractf128 xmm/m128, ymm, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vextractf128 xmm0, ymm1, 1
+
+--- Extract Packed Integer Values.
+---@instruction vextracti128
+---@syntax vextracti128 xmm/m128, ymm, imm8
+---@provider NASM · AVX2
+---@example vextracti128 xmm0, ymm1, 1
+
+--- Extract Packed Single Precision Floating-Point Value.
+---
+--- Other operand forms
+---
+--- - `m32, xmm, imm8 · AVX512`
+--- - `r32, xmm, imm8 · AVX512`
+--- - `r64, xmm, imm8 · AVX512`
+---@instruction vextractps
+---@syntax vextractps r/m32, xmm, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vextractps eax, xmm1, 1
+
+--- Fused Multiply-Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmadd123pd
+---@syntax vfmadd123pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmadd123pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmadd123ps
+---@syntax vfmadd123ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmadd123ps xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Scalar Double-Precision Floating-Point Values.
+---@instruction vfmadd123sd
+---@syntax vfmadd123sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfmadd123sd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Scalar Single-Precision Floating-Point Values.
+---@instruction vfmadd123ss
+---@syntax vfmadd123ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfmadd123ss xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfmadd132pd
+---@syntax vfmadd132pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmadd132pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vfmadd132sd
+---@syntax vfmadd132sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfmadd132sd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vfmadd132ss
+---@syntax vfmadd132ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfmadd132ss xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfmadd213pd
+---@syntax vfmadd213pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmadd213pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vfmadd213sd
+---@syntax vfmadd213sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfmadd213sd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vfmadd213ss
+---@syntax vfmadd213ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfmadd213ss xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfmadd231pd
+---@syntax vfmadd231pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmadd231pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vfmadd231sd
+---@syntax vfmadd231sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfmadd231sd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vfmadd231ss
+---@syntax vfmadd231ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfmadd231ss xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmadd312pd
+---@syntax vfmadd312pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmadd312pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmadd312ps
+---@syntax vfmadd312ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmadd312ps xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Scalar Double-Precision Floating-Point Values.
+---@instruction vfmadd312sd
+---@syntax vfmadd312sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfmadd312sd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Scalar Single-Precision Floating-Point Values.
+---@instruction vfmadd312ss
+---@syntax vfmadd312ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfmadd312ss xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmadd321pd
+---@syntax vfmadd321pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmadd321pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmadd321ps
+---@syntax vfmadd321ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmadd321ps xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Scalar Double-Precision Floating-Point Values.
+---@instruction vfmadd321sd
+---@syntax vfmadd321sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfmadd321sd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Add of Scalar Single-Precision Floating-Point Values.
+---@instruction vfmadd321ss
+---@syntax vfmadd321ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfmadd321ss xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Add/Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmaddsub123pd
+---@syntax vfmaddsub123pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmaddsub123pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Add/Subtract of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmaddsub123ps
+---@syntax vfmaddsub123ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmaddsub123ps xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Add/Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfmaddsub132pd
+---@syntax vfmaddsub132pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmaddsub132pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Add/Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfmaddsub213pd
+---@syntax vfmaddsub213pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmaddsub213pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Add/Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfmaddsub231pd
+---@syntax vfmaddsub231pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmaddsub231pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Add/Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmaddsub312pd
+---@syntax vfmaddsub312pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmaddsub312pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Add/Subtract of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmaddsub312ps
+---@syntax vfmaddsub312ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmaddsub312ps xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Add/Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmaddsub321pd
+---@syntax vfmaddsub321pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmaddsub321pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Add/Subtract of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmaddsub321ps
+---@syntax vfmaddsub321ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmaddsub321ps xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmsub123pd
+---@syntax vfmsub123pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsub123pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmsub123ps
+---@syntax vfmsub123ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsub123ps xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Scalar Double-Precision Floating-Point Values.
+---@instruction vfmsub123sd
+---@syntax vfmsub123sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfmsub123sd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Scalar Single-Precision Floating-Point Values.
+---@instruction vfmsub123ss
+---@syntax vfmsub123ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfmsub123ss xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfmsub132pd
+---@syntax vfmsub132pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsub132pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vfmsub132sd
+---@syntax vfmsub132sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfmsub132sd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vfmsub132ss
+---@syntax vfmsub132ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfmsub132ss xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfmsub213pd
+---@syntax vfmsub213pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsub213pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vfmsub213sd
+---@syntax vfmsub213sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfmsub213sd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vfmsub213ss
+---@syntax vfmsub213ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfmsub213ss xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfmsub231pd
+---@syntax vfmsub231pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsub231pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vfmsub231sd
+---@syntax vfmsub231sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfmsub231sd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vfmsub231ss
+---@syntax vfmsub231ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfmsub231ss xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmsub312pd
+---@syntax vfmsub312pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsub312pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmsub312ps
+---@syntax vfmsub312ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsub312ps xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Scalar Double-Precision Floating-Point Values.
+---@instruction vfmsub312sd
+---@syntax vfmsub312sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfmsub312sd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Scalar Single-Precision Floating-Point Values.
+---@instruction vfmsub312ss
+---@syntax vfmsub312ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfmsub312ss xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmsub321pd
+---@syntax vfmsub321pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsub321pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmsub321ps
+---@syntax vfmsub321ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsub321ps xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Scalar Double-Precision Floating-Point Values.
+---@instruction vfmsub321sd
+---@syntax vfmsub321sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfmsub321sd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Subtract of Scalar Single-Precision Floating-Point Values.
+---@instruction vfmsub321ss
+---@syntax vfmsub321ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfmsub321ss xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Subtract/Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmsubadd123pd
+---@syntax vfmsubadd123pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsubadd123pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Subtract/Add of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmsubadd123ps
+---@syntax vfmsubadd123ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsubadd123ps xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Subtract/Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfmsubadd132pd
+---@syntax vfmsubadd132pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsubadd132pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Subtract/Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfmsubadd213pd
+---@syntax vfmsubadd213pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsubadd213pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Subtract/Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfmsubadd231pd
+---@syntax vfmsubadd231pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsubadd231pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Subtract/Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmsubadd312pd
+---@syntax vfmsubadd312pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsubadd312pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Subtract/Add of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmsubadd312ps
+---@syntax vfmsubadd312ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsubadd312ps xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Subtract/Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmsubadd321pd
+---@syntax vfmsubadd321pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsubadd321pd xmm0, xmm1, xmm2
+
+--- Fused Multiply-Alternating Subtract/Add of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfmsubadd321ps
+---@syntax vfmsubadd321ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfmsubadd321ps xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfnmadd123pd
+---@syntax vfnmadd123pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmadd123pd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfnmadd123ps
+---@syntax vfnmadd123ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmadd123ps xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Scalar Double-Precision Floating-Point Values.
+---@instruction vfnmadd123sd
+---@syntax vfnmadd123sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfnmadd123sd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Scalar Single-Precision Floating-Point Values.
+---@instruction vfnmadd123ss
+---@syntax vfnmadd123ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfnmadd123ss xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfnmadd132pd
+---@syntax vfnmadd132pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmadd132pd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vfnmadd132sd
+---@syntax vfnmadd132sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfnmadd132sd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vfnmadd132ss
+---@syntax vfnmadd132ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfnmadd132ss xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfnmadd213pd
+---@syntax vfnmadd213pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmadd213pd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vfnmadd213sd
+---@syntax vfnmadd213sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfnmadd213sd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vfnmadd213ss
+---@syntax vfnmadd213ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfnmadd213ss xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfnmadd231pd
+---@syntax vfnmadd231pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmadd231pd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vfnmadd231sd
+---@syntax vfnmadd231sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfnmadd231sd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vfnmadd231ss
+---@syntax vfnmadd231ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfnmadd231ss xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfnmadd312pd
+---@syntax vfnmadd312pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmadd312pd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfnmadd312ps
+---@syntax vfnmadd312ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmadd312ps xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Scalar Double-Precision Floating-Point Values.
+---@instruction vfnmadd312sd
+---@syntax vfnmadd312sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfnmadd312sd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Scalar Single-Precision Floating-Point Values.
+---@instruction vfnmadd312ss
+---@syntax vfnmadd312ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfnmadd312ss xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfnmadd321pd
+---@syntax vfnmadd321pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmadd321pd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfnmadd321ps
+---@syntax vfnmadd321ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmadd321ps xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Scalar Double-Precision Floating-Point Values.
+---@instruction vfnmadd321sd
+---@syntax vfnmadd321sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfnmadd321sd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Add of Scalar Single-Precision Floating-Point Values.
+---@instruction vfnmadd321ss
+---@syntax vfnmadd321ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfnmadd321ss xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfnmsub123pd
+---@syntax vfnmsub123pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmsub123pd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfnmsub123ps
+---@syntax vfnmsub123ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmsub123ps xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Scalar Double-Precision Floating-Point Values.
+---@instruction vfnmsub123sd
+---@syntax vfnmsub123sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfnmsub123sd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Scalar Single-Precision Floating-Point Values.
+---@instruction vfnmsub123ss
+---@syntax vfnmsub123ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfnmsub123ss xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfnmsub132pd
+---@syntax vfnmsub132pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmsub132pd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vfnmsub132sd
+---@syntax vfnmsub132sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfnmsub132sd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vfnmsub132ss
+---@syntax vfnmsub132ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfnmsub132ss xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfnmsub213pd
+---@syntax vfnmsub213pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmsub213pd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vfnmsub213sd
+---@syntax vfnmsub213sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfnmsub213sd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vfnmsub213ss
+---@syntax vfnmsub213ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfnmsub213ss xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · FMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vfnmsub231pd
+---@syntax vfnmsub231pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmsub231pd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vfnmsub231sd
+---@syntax vfnmsub231sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfnmsub231sd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vfnmsub231ss
+---@syntax vfnmsub231ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfnmsub231ss xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfnmsub312pd
+---@syntax vfnmsub312pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmsub312pd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfnmsub312ps
+---@syntax vfnmsub312ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmsub312ps xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Scalar Double-Precision Floating-Point Values.
+---@instruction vfnmsub312sd
+---@syntax vfnmsub312sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfnmsub312sd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Scalar Single-Precision Floating-Point Values.
+---@instruction vfnmsub312ss
+---@syntax vfnmsub312ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfnmsub312ss xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfnmsub321pd
+---@syntax vfnmsub321pd xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmsub321pd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of packed singles.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · FMA`
+---@instruction vfnmsub321ps
+---@syntax vfnmsub321ps xmm, xmm, xmm/m128
+---@provider NASM · FMA
+---@example vfnmsub321ps xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Scalar Double-Precision Floating-Point Values.
+---@instruction vfnmsub321sd
+---@syntax vfnmsub321sd xmm, xmm, xmm/m64
+---@provider NASM · FMA
+---@example vfnmsub321sd xmm0, xmm1, xmm2
+
+--- Fused Negative Multiply-Subtract of Scalar Single-Precision Floating-Point Values.
+---@instruction vfnmsub321ss
+---@syntax vfnmsub321ss xmm, xmm, xmm/m32
+---@provider NASM · FMA
+---@example vfnmsub321ss xmm0, xmm1, xmm2
+
+--- Gather Packed Double-Precision Floating-Point Values Using Signed Doubleword Indices.
+---
+--- Other operand forms
+---
+--- - `xmm{k}, xmem64 · AVX512 + AVX512VL`
+--- - `ymm, xmem64, ymm · AVX2`
+--- - `ymm{k}, xmem64 · AVX512 + AVX512VL`
+--- - `zmm{k}, ymem64 · AVX512`
+---@instruction vgatherdpd
+---@syntax vgatherdpd xmm, xmem64, xmm
+---@provider NASM · AVX2
+---@example vgatherdpd xmm0, [rax+xmm3*4], xmm2
+
+--- Gather Packed Single-Precision Floating-Point Values Using Signed Doubleword Indices.
+---
+--- Other operand forms
+---
+--- - `xmm{k}, xmem32 · AVX512 + AVX512VL`
+--- - `ymm, ymem32, ymm · AVX2`
+--- - `ymm{k}, ymem32 · AVX512 + AVX512VL`
+--- - `zmm{k}, zmem32 · AVX512`
+---@instruction vgatherdps
+---@syntax vgatherdps xmm, xmem32, xmm
+---@provider NASM · AVX2
+---@example vgatherdps xmm0, [rax+xmm3*4], xmm2
+
+--- Gather Packed Double-Precision Floating-Point Values Using Signed Quadword Indices.
+---
+--- Other operand forms
+---
+--- - `xmm{k}, xmem64 · AVX512 + AVX512VL`
+--- - `ymm, ymem64, ymm · AVX2`
+--- - `ymm{k}, ymem64 · AVX512 + AVX512VL`
+--- - `zmm{k}, zmem64 · AVX512`
+---@instruction vgatherqpd
+---@syntax vgatherqpd xmm, xmem64, xmm
+---@provider NASM · AVX2
+---@example vgatherqpd xmm0, [rax+xmm3*4], xmm2
+
+--- Gather Packed Single-Precision Floating-Point Values Using Signed Quadword Indices.
+---
+--- Other operand forms
+---
+--- - `xmm, ymem32, xmm · AVX2`
+--- - `xmm{k}, xmem32 · AVX512 + AVX512VL`
+--- - `xmm{k}, ymem32 · AVX512 + AVX512VL`
+--- - `ymm{k}, zmem32 · AVX512`
+---@instruction vgatherqps
+---@syntax vgatherqps xmm, xmem32, xmm
+---@provider NASM · AVX2
+---@example vgatherqps xmm0, [rax+xmm3*4], xmm2
+
+--- Galois Field (2^8) Affine Inverse Transformation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst, imm8 · AVX512VL + GFNI`
+--- - `ymm, ymm, ymm/m256, imm8 · AVX + GFNI`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst, imm8 · AVX512VL + GFNI`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst, imm8 · AVX512 + GFNI`
+---@instruction vgf2p8affineinvqb
+---@syntax vgf2p8affineinvqb xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX + GFNI
+---@example vgf2p8affineinvqb xmm0, xmm1, xmm2, 1
+
+--- Galois Field (2^8) Affine Transformation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst, imm8 · AVX512VL + GFNI`
+--- - `ymm, ymm, ymm/m256, imm8 · AVX + GFNI`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst, imm8 · AVX512VL + GFNI`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst, imm8 · AVX512 + GFNI`
+---@instruction vgf2p8affineqb
+---@syntax vgf2p8affineqb xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX + GFNI
+---@example vgf2p8affineqb xmm0, xmm1, xmm2, 1
+
+--- Galois Field Multiply Bytes.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512VL + GFNI`
+--- - `ymm, ymm, ymm/m256 · AVX + GFNI`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512VL + GFNI`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512 + GFNI`
+---@instruction vgf2p8mulb
+---@syntax vgf2p8mulb xmm, xmm, xmm/m128
+---@provider NASM · AVX + GFNI
+---@example vgf2p8mulb xmm0, xmm1, xmm2
+
+--- Packed Double-FP Horizontal Add.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vhaddpd
+---@syntax vhaddpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vhaddpd xmm0, xmm1, xmm2
+
+--- Packed Single-FP Horizontal Add.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vhaddps
+---@syntax vhaddps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vhaddps xmm0, xmm1, xmm2
+
+--- Packed Double-FP Horizontal Subtract.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vhsubpd
+---@syntax vhsubpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vhsubpd xmm0, xmm1, xmm2
+
+--- Packed Single-FP Horizontal Subtract.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vhsubps
+---@syntax vhsubps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vhsubps xmm0, xmm1, xmm2
+
+--- Insert Packed Floating-Point Values.
+---@instruction vinsertf128
+---@syntax vinsertf128 ymm, ymm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vinsertf128 ymm0, ymm1, xmm2, 1
+
+--- Insert Packed Integer Values.
+---@instruction vinserti128
+---@syntax vinserti128 ymm, ymm, xmm/m128, imm8
+---@provider NASM · AVX2
+---@example vinserti128 ymm0, ymm1, xmm2, 1
+
+--- Insert Packed Single Precision Floating-Point Value.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m32, imm8 · AVX512`
+---@instruction vinsertps
+---@syntax vinsertps xmm, xmm, xmm/m32, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vinsertps xmm0, xmm1, xmm2, 1
+
+--- Load Unaligned Integer 128 Bits.
+---
+--- Other operand forms
+---
+--- - `ymm, m256 · AVX + SANDYBRIDGE`
+---@instruction vlddqu
+---@syntax vlddqu xmm, m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vlddqu xmm0, oword [rax]
+
+--- Load the SIMD floating-point control and status register from a doubleword in memory.
+---@instruction vldmxcsr
+---@syntax vldmxcsr m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vldmxcsr dword [rax]
+
+--- Load an unaligned vector from memory.
+---@instruction vldqqu
+---@syntax vldqqu ymm, m256
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vldqqu ymm0, yword [rax]
+
+--- Store Selected Bytes of Double Quadword.
+---@instruction vmaskmovdqu
+---@syntax vmaskmovdqu xmm, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmaskmovdqu xmm0, xmm1
+
+--- Conditional Move Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `m128, xmm, xmm · AVX + SANDYBRIDGE`
+--- - `m256, ymm, ymm · AVX + SANDYBRIDGE`
+--- - `ymm, ymm, m256 · AVX + SANDYBRIDGE`
+---@instruction vmaskmovpd
+---@syntax vmaskmovpd xmm, xmm, m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmaskmovpd xmm0, xmm1, oword [rax]
+
+--- Conditional Move Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `m128, xmm, xmm · AVX + SANDYBRIDGE`
+--- - `m256, ymm, ymm · AVX + SANDYBRIDGE`
+--- - `ymm, ymm, m256 · AVX + SANDYBRIDGE`
+---@instruction vmaskmovps
+---@syntax vmaskmovps xmm, xmm, m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmaskmovps xmm0, xmm1, oword [rax]
+
+--- Return Maximum Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+---@instruction vmaxpd
+---@syntax vmaxpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmaxpd xmm0, xmm1, xmm2
+
+--- Return Maximum Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+---@instruction vmaxps
+---@syntax vmaxps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmaxps xmm0, xmm1, xmm2
+
+--- Return Maximum Scalar Double-Precision Floating-Point Value.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vmaxsd
+---@syntax vmaxsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmaxsd xmm0, xmm1, xmm2
+
+--- Return Maximum Scalar Single-Precision Floating-Point Value.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vmaxss
+---@syntax vmaxss xmm, xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmaxss xmm0, xmm1, xmm2
+
+--- Return Minimum Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{sae} · AVX512`
+---@instruction vminpd
+---@syntax vminpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vminpd xmm0, xmm1, xmm2
+
+--- Return Minimum Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst{sae} · AVX512`
+---@instruction vminps
+---@syntax vminps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vminps xmm0, xmm1, xmm2
+
+--- Return Minimum Scalar Double-Precision Floating-Point Value.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{sae} · AVX512`
+---@instruction vminsd
+---@syntax vminsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vminsd xmm0, xmm1, xmm2
+
+--- Return Minimum Scalar Single-Precision Floating-Point Value.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{sae} · AVX512`
+---@instruction vminss
+---@syntax vminss xmm, xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vminss xmm0, xmm1, xmm2
+
+--- Move Aligned Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `m128{k}, xmm · AVX512 + AVX512VL`
+--- - `m256{k}, ymm · AVX512 + AVX512VL`
+--- - `m512{k}, zmm · AVX512`
+--- - `xmm/m128, xmm · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, xmm/m128 · AVX512 + AVX512VL`
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm/m256, ymm · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, ymm/m256 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm · AVX512`
+--- - `zmm{k}{z}, zmm/m512 · AVX512`
+---@instruction vmovapd
+---@syntax vmovapd xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovapd xmm0, xmm1
+
+--- Move Aligned Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `m128{k}, xmm · AVX512 + AVX512VL`
+--- - `m256{k}, ymm · AVX512 + AVX512VL`
+--- - `m512{k}, zmm · AVX512`
+--- - `xmm/m128, xmm · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, xmm/m128 · AVX512 + AVX512VL`
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm/m256, ymm · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, ymm/m256 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm · AVX512`
+--- - `zmm{k}{z}, zmm/m512 · AVX512`
+---@instruction vmovaps
+---@syntax vmovaps xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovaps xmm0, xmm1
+
+--- Transfer a doubleword between an XMM register and a general register or memory.
+---
+--- Other operand forms
+---
+--- - `r/m32, xmm · AVX + SANDYBRIDGE`
+--- - `r/m32, xmm · AVX512`
+--- - `xmm, r/m32 · AVX512`
+--- - `xmm, xmm/m32 · AVX10_2`
+--- - `xmm/m32, xmm · AVX10_2`
+---@instruction vmovd
+---@syntax vmovd xmm, r/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovd xmm0, ecx
+
+--- Move One Double-FP and Duplicate.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m64 · AVX512 + AVX512VL`
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm/m256 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm/m512 · AVX512`
+---@instruction vmovddup
+---@syntax vmovddup xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovddup xmm0, xmm1
+
+--- Move Aligned Double Quadword.
+---
+--- Other operand forms
+---
+--- - `xmm/m128, xmm · AVX + SANDYBRIDGE`
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm/m256, ymm · AVX + SANDYBRIDGE`
+---@instruction vmovdqa
+---@syntax vmovdqa xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovdqa xmm0, xmm1
+
+--- Move Unaligned Double Quadword.
+---
+--- Other operand forms
+---
+--- - `xmm/m128, xmm · AVX + SANDYBRIDGE`
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm/m256, ymm · AVX + SANDYBRIDGE`
+---@instruction vmovdqu
+---@syntax vmovdqu xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovdqu xmm0, xmm1
+
+--- Move Packed Single-Precision Floating-Point Values High to Low.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm · AVX512`
+---@instruction vmovhlps
+---@syntax vmovhlps xmm, xmm, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovhlps xmm0, xmm1, xmm2
+
+--- Move High Packed Double-Precision Floating-Point Value.
+---
+--- Other operand forms
+---
+--- - `m64, xmm · AVX + SANDYBRIDGE`
+--- - `m64, xmm · AVX512`
+--- - `xmm, xmm, m64 · AVX512`
+---@instruction vmovhpd
+---@syntax vmovhpd xmm, xmm, m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovhpd xmm0, xmm1, qword [rax]
+
+--- Move High Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `m64, xmm · AVX + SANDYBRIDGE`
+--- - `m64, xmm · AVX512`
+--- - `xmm, xmm, m64 · AVX512`
+---@instruction vmovhps
+---@syntax vmovhps xmm, xmm, m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovhps xmm0, xmm1, qword [rax]
+
+--- Move Packed Single-Precision Floating-Point Values Low to High.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm · AVX512`
+---@instruction vmovlhps
+---@syntax vmovlhps xmm, xmm, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovlhps xmm0, xmm1, xmm2
+
+--- Move Low Packed Double-Precision Floating-Point Value.
+---
+--- Other operand forms
+---
+--- - `m64, xmm · AVX + SANDYBRIDGE`
+--- - `m64, xmm · AVX512`
+--- - `xmm, xmm, m64 · AVX512`
+---@instruction vmovlpd
+---@syntax vmovlpd xmm, xmm, m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovlpd xmm0, xmm1, qword [rax]
+
+--- Move Low Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `m64, xmm · AVX + SANDYBRIDGE`
+--- - `m64, xmm · AVX512`
+--- - `xmm, xmm, m64 · AVX512`
+---@instruction vmovlps
+---@syntax vmovlps xmm, xmm, m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovlps xmm0, xmm1, qword [rax]
+
+--- Extract Packed Double-Precision Floating-Point Sign Mask.
+---
+--- Other operand forms
+---
+--- - `r32, ymm · AVX + SANDYBRIDGE`
+--- - `r64, xmm · AVX + LONG + SANDYBRIDGE + X86_64`
+--- - `r64, ymm · AVX + LONG + SANDYBRIDGE + X86_64`
+---@instruction vmovmskpd
+---@syntax vmovmskpd r32, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovmskpd eax, xmm1
+
+--- Extract Packed Single-Precision Floating-Point Sign Mask.
+---
+--- Other operand forms
+---
+--- - `r32, ymm · AVX + SANDYBRIDGE`
+--- - `r64, xmm · AVX + LONG + SANDYBRIDGE + X86_64`
+--- - `r64, ymm · AVX + LONG + SANDYBRIDGE + X86_64`
+---@instruction vmovmskps
+---@syntax vmovmskps r32, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovmskps eax, xmm1
+
+--- Store Double Quadword Using Non-Temporal Hint.
+---
+--- Other operand forms
+---
+--- - `m128, xmm · AVX512 + AVX512VL`
+--- - `m256, ymm · AVX + SANDYBRIDGE`
+--- - `m256, ymm · AVX512 + AVX512VL`
+--- - `m512, zmm · AVX512`
+---@instruction vmovntdq
+---@syntax vmovntdq m128, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovntdq oword [rax], xmm1
+
+--- Load Double Quadword Non-Temporal Aligned Hint.
+---
+--- Other operand forms
+---
+--- - `xmm, m128 · AVX512 + AVX512VL`
+--- - `ymm, m256 · AVX2`
+--- - `ymm, m256 · AVX512 + AVX512VL`
+--- - `zmm, m512 · AVX512`
+---@instruction vmovntdqa
+---@syntax vmovntdqa xmm, m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovntdqa xmm0, oword [rax]
+
+--- Store Packed Double-Precision Floating-Point Values Using Non-Temporal Hint.
+---
+--- Other operand forms
+---
+--- - `m128, xmm · AVX512 + AVX512VL`
+--- - `m256, ymm · AVX + SANDYBRIDGE`
+--- - `m256, ymm · AVX512 + AVX512VL`
+--- - `m512, zmm · AVX512`
+---@instruction vmovntpd
+---@syntax vmovntpd m128, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovntpd oword [rax], xmm1
+
+--- Store Packed Single-Precision Floating-Point Values Using Non-Temporal Hint.
+---
+--- Other operand forms
+---
+--- - `m128, xmm · AVX512 + AVX512VL`
+--- - `m256, ymm · AVX + SANDYBRIDGE`
+--- - `m256, ymm · AVX512 + AVX512VL`
+--- - `m512, zmm · AVX512`
+---@instruction vmovntps
+---@syntax vmovntps m128, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovntps oword [rax], xmm1
+
+--- Store a vector using a non-temporal hint.
+---@instruction vmovntqq
+---@syntax vmovntqq m256, ymm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovntqq yword [rax], ymm1
+
+--- Copy a quadword between the low vector lane and another register or memory.
+---
+--- Other operand forms
+---
+--- - `r/m64, xmm · AVX + LONG + SANDYBRIDGE + X86_64`
+--- - `r/m64, xmm · AVX512`
+--- - `xmm, r/m64 · AVX + LONG + SANDYBRIDGE + X86_64`
+--- - `xmm, r/m64 · AVX512`
+--- - `xmm, xmm/m64 · AVX512`
+--- - `xmm/m64, xmm · AVX + SANDYBRIDGE`
+--- - `xmm/m64, xmm · AVX512`
+---@instruction vmovq
+---@syntax vmovq xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovq xmm0, xmm1
+
+--- Move an aligned vector.
+---
+--- Other operand forms
+---
+--- - `ymm/m256, ymm · AVX + SANDYBRIDGE`
+---@instruction vmovqqa
+---@syntax vmovqqa ymm, ymm/m256
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovqqa ymm0, ymm1
+
+--- Move an unaligned vector.
+---
+--- Other operand forms
+---
+--- - `ymm/m256, ymm · AVX + SANDYBRIDGE`
+---@instruction vmovqqu
+---@syntax vmovqqu ymm, ymm/m256
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovqqu ymm0, ymm1
+
+--- Move Scalar Double-Precision Floating-Point Value.
+---
+--- Other operand forms
+---
+--- - `m64, xmm · AVX + SANDYBRIDGE`
+--- - `m64{k}, xmm · AVX512`
+--- - `xmm, m64 · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, m64 · AVX512`
+--- - `xmm{k}{z}, xmm, xmm · AVX512`
+---@instruction vmovsd
+---@syntax vmovsd xmm, xmm, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovsd xmm0, xmm1, xmm2
+
+--- Move Packed Single-FP High and Duplicate.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m128 · AVX512 + AVX512VL`
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm/m256 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm/m512 · AVX512`
+---@instruction vmovshdup
+---@syntax vmovshdup xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovshdup xmm0, xmm1
+
+--- Move Packed Single-FP Low and Duplicate.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m128 · AVX512 + AVX512VL`
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm/m256 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm/m512 · AVX512`
+---@instruction vmovsldup
+---@syntax vmovsldup xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovsldup xmm0, xmm1
+
+--- Move Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `m32, xmm · AVX + SANDYBRIDGE`
+--- - `m32{k}, xmm · AVX512`
+--- - `xmm, m32 · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, m32 · AVX512`
+--- - `xmm{k}{z}, xmm, xmm · AVX512`
+---@instruction vmovss
+---@syntax vmovss xmm, xmm, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovss xmm0, xmm1, xmm2
+
+--- Move Unaligned Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `m128{k}, xmm · AVX512 + AVX512VL`
+--- - `m256{k}, ymm · AVX512 + AVX512VL`
+--- - `m512{k}, zmm · AVX512`
+--- - `xmm/m128, xmm · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, xmm/m128 · AVX512 + AVX512VL`
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm/m256, ymm · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, ymm/m256 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm · AVX512`
+--- - `zmm{k}{z}, zmm/m512 · AVX512`
+---@instruction vmovupd
+---@syntax vmovupd xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovupd xmm0, xmm1
+
+--- Move Unaligned Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `m128{k}, xmm · AVX512 + AVX512VL`
+--- - `m256{k}, ymm · AVX512 + AVX512VL`
+--- - `m512{k}, zmm · AVX512`
+--- - `xmm/m128, xmm · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, xmm/m128 · AVX512 + AVX512VL`
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm/m256, ymm · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, ymm/m256 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm · AVX512`
+--- - `zmm{k}{z}, zmm/m512 · AVX512`
+---@instruction vmovups
+---@syntax vmovups xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmovups xmm0, xmm1
+
+--- Compute Multiple Packed Sums of Absolute Difference.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128, imm8 · AVX10_2`
+--- - `ymm, ymm, ymm/m256, imm8 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256, imm8 · AVX10_2`
+--- - `zmm{k}{z}, zmm, zmm/m512, imm8 · AVX10_2`
+---@instruction vmpsadbw
+---@syntax vmpsadbw xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmpsadbw xmm0, xmm1, xmm2, 1
+
+--- Multiply Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vmulpd
+---@syntax vmulpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmulpd xmm0, xmm1, xmm2
+
+--- Multiply Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst{er} · AVX512`
+---@instruction vmulps
+---@syntax vmulps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmulps xmm0, xmm1, xmm2
+
+--- Multiply Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vmulsd
+---@syntax vmulsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmulsd xmm0, xmm1, xmm2
+
+--- Multiply Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vmulss
+---@syntax vmulss xmm, xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vmulss xmm0, xmm1, xmm2
+
+--- Bitwise Logical OR of Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512DQ + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512DQ + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512DQ`
+---@instruction vorpd
+---@syntax vorpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vorpd xmm0, xmm1, xmm2
+
+--- Bitwise Logical OR of Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512DQ + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512DQ + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512DQ`
+---@instruction vorps
+---@syntax vorps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vorps xmm0, xmm1, xmm2
+
+--- Packed Absolute Value of Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm/m512 · AVX512BW`
+---@instruction vpabsb
+---@syntax vpabsb xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpabsb xmm0, xmm1
+
+--- Packed Absolute Value of Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm/m512/m32bcst · AVX512`
+---@instruction vpabsd
+---@syntax vpabsd xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpabsd xmm0, xmm1
+
+--- Packed Absolute Value of Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm/m512 · AVX512BW`
+---@instruction vpabsw
+---@syntax vpabsw xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpabsw xmm0, xmm1
+
+--- Pack Doublewords into Words with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512BW`
+---@instruction vpackssdw
+---@syntax vpackssdw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpackssdw xmm0, xmm1, xmm2
+
+--- Pack Words into Bytes with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpacksswb
+---@syntax vpacksswb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpacksswb xmm0, xmm1, xmm2
+
+--- Pack Doublewords into Words with Unsigned Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512BW`
+---@instruction vpackusdw
+---@syntax vpackusdw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpackusdw xmm0, xmm1, xmm2
+
+--- Pack Words into Bytes with Unsigned Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpackuswb
+---@syntax vpackuswb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpackuswb xmm0, xmm1, xmm2
+
+--- Add Packed Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpaddb
+---@syntax vpaddb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpaddb xmm0, xmm1, xmm2
+
+--- Add Packed Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpaddd
+---@syntax vpaddd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpaddd xmm0, xmm1, xmm2
+
+--- Add Packed Quadword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpaddq
+---@syntax vpaddq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpaddq xmm0, xmm1, xmm2
+
+--- Add Packed Signed Byte Integers with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpaddsb
+---@syntax vpaddsb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpaddsb xmm0, xmm1, xmm2
+
+--- Add Packed Signed Word Integers with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpaddsw
+---@syntax vpaddsw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpaddsw xmm0, xmm1, xmm2
+
+--- Add Packed Unsigned Byte Integers with Unsigned Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpaddusb
+---@syntax vpaddusb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpaddusb xmm0, xmm1, xmm2
+
+--- Add Packed Unsigned Word Integers with Unsigned Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpaddusw
+---@syntax vpaddusw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpaddusw xmm0, xmm1, xmm2
+
+--- Add Packed Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpaddw
+---@syntax vpaddw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpaddw xmm0, xmm1, xmm2
+
+--- Concatenate corresponding source lanes, shift right by the immediate byte count and keep the low portion.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128, imm8 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256, imm8 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256, imm8 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512, imm8 · AVX512BW`
+---@instruction vpalignr
+---@syntax vpalignr xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpalignr xmm0, xmm1, xmm2, 1
+
+--- Packed Bitwise Logical AND.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpand
+---@syntax vpand xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpand xmm0, xmm1, xmm2
+
+--- Packed Bitwise Logical AND NOT.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpandn
+---@syntax vpandn xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpandn xmm0, xmm1, xmm2
+
+--- Average Packed Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpavgb
+---@syntax vpavgb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpavgb xmm0, xmm1, xmm2
+
+--- Average Packed Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpavgw
+---@syntax vpavgw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpavgw xmm0, xmm1, xmm2
+
+--- Blend Packed Doublewords.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256, imm8 · AVX2`
+---@instruction vpblendd
+---@syntax vpblendd xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX2
+---@example vpblendd xmm0, xmm1, xmm2, 1
+
+--- Variable Blend Packed Bytes.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256, ymm · AVX2`
+---@instruction vpblendvb
+---@syntax vpblendvb xmm, xmm, xmm/m128, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpblendvb xmm0, xmm1, xmm2, xmm3
+
+--- Use each bit of the immediate to select the source for a corresponding 16-bit element.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256, imm8 · AVX2`
+---@instruction vpblendw
+---@syntax vpblendw xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpblendw xmm0, xmm1, xmm2, 1
+
+--- Broadcast Quadword Integer.
+---
+--- Other operand forms
+---
+--- - `xmm, m64 · AVX2`
+--- - `xmm{k}{z}, m64 · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, r64 · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, xmm · AVX512 + AVX512VL`
+--- - `ymm, m64 · AVX2`
+--- - `ymm, xmm · AVX2`
+--- - `ymm{k}{z}, m64 · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, r64 · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, xmm · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, m64 · AVX512`
+--- - `zmm{k}{z}, r64 · AVX512`
+--- - `zmm{k}{z}, xmm · AVX512`
+---@instruction vpbroadcastq
+---@syntax vpbroadcastq xmm, xmm
+---@provider NASM · AVX2
+---@example vpbroadcastq xmm0, xmm1
+
+--- Carry-less multiply of the high and high 64-bit halves.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX512VL + VPCLMULQDQ`
+--- - `ymm, ymm, ymm/m256 · AVX512VL + VPCLMULQDQ`
+--- - `ymm, ymm, ymm/m256 · VPCLMULQDQ`
+--- - `zmm, zmm, zmm/m512 · AVX512 + VPCLMULQDQ`
+---@instruction vpclmulhqhqdq
+---@syntax vpclmulhqhqdq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpclmulhqhqdq xmm0, xmm1, xmm2
+
+--- Carry-less multiply of the low and high 64-bit halves.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX512VL + VPCLMULQDQ`
+--- - `ymm, ymm, ymm/m256 · AVX512VL + VPCLMULQDQ`
+--- - `ymm, ymm, ymm/m256 · VPCLMULQDQ`
+--- - `zmm, zmm, zmm/m512 · AVX512 + VPCLMULQDQ`
+---@instruction vpclmulhqlqdq
+---@syntax vpclmulhqlqdq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpclmulhqlqdq xmm0, xmm1, xmm2
+
+--- Carry-less multiply of the high and low 64-bit halves.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX512VL + VPCLMULQDQ`
+--- - `ymm, ymm, ymm/m256 · AVX512VL + VPCLMULQDQ`
+--- - `ymm, ymm, ymm/m256 · VPCLMULQDQ`
+--- - `zmm, zmm, zmm/m512 · AVX512 + VPCLMULQDQ`
+---@instruction vpclmullqhqdq
+---@syntax vpclmullqhqdq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpclmullqhqdq xmm0, xmm1, xmm2
+
+--- Carry-less multiply of the low and low 64-bit halves.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX512VL + VPCLMULQDQ`
+--- - `ymm, ymm, ymm/m256 · AVX512VL + VPCLMULQDQ`
+--- - `ymm, ymm, ymm/m256 · VPCLMULQDQ`
+--- - `zmm, zmm, zmm/m512 · AVX512 + VPCLMULQDQ`
+---@instruction vpclmullqlqdq
+---@syntax vpclmullqlqdq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpclmullqlqdq xmm0, xmm1, xmm2
+
+--- Carry-Less Quadword Multiplication.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128, imm8 · AVX512VL + VPCLMULQDQ`
+--- - `ymm, ymm, ymm/m256, imm8 · AVX512VL + VPCLMULQDQ`
+--- - `ymm, ymm, ymm/m256, imm8 · VPCLMULQDQ`
+--- - `zmm, zmm, zmm/m512, imm8 · AVX512 + VPCLMULQDQ`
+---@instruction vpclmulqdq
+---@syntax vpclmulqdq xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpclmulqdq xmm0, xmm1, xmm2, 1
+
+--- Permute Floating-Point Values.
+---@instruction vperm2f128
+---@syntax vperm2f128 ymm, ymm, ymm/m256, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vperm2f128 ymm0, ymm1, ymm2, 1
+
+--- Permute 128-Bit Integer Values.
+---@instruction vperm2i128
+---@syntax vperm2i128 ymm, ymm, ymm/m256, imm8
+---@provider NASM · AVX2
+---@example vperm2i128 ymm0, ymm1, ymm2, 1
+
+--- Permute Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, xmm/m128/m64bcst, imm8 · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm, ymm/m256, imm8 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, ymm/m256/m64bcst, imm8 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512`
+--- - `zmm{k}{z}, zmm/m512/m64bcst, imm8 · AVX512`
+---@instruction vpermilpd
+---@syntax vpermilpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpermilpd xmm0, xmm1, xmm2
+
+--- Permute Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, xmm/m128/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm, ymm/m256, imm8 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, ymm/m256/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512`
+--- - `zmm{k}{z}, zmm/m512/m32bcst, imm8 · AVX512`
+---@instruction vpermilps
+---@syntax vpermilps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpermilps xmm0, xmm1, xmm2
+
+--- Extract one of the packed bytes using the lane index in the immediate.
+---
+--- Other operand forms
+---
+--- - `m8, xmm, imm8 · AVX + SANDYBRIDGE`
+--- - `m8, xmm, imm8 · AVX512BW`
+--- - `r16, xmm, imm8 · AVX512BW`
+--- - `r32, xmm, imm8 · AVX512BW`
+--- - `r64, xmm, imm8 · AVX + LONG + SANDYBRIDGE + X86_64`
+--- - `r64, xmm, imm8 · AVX512BW`
+--- - `r8, xmm, imm8 · AVX512BW`
+---@instruction vpextrb
+---@syntax vpextrb r32, xmm, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpextrb eax, xmm1, 1
+
+--- Extract one of the packed doublewords using the lane index in the immediate.
+---
+--- Other operand forms
+---
+--- - `r/m32, xmm, imm8 · AVX512DQ`
+--- - `r64, xmm, imm8 · AVX + LONG + SANDYBRIDGE + X86_64`
+---@instruction vpextrd
+---@syntax vpextrd r/m32, xmm, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpextrd eax, xmm1, 1
+
+--- Extract one of the packed quadwords using the lane index in the immediate.
+---
+--- Other operand forms
+---
+--- - `r/m64, xmm, imm8 · AVX512DQ`
+---@instruction vpextrq
+---@syntax vpextrq r/m64, xmm, imm8
+---@provider NASM · AVX + LONG + SANDYBRIDGE + X86_64
+---@example vpextrq rax, xmm1, 1
+
+--- Extract one of the packed words using the lane index in the immediate.
+---
+--- Other operand forms
+---
+--- - `m16, xmm, imm8 · AVX + SANDYBRIDGE`
+--- - `m16, xmm, imm8 · AVX512BW`
+--- - `r16, xmm, imm8 · AVX512BW`
+--- - `r32, xmm, imm8 · AVX512BW`
+--- - `r64, xmm, imm8 · AVX + LONG + SANDYBRIDGE + X86_64`
+--- - `r64, xmm, imm8 · AVX512BW`
+---@instruction vpextrw
+---@syntax vpextrw r32, xmm, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpextrw eax, xmm1, 1
+
+--- Gather Packed Doubleword Values Using Signed Doubleword Indices.
+---
+--- Other operand forms
+---
+--- - `xmm{k}, xmem32 · AVX512 + AVX512VL`
+--- - `ymm, ymem32, ymm · AVX2`
+--- - `ymm{k}, ymem32 · AVX512 + AVX512VL`
+--- - `zmm{k}, zmem32 · AVX512`
+---@instruction vpgatherdd
+---@syntax vpgatherdd xmm, xmem32, xmm
+---@provider NASM · AVX2
+---@example vpgatherdd xmm0, [rax+xmm3*4], xmm2
+
+--- Gather Packed Quadword Values Using Signed Doubleword Indices.
+---
+--- Other operand forms
+---
+--- - `xmm{k}, xmem64 · AVX512 + AVX512VL`
+--- - `ymm, xmem64, ymm · AVX2`
+--- - `ymm{k}, xmem64 · AVX512 + AVX512VL`
+--- - `zmm{k}, ymem64 · AVX512`
+---@instruction vpgatherdq
+---@syntax vpgatherdq xmm, xmem64, xmm
+---@provider NASM · AVX2
+---@example vpgatherdq xmm0, [rax+xmm3*4], xmm2
+
+--- Gather Packed Doubleword Values Using Signed Quadword Indices.
+---
+--- Other operand forms
+---
+--- - `xmm, ymem32, xmm · AVX2`
+--- - `xmm{k}, xmem32 · AVX512 + AVX512VL`
+--- - `xmm{k}, ymem32 · AVX512 + AVX512VL`
+--- - `ymm{k}, zmem32 · AVX512`
+---@instruction vpgatherqd
+---@syntax vpgatherqd xmm, xmem32, xmm
+---@provider NASM · AVX2
+---@example vpgatherqd xmm0, [rax+xmm3*4], xmm2
+
+--- Gather Packed Quadword Values Using Signed Quadword Indices.
+---
+--- Other operand forms
+---
+--- - `xmm{k}, xmem64 · AVX512 + AVX512VL`
+--- - `ymm, ymem64, ymm · AVX2`
+--- - `ymm{k}, ymem64 · AVX512 + AVX512VL`
+--- - `zmm{k}, zmem64 · AVX512`
+---@instruction vpgatherqq
+---@syntax vpgatherqq xmm, xmem64, xmm
+---@provider NASM · AVX2
+---@example vpgatherqq xmm0, [rax+xmm3*4], xmm2
+
+--- Packed Horizontal Add Doubleword Integer.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vphaddd
+---@syntax vphaddd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vphaddd xmm0, xmm1, xmm2
+
+--- Packed Horizontal Add Signed Word Integers with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vphaddsw
+---@syntax vphaddsw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vphaddsw xmm0, xmm1, xmm2
+
+--- Packed Horizontal Add Word Integers.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vphaddw
+---@syntax vphaddw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vphaddw xmm0, xmm1, xmm2
+
+--- Packed Horizontal Minimum of Unsigned Word Integers.
+---@instruction vphminposuw
+---@syntax vphminposuw xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vphminposuw xmm0, xmm1
+
+--- Packed Horizontal Subtract Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vphsubd
+---@syntax vphsubd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vphsubd xmm0, xmm1, xmm2
+
+--- Packed Horizontal Subtract Signed Word Integers with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vphsubsw
+---@syntax vphsubsw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vphsubsw xmm0, xmm1, xmm2
+
+--- Packed Horizontal Subtract Word Integers.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vphsubw
+---@syntax vphsubw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vphsubw xmm0, xmm1, xmm2
+
+--- Copy the source vector and replace the byte selected by the immediate.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, m8, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm, xmm, m8, imm8 · AVX512BW`
+--- - `xmm, xmm, r/m8, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm, xmm, r32, imm8 · AVX512BW`
+---@instruction vpinsrb
+---@syntax vpinsrb xmm, xmm, r32, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpinsrb xmm0, xmm1, edx, 1
+
+--- Replace one of the packed doublewords at the lane selected by the immediate.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, m32, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm, xmm, r/m32, imm8 · AVX512DQ`
+---@instruction vpinsrd
+---@syntax vpinsrd xmm, xmm, r/m32, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpinsrd xmm0, xmm1, edx, 1
+
+--- Replace one of the packed quadwords at the lane selected by the immediate.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, m64, imm8 · AVX + LONG + SANDYBRIDGE + X86_64`
+--- - `xmm, xmm, r/m64, imm8 · AVX512DQ`
+---@instruction vpinsrq
+---@syntax vpinsrq xmm, xmm, r/m64, imm8
+---@provider NASM · AVX + LONG + SANDYBRIDGE + X86_64
+---@example vpinsrq xmm0, xmm1, rdx, 1
+
+--- Copy the source vector and replace the word selected by the immediate.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, m16, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm, xmm, m16, imm8 · AVX512BW`
+--- - `xmm, xmm, r/m16, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm, xmm, r32, imm8 · AVX512BW`
+---@instruction vpinsrw
+---@syntax vpinsrw xmm, xmm, r32, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpinsrw xmm0, xmm1, edx, 1
+
+--- Packed Multiply of Unsigned 52-bit Unsigned Integers and Add High 52-bit Products to Quadword Accumulators.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512IFMA + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVXIFMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512IFMA + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512IFMA`
+---@instruction vpmadd52huq
+---@syntax vpmadd52huq xmm, xmm, xmm/m128
+---@provider NASM · AVXIFMA
+---@example vpmadd52huq xmm0, xmm1, xmm2
+
+--- Packed Multiply of Unsigned 52-bit Integers and Add the Low 52-bit Products to Quadword Accumulators.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512IFMA + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVXIFMA`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512IFMA + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512IFMA`
+---@instruction vpmadd52luq
+---@syntax vpmadd52luq xmm, xmm, xmm/m128
+---@provider NASM · AVXIFMA
+---@example vpmadd52luq xmm0, xmm1, xmm2
+
+--- Multiply and Add Packed Signed and Unsigned Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpmaddubsw
+---@syntax vpmaddubsw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmaddubsw xmm0, xmm1, xmm2
+
+--- Multiply and Add Packed Signed Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpmaddwd
+---@syntax vpmaddwd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmaddwd xmm0, xmm1, xmm2
+
+--- Conditional Move Packed Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `m128, xmm, xmm · AVX2`
+--- - `m256, ymm, ymm · AVX2`
+--- - `ymm, ymm, m256 · AVX2`
+---@instruction vpmaskmovd
+---@syntax vpmaskmovd xmm, xmm, m128
+---@provider NASM · AVX2
+---@example vpmaskmovd xmm0, xmm1, oword [rax]
+
+--- Conditional Move Packed Quadword Integers.
+---
+--- Other operand forms
+---
+--- - `m128, xmm, xmm · AVX2`
+--- - `m256, ymm, ymm · AVX2`
+--- - `ymm, ymm, m256 · AVX2`
+---@instruction vpmaskmovq
+---@syntax vpmaskmovq xmm, xmm, m128
+---@provider NASM · AVX2
+---@example vpmaskmovq xmm0, xmm1, oword [rax]
+
+--- Maximum of Packed Signed Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpmaxsb
+---@syntax vpmaxsb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmaxsb xmm0, xmm1, xmm2
+
+--- Maximum of Packed Signed Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpmaxsd
+---@syntax vpmaxsd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmaxsd xmm0, xmm1, xmm2
+
+--- Maximum of Packed Signed Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpmaxsw
+---@syntax vpmaxsw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmaxsw xmm0, xmm1, xmm2
+
+--- Maximum of Packed Unsigned Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpmaxub
+---@syntax vpmaxub xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmaxub xmm0, xmm1, xmm2
+
+--- Maximum of Packed Unsigned Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpmaxud
+---@syntax vpmaxud xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmaxud xmm0, xmm1, xmm2
+
+--- Maximum of Packed Unsigned Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpmaxuw
+---@syntax vpmaxuw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmaxuw xmm0, xmm1, xmm2
+
+--- Minimum of Packed Signed Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpminsb
+---@syntax vpminsb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpminsb xmm0, xmm1, xmm2
+
+--- Minimum of Packed Signed Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpminsd
+---@syntax vpminsd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpminsd xmm0, xmm1, xmm2
+
+--- Minimum of Packed Signed Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpminsw
+---@syntax vpminsw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpminsw xmm0, xmm1, xmm2
+
+--- Minimum of Packed Unsigned Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpminub
+---@syntax vpminub xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpminub xmm0, xmm1, xmm2
+
+--- Minimum of Packed Unsigned Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpminud
+---@syntax vpminud xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpminud xmm0, xmm1, xmm2
+
+--- Minimum of Packed Unsigned Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpminuw
+---@syntax vpminuw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpminuw xmm0, xmm1, xmm2
+
+--- Pack the sign bit of each source byte into successive bits of the destination integer.
+---
+--- Other operand forms
+---
+--- - `r32, ymm · AVX2`
+--- - `r64, xmm · AVX + LONG + SANDYBRIDGE + X86_64`
+--- - `r64, ymm · AVX2`
+---@instruction vpmovmskb
+---@syntax vpmovmskb r32, xmm
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmovmskb eax, xmm1
+
+--- Move Packed Byte Integers to Doubleword Integers with Sign Extension.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m32 · AVX512 + AVX512VL`
+--- - `ymm, m64 · AVX2`
+--- - `ymm, xmm · AVX2`
+--- - `ymm{k}{z}, xmm/m64 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, xmm/m128 · AVX512`
+---@instruction vpmovsxbd
+---@syntax vpmovsxbd xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmovsxbd xmm0, xmm1
+
+--- Move Packed Byte Integers to Quadword Integers with Sign Extension.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m16 · AVX512 + AVX512VL`
+--- - `ymm, m32 · AVX2`
+--- - `ymm, xmm · AVX2`
+--- - `ymm{k}{z}, xmm/m32 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, xmm/m64 · AVX512`
+---@instruction vpmovsxbq
+---@syntax vpmovsxbq xmm, xmm/m16
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmovsxbq xmm0, xmm1
+
+--- Move Packed Byte Integers to Word Integers with Sign Extension.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m64 · AVX512BW + AVX512VL`
+--- - `ymm, xmm/m128 · AVX2`
+--- - `ymm{k}{z}, xmm/m128 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, ymm/m256 · AVX512BW`
+---@instruction vpmovsxbw
+---@syntax vpmovsxbw xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmovsxbw xmm0, xmm1
+
+--- Move Packed Doubleword Integers to Quadword Integers with Sign Extension.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m64 · AVX512 + AVX512VL`
+--- - `ymm, xmm/m128 · AVX2`
+--- - `ymm{k}{z}, xmm/m128 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, ymm/m256 · AVX512`
+---@instruction vpmovsxdq
+---@syntax vpmovsxdq xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmovsxdq xmm0, xmm1
+
+--- Move Packed Word Integers to Doubleword Integers with Sign Extension.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m64 · AVX512 + AVX512VL`
+--- - `ymm, xmm/m128 · AVX2`
+--- - `ymm{k}{z}, xmm/m128 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, ymm/m256 · AVX512`
+---@instruction vpmovsxwd
+---@syntax vpmovsxwd xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmovsxwd xmm0, xmm1
+
+--- Move Packed Word Integers to Quadword Integers with Sign Extension.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m32 · AVX512 + AVX512VL`
+--- - `ymm, m64 · AVX2`
+--- - `ymm, xmm · AVX2`
+--- - `ymm{k}{z}, xmm/m64 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, xmm/m128 · AVX512`
+---@instruction vpmovsxwq
+---@syntax vpmovsxwq xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmovsxwq xmm0, xmm1
+
+--- Move Packed Byte Integers to Doubleword Integers with Zero Extension.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m32 · AVX512 + AVX512VL`
+--- - `ymm, m64 · AVX2`
+--- - `ymm, xmm · AVX2`
+--- - `ymm{k}{z}, xmm/m64 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, xmm/m128 · AVX512`
+---@instruction vpmovzxbd
+---@syntax vpmovzxbd xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmovzxbd xmm0, xmm1
+
+--- Move Packed Byte Integers to Quadword Integers with Zero Extension.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m16 · AVX512 + AVX512VL`
+--- - `ymm, m32 · AVX2`
+--- - `ymm, xmm · AVX2`
+--- - `ymm{k}{z}, xmm/m32 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, xmm/m64 · AVX512`
+---@instruction vpmovzxbq
+---@syntax vpmovzxbq xmm, xmm/m16
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmovzxbq xmm0, xmm1
+
+--- Move Packed Byte Integers to Word Integers with Zero Extension.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m64 · AVX512BW + AVX512VL`
+--- - `ymm, xmm/m128 · AVX2`
+--- - `ymm{k}{z}, xmm/m128 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, ymm/m256 · AVX512BW`
+---@instruction vpmovzxbw
+---@syntax vpmovzxbw xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmovzxbw xmm0, xmm1
+
+--- Move Packed Doubleword Integers to Quadword Integers with Zero Extension.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m64 · AVX512 + AVX512VL`
+--- - `ymm, xmm/m128 · AVX2`
+--- - `ymm{k}{z}, xmm/m128 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, ymm/m256 · AVX512`
+---@instruction vpmovzxdq
+---@syntax vpmovzxdq xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmovzxdq xmm0, xmm1
+
+--- Move Packed Word Integers to Doubleword Integers with Zero Extension.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m64 · AVX512 + AVX512VL`
+--- - `ymm, xmm/m128 · AVX2`
+--- - `ymm{k}{z}, xmm/m128 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, ymm/m256 · AVX512`
+---@instruction vpmovzxwd
+---@syntax vpmovzxwd xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmovzxwd xmm0, xmm1
+
+--- Move Packed Word Integers to Quadword Integers with Zero Extension.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m32 · AVX512 + AVX512VL`
+--- - `ymm, m64 · AVX2`
+--- - `ymm, xmm · AVX2`
+--- - `ymm{k}{z}, xmm/m64 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, xmm/m128 · AVX512`
+---@instruction vpmovzxwq
+---@syntax vpmovzxwq xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmovzxwq xmm0, xmm1
+
+--- Multiply Packed Signed Doubleword Integers and Store Quadword Result.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpmuldq
+---@syntax vpmuldq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmuldq xmm0, xmm1, xmm2
+
+--- Packed Multiply Signed Word Integers and Store High Result with Round and Scale.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpmulhrsw
+---@syntax vpmulhrsw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmulhrsw xmm0, xmm1, xmm2
+
+--- Multiply Packed Unsigned Word Integers and Store High Result.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpmulhuw
+---@syntax vpmulhuw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmulhuw xmm0, xmm1, xmm2
+
+--- Multiply Packed Signed Word Integers and Store High Result.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpmulhw
+---@syntax vpmulhw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmulhw xmm0, xmm1, xmm2
+
+--- Multiply Packed Signed Doubleword Integers and Store Low Result.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpmulld
+---@syntax vpmulld xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmulld xmm0, xmm1, xmm2
+
+--- Multiply Packed Signed Word Integers and Store Low Result.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpmullw
+---@syntax vpmullw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmullw xmm0, xmm1, xmm2
+
+--- Multiply Packed Unsigned Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpmuludq
+---@syntax vpmuludq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpmuludq xmm0, xmm1, xmm2
+
+--- Packed Bitwise Logical OR.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpor
+---@syntax vpor xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpor xmm0, xmm1, xmm2
+
+--- Compute Sum of Absolute Differences.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm, zmm, zmm/m512 · AVX512BW`
+---@instruction vpsadbw
+---@syntax vpsadbw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsadbw xmm0, xmm1, xmm2
+
+--- Select bytes within each 128-bit lane using the index vector. A set high bit produces zero.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpshufb
+---@syntax vpshufb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpshufb xmm0, xmm1, xmm2
+
+--- Shuffle Packed Doublewords.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m128/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `ymm, ymm/m256, imm8 · AVX2`
+--- - `ymm{k}{z}, ymm/m256/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm/m512/m32bcst, imm8 · AVX512`
+---@instruction vpshufd
+---@syntax vpshufd xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpshufd xmm0, xmm1, 1
+
+--- Shuffle Packed High Words.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m128, imm8 · AVX512BW + AVX512VL`
+--- - `ymm, ymm/m256, imm8 · AVX2`
+--- - `ymm{k}{z}, ymm/m256, imm8 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm/m512, imm8 · AVX512BW`
+---@instruction vpshufhw
+---@syntax vpshufhw xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpshufhw xmm0, xmm1, 1
+
+--- Shuffle Packed Low Words.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m128, imm8 · AVX512BW + AVX512VL`
+--- - `ymm, ymm/m256, imm8 · AVX2`
+--- - `ymm{k}{z}, ymm/m256, imm8 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm/m512, imm8 · AVX512BW`
+---@instruction vpshuflw
+---@syntax vpshuflw xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpshuflw xmm0, xmm1, 1
+
+--- Packed Sign of Byte Integers.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpsignb
+---@syntax vpsignb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsignb xmm0, xmm1, xmm2
+
+--- Packed Sign of Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpsignd
+---@syntax vpsignd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsignd xmm0, xmm1, xmm2
+
+--- Packed Sign of Word Integers.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpsignw
+---@syntax vpsignw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsignw xmm0, xmm1, xmm2
+
+--- Shift Packed Doubleword Data Left Logical.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, xmm/m128/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `ymm, ymm, imm8 · AVX2`
+--- - `ymm, ymm, xmm/m128 · AVX2`
+--- - `ymm{k}{z}, ymm, xmm/m128 · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, ymm/m256/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, xmm/m128 · AVX512`
+--- - `zmm{k}{z}, zmm/m512/m32bcst, imm8 · AVX512`
+---@instruction vpslld
+---@syntax vpslld xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpslld xmm0, xmm1, xmm2
+
+--- Shift Packed Double Quadword Left Logical.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128, imm8 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, imm8 · AVX2`
+--- - `ymm, ymm/m256, imm8 · AVX512BW + AVX512VL`
+--- - `zmm, zmm/m512, imm8 · AVX512BW`
+---@instruction vpslldq
+---@syntax vpslldq xmm, xmm, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpslldq xmm0, xmm1, 1
+
+--- Shift Packed Quadword Data Left Logical.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, xmm/m128/m64bcst, imm8 · AVX512 + AVX512VL`
+--- - `ymm, ymm, imm8 · AVX2`
+--- - `ymm, ymm, xmm/m128 · AVX2`
+--- - `ymm{k}{z}, ymm, xmm/m128 · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, ymm/m256/m64bcst, imm8 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, xmm/m128 · AVX512`
+--- - `zmm{k}{z}, zmm/m512/m64bcst, imm8 · AVX512`
+---@instruction vpsllq
+---@syntax vpsllq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsllq xmm0, xmm1, xmm2
+
+--- Variable Shift Packed Quadword Data Left Logical.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpsllvq
+---@syntax vpsllvq xmm, xmm, xmm/m128
+---@provider NASM · AVX2
+---@example vpsllvq xmm0, xmm1, xmm2
+
+--- Shift Packed Word Data Left Logical.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `xmm{k}{z}, xmm/m128, imm8 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, imm8 · AVX2`
+--- - `ymm, ymm, xmm/m128 · AVX2`
+--- - `ymm{k}{z}, ymm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm{k}{z}, ymm/m256, imm8 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, xmm/m128 · AVX512BW`
+--- - `zmm{k}{z}, zmm/m512, imm8 · AVX512BW`
+---@instruction vpsllw
+---@syntax vpsllw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsllw xmm0, xmm1, xmm2
+
+--- Shift Packed Doubleword Data Right Arithmetic.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, xmm/m128/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `ymm, ymm, imm8 · AVX2`
+--- - `ymm, ymm, xmm/m128 · AVX2`
+--- - `ymm{k}{z}, ymm, xmm/m128 · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, ymm/m256/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, xmm/m128 · AVX512`
+--- - `zmm{k}{z}, zmm/m512/m32bcst, imm8 · AVX512`
+---@instruction vpsrad
+---@syntax vpsrad xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsrad xmm0, xmm1, xmm2
+
+--- Shift Packed Word Data Right Arithmetic.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `xmm{k}{z}, xmm/m128, imm8 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, imm8 · AVX2`
+--- - `ymm, ymm, xmm/m128 · AVX2`
+--- - `ymm{k}{z}, ymm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm{k}{z}, ymm/m256, imm8 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, xmm/m128 · AVX512BW`
+--- - `zmm{k}{z}, zmm/m512, imm8 · AVX512BW`
+---@instruction vpsraw
+---@syntax vpsraw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsraw xmm0, xmm1, xmm2
+
+--- Shift Packed Doubleword Data Right Logical.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, xmm/m128/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `ymm, ymm, imm8 · AVX2`
+--- - `ymm, ymm, xmm/m128 · AVX2`
+--- - `ymm{k}{z}, ymm, xmm/m128 · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, ymm/m256/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, xmm/m128 · AVX512`
+--- - `zmm{k}{z}, zmm/m512/m32bcst, imm8 · AVX512`
+---@instruction vpsrld
+---@syntax vpsrld xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsrld xmm0, xmm1, xmm2
+
+--- Shift Packed Double Quadword Right Logical.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128, imm8 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, imm8 · AVX2`
+--- - `ymm, ymm/m256, imm8 · AVX512BW + AVX512VL`
+--- - `zmm, zmm/m512, imm8 · AVX512BW`
+---@instruction vpsrldq
+---@syntax vpsrldq xmm, xmm, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsrldq xmm0, xmm1, 1
+
+--- Shift Packed Quadword Data Right Logical.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, xmm/m128/m64bcst, imm8 · AVX512 + AVX512VL`
+--- - `ymm, ymm, imm8 · AVX2`
+--- - `ymm, ymm, xmm/m128 · AVX2`
+--- - `ymm{k}{z}, ymm, xmm/m128 · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, ymm/m256/m64bcst, imm8 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, xmm/m128 · AVX512`
+--- - `zmm{k}{z}, zmm/m512/m64bcst, imm8 · AVX512`
+---@instruction vpsrlq
+---@syntax vpsrlq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsrlq xmm0, xmm1, xmm2
+
+--- Variable Shift Packed Quadword Data Right Logical.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpsrlvq
+---@syntax vpsrlvq xmm, xmm, xmm/m128
+---@provider NASM · AVX2
+---@example vpsrlvq xmm0, xmm1, xmm2
+
+--- Shift Packed Word Data Right Logical.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, imm8 · AVX + SANDYBRIDGE`
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `xmm{k}{z}, xmm/m128, imm8 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, imm8 · AVX2`
+--- - `ymm, ymm, xmm/m128 · AVX2`
+--- - `ymm{k}{z}, ymm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm{k}{z}, ymm/m256, imm8 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, xmm/m128 · AVX512BW`
+--- - `zmm{k}{z}, zmm/m512, imm8 · AVX512BW`
+---@instruction vpsrlw
+---@syntax vpsrlw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsrlw xmm0, xmm1, xmm2
+
+--- Subtract Packed Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpsubb
+---@syntax vpsubb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsubb xmm0, xmm1, xmm2
+
+--- Subtract Packed Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpsubd
+---@syntax vpsubd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsubd xmm0, xmm1, xmm2
+
+--- Subtract Packed Quadword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpsubq
+---@syntax vpsubq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsubq xmm0, xmm1, xmm2
+
+--- Subtract Packed Signed Byte Integers with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpsubsb
+---@syntax vpsubsb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsubsb xmm0, xmm1, xmm2
+
+--- Subtract Packed Signed Word Integers with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpsubsw
+---@syntax vpsubsw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsubsw xmm0, xmm1, xmm2
+
+--- Subtract Packed Unsigned Byte Integers with Unsigned Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpsubusb
+---@syntax vpsubusb xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsubusb xmm0, xmm1, xmm2
+
+--- Subtract Packed Unsigned Word Integers with Unsigned Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpsubusw
+---@syntax vpsubusw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsubusw xmm0, xmm1, xmm2
+
+--- Subtract Packed Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpsubw
+---@syntax vpsubw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpsubw xmm0, xmm1, xmm2
+
+--- Packed Logical Compare.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vptest
+---@syntax vptest xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vptest xmm0, xmm1
+
+--- Unpack and Interleave High-Order Bytes into Words.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpunpckhbw
+---@syntax vpunpckhbw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpunpckhbw xmm0, xmm1, xmm2
+
+--- Unpack and Interleave High-Order Doublewords into Quadwords.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpunpckhdq
+---@syntax vpunpckhdq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpunpckhdq xmm0, xmm1, xmm2
+
+--- Unpack and Interleave High-Order Quadwords into Double Quadwords.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpunpckhqdq
+---@syntax vpunpckhqdq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpunpckhqdq xmm0, xmm1, xmm2
+
+--- Unpack and Interleave High-Order Words into Doublewords.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpunpckhwd
+---@syntax vpunpckhwd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpunpckhwd xmm0, xmm1, xmm2
+
+--- Unpack and Interleave Low-Order Bytes into Words.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpunpcklbw
+---@syntax vpunpcklbw xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpunpcklbw xmm0, xmm1, xmm2
+
+--- Unpack and Interleave Low-Order Doublewords into Quadwords.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vpunpckldq
+---@syntax vpunpckldq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpunpckldq xmm0, xmm1, xmm2
+
+--- Unpack and Interleave Low-Order Quadwords into Double Quadwords.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vpunpcklqdq
+---@syntax vpunpcklqdq xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpunpcklqdq xmm0, xmm1, xmm2
+
+--- Unpack and Interleave Low-Order Words into Doublewords.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128 · AVX512BW + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX2`
+--- - `ymm{k}{z}, ymm, ymm/m256 · AVX512BW + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512 · AVX512BW`
+---@instruction vpunpcklwd
+---@syntax vpunpcklwd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpunpcklwd xmm0, xmm1, xmm2
+
+--- Packed Bitwise Logical Exclusive OR.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX2`
+---@instruction vpxor
+---@syntax vpxor xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vpxor xmm0, xmm1, xmm2
+
+--- Compute Approximate Reciprocals of Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vrcpps
+---@syntax vrcpps xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vrcpps xmm0, xmm1
+
+--- Compute Approximate Reciprocal of Scalar Single-Precision Floating-Point Values.
+---@instruction vrcpss
+---@syntax vrcpss xmm, xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vrcpss xmm0, xmm1, xmm2
+
+--- Round Packed Double Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm/m256, imm8 · AVX + SANDYBRIDGE`
+---@instruction vroundpd
+---@syntax vroundpd xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vroundpd xmm0, xmm1, 1
+
+--- Round Packed Single Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm/m256, imm8 · AVX + SANDYBRIDGE`
+---@instruction vroundps
+---@syntax vroundps xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vroundps xmm0, xmm1, 1
+
+--- Round Scalar Double Precision Floating-Point Values.
+---@instruction vroundsd
+---@syntax vroundsd xmm, xmm, xmm/m64, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vroundsd xmm0, xmm1, xmm2, 1
+
+--- Round Scalar Single Precision Floating-Point Values.
+---@instruction vroundss
+---@syntax vroundss xmm, xmm, xmm/m32, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vroundss xmm0, xmm1, xmm2, 1
+
+--- Compute Reciprocals of Square Roots of Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vrsqrtps
+---@syntax vrsqrtps xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vrsqrtps xmm0, xmm1
+
+--- Compute Reciprocal of Square Root of Scalar Single-Precision Floating-Point Value.
+---@instruction vrsqrtss
+---@syntax vrsqrtss xmm, xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vrsqrtss xmm0, xmm1, xmm2
+
+--- Perform an Intermediate Calculation for the Next Four SHA512 Message Quadwords.
+---@instruction vsha512msg1
+---@syntax vsha512msg1 ymm, xmm
+---@provider NASM · AVX + SHA512
+---@example vsha512msg1 ymm0, xmm1
+
+--- Perform a Final Calculation for the Next Four SHA512 Message Quadwords.
+---@instruction vsha512msg2
+---@syntax vsha512msg2 ymm, ymm
+---@provider NASM · AVX + SHA512
+---@example vsha512msg2 ymm0, ymm1
+
+--- Perform Two Rounds of SHA512 Operation.
+---@instruction vsha512rnds2
+---@syntax vsha512rnds2 ymm, ymm, xmm
+---@provider NASM · AVX + SHA512
+---@example vsha512rnds2 ymm0, ymm1, xmm2
+
+--- Shuffle Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst, imm8 · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256, imm8 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst, imm8 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst, imm8 · AVX512`
+---@instruction vshufpd
+---@syntax vshufpd xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vshufpd xmm0, xmm1, xmm2, 1
+
+--- Shuffle Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256, imm8 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst, imm8 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst, imm8 · AVX512`
+---@instruction vshufps
+---@syntax vshufps xmm, xmm, xmm/m128, imm8
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vshufps xmm0, xmm1, xmm2, 1
+
+--- Perform Initial Calculation for the Next Four SM3 Message Words.
+---@instruction vsm3msg1
+---@syntax vsm3msg1 xmm, xmm, xmm
+---@provider NASM · AVX + HSM3
+---@example vsm3msg1 xmm0, xmm1, xmm2
+
+--- Perform Final Calculation for the Next Four SM3 Message Words.
+---@instruction vsm3msg2
+---@syntax vsm3msg2 xmm, xmm, xmm
+---@provider NASM · AVX + HSM3
+---@example vsm3msg2 xmm0, xmm1, xmm2
+
+--- Perform Two Rounds of SM3 Operation.
+---@instruction vsm3rnds2
+---@syntax vsm3rnds2 xmm, xmm, xmm, imm8
+---@provider NASM · AVX + HSM3
+---@example vsm3rnds2 xmm0, xmm1, xmm2, 1
+
+--- Perform Four Rounds of SM4 Key Expansion.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX + HSM4`
+--- - `zmm, zmm, zmm/m512 · AVX + HSM4`
+---@instruction vsm4key4
+---@syntax vsm4key4 xmm, xmm, xmm/m128
+---@provider NASM · AVX + HSM4
+---@example vsm4key4 xmm0, xmm1, xmm2
+
+--- Performs Four Rounds of SM4 Encryption.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm, ymm/m256 · AVX + HSM4`
+--- - `zmm, zmm, zmm/m512 · AVX + HSM4`
+---@instruction vsm4rnds4
+---@syntax vsm4rnds4 xmm, xmm, xmm/m128
+---@provider NASM · AVX + HSM4
+---@example vsm4rnds4 xmm0, xmm1, xmm2
+
+--- Compute Square Roots of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vsqrtpd
+---@syntax vsqrtpd xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vsqrtpd xmm0, xmm1
+
+--- Compute Square Roots of Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm/m512/m32bcst{er} · AVX512`
+---@instruction vsqrtps
+---@syntax vsqrtps xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vsqrtps xmm0, xmm1
+
+--- Compute Square Root of Scalar Double-Precision Floating-Point Value.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vsqrtsd
+---@syntax vsqrtsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vsqrtsd xmm0, xmm1, xmm2
+
+--- Compute Square Root of Scalar Single-Precision Floating-Point Value.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vsqrtss
+---@syntax vsqrtss xmm, xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vsqrtss xmm0, xmm1, xmm2
+
+--- Store MXCSR Register State.
+---@instruction vstmxcsr
+---@syntax vstmxcsr m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vstmxcsr dword [rax]
+
+--- Subtract Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst{er} · AVX512`
+---@instruction vsubpd
+---@syntax vsubpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vsubpd xmm0, xmm1, xmm2
+
+--- Subtract Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst{er} · AVX512`
+---@instruction vsubps
+---@syntax vsubps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vsubps xmm0, xmm1, xmm2
+
+--- Subtract Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m64{er} · AVX512`
+---@instruction vsubsd
+---@syntax vsubsd xmm, xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vsubsd xmm0, xmm1, xmm2
+
+--- Subtract Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m32{er} · AVX512`
+---@instruction vsubss
+---@syntax vsubss xmm, xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vsubss xmm0, xmm1, xmm2
+
+--- Packed Double-Precision Floating-Point Bit Test.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vtestpd
+---@syntax vtestpd xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vtestpd xmm0, xmm1
+
+--- Packed Single-Precision Floating-Point Bit Test.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm/m256 · AVX + SANDYBRIDGE`
+---@instruction vtestps
+---@syntax vtestps xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vtestps xmm0, xmm1
+
+--- Unordered Compare Scalar Double-Precision Floating-Point Values and Set EFLAGS.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m64{sae} · AVX512`
+---@instruction vucomisd
+---@syntax vucomisd xmm, xmm/m64
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vucomisd xmm0, xmm1
+
+--- Unordered Compare Scalar Single-Precision Floating-Point Values and Set EFLAGS.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m32{sae} · AVX512`
+---@instruction vucomiss
+---@syntax vucomiss xmm, xmm/m32
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vucomiss xmm0, xmm1
+
+--- Unpack and Interleave High Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vunpckhpd
+---@syntax vunpckhpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vunpckhpd xmm0, xmm1, xmm2
+
+--- Unpack and Interleave High Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vunpckhps
+---@syntax vunpckhps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vunpckhps xmm0, xmm1, xmm2
+
+--- Unpack and Interleave Low Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512`
+---@instruction vunpcklpd
+---@syntax vunpcklpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vunpcklpd xmm0, xmm1, xmm2
+
+--- Unpack and Interleave Low Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512 + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512`
+---@instruction vunpcklps
+---@syntax vunpcklps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vunpcklps xmm0, xmm1, xmm2
+
+--- Bitwise Logical XOR for Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m64bcst · AVX512DQ + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m64bcst · AVX512DQ + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m64bcst · AVX512DQ`
+---@instruction vxorpd
+---@syntax vxorpd xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vxorpd xmm0, xmm1, xmm2
+
+--- Bitwise Logical XOR for Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm{k}{z}, xmm, xmm/m128/m32bcst · AVX512DQ + AVX512VL`
+--- - `ymm, ymm, ymm/m256 · AVX + SANDYBRIDGE`
+--- - `ymm{k}{z}, ymm, ymm/m256/m32bcst · AVX512DQ + AVX512VL`
+--- - `zmm{k}{z}, zmm, zmm/m512/m32bcst · AVX512DQ`
+---@instruction vxorps
+---@syntax vxorps xmm, xmm, xmm/m128
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vxorps xmm0, xmm1, xmm2
+
+--- Zero All YMM Registers.
+---@instruction vzeroall
+---@syntax vzeroall
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vzeroall
+
+--- Zero Upper Bits of YMM Registers.
+---@instruction vzeroupper
+---@syntax vzeroupper
+---@provider NASM · AVX + SANDYBRIDGE
+---@example vzeroupper

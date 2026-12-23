@@ -1,0 +1,759 @@
+--- Make `music` absolute.
+--- Arguments `(ly:music?)`.
+---@function absolute(music)
+---@syntax \absolute music
+
+--- Create instrument `name` with properties `lst`.
+--- Arguments `(string? list?)`.
+---@function addInstrumentDefinition(name, lst)
+---@syntax \addInstrumentDefinition name lst
+
+--- Define `music` as a quotable music expression named `name`.
+--- Arguments `(string? ly:music?)`.
+---@function addQuote(name, music)
+---@syntax \addQuote name music
+
+--- Add `more-tags` to the tag group identified by `tag-group`.
+--- Arguments `(symbol-list? symbol-list?)`.
+---@function addToTagGroup(tag-group, more-tags)
+---@syntax \addToTagGroup tag-group more-tags
+
+--- Add music `ev` with a delay of `delta` after the onset of `mus`.
+--- Arguments `(ly:duration? ly:music? ly:music?)`.
+---@function after(delta, ev, mus)
+---@syntax \after delta ev mus
+
+--- Create `grace` as grace notes after a `main` music expression.
+--- Arguments `((scale?) ly:music? ly:music?)`.
+---@function afterGrace(fraction, main, grace)
+---@syntax \afterGrace fraction main grace
+
+--- Allow a page turn.
+--- Arguments `()`.
+---@function allowPageTurn()
+---@syntax \allowPageTurn 
+
+--- Override `property` for pieces of broken spanner `target` with `arg`.
+--- Arguments `(key-list-or-symbol? list? key-list-or-music?)`.
+---@function alterBroken(property, arg, target)
+---@syntax \alterBroken property arg target
+
+--- Append `more` to `music` tagged with `tag`.
+--- Arguments `(symbol? ly:music? ly:music?)`.
+---@function appendToTag(tag, more, music)
+---@syntax \appendToTag tag more music
+
+--- Append `more` to every markup in `music` tagged with `tag`.
+--- Arguments `(symbol? markup? ly:music?)`.
+---@function appendToTagMarkup(tag, more, music)
+---@syntax \appendToTagMarkup tag more music
+
+--- Modify context properties with Scheme procedure `proc`.
+--- Arguments `(procedure?)`.
+---@function applyContext(proc)
+---@syntax \applyContext proc
+
+--- Apply procedure `func` to `music`.
+--- Arguments `(procedure? ly:music?)`.
+---@function applyMusic(func, music)
+---@syntax \applyMusic func music
+
+--- Apply function `proc` to every layout object matched by `target`.
+--- Arguments `(symbol-list-or-symbol? procedure?)`.
+---@function applyOutput(target, proc)
+---@syntax \applyOutput target proc
+
+--- Indicate that the pitch of `note` approximates a pitch that cannot be known exactly, such as the highest note a singer can sing.
+--- Arguments `(ly:music?)`.
+---@function approximatePitch(note)
+---@syntax \approximatePitch note
+
+--- Testing function: check whether the beam quants `l` and `r` are correct.
+--- Arguments `(pair? pair?)`.
+---@function assertBeamQuant(l, r)
+---@syntax \assertBeamQuant l r
+
+--- Testing function: check whether the slope of the beam is the same as `comp`.
+--- Arguments `(procedure?)`.
+---@function assertBeamSlope(comp)
+---@syntax \assertBeamSlope comp
+
+--- Set `side-axis` to `X` and `direction` to `LEFT` for `mus`.
+--- Arguments `(ly:music?)`.
+---@function atLeft(m)
+---@syntax \atLeft m
+
+--- Set `side-axis` to `X` and `direction` to `RIGHT` for `mus`.
+--- Arguments `(ly:music?)`.
+---@function atRight(m)
+---@syntax \atRight m
+
+--- Make voices for `music` that switch between staves automatically.
+--- Arguments `((ly:pitch?) (ly:context-mod?) (ly:context-mod?) ly:music?)`.
+---@function autoChange(pitch, clef-1, clef-2, music)
+---@syntax \autoChange pitch clef-1 clef-2 music
+
+--- Attach `text` to `grob-name` at offset `offset` (use like `\once`).
+--- Arguments `(symbol? number-pair? markup?)`.
+---@function balloonGrobText(grob-name, offset, text)
+---@syntax \balloonGrobText grob-name offset text
+
+--- Attach `text` at `offset` (use like `\tweak`).
+--- Arguments `(number-pair? markup?)`.
+---@function balloonText(offset, text)
+---@syntax \balloonText offset text
+
+--- Insert a bar line of type `type`, overriding any automatic bar lines.
+--- Arguments `(string?)`.
+---@function bar(type)
+---@syntax \bar type
+
+--- Print a warning if the current bar number is not `n`.
+--- Arguments `(integer?)`.
+---@function barNumberCheck(n)
+---@syntax \barNumberCheck n
+
+--- Set beam exceptions.
+--- Arguments `(ly:music?)`.
+---@function beamExceptions(music)
+---@syntax \beamExceptions music
+
+--- Create a fall or doit of pitch interval `delta`.
+--- Arguments `(real?)`.
+---@function bendAfter(delta)
+---@syntax \bendAfter delta
+
+--- Set `Bendspanner.details.successive-level` to `idx` for `mus`.
+--- Arguments `(index? ly:music?)`.
+---@function bendStartLevel(idx, mus)
+---@syntax \bendStartLevel idx mus
+
+--- Set `BendSpanner.style` to `'hold` for `mus`.
+--- Arguments `(ly:music?)`.
+---@function bendHold(mus)
+---@syntax \bendHold mus
+
+--- Set `BendSpanner.style` to `'pre-bend` for `mus`.
+--- Arguments `(ly:music?)`.
+---@function preBend(mus)
+---@syntax \preBend mus
+
+--- Set `BendSpanner.style` to `'pre-bend-hold` for `mus`.
+--- Arguments `(ly:music?)`.
+---@function preBendHold(mus)
+---@syntax \preBendHold mus
+
+--- Direct output for the current book block to `newfilename`.
+--- Arguments `(string?)`.
+---@function bookOutputName(newfilename)
+---@syntax \bookOutputName newfilename
+
+--- Set the output file name suffix for the current book block to `newsuffix`.
+--- Arguments `(string?)`.
+---@function bookOutputSuffix(newsuffix)
+---@syntax \bookOutputSuffix newsuffix
+
+--- Insert a breath mark.
+--- Arguments `()`.
+---@function breathe()
+---@syntax \breathe 
+
+--- Insert a caesura.
+--- Arguments `()`.
+---@function caesura()
+---@syntax \caesura 
+
+--- Set the current clef to `type`.
+--- Arguments `(string?)`.
+---@function clef(type)
+---@syntax \clef type
+
+--- Create a coda mark.
+--- Arguments `((index?))`.
+---@function codaMark(num)
+---@syntax \codaMark num
+
+--- Convert empty bars to multi-measure rests in `music`.
+--- Arguments `(ly:music?)`.
+---@function compressMMRests(music)
+---@syntax \compressMMRests music
+
+--- Check that the context property identified by `property-path` is set to `expected-value` in that very context: being set in an enclosing context is insufficient. If `expected-value` is `\default`, check that the property is unset in that context.
+--- Arguments `(symbol-list-or-symbol? (scheme? dummy))`.
+---@function contextPropertyCheck(property-path, expected-value)
+---@syntax \contextPropertyCheck property-path expected-value
+
+--- Create cross-staff stems for `notes`.
+--- Arguments `(ly:music?)`.
+---@function crossStaff(notes)
+---@syntax \crossStaff notes
+
+--- Set the current cue clef to `type`.
+--- Arguments `(string?)`.
+---@function cueClef(type)
+---@syntax \cueClef type
+
+--- Unset the current cue clef.
+--- Arguments `()`.
+---@function cueClefUnset()
+---@syntax \cueClefUnset 
+
+--- Create a cue.
+--- Arguments `(string? ly:dir? ly:music?)`.
+---@function cueDuring(what, dir, main-music)
+---@syntax \cueDuring what dir main-music
+
+--- Create a cue with clef.
+--- Arguments `(string? ly:dir? string? ly:music?)`.
+---@function cueDuringWithClef(what, dir, clef, main-music)
+---@syntax \cueDuringWithClef what dir clef main-music
+
+--- Write LilyPond's input representation of `music`.
+--- Arguments `((output-port?) ly:music?)`.
+---@function displayLilyMusic(port, music)
+---@syntax \displayLilyMusic port music
+
+--- Write the internal representation of `music`.
+--- Arguments `((output-port?) ly:music?)`.
+---@function displayMusic(port, music)
+---@syntax \displayMusic port music
+
+--- Write the internal Scheme representation of `expr`.
+--- Arguments `((output-port?) scheme?)`.
+---@function displayScheme(port, expr)
+---@syntax \displayScheme port expr
+
+--- `Drop` the `num`-th note in each chord of `music`.
+--- Arguments `(integer? ly:music?)`.
+---@function dropNote(num, music)
+---@syntax \dropNote num music
+
+--- Terminate spanners.
+--- Arguments `(ly:music?)`.
+---@function endSpanners(music)
+---@syntax \endSpanners music
+
+--- Compatibility function: Handle isolated rhythmic events in `music`.
+--- Arguments `(ly:music?)`.
+---@function eventChords(music)
+---@syntax \eventChords music
+
+--- Adjust feathered beam durations in `music` by `scale`.
+--- Arguments `(scale? ly:music?)`.
+---@function featherDurations(scale, music)
+---@syntax \featherDurations scale music
+
+--- Apply `finger` as a fingering indication.
+--- Arguments `(index-or-markup?)`.
+---@function finger(finger)
+---@syntax \finger finger
+
+--- Use the octave of `pitch` as the default octave for `music`.
+--- Arguments `(ly:pitch? ly:music?)`.
+---@function fixed(pitch, music)
+---@syntax \fixed pitch music
+
+--- Make the markup `footnote` a footnote on `item`.
+--- Arguments `((markup?) number-pair? markup? symbol-list-or-music?)`.
+---@function footnote(mark, offset, footnote, item)
+---@syntax \footnote mark offset footnote item
+
+--- Create a context modification from `descriptions`.
+--- Arguments `(list?)`.
+---@function grobdescriptions(descriptions)
+---@syntax \grobdescriptions descriptions
+
+--- Convert `music` into mixed harmonics.
+--- Arguments `(number? ly:music?)`.
+---@function harmonicByFret(fret, music)
+---@syntax \harmonicByFret fret music
+
+--- Convert `music` into mixed harmonics.
+--- Arguments `(number? ly:music?)`.
+---@function harmonicByRatio(ratio, music)
+---@syntax \harmonicByRatio ratio music
+
+--- Make `item` invisible while still retaining its dimensions.
+--- Arguments `(symbol-list-or-music?)`.
+---@function hide(item)
+---@syntax \hide item
+
+--- Enter the initial context of `music` and ignore the rest of it.
+--- Arguments `(ly:music?)`.
+---@function initialContextFrom(music)
+---@syntax \initialContextFrom music
+
+--- Put the segno variant `varsegno` at this position into the staff.
+--- Arguments `()`.
+---@function inStaffSegno()
+---@syntax \inStaffSegno 
+
+--- Switch instrument to `name`.
+--- Arguments `(string?)`.
+---@function instrumentSwitch(name)
+---@syntax \instrumentSwitch name
+
+--- Invert `music` about `around` and transpose from `around` to `to`.
+--- Arguments `(ly:pitch? ly:pitch? ly:music?)`.
+---@function inversion(around, to, music)
+---@syntax \inversion around to music
+
+--- Invert any chords in `music` into their `num`-th position.
+--- Arguments `(integer? ly:music?)`.
+---@function invertChords(num, music)
+---@syntax \invertChords num music
+
+--- Use `text` to mark a point of departure, e.g., @q{Gavotte@tie{}I D.C.}.
+--- Arguments `(markup?)`.
+---@function jump(text)
+---@syntax \jump text
+
+--- Keep tagged music.
+--- Arguments `(symbol-list-or-symbol? ly:music?)`.
+---@function keepWithTag(tags, music)
+---@syntax \keepWithTag tags music
+
+--- Set key to `tonic` and scale `pitch-alist`.
+--- Arguments `((ly:pitch? '()) (number-pair-list? '()))`.
+---@function key(tonic, pitch-alist)
+---@syntax \key tonic pitch-alist
+
+--- Remove cue notes from `music`.
+--- Arguments `(ly:music?)`.
+---@function killCues(music)
+---@syntax \killCues music
+
+--- Create `label` as a referrable label.
+--- Arguments `(symbol?)`.
+---@function label(label)
+---@syntax \label label
+
+--- @funindex pitchnames @funindex input-language
+--- Arguments `(string?)`.
+---@function language(language)
+---@syntax \language language
+
+--- @funindex pitchnames
+--- Arguments `(string?)`.
+---@function languageSaveAndChange(language)
+---@syntax \languageSaveAndChange language
+
+--- @funindex pitchnames
+--- Arguments `()`.
+---@function languageRestore()
+---@syntax \languageRestore 
+
+--- Magnify the size of `music` by factor `mag`.
+--- Arguments `(positive-number? ly:music?)`.
+---@function magnifyMusic(mag, music)
+---@syntax \magnifyMusic mag music
+
+--- Change the staff size by factor `mag`.
+--- Arguments `(positive-number?)`.
+---@function magnifyStaff(mag)
+---@syntax \magnifyStaff mag
+
+--- Display chords in `arg` as clusters.
+--- Arguments `(ly:music?)`.
+---@function makeClusters(arg)
+---@syntax \makeClusters arg
+
+--- Create a rehearsal mark.
+--- Arguments `((index-or-markup?))`.
+---@function mark(label)
+---@syntax \mark label
+
+--- Apply `markupfun` to property `path` in `music`.
+--- Arguments `(symbol-list-or-symbol? markup-function? ly:music?)`.
+---@function markupMap(path, markupfun, music)
+---@syntax \markupMap path markupfun music
+
+--- Invert `music` about `around` using `scale` and transpose from `around` to `to`.
+--- Arguments `(ly:pitch? ly:pitch? ly:music? ly:music?)`.
+---@function modalInversion(around, to, scale, music)
+---@syntax \modalInversion around to scale music
+
+--- Transpose `music` from pitch `from` to pitch `to` using `scale`.
+--- Arguments `(ly:pitch? ly:pitch? ly:music? ly:music?)`.
+---@function modalTranspose(from, to, scale, music)
+---@syntax \modalTranspose from to scale music
+
+--- Return the duration of `music` as a `ly:moment`.
+--- Arguments `(ly:music?)`.
+---@function musicLength(music)
+---@syntax \musicLength music
+
+--- Apply `proc` to `mus` and all of the music it contains.
+--- Arguments `(procedure? ly:music?)`.
+---@function musicMap(proc, mus)
+---@syntax \musicMap proc mus
+
+--- Forbid a page break.
+--- Arguments `()`.
+---@function noPageBreak()
+---@syntax \noPageBreak 
+
+--- Forbid a page turn.
+--- Arguments `()`.
+---@function noPageTurn()
+---@syntax \noPageTurn 
+
+--- Do an octave check.
+--- Arguments `(ly:pitch?)`.
+---@function octaveCheck(pitch)
+---@syntax \octaveCheck pitch
+
+--- Offset the default value of `property` of `item` by `offsets`.
+--- Arguments `(symbol-list-or-symbol? scheme? key-list-or-music?)`.
+---@function offset(property, offsets, item)
+---@syntax \offset property offsets item
+
+--- Omit `item` without taking up space.
+--- Arguments `(symbol-list-or-music?)`.
+---@function omit(item)
+---@syntax \omit item
+
+--- Set property `once` to `#t` on all layout instruction events in `music`.
+--- Arguments `(ly:music?)`.
+---@function once(music)
+---@syntax \once music
+
+--- Set the octavation to `octave`.
+--- Arguments `(integer?)`.
+---@function ottava(octave)
+---@syntax \ottava octave
+
+--- Override time signature settings.
+--- Arguments `(boolean-or-fraction? positive-musical-length? optionally-grouped-beat-structure? list?)`.
+---@function overrideTimeSignatureSettings(time-signature, beat-base, structure, beam-exceptions)
+---@syntax \overrideTimeSignatureSettings time-signature beat-base structure beam-exceptions
+
+--- Set the grob property specified by `grob-property-path` to `value`.
+--- Arguments `(key-list? scheme?)`.
+---@function overrideProperty(grob-property-path, value)
+---@syntax \overrideProperty grob-property-path value
+
+--- Force a page break.
+--- Arguments `()`.
+---@function pageBreak()
+---@syntax \pageBreak 
+
+--- Force a page turn.
+--- Arguments `()`.
+---@function pageTurn()
+---@syntax \pageTurn 
+
+--- Define parallel music sequences.
+--- Arguments `(list? ly:music?)`.
+---@function parallelMusic(voice-ids, music)
+---@syntax \parallelMusic voice-ids music
+
+--- Tag `arg` to be parenthesized.
+--- Arguments `(symbol-list-or-music?)`.
+---@function parenthesize(arg)
+---@syntax \parenthesize arg
+
+--- Combine two parts into a single staff.
+--- Arguments `((number-pair? '(0 . 8)) ly:music? ly:music?)`.
+---@function partCombine(chord-range, part1, part2)
+---@syntax \partCombine chord-range part1 part2
+
+--- Combine two parts into a single staff with all stems upwards.
+--- Arguments `((number-pair? '(0 . 8)) ly:music? ly:music?)`.
+---@function partCombineUp(chord-range, part1, part2)
+---@syntax \partCombineUp chord-range part1 part2
+
+--- Combine two parts into a single staff with all stems downwards.
+--- Arguments `((number-pair? '(0 . 8)) ly:music? ly:music?)`.
+---@function partCombineDown(chord-range, part1, part2)
+---@syntax \partCombineDown chord-range part1 part2
+
+--- Adjust the measure position to end the current measure at `dur` past the point of use. As a special case, when used at the start, create an anacrusis before the first measure.
+--- Arguments `(ly:duration?)`.
+---@function partial(dur)
+---@syntax \partial dur
+
+--- Print a pitched trill.
+--- Arguments `(ly:music? ly:music?)`.
+---@function pitchedTrill(main-note, secondary-note)
+---@syntax \pitchedTrill main-note secondary-note
+
+--- Apply `time-signature-command` to the local context rather than to `Timing`.
+--- Arguments `((ly:music? '()))`.
+---@function polymetric(time-signature-command)
+---@syntax \polymetric time-signature-command
+
+--- Pop value of context property `path` from stack and set it.
+--- Arguments `(key-list?)`.
+---@function popContextProperty(path)
+---@syntax \popContextProperty path
+
+--- Set the grob property specified by `grob-property-path` to `value`.
+--- Arguments `(key-list? scheme?)`.
+---@function propertyOverride(grob-property-path, value)
+---@syntax \propertyOverride grob-property-path value
+
+--- Revert the grob property specified by `grob-property-path` to its previous value.
+--- Arguments `(key-list?)`.
+---@function propertyRevert(grob-property-path)
+---@syntax \propertyRevert grob-property-path
+
+--- Set the context property specified by `property-path` to `value`.
+--- Arguments `(symbol-list-or-symbol? scheme?)`.
+---@function propertySet(property-path, value)
+---@syntax \propertySet property-path value
+
+--- Add a tweak to `item`, usually music.
+--- Arguments `(key-list-or-symbol? scheme? key-list-or-music?)`.
+---@function propertyTweak(prop, value, item)
+---@syntax \propertyTweak prop value item
+
+--- Unset the context property specified by `property-path`.
+--- Arguments `(symbol-list-or-symbol?)`.
+---@function propertyUnset(property-path)
+---@syntax \propertyUnset property-path
+
+--- Push the current value of context property `path` to a stack.
+--- Arguments `(key-list?)`.
+---@function pushContextProperty(path)
+---@syntax \pushContextProperty path
+
+--- Add `more` to the front of `music` tagged with `tag`.
+--- Arguments `(symbol? ly:music? ly:music?)`.
+---@function pushToTag(tag, more, music)
+---@syntax \pushToTag tag more music
+
+--- Prepend `more` to every markup in `music` tagged with `tag`.
+--- Arguments `(symbol? markup? ly:music?)`.
+---@function pushToTagMarkup(tag, more, music)
+---@syntax \pushToTagMarkup tag more music
+
+--- Indicate a section of music to be quoted.
+--- Arguments `(string? ly:music?)`.
+---@function quoteDuring(what, main-music)
+---@syntax \quoteDuring what main-music
+
+--- `Raise` the `num`-th note in each chord of `music`.
+--- Arguments `(integer? ly:music?)`.
+---@function raiseNote(num, music)
+---@syntax \raiseNote num music
+
+--- Reduce chords contained in `music` to single notes.
+--- Arguments `(ly:music?)`.
+---@function reduceChords(music)
+---@syntax \reduceChords music
+
+--- Make `music` relative to `pitch`.
+--- Arguments `((ly:pitch?) ly:music?)`.
+---@function relative(pitch, music)
+---@syntax \relative pitch music
+
+--- Remove `tags` from the tag group identified by `tag-group`.
+--- Arguments `(symbol-list? symbol-list?)`.
+---@function removeFromTagGroup(tag-group, tags)
+---@syntax \removeFromTagGroup tag-group tags
+
+--- Remove elements of `music` that are tagged with one of the tags in `tags`.
+--- Arguments `(symbol-list-or-symbol? ly:music?)`.
+---@function removeWithTag(tags, music)
+---@syntax \removeWithTag tags music
+
+--- Replace tagged elements in `music`.
+--- Arguments `(symbol? ly:music? ly:music?)`.
+---@function replaceWithTag(tag, replacement, music)
+---@syntax \replaceWithTag tag replacement music
+
+--- Replace tagged markup in `music`.
+--- Arguments `(symbol? markup? ly:music?)`.
+---@function replaceWithTagMarkup(tag, replacement, music)
+---@syntax \replaceWithTagMarkup tag replacement music
+
+--- Set the octave inside a `\relative` section to `pitch`.
+--- Arguments `(ly:pitch?)`.
+---@function resetRelativeOctave(pitch)
+---@syntax \resetRelativeOctave pitch
+
+--- Reset the tag group equal to `tag-group`.
+--- Arguments `(symbol-list?)`.
+---@function resetTagGroup(tag-group)
+---@syntax \resetTagGroup tag-group
+
+--- Reset all tag groups previously created with `\tagGroup`.
+--- Arguments `()`.
+---@function resetTagGroups()
+---@syntax \resetTagGroups 
+
+--- Return `music` in reverse order.
+--- Arguments `(ly:music?)`.
+---@function retrograde(music)
+---@syntax \retrograde music
+
+--- Revert `timeSignatureSettings` for time signatures equal to `time-signature`.
+--- Arguments `(pair?)`.
+---@function revertTimeSignatureSettings(time-signature)
+---@syntax \revertTimeSignatureSettings time-signature
+
+--- Apply `finger` as a right-hand fingering indication.
+--- Arguments `(index-or-markup?)`.
+---@function rightHandFinger(finger)
+---@syntax \rightHandFinger finger
+
+--- Multiply the duration of events in `music` by `fraction`.
+--- Arguments `(scale? ly:music?)`.
+---@function scaleDurations(fraction, music)
+---@syntax \scaleDurations fraction music
+
+--- Mark the beginning of a named passage with `text`, e.g., `Coda`.
+--- Arguments `(markup?)`.
+---@function sectionLabel(text)
+---@syntax \sectionLabel text
+
+--- Create a segno mark (or bar line).
+--- Arguments `((index?))`.
+---@function segnoMark(num)
+---@syntax \segnoMark num
+
+--- Offset control points of `item` by `offsets`.
+--- Arguments `(list? key-list-or-music?)`.
+---@function shape(offsets, item)
+---@syntax \shape offsets item
+
+--- Change duration of `arg`.
+--- Arguments `(integer? integer? ly:music?)`.
+---@function shiftDurations(dur, dots, arg)
+---@syntax \shiftDurations dur dots arg
+
+--- Convert `overrides` to tweaks and apply them to `music`.
+--- Arguments `(ly:music? ly:music?)`.
+---@function single(overrides, music)
+---@syntax \single overrides music
+
+--- Skip over `arg`, which may be music or a duration.
+--- Arguments `(duration-or-music?)`.
+---@function skip(arg)
+---@syntax \skip arg
+
+--- Set `heads` in `music` to `style`.
+--- Arguments `(symbol? symbol-list-or-symbol? ly:music?)`.
+---@function styledNoteHeads(style, heads, music)
+---@syntax \styledNoteHeads style heads music
+
+--- Tag `music` with `tags`.
+--- Arguments `(symbol-list-or-symbol? ly:music?)`.
+---@function tag(tags, music)
+---@syntax \tag tags music
+
+--- Define a tag group comprising the symbols in the symbol list `tags`.
+--- Arguments `(symbol-list?)`.
+---@function tagGroup(tags)
+---@syntax \tagGroup tags
+
+--- Define a tag group comprising the symbols in the symbol list `tags`.
+--- Arguments `(symbol-list?)`.
+---@function tagGroupRef(tags)
+---@syntax \tagGroupRef tags
+
+--- Make `\override` reversible with `\revert`.
+--- Arguments `(ly:music?)`.
+---@function temporary(music)
+---@syntax \temporary music
+
+--- Create a (left-aligned) text mark using `text`.
+--- Arguments `(markup?)`.
+---@function textMark(text)
+---@syntax \textMark text
+
+--- Create a right-aligned text mark using `text`.
+--- Arguments `(markup?)`.
+---@function textEndMark(text)
+---@syntax \textEndMark text
+
+--- Set the time signature to `time-sig`.
+--- Arguments `((optionally-grouped-beat-structure? '()) time-signature?)`.
+---@function time(structure, time-sig)
+---@syntax \time structure time-sig
+
+--- Set the time signature to `time-sig`.
+--- Arguments `(pair?)`.
+---@function timeAbbrev(time-sig)
+---@syntax \timeAbbrev time-sig
+
+--- Scale `music` in time by `fraction`.
+--- Arguments `(fraction? ly:music?)`.
+---@function times(fraction, music)
+---@syntax \times fraction music
+
+--- Transpose `music` from pitch `from` to pitch `to`.
+--- Arguments `(ly:pitch? ly:pitch? ly:music?)`.
+---@function transpose(from, to, music)
+---@syntax \transpose from to music
+
+--- Create a transposed cue.
+--- Arguments `(string? ly:dir? ly:pitch? ly:music?)`.
+---@function transposedCueDuring(what, dir, pitch, main-music)
+---@syntax \transposedCueDuring what dir pitch main-music
+
+--- Set instrument transposition to `pitch`.
+--- Arguments `(ly:pitch?)`.
+---@function transposition(pitch)
+---@syntax \transposition pitch
+
+--- Scale the given `music` to tuplets.
+--- Arguments `(fraction? (ly:duration? '()) ly:music?)`.
+---@function tuplet(ratio, tuplet-span, music)
+---@syntax \tuplet ratio tuplet-span music
+
+--- Set `tupletSpannerDuration` to the duration `tuplet-span`.
+--- Arguments `((ly:duration?))`.
+---@function tupletSpan(tuplet-span)
+---@syntax \tupletSpan tuplet-span
+
+--- Add a tweak to `music`.
+--- Arguments `(key-list-or-symbol? scheme? ly:music?)`.
+---@function tweak(prop, value, music)
+---@syntax \tweak prop value music
+
+--- Convert `\override` and `\set` in `music` to `\revert` and `\unset`, respectively.
+--- Arguments `(ly:music?)`.
+---@function undo(music)
+---@syntax \undo music
+
+--- Mask `music` until the innermost enclosing repeat is unfolded.
+--- Arguments `(ly:music?)`.
+---@function unfolded(music)
+---@syntax \unfolded music
+
+--- Unfold `\repeat`.
+--- Arguments `((symbol-list-or-symbol? '()) ly:music?)`.
+---@function unfoldRepeats(types, music)
+---@syntax \unfoldRepeats types music
+
+--- Specify voice order in simultaneous music.
+--- Arguments `(key-list? ly:music?)`.
+---@function voices(ids, music)
+---@syntax \voices ids music
+
+--- Accept a Scheme argument `arg` and return a void expression.
+--- Arguments `(scheme?)`.
+---@function void(arg)
+---@syntax \void arg
+
+--- Mark `music` as being limited to the volte given in `volta-numbers`.
+--- Arguments `(number-list? ly:music?)`.
+---@function volta(volta-numbers, music)
+---@syntax \volta volta-numbers music
+
+--- Like `\shape`, but additionally show control points for ease of tweaking.
+--- Arguments `(list? key-list-or-music?)`.
+---@function vshape(offsets, item)
+---@syntax \vshape offsets item
+
+--- Set music property `sym` to `val` in `music`.
+--- Arguments `(symbol? scheme? ly:music?)`.
+---@function withMusicProperty(sym, val, music)
+---@syntax \withMusicProperty sym val music
+
+--- Prepend directory of current input file to string `file-name`.
+--- Arguments `(string?)`.
+---@function withRelativeDir(file-name)
+---@syntax \withRelativeDir file-name

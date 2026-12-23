@@ -1,0 +1,261 @@
+<*
+This module contains utils for handling ASCII characters. They only operate on
+characters corresponding to 0-127.
+*>
+module std::core::ascii;
+  <*
+    Alphanumeric set constant used by `core/ascii`. Refer to the named constant so the value follows the selected target.
+  *>
+  const AsciiCharset ALPHANUMERIC_SET;
+  <*
+    Alpha lower set constant used by `core/ascii`. Refer to the named constant so the value follows the selected target.
+  *>
+  const AsciiCharset ALPHA_LOWER_SET;
+  <*
+    Alpha set constant used by `core/ascii`. Refer to the named constant so the value follows the selected target.
+  *>
+  const AsciiCharset ALPHA_SET;
+  <*
+    Alpha upper set constant used by `core/ascii`. Refer to the named constant so the value follows the selected target.
+  *>
+  const AsciiCharset ALPHA_UPPER_SET;
+  <*
+    Number set constant used by `core/ascii`. Refer to the named constant so the value follows the selected target.
+  *>
+  const AsciiCharset NUMBER_SET;
+  <*
+    Whitespace set constant used by `core/ascii`. Refer to the named constant so the value follows the selected target.
+  *>
+  const AsciiCharset WHITESPACE_SET;
+  <*
+    Hex value constant used by `core/ascii`. Refer to the named constant so the value follows the selected target.
+  *>
+  const char[256] HEX_VALUE;
+  <*
+    Combine sets for `core/ascii`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/ascii.c3#L144)
+  *>
+  fn AsciiCharset combine_sets(AsciiCharset first, AsciiCharset... sets);
+  <*
+    Create set for `core/ascii`. Usage: `ascii::create_set(string)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/ascii.c3#L127)
+  *>
+  fn AsciiCharset create_set(String string);
+  <*
+    Test whether the byte is alnum according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  fn bool is_alnum(char c);
+  <*
+    Test whether the byte is alpha according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  fn bool is_alpha(char c);
+  <*
+    Test whether the byte is bdigit according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  fn bool is_bdigit(char c);
+  <*
+    Test whether the byte is blank according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  fn bool is_blank(char c);
+  <*
+    Test whether the byte is cntrl according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  fn bool is_cntrl(char c);
+  <*
+    Test whether the byte is digit according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  fn bool is_digit(char c);
+  <*
+    Test whether the byte is graph according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  fn bool is_graph(char c);
+  <*
+    Test whether the byte is lower according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  fn bool is_lower(char c);
+  <*
+    Test whether the byte is odigit according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  fn bool is_odigit(char c);
+  <*
+    Test whether the byte is print according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  fn bool is_print(char c);
+  <*
+    Test whether the byte is punct according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  fn bool is_punct(char c);
+  <*
+    Test whether the byte is space according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  fn bool is_space(char c);
+  <*
+    Test whether the byte is upper according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  fn bool is_upper(char c);
+  <*
+    Test whether the byte is xdigit according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  fn bool is_xdigit(char c);
+  <*
+    Convert the case of an ASCII letter. Other byte values pass through unchanged. Returns `c + TO_LOWER[c]`.
+  *>
+  fn char to_lower(char c);
+  <*
+    Convert the case of an ASCII letter. Other byte values pass through unchanged. Returns `c - TO_UPPER[c]`.
+  *>
+  fn char to_upper(char c);
+  <*
+    Combine sets for `core/ascii`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/ascii.c3#L136)
+  *>
+  macro AsciiCharset @combine_sets(AsciiCharset $first, AsciiCharset... $sets);
+  <*
+    Create set for `core/ascii`. Usage: `ascii::@create_set(string)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/ascii.c3#L118)
+  *>
+  macro AsciiCharset @create_set(String $string);
+  <*
+    Test whether the byte is alnum according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool @is_alnum(c);
+  <*
+    Test whether the byte is alpha according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool @is_alpha(c);
+  <*
+    Test whether the byte is bdigit according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool @is_bdigit(c);
+  <*
+    Test whether the byte is blank according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool @is_blank(c);
+  <*
+    Test whether the byte is cntrl according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool @is_cntrl(c);
+  <*
+    Test whether the byte is digit according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool @is_digit(c);
+  <*
+    Test whether the byte is graph according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool @is_graph(c);
+  <*
+    Test whether the byte is lower according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool @is_lower(c);
+  <*
+    Test whether the byte is odigit according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool @is_odigit(c);
+  <*
+    Test whether the byte is print according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool @is_print(c);
+  <*
+    Test whether the byte is punct according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool @is_punct(c);
+  <*
+    Test whether the byte is space according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool @is_space(c);
+  <*
+    Test whether the byte is upper according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool @is_upper(c);
+  <*
+    Test whether the byte is xdigit according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool @is_xdigit(c);
+  <*
+    Contains for `AsciiCharset`. Usage: `value.@contains(c)`.
+  *>
+  macro bool AsciiCharset.@contains($set, char $c);
+  <*
+    Test whether the supplied value occurs in the input.
+  *>
+  macro bool AsciiCharset.contains(set, char c);
+  <*
+    Test whether the byte is alnum according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool char.is_alnum(char c);
+  <*
+    Test whether the byte is alpha according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool char.is_alpha(char c);
+  <*
+    Test whether the byte is bdigit according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool char.is_bdigit(char c);
+  <*
+    Test whether the byte is blank according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool char.is_blank(char c);
+  <*
+    Test whether the byte is cntrl according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool char.is_cntrl(char c);
+  <*
+    Test whether the byte is digit according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool char.is_digit(char c);
+  <*
+    Test whether the byte is graph according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool char.is_graph(char c);
+  <*
+    Test whether the byte is lower according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool char.is_lower(char c);
+  <*
+    Test whether the byte is odigit according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool char.is_odigit(char c);
+  <*
+    Test whether the byte is print according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool char.is_print(char c);
+  <*
+    Test whether the byte is punct according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool char.is_punct(char c);
+  <*
+    Test whether the byte is space according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool char.is_space(char c);
+  <*
+    Test whether the byte is upper according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool char.is_upper(char c);
+  <*
+    Test whether the byte is xdigit according to the ASCII character table. Non-ASCII text needs Unicode-aware classification.
+  *>
+  macro bool char.is_xdigit(char c);
+  <*
+    Convert the case of an ASCII letter. Other byte values pass through unchanged.
+  *>
+  macro char @to_lower(c);
+  <*
+    Convert the case of an ASCII letter. Other byte values pass through unchanged.
+  *>
+  macro char @to_upper(c);
+
+  <*
+    Convert a-f/A-F/0-9 to the appropriate hex value.
+
+    @require c.is_xdigit()
+    @ensure return >= 0 && return <= 15
+  *>
+  macro char char.from_hex(char c);
+  <*
+    Convert the case of an ASCII letter. Other byte values pass through unchanged.
+  *>
+  macro char char.to_lower(char c);
+  <*
+    Convert the case of an ASCII letter. Other byte values pass through unchanged.
+  *>
+  macro char char.to_upper(char c);
+  <*
+    Represents ASCII charset in `core/ascii`. Pass to `std.core.ascii.combine_sets()` and `std.core.ascii.@combine_sets()`.
+  *>
+  typedef AsciiCharset;

@@ -1,0 +1,15 @@
+--- This object is returned by `subproject` and is an opaque object representing it.
+---@class subproject
+---@container subproject
+
+--- Return whether lookup succeeded. Check this before using an optional result.
+---@method found()
+---@scope subproject
+---@return bool
+
+--- fetches the specified variable from inside the subproject. This is useful to, for instance, get a `declare_dependency` from the subproject.
+---@method get_variable
+---@scope subproject
+---@param var_name: str = ...
+---@param fallback: any = ...
+---@return any

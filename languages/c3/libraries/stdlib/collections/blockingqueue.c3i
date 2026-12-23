@@ -1,0 +1,107 @@
+<*
+  Use `import std::collections::blockingqueue;` for blockingqueue support. The module provides `LinkedBlockingQueue` and `QueueEntry`.
+*>
+module std::collections::blockingqueue;
+  <*
+    Initial capacity in `collections/blockingqueue`, defined as `16`.
+  *>
+  const INITIAL_CAPACITY;
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @param capacity : "Maximum capacity (0 for unbounded)"
+    @require !self.is_initialized() : "Queue was already initialized"
+  *>
+  fn LinkedBlockingQueue* LinkedBlockingQueue.init(&self, Allocator allocator, sz capacity = 0);
+  <*
+    Initialize the receiver using temporary storage. Keep its lifetime within the temporary allocator’s scope.
+  *>
+  fn LinkedBlockingQueue* LinkedBlockingQueue.tinit(&self, sz capacity = 0);
+
+  <*
+    Get a value from the queue, blocking if there is no element in the queue.
+
+    @require self.is_initialized() : "Queue must be initialized"
+    @return "The removed value"
+  *>
+  fn Value LinkedBlockingQueue.poll(&self);
+
+  <*
+    @require self.is_initialized() : "Queue must be initialized"
+    @return "The head value or NO_MORE_ELEMENT~ if queue is empty"
+  *>
+  fn Value? LinkedBlockingQueue.peek(&self);
+
+  <*
+    Poll with a timeout.
+
+    @param timeout : "Timeout in microseconds"
+    @require self.is_initialized() : "Queue must be initialized"
+    @return "The removed value or null if timeout occurred"
+    @return? NO_MORE_ELEMENT : "If we reached the timeout"
+  *>
+  fn Value? LinkedBlockingQueue.poll_timeout(&self, Duration timeout);
+
+  <*
+    Pop an element from the queue, fail is it is empty.
+
+    @require self.is_initialized() : "Queue must be initialized"
+    @return "The removed value"
+    @return? NO_MORE_ELEMENT : "If the queue is empty"
+  *>
+  fn Value? LinkedBlockingQueue.pop(&self);
+
+  <*
+    @require self.is_initialized() : "Queue must be initialized"
+    @return "True if queue is empty"
+  *>
+  fn bool LinkedBlockingQueue.is_empty(&self);
+
+  <*
+    @return "True if queue is initialized"
+  *>
+  fn bool LinkedBlockingQueue.is_initialized(&self);
+
+  <*
+    @require self.is_initialized() : "Queue must be initialized"
+    @return "Current size of the queue"
+  *>
+  fn sz LinkedBlockingQueue.size(&self);
+
+  <*
+    @require self.is_initialized() : "Queue must be initialized"
+  *>
+  fn void LinkedBlockingQueue.free(&self);
+
+  <*
+    @param value : "Value to add to the queue"
+    @require self.is_initialized() : "Queue must be initialized"
+  *>
+  fn void LinkedBlockingQueue.push(&self, Value value);
+
+  <*
+    Try to push, return CAPACITY_EXCEEDED if the queue is still full after timeout is reached.
+
+    @param value : "Value to add to the queue"
+    @param timeout : "Timeout in microseconds"
+    @require self.is_initialized() : "Queue must be initialized"
+    @return? CAPACITY_EXCEEDED : "If the queue is full"
+  *>
+  fn void? LinkedBlockingQueue.push_timeout(&self, Value value, Duration timeout);
+
+  <*
+    Try to push, return CAPACITY_EXCEEDED if the queue is full.
+
+    @param value : "Value to add to the queue"
+    @require self.is_initialized() : "Queue must be initialized"
+    @return? CAPACITY_EXCEEDED : "If the queue is full"
+  *>
+  fn void? LinkedBlockingQueue.try_push(&self, Value value);
+  <*
+    Represents linked blocking queue in `collections/blockingqueue`. Available operations include `init`, `tinit` and `poll`.
+  *>
+  struct LinkedBlockingQueue;
+  <*
+    Represents queue entry in `collections/blockingqueue`. Refer to the type as `QueueEntry` in declarations that use this module.
+  *>
+  struct QueueEntry;

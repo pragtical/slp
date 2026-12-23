@@ -1,0 +1,29 @@
+--- Sources a single byte from `xs2` according to `bs`. To this it applies the inverse AES SBox operation, and XOR's the result with `xs1`. This instruction must always be implemented such that its execution latency does not depend on the data being operated on.
+---@instruction aes32dsi
+---@syntax aes32dsi xd, xs1, xs2, bs
+---@provider RISC-V · Zknd · RV32
+---@example aes32dsi a0, a1, a2, 0
+
+--- Sources a single byte from `xs2` according to `bs`.
+---@instruction aes32dsmi
+---@syntax aes32dsmi xd, xs1, xs2, bs
+---@provider RISC-V · Zknd · RV32
+---@example aes32dsmi a0, a1, a2, 0
+
+--- Uses the two 64-bit source registers to represent the entire AES state, and produces _half_ of the next round output, applying the Inverse ShiftRows and SubBytes steps.
+---@instruction aes64ds
+---@syntax aes64ds xd, xs1, xs2
+---@provider RISC-V · Zknd · RV64
+---@example aes64ds a0, a1, a2
+
+--- Uses the two 64-bit source registers to represent the entire AES state, and produces _half_ of the next round output, applying the Inverse ShiftRows, SubBytes and MixColumns steps.
+---@instruction aes64dsm
+---@syntax aes64dsm xd, xs1, xs2
+---@provider RISC-V · Zknd · RV64
+---@example aes64dsm a0, a1, a2
+
+--- The instruction applies the inverse MixColumns transformation to two columns of the state array, packed into a single 64-bit register. It is used to create the inverse cipher KeySchedule, according to the equivalent inverse cipher construction in (NIST, 2001) (Page 23, Section 5.3.5).
+---@instruction aes64im
+---@syntax aes64im xd, xs1
+---@provider RISC-V · Zknd · RV64
+---@example aes64im a0, a1

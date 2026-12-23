@@ -1,0 +1,27 @@
+# The ObjectSpace module contains a number of routines that interact with the garbage collection facility and allow you to traverse all living objects with an iterator.
+class ObjectSpace
+
+  # Look up a live object using an ID obtained from `object_id`. Invalid or recycled IDs can raise `RangeError`.
+  def self._id2ref: (Integer id) -> untyped
+
+  # Counts all objects grouped by type.
+  def self.count_objects: (?Hash[Symbol, Integer] result_hash) -> Hash[Symbol, Integer]
+
+  # Adds *aProc* as a finalizer, to be called after *obj* was destroyed. The object ID of the *obj* will be passed as an argument to *aProc*. If *aProc* is a lambda or method, make sure it can be called with a single argument.
+  def self.define_finalizer: (untyped obj, ^(Integer id) -> void aProc) -> [ Integer, Proc ]
+
+  # Adds *aProc* as a finalizer, to be called after *obj* was destroyed. The object ID of the *obj* will be passed as an argument to *aProc*. If *aProc* is a lambda or method, make sure it can be called with a single argument.
+  def self.define_finalizer: (untyped obj) { (Integer id) -> void } -> [ Integer, Proc ]
+
+  # Calls the block once for each living, nonimmediate object in this Ruby process. If *module* is specified, calls the block for only those classes or modules that match (or are a subclass of) *module*. Returns the number of objects found. Immediate objects (`Fixnum`s, `Symbol`s `true`, `false`, and `nil`) are never returned. In the example below, #each_object returns both the numbers we defined and several constants defined in the Math module.
+  def self.each_object: (?Module module) -> Enumerator[untyped, Integer]
+
+  # Calls the block once for each living, nonimmediate object in this Ruby process. If *module* is specified, calls the block for only those classes or modules that match (or are a subclass of) *module*. Returns the number of objects found. Immediate objects (`Fixnum`s, `Symbol`s `true`, `false`, and `nil`) are never returned. In the example below, #each_object returns both the numbers we defined and several constants defined in the Math module.
+  def self.each_object: (?Module module) { (untyped obj) -> void } -> Integer
+
+  # Alias of GC.start
+  def self.garbage_collect: (?full_mark: bool, ?immediate_mark: bool, ?immediate_sweep: bool) -> void
+
+  # Removes all finalizers for *obj*.
+  def self.undefine_finalizer: (X obj) -> X
+end

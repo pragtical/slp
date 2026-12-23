@@ -1,0 +1,15 @@
+# Import `encoding/csv` and use `csv.` to access its exports.
+csv = import("encoding/csv")
+
+# Parse reads text and returns its records. A record is a list of strings, and
+# every one of them is returned as it was written, without a guess at what it
+# means. An unterminated quoted field is an error.
+Parse = fn(text, sep) {}
+
+# FormatField returns one field written the way a CSV file wants it, quoted
+# only when it has to be.
+FormatField = fn(field, sep) {}
+
+# Format writes the records as CSV text, one line each, the last one ended by
+# a newline as well.
+Format = fn(rows, sep) {}

@@ -1,0 +1,203 @@
+--- The `fadd.h` instruction performs half-precision floating-point addition of _fs1_ and _fs2_ and writes the final result to _fd_.
+---@instruction fadd.h
+---@syntax fadd.h fd, fs1, fs2, rm
+---@provider RISC-V · Zfh
+---@example fadd.h fa0, fa1, fa2, rne
+
+--- The `fclass.h` instruction examines the half-precision value in floating-point register _fs1_ and writes to integer register _xd_ a 10-bit mask that indicates the class of the floating-point number.
+---@instruction fclass.h
+---@syntax fclass.h xd, fs1
+---@provider RISC-V · Zfh
+---@example fclass.h a0, fa1
+
+--- Converts a half-precision number in floating-point register _fs1_ into a double-precision floating-point number in floating-point register _fd_.
+---@instruction fcvt.d.h
+---@syntax fcvt.d.h fd, fs1, rm
+---@provider RISC-V · Zfh
+---@example fcvt.d.h fa0, fa1, rne
+
+--- `fcvt.h.d` converts a Double-precision Floating-point number to a Half-precision floating-point number.
+---@instruction fcvt.h.d
+---@syntax fcvt.h.d fd, fs1, rm
+---@provider RISC-V · Zfh
+---@example fcvt.h.d fa0, fa1, rne
+
+--- `fcvt.h.l` converts a 64-bit signed integer to a half-precision floating-point number.
+---@instruction fcvt.h.l
+---@syntax fcvt.h.l fd, xs1, rm
+---@provider RISC-V · Zfh · RV64
+---@example fcvt.h.l fa0, a1, rne
+
+--- `fcvt.h.lu` converts a 64-bit unsigned integer to a half-precision floating-point number.
+---@instruction fcvt.h.lu
+---@syntax fcvt.h.lu fd, xs1, rm
+---@provider RISC-V · Zfh · RV64
+---@example fcvt.h.lu fa0, a1, rne
+
+--- Converts a single-precision number in floating-point register _fs1_ into a half-precision floating-point number in floating-point register _fd_.
+---@instruction fcvt.h.s
+---@syntax fcvt.h.s fd, fs1, rm
+---@provider RISC-V · Zfh
+---@example fcvt.h.s fa0, fa1, rne
+
+--- `fcvt.h.w` converts a 32-bit signed integer to a half-precision floating-point number.
+---@instruction fcvt.h.w
+---@syntax fcvt.h.w fd, xs1, rm
+---@provider RISC-V · Zfh
+---@example fcvt.h.w fa0, a1, rne
+
+--- `fcvt.h.wu` converts a 32-bit unsigned integer to a half-precision floating-point number.
+---@instruction fcvt.h.wu
+---@syntax fcvt.h.wu fd, xs1, rm
+---@provider RISC-V · Zfh
+---@example fcvt.h.wu fa0, a1, rne
+
+--- `fcvt.l.h` converts a half-precision floating-point number to a signed 64-bit integer.
+---@instruction fcvt.l.h
+---@syntax fcvt.l.h xd, fs1, rm
+---@provider RISC-V · Zfh · RV64
+---@example fcvt.l.h a0, fa1, rne
+
+--- `fcvt.lu.h` converts a half-precision floating-point number to an unsigned 64-bit integer.
+---@instruction fcvt.lu.h
+---@syntax fcvt.lu.h xd, fs1, rm
+---@provider RISC-V · Zfh · RV64
+---@example fcvt.lu.h a0, fa1, rne
+
+--- Converts a half-precision number in floating-point register _fs1_ into a single-precision floating-point number in floating-point register _fd_.
+---@instruction fcvt.s.h
+---@syntax fcvt.s.h fd, fs1, rm
+---@provider RISC-V · Zfh
+---@example fcvt.s.h fa0, fa1, rne
+
+--- `fcvt.w.h` converts a half-precision floating-point number to a signed 32-bit integer.
+---@instruction fcvt.w.h
+---@syntax fcvt.w.h xd, fs1, rm
+---@provider RISC-V · Zfh
+---@example fcvt.w.h a0, fa1, rne
+
+--- `fcvt.wu.h` converts a half-precision floating-point number to a 32-bit unsigned integer.
+---@instruction fcvt.wu.h
+---@syntax fcvt.wu.h xd, fs1, rm
+---@provider RISC-V · Zfh
+---@example fcvt.wu.h a0, fa1, rne
+
+--- The `fdiv.h` instruction performs the half-precision floating-point division of _fs1_ by _fs2_, and writes the final result to _fd_.
+---@instruction fdiv.h
+---@syntax fdiv.h fd, fs1, fs2, rm
+---@provider RISC-V · Zfh
+---@example fdiv.h fa0, fa1, fa2, rne
+
+--- The `feq.h` instruction writes 1 to _xd_ if the half-precision values in _fs1_ and _fs2_ are equal, and 0 otherwise. If either operand is NaN, the result is 0 (not equal). If either operand is a signaling NaN, the invalid flag is set. Positive zero is considered equal to negative zero.
+---@instruction feq.h
+---@syntax feq.h xd, fs1, fs2
+---@provider RISC-V · Zfh
+---@example feq.h a0, fa1, fa2
+
+--- The `fle.h` instruction writes 1 to _xd_ if the half-precision value in _fs1_ is less than or equal to that in _fs2_, and 0 otherwise.
+---@instruction fle.h
+---@syntax fle.h xd, fs1, fs2
+---@provider RISC-V · Zfh
+---@example fle.h a0, fa1, fa2
+
+--- The `flh` instruction loads a half-precision floating-point value from memory at address _xs1_ + _imm_ into floating-point register _fd_.
+---@instruction flh
+---@syntax flh fd, imm(xs1)
+---@provider RISC-V · Zfh
+---@example flh fa0, 0(a1)
+
+--- The `flt.h` instruction writes 1 to _xd_ if the half-precision value in _fs1_ is less than that in _fs2_, and 0 otherwise. If either operand is NaN, the result is 0. If either operand is a NaN (signaling or quiet), the invalid flag is set.
+---@instruction flt.h
+---@syntax flt.h xd, fs1, fs2
+---@provider RISC-V · Zfh
+---@example flt.h a0, fa1, fa2
+
+--- The `fmadd.h` instruction multiplies the half-precision values in _fs1_ and _fs2_, adds the half-precision value in _fs3_, and writes the final result to _fd_.
+---@instruction fmadd.h
+---@syntax fmadd.h fd, fs1, fs2, fs3, rm
+---@provider RISC-V · Zfh
+---@example fmadd.h fa0, fa1, fa2, fa3, rne
+
+--- The `fmax.h` instruction writes the larger of the half-precision values in _fs1_ and _fs2_ to _fd_.
+---@instruction fmax.h
+---@syntax fmax.h fd, fs1, fs2
+---@provider RISC-V · Zfh
+---@example fmax.h fa0, fa1, fa2
+
+--- The `fmin.h` instruction writes the smaller of the half-precision values in _fs1_ and _fs2_ to _fd_.
+---@instruction fmin.h
+---@syntax fmin.h fd, fs1, fs2
+---@provider RISC-V · Zfh
+---@example fmin.h fa0, fa1, fa2
+
+--- The `fmsub.h` instruction multiplies the half-precision values in _fs1_ and _fs2_, subtracts the half-precision value in _fs3_, and writes the final result to _fd_.
+---@instruction fmsub.h
+---@syntax fmsub.h fd, fs1, fs2, fs3, rm
+---@provider RISC-V · Zfh
+---@example fmsub.h fa0, fa1, fa2, fa3, rne
+
+--- The `fmul.h` instruction performs the half-precision floating-point multiplication between _fs1_ and _fs2_, and writes the result in _fd_.
+---@instruction fmul.h
+---@syntax fmul.h fd, fs1, fs2, rm
+---@provider RISC-V · Zfh
+---@example fmul.h fa0, fa1, fa2, rne
+
+--- Moves the half-precision value encoded in IEEE 754-2008 standard encoding from the lower 16 bits of integer register `xs1` to the floating-point register `fd`. The bits are not modified in the transfer, and in particular, the payloads of non-canonical NaNs are preserved.
+---@instruction fmv.h.x
+---@syntax fmv.h.x fd, xs1
+---@provider RISC-V · Zfh
+---@example fmv.h.x fa0, a1
+
+--- Moves the half-precision value in floating-point register fs1 represented in IEEE 754-2008 encoding to the lower 16 bits of integer register xd.
+---@instruction fmv.x.h
+---@syntax fmv.x.h xd, fs1
+---@provider RISC-V · Zfh
+---@example fmv.x.h a0, fa1
+
+--- The `fnmadd.h` instruction multiplies the half-precision values in _fs1_ and _fs2_, negates the product, subtracts the half-precision value in _fs3_, and writes the final result to _fd_.
+---@instruction fnmadd.h
+---@syntax fnmadd.h fd, fs1, fs2, fs3, rm
+---@provider RISC-V · Zfh
+---@example fnmadd.h fa0, fa1, fa2, fa3, rne
+
+--- The `fnmsub.h` instruction multiplies the half-precision values in _fs1_ and _fs2_, negates the product, adds the half-precision value in _fs3_, and writes the final result to _fd_.
+---@instruction fnmsub.h
+---@syntax fnmsub.h fd, fs1, fs2, fs3, rm
+---@provider RISC-V · Zfh
+---@example fnmsub.h fa0, fa1, fa2, fa3, rne
+
+--- The `fsgnj.h` instruction produces a half-precision result that takes all bits except the sign bit from _fs1_.
+---@instruction fsgnj.h
+---@syntax fsgnj.h fd, fs1, fs2
+---@provider RISC-V · Zfh
+---@example fsgnj.h fa0, fa1, fa2
+
+--- The `fsgnjn.h` instruction produces a half-precision result that takes all bits except the sign bit from _fs1_.
+---@instruction fsgnjn.h
+---@syntax fsgnjn.h fd, fs1, fs2
+---@provider RISC-V · Zfh
+---@example fsgnjn.h fa0, fa1, fa2
+
+--- The `fsgnjx.h` instruction produces a half-precision result that takes all bits except the sign bit from _fs1_.
+---@instruction fsgnjx.h
+---@syntax fsgnjx.h fd, fs1, fs2
+---@provider RISC-V · Zfh
+---@example fsgnjx.h fa0, fa1, fa2
+
+--- The `fsh` instruction stores a half-precision floating-point value from floating-point register _fs2_ to memory at address _xs1_ + _imm_.
+---@instruction fsh
+---@syntax fsh fs2, imm(xs1)
+---@provider RISC-V · Zfh
+---@example fsh fa2, 0(a1)
+
+--- The `fsqrt.h` instruction computes the half-precision square root of _fs1_ and writes the result to _fd_.
+---@instruction fsqrt.h
+---@syntax fsqrt.h fd, fs1, rm
+---@provider RISC-V · Zfh
+---@example fsqrt.h fa0, fa1, rne
+
+--- The `fsub.h` instruction performs the half-precision floating-point subtraction of _fs2_ from _fs1_ and writes the result in _fd_.
+---@instruction fsub.h
+---@syntax fsub.h fd, fs1, fs2, rm
+---@provider RISC-V · Zfh
+---@example fsub.h fa0, fa1, fa2, rne

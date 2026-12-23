@@ -1,0 +1,113 @@
+--- Load 64 bits of data into register `xd` from the effective address `X[xs2] + X[xs1]`, where `xs2` is the base and `xs1` is the index.
+---@instruction lxd
+---@syntax lxd xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development) · RV64
+---@example lxd a0, (a2), a1
+
+--- Load 16 bits of data into register `xd` from the effective address `X[xs2] + X[xs1]`, where `xs2` is the base and `xs1` is the index. Sign extend the result to XLEN.
+---@instruction lxh
+---@syntax lxh xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development)
+---@example lxh a0, (a2), a1
+
+--- Load 16 bits of data into register `xd` from the effective address `X[xs2] + X[xs1]`, where `xs2` is the base and `xs1` is the index. Zero extend the result to XLEN.
+---@instruction lxhu
+---@syntax lxhu xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development)
+---@example lxhu a0, (a2), a1
+
+--- Load 8 bits of data into register `xd` from the effective address `X[xs2] + X[xs1]`, where `xs2` is the base and `xs1` is the index. Sign extend the result to XLEN.
+---@instruction lxsb
+---@syntax lxsb xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development)
+---@example lxsb a0, (a2), a1
+
+--- Load 8 bits of data into register `xd` from the effective address `X[xs2] + X[xs1]`, where `xs2` is the base and `xs1` is the index. Zero extend the result to XLEN.
+---@instruction lxsbu
+---@syntax lxsbu xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development)
+---@example lxsbu a0, (a2), a1
+
+--- Load 64 bits of data into register `xd` from the effective address `X[xs2] + (X[xs1] << 3)`, where `xs2` is the base and `xs1` is the index.
+---@instruction lxsd
+---@syntax lxsd xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development) · RV64
+---@example lxsd a0, (a2), a1
+
+--- Load 16 bits of data into register `xd` from the effective address `X[xs2] + (X[xs1] << 1)`, where `xs2` is the base and `xs1` is the index. Sign extend the result to XLEN.
+---@instruction lxsh
+---@syntax lxsh xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development)
+---@example lxsh a0, (a2), a1
+
+--- Load 16 bits of data into register `xd` from the effective address `X[xs2] + (X[xs1] << 1)`, where `xs2` is the base and `xs1` is the index. Zero extend the result to XLEN.
+---@instruction lxshu
+---@syntax lxshu xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development)
+---@example lxshu a0, (a2), a1
+
+--- Load 8 bits of data into register `xd` from the effective address `X[xs2] + zext32(X[xs1])`, where `xs2` is the base and `xs1` is the index. The index is zero-extended from `X[xs1][31:0]` before forming the address. Sign extend the loaded byte to 64 bits.
+---@instruction lxsuwb
+---@syntax lxsuwb xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development) · RV64
+---@example lxsuwb a0, (a2), a1
+
+--- Load 8 bits of data into register `xd` from the effective address `X[xs2] + zext32(X[xs1])`, where `xs2` is the base and `xs1` is the index. The index is zero-extended from `X[xs1][31:0]` before forming the address. Zero extend the loaded byte to 64 bits.
+---@instruction lxsuwbu
+---@syntax lxsuwbu xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development) · RV64
+---@example lxsuwbu a0, (a2), a1
+
+--- Load 64 bits of data into register `xd` from the effective address `X[xs2] + (zext32(X[xs1]) << 3)`, where `xs2` is the base and `xs1` is the index. The index is zero-extended from `X[xs1][31:0]` before scaling.
+---@instruction lxsuwd
+---@syntax lxsuwd xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development) · RV64
+---@example lxsuwd a0, (a2), a1
+
+--- Load 16 bits of data into register `xd` from the effective address `X[xs2] + (zext32(X[xs1]) << 1)`, where `xs2` is the base and `xs1` is the index. The index is zero-extended from `X[xs1][31:0]` before scaling. Sign extend the loaded halfword to 64 bits.
+---@instruction lxsuwh
+---@syntax lxsuwh xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development) · RV64
+---@example lxsuwh a0, (a2), a1
+
+--- Load 16 bits of data into register `xd` from the effective address `X[xs2] + (zext32(X[xs1]) << 1)`, where `xs2` is the base and `xs1` is the index. The index is zero-extended from `X[xs1][31:0]` before scaling. Zero extend the loaded halfword to 64 bits.
+---@instruction lxsuwhu
+---@syntax lxsuwhu xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development) · RV64
+---@example lxsuwhu a0, (a2), a1
+
+--- Load 32 bits of data into register `xd` from the effective address `X[xs2] + (zext32(X[xs1]) << 2)`, where `xs2` is the base and `xs1` is the index. The index is zero-extended from `X[xs1][31:0]` before scaling. Sign extend the loaded word to 64 bits.
+---@instruction lxsuww
+---@syntax lxsuww xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development) · RV64
+---@example lxsuww a0, (a2), a1
+
+--- Load 32 bits of data into register `xd` from the effective address `X[xs2] + (zext32(X[xs1]) << 2)`, where `xs2` is the base and `xs1` is the index. The index is zero-extended from `X[xs1][31:0]` before scaling. Zero extend the loaded word to 64 bits.
+---@instruction lxsuwwu
+---@syntax lxsuwwu xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development) · RV64
+---@example lxsuwwu a0, (a2), a1
+
+--- Load 32 bits of data into register `xd` from the effective address `X[xs2] + (X[xs1] << 2)`, where `xs2` is the base and `xs1` is the index. On RV64, the loaded word is sign-extended to 64 bits.
+---@instruction lxsw
+---@syntax lxsw xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development)
+---@example lxsw a0, (a2), a1
+
+--- Load 32 bits of data into register `xd` from the effective address `X[xs2] + (X[xs1] << 2)`, where `xs2` is the base and `xs1` is the index. Zero extend the result to 64 bits.
+---@instruction lxswu
+---@syntax lxswu xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development) · RV64
+---@example lxswu a0, (a2), a1
+
+--- Load 32 bits of data into register `xd` from the effective address `X[xs2] + X[xs1]`, where `xs2` is the base and `xs1` is the index. On RV64, the loaded word is sign-extended to 64 bits.
+---@instruction lxw
+---@syntax lxw xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development)
+---@example lxw a0, (a2), a1
+
+--- Load 32 bits of data into register `xd` from the effective address `X[xs2] + X[xs1]`, where `xs2` is the base and `xs1` is the index. Zero extend the result to 64 bits.
+---@instruction lxwu
+---@syntax lxwu xd, (xs2), xs1
+---@provider RISC-V · Zilx 0.1.0 (development) · RV64
+---@example lxwu a0, (a2), a1

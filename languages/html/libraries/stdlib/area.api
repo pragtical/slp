@@ -1,0 +1,68 @@
+--- The area element represents either a hyperlink with some text and a corresponding area on an image map, or a dead area on an image map.
+---@element area
+
+--- Describe the purpose of the link for users who cannot see the image map.
+---@attribute alt
+---@scope area
+
+--- Define the image map region in CSS pixels. A rectangle takes the left, top, right and bottom coordinates.
+---@attribute coords
+---@scope area
+
+--- Choose the geometry of the clickable region. Supply the corresponding pixel coordinates in `coords`.
+---@attribute shape
+---@scope area
+---@value circle
+---@value default
+---@value poly
+---@value rect
+
+--- Destination URL of the active image map region.
+---@attribute href
+---@scope area
+
+--- Select the browsing context for the linked resource, such as `_self` or `_blank`.
+---@attribute target
+---@scope area
+---@value _blank
+---@value _parent
+---@value _self
+---@value _top
+
+--- Request a download and optionally supply the suggested filename.
+---@attribute download
+---@scope area
+
+--- Space-separated URLs notified when a user follows this region's link.
+---@attribute ping
+---@scope area
+
+--- Space-separated relationships between the current document and the linked resource.
+---@attribute rel
+---@scope area
+---@value alternate
+---@value author
+---@value bookmark
+---@value external
+---@value help
+---@value license
+---@value next
+---@value nofollow
+---@value noopener
+---@value noreferrer
+---@value opener
+---@value prev
+---@value search
+---@value tag
+
+--- Language tag of the linked resource, for example `en`.
+---@attribute hreflang
+---@scope area
+
+--- Hint at the media type of the linked resource, for example `application/pdf`.
+---@attribute type
+---@scope area
+
+--- Specifies a keyboard navigation accelerator for the element. Pressing ALT or a similar key in association with the specified character selects the form control correlated with that key sequence. Page designers are forewarned to avoid key sequences already bound to browsers. This attribute is global since HTML5.
+---@attribute accesskey
+---@scope area

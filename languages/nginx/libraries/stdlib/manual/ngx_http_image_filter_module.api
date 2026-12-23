@@ -1,0 +1,39 @@
+--- Sets the type of transformation to perform on images:
+--- Valid contexts: `location`.
+---@directive image_filter
+---@syntax image_filter off;image_filter test;image_filter size;image_filter rotate 90 | 180 | 270;image_filter resize width height;image_filter crop width height;
+
+--- Sets the maximum size of the buffer used for reading images. When the size is exceeded the server returns error 415 (Unsupported Media Type).
+--- Valid contexts: `http, server, location`.
+---@directive image_filter_buffer
+---@syntax image_filter_buffer size;
+
+--- This directive appeared in version 1.3.15.
+--- Valid contexts: `http, server, location`.
+---@directive image_filter_interlace
+---@syntax image_filter_interlace on | off;
+
+--- Sets the desired quality of the transformed JPEG images. Acceptable values are in the range from 1 to 100. Lesser values usually imply both lower image quality and less data to transfer. The maximum recommended value is 95. Parameter value can contain variables.
+--- Valid contexts: `http, server, location`.
+---@directive image_filter_jpeg_quality
+---@syntax image_filter_jpeg_quality quality;
+
+--- Increases sharpness of the final image. The sharpness percentage can exceed 100. The zero value disables sharpening. Parameter value can contain variables.
+--- Valid contexts: `http, server, location`.
+---@directive image_filter_sharpen
+---@syntax image_filter_sharpen percent;
+
+--- Defines whether transparency should be preserved when transforming GIF images or PNG images with colors specified by a palette. The loss of transparency results in images of a better quality. The alpha channel transparency in PNG is always preserved.
+--- Valid contexts: `http, server, location`.
+---@directive image_filter_transparency
+---@syntax image_filter_transparency on|off;
+
+--- This directive appeared in version 1.11.6.
+--- Valid contexts: `http, server, location`.
+---@directive image_filter_webp_quality
+---@syntax image_filter_webp_quality quality;
+
+--- Sets the type of transformation to perform on images:
+--- Valid contexts: `location`.
+---@directive ngx_http_image_filter_module
+---@syntax image_filter off;image_filter test;image_filter size;image_filter rotate 90 | 180 | 270;image_filter resize width height;image_filter crop width height;

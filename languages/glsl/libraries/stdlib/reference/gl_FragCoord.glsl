@@ -1,0 +1,3 @@
+/// Available only in the fragment language, gl_FragCoord is an input variable that contains the window relative coordinate (x, y, z, 1/w) values for the fragment. If multi-sampling, this value can be for any location within the pixel, or one of the fragment samples. This value is the result of fixed functionality that interpolates primitives after vertex processing to generate fragments. The z component is the depth value that would be used for the fragment's depth if no shader contained any writes to gl_FragDepth.
+/// [GLSL reference](https://registry.khronos.org/OpenGL-Refpages/gl4/html/gl_FragCoord.xhtml)
+vec4 gl_FragCoord;

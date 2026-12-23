@@ -1,0 +1,123 @@
+# An unordered collection of distinct elements. Membership uses the same equality and hash rules as Hash keys.
+class Set < Enumerable
+
+  # Populate a new set with the distinct elements of the enumerable.
+  def initialize: (_Each[A]) -> untyped
+
+  # Transform each input with the block before removing duplicates.
+  def initialize: (_Each[X]) { (X) -> A } -> untyped
+
+  # Build an empty set.
+  def initialize: (?nil) -> untyped
+
+  # Alias for `&`.
+  def intersection: (::_Each[A]) -> Set
+
+  # Alias for `|`.
+  def union: (::_Each[A]) -> Set
+
+  # Alias for `-`.
+  def difference: (::_Each[A]) -> Set
+
+  # Insert the element unless already present and return the set for chaining.
+  def add: (A) -> Set
+
+  # Insert a new element and return the set. Return `nil` when the element already exists.
+  def add?: (A) -> self?
+
+  # Returns true if the set contains the given object. Note that `include?` and `member?` do not test member equality using `==` as do other Enumerables. See also Enumerable#include?
+  def include?: (A) -> bool
+
+  # Alias for `include?`. Returns true if the set contains the given object. Note that `include?` and `member?` do not test member equality using `==` as do other Enumerables. See also Enumerable#include?
+  def member?: (A) -> bool
+
+  # Returns an enumerator if no block is given.
+  def classify: () { (A) -> X } -> Hash[X, self]
+
+  # Remove every member in place and return the now-empty set.
+  def clear: () -> Set
+
+  # Replaces the elements with ones returned by `collect()`. Returns an enumerator if no block is given.
+  def collect!: () { (A) -> A } -> Set
+
+  # Alias for `collect!`. Replaces the elements with ones returned by `collect()`. Returns an enumerator if no block is given.
+  def map!: () { (A) -> A } -> Set
+
+  # Deletes the given object from the set and returns self. Use `subtract` to delete many items at once.
+  def delete: (A) -> Set
+
+  # Deletes the given object from the set and returns self. If the object is not in the set, returns nil.
+  def delete?: (A) -> self?
+
+  # Deletes every element of the set for which block evaluates to true, and returns self. Returns an enumerator if no block is given.
+  def delete_if: () { (A) -> untyped } -> Set
+
+  # Equivalent to Set#delete_if, but returns nil if no changes were made. Returns an enumerator if no block is given.
+  def reject!: () { (A) -> untyped } -> self?
+
+  # Makes the set compare its elements by their identity and returns self. This method may not be supported by all subclasses of Set.
+  def compare_by_identity: () -> Set
+
+  # Test whether the two collections have no common element.
+  def disjoint?: (Set[A] | Enumerable[A]) -> bool
+
+  # Returns an enumerator if no block is given.
+  def divide: () { (A, A) -> Hash::_Key } -> Set[self]
+
+  # Returns an enumerator if no block is given.
+  def divide: () { (A) -> Hash::_Key } -> Set[self]
+
+  # Calls the given block once for each element in the set, passing the element as parameter. Returns an enumerator if no block is given.
+  def each: () { (A) -> void } -> Set
+
+  # Calls the given block once for each element in the set, passing the element as parameter. Returns an enumerator if no block is given.
+  def each: () -> Enumerator[A, self]
+
+  # Returns true if the set contains no elements.
+  def empty?: () -> bool
+
+  # Returns a new set that is a copy of the set, flattening each containing set recursively.
+  def flatten: () -> Set[untyped]
+
+  # Return true as soon as a common element is found.
+  def intersect?: (Set[A] | Enumerable[A]) -> bool
+
+  # Deletes every element of the set for which block evaluates to false, and returns self. Returns an enumerator if no block is given.
+  def keep_if: () { (A) -> untyped } -> Set
+
+  # Returns the number of elements.
+  def size: () -> Integer
+
+  # Alias for `size`. Returns the number of elements.
+  def length: () -> ::Integer
+
+  # Merges the elements of the given enumerable objects to the set and returns self.
+  def merge: (*_Each[A]) -> Set
+
+  # Returns true if the set is a subset of the given set.
+  def subset?: (self) -> bool
+
+  # Returns true if the set is a proper subset of the given set.
+  def proper_subset?: (self) -> bool
+
+  # Returns true if the set is a superset of the given set.
+  def superset?: (self) -> bool
+
+  # Returns true if the set is a proper superset of the given set.
+  def proper_superset?: (self) -> bool
+
+  # Replace the receiver's contents with the distinct elements of the given enumerable.
+  def replace: (_Each[A]) -> Set
+
+  # Resets the internal state after modification to existing elements and returns self. Elements will be reindexed and deduplicated.
+  def reset: () -> Set
+
+  # Equivalent to Set#keep_if, but returns nil if no changes were made. Returns an enumerator if no block is given.
+  def select!: () { (A) -> untyped } -> self?
+
+  # Deletes every element that appears in the given enumerable object and returns self.
+  def subtract: (_Each[A]) -> Set
+
+  # Collect the set's elements into a new array. Sort the result explicitly when order matters.
+  def to_a: () -> Array[A]
+end

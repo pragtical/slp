@@ -1,0 +1,24 @@
+--- Selects the algorithm used to calculate the challenge and response hashes in digest authentication
+--- Module `mod_auth_digest`. Requires `AllowOverride AuthConfig`.
+---@directive AuthDigestAlgorithm
+---@syntax AuthDigestAlgorithm MD5|MD5-sess
+
+--- URIs that are in the same protection space for digest authentication
+--- Module `mod_auth_digest`. Requires `AllowOverride AuthConfig`.
+---@directive AuthDigestDomain
+---@syntax AuthDigestDomain URI [URI] ...
+
+--- How long the server nonce is valid
+--- Module `mod_auth_digest`. Requires `AllowOverride AuthConfig`.
+---@directive AuthDigestNonceLifetime
+---@syntax AuthDigestNonceLifetime seconds
+
+--- Sets the authentication provider(s) for this location
+--- Module `mod_auth_digest`. Requires `AllowOverride AuthConfig`.
+---@directive AuthDigestProvider
+---@syntax AuthDigestProvider provider-name [provider-name] ...
+
+--- Determines the quality-of-protection to use in digest authentication
+--- Module `mod_auth_digest`. Requires `AllowOverride AuthConfig`.
+---@directive AuthDigestQop
+---@syntax AuthDigestQop none|auth|auth-int [auth|auth-int]

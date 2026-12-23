@@ -1,0 +1,5 @@
+# Protocol for a random source accepted by array sampling and shuffling operations.
+class _Rand
+  # Draw an integer from zero up to but excluding the positive limit.
+  def rand: (::Integer max) -> ::Integer
+end

@@ -1,0 +1,15 @@
+--- Perform pattern matching on val. See reference for details. Syntax: (case data-expression pattern body (where pattern guards*) body (where (or pattern patterns*) guards*) body)
+---@function case(val, ...)
+---@return macro
+
+--- Perform chained pattern matching for a sequence of steps which might fail. The values from the initial expression are matched against the first pattern. If they match, the first body is evaluated and its values are matched against the second pattern, etc. If there is a (catch pat1 body1 pat2 body2 ...) form at the end, any mismatch from the steps will be tried against these patterns in sequence as a fallback just like a normal match. If there is no catch, the mismatched values will be returned as the value of the entire expression.
+---@function case-try(expr, pattern, body, ...)
+---@return macro
+
+--- Perform pattern matching on val, automatically pinning variables in scope. Syntax: (match expression pattern body (where pattern guards*) body (where (or pattern patterns*) guards*) body)
+---@function match(val, ...)
+---@return macro
+
+--- Perform chained pattern matching for a sequence of steps which might fail. The values from the initial expression are matched against the first pattern. If they match, the first body is evaluated and its values are matched against the second pattern, etc. If there is a (catch pat1 body1 pat2 body2 ...) form at the end, any mismatch from the steps will be tried against these patterns in sequence as a fallback just like a normal match. If there is no catch, the mismatched values will be returned as the value of the entire expression.
+---@function match-try(expr, pattern, body, ...)
+---@return macro

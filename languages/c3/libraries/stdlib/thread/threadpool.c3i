@@ -1,0 +1,51 @@
+<*
+  Use `import std::thread::threadpool;` for threadpool support. The module provides `ThreadPoolFn`.
+*>
+module std::thread::threadpool;
+
+  <*
+    Alias for `fn void(any[] args)` in `std::thread::threadpool`.
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  alias ThreadPoolFn;
+
+  <*
+    Join all threads in the pool.
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn void FixedThreadPool.join(&self);
+
+  <*
+    Stop all the threads and cleanup the pool.
+    Any pending work will be processed.
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn void FixedThreadPool.stop_and_destroy(&self);
+
+  <*
+    Stop all the threads and cleanup the pool.
+    Any pending work will be dropped.
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn void? FixedThreadPool.destroy(&self);
+
+  <*
+    @require !self.initialized : "ThreadPool must not be already initialized"
+    @require threads > 0 && threads < 0x1000 : `Threads should be greater than 0 and less than 0x1000`
+    @require queue_size < 0x10000 : `Queue size must be less than 65536`
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn void? FixedThreadPool.init(&self, sz threads, sz queue_size = 0, ThreadSettings thread_settings = {});
+
+  <*
+    Push a new job to the pool.
+    return Excuse if the queue is full, in which case the job is ignored.
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn void? FixedThreadPool.push(&self, ThreadPoolFn func, args...);

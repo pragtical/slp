@@ -1,0 +1,98 @@
+## Describes a Bézier curve in 3D space.
+class Curve3D extends Resource:
+
+  ## Adds a point with the specified `position` relative to the curve's own position, with control points `in` and `out`. Appends the new point at the end of the point list.
+  func add_point(position: Vector3, in: Vector3 = Vector3(0, 0, 0), out: Vector3 = Vector3(0, 0, 0), index: int = -1) -> void: pass
+
+  ## Removes all points from the curve.
+  func clear_points() -> void: pass
+
+  ## Returns the total length of the curve, based on the cached points. Given enough density (see `bake_interval`), it should be approximate enough.
+  func get_baked_length() -> float: pass
+
+  ## Returns the cache of points as a `PackedVector3Array`.
+  func get_baked_points() -> PackedVector3Array: pass
+
+  ## Returns the cache of tilts as a `PackedFloat32Array`.
+  func get_baked_tilts() -> PackedFloat32Array: pass
+
+  ## Returns the cache of up vectors as a `PackedVector3Array`.
+  func get_baked_up_vectors() -> PackedVector3Array: pass
+
+  ## Returns the closest offset to `to_point`. This offset is meant to be used in `sample_baked` or `sample_baked_up_vector`.
+  func get_closest_offset(to_point: Vector3) -> float: pass
+
+  ## Returns the closest point on baked segments (in curve's local space) to `to_point`.
+  func get_closest_point(to_point: Vector3) -> Vector3: pass
+
+  ## Returns the position of the control point leading to the vertex `idx`. The returned position is relative to the vertex `idx`. If the index is out of bounds, the function sends an error to the console, and returns `(0, 0, 0)`.
+  func get_point_in(idx: int) -> Vector3: pass
+
+  ## Returns the position of the control point leading out of the vertex `idx`. The returned position is relative to the vertex `idx`. If the index is out of bounds, the function sends an error to the console, and returns `(0, 0, 0)`.
+  func get_point_out(idx: int) -> Vector3: pass
+
+  ## Returns the position of the vertex `idx`. If the index is out of bounds, the function sends an error to the console, and returns `(0, 0, 0)`.
+  func get_point_position(idx: int) -> Vector3: pass
+
+  ## Returns the tilt angle in radians for the point `idx`. If the index is out of bounds, the function sends an error to the console, and returns `0`.
+  func get_point_tilt(idx: int) -> float: pass
+
+  ## Deletes the point `idx` from the curve. Sends an error to the console if `idx` is out of bounds.
+  func remove_point(idx: int) -> void: pass
+
+  ## Returns the position between the vertex `idx` and the vertex `idx + 1`, where `t` controls if the point is the first vertex (`t = 0.0`), the last vertex (`t = 1.0`), or in between. Values of `t` outside the range (`0.0 >= t <=1`) give strange, but predictable results.
+  func sample(idx: int, t: float) -> Vector3: pass
+
+  ## Returns a point within the curve at position `offset`, where `offset` is measured as a distance in 3D units along the curve. To do that, it finds the two cached points where the `offset` lies between, then interpolates the values. This interpolation is cubic if `cubic` is set to `true`, or linear if set to `false`.
+  func sample_baked(offset: float = 0.0, cubic: bool = false) -> Vector3: pass
+
+  ## Returns an up vector within the curve at position `offset`, where `offset` is measured as a distance in 3D units along the curve. To do that, it finds the two cached up vectors where the `offset` lies between, then interpolates the values. If `apply_tilt` is `true`, an interpolated tilt is applied to the interpolated up vector.
+  func sample_baked_up_vector(offset: float, apply_tilt: bool = false) -> Vector3: pass
+
+  ## Returns a `Transform3D` with `origin` as point position, `basis.x` as sideway vector, `basis.y` as up vector, `basis.z` as forward vector. When the curve length is 0, there is no reasonable way to calculate the rotation, all vectors aligned with global space axes. See also `sample_baked`.
+  func sample_baked_with_rotation(offset: float = 0.0, cubic: bool = false, apply_tilt: bool = false) -> Transform3D: pass
+
+  ## Returns the position at the vertex `fofs`. It calls `sample` using the integer part of `fofs` as `idx`, and its fractional part as `t`.
+  func samplef(fofs: float) -> Vector3: pass
+
+  ## Sets the position of the control point leading to the vertex `idx`. If the index is out of bounds, the function sends an error to the console. The position is relative to the vertex.
+  func set_point_in(idx: int, position: Vector3) -> void: pass
+
+  ## Sets the position of the control point leading out of the vertex `idx`. If the index is out of bounds, the function sends an error to the console. The position is relative to the vertex.
+  func set_point_out(idx: int, position: Vector3) -> void: pass
+
+  ## Sets the position for the vertex `idx`. If the index is out of bounds, the function sends an error to the console.
+  func set_point_position(idx: int, position: Vector3) -> void: pass
+
+  ## Sets the tilt angle in radians for the point `idx`. If the index is out of bounds, the function sends an error to the console.
+  func set_point_tilt(idx: int, tilt: float) -> void: pass
+
+  ## Returns a list of points along the curve, with a curvature controlled point density. That is, the curvier parts will have more points than the straighter parts.
+  func tessellate(max_stages: int = 5, tolerance_degrees: float = 4) -> PackedVector3Array: pass
+
+  ## Returns a list of points along the curve, with almost uniform density. `max_stages` controls how many subdivisions a curve segment may face before it is considered approximate enough. Each subdivision splits the segment in half, so the default 5 stages may mean up to 32 subdivisions per curve segment. Increase with care!
+  func tessellate_even_length(max_stages: int = 5, tolerance_length: float = 0.2) -> PackedVector3Array: pass
+
+  ## The distance in meters between two adjacent cached points. Changing it forces the cache to be recomputed the next time the `get_baked_points` or `get_baked_length` function is called. The smaller the distance, the more points in the cache and the more memory it will consume, so use with care.
+  var bake_interval: float
+
+  ## If `true`, and the curve has more than 2 control points, the last point and the first one will be connected in a loop.
+  var closed: bool
+
+  ## The number of points describing the curve.
+  var point_count: int
+
+  ## The position of the control point leading to the vertex at `index`.
+  var point_{index}/in: Vector3
+
+  ## The position of the control point leading out of the vertex at `index`.
+  var point_{index}/out: Vector3
+
+  ## The position of for the vertex at `index`.
+  var point_{index}/position: Vector3
+
+  ## The tilt angle in radians for the point at `index`.
+  var point_{index}/tilt: float
+
+  ## If `true`, the curve will bake up vectors used for orientation. This is used when `PathFollow3D.rotation_mode` is set to `PathFollow3D.ROTATION_ORIENTED`. Changing it forces the cache to be recomputed.
+  var up_vector_enabled: bool

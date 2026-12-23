@@ -1,0 +1,15 @@
+# ThreadGroup provides a means of keeping track of a number of threads as a group.
+class ThreadGroup
+
+  # Adds the given `thread` to this group, removing it from any other group to which it may have previously been a member.
+  def add: (Thread thread) -> ThreadGroup
+
+  # Prevents threads from being added to or removed from the receiving ThreadGroup.
+  def enclose: () -> ThreadGroup
+
+  # Returns `true` if the `thgrp` is enclosed. See also ThreadGroup#enclose.
+  def enclosed?: () -> bool
+
+  # Returns an array of all existing Thread objects that belong to this group.
+  def list: () -> Array[Thread]
+end

@@ -1,0 +1,39 @@
+# Class Data provides a convenient way to define simple classes for value-alike objects.
+class Data
+
+  # Defines a new Data class.
+  def self.define: (*Symbol) ?{ (KLASS) [self: KLASS] -> void } -> KLASS
+
+  # Unavailable on complex numbers. Apply `new` to a suitable real component or magnitude instead.
+  def self.new: () -> bot
+
+  # Unavailable on complex numbers. Apply `allocate` to a suitable real component or magnitude instead.
+  def self.allocate: () -> bot
+
+  # Returns the values in `self` as an array, to use in pattern matching:
+  def deconstruct: () -> Array[untyped]
+
+  # Returns a hash of the name/value pairs, to use in pattern matching.
+  def deconstruct_keys: (?Array[Symbol]?) -> Hash[Symbol, untyped]
+
+  # Equality check that is used when two items of data are keys of a Hash.
+  def eql?: (untyped) -> bool
+
+  # Redefines Object#hash (used to distinguish objects as Hash keys) so that data objects of the same class with same content would have the same `hash` value, and represented the same Hash key.
+  def hash: () -> Integer
+
+  # Returns a string representation of `self`:
+  def inspect: () -> String
+
+  # Returns the member names from `self` as an array:
+  def members: () -> Array[Symbol]
+
+  # Returns Hash representation of the data object.
+  def to_h: () -> Hash[Symbol, untyped]
+
+  # Alias for `inspect`. Returns a string representation of `self`:
+  def to_s: () -> ::String
+
+  # Returns a shallow copy of `self` --- the instance variables of `self` are copied, but not the objects they reference.
+  def with: (**untyped) -> Data
+end

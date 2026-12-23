@@ -1,0 +1,41 @@
+--- Compare source and destination strings, set flags and advance both indices.
+---@instruction cmps
+---@syntax cmps byte ptr [rsi], byte ptr [rdi]
+---@provider GNU as · Intel syntax
+---@example cmps byte ptr [rsi], byte ptr [rdi]
+
+--- Read a port into memory at the destination index and advance that index.
+---@instruction ins
+---@syntax ins byte ptr [rdi], dx
+---@provider GNU as · Intel syntax
+---@example ins byte ptr [rdi], dx
+
+--- Read from the source index into the accumulator and adjust the source index.
+---@instruction lods
+---@syntax lods byte ptr [rsi]
+---@provider GNU as · Intel syntax
+---@example lods byte ptr [rsi]
+
+--- Copy from the source index to the destination index and advance both.
+---@instruction movs
+---@syntax movs byte ptr [rdi], byte ptr [rsi]
+---@provider GNU as · Intel syntax
+---@example movs byte ptr [rdi], byte ptr [rsi]
+
+--- Send data from the source index to a port and advance the source index.
+---@instruction outs
+---@syntax outs dx, byte ptr [rsi]
+---@provider GNU as · Intel syntax
+---@example outs dx, byte ptr [rsi]
+
+--- Compare the accumulator to memory and adjust the destination index.
+---@instruction scas
+---@syntax scas byte ptr [rdi]
+---@provider GNU as · Intel syntax
+---@example scas byte ptr [rdi]
+
+--- Store the accumulator to the destination string and adjust the index.
+---@instruction stos
+---@syntax stos byte ptr [rdi]
+---@provider GNU as · Intel syntax
+---@example stos byte ptr [rdi]

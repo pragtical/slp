@@ -1,0 +1,24 @@
+<*
+  Use `import std::hash::fnv64a;` for fnv64a support. The module provides `hash` and `Fnv64a`.
+*>
+module std::hash::fnv64a;
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  fn ulong hash(char[] data);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void Fnv64a.init(&self);
+  <*
+    Incorporate the next chunk of input into the running state before finalization.
+  *>
+  fn void Fnv64a.update(&self, char[] data);
+  <*
+    Apply update byte to the running state for `hash/fnv64a`. Keep the same algorithm variant across all chunks.
+  *>
+  macro void Fnv64a.update_byte(&self, char c);
+  <*
+    Represents fnv64a in `hash/fnv64a`. Available operations include `init`, `update` and `update_byte`.
+  *>
+  typedef Fnv64a;

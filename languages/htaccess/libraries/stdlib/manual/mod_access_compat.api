@@ -1,0 +1,19 @@
+--- Controls which hosts can access an area of the server
+--- Module `mod_access_compat`. Requires `AllowOverride Limit`.
+---@directive Allow
+---@syntax Allow from all|host|env=[!]env-variable [host|env=[!]env-variable] ...
+
+--- Controls which hosts are denied access to the server
+--- Module `mod_access_compat`. Requires `AllowOverride Limit`.
+---@directive Deny
+---@syntax Deny from all|host|env=[!]env-variable [host|env=[!]env-variable] ...
+
+--- Controls the default access state and the order in which Allow and Deny are evaluated.
+--- Module `mod_access_compat`. Requires `AllowOverride Limit`.
+---@directive Order
+---@syntax Order ordering
+
+--- Interaction between host-level access control and user authentication
+--- Module `mod_access_compat`. Requires `AllowOverride AuthConfig`.
+---@directive Satisfy
+---@syntax Satisfy Any|All

@@ -1,0 +1,24 @@
+<*
+  Use `import std::hash::metro64;` for metro64 support. The module provides `hash` and `MetroHash64`.
+*>
+module std::hash::metro64;
+  <*
+    Finish processing the accumulated input and return the digest. Initialize a new state before processing another message.
+  *>
+  fn ulong MetroHash64.final(&self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  fn ulong hash(char[] data, ulong seed = 0);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void MetroHash64.init(&self, ulong seed = 0);
+  <*
+    Incorporate the next chunk of input into the running state before finalization.
+  *>
+  fn void MetroHash64.update(&self, char[] data);
+  <*
+    Represents metro hash64 in `hash/metro64`. Available operations include `final`, `init` and `update`.
+  *>
+  struct MetroHash64;

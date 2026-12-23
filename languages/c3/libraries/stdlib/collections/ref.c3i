@@ -1,0 +1,253 @@
+<*
+Reference wrappers that move a pointer's nullability into its type.
+
+`NonNull{Type}` is a pointer asserted to never be null. It is `inline`, so it
+converts implicitly to `Type*` and costs nothing to pass around. Its invariant
+rests on contracts: it is checked in safe builds and assumed under `--safe=no`.
+
+`Nullable{Type}` is a pointer that may be null and cannot be read without
+handling that. It has no implicit conversion to `Type*` and cannot be
+dereferenced; every accessor yields an Optional instead. The type checker
+enforces this in every build, safe or not.
+
+Widen with `NonNull.to_nullable`, which always succeeds, and narrow with
+`Nullable.to_nonnull`, which returns an Optional.
+
+int x = 42;
+NonNull{int} nn = ref::nonnull(&x);
+Nullable{int} n = nn.to_nullable();
+
+if (try p = n.get()) *p = 7;       // checked access
+int v = n.value() ?? -1;           // or fall back to a default
+NonNull{int} back = n.to_nonnull()!!;
+*>
+module std::collections::ref;
+
+  <*
+    Failure indicating null. Match `NULL` when handling an optional result from `std::collections::ref`.
+  *>
+  excuse NULL;
+
+  <*
+    Read the pointed-at value, as an Optional. Only index 0 is meaningful:
+    a nullable reference points at a single value, not at an array.
+
+    @param self : "The reference to read"
+    @param index : "The index, should always be 0"
+    @return "A copy of the value"
+    @return? NULL : "If it is null"
+
+    @require index == 0 : "Only index 0 is valid"
+  *>
+  fn Type? Nullable._get_index(self, sz index);
+
+  <*
+    Print the pointed-at value, or `<INVALID REF>` if the reference is null.
+
+    @param [&in] self : "The reference to print"
+    @param [&inout] f : "The formatter to print to"
+    @return "The number of characters written"
+  *>
+  fn sz? NonNull.to_format(&self, Formatter* f);
+
+  <*
+    Print the pointed-at value, or `<NULL>` if the reference is null.
+
+    @param [&in] self : "The reference to print"
+    @param [&inout] f : "The formatter to print to"
+    @return "The number of characters written"
+  *>
+  fn sz? Nullable.to_format(&self, Formatter* f);
+
+  <*
+    Point a non-null reference at a new value, failing if it is null.
+
+    The reference is left untouched when the value is null.
+
+    @param [&out] self
+    @param [in] value : "The new pointer"
+    @return? NULL : "If the value was null"
+  *>
+  fn void? NonNull.set_try(&self, Type* value);
+
+  <*
+    Narrow a nullable reference to a non-null one.
+
+    @param self : "The reference to narrow"
+    @return "A non-null reference to the same pointee"
+    @return? NULL : "If it is null"
+  *>
+  macro NonNull? Nullable.to_nonnull(self);
+
+  <*
+    Widen a non-null reference to a nullable one. This always succeeds.
+
+    @param self : "The reference to widen"
+    @return "A nullable reference to the same pointee"
+  *>
+  macro Nullable NonNull.to_nullable(self);
+
+  <*
+    Return a copy of the value a non-null reference points at.
+
+    @param self : "The reference to read"
+    @return "A copy of the value"
+
+    @require (void*)self != null : "The value must be initialized"
+  *>
+  macro Type NonNull.value(self);
+
+  <*
+    Return the pointer held by a non-null reference.
+
+    @param self : "The reference to unwrap"
+    @return "The pointer, which is never null"
+
+    @require (void*)self != null : "The value must be initialized"
+    @ensure return != null
+  *>
+  macro Type* NonNull.get(self);
+
+  <*
+    Return the pointer held by a nullable reference.
+
+    @param self : "The reference to unwrap"
+    @return "The pointer, which is never null"
+    @return? NULL : "If it is null"
+    @ensure return != null
+  *>
+  macro Type*? Nullable.get(self);
+
+  <*
+    Set a value to the address of the nullable, returning an Empty if it fails. Only index 0 is meaningful:
+    a nullable reference points at a single value, not at an array.
+
+    @param self : "The reference to write through"
+    @param index : "The index, should always be 0"
+    @param #val : "The value to set it to"
+    @return "The value that was written"
+    @return? NULL : "If it is null"
+
+    @require [index] index == 0 : "Only index 0 is valid"
+  *>
+  macro Type? Nullable._set_index(self, sz index, Type #val);
+
+  <*
+    Return a copy of the value a nullable reference points at.
+
+    @param self : "The reference to read"
+    @return "A copy of the value"
+    @return? NULL : "If it is null"
+  *>
+  macro Type? Nullable.value(self);
+
+  <*
+    Compare two references by pointer identity, not by value.
+
+    @param self : "The reference to compare"
+    @param other : "A pointer, or a reference, to the same type"
+    @return "True if both hold the same pointer"
+
+    @require (void*)self != null : "The value must be initialized"
+    @require [other] @_is_valid_arg(Type, other) : "Expected the parameter to hold a pointer of the same type"
+  *>
+  macro bool NonNull.equals(self, other);
+
+  <*
+    Compare the pointed-at values of two references.
+
+    Available when `Type` is comparable with `==`.
+
+    @param self : "The reference to compare"
+    @param other : "A pointer, or a reference, to the same type"
+    @return "True if both point at equal values"
+
+    @require (void*)self != null : "The value must be initialized"
+    @require [other] @_is_valid_arg(Type, other) : "Expected the parameter to hold a pointer of the same type"
+  *>
+  macro bool NonNull.value_equals(self, other);
+
+  <*
+    Compare two references by pointer identity, not by value.
+
+    Two null references are equal.
+
+    @param self : "The reference to compare"
+    @param other : "A pointer, or a reference, to the same type"
+    @return "True if both hold the same pointer"
+
+    @require [other] @_is_valid_arg(Type, other) : "Expected the parameter to hold a pointer of the same type"
+  *>
+  macro bool Nullable.equals(self, other);
+
+  <*
+    Compare the pointed-at values of two references.
+
+    References to the same pointer are equal, so two null references are equal.
+    A null reference never equals a non-null one. Available when `Type` is
+    comparable with `==`.
+
+    @param self : "The reference to compare"
+    @param other : "A pointer, or a reference, to the same type"
+    @return "True if both point at equal values, or both are null"
+
+    @require [other] @_is_valid_arg(Type, other) : "Expected the parameter to hold a pointer of the same type"
+  *>
+  macro bool Nullable.value_equals(self, other);
+
+  <*
+    Wrap a pointer in a non-null reference.
+
+    @param [&in] value : "The pointer to wrap, which may not be null"
+    @return "A reference holding the pointer"
+
+    @require [value] @kindof(value) == POINTER : "Expected a pointer"
+  *>
+  macro nonnull(value);
+
+  <*
+    Wrap a pointer in a non-null reference, failing if it is null.
+
+    @param [in] value : "The pointer to wrap"
+    @return "A reference holding the pointer"
+    @return? NULL : "If the value was null"
+
+    @require [value] @kindof(value) == POINTER : "Expected a pointer"
+  *>
+  macro nonnull_try(value);
+
+  <*
+    Wrap a pointer in a nullable reference.
+
+    @param [in] value : "The pointer to wrap, which may be null"
+    @return "A reference holding the pointer"
+
+    @require [value] @kindof(value) == POINTER : "Expected a pointer"
+  *>
+  macro nullable(value);
+
+  <*
+    Point a non-null reference at a new value.
+
+    @param [&out] self
+    @param [&in] value : "The new pointer, which may not be null"
+  *>
+  macro void NonNull.set(&self, Type* value);
+
+  <*
+    Point a nullable reference at a new value, which may be null.
+
+    @param [&out] self
+    @param [in] value : "The new pointer"
+  *>
+  macro void Nullable.set(&self, Type* value);
+
+  <*
+    A non null reference
+  *>
+  typedef NonNull;
+
+  <*
+    A reference that may be null, and that cannot be read without checking
+  *>
+  typedef Nullable;

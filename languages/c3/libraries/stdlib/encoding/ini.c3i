@@ -1,0 +1,176 @@
+<*
+  Use `import std::encoding::ini;` for ini support. The module provides `DuplicateKeyBehavior`, `encode`, `tencode` and `save`.
+*>
+module std::encoding::ini;
+  <*
+    Global in `encoding/ini`, defined as `""`.
+  *>
+  const String GLOBAL;
+  <*
+    Represents duplicate key behavior in `encoding/ini`. Refer to the type as `DuplicateKeyBehavior` in declarations that use this module.
+  *>
+  enum DuplicateKeyBehavior;
+
+  <*
+    Failure indicating duplicate key. Match `DUPLICATE_KEY` when handling an optional result from `std::encoding::ini`.
+  *>
+  excuse DUPLICATE_KEY;
+
+  <*
+    Failure indicating invalid key. Match `INVALID_KEY` when handling an optional result from `std::encoding::ini`.
+  *>
+  excuse INVALID_KEY;
+
+  <*
+    Failure indicating invalid section. Match `INVALID_SECTION` when handling an optional result from `std::encoding::ini`.
+  *>
+  excuse INVALID_SECTION;
+
+  <*
+    Parse an INI-formatted stream into an Object.
+
+    The returned Object is a map whose keys are section names (or ini::GLOBAL
+    for keys that appear before any section header). Each value is itself an
+    Object map from key strings to string Objects.
+
+    Call obj.free() when done, or use a temp/arena allocator.
+    @param [&inout] allocator
+    @param stream                 : "The stream to read from"
+    @param delimiter              : "Key/value separator: '=' or ':' (default: '=')"
+    @param trim_values            : "Strip surrounding whitespace from values (default: true)"
+    @param allow_global_keys      : "Keys before the first section (default: true)"
+    @param allow_hash_comments    : "Treat # as a comment char (default: true)"
+    @param allow_inline_comments  : "Strip trailing inline comments from values (default: false)."
+    @param on_duplicate_keys      : "What to do on duplicate keys (default: OVERWRITE)"
+    @param [out] error_line       : "Reference to write the line with error to (default: null)"
+
+    @return "The data as an Object"
+    @return? INVALID_SECTION      : "If a section is invalid"
+    @return? INVALID_KEY          : "If a key is invalid"
+    @return? DUPLICATE_KEY        : "If a key appears more than once"
+    @return? io::readline!
+  *>
+  fn Object*? load(Allocator allocator, InStream stream, char delimiter = '=', bool trim_values = true, bool allow_global_keys = true, bool allow_hash_comments = true, bool allow_inline_comments = false, DuplicateKeyBehavior on_duplicate_keys = OVERWRITE, int* error_line = null);
+
+  <*
+    Parse an INI-formatted stream into an Object.
+
+    The returned Object is a map whose keys are section names (or ini::GLOBAL
+    for keys that appear before any section header). Each value is itself an
+    Object map from key strings to string Objects.
+
+    This function will forward to ini::load with a temp allocator.
+
+    @param stream                 : "The stream to read from"
+    @param delimiter              : "Key/value separator: '=' or ':' (default: '=')"
+    @param trim_values            : "Strip surrounding whitespace from values (default: true)"
+    @param allow_global_keys      : "Keys before the first section (default: true)"
+    @param allow_hash_comments    : "Treat # as a comment char (default: true)"
+    @param allow_inline_comments  : "Strip trailing inline comments from values (default: false)."
+    @param on_duplicate_keys      : "What to do on duplicate keys (default: OVERWRITE)"
+    @param [out] error_line       : "Reference to write the line with error to (default: null)"
+
+    @return "The data as an Object"
+    @return? INVALID_SECTION      : "If a section is invalid"
+    @return? INVALID_KEY          : "If a key is invalid"
+    @return? DUPLICATE_KEY        : "If a key appears more than once"
+  *>
+  fn Object*? load_temp(InStream stream, char delimiter = '=', bool trim_values = true, bool allow_global_keys = true, bool allow_hash_comments = true, bool allow_inline_comments = false, DuplicateKeyBehavior on_duplicate_keys = OVERWRITE, int* error_line = null);
+
+  <*
+    Parse an INI-formatted stream into an Object.
+
+    The returned Object is a map whose keys are section names (or ini::GLOBAL
+    for keys that appear before any section header). Each value is itself an
+    Object map from key strings to string Objects.
+
+    Call obj.free() when done, or use a temp/arena allocator.
+    @param [&inout] allocator
+    @param string                 : "The string to read from"
+    @param delimiter              : "Key/value separator: '=' or ':' (default: '=')"
+    @param trim_values            : "Strip surrounding whitespace from values (default: true)"
+    @param allow_global_keys      : "Keys before the first section (default: true)"
+    @param allow_hash_comments    : "Treat # as a comment char (default: true)"
+    @param allow_inline_comments  : "Strip trailing inline comments from values (default: false)."
+    @param on_duplicate_keys      : "What to do on duplicate keys (default: OVERWRITE)"
+    @param [out] error_line       : "Reference to write the line with error to (default: null)"
+
+    @return "The data as an Object"
+    @return? INVALID_SECTION      : "If a section is invalid"
+    @return? INVALID_KEY          : "If a key is invalid"
+    @return? DUPLICATE_KEY        : "If a key appears more than once"
+  *>
+  fn Object*? parse(Allocator allocator, String string, char delimiter = '=', bool trim_values = true, bool allow_global_keys = true, bool allow_hash_comments = true, bool allow_inline_comments = false, DuplicateKeyBehavior on_duplicate_keys = OVERWRITE, int* error_line = null);
+
+  <*
+    Parse an INI-formatted stream into an Object.
+
+    The returned Object is a map whose keys are section names (or ini::GLOBAL
+    for keys that appear before any section header). Each value is itself an
+    Object map from key strings to string Objects.
+
+    This function will call ini::parse with the temp allocator.
+
+    @param string                 : "The string to read from"
+    @param delimiter              : "Key/value separator: '=' or ':' (default: '=')"
+    @param trim_values            : "Strip surrounding whitespace from values (default: true)"
+    @param allow_global_keys      : "Keys before the first section (default: true)"
+    @param allow_hash_comments    : "Treat # as a comment char (default: true)"
+    @param allow_inline_comments  : "Strip trailing inline comments from values (default: false)."
+    @param on_duplicate_keys      : "What to do on duplicate keys (default: OVERWRITE)"
+    @param [out] error_line       : "Reference to write the line with error to (default: null)"
+
+    @return "The data as an Object"
+    @return? INVALID_SECTION      : "If a section is invalid"
+    @return? INVALID_KEY          : "If a key is invalid"
+    @return? DUPLICATE_KEY        : "If a key appears more than once"
+  *>
+  fn Object*? tparse(String string, char delimiter = '=', bool trim_values = true, bool allow_global_keys = true, bool allow_hash_comments = true, bool allow_inline_comments = false, DuplicateKeyBehavior on_duplicate_keys = OVERWRITE, int* error_line = null);
+
+  <*
+    Serialize an INI Object back to INI text.
+
+    Expects obj to be a map of section-name -> Object map of key -> string Object,
+    as produced by parse().  Section order is not guaranteed.
+    @param [&inout] allocator     : "The allocator to use for allocating the resulting string"
+    @param obj                    : "An Object map of section-name → Object map of key → String Object"
+    @param delimiter              : "Key/value separator: '=' or ':' (default: '=')"
+    @param pad_delimiter          : "Surround delimiter with spaces when encoding: 'k = v' vs 'k=v' (default: true)"
+
+    @require obj.is_map() : "Expected a map of section to keys"
+    @return "The encoded string, allocated using the allocator"
+  *>
+  fn String encode(Allocator allocator, Object* obj, char delimiter = '=', bool pad_delimiter = true);
+
+  <*
+    Serialize an INI Object back to INI text.
+
+    Expects obj to be a map of section-name -> Object map of key -> string Object,
+    as produced by parse().  Section order is not guaranteed.
+
+    This function returns a temporary string.
+
+    @param obj                    : "An Object map of section-name → Object map of key → String Object"
+    @param delimiter              : "Key/value separator: '=' or ':' (default: '=')"
+    @param pad_delimiter          : "Surround delimiter with spaces when encoding: 'k = v' vs 'k=v' (default: true)"
+
+    @require obj.is_map() : "Expected a map of section to keys"
+    @return "The encoded string, allocated on the temp allocator"
+  *>
+  fn String tencode(Object* obj, char delimiter = '=', bool pad_delimiter = true);
+
+  <*
+    Serialize an INI Object back to INI text.
+
+    Expects obj to be a map of section-name -> Object map of key -> string Object,
+    as produced by parse().  Section order is not guaranteed.
+    @param stream                 : "The stream to write to"
+    @param obj                    : "An Object map of section-name → Object map of key → String Object"
+    @param delimiter              : "Key/value separator: '=' or ':' (default: '=')"
+    @param pad_delimiter          : "Surround delimiter with spaces when encoding: 'k = v' vs 'k=v' (default: true)"
+
+    @require obj.is_map() : "Expected a map of section to keys"
+    @return "The number of bytes written"
+    @return? io::fprintfn! : "If a stream write fails"
+  *>
+  fn long? save(OutStream stream, Object* obj, char delimiter = '=', bool pad_delimiter = true);

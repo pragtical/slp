@@ -1,0 +1,78 @@
+--- An ordered mutable collection. Use zero-based indices or negative indices relative to the end.
+---@class list
+---@container list
+
+--- Current number of elements. Appending or removing an item changes this value.
+---@property len
+---@scope list
+---@type number
+
+--- Append an item to the list. Use with `pop` for a last-in, first-out stack.
+---@method push(value)
+---@scope list
+---@return list
+
+--- Remove and return the last item. Check `len` before popping an empty list.
+---@method pop()
+---@scope list
+---@return value
+
+--- Combine the supplied elements using a separator.
+---@method join(delimiter = " ")
+---@scope list
+---@return string
+
+--- Order elements using the supplied comparison or the default ordering.
+---@method sort(key = null)
+---@scope list
+---@return list
+
+--- Test a key or index before accessing it. A present key can still contain `null`.
+---@method hasIndex(index)
+---@scope list
+---@return number
+
+--- List valid indices or keys. Use `for key in obj.indexes` to visit stored entries.
+---@method indexes()
+---@scope list
+---@return list
+
+--- Search for a value, optionally starting after the specified key. A miss returns `null`.
+---@method indexOf(value, after = null)
+---@scope list
+---@return value
+
+--- Insert a value at an index. Strings produce a new string while list insertion changes the list.
+---@method insert(index, value)
+---@scope list
+---@return value
+
+--- Remove and return the first list item. Pair with `push` to implement a queue. Map ordering is unspecified.
+---@method pull()
+---@scope list
+---@return value
+
+--- Randomly reorder the stored values in place. Copy first to preserve their original order.
+---@method shuffle()
+---@scope list
+---@return value
+
+--- Add the numeric values of a list or map. Divide by `len` only when the collection is nonempty.
+---@method sum()
+---@scope list
+---@return number
+
+--- Remove an entry by index or key. On a string, return text with the specified substring removed.
+---@method remove(k)
+---@scope list
+---@return value
+
+--- Replace matching values up to the optional count. Save the returned value when working with strings.
+---@method replace(oldval, newval, maxCount = null)
+---@scope list
+---@return value
+
+--- Collect the stored values into a list. For a string, this produces individual characters.
+---@method values()
+---@scope list
+---@return list

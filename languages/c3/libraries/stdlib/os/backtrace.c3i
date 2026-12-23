@@ -1,0 +1,98 @@
+<*
+Use `import std::os::backtrace;` to access the target-specific declarations supported by your build.
+*>
+module std::os::backtrace;
+
+  <*
+    Alias for `List{Backtrace}` in `std::os::backtrace`.
+  *>
+  alias BacktraceList;
+
+  <*
+    Platform type from `std::os::backtrace`. Use `backtrace::symbolize_backtrace` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  alias symbolize_backtrace;
+
+  <*
+    Use the named platform constant `backtrace::BACKTRACE_UNKNOWN`. A target definition is `{ 0, "", "", "", 0, null, false }`.
+  *>
+  const Backtrace BACKTRACE_UNKNOWN;
+
+  <*
+    Failure indicating executable path not found. Match `EXECUTABLE_PATH_NOT_FOUND` when handling an optional result from `std::os::backtrace`.
+  *>
+  excuse EXECUTABLE_PATH_NOT_FOUND;
+
+  <*
+    Failure indicating image not found. Match `IMAGE_NOT_FOUND` when handling an optional result from `std::os::backtrace`.
+  *>
+  excuse IMAGE_NOT_FOUND;
+
+  <*
+    Failure indicating no backtrace symbols. Match `NO_BACKTRACE_SYMBOLS` when handling an optional result from `std::os::backtrace`.
+  *>
+  excuse NO_BACKTRACE_SYMBOLS;
+
+  <*
+    Failure indicating resolution failed. Match `RESOLUTION_FAILED` when handling an optional result from `std::os::backtrace`.
+  *>
+  excuse RESOLUTION_FAILED;
+
+  <*
+    Failure indicating segment not found. Match `SEGMENT_NOT_FOUND` when handling an optional result from `std::os::backtrace`.
+  *>
+  excuse SEGMENT_NOT_FOUND;
+
+  <*
+    Call `Backtrace.init` from `std::os::backtrace`. Check the target feature before relying on this platform API.
+  *>
+  fn Backtrace* Backtrace.init(&self, Allocator allocator, sz offset, String function, String object_file, String file = "", int line = 0);
+
+  <*
+    Call `symbolize_backtrace` from `std::os::backtrace`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!LINUX & !WIN32 & !DARWIN & !OPENBSD)`.
+  *>
+  fn BacktraceList? symbolize_backtrace(Allocator allocator, void*[] backtrace);
+
+  <*
+    Returns the symbolized backtrace as a string.
+  *>
+  fn String? get(Allocator allocator);
+
+  <*
+    Call `Backtrace.equals` from `std::os::backtrace`. Check the target feature before relying on this platform API.
+  *>
+  fn bool Backtrace.equals(self, Backtrace other);
+
+  <*
+    Call `Backtrace.has_file` from `std::os::backtrace`. Check the target feature before relying on this platform API.
+  *>
+  fn bool Backtrace.has_file(&self);
+
+  <*
+    Call `Backtrace.is_unknown` from `std::os::backtrace`. Check the target feature before relying on this platform API.
+  *>
+  fn bool Backtrace.is_unknown(&self);
+
+  <*
+    Call `Backtrace.to_format` from `std::os::backtrace`. Check the target feature before relying on this platform API.
+  *>
+  fn sz? Backtrace.to_format(&self, Formatter* formatter);
+
+  <*
+    Call `Backtrace.free` from `std::os::backtrace`. Check the target feature before relying on this platform API.
+  *>
+  fn void Backtrace.free(&self);
+
+  <*
+    Call `capture_current` from `std::os::backtrace`. Check the target feature before relying on this platform API.
+  *>
+  fn void*[] capture_current(void*[] buffer);
+
+  <*
+    Platform type from `std::os::backtrace`. Use `backtrace::Backtrace` for the target ABI instead of assuming a fixed layout.
+  *>
+  struct Backtrace;

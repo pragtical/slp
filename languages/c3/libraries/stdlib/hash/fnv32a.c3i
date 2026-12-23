@@ -1,0 +1,24 @@
+<*
+  Use `import std::hash::fnv32a;` for fnv32a support. The module provides `hash` and `Fnv32a`.
+*>
+module std::hash::fnv32a;
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  fn uint hash(char[] data);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void Fnv32a.init(&self);
+  <*
+    Incorporate the next chunk of input into the running state before finalization.
+  *>
+  fn void Fnv32a.update(&self, char[] data);
+  <*
+    Apply update byte to the running state for `hash/fnv32a`. Keep the same algorithm variant across all chunks.
+  *>
+  macro void Fnv32a.update_byte(&self, char c);
+  <*
+    Represents fnv32a in `hash/fnv32a`. Available operations include `init`, `update` and `update_byte`.
+  *>
+  typedef Fnv32a;

@@ -1,0 +1,13 @@
+--- Detect a rising edge. Call the same instance each scan to preserve its previous input.
+---@class R_TRIG
+---@container R_TRIG
+
+--- Sample this signal once per call.
+---@property CLK
+---@scope R_TRIG
+---@type BOOL
+
+--- True for one scan on a transition from false to true.
+---@property Q
+---@scope R_TRIG
+---@type BOOL

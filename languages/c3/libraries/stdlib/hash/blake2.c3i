@@ -1,0 +1,200 @@
+<*
+  Use `import std::hash::blake2;` for blake2 support. The module provides `b`, `b_224`, `b_256` and `b_384`.
+*>
+module std::hash::blake2;
+
+  <*
+    Alias for `blake2b_hash` in `std::hash::blake2`.
+  *>
+  alias b;
+
+  <*
+    Alias for `blake2b_224` in `std::hash::blake2`.
+  *>
+  alias b_224;
+
+  <*
+    Alias for `blake2b_256` in `std::hash::blake2`.
+  *>
+  alias b_256;
+
+  <*
+    Alias for `blake2b_384` in `std::hash::blake2`.
+  *>
+  alias b_384;
+
+  <*
+    Alias for `blake2b_512` in `std::hash::blake2`.
+  *>
+  alias b_512;
+
+  <*
+    Alias for `blake2s_hash` in `std::hash::blake2`.
+  *>
+  alias s;
+
+  <*
+    Alias for `blake2s_128` in `std::hash::blake2`.
+  *>
+  alias s_128;
+
+  <*
+    Alias for `blake2s_160` in `std::hash::blake2`.
+  *>
+  alias s_160;
+
+  <*
+    Alias for `blake2s_224` in `std::hash::blake2`.
+  *>
+  alias s_224;
+
+  <*
+    Alias for `blake2s_256` in `std::hash::blake2`.
+  *>
+  alias s_256;
+  <*
+    Size 128 in `hash/blake2`, defined as `16`.
+  *>
+  const SIZE_128;
+  <*
+    Size 160 in `hash/blake2`, defined as `20`.
+  *>
+  const SIZE_160;
+  <*
+    Size 224 in `hash/blake2`, defined as `28`.
+  *>
+  const SIZE_224;
+  <*
+    Size 256 in `hash/blake2`, defined as `32`.
+  *>
+  const SIZE_256;
+  <*
+    Size 384 in `hash/blake2`, defined as `48`.
+  *>
+  const SIZE_384;
+  <*
+    Size 512 in `hash/blake2`, defined as `64`.
+  *>
+  const SIZE_512;
+
+  <*
+    Core compression inline function for Blake2b.
+  *>
+  fn void Blake2b._compress(&self, char[BLAKE2B_BLOCKBYTES] block);
+
+  <*
+    Blake2b initialization method. Presents various options for customizing the hash output.
+
+    @param out_len : "The desired output length from the hash function."
+    @param [in] key : "An optional key value to use (keys the entire hash value to give HMAC-like functionality)."
+    @param [in] salt : "An optional salt value to use when generating the hash."
+    @param [in] personal : "An optional personalization value to use when generating the hash."
+
+    @require out_len > 0 && out_len <= BLAKE2B_OUTBYTES : "Blake2 output length must be within the proper range."
+    @require !key.ptr || (key.len > 0 && key.len <= BLAKE2B_KEYBYTES) : "A specified key's length must be within the proper range."
+    @require !salt.ptr || (salt.len > 0 && salt.len <= BLAKE2B_SALTBYTES) : "A specified salt's length must be within the proper range."
+    @require !personal.ptr || (personal.len > 0 && personal.len <= BLAKE2B_PERSONALBYTES) : "A specified personalization's length must be within the proper range."
+  *>
+  fn void Blake2b.init(&self, sz out_len, char[] key = {}, char[] salt = {}, char[] personal = {});
+
+  <*
+    Add more data to the hash context or stream.
+
+    @param [in] data : "The data to ingest into the hash context."
+  *>
+  fn void Blake2b.update(&self, char[] data);
+
+  <*
+    Core compression inline function for Blake2s.
+  *>
+  fn void Blake2s._compress(&self, char[BLAKE2S_BLOCKBYTES] block);
+
+  <*
+    Blake2s initialization method. Presents various options
+
+    @param out_len : "The desired output length from the hash function."
+    @param [in] key : "An optional key value to use (keys the entire hash value to give HMAC-like functionality)."
+    @param [in] salt : "An optional salt value to use when generating the hash."
+    @param [in] personal : "An optional personalization value to use when generating the hash."
+
+    @require out_len > 0 && out_len <= BLAKE2S_OUTBYTES : "Blake2 output length must be within the proper range."
+    @require !key.ptr || (key.len > 0 && key.len <= BLAKE2S_KEYBYTES) : "A specified key's length must be within the proper range."
+    @require !salt.ptr || (salt.len > 0 && salt.len <= BLAKE2S_SALTBYTES) : "A specified salt's length must be within the proper range."
+    @require !personal.ptr || (personal.len > 0 && personal.len <= BLAKE2B_PERSONALBYTES) : "A specified personalization's length must be within the proper range."
+  *>
+  fn void Blake2s.init(&self, sz out_len, char[] key = {}, char[] salt = {}, char[] personal = {});
+
+  <*
+    Add more data to the hash context or stream.
+
+    @param [in] data : "The data to ingest into the hash context."
+  *>
+  fn void Blake2s.update(&self, char[] data);
+  <*
+    Apply blake2b 224 to the running state for `hash/blake2`. Keep the same algorithm variant across all chunks.
+  *>
+  macro blake2b_224(data, char[] key = {}, char[] salt = {});
+  <*
+    Apply blake2b 256 to the running state for `hash/blake2`. Keep the same algorithm variant across all chunks.
+  *>
+  macro blake2b_256(data, char[] key = {}, char[] salt = {});
+  <*
+    Apply blake2b 384 to the running state for `hash/blake2`. Keep the same algorithm variant across all chunks.
+  *>
+  macro blake2b_384(data, char[] key = {}, char[] salt = {});
+  <*
+    Apply blake2b 512 to the running state for `hash/blake2`. Keep the same algorithm variant across all chunks.
+  *>
+  macro blake2b_512(data, char[] key = {}, char[] salt = {});
+
+  <*
+    @require $defined(data[0]) &&& $Typeof(data[0]) == char : "Input data must be a char slice, char array, or string value."
+  *>
+  macro blake2b_hash($out_len, data, char[] key = {}, char[] salt = {});
+  <*
+    Apply blake2s 128 to the running state for `hash/blake2`. Keep the same algorithm variant across all chunks.
+  *>
+  macro blake2s_128(data, char[] key = {}, char[] salt = {});
+  <*
+    Apply blake2s 160 to the running state for `hash/blake2`. Keep the same algorithm variant across all chunks.
+  *>
+  macro blake2s_160(data, char[] key = {}, char[] salt = {});
+  <*
+    Apply blake2s 224 to the running state for `hash/blake2`. Keep the same algorithm variant across all chunks.
+  *>
+  macro blake2s_224(data, char[] key = {}, char[] salt = {});
+  <*
+    Apply blake2s 256 to the running state for `hash/blake2`. Keep the same algorithm variant across all chunks.
+  *>
+  macro blake2s_256(data, char[] key = {}, char[] salt = {});
+
+  <*
+    @require $defined(data[0]) &&& $Typeof(data[0]) == char : "Input data must be a char slice, char array, or string value."
+  *>
+  macro blake2s_hash($out_len, data, char[] key = {}, char[] salt = {});
+
+  <*
+    Finalize the hash context and return the hash result at the given size.
+
+    @param [out] into : "Storage buffer for the hash's result. Must have a length >= the size given to the hash context at init."
+
+    @require into.len >= self.outlen : "The specified output slice length MUST be equal to or larger than the initialized output size."
+  *>
+  macro void Blake2b.final(&self, char[] into);
+
+  <*
+    Finalize the hash context and return the hash result at the given size.
+
+    @param [out] into : "Storage buffer for the hash's result. Must have a length >= the size given to the hash context at init."
+
+    @require into.len >= self.outlen : "The specified output slice length MUST be equal to or larger than the initialized output size."
+  *>
+  macro void Blake2s.final(&self, char[] into);
+  <*
+    Represents blake2b in `hash/blake2`. Available operations include `_compress`, `init` and `update`.
+  *>
+  struct Blake2b;
+  <*
+    Represents blake2s in `hash/blake2`. Available operations include `_compress`, `init` and `update`.
+  *>
+  struct Blake2s;

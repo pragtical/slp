@@ -1,0 +1,122 @@
+// Package slices defines various functions useful with slices of any type.
+package slices // import "slices"
+
+// All returns an iterator over index-value pairs in the slice in the usual order.
+func All(s Slice) iter.Seq2[int, E]
+
+// Backward returns an iterator over index-value pairs in the slice, traversing it backward with descending indices.
+func Backward(s Slice) iter.Seq2[int, E]
+
+// Values returns an iterator that yields the slice elements in order.
+func Values(s Slice) iter.Seq[E]
+
+// AppendSeq appends the values from seq to the slice and returns the extended slice. If seq is empty, the result preserves the nilness of s.
+func AppendSeq(s Slice, seq iter.Seq[E]) Slice
+
+// Collect collects values from seq into a new slice and returns it. If seq is empty, the result is nil.
+func Collect(seq iter.Seq[E]) []E
+
+// Sorted collects values from seq into a new slice, sorts the slice, and returns it. If seq is empty, the result is nil.
+func Sorted(seq iter.Seq[E]) []E
+
+// SortedFunc collects values from seq into a new slice, sorts the slice using the comparison function, and returns it. If seq is empty, the result is nil.
+func SortedFunc(seq iter.Seq[E], cmp func(E, E) int) []E
+
+// SortedStableFunc collects values from seq into a new slice. It then sorts the slice while keeping the original order of equal elements, using the comparison function to compare elements. It returns the new slice. If seq is empty, the result is nil.
+func SortedStableFunc(seq iter.Seq[E], cmp func(E, E) int) []E
+
+// Chunk returns an iterator over consecutive sub-slices of up to n elements of s. All but the last sub-slice will have size n. All sub-slices are clipped to have no capacity beyond the length. If s is empty, the sequence is empty: there is no empty slice in the sequence. Chunk panics if n is less than 1.
+func Chunk(s Slice, n int) iter.Seq[Slice]
+
+// Equal reports whether two slices are equal: the same length and all elements equal. If the lengths are different, Equal returns false. Otherwise, the elements are compared in increasing index order, and the comparison stops at the first unequal pair. Empty and nil slices are considered equal. Floating point NaNs are not considered equal.
+func Equal(s1, s2 S) bool
+
+// EqualFunc reports whether two slices are equal using an equality function on each pair of elements. If the lengths are different, EqualFunc returns false. Otherwise, the elements are compared in increasing index order, and the comparison stops at the first index for which eq returns false.
+func EqualFunc(s1 S1, s2 S2, eq func(E1, E2) bool) bool
+
+// Compare compares the elements of s1 and s2, using [cmp.Compare] on each pair of elements. The elements are compared sequentially, starting at index 0, until one element is not equal to the other. The result of comparing the first non-matching elements is returned. If both slices are equal until one of them ends, the shorter slice is considered less than the longer one. The result is 0 if s1 == s2, -1 if s1 < s2, and +1 if s1 > s2.
+func Compare(s1, s2 S) int
+
+// CompareFunc is like [Compare] but uses a custom comparison function on each pair of elements. The result is the first non-zero result of cmp; if cmp always returns 0 the result is 0 if len(s1) == len(s2), -1 if len(s1) < len(s2), and +1 if len(s1) > len(s2).
+func CompareFunc(s1 S1, s2 S2, cmp func(E1, E2) int) int
+
+// Index returns the index of the first occurrence of v in s, or -1 if not present.
+func Index(s S, v E) int
+
+// IndexFunc returns the first index i satisfying f(s[i]), or -1 if none do.
+func IndexFunc(s S, f func(E) bool) int
+
+// Contains reports whether v is present in s.
+func Contains(s S, v E) bool
+
+// ContainsFunc reports whether at least one element e of s satisfies f(e). It stops as soon as a call to f returns true.
+func ContainsFunc(s S, f func(E) bool) bool
+
+// Insert modifies s in place by inserting the values v... at index i, and returns the modified slice. The elements at s[i:] are shifted up to make room. In the returned slice r, r[i] == v[0], and, if i < len(s), r[i+len(v)] == value originally at s[i]. Insert panics if i > len(s). This function is O(len(s) + len(v)). If the result is empty, it has the same nilness as s.
+func Insert(s S, i int, v ...E) S
+
+// Delete modifies s in place by removing the elements s[i:j], and returns the modified slice. Delete panics if j > len(s) or s[i:j] is not a valid slice of s. Delete is O(len(s)-i), so if many items must be deleted, it is better to make a single call deleting them all together than to delete one at a time. Delete zeroes the elements s[len(s)-(j-i):len(s)]. If the result is empty, it has the same nilness as s.
+func Delete(s S, i, j int) S
+
+// DeleteFunc modifies s in place by removing any elements for which del returns true, and returns the modified slice. DeleteFunc zeroes the elements between the new length and the original length. If the result is empty, it has the same nilness as s.
+func DeleteFunc(s S, del func(E) bool) S
+
+// Replace modifies s in place by replacing the elements s[i:j] with the given v, and returns the modified slice. Replace panics if j > len(s) or s[i:j] is not a valid slice of s. When len(v) < (j-i), Replace zeroes the elements between the new length and the original length. If the result is empty, it has the same nilness as s.
+func Replace(s S, i, j int, v ...E) S
+
+// Clone returns a copy of the slice. The elements are copied using assignment, so this is a shallow clone. The result may have additional unused capacity. The result preserves the nilness of s.
+func Clone(s S) S
+
+// Compact replaces consecutive runs of equal elements with a single copy. This is like the uniq command found on Unix. Compact modifies the contents of the slice s and returns the modified slice, which may have a smaller length. Compact zeroes the elements between the new length and the original length. The result preserves the nilness of s.
+func Compact(s S) S
+
+// CompactFunc is like [Compact] but uses an equality function to compare elements. For runs of elements that compare equal, CompactFunc keeps the first one. CompactFunc zeroes the elements between the new length and the original length. The result preserves the nilness of s.
+func CompactFunc(s S, eq func(E, E) bool) S
+
+// Grow increases the slice's capacity, if necessary, to guarantee space for another n elements. After Grow(n), at least n elements can be appended to the slice without another allocation. If n is negative or too large to allocate the memory, Grow panics. The result preserves the nilness of s.
+func Grow(s S, n int) S
+
+// Clip removes unused capacity from the slice, returning s[:len(s):len(s)]. The result preserves the nilness of s.
+func Clip(s S) S
+
+// Reverse reverses the elements of the slice in place.
+func Reverse(s S)
+
+// Concat returns a new slice concatenating the passed in slices. If the concatenation is empty, the result is nil.
+func Concat(slices ...S) S
+
+// Repeat returns a new slice that repeats the provided slice the given number of times. The result has length and capacity (len(x) * count). The result is never nil. Repeat panics if count is negative or if the result of (len(x) * count) overflows.
+func Repeat(x S, count int) S
+
+// Sort sorts a slice of any ordered type in ascending order. When sorting floating-point numbers, NaNs are ordered before other values.
+func Sort(x S)
+
+// SortFunc sorts the slice x in ascending order as determined by the cmp function. This sort is not guaranteed to be stable. cmp(a, b) should return a negative number when a < b, a positive number when a > b and zero when a == b or a and b are incomparable in the sense of a strict weak ordering.
+func SortFunc(x S, cmp func(a, b E) int)
+
+// SortStableFunc sorts the slice x while keeping the original order of equal elements, using cmp to compare elements in the same way as [SortFunc].
+func SortStableFunc(x S, cmp func(a, b E) int)
+
+// IsSorted reports whether x is sorted in ascending order.
+func IsSorted(x S) bool
+
+// IsSortedFunc reports whether x is sorted in ascending order, with cmp as the comparison function as defined by [SortFunc].
+func IsSortedFunc(x S, cmp func(a, b E) int) bool
+
+// Min returns the minimal value in x. It panics if x is empty. For floating-point numbers, Min propagates NaNs (any NaN value in x forces the output to be NaN).
+func Min(x S) E
+
+// MinFunc returns the minimal value in x, using cmp to compare elements. It panics if x is empty. If there is more than one minimal element according to the cmp function, MinFunc returns the first one.
+func MinFunc(x S, cmp func(a, b E) int) E
+
+// Max returns the maximal value in x. It panics if x is empty. For floating-point E, Max propagates NaNs (any NaN value in x forces the output to be NaN).
+func Max(x S) E
+
+// MaxFunc returns the maximal value in x, using cmp to compare elements. It panics if x is empty. If there is more than one maximal element according to the cmp function, MaxFunc returns the first one.
+func MaxFunc(x S, cmp func(a, b E) int) E
+
+// BinarySearch searches for target in a sorted slice and returns the earliest position where target is found, or the position where target would appear in the sort order; it also returns a bool saying whether the target is really found in the slice. The slice must be sorted in increasing order.
+func BinarySearch(x S, target E) (int, bool)
+
+// BinarySearchFunc works like [BinarySearch], but uses a custom comparison function. The slice must be sorted in increasing order, where "increasing" is defined by cmp. cmp should return 0 if the slice element matches the target, a negative number if the slice element precedes the target, or a positive number if the slice element follows the target. cmp must implement the same ordering as the slice, such that if cmp(a, t) < 0 and cmp(b, t) >= 0, then a must precede b in the slice.
+func BinarySearchFunc(x S, target T, cmp func(E, T) int) (int, bool)

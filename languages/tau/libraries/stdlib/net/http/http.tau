@@ -1,0 +1,140 @@
+# Import `net/http` and use `http.` to access its exports.
+http = import("net/http")
+
+# Use `http.StatusOK` after importing `net/http`.
+StatusOK = 200
+
+# Use `http.StatusCreated` after importing `net/http`.
+StatusCreated = 201
+
+# Use `http.StatusAccepted` after importing `net/http`.
+StatusAccepted = 202
+
+# Use `http.StatusNoContent` after importing `net/http`.
+StatusNoContent = 204
+
+# Use `http.StatusMovedPermanently` after importing `net/http`.
+StatusMovedPermanently = 301
+
+# Use `http.StatusFound` after importing `net/http`.
+StatusFound = 302
+
+# Use `http.StatusSeeOther` after importing `net/http`.
+StatusSeeOther = 303
+
+# Use `http.StatusNotModified` after importing `net/http`.
+StatusNotModified = 304
+
+# Use `http.StatusTemporaryRedirect` after importing `net/http`.
+StatusTemporaryRedirect = 307
+
+# Use `http.StatusPermanentRedirect` after importing `net/http`.
+StatusPermanentRedirect = 308
+
+# Use `http.StatusBadRequest` after importing `net/http`.
+StatusBadRequest = 400
+
+# Use `http.StatusUnauthorized` after importing `net/http`.
+StatusUnauthorized = 401
+
+# Use `http.StatusForbidden` after importing `net/http`.
+StatusForbidden = 403
+
+# Use `http.StatusNotFound` after importing `net/http`.
+StatusNotFound = 404
+
+# Use `http.StatusMethodNotAllowed` after importing `net/http`.
+StatusMethodNotAllowed = 405
+
+# Use `http.StatusRequestTimeout` after importing `net/http`.
+StatusRequestTimeout = 408
+
+# Use `http.StatusConflict` after importing `net/http`.
+StatusConflict = 409
+
+# Use `http.StatusPayloadTooLarge` after importing `net/http`.
+StatusPayloadTooLarge = 413
+
+# Use `http.StatusUnsupportedMediaType` after importing `net/http`.
+StatusUnsupportedMediaType = 415
+
+# Use `http.StatusTooManyRequests` after importing `net/http`.
+StatusTooManyRequests = 429
+
+# Use `http.StatusInternalServerError` after importing `net/http`.
+StatusInternalServerError = 500
+
+# Use `http.StatusNotImplemented` after importing `net/http`.
+StatusNotImplemented = 501
+
+# Use `http.StatusBadGateway` after importing `net/http`.
+StatusBadGateway = 502
+
+# Use `http.StatusServiceUnavailable` after importing `net/http`.
+StatusServiceUnavailable = 503
+
+# Use `http.StatusGatewayTimeout` after importing `net/http`.
+StatusGatewayTimeout = 504
+
+# StatusText returns the reason phrase of a status code, empty when the code
+# is not one of the known ones.
+StatusText = fn(code) {}
+
+# ParseURL takes a URL apart: Scheme, Host with its port, Path, RawQuery and
+# Query, which is the query string already split into a map.
+ParseURL = fn(rawurl) {}
+
+# ParseQuery reads a query string into a map. A key without a value maps to
+# the empty string, the way an empty field does.
+ParseQuery = fn(raw) {}
+
+# Escape writes a string so that it can travel inside a URL.
+Escape = fn(s) {}
+
+# HeaderGet returns the value of a header, or an empty string.
+HeaderGet = fn(h, name) {}
+
+# Use `http.HeaderSet(h, name, value)` after importing `net/http`.
+HeaderSet = fn(h, name, value) {}
+
+# NewRequest builds a request. Body may be null for the methods that carry
+# none.
+NewRequest = fn(method, url, body) {}
+
+# NewClient returns a client. Timeout is in milliseconds and may be null.
+NewClient = fn(timeout) {}
+
+# Use `http.Get(url)` after importing `net/http`.
+Get = fn(url) {}
+
+# Use `http.Post(url, contentType, body)` after importing `net/http`.
+Post = fn(url, contentType, body) {}
+
+# Use `http.Head(url)` after importing `net/http`.
+Head = fn(url) {}
+
+# NewServeMux returns a multiplexer. A pattern ending in "/" matches every
+# path below it, anything else matches exactly, and the longest pattern that
+# matches wins, as in Go.
+NewServeMux = fn() {}
+
+# Use `http.Handle(pattern, handler)` after importing `net/http`.
+Handle = fn(pattern, handler) {}
+
+# Use `http.HandleFunc(pattern, handler)` after importing `net/http`.
+HandleFunc = fn(pattern, handler) {}
+
+# NotFound is the handler for a path nothing was registered for.
+NotFound = fn(w, r) {}
+
+# Error replies with a message and a status code.
+Error = fn(w, msg, code) {}
+
+# Redirect replies with a redirect to url.
+Redirect = fn(w, r, url, code) {}
+
+# NewServer returns a server. Handler is a mux or any function of (w, r).
+NewServer = fn(addr, handler) {}
+
+# ListenAndServe serves handler on addr until something goes wrong.
+ListenAndServe = fn(addr, handler) {}

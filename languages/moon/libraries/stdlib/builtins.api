@@ -1,0 +1,12 @@
+--- Expand a range of list entries into multiple return values. Pass an explicit last index when the table contains holes.
+---@function unpack(list, first, last)
+---@return values
+
+--- Inherit methods from a parent class.
+---@keyword extends
+
+--- Invoke a parent implementation.
+---@keyword super
+
+--- Expose a name outside the local scope.
+---@keyword export

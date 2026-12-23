@@ -1,0 +1,39 @@
+--- Triangulate a unit square subdivided along each axis. Supply a coordinate transformation to map the grid to another domain.
+---@function square(int nx, int ny)
+---@return mesh
+
+--- Integrate the expression over the selected regions, or over every triangle when no label is given. For example, `int2d(Th)(1.)` measures area.
+---@function int2d(mesh Th, labels...)(expression)
+---@return real
+
+--- Integrate along the boundary. Restrict the integral to a label with `int1d(Th, 2)(1.)`.
+---@function int1d(mesh Th, labels...)(expression)
+---@return real
+
+--- Draw meshes or finite element functions. Set `wait=true` to inspect the plot before continuing.
+---@function plot(objects..., wait=false)
+---@return void
+
+--- Triangulate a closed collection of oriented borders. Reversing a border's discretization direction can define a hole.
+---@function buildmesh(boundaries)
+---@return mesh
+
+--- Load a two-dimensional mesh from a mesh file. Use the returned mesh to declare a finite element space.
+---@function readmesh(string filename)
+---@return mesh
+
+--- Write vertices, elements and boundary labels for subsequent use by `readmesh`.
+---@function savemesh(mesh Th, string filename)
+---@return int
+
+--- Compute a square root.
+---@function sqrt(real value)
+---@return real
+
+--- Compute the sine of an angle in radians.
+---@function sin(real value)
+---@return real
+
+--- Compute the cosine of an angle in radians.
+---@function cos(real value)
+---@return real

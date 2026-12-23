@@ -1,0 +1,59 @@
+--- Convert the input to uppercase. For example, `{{ title | upcase }}` formats the rendered title.
+---@function upcase(input)
+---@return string
+
+--- Return lowercase text for case-insensitive comparisons or display.
+---@function downcase(input)
+---@return string
+
+--- Uppercase the first character and lowercase the remainder. Use `upcase` to capitalize every letter.
+---@function capitalize(input)
+---@return string
+
+--- Add text to the end of the input. Chain filters to build a path from several components.
+---@function append(input, suffix)
+---@return string
+
+--- Add text before the input. For example, `{{ path | prepend: "/" }}` prefixes a slash.
+---@function prepend(input, prefix)
+---@return string
+
+--- Separate text into parts at matching delimiters.
+---@function split(input, separator)
+---@return array
+
+--- Combine the supplied elements using a separator.
+---@function join(array, separator)
+---@return string
+
+--- Encode HTML-sensitive characters before embedding plain text in markup.
+---@function escape(input)
+---@return string
+
+--- Remove whitespace from both ends of the input while preserving spaces between words.
+---@function strip(input)
+---@return string
+
+--- Replace every occurrence of the search string with the replacement. Matching is literal.
+---@function replace(input, substring, replacement)
+---@return string
+
+--- Limit text to a total length including the omission marker. The default marker is `...`.
+---@function truncate(input, length, ellipsis)
+---@return string
+
+--- Count the characters of a string or elements of an array.
+---@function size(input)
+---@return number
+
+--- Order elements using the supplied comparison or the default ordering.
+---@function sort(array, property)
+---@return array
+
+--- Extract one named property from every item. Use `products | map: "title"` to obtain a list of titles.
+---@function map(array, property)
+---@return array
+
+--- Supply a fallback for an empty, false or nil input. Use `allow_false: true` to keep an explicit false value.
+---@function default(input, fallback)
+---@return value

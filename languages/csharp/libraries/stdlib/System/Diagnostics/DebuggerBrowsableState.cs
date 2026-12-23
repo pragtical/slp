@@ -1,0 +1,14 @@
+using System.Diagnostics;
+
+/// <summary>Provides display instructions for the debugger.</summary>
+public enum DebuggerBrowsableState {
+
+  /// <summary>Never show the element.</summary>
+  Never,
+
+  /// <summary>Show the element as collapsed.</summary>
+  Collapsed,
+
+  /// <summary>Do not display the root element; display the child elements if the element is a collection or array of items.</summary>
+  RootHidden,
+}

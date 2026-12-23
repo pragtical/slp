@@ -1,0 +1,2679 @@
+--- Unsigned Integer Addition of Two Operands with Carry Flag.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · ADX`
+--- - `r64, r/m64 · ADX + LONG + X86_64`
+--- - `r64, r64, r/m64 · ADX + APX + LONG + X86_64`
+---@instruction adcx
+---@syntax adcx r32, r32, r/m32
+---@provider NASM · ADX + APX + LONG + X86_64
+---@example adcx eax, ecx, edx
+
+--- Unsigned Integer Addition of Two Operands with Overflow Flag.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · ADX`
+--- - `r64, r/m64 · ADX + LONG + X86_64`
+--- - `r64, r64, r/m64 · ADX + APX + LONG + X86_64`
+---@instruction adox
+---@syntax adox r32, r32, r/m32
+---@provider NASM · ADX + APX + LONG + X86_64
+---@example adox eax, ecx, edx
+
+--- Invert the first source and AND the result with the second source.
+---
+--- Other operand forms
+---
+--- - `k, k, k · AVX512BW`
+--- - `k, k, k · AVX512DQ`
+--- - `k, k, k · AVX512F`
+--- - `r32, r32, r/m32 · BMI1`
+--- - `r64, r64, r/m64 · APX + BMI1 + LONG + X86_64`
+--- - `r64, r64, r/m64 · BMI1 + LONG + X86_64`
+---@instruction andn
+---@syntax andn r32, r32, r/m32
+---@provider NASM · APX + BMI1 + LONG + X86_64
+---@example andn eax, ecx, edx
+
+--- Extract a contiguous bit field. The low two bytes of the control operand give the start bit and length.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32, imm32 · AMD + OBSOLETE + TBM`
+--- - `r32, r/m32, r32 · BMI1`
+--- - `r64, r/m64, imm32 · AMD + LONG + OBSOLETE + TBM + X86_64`
+--- - `r64, r/m64, r64 · APX + BMI1 + LONG + X86_64`
+--- - `r64, r/m64, r64 · BMI1 + LONG + X86_64`
+---@instruction bextr
+---@syntax bextr r32, r/m32, r32
+---@provider NASM · APX + BMI1 + LONG + X86_64
+---@example bextr eax, ecx, edx
+
+--- Isolate Lowest Set Bit.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · BMI1`
+--- - `r64, r/m64 · APX + BMI1 + LONG + X86_64`
+--- - `r64, r/m64 · BMI1 + LONG + X86_64`
+---@instruction blsi
+---@syntax blsi r32, r/m32
+---@provider NASM · APX + BMI1 + LONG + X86_64
+---@example blsi eax, ecx
+
+--- Mask From Lowest Set Bit.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · BMI1`
+--- - `r64, r/m64 · APX + BMI1 + LONG + X86_64`
+--- - `r64, r/m64 · BMI1 + LONG + X86_64`
+---@instruction blsmsk
+---@syntax blsmsk r32, r/m32
+---@provider NASM · APX + BMI1 + LONG + X86_64
+---@example blsmsk eax, ecx
+
+--- Clear the lowest set bit. A zero input sets carry.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · BMI1`
+--- - `r64, r/m64 · APX + BMI1 + LONG + X86_64`
+--- - `r64, r/m64 · BMI1 + LONG + X86_64`
+---@instruction blsr
+---@syntax blsr r32, r/m32
+---@provider NASM · APX + BMI1 + LONG + X86_64
+---@example blsr eax, ecx
+
+--- Zero High Bits Starting with Specified Bit Position.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32, r32 · BMI2`
+--- - `r64, r/m64, r64 · APX + BMI1 + LONG + X86_64`
+--- - `r64, r/m64, r64 · BMI2 + LONG + X86_64`
+---@instruction bzhi
+---@syntax bzhi r32, r/m32, r32
+---@provider NASM · APX + BMI1 + LONG + X86_64
+---@example bzhi eax, ecx, edx
+
+--- Compare operands or select the default flag values. Condition: unconditional.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmp
+---@syntax ccmp {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmp {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: above.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpa
+---@syntax ccmpa {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpa {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: above or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpae
+---@syntax ccmpae {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpae {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: below.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpb
+---@syntax ccmpb {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpb {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: below or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpbe
+---@syntax ccmpbe {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpbe {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: carry.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpc
+---@syntax ccmpc {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpc {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpe
+---@syntax ccmpe {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpe {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: false.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpf
+---@syntax ccmpf {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpf {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: greater.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpg
+---@syntax ccmpg {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpg {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: greater or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpge
+---@syntax ccmpge {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpge {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: less.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpl
+---@syntax ccmpl {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpl {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: less or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmple
+---@syntax ccmple {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmple {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: not above.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpna
+---@syntax ccmpna {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpna {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: not above or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpnae
+---@syntax ccmpnae {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpnae {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: not below.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpnb
+---@syntax ccmpnb {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpnb {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: not below or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpnbe
+---@syntax ccmpnbe {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpnbe {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: no carry.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpnc
+---@syntax ccmpnc {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpnc {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: not equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpne
+---@syntax ccmpne {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpne {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: not greater.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpng
+---@syntax ccmpng {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpng {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: not greater or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpnge
+---@syntax ccmpnge {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpnge {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: not less.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpnl
+---@syntax ccmpnl {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpnl {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: not less or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpnle
+---@syntax ccmpnle {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpnle {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: no overflow.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpno
+---@syntax ccmpno {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpno {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: nonnegative.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpns
+---@syntax ccmpns {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpns {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: nonzero.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpnz
+---@syntax ccmpnz {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpnz {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: overflow.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpo
+---@syntax ccmpo {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpo {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: negative.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmps
+---@syntax ccmps {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmps {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: true.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpt
+---@syntax ccmpt {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpt {dfv=} ecx, edx
+
+--- Compare operands or select the default flag values. Condition: zero.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r16, r/m16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r32, r/m32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r64, r/m64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r8, r/m8 · APX + LONG + X86_64`
+---@instruction ccmpz
+---@syntax ccmpz {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ccmpz {dfv=} ecx, edx
+
+--- Conditionally move with fault suppression. Condition: above.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmova
+---@syntax cfcmova r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmova eax, ecx
+
+--- Conditionally move with fault suppression. Condition: above or equal.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovae
+---@syntax cfcmovae r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovae eax, ecx
+
+--- Conditionally move with fault suppression. Condition: below.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovb
+---@syntax cfcmovb r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovb eax, ecx
+
+--- Conditionally move with fault suppression. Condition: below or equal.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovbe
+---@syntax cfcmovbe r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovbe eax, ecx
+
+--- Conditionally move with fault suppression. Condition: carry.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovc
+---@syntax cfcmovc r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovc eax, ecx
+
+--- Conditionally move with fault suppression. Condition: equal.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmove
+---@syntax cfcmove r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmove eax, ecx
+
+--- Conditionally move with fault suppression. Condition: greater.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovg
+---@syntax cfcmovg r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovg eax, ecx
+
+--- Conditionally move with fault suppression. Condition: greater or equal.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovge
+---@syntax cfcmovge r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovge eax, ecx
+
+--- Conditionally move with fault suppression. Condition: less.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovl
+---@syntax cfcmovl r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovl eax, ecx
+
+--- Conditionally move with fault suppression. Condition: less or equal.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovle
+---@syntax cfcmovle r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovle eax, ecx
+
+--- Conditionally move with fault suppression. Condition: not above.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovna
+---@syntax cfcmovna r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovna eax, ecx
+
+--- Conditionally move with fault suppression. Condition: not above or equal.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovnae
+---@syntax cfcmovnae r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovnae eax, ecx
+
+--- Conditionally move with fault suppression. Condition: not below.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovnb
+---@syntax cfcmovnb r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovnb eax, ecx
+
+--- Conditionally move with fault suppression. Condition: not below or equal.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovnbe
+---@syntax cfcmovnbe r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovnbe eax, ecx
+
+--- Conditionally move with fault suppression. Condition: no carry.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovnc
+---@syntax cfcmovnc r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovnc eax, ecx
+
+--- Conditionally move with fault suppression. Condition: not equal.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovne
+---@syntax cfcmovne r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovne eax, ecx
+
+--- Conditionally move with fault suppression. Condition: not greater.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovng
+---@syntax cfcmovng r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovng eax, ecx
+
+--- Conditionally move with fault suppression. Condition: not greater or equal.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovnge
+---@syntax cfcmovnge r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovnge eax, ecx
+
+--- Conditionally move with fault suppression. Condition: not less.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovnl
+---@syntax cfcmovnl r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovnl eax, ecx
+
+--- Conditionally move with fault suppression. Condition: not less or equal.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovnle
+---@syntax cfcmovnle r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovnle eax, ecx
+
+--- Conditionally move with fault suppression. Condition: no overflow.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovno
+---@syntax cfcmovno r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovno eax, ecx
+
+--- Conditionally move with fault suppression. Condition: odd parity.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovnp
+---@syntax cfcmovnp r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovnp eax, ecx
+
+--- Conditionally move with fault suppression. Condition: nonnegative.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovns
+---@syntax cfcmovns r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovns eax, ecx
+
+--- Conditionally move with fault suppression. Condition: nonzero.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovnz
+---@syntax cfcmovnz r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovnz eax, ecx
+
+--- Conditionally move with fault suppression. Condition: overflow.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovo
+---@syntax cfcmovo r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovo eax, ecx
+
+--- Conditionally move with fault suppression. Condition: even parity.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovp
+---@syntax cfcmovp r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovp eax, ecx
+
+--- Conditionally move with fault suppression. Condition: even parity.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovpe
+---@syntax cfcmovpe r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovpe eax, ecx
+
+--- Conditionally move with fault suppression. Condition: odd parity.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovpo
+---@syntax cfcmovpo r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovpo eax, ecx
+
+--- Conditionally move with fault suppression. Condition: negative.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovs
+---@syntax cfcmovs r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovs eax, ecx
+
+--- Conditionally move with fault suppression. Condition: zero.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · APX + LONG + X86_64`
+--- - `r/m64, r64 · APX + LONG + X86_64`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction cfcmovz
+---@syntax cfcmovz r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cfcmovz eax, ecx
+
+--- Test bits or select the default flag values. Condition: unconditional.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctest
+---@syntax ctest {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctest {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: above.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctesta
+---@syntax ctesta {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctesta {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: above or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestae
+---@syntax ctestae {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestae {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: below.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestb
+---@syntax ctestb {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestb {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: below or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestbe
+---@syntax ctestbe {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestbe {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: carry.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestc
+---@syntax ctestc {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestc {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction cteste
+---@syntax cteste {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example cteste {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: false.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestf
+---@syntax ctestf {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestf {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: greater.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestg
+---@syntax ctestg {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestg {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: greater or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestge
+---@syntax ctestge {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestge {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: less.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestl
+---@syntax ctestl {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestl {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: less or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestle
+---@syntax ctestle {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestle {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: not above.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestna
+---@syntax ctestna {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestna {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: not above or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestnae
+---@syntax ctestnae {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestnae {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: not below.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestnb
+---@syntax ctestnb {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestnb {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: not below or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestnbe
+---@syntax ctestnbe {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestnbe {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: no carry.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestnc
+---@syntax ctestnc {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestnc {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: not equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestne
+---@syntax ctestne {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestne {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: not greater.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestng
+---@syntax ctestng {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestng {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: not greater or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestnge
+---@syntax ctestnge {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestnge {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: not less.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestnl
+---@syntax ctestnl {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestnl {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: not less or equal.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestnle
+---@syntax ctestnle {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestnle {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: no overflow.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestno
+---@syntax ctestno {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestno {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: nonnegative.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestns
+---@syntax ctestns {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestns {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: nonzero.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestnz
+---@syntax ctestnz {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestnz {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: overflow.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctesto
+---@syntax ctesto {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctesto {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: negative.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctests
+---@syntax ctests {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctests {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: true.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestt
+---@syntax ctestt {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestt {dfv=} ecx, edx
+
+--- Test bits or select the default flag values. Condition: zero.
+---
+--- Other operand forms
+---
+--- - `{dfv=flags} r/m16, imm16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m16, r16 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m32, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, imm32 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m64, r64 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, imm8 · APX + LONG + X86_64`
+--- - `{dfv=flags} r/m8, r8 · APX + LONG + X86_64`
+---@instruction ctestz
+---@syntax ctestz {dfv=flags} r/m32, r32
+---@provider NASM · APX + LONG + X86_64
+---@example ctestz {dfv=} ecx, edx
+
+--- Jump to an absolute 64-bit immediate address.
+---@instruction jmpabs
+---@syntax jmpabs near label
+---@provider NASM · APX + LONG + X86_64
+---@example jmpabs target
+
+--- Count the Number of Leading Zero Bits.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · APX + LONG + LZCNT + X86_64`
+--- - `r16, r/m16 · LZCNT`
+--- - `r32, r/m32 · LZCNT`
+--- - `r64, r/m64 · APX + LONG + LZCNT + X86_64`
+--- - `r64, r/m64 · LONG + LZCNT + X86_64`
+---@instruction lzcnt
+---@syntax lzcnt r32, r/m32
+---@provider NASM · APX + LONG + LZCNT + X86_64
+---@example lzcnt eax, ecx
+
+--- MOVe to DIRect store Integer.
+---
+--- Other operand forms
+---
+--- - `m32, r32 · MOVDIRI`
+--- - `m64, r64 · APX + LONG + MOVDIRI + X86_64`
+--- - `m64, r64 · LONG + MOVDIRI + X86_64`
+---@instruction movdiri
+---@syntax movdiri m32, r32
+---@provider NASM · APX + LONG + MOVDIRI + X86_64
+---@example movdiri dword [rax], ecx
+
+--- Pop two registers from the stack.
+---
+--- Other operand forms
+---
+--- - `r64:r64 · APX + LONG + X86_64`
+---@instruction pop2
+---@syntax pop2 r64, r64
+---@provider NASM · APX + LONG + X86_64
+---@example pop2 rax, rcx
+
+--- Pop a register pair using the APX paired stack hint.
+---
+--- Other operand forms
+---
+--- - `r64:r64 · APX + LONG + X86_64`
+---@instruction pop2p
+---@syntax pop2p r64, r64
+---@provider NASM · APX + LONG + X86_64
+---@example pop2p rax, rcx
+
+--- Pop a register using the APX paired stack hint.
+---
+--- Other operand forms
+---
+--- - `r64, r64 · APX + LONG + X86_64`
+--- - `r64:r64 · APX + LONG + X86_64`
+---@instruction popp
+---@syntax popp r64
+---@provider NASM · APX + LONG + X86_64
+---@example popp rax
+
+--- Push two registers onto the stack.
+---
+--- Other operand forms
+---
+--- - `r64:r64 · APX + LONG + X86_64`
+---@instruction push2
+---@syntax push2 r64, r64
+---@provider NASM · APX + LONG + X86_64
+---@example push2 rax, rcx
+
+--- Push a register pair using the APX paired stack hint.
+---
+--- Other operand forms
+---
+--- - `r64:r64 · APX + LONG + X86_64`
+---@instruction push2p
+---@syntax push2p r64, r64
+---@provider NASM · APX + LONG + X86_64
+---@example push2p rax, rcx
+
+--- Push a register using the APX paired stack hint.
+---
+--- Other operand forms
+---
+--- - `r64, r64 · APX + LONG + X86_64`
+--- - `r64:r64 · APX + LONG + X86_64`
+---@instruction pushp
+---@syntax pushp r64
+---@provider NASM · APX + LONG + X86_64
+---@example pushp rax
+
+--- Rotate bits left without affecting flags.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32, imm8 · BMI2`
+--- - `r64, r/m64, imm8 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, imm8 · BMI2`
+---@instruction rolx
+---@syntax rolx r32, r/m32, imm8
+---@provider NASM · APX + BMI2 + LONG + X86_64
+---@example rolx eax, ecx, 1
+
+--- Rotate Right Logical Without Affecting Flags.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32, imm8 · BMI2`
+--- - `r64, r/m64, imm8 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, imm8 · BMI2`
+---@instruction rorx
+---@syntax rorx r32, r/m32, imm8
+---@provider NASM · APX + BMI2 + LONG + X86_64
+---@example rorx eax, ecx, 1
+
+--- Shift left without modifying flags.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r16 · BMI2`
+--- - `r32, r/m32, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r32 · BMI2`
+--- - `r32, r/m32, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r64 · BMI2`
+--- - `r32, r/m32, r8 · BMI2`
+--- - `r64, r/m64, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r16 · BMI2`
+--- - `r64, r/m64, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r32 · BMI2`
+--- - `r64, r/m64, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r64 · BMI2`
+--- - `r64, r/m64, r8 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r8 · BMI2`
+---@instruction salx
+---@syntax salx r32, r/m32, r8
+---@provider NASM · APX + BMI2 + LONG + X86_64
+---@example salx eax, ecx, dl
+
+--- Arithmetic Shift Right Without Affecting Flags.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r16 · BMI2`
+--- - `r32, r/m32, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r32 · BMI2`
+--- - `r32, r/m32, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r64 · BMI2`
+--- - `r32, r/m32, r8 · BMI2`
+--- - `r64, r/m64, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r16 · BMI2`
+--- - `r64, r/m64, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r32 · BMI2`
+--- - `r64, r/m64, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r64 · BMI2`
+--- - `r64, r/m64, r8 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r8 · BMI2`
+---@instruction sarx
+---@syntax sarx r32, r/m32, r8
+---@provider NASM · APX + BMI2 + LONG + X86_64
+---@example sarx eax, ecx, dl
+
+--- Store 1 if true or 0 otherwise. Condition: above.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction seta
+---@syntax seta r32
+---@provider NASM · APX + LONG + X86_64
+---@example seta eax
+
+--- Store 1 if true or 0 otherwise. Condition: above or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setae
+---@syntax setae r32
+---@provider NASM · APX + LONG + X86_64
+---@example setae eax
+
+--- Store the Boolean result and clear the upper bits. Condition: above or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setaezu
+---@syntax setaezu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setaezu eax
+
+--- Store the Boolean result and clear the upper bits. Condition: above.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setazu
+---@syntax setazu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setazu eax
+
+--- Store 1 if true or 0 otherwise. Condition: below.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setb
+---@syntax setb r32
+---@provider NASM · APX + LONG + X86_64
+---@example setb eax
+
+--- Store 1 if true or 0 otherwise. Condition: below or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setbe
+---@syntax setbe r32
+---@provider NASM · APX + LONG + X86_64
+---@example setbe eax
+
+--- Store the Boolean result and clear the upper bits. Condition: below or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setbezu
+---@syntax setbezu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setbezu eax
+
+--- Store the Boolean result and clear the upper bits. Condition: below.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setbzu
+---@syntax setbzu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setbzu eax
+
+--- Store 1 if true or 0 otherwise. Condition: carry.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setc
+---@syntax setc r32
+---@provider NASM · APX + LONG + X86_64
+---@example setc eax
+
+--- Store the Boolean result and clear the upper bits. Condition: carry.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setczu
+---@syntax setczu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setczu eax
+
+--- Store 1 if true or 0 otherwise. Condition: equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction sete
+---@syntax sete r32
+---@provider NASM · APX + LONG + X86_64
+---@example sete eax
+
+--- Store the Boolean result and clear the upper bits. Condition: equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setezu
+---@syntax setezu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setezu eax
+
+--- Store 1 if true or 0 otherwise. Condition: greater.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setg
+---@syntax setg r32
+---@provider NASM · APX + LONG + X86_64
+---@example setg eax
+
+--- Store 1 if true or 0 otherwise. Condition: greater or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setge
+---@syntax setge r32
+---@provider NASM · APX + LONG + X86_64
+---@example setge eax
+
+--- Store the Boolean result and clear the upper bits. Condition: greater or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setgezu
+---@syntax setgezu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setgezu eax
+
+--- Store the Boolean result and clear the upper bits. Condition: greater.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setgzu
+---@syntax setgzu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setgzu eax
+
+--- Store 1 if true or 0 otherwise. Condition: less.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setl
+---@syntax setl r32
+---@provider NASM · APX + LONG + X86_64
+---@example setl eax
+
+--- Store 1 if true or 0 otherwise. Condition: less or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setle
+---@syntax setle r32
+---@provider NASM · APX + LONG + X86_64
+---@example setle eax
+
+--- Store the Boolean result and clear the upper bits. Condition: less or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setlezu
+---@syntax setlezu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setlezu eax
+
+--- Store the Boolean result and clear the upper bits. Condition: less.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setlzu
+---@syntax setlzu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setlzu eax
+
+--- Store 1 if true or 0 otherwise. Condition: not above.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setna
+---@syntax setna r32
+---@provider NASM · APX + LONG + X86_64
+---@example setna eax
+
+--- Store 1 if true or 0 otherwise. Condition: not above or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnae
+---@syntax setnae r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnae eax
+
+--- Store the Boolean result and clear the upper bits. Condition: not above or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnaezu
+---@syntax setnaezu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnaezu eax
+
+--- Store the Boolean result and clear the upper bits. Condition: not above.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnazu
+---@syntax setnazu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnazu eax
+
+--- Store 1 if true or 0 otherwise. Condition: not below.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnb
+---@syntax setnb r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnb eax
+
+--- Store 1 if true or 0 otherwise. Condition: not below or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnbe
+---@syntax setnbe r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnbe eax
+
+--- Store the Boolean result and clear the upper bits. Condition: not below or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnbezu
+---@syntax setnbezu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnbezu eax
+
+--- Store the Boolean result and clear the upper bits. Condition: not below.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnbzu
+---@syntax setnbzu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnbzu eax
+
+--- Store 1 if true or 0 otherwise. Condition: no carry.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnc
+---@syntax setnc r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnc eax
+
+--- Store the Boolean result and clear the upper bits. Condition: no carry.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnczu
+---@syntax setnczu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnczu eax
+
+--- Store 1 if true or 0 otherwise. Condition: not equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setne
+---@syntax setne r32
+---@provider NASM · APX + LONG + X86_64
+---@example setne eax
+
+--- Store the Boolean result and clear the upper bits. Condition: not equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnezu
+---@syntax setnezu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnezu eax
+
+--- Store 1 if true or 0 otherwise. Condition: not greater.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setng
+---@syntax setng r32
+---@provider NASM · APX + LONG + X86_64
+---@example setng eax
+
+--- Store 1 if true or 0 otherwise. Condition: not greater or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnge
+---@syntax setnge r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnge eax
+
+--- Store the Boolean result and clear the upper bits. Condition: not greater or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setngezu
+---@syntax setngezu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setngezu eax
+
+--- Store the Boolean result and clear the upper bits. Condition: not greater.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setngzu
+---@syntax setngzu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setngzu eax
+
+--- Store 1 if true or 0 otherwise. Condition: not less.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnl
+---@syntax setnl r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnl eax
+
+--- Store 1 if true or 0 otherwise. Condition: not less or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnle
+---@syntax setnle r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnle eax
+
+--- Store the Boolean result and clear the upper bits. Condition: not less or equal.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnlezu
+---@syntax setnlezu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnlezu eax
+
+--- Store the Boolean result and clear the upper bits. Condition: not less.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnlzu
+---@syntax setnlzu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnlzu eax
+
+--- Store 1 if true or 0 otherwise. Condition: no overflow.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setno
+---@syntax setno r32
+---@provider NASM · APX + LONG + X86_64
+---@example setno eax
+
+--- Store the Boolean result and clear the upper bits. Condition: no overflow.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnozu
+---@syntax setnozu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnozu eax
+
+--- Store 1 if true or 0 otherwise. Condition: odd parity.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnp
+---@syntax setnp r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnp eax
+
+--- Store the Boolean result and clear the upper bits. Condition: odd parity.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnpzu
+---@syntax setnpzu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnpzu eax
+
+--- Store 1 if true or 0 otherwise. Condition: nonnegative.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setns
+---@syntax setns r32
+---@provider NASM · APX + LONG + X86_64
+---@example setns eax
+
+--- Store the Boolean result and clear the upper bits. Condition: nonnegative.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnszu
+---@syntax setnszu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnszu eax
+
+--- Store 1 if true or 0 otherwise. Condition: nonzero.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnz
+---@syntax setnz r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnz eax
+
+--- Store the Boolean result and clear the upper bits. Condition: nonzero.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setnzzu
+---@syntax setnzzu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setnzzu eax
+
+--- Store 1 if true or 0 otherwise. Condition: overflow.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction seto
+---@syntax seto r32
+---@provider NASM · APX + LONG + X86_64
+---@example seto eax
+
+--- Store the Boolean result and clear the upper bits. Condition: overflow.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setozu
+---@syntax setozu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setozu eax
+
+--- Store 1 if true or 0 otherwise. Condition: even parity.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setp
+---@syntax setp r32
+---@provider NASM · APX + LONG + X86_64
+---@example setp eax
+
+--- Store 1 if true or 0 otherwise. Condition: even parity.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setpe
+---@syntax setpe r32
+---@provider NASM · APX + LONG + X86_64
+---@example setpe eax
+
+--- Store the Boolean result and clear the upper bits. Condition: even parity.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setpezu
+---@syntax setpezu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setpezu eax
+
+--- Store 1 if true or 0 otherwise. Condition: odd parity.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setpo
+---@syntax setpo r32
+---@provider NASM · APX + LONG + X86_64
+---@example setpo eax
+
+--- Store the Boolean result and clear the upper bits. Condition: odd parity.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setpozu
+---@syntax setpozu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setpozu eax
+
+--- Store the Boolean result and clear the upper bits. Condition: even parity.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setpzu
+---@syntax setpzu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setpzu eax
+
+--- Store 1 if true or 0 otherwise. Condition: negative.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction sets
+---@syntax sets r32
+---@provider NASM · APX + LONG + X86_64
+---@example sets eax
+
+--- Store the Boolean result and clear the upper bits. Condition: negative.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setszu
+---@syntax setszu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setszu eax
+
+--- Store 1 if true or 0 otherwise. Condition: zero.
+---
+--- Other operand forms
+---
+--- - `r/m8 · 386`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setz
+---@syntax setz r32
+---@provider NASM · APX + LONG + X86_64
+---@example setz eax
+
+--- Store the Boolean result and clear the upper bits. Condition: zero.
+---
+--- Other operand forms
+---
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r64 · APX + LONG + X86_64`
+---@instruction setzzu
+---@syntax setzzu r32
+---@provider NASM · APX + LONG + X86_64
+---@example setzzu eax
+
+--- Logical Shift Left Without Affecting Flags.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r16 · BMI2`
+--- - `r32, r/m32, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r32 · BMI2`
+--- - `r32, r/m32, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r64 · BMI2`
+--- - `r32, r/m32, r8 · BMI2`
+--- - `r64, r/m64, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r16 · BMI2`
+--- - `r64, r/m64, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r32 · BMI2`
+--- - `r64, r/m64, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r64 · BMI2`
+--- - `r64, r/m64, r8 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r8 · BMI2`
+---@instruction shlx
+---@syntax shlx r32, r/m32, r8
+---@provider NASM · APX + BMI2 + LONG + X86_64
+---@example shlx eax, ecx, dl
+
+--- Logical Shift Right Without Affecting Flags.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r16 · BMI2`
+--- - `r32, r/m32, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r32 · BMI2`
+--- - `r32, r/m32, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r64 · BMI2`
+--- - `r32, r/m32, r8 · BMI2`
+--- - `r64, r/m64, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r16 · BMI2`
+--- - `r64, r/m64, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r32 · BMI2`
+--- - `r64, r/m64, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r64 · BMI2`
+--- - `r64, r/m64, r8 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r8 · BMI2`
+---@instruction shrx
+---@syntax shrx r32, r/m32, r8
+---@provider NASM · APX + BMI2 + LONG + X86_64
+---@example shrx eax, ecx, dl
+
+--- Count the Number of Trailing Zero Bits.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · APX + BMI1 + LONG + X86_64`
+--- - `r16, r/m16 · BMI1`
+--- - `r32, r/m32 · BMI1`
+--- - `r64, r/m64 · APX + BMI1 + LONG + X86_64`
+--- - `r64, r/m64 · BMI1 + LONG + X86_64`
+---@instruction tzcnt
+---@syntax tzcnt r32, r/m32
+---@provider NASM · APX + BMI1 + LONG + X86_64
+---@example tzcnt eax, ecx
+
+--- Write to a shadow stack (doublewords).
+---
+--- Other operand forms
+---
+--- - `m32, r32 · CET`
+---@instruction wrssd
+---@syntax wrssd m32, r32
+---@provider NASM · APX + CET + LONG + X86_64
+---@example wrssd dword [rax], ecx
+
+--- Write to a user shadow stack from supervisor mode (doublewords).
+---
+--- Other operand forms
+---
+--- - `m32, r32 · CET`
+---@instruction wrussd
+---@syntax wrussd m32, r32
+---@provider NASM · APX + CET + LONG + X86_64
+---@example wrussd dword [rax], ecx

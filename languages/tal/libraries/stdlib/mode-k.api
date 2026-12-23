@@ -1,0 +1,223 @@
+--- Push the next byte onto the working stack.
+--- Opcode `80`.
+---@instruction LIT
+---@syntax LIT
+---@provider Uxn
+---@example LIT 2a
+
+--- Increment the top value, wrapping at the selected width. Operate on a byte. Preserve the input operands.
+--- Opcode `81`.
+---@instruction INCk
+---@syntax INCk
+---@provider Uxn
+---@example #03 INCk
+
+--- Remove the top value. In keep mode the stack is unchanged. Operate on a byte. Preserve the input operands.
+--- Opcode `82`.
+---@instruction POPk
+---@syntax POPk
+---@provider Uxn
+---@example #03 POPk
+
+--- Drop the second value, leaving the top value. Operate on a byte. Preserve the input operands.
+--- Opcode `83`.
+---@instruction NIPk
+---@syntax NIPk
+---@provider Uxn
+---@example #03 #02 NIPk
+
+--- Exchange the two top values. Operate on a byte. Preserve the input operands.
+--- Opcode `84`.
+---@instruction SWPk
+---@syntax SWPk
+---@provider Uxn
+---@example #03 #02 SWPk
+
+--- Rotate the three top values from `a b c` to `b c a`. Operate on a byte. Preserve the input operands.
+--- Opcode `85`.
+---@instruction ROTk
+---@syntax ROTk
+---@provider Uxn
+---@example #03 #02 #01 ROTk
+
+--- Duplicate the top value. Operate on a byte. Preserve the input operands.
+--- Opcode `86`.
+---@instruction DUPk
+---@syntax DUPk
+---@provider Uxn
+---@example #03 DUPk
+
+--- Copy the second value to the top. Operate on a byte. Preserve the input operands.
+--- Opcode `87`.
+---@instruction OVRk
+---@syntax OVRk
+---@provider Uxn
+---@example #03 #02 OVRk
+
+--- Push a byte equal to one when both values are equal, otherwise zero. Operate on a byte. Preserve the input operands.
+--- Opcode `88`.
+---@instruction EQUk
+---@syntax EQUk
+---@provider Uxn
+---@example #03 #02 EQUk
+
+--- Push a byte equal to one when the values differ, otherwise zero. Operate on a byte. Preserve the input operands.
+--- Opcode `89`.
+---@instruction NEQk
+---@syntax NEQk
+---@provider Uxn
+---@example #03 #02 NEQk
+
+--- Compare unsigned values, testing whether the lower item is greater than the top item. Operate on a byte. Preserve the input operands.
+--- Opcode `8a`.
+---@instruction GTHk
+---@syntax GTHk
+---@provider Uxn
+---@example #03 #02 GTHk
+
+--- Compare unsigned values, testing whether the lower item is less than the top item. Operate on a byte. Preserve the input operands.
+--- Opcode `8b`.
+---@instruction LTHk
+---@syntax LTHk
+---@provider Uxn
+---@example #03 #02 LTHk
+
+--- Transfer control to the supplied target. Use a signed byte displacement. Preserve the input operands.
+--- Opcode `8c`.
+---@instruction JMPk
+---@syntax JMPk
+---@provider Uxn
+---@example #00 JMPk
+
+--- Jump if the condition byte below the target is nonzero. Use a signed byte displacement. Preserve the input operands.
+--- Opcode `8d`.
+---@instruction JCNk
+---@syntax JCNk
+---@provider Uxn
+---@example #03 #00 JCNk
+
+--- Save the next address on the opposite stack and jump to a subroutine. Use a signed byte displacement. Preserve the input operands.
+--- Opcode `8e`.
+---@instruction JSRk
+---@syntax JSRk
+---@provider Uxn
+---@example #00 JSRk
+
+--- Transfer the top value to the other stack. Operate on a byte. Preserve the input operands.
+--- Opcode `8f`.
+---@instruction STHk
+---@syntax STHk
+---@provider Uxn
+---@example #03 STHk
+
+--- Read a value from zero page using a one-byte address. Operate on a byte. Preserve the input operands.
+--- Opcode `90`.
+---@instruction LDZk
+---@syntax LDZk
+---@provider Uxn
+---@example #03 LDZk
+
+--- Store a value in zero page at the one-byte address on top. Operate on a byte. Preserve the input operands.
+--- Opcode `91`.
+---@instruction STZk
+---@syntax STZk
+---@provider Uxn
+---@example #03 #02 STZk
+
+--- Read relative to the next instruction using a signed byte displacement. Operate on a byte. Preserve the input operands.
+--- Opcode `92`.
+---@instruction LDRk
+---@syntax LDRk
+---@provider Uxn
+---@example #03 LDRk
+
+--- Store relative to the next instruction using a signed byte displacement. Operate on a byte. Preserve the input operands.
+--- Opcode `93`.
+---@instruction STRk
+---@syntax STRk
+---@provider Uxn
+---@example #03 #02 STRk
+
+--- Read memory at a 16-bit absolute address. Operate on a byte. Preserve the input operands.
+--- Opcode `94`.
+---@instruction LDAk
+---@syntax LDAk
+---@provider Uxn
+---@example #0200 LDAk
+
+--- Store the value below the 16-bit absolute address to memory. Operate on a byte. Preserve the input operands.
+--- Opcode `95`.
+---@instruction STAk
+---@syntax STAk
+---@provider Uxn
+---@example #03 #0200 STAk
+
+--- Read a device port. The port address always occupies one byte. Operate on a byte. Preserve the input operands.
+--- Opcode `96`.
+---@instruction DEIk
+---@syntax DEIk
+---@provider Uxn
+---@example #03 DEIk
+
+--- Write the value below the port address to the device. Operate on a byte. Preserve the input operands.
+--- Opcode `97`.
+---@instruction DEOk
+---@syntax DEOk
+---@provider Uxn
+---@example #03 #02 DEOk
+
+--- Add two values and keep the low bits of the sum. Operate on a byte. Preserve the input operands.
+--- Opcode `98`.
+---@instruction ADDk
+---@syntax ADDk
+---@provider Uxn
+---@example #03 #02 ADDk
+
+--- Subtract the top value from the preceding one. Operate on a byte. Preserve the input operands.
+--- Opcode `99`.
+---@instruction SUBk
+---@syntax SUBk
+---@provider Uxn
+---@example #03 #02 SUBk
+
+--- Multiply two values and keep the low bits of the product. Operate on a byte. Preserve the input operands.
+--- Opcode `9a`.
+---@instruction MULk
+---@syntax MULk
+---@provider Uxn
+---@example #03 #02 MULk
+
+--- Divide the lower unsigned value by the upper value. Use a nonzero divisor. Operate on a byte. Preserve the input operands.
+--- Opcode `9b`.
+---@instruction DIVk
+---@syntax DIVk
+---@provider Uxn
+---@example #03 #02 DIVk
+
+--- Keep bits set in both operands. Operate on a byte. Preserve the input operands.
+--- Opcode `9c`.
+---@instruction ANDk
+---@syntax ANDk
+---@provider Uxn
+---@example #03 #02 ANDk
+
+--- Keep bits set in either operand. Operate on a byte. Preserve the input operands.
+--- Opcode `9d`.
+---@instruction ORAk
+---@syntax ORAk
+---@provider Uxn
+---@example #03 #02 ORAk
+
+--- Keep bits set in exactly one operand. Operate on a byte. Preserve the input operands.
+--- Opcode `9e`.
+---@instruction EORk
+---@syntax EORk
+---@provider Uxn
+---@example #03 #02 EORk
+
+--- Shift right by the low nibble of the control byte, then left by its high nibble. Operate on a byte. Preserve the input operands.
+--- Opcode `9f`.
+---@instruction SFTk
+---@syntax SFTk
+---@provider Uxn
+---@example #03 #02 SFTk

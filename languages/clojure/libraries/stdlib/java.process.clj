@@ -1,0 +1,10 @@
+;; A process invocation API wrapping the Java process API.
+(ns clojure.java.process)
+  (defn ^ProcessBuilder$Redirect to-file "Coerce f to a file per clojure.java.io/file and return a ProcessBuilder.Redirect writing to the file. Set ':append' in opts to append. This can be passed to 'start' in :out or :err." [f & {:keys [append] :as opts}])
+  (defn ^ProcessBuilder$Redirect from-file "Coerce f to a file per clojure.java.io/file and return a ProcessBuilder.Redirect reading from the file. This can be passed to 'start' in :in." [f])
+  (defn ^Process start "Start an external command, defined in args. The process environment vars are inherited from the parent by default (use :clear-env to clear them)." [& opts+args])
+  (defn ^OutputStream stdin "Given a process, return the stdin of the external process (an OutputStream)" [process])
+  (defn ^InputStream stdout "Given a process, return the stdout of the external process (an InputStream)" [process])
+  (defn ^InputStream stderr "Given a process, return the stderr of the external process (an InputStream)" [process])
+  (defn ^Object exit-ref "Given a Process (the output of 'start'), return a reference that can be used to wait for process completion then returns the exit value." [process])
+  (defn ^Object exec "Execute a command and on successful exit, return the captured output, else throw RuntimeException. Args are the same as 'start' and options if supplied override the default 'exec' settings." [& opts+args])

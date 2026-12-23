@@ -1,0 +1,64 @@
+<*
+  Use `import std::hash::sha1;` for sha1 support. The module provides `HmacSha1`, `hkdf`, `hkdf_expand` and `hkdf_extract`.
+*>
+module std::hash::sha1;
+
+  <*
+    Alias for `Hmac{Sha1, HASH_BYTES, BLOCK_BYTES}` in `std::hash::sha1`.
+  *>
+  alias HmacSha1;
+
+  <*
+    Alias for `hmac::hkdf{Sha1, HASH_BYTES, BLOCK_BYTES}` in `std::hash::sha1`.
+  *>
+  alias hkdf;
+
+  <*
+    Alias for `hmac::hkdf_expand{Sha1, HASH_BYTES, BLOCK_BYTES}` in `std::hash::sha1`.
+  *>
+  alias hkdf_expand;
+
+  <*
+    Alias for `hmac::hkdf_extract{Sha1, HASH_BYTES, BLOCK_BYTES}` in `std::hash::sha1`.
+  *>
+  alias hkdf_extract;
+
+  <*
+    Alias for `hmac::hash{Sha1, HASH_BYTES, BLOCK_BYTES}` in `std::hash::sha1`.
+  *>
+  alias hmac;
+
+  <*
+    Alias for `hmac::pbkdf2{Sha1, HASH_BYTES, BLOCK_BYTES}` in `std::hash::sha1`.
+  *>
+  alias pbkdf2;
+  <*
+    Block bytes in `hash/sha1`, defined as `64`.
+  *>
+  const BLOCK_BYTES;
+  <*
+    Hash bytes in `hash/sha1`, defined as `20`.
+  *>
+  const HASH_BYTES;
+  <*
+    Finish processing the accumulated input and return the digest. Initialize a new state before processing another message.
+  *>
+  fn char[HASH_BYTES] Sha1.final(&self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  fn char[HASH_BYTES] hash(char[] data);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void Sha1.init(&self);
+
+  <*
+    @param [in] data
+    @require data.len <= uint::max
+  *>
+  fn void Sha1.update(&self, char[] data);
+  <*
+    Represents sha1 in `hash/sha1`. Available operations include `final`, `init` and `update`.
+  *>
+  struct Sha1;

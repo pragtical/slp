@@ -1,0 +1,240 @@
+--- The input element represents a typed data field, usually with a form control to allow the user to edit the data.
+---@element input
+
+--- Suggest allowed file types for a file picker, for example `image/*,.pdf`. Validate files again when processing the upload.
+---@attribute accept
+---@scope input
+
+--- Alternative text for an image submit control. Describe the action carried out by the button.
+---@attribute alt
+---@scope input
+
+--- Hint which stored value to offer. For example, use `current-password` on sign-in forms and `new-password` on password creation forms.
+---@attribute autocomplete
+---@scope input
+---@value additional-name
+---@value address-level1
+---@value address-level2
+---@value address-level3
+---@value address-level4
+---@value address-line1
+---@value address-line2
+---@value address-line3
+---@value bday
+---@value bday-day
+---@value bday-month
+---@value bday-year
+---@value billing
+---@value cc-additional-name
+---@value cc-csc
+---@value cc-exp
+---@value cc-exp-month
+---@value cc-exp-year
+---@value cc-family-name
+---@value cc-given-name
+---@value cc-name
+---@value cc-number
+---@value cc-type
+---@value country
+---@value country-name
+---@value current-password
+---@value email
+---@value family-name
+---@value fax
+---@value given-name
+---@value home
+---@value honorific-prefix
+---@value honorific-suffix
+---@value impp
+---@value language
+---@value mobile
+---@value name
+---@value new-password
+---@value nickname
+---@value off
+---@value on
+---@value organization
+---@value organization-title
+---@value pager
+---@value photo
+---@value postal-code
+---@value sex
+---@value shipping
+---@value street-address
+---@value tel
+---@value tel-area-code
+---@value tel-country-code
+---@value tel-extension
+---@value tel-local
+---@value tel-local-prefix
+---@value tel-local-suffix
+---@value tel-national
+---@value transaction-amount
+---@value transaction-currency
+---@value url
+---@value username
+---@value work
+
+--- Indicates that an element should be focused on page load, or when the `<dialog>` that it is part of is displayed.
+---@attribute autofocus
+---@scope input
+
+--- Select this checkbox or radio button by default. Omit the attribute for an initially unchecked control.
+---@attribute checked
+---@scope input
+
+--- Submit the text direction alongside the field value under the extra form name given here.
+---@attribute dirname
+---@scope input
+
+--- Prevent interaction, validation and submission of this control while the attribute is present.
+---@attribute disabled
+---@scope input
+
+--- ID of the form that owns this control. Use this to place a control outside its form element.
+---@attribute form
+---@scope input
+
+--- Override the destination URL when this submit or image control submits its form.
+---@attribute formaction
+---@scope input
+
+--- Override the form's encoding for this submission. Use `multipart/form-data` for file uploads.
+---@attribute formenctype
+---@scope input
+---@value application/x-www-form-urlencoded
+---@value multipart/form-data
+---@value text/plain
+
+--- Override the submission method when this control submits the form.
+---@attribute formmethod
+---@scope input
+---@value dialog
+---@value get
+---@value post
+
+--- Skip form validation when submitting with this control. Useful for a save-draft action.
+---@attribute formnovalidate
+---@scope input
+
+--- Select a browsing context for this submission's result, such as `_blank`.
+---@attribute formtarget
+---@scope input
+
+--- Display height in CSS pixels for an image submit control.
+---@attribute height
+---@scope input
+
+--- Provides a hint to browsers as to the type of virtual keyboard configuration to use when editing this element or its contents. Used primarily on `<input>` elements, but is usable on any element while in `contenteditable` mode.
+---@attribute inputmode
+---@scope input
+---@value email
+---@value full-width-latin
+---@value kana
+---@value kana-name
+---@value katakana
+---@value latin
+---@value latin-name
+---@value latin-prose
+---@value numeric
+---@value tel
+---@value url
+---@value verbatim
+
+--- ID of the `datalist` element supplying suggestions for the input.
+---@attribute list
+---@scope input
+
+--- Largest permitted value. Use the same representation as the field, for example `2026-12-31` for a date.
+---@attribute max
+---@scope input
+
+--- Maximum text length in UTF-16 code units. Provide a nonnegative integer.
+---@attribute maxlength
+---@scope input
+
+--- Smallest permitted value, in the format of the input type. Combine with `max` and `step`.
+---@attribute min
+---@scope input
+
+--- Minimum text length in UTF-16 code units. Add `required` to reject empty input.
+---@attribute minlength
+---@scope input
+
+--- Allow multiple files or email addresses for compatible input types.
+---@attribute multiple
+---@scope input
+
+--- Key used to submit the field. Give related radio buttons the same name to form an exclusive group.
+---@attribute name
+---@scope input
+
+--- Require the entire nonempty value to match this regular expression. Omit the enclosing slashes.
+---@attribute pattern
+---@scope input
+
+--- Short hint shown while the field is empty. Provide a separate visible label.
+---@attribute placeholder
+---@scope input
+
+--- ID of the popover controlled by this button input.
+---@attribute popovertarget
+---@scope input
+
+--- Choose whether this control shows, hides or toggles the target popover.
+---@attribute popovertargetaction
+---@scope input
+
+--- Prevent editing while keeping the field's value available for submission.
+---@attribute readonly
+---@scope input
+
+--- Require a valid value before form submission. A required checkbox must be checked.
+---@attribute required
+---@scope input
+
+--- Approximate visible width in characters. Use `maxlength` to restrict the actual input length.
+---@attribute size
+---@scope input
+
+--- URL of the image used for an image submit control. Provide a matching `alt` description.
+---@attribute src
+---@scope input
+
+--- Set the increment for numeric or date controls. Use `any` to accept values between steps.
+---@attribute step
+---@scope input
+
+--- Select the input control and its validation rules. For example, `email` requests an email address.
+---@attribute type
+---@scope input
+---@value button
+---@value checkbox
+---@value color
+---@value date
+---@value datetime-local
+---@value email
+---@value file
+---@value hidden
+---@value image
+---@value month
+---@value number
+---@value password
+---@value radio
+---@value range
+---@value reset
+---@value search
+---@value submit
+---@value tel
+---@value text
+---@value time
+---@value url
+---@value week
+
+--- Initial value of the control. For a checkbox or radio button this is the value submitted when selected.
+---@attribute value
+---@scope input
+
+--- Display width in CSS pixels for an image submit control.
+---@attribute width
+---@scope input

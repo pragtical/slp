@@ -1,0 +1,52 @@
+--- If the a element has an href attribute, then it represents a hyperlink (a hypertext anchor) labeled by its contents.
+---@element a
+
+--- Contains a URL or a URL fragment that the hyperlink points to.
+---@attribute href
+---@scope a
+
+--- Specifies where to display the linked URL. It is a name of, or keyword for, a _browsing context_: a tab, window, or `<iframe>`. The following keywords have special meanings:
+---@attribute target
+---@scope a
+---@value _blank
+---@value _parent
+---@value _self
+---@value _top
+
+--- This attribute instructs browsers to download a URL instead of navigating to it, so the user will be prompted to save it as a local file. If the attribute has a value, it is used as the pre-filled file name in the Save prompt (the user can still change the file name if they want). There are no restrictions on allowed values, though `/` and `\` are converted to underscores. Most file systems limit some punctuation in file names, and browsers will adjust the suggested name accordingly.
+---@attribute download
+---@scope a
+
+--- Contains a space-separated list of URLs to which, when the hyperlink is followed, `POST` requests with the body `PING` will be sent by the browser (in the background). Typically used for tracking.
+---@attribute ping
+---@scope a
+
+--- Specifies the relationship of the target object to the link object. The value is a space-separated list of link types.
+---@attribute rel
+---@scope a
+---@value alternate
+---@value author
+---@value bookmark
+---@value external
+---@value help
+---@value license
+---@value next
+---@value nofollow
+---@value noopener
+---@value noreferrer
+---@value opener
+---@value prev
+---@value search
+---@value tag
+
+--- This attribute indicates the human language of the linked resource. It is purely advisory, with no built-in functionality. Allowed values are determined by BCP47.
+---@attribute hreflang
+---@scope a
+
+--- Specifies the media type in the form of a MIME type for the linked URL. It is purely advisory, with no built-in functionality.
+---@attribute type
+---@scope a
+
+--- Indicates which referrer to send when fetching the URL:
+---@attribute referrerpolicy
+---@scope a

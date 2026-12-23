@@ -1,0 +1,15 @@
+--- o Ogonek. Not available in the OT1 encoding.
+---@directive k
+---@syntax \k
+
+--- Lowercase Greek letter (ordinary).
+---@directive kappa
+---@syntax \kappa
+
+--- Kernel \ker
+---@directive ker
+---@syntax \ker
+
+--- Sets tab stops without producing text. Works just like \\ except that it throws away the current line instead of producing output for it. Any \=, \+ or \- commands in that line remain in effect.
+---@directive kill
+---@syntax \kill

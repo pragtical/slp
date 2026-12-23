@@ -1,0 +1,14 @@
+--- Scale event durations in `music` to create a swing feeling.
+--- Arguments `(ly:duration? pair? ly:music?)`.
+---@function applySwing(swingDiv, weightList, music)
+---@syntax \applySwing swingDiv weightList music
+
+--- Like `\applySwing swingDiv weightList music`, but allow `music` to start off-beat.
+--- Arguments `(ly:duration? pair? ly:moment? ly:music?)`.
+---@function applySwingWithOffset(swingDiv, weightList, offset, music)
+---@syntax \applySwingWithOffset swingDiv weightList offset music
+
+--- Apply a triplet-feel swing to `music`, swinging notes of duration `swingDiv`. Equivalent to `\applySwing swingDiv #'(2 1) music`.
+--- Arguments `(ly:duration? ly:music?)`.
+---@function tripletFeel(swingDiv, music)
+---@syntax \tripletFeel swingDiv music

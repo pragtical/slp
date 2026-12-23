@@ -1,0 +1,83 @@
+require 'stringbuilder'
+
+--- String builder record defined when instantiating the generic `stringbuilder`.
+local stringbuilderT: type = @record{}
+
+--- Creates a string builder using a custom allocator instance.
+--- Useful only when using instanced allocators.
+function stringbuilderT.make(allocator: Allocator): stringbuilderT
+
+--- Free string builder resources and resets it to a zeroed state.
+--- Useful only when not using the garbage collector.
+function stringbuilderT:destroy(): void
+
+--- Effectively the same as `destroy`, called when a to-be-closed variable goes out of scope.
+function stringbuilderT:__close(): void
+
+--- Clears the internal written buffer of the string builder, leaving it empty.
+--- The internal buffer is not freed, and it may be reused.
+function stringbuilderT:clear(): void
+
+--- Prepares to append at least `n` bytes into the internal writing buffer.
+--- Returns a span that can be used to write bytes to.
+--- Typically the returned span length will have at least `n` bytes,
+--- but may have more to facilitate efficient buffer growth.
+--- If there is not enough space to allocate then the span length will be 0.
+function stringbuilderT:prepare(n: usize): span(byte)
+
+--- Commits `n` previously written bytes effectively advancing the internal writing buffer.
+--- A call to `prepare` must be preceded before calling this function, and its
+--- returned span length must have at least `n` bytes.
+function stringbuilderT:commit(n: usize): void
+
+--- Removes `n` previously written bytes effectively rewinding the internal writing buffer.
+--- The internal buffer must have at least `n` bytes.
+function stringbuilderT:rollback(n: usize): void
+
+--- Resizes the internal writing buffer to `n` bytes, and sets the writing position to its end.
+--- When growing new elements will be zeroed.
+--- Returns `true` in case of success, otherwise `false` when out of buffer memory space.
+function stringbuilderT:resize(n: usize): boolean
+
+--- Appends byte `c` to the internal writing buffer.
+--- In case `n` is present, then that amount of bytes is added, otherwise one byte is added.
+--- Returns `true` in case of success, otherwise `false` when out of buffer memory space.
+function stringbuilderT:writebyte(c: byte, n: facultative(usize)): boolean
+
+--- Appends values to the internal writing buffer.
+--- The arguments must be a string, convertible to string, or a span o bytes.
+--- Returns `true` in case of success plus the number of bytes written,
+--- otherwise `false` when out of buffer memory space.
+function stringbuilderT:write(...: varargs): (boolean, usize)
+
+--- Appends a formatted string to the internal writing buffer.
+--- Returns `true` in case of success plus the number of bytes written,
+--- otherwise `false` when out of buffer memory space.
+--- The `fmt` string is expected to be a valid format, it should follow `string.format` rules.
+function stringbuilderT:writef(fmt: string, ...: varargs): (boolean, usize)
+
+--- Returns a string view of the current written bytes so far.
+--- No allocation is done.
+function stringbuilderT:view(): string
+
+--- Alias to `view` method, for supporting `tostringview`.
+function stringbuilderT:__tostringview(): string
+
+--- Promote a `stringbuilder` to a `string`.
+--- The allocated internal buffer memory is forwarded to the string,
+--- and then the string builder is destroyed.
+function stringbuilderT:promote(): string
+
+--- Returns the number of bytes in the internal writing buffer.
+--- Used by the length operator (`#`).
+function stringbuilderT:__len(): isize
+
+--- Converts the string builder to a new `string`.
+--- The operation allocates new space for the returned string.
+function stringbuilderT:__tostring(): string
+
+--- The default string builder using `DefaultAllocator`.
+---
+--- This type can also be used as a generic in the form of `stringbuilder(Allocator)`,
+--- where `Allocator` is an allocator type for the string builder buffer.
+global stringbuilder: type

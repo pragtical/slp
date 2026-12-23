@@ -1,0 +1,507 @@
+<*
+  Use `import std::core::dstring;` for dstring support. The module provides `join`, `new`, `new_with_capacity` and `temp`.
+*>
+module std::core::dstring;
+
+  <*
+    Decode the contents as UTF8 and return them as a newly allocated array of UTF32 codepoints.
+
+    @param [&inout] allocator : "The allocator to use"
+    @return "A newly allocated array of codepoints"
+  *>
+  fn Char32[] DString.copy_utf32(&self, Allocator allocator);
+
+  <*
+    Concatenate `self` and `b` into a newly allocated DString.
+
+    @param [&inout] allocator : "The allocator to use for the new DString"
+    @param [in] b : "The DString to append after self"
+    @return "A new DString containing self's contents followed by b's contents"
+  *>
+  fn DString DString.concat(self, Allocator allocator, DString b);
+
+  <*
+    Clone this DString into a new one.
+
+    @param [&inout] allocator : "The allocator to use for the copy"
+    @return "A new, independently-allocated copy"
+  *>
+  fn DString DString.copy(self, Allocator allocator);
+
+  <*
+    Initialize the DString with a particular allocator.
+
+    @param [&inout] allocator : "The allocator to use"
+    @param capacity : "Starting capacity, defaults to MIN_CAPACITY and cannot be smaller"
+    @return "Return the DString itself"
+    @require !self.data() : "String already initialized"
+  *>
+  fn DString DString.init(&self, Allocator allocator, sz capacity = MIN_CAPACITY);
+
+  <*
+    Concatenate `self` and `b` into a newly allocated DString, using the temp allocator.
+
+    @param [in] b : "The DString to append after self"
+    @return "A new DString containing self's contents followed by b's contents"
+  *>
+  fn DString DString.tconcat(self, DString b);
+
+  <*
+    Clone this DString into a new one using the temp allocator.
+
+    @return "A new, independently-allocated copy"
+  *>
+  fn DString DString.tcopy(&self);
+
+  <*
+    Initialize the DString with the temp allocator. Note that if the dstring is never
+    initialized, this is the allocator it will default to.
+
+    @param capacity : "Starting capacity, defaults to MIN_CAPACITY and cannot be smaller"
+    @return "Return the DString itself"
+    @require !self.data() : "String already initialized"
+  *>
+  fn DString DString.tinit(&self, sz capacity = MIN_CAPACITY);
+
+  <*
+    Join an array of strings into a new DString, separated by `joiner`.
+
+    @param [&inout] allocator : "The allocator to use"
+    @param [in] s : "The strings to join"
+    @param [in] joiner : "The separator inserted between each pair of strings"
+    @return "A newly allocated DString containing the joined strings"
+  *>
+  fn DString join(Allocator allocator, String[] s, String joiner);
+
+  <*
+    Create a new DString, initialized with a copy of `c`.
+
+    @param [&inout] allocator : "The allocator to use"
+    @param [in] c : "The initial contents of the DString"
+    @return "The newly created DString"
+  *>
+  fn DString new(Allocator allocator, String c = "");
+
+  <*
+    Create a new, empty DString with at least the given starting capacity.
+
+    @param [&inout] allocator : "The allocator to use"
+    @param capacity : "Starting capacity, defaults to MIN_CAPACITY and cannot be smaller"
+    @return "The newly created DString"
+
+    @require [capacity] capacity >= 0 : "Capacity must be positive"
+  *>
+  fn DString new_with_capacity(Allocator allocator, sz capacity);
+
+  <*
+    Create a new DString, initialized with a copy of `s`, using the temp allocator.
+
+    @param [in] s : "The initial contents of the DString"
+    @return "The newly created DString"
+  *>
+  fn DString temp(String s = "");
+
+  <*
+    Create a new, empty DString with at least the given starting capacity, using the temp allocator.
+
+    @param capacity : "Starting capacity, defaults to MIN_CAPACITY and cannot be smaller"
+    @return "The newly created DString"
+
+    @require [capacity] capacity >= 0 : "Capacity must be positive"
+  *>
+  fn DString temp_with_capacity(sz capacity);
+
+  <*
+    Copy the contents into a newly allocated String.
+
+    @param [&inout] allocator : "The allocator to use"
+    @return "A newly allocated copy of the contents"
+  *>
+  fn String DString.copy_str(self, Allocator allocator);
+
+  <*
+    @return "A view of the current contents, or an empty string if uninitialized"
+  *>
+  fn String DString.str_view(self);
+
+  <*
+    Copy the contents into a newly allocated String, using the temp allocator.
+
+    @return "A newly allocated copy of the contents"
+  *>
+  fn String DString.tcopy_str(self);
+
+  <*
+    Copy the contents into a newly allocated, null-terminated ZString.
+
+    @param [&inout] allocator : "The allocator to use"
+    @return "A newly allocated, null-terminated copy of the contents"
+  *>
+  fn ZString DString.copy_zstr(self, Allocator allocator);
+
+  <*
+    Return a null-terminated view of the DString's contents. The returned pointer is only valid
+    as long as the DString isn't mutated or freed; a null pointer is never returned (an
+    uninitialized DString yields an empty, null-terminated string).
+
+    @return "A null-terminated view of the current contents"
+  *>
+  fn ZString DString.zstr_view(&self);
+
+  <*
+    Compare the contents of two DStrings for equality. Two uninitialized (or empty) DStrings
+    are considered equal.
+
+    @param [in] other_string : "The DString to compare against"
+    @return "true if both have the same contents"
+  *>
+  fn bool DString.equals(self, DString other_string);
+
+  <*
+    Lexicographically compare two DStrings byte-by-byte, treating an uninitialized DString as
+    empty and always less than a non-empty one.
+
+    @param [in] other_string : "The DString to compare against"
+    @return "true if self sorts before other_string"
+  *>
+  fn bool DString.less(self, DString other_string);
+
+  <*
+    Get the character at `index`.
+
+    @param index : "The index to read"
+    @return "The character at that index"
+    @require [index] (usz)index < (usz)self.len() : "index must be between 0 and self.len()"
+    @require self.data() != null : "Empty string"
+  *>
+  fn char DString.char_at(self, sz index);
+
+  <*
+    Get a pointer to the character at `index`. The pointer is only valid until the next mutation.
+
+    @param index : "The index to reference"
+    @return "A pointer to the character at that index"
+
+    @require [index] (usz)index < (usz)self.len() : "index must be between 0 and self.len()"
+    @require self.data() != null  : "Empty string"
+  *>
+  fn char* DString.char_ref(&self, sz index);
+
+  <*
+    Append a single UTF32 codepoint, encoded as UTF8.
+
+    @param c : "The codepoint to append"
+    @return "The number of bytes appended (1-4)"
+
+    @require [c] c <= 0x10ffff
+  *>
+  fn sz DString.append_char32(&self, Char32 c);
+
+  <*
+    Append a sequence of UTF32 codepoints, encoding each as UTF8.
+
+    @param chars : "The codepoints to append"
+    @return "The number of bytes appended"
+  *>
+  fn sz DString.append_utf32(&self, Char32[] chars);
+
+  <*
+    @return "The current capacity in bytes, or 0 if uninitialized"
+  *>
+  fn sz DString.capacity(self);
+
+  <*
+    Insert a single UTF32 codepoint at `index`, encoded as UTF8.
+
+    @param index : "The index to insert at"
+    @param c : "The codepoint to insert"
+    @return "The number of bytes inserted (1-4)"
+
+    @require [index] (usz)index <= (usz)self.len() : "Insert must be between 0 and self.length()"
+    @require [c] c <= 0x10ffff : "The character must be a valid codepoint"
+  *>
+  fn sz DString.insert_char32_at(&self, sz index, Char32 c);
+
+  <*
+    Insert a sequence of UTF32 codepoints at `index`, encoding each as UTF8.
+
+    @param index : "The index to insert at"
+    @param [in] chars : "The codepoints to insert"
+    @return "The number of bytes inserted"
+
+    @require [index] (usz)index <= (usz)self.len() : "Insert must be between 0 and self.length()"
+  *>
+  fn sz DString.insert_utf32_at(&self, sz index, Char32[] chars);
+
+  <*
+    @return "The current length in bytes, or 0 if uninitialized"
+  *>
+  fn sz DString.len(&self);
+
+  <*
+    Append the result of formatting `format` with `args`, printf-style. Lazily initializes an
+    uninitialized DString using the temp allocator.
+
+    @param [in] format : "The format string"
+    @param args : "The arguments referenced by the format string"
+    @return "The number of bytes appended"
+  *>
+  fn sz? DString.appendf(&self, String format, args...);
+
+  <*
+    Same as `appendf`, but also appends a trailing newline.
+
+    @param format : "The format string"
+    @param args : "The arguments referenced by the format string"
+    @return "The number of bytes appended, including the trailing newline"
+  *>
+  fn sz? DString.appendfn(&self, String format, args...);
+
+  <*
+    Read the entire contents of `reader` and append them.
+
+    @param [&inout] reader : "The stream to read from"
+    @return "The total number of bytes read and appended"
+  *>
+  fn sz? DString.read_from_stream(&self, InStream reader);
+
+  <*
+    `OutStream` implementation: append `buffer`.
+
+    @param [in] buffer : "The bytes to write"
+    @return "The number of bytes written"
+  *>
+  fn sz? DString.write(&self, char[] buffer);
+
+  <*
+    Append raw bytes. Lazily initializes an uninitialized DString using the temp allocator.
+
+    @param [in] bytes : "The bytes to append"
+  *>
+  fn void DString.append_bytes(&self, char[] bytes);
+
+  <*
+    Append a single character.
+
+    @param c : "The character to append"
+  *>
+  fn void DString.append_char(&self, char c);
+
+  <*
+    Append `c` `times` times.
+
+    @param c : "The character to append"
+    @param times : "How many times to append it"
+
+    @require [times] times >= 0 : "Repetition may not be negative"
+  *>
+  fn void DString.append_char_repeat(&self, char c, sz times);
+
+  <*
+    Append the contents of another DString. A no-op if `str` is uninitialized.
+
+    @param [in] str : "The DString to append"
+  *>
+  fn void DString.append_dstring(&self, DString str);
+
+  <*
+    Append a String.
+
+    @param [in] str : "The string to append"
+  *>
+  fn void DString.append_string(&self, String str);
+
+  <*
+    Append `c` `times` times.
+
+    @param c : "The string to append"
+    @param times : "How many times to append it"
+
+    @require [times] times >= 0 : "Negative repeat is not allowed"
+    @require [times] times == 0 || sz::max / times > c.len : "Resulting string is too large"
+  *>
+  fn void DString.append_string_repeat(&self, String c, sz times);
+
+  <*
+    Truncate (or, degenerately, extend without initializing) the DString to `new_size` bytes.
+    A no-op on an uninitialized DString.
+
+    @param new_size : "The new length in bytes"
+    @require [new_size] (usz)new_size <= (usz)self.len() : "new_size must be between 0 and self.len()"
+  *>
+  fn void DString.chop(self, sz new_size);
+
+  <*
+    Reset the DString's length to 0 without releasing its capacity. A no-op on an uninitialized
+    DString.
+  *>
+  fn void DString.clear(self);
+
+  <*
+    Delete `len` characters starting at `start`.
+
+    @param start : "The first index to delete"
+    @param len : "The number of characters to delete, defaults to 1"
+
+    @require [start] (usz)start < (usz)self.len() : "Start must be between 0 and string length"
+    @require [len] len >= 0 : "The length must not be negative."
+    @require [len] start + len <= self.len()
+  *>
+  fn void DString.delete(&self, sz start, sz len = 1);
+
+  <*
+    Delete the inclusive range `[start, end]`.
+
+    @param start : "The first index to delete"
+    @param end : "The last index to delete (inclusive)"
+
+    @require [start] (usz)start < (usz)self.len() : "start must be between 0 and self.len()"
+    @require [end] (usz)end < (usz)self.len() : "end must be between 0 and self.len()"
+    @require [end] end >= start : "End must be same or equal to the start"
+  *>
+  fn void DString.delete_range(&self, sz start, sz end);
+
+  <*
+    Release the DString's backing memory and reset it to uninitialized. A no-op on an
+    already-uninitialized DString.
+
+    @param [&drop] self
+  *>
+  fn void DString.free(&self);
+
+  <*
+    Insert a single character at `index`.
+
+    @param index : "The index to insert at"
+    @param c : "The character to insert"
+
+    @require [index] (usz)index <= (usz)self.len() : "Insert must be between 0 and self.length()"
+  *>
+  fn void DString.insert_char_at(&self, sz index, char c);
+
+  <*
+    Insert a string at `index`, shifting any existing content after it forward. `s` may safely
+    alias (be a view into) `self`'s own contents.
+
+    @param index : "The index to insert at"
+    @param s : "The string to insert"
+
+    @require [index] (usz)index <= (usz)self.len() : "Insert must be between 0 and self.length()"
+  *>
+  fn void DString.insert_chars_at(&self, sz index, String s);
+
+  <*
+    Insert another DString's contents at `index`. A no-op if `str` is uninitialized.
+
+    @param index : "The index to insert at"
+    @param str : "The DString to insert"
+
+    @require [index] (usz)index <= (usz)self.len() : "Insert must be between 0 and self.length()"
+  *>
+  fn void DString.insert_string_at(&self, sz index, DString str);
+
+  <*
+    Replace every occurrence of `needle` with `replacement` in place. If `needle` is empty,
+    `replacement` is inserted before, between, and after every character. A no-op on an
+    uninitialized DString unless `needle` is also empty, in which case `replacement` is appended.
+
+    @param [in] needle : "The substring to search for"
+    @param [in] replacement : "The string to replace each match with"
+  *>
+  fn void DString.replace(&self, String needle, String replacement);
+
+  <*
+    Replace every occurrence of `ch` with `replacement` in place. A no-op on an uninitialized
+    DString.
+
+    @param ch : "The character to replace"
+    @param replacement : "The character to replace it with"
+  *>
+  fn void DString.replace_char(self, char ch, char replacement);
+
+  <*
+    Ensure at least `addition` more bytes of capacity are available beyond the current length.
+    Lazily initializes an uninitialized DString using the temp allocator.
+
+    @param addition : "The number of additional bytes to make room for"
+    @require [addition] addition >= 0 : "Negative reserve is not allowed"
+  *>
+  fn void DString.reserve(&self, sz addition);
+
+  <*
+    Reverse the DString's contents in place. A no-op on an uninitialized DString.
+  *>
+  fn void DString.reverse(self);
+
+  <*
+    Set the character at `index`.
+
+    @param index : "The index to write"
+    @param c : "The new character"
+
+    @require [index] (usz)index < (usz)self.len() : "index must be between 0 and self.len()"
+  *>
+  fn void DString.set(self, sz index, char c);
+
+  <*
+    `OutStream` implementation: append a single byte.
+
+    @param c : "The byte to write"
+  *>
+  fn void? DString.write_byte(&self, char c);
+  <*
+    Append function for `core/dstring`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/dstring.c3#L983)
+  *>
+  fn void? append_fn(void* data, char c);
+  <*
+    Returns `(StringData*)self`.
+  *>
+  macro StringData* DString.data(self);
+
+  <*
+    Append a value of any appendable type: `char`, `ichar`, `DString`, `String`, `Char32`, or any
+    type convertible to `Char32` or `String`.
+
+    @param value : "The value to append"
+  *>
+  macro void DString.append(&self, value);
+
+  <*
+    Same as DString.append, but may be faster due to inlining.
+
+    @param value : "The value to append"
+  *>
+  macro void DString.append_inline(&self, value);
+
+  <*
+    Append `c` `times` times. Dispatches to a specialized implementation for `String` and `char`,
+    falling back to repeated calls to `append` for any other appendable type.
+
+    @param c : "The value to append"
+    @param times : "How many times to append it"
+
+    @require [times] times >= 0 : "Repetition may not be negative"
+  *>
+  macro void DString.append_repeat(&self, c, sz times);
+
+  <*
+    Insert a value of any insertable type at `index`: `char`, `ichar`, `DString`, `String`,
+    `Char32`, or any type convertible to `Char32` or `String`.
+
+    @param index : "The index to insert at"
+    @param value : "The value to insert"
+
+    @require [index] (usz)index <= (usz)self.len() : "Insert must be between 0 and self.length()"
+  *>
+  macro void DString.insert_at(&self, sz index, value);
+
+  <*
+    The DString offers a dynamic string builder: an owning, growable, allocator-backed buffer of
+    characters. A zero-initialized DString is valid and lazily initializes itself (using the temp
+    allocator) on first use.
+  *>
+  typedef DString;
+  <*
+    Represents d string opaque in `core/dstring`. Refer to the type as `DStringOpaque` in declarations that use this module.
+  *>
+  typedef DStringOpaque;

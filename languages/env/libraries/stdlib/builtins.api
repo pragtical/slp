@@ -1,0 +1,8 @@
+--- Mark the following assignment for export in shell-compatible files.
+---@keyword export
+
+--- Begin a comment outside a quoted value.
+---@keyword #
+
+--- Separate the variable name from its value.
+---@keyword =

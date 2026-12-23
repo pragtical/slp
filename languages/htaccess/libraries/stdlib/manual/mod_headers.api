@@ -1,0 +1,9 @@
+--- Configure HTTP response headers
+--- Module `mod_headers`. Requires `AllowOverride FileInfo`.
+---@directive Header
+---@syntax Header [condition] add|append|echo|edit|edit*|merge|set|setifempty|unset|note header [[expr=]value [replacement] [early|env=[!]varname|expr=expression]]
+
+--- Configure HTTP request headers
+--- Module `mod_headers`. Requires `AllowOverride FileInfo`.
+---@directive RequestHeader
+---@syntax RequestHeader add|append|edit|edit*|merge|set|setifempty|unset header [[expr=]value [replacement] [early|env=[!]varname|expr=expression]]

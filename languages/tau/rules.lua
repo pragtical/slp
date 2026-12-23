@@ -1,0 +1,40 @@
+local Search = require "plugins.slp.importsearch"
+
+return require("plugins.slp.scanners.language").build {
+  import_search = Search.new { files = { "?.tau" }, relative = true },
+  imports = {
+    ["name"] = function(text, add)
+      local alias, spec =
+        text:match('^%s*([%w_]+)%s*=%s*import%s*%(%s*"([^"]+)"')
+      if alias then add(spec, alias) end
+    end,
+  },
+  interface = {
+    extension = "tau",
+    comment = "#",
+    package = true,
+    forms = {
+      { "module", '$name = import("$module")', "" },
+      { "function", "$name = fn$args {}" },
+      { "constant", "$name = $result" },
+    },
+    finish = function(tag, item)
+      if item.module then
+        tag.extra.requires = {
+          module = item.module,
+          statement = tag.name .. ' = import("' .. item.module .. '")',
+        }
+      end
+    end,
+  },
+  interpolation = {
+    { quotes = { '"' }, escape = "\\", escapes = { "{{" }, { "{", "}" } },
+  },
+  returns = { keyword = "return", stop = "^(.-)%s*[;}]" },
+  binding = "fn",
+  name = "Tau",
+  style = "code",
+  comment = "#",
+  functions = "fn",
+  blocks = "braces",
+}

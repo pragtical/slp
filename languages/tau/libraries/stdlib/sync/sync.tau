@@ -1,0 +1,40 @@
+# Import `sync` and use `sync.` to access its exports.
+sync = import("sync")
+
+# Mutex is a lock held by one routine at a time.
+#
+# mu = sync.Mutex()
+# mu.Lock()
+# balance = balance + 1
+# mu.Unlock()
+Mutex = fn() {}
+
+# RWMutex is a lock any number of readers may hold together, but only one
+# writer alone.
+#
+# Readers can starve a writer: a writer waits for the last reader to leave,
+# and readers that keep arriving never leave a gap. Use it where reads are
+# many and writes are rare, which is the case it exists for.
+RWMutex = fn() {}
+
+# WaitGroup waits for a collection of tau routines to finish.
+#
+# wg = sync.WaitGroup()
+# for i = 0; i < 3; i++ {
+# wg.Tau(fn() { work() })
+# }
+# wg.Wait()
+WaitGroup = fn() {}
+
+# Once runs a thing once, however many routines ask for it.
+#
+# once = sync.Once()
+# get = fn() { once.Do(fn() { conf = load() }); return conf }
+Once = fn() {}
+
+# OnceFunc returns a function that calls f only the first time it is called.
+OnceFunc = fn(f) {}
+
+# OnceValue returns a function that calls f the first time it is called and
+# returns what f returned, that same value every time after.
+OnceValue = fn(f) {}

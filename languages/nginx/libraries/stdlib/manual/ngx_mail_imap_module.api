@@ -1,0 +1,19 @@
+--- Sets permitted methods of authentication for IMAP clients. Supported methods are:
+--- Valid contexts: `mail, server`.
+---@directive imap_auth
+---@syntax imap_auth method ...;
+
+--- Sets the IMAP protocol extensions list that is passed to the client in response to the CAPABILITY command. The authentication methods specified in the imap_auth directive and STARTTLS are automatically added to this list depending on the starttls directive value.
+--- Valid contexts: `mail, server`.
+---@directive imap_capabilities
+---@syntax imap_capabilities extension ...;
+
+--- Sets the size of the buffer used for reading IMAP commands. By default, the buffer size is equal to one memory page. This is either 4K or 8K, depending on a platform.
+--- Valid contexts: `mail, server`.
+---@directive imap_client_buffer
+---@syntax imap_client_buffer size;
+
+--- Sets permitted methods of authentication for IMAP clients. Supported methods are:
+--- Valid contexts: `mail, server`.
+---@directive ngx_mail_imap_module
+---@syntax imap_auth method ...;

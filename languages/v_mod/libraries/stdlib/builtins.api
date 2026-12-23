@@ -1,0 +1,48 @@
+--- Package identifier.
+---@property name
+
+--- Short package summary.
+---@property description
+
+--- Published module version.
+---@property version
+
+--- License identifier.
+---@property license
+
+--- List of modules required by this package.
+---@property dependencies
+
+--- Source repository URL.
+---@property repo_url
+
+--- Base URL associated with the module. Use `repo_url` for its source repository.
+---@property base_url
+---@type string
+
+--- Repository branch to use for this package. The manifest defaults to `'master'`.
+---@property repo_branch
+---@type string
+
+--- Name of the module author, for example `author: 'Example Team'`.
+---@property author
+---@type string
+
+--- Set the default compiler backend for this project, for example `backend: 'fastc'`.
+---@property backend
+---@type string
+
+--- Set `require_vprod: true` to require a V compiler built with `-prod`.
+--- This leaves the project's own optimization flags unchanged. Defaults to `false`.
+---@property require_vprod
+---@type bool
+
+--- Map package names to version strings, for example `catalog: { foo: '^1.2.0' }`.
+--- Duplicate keys and non-string values are invalid.
+---@property catalog
+---@type map[string]string
+
+--- List workspace paths, for example `workspaces: ['packages/*']`.
+--- Each entry must be a string.
+---@property workspaces
+---@type []string

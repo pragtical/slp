@@ -1,0 +1,49 @@
+--- Enables validation of JSON Web Token. The specified string is used as a realm. Parameter value can contain variables.
+--- Valid contexts: `http, server, location, limit_except`.
+---@directive auth_jwt
+---@syntax auth_jwt string [token=$variable] | off;
+
+--- This directive appeared in version 1.11.10.
+--- Valid contexts: `http`.
+---@directive auth_jwt_claim_set
+---@syntax auth_jwt_claim_set $variable name ...;
+
+--- This directive appeared in version 1.11.10.
+--- Valid contexts: `http`.
+---@directive auth_jwt_header_set
+---@syntax auth_jwt_header_set $variable name ...;
+
+--- This directive appeared in version 1.21.4.
+--- Valid contexts: `http, server, location`.
+---@directive auth_jwt_key_cache
+---@syntax auth_jwt_key_cache time [refresh_on_miss];
+
+--- Specifies a file in JSON Web Key Set format for validating JWT signature. Parameter value can contain variables.
+--- Valid contexts: `http, server, location, limit_except`.
+---@directive auth_jwt_key_file
+---@syntax auth_jwt_key_file file;
+
+--- This directive appeared in version 1.15.6.
+--- Valid contexts: `http, server, location, limit_except`.
+---@directive auth_jwt_key_request
+---@syntax auth_jwt_key_request uri;
+
+--- This directive appeared in version 1.13.10.
+--- Valid contexts: `http, server, location`.
+---@directive auth_jwt_leeway
+---@syntax auth_jwt_leeway time;
+
+--- This directive appeared in version 1.21.2.
+--- Valid contexts: `http, server, location, limit_except`.
+---@directive auth_jwt_require
+---@syntax auth_jwt_require $value ... [error=401 | 403] ;
+
+--- This directive appeared in version 1.19.7.
+--- Valid contexts: `http, server, location, limit_except`.
+---@directive auth_jwt_type
+---@syntax auth_jwt_type signed | encrypted | nested;
+
+--- Enables validation of JSON Web Token. The specified string is used as a realm. Parameter value can contain variables.
+--- Valid contexts: `http, server, location, limit_except`.
+---@directive ngx_http_auth_jwt_module
+---@syntax auth_jwt string [token=$variable] | off;

@@ -1,0 +1,8 @@
+--- References a specific output file of a `@custom_tgt` object.
+---@class custom_idx
+---@container custom_idx
+
+--- Return the absolute path of this build output or program.
+---@method full_path()
+---@scope custom_idx
+---@return str

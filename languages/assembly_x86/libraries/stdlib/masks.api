@@ -1,0 +1,574 @@
+--- Add the two mask values without reporting overflow.
+---
+--- Other operand forms
+---
+--- - `k, k, k · AVX512DQ`
+---@instruction kadd
+---@syntax kadd k, k, k
+---@provider NASM · AVX512BW
+---@example kadd k1, k2, k3
+
+--- Add the two mask values and keep the low 8 bits.
+---@instruction kaddb
+---@syntax kaddb k, k, k
+---@provider NASM · AVX512DQ
+---@example kaddb k1, k2, k3
+
+--- Add the two mask values and keep the low 32 bits.
+---@instruction kaddd
+---@syntax kaddd k, k, k
+---@provider NASM · AVX512BW
+---@example kaddd k1, k2, k3
+
+--- Add the two mask values and keep the low 64 bits.
+---@instruction kaddq
+---@syntax kaddq k, k, k
+---@provider NASM · AVX512BW
+---@example kaddq k1, k2, k3
+
+--- Add the two mask values and keep the low 16 bits.
+---@instruction kaddw
+---@syntax kaddw k, k, k
+---@provider NASM · AVX512DQ
+---@example kaddw k1, k2, k3
+
+--- Bitwise Logical AND mask Masks.
+---
+--- Other operand forms
+---
+--- - `k, k, k · AVX512DQ`
+--- - `k, k, k · AVX512F`
+---@instruction kand
+---@syntax kand k, k, k
+---@provider NASM · AVX512BW
+---@example kand k1, k2, k3
+
+--- Bitwise Logical AND 8-bit Masks.
+---@instruction kandb
+---@syntax kandb k, k, k
+---@provider NASM · AVX512DQ
+---@example kandb k1, k2, k3
+
+--- Bitwise Logical AND 32-bit Masks.
+---@instruction kandd
+---@syntax kandd k, k, k
+---@provider NASM · AVX512BW
+---@example kandd k1, k2, k3
+
+--- Bitwise Logical AND NOT mask Masks.
+---
+--- Other operand forms
+---
+--- - `k, k, k · AVX512DQ`
+--- - `k, k, k · AVX512F`
+---@instruction kandn
+---@syntax kandn k, k, k
+---@provider NASM · AVX512BW
+---@example kandn k1, k2, k3
+
+--- Bitwise Logical AND NOT 8-bit Masks.
+---@instruction kandnb
+---@syntax kandnb k, k, k
+---@provider NASM · AVX512DQ
+---@example kandnb k1, k2, k3
+
+--- Bitwise Logical AND NOT 32-bit Masks.
+---@instruction kandnd
+---@syntax kandnd k, k, k
+---@provider NASM · AVX512BW
+---@example kandnd k1, k2, k3
+
+--- Bitwise Logical AND NOT 64-bit Masks.
+---@instruction kandnq
+---@syntax kandnq k, k, k
+---@provider NASM · AVX512BW
+---@example kandnq k1, k2, k3
+
+--- Bitwise Logical AND NOT 16-bit Masks.
+---@instruction kandnw
+---@syntax kandnw k, k, k
+---@provider NASM · AVX512F
+---@example kandnw k1, k2, k3
+
+--- Bitwise Logical AND 64-bit Masks.
+---@instruction kandq
+---@syntax kandq k, k, k
+---@provider NASM · AVX512BW
+---@example kandq k1, k2, k3
+
+--- Bitwise Logical AND 16-bit Masks.
+---@instruction kandw
+---@syntax kandw k, k, k
+---@provider NASM · AVX512F
+---@example kandw k1, k2, k3
+
+--- Transfer a mask value between a mask register and the other operand.
+---
+--- Other operand forms
+---
+--- - `k, k/m16 · AVX512F`
+--- - `k, k/m32 · AVX512BW`
+--- - `k, k/m64 · AVX512BW`
+--- - `k, k/m8 · AVX512DQ`
+--- - `k, r16 · AVX512F`
+--- - `k, r32 · AVX512BW`
+--- - `k, r32 · AVX512DQ`
+--- - `k, r32 · AVX512F`
+--- - `k, r8 · AVX512DQ`
+--- - `m16, k · AVX512DQ`
+--- - `m32, k · AVX512BW`
+--- - `m64, k · AVX512BW`
+--- - `m8, k · AVX512DQ`
+--- - `r32, k · AVX512BW`
+--- - `r32, k · AVX512DQ`
+--- - `r32, k · AVX512F`
+--- - `r64, k · AVX512BW + LONG + X86_64`
+---@instruction kmov
+---@syntax kmov k, r64
+---@provider NASM · AVX512BW + LONG + X86_64
+---@example kmov k1, rcx
+
+--- Transfer 8 bits between a mask register and the other operand.
+---
+--- Other operand forms
+---
+--- - `k, k/m8 · AVX512DQ`
+--- - `k, r8 · AVX512DQ`
+--- - `m8, k · AVX512DQ`
+--- - `r32, k · AVX512DQ`
+---@instruction kmovb
+---@syntax kmovb k, r32
+---@provider NASM · AVX512DQ
+---@example kmovb k1, ecx
+
+--- Transfer 32 bits between a mask register and the other operand.
+---
+--- Other operand forms
+---
+--- - `k, r32 · AVX512BW`
+--- - `m32, k · AVX512BW`
+--- - `r32, k · AVX512BW`
+---@instruction kmovd
+---@syntax kmovd k, k/m32
+---@provider NASM · AVX512BW
+---@example kmovd k1, k2
+
+--- Transfer 64 bits between a mask register and the other operand.
+---
+--- Other operand forms
+---
+--- - `k, k/m64 · AVX512BW`
+--- - `m64, k · AVX512BW`
+--- - `r64, k · AVX512BW + LONG + X86_64`
+---@instruction kmovq
+---@syntax kmovq k, r64
+---@provider NASM · AVX512BW + LONG + X86_64
+---@example kmovq k1, rcx
+
+--- Transfer 16 bits between a mask register and the other operand.
+---
+--- Other operand forms
+---
+--- - `k, k/m16 · AVX512F`
+--- - `k, r16 · AVX512F`
+--- - `m16, k · AVX512DQ`
+--- - `r32, k · AVX512F`
+---@instruction kmovw
+---@syntax kmovw k, r32
+---@provider NASM · AVX512F
+---@example kmovw k1, ecx
+
+--- NOT mask Mask Register.
+---
+--- Other operand forms
+---
+--- - `k, k · AVX512DQ`
+--- - `k, k · AVX512F`
+---@instruction knot
+---@syntax knot k, k
+---@provider NASM · AVX512BW
+---@example knot k1, k2
+
+--- NOT 8-bit Mask Register.
+---@instruction knotb
+---@syntax knotb k, k
+---@provider NASM · AVX512DQ
+---@example knotb k1, k2
+
+--- NOT 32-bit Mask Register.
+---@instruction knotd
+---@syntax knotd k, k
+---@provider NASM · AVX512BW
+---@example knotd k1, k2
+
+--- NOT 64-bit Mask Register.
+---@instruction knotq
+---@syntax knotq k, k
+---@provider NASM · AVX512BW
+---@example knotq k1, k2
+
+--- NOT 16-bit Mask Register.
+---@instruction knotw
+---@syntax knotw k, k
+---@provider NASM · AVX512F
+---@example knotw k1, k2
+
+--- Bitwise Logical OR mask Masks.
+---
+--- Other operand forms
+---
+--- - `k, k, k · AVX512DQ`
+--- - `k, k, k · AVX512F`
+---@instruction kor
+---@syntax kor k, k, k
+---@provider NASM · AVX512BW
+---@example kor k1, k2, k3
+
+--- Bitwise Logical OR 8-bit Masks.
+---@instruction korb
+---@syntax korb k, k, k
+---@provider NASM · AVX512DQ
+---@example korb k1, k2, k3
+
+--- Bitwise Logical OR 32-bit Masks.
+---@instruction kord
+---@syntax kord k, k, k
+---@provider NASM · AVX512BW
+---@example kord k1, k2, k3
+
+--- Bitwise Logical OR 64-bit Masks.
+---@instruction korq
+---@syntax korq k, k, k
+---@provider NASM · AVX512BW
+---@example korq k1, k2, k3
+
+--- OR mask Masks and Set Flags.
+---
+--- Other operand forms
+---
+--- - `k, k · AVX512DQ`
+--- - `k, k · AVX512F`
+---@instruction kortest
+---@syntax kortest k, k
+---@provider NASM · AVX512BW
+---@example kortest k1, k2
+
+--- OR 8-bit Masks and Set Flags.
+---@instruction kortestb
+---@syntax kortestb k, k
+---@provider NASM · AVX512DQ
+---@example kortestb k1, k2
+
+--- OR 32-bit Masks and Set Flags.
+---@instruction kortestd
+---@syntax kortestd k, k
+---@provider NASM · AVX512BW
+---@example kortestd k1, k2
+
+--- OR 64-bit Masks and Set Flags.
+---@instruction kortestq
+---@syntax kortestq k, k
+---@provider NASM · AVX512BW
+---@example kortestq k1, k2
+
+--- OR 16-bit Masks and Set Flags.
+---@instruction kortestw
+---@syntax kortestw k, k
+---@provider NASM · AVX512F
+---@example kortestw k1, k2
+
+--- Bitwise Logical OR 16-bit Masks.
+---@instruction korw
+---@syntax korw k, k, k
+---@provider NASM · AVX512F
+---@example korw k1, k2, k3
+
+--- Shift mask bits left by the immediate count and fill low positions with zeros.
+---
+--- Other operand forms
+---
+--- - `k, k, imm8 · AVX512DQ`
+--- - `k, k, imm8 · AVX512F`
+---@instruction kshiftl
+---@syntax kshiftl k, k, imm8
+---@provider NASM · AVX512BW
+---@example kshiftl k1, k2, 1
+
+--- Shift Left 8-bit Masks.
+---@instruction kshiftlb
+---@syntax kshiftlb k, k, imm8
+---@provider NASM · AVX512DQ
+---@example kshiftlb k1, k2, 1
+
+--- Shift Left 32-bit Masks.
+---@instruction kshiftld
+---@syntax kshiftld k, k, imm8
+---@provider NASM · AVX512BW
+---@example kshiftld k1, k2, 1
+
+--- Shift Left 64-bit Masks.
+---@instruction kshiftlq
+---@syntax kshiftlq k, k, imm8
+---@provider NASM · AVX512BW
+---@example kshiftlq k1, k2, 1
+
+--- Shift Left 16-bit Masks.
+---@instruction kshiftlw
+---@syntax kshiftlw k, k, imm8
+---@provider NASM · AVX512F
+---@example kshiftlw k1, k2, 1
+
+--- Shift Right mask Masks.
+---
+--- Other operand forms
+---
+--- - `k, k, imm8 · AVX512DQ`
+--- - `k, k, imm8 · AVX512F`
+---@instruction kshiftr
+---@syntax kshiftr k, k, imm8
+---@provider NASM · AVX512BW
+---@example kshiftr k1, k2, 1
+
+--- Shift Right 8-bit Masks.
+---@instruction kshiftrb
+---@syntax kshiftrb k, k, imm8
+---@provider NASM · AVX512DQ
+---@example kshiftrb k1, k2, 1
+
+--- Shift Right 32-bit Masks.
+---@instruction kshiftrd
+---@syntax kshiftrd k, k, imm8
+---@provider NASM · AVX512BW
+---@example kshiftrd k1, k2, 1
+
+--- Shift Right 64-bit Masks.
+---@instruction kshiftrq
+---@syntax kshiftrq k, k, imm8
+---@provider NASM · AVX512BW
+---@example kshiftrq k1, k2, 1
+
+--- Shift Right 16-bit Masks.
+---@instruction kshiftrw
+---@syntax kshiftrw k, k, imm8
+---@provider NASM · AVX512F
+---@example kshiftrw k1, k2, 1
+
+--- Shift mask bits left by the immediate count and fill low positions with zeros.
+---
+--- Other operand forms
+---
+--- - `k, k, imm8 · AVX512DQ`
+--- - `k, k, imm8 · AVX512F`
+---@instruction kshl
+---@syntax kshl k, k, imm8
+---@provider NASM · AVX512BW
+---@example kshl k1, k2, 1
+
+--- Shift mask bits left by the immediate count and fill low positions with zeros (bytes).
+---@instruction kshlb
+---@syntax kshlb k, k, imm8
+---@provider NASM · AVX512DQ
+---@example kshlb k1, k2, 1
+
+--- Shift mask bits left by the immediate count and fill low positions with zeros (doublewords).
+---@instruction kshld
+---@syntax kshld k, k, imm8
+---@provider NASM · AVX512BW
+---@example kshld k1, k2, 1
+
+--- Shift mask bits left by the immediate count and fill low positions with zeros (quadwords).
+---@instruction kshlq
+---@syntax kshlq k, k, imm8
+---@provider NASM · AVX512BW
+---@example kshlq k1, k2, 1
+
+--- Shift mask bits left by the immediate count and fill low positions with zeros (words).
+---@instruction kshlw
+---@syntax kshlw k, k, imm8
+---@provider NASM · AVX512F
+---@example kshlw k1, k2, 1
+
+--- Shift Right mask Masks.
+---
+--- Other operand forms
+---
+--- - `k, k, imm8 · AVX512DQ`
+--- - `k, k, imm8 · AVX512F`
+---@instruction kshr
+---@syntax kshr k, k, imm8
+---@provider NASM · AVX512BW
+---@example kshr k1, k2, 1
+
+--- Shift Right 8-bit Masks.
+---@instruction kshrb
+---@syntax kshrb k, k, imm8
+---@provider NASM · AVX512DQ
+---@example kshrb k1, k2, 1
+
+--- Shift Right 32-bit Masks.
+---@instruction kshrd
+---@syntax kshrd k, k, imm8
+---@provider NASM · AVX512BW
+---@example kshrd k1, k2, 1
+
+--- Shift Right 64-bit Masks.
+---@instruction kshrq
+---@syntax kshrq k, k, imm8
+---@provider NASM · AVX512BW
+---@example kshrq k1, k2, 1
+
+--- Shift Right 16-bit Masks.
+---@instruction kshrw
+---@syntax kshrw k, k, imm8
+---@provider NASM · AVX512F
+---@example kshrw k1, k2, 1
+
+--- Bit Test mask Masks and Set Flags.
+---
+--- Other operand forms
+---
+--- - `k, k · AVX512DQ`
+---@instruction ktest
+---@syntax ktest k, k
+---@provider NASM · AVX512BW
+---@example ktest k1, k2
+
+--- Bit Test 8-bit Masks and Set Flags.
+---@instruction ktestb
+---@syntax ktestb k, k
+---@provider NASM · AVX512DQ
+---@example ktestb k1, k2
+
+--- Bit Test 32-bit Masks and Set Flags.
+---@instruction ktestd
+---@syntax ktestd k, k
+---@provider NASM · AVX512BW
+---@example ktestd k1, k2
+
+--- Bit Test 64-bit Masks and Set Flags.
+---@instruction ktestq
+---@syntax ktestq k, k
+---@provider NASM · AVX512BW
+---@example ktestq k1, k2
+
+--- Bit Test 16-bit Masks and Set Flags.
+---@instruction ktestw
+---@syntax ktestw k, k
+---@provider NASM · AVX512DQ
+---@example ktestw k1, k2
+
+--- Combine the low parts of two mask registers.
+---
+--- Other operand forms
+---
+--- - `k, k, k · AVX512F`
+---@instruction kunpck
+---@syntax kunpck k, k, k
+---@provider NASM · AVX512BW
+---@example kunpck k1, k2, k3
+
+--- Unpack and Interleave 8-bit Masks.
+---@instruction kunpckbw
+---@syntax kunpckbw k, k, k
+---@provider NASM · AVX512F
+---@example kunpckbw k1, k2, k3
+
+--- Combine the low parts of two mask registers (doublewords).
+---@instruction kunpckd
+---@syntax kunpckd k, k, k
+---@provider NASM · AVX512BW
+---@example kunpckd k1, k2, k3
+
+--- Unpack and Interleave 32-bit Masks.
+---@instruction kunpckdq
+---@syntax kunpckdq k, k, k
+---@provider NASM · AVX512BW
+---@example kunpckdq k1, k2, k3
+
+--- Combine the low parts of two mask registers (quadwords).
+---@instruction kunpckq
+---@syntax kunpckq k, k, k
+---@provider NASM · AVX512BW
+---@example kunpckq k1, k2, k3
+
+--- Combine the low parts of two mask registers (words).
+---@instruction kunpckw
+---@syntax kunpckw k, k, k
+---@provider NASM · AVX512F
+---@example kunpckw k1, k2, k3
+
+--- Unpack and Interleave 16-bit Masks.
+---@instruction kunpckwd
+---@syntax kunpckwd k, k, k
+---@provider NASM · AVX512BW
+---@example kunpckwd k1, k2, k3
+
+--- Bitwise Logical XNOR mask Masks.
+---
+--- Other operand forms
+---
+--- - `k, k, k · AVX512DQ`
+--- - `k, k, k · AVX512F`
+---@instruction kxnor
+---@syntax kxnor k, k, k
+---@provider NASM · AVX512BW
+---@example kxnor k1, k2, k3
+
+--- Bitwise Logical XNOR 8-bit Masks.
+---@instruction kxnorb
+---@syntax kxnorb k, k, k
+---@provider NASM · AVX512DQ
+---@example kxnorb k1, k2, k3
+
+--- Bitwise Logical XNOR 32-bit Masks.
+---@instruction kxnord
+---@syntax kxnord k, k, k
+---@provider NASM · AVX512BW
+---@example kxnord k1, k2, k3
+
+--- Bitwise Logical XNOR 64-bit Masks.
+---@instruction kxnorq
+---@syntax kxnorq k, k, k
+---@provider NASM · AVX512BW
+---@example kxnorq k1, k2, k3
+
+--- Bitwise Logical XNOR 16-bit Masks.
+---@instruction kxnorw
+---@syntax kxnorw k, k, k
+---@provider NASM · AVX512F
+---@example kxnorw k1, k2, k3
+
+--- Bitwise Logical XOR mask Masks.
+---
+--- Other operand forms
+---
+--- - `k, k, k · AVX512DQ`
+--- - `k, k, k · AVX512F`
+---@instruction kxor
+---@syntax kxor k, k, k
+---@provider NASM · AVX512BW
+---@example kxor k1, k2, k3
+
+--- Bitwise Logical XOR 8-bit Masks.
+---@instruction kxorb
+---@syntax kxorb k, k, k
+---@provider NASM · AVX512DQ
+---@example kxorb k1, k2, k3
+
+--- Bitwise Logical XOR 32-bit Masks.
+---@instruction kxord
+---@syntax kxord k, k, k
+---@provider NASM · AVX512BW
+---@example kxord k1, k2, k3
+
+--- Bitwise Logical XOR 64-bit Masks.
+---@instruction kxorq
+---@syntax kxorq k, k, k
+---@provider NASM · AVX512BW
+---@example kxorq k1, k2, k3
+
+--- Bitwise Logical XOR 16-bit Masks.
+---@instruction kxorw
+---@syntax kxorw k, k, k
+---@provider NASM · AVX512F
+---@example kxorw k1, k2, k3

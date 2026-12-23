@@ -1,0 +1,228 @@
+// Call stack trace position from where `error()` has been called.
+type ErrPos* = struct {
+
+    // Path of the source file.
+    file: str
+
+    // Function containing the call.
+    func: str
+
+    // Source line at this call.
+    line: int
+
+}
+
+// Error description. A zero `code` means no error.
+type Err* = struct {
+
+    // Error code. Zero indicates success.
+    code: int
+
+    // Diagnostic message for the caller.
+    msg: str
+
+    // Value identifying the error source.
+    sender: any
+
+    // Stack of call sites recorded for this error.
+    trace: []ErrPos
+
+}
+
+// Error codes set by the standard library functions in the `Err` structure.
+type StdErr* = enum {
+
+    // No error
+    ok = 0
+
+    // Assertion failed
+    assert = 1
+
+    // Wrong buffer size
+    buffer = 2
+
+    // Pointers cannot be read or written
+    ptr = 3
+
+    // File is null
+    nullf = 4
+
+    // End of file
+    eof = 5
+
+}
+
+// Generates an error description with a call stack trace.
+fn error*(code: int = 0, msg: str = "", sender: any = null): Err
+
+// If `err.code` is not zero, terminates the program, prints the error message and the call stack trace stored in `err`.
+fn exitif*(err: Err)
+
+// If `cond` is `false`, terminates the program, prints the error message `msg` and the call stack trace.
+fn assert*(cond: bool, msg: str = "")
+
+// Copies the bytes of `buf` to a byte array. If `buf` is a pointer, copies the bytes of the variable it points to. The data can be of any type that doesn't contain pointers, strings, dynamic arrays, interfaces, closures or fibers, except for dynamic arrays of such types, whose items are copied. If unsuccessful, returns an empty array.
+fn tobytes*(buf: any): []uint8
+
+// Copies the `bytes` array to the variable pointed to by `buf`. The variable can be of any type that doesn't contain pointers, strings, dynamic arrays, interfaces, closures or fibers, except for dynamic arrays of such types, whose items are copied. If unsuccessful, returns `StdErr.buffer` or `StdErr.ptr` in `Err`.
+fn frombytes*(buf: any, bytes: []uint8): Err
+
+// File handle.
+type File* = __file
+
+// File seek origin. Used by `fseek()`.
+type SeekFrom* = enum {
+
+}
+
+// Return file handles for standard input, output, and error output devices.
+fn stdin*(): File
+
+// Return file handles for standard input, output, and error output devices.
+fn stdout*(): File
+
+// Return file handles for standard input, output, and error output devices.
+fn stderr*(): File
+
+// Opens the file specified by the `name` in the given `mode`, which may be one of the following strings:
+fn fopen*(name: str, mode: str): (File, Err)
+
+// Closes the file `f`. If unsuccessful, returns `StdErr.nullf` or `StdErr.eof` in `Err`.
+fn fclose*(f: File): Err
+
+// Sets the file pointer in the file `f` to the given `offset` from the `origin`. If unsuccessful, returns `StdErr.nullf` or `StdErr.eof` in `Err`.
+fn fseek*(f: File, offset: int, origin: SeekFrom): Err
+
+// Returns the file pointer position in the file `f`. If unsuccessful, returns `StdErr.nullf` or `StdErr.eof` in `Err`.
+fn ftell*(f: File): (int, Err)
+
+// Removes the file specified by the `name`. If unsuccessful, returns `StdErr.eof` in `Err`.
+fn remove*(name: str): Err
+
+// Returns `true` if the file pointer position in the file `f` has reached the end of file.
+fn feof*(f: File): bool
+
+// Flushes the buffer for the file `f`. If unsuccessful, returns `StdErr.nullf` or `StdErr.eof` in `Err`.
+fn fflush*(f: File): Err
+
+// Reads the variable pointed to by `buf` from the file `f`. The variable can be of any type that doesn't contain pointers, strings, dynamic arrays, interfaces, closures or fibers, except for dynamic arrays of such types, whose items are read. Returns the number of bytes read. If unsuccessful, returns `StdErr.ptr`, `StdErr.nullf` or `StdErr.eof` in `Err`.
+fn fread*(f: File, buf: any): (int, Err)
+
+// Reads all the contents of the file `f` to a dynamic array of `char` and returns this array. `f` should be opened in the `"rb"` mode. If unsuccessful, returns `StdErr.ptr`, `StdErr.nullf` or `StdErr.eof` in `Err`.
+fn freadall*(f: File): ([]char, Err)
+
+// Writes `buf` to the file `f`. If `buf` is a pointer, writes the variable it points to. The data can be of any type that doesn't contain pointers, strings, dynamic arrays, interfaces, closures or fibers, except for dynamic arrays of such types, whose items are written. Returns the number of bytes written. If unsuccessful, returns `StdErr.ptr`, `StdErr.nullf` or `StdErr.eof` in `Err`.
+fn fwrite*(f: File, buf: any): (int, Err)
+
+// Write the string `s`  followed by a newline character to the console or to the file `f`. Return the number of bytes written.
+fn println*(s: str): int
+
+// Write the string `s`  followed by a newline character to the console or to the file `f`. Return the number of bytes written.
+fn fprintln*(f: File, s: str): int
+
+// Returns a character read from the console.
+fn getchar*(): char
+
+// Trim leading whitespace
+fn ltrim*(s: str): str
+
+// Trim trailing whitespace
+fn rtrim*(s: str): str
+
+// Trim leading and trailing whitespace
+fn trim*(s: str): str
+
+// Returns the index of the first occurrence of `sub` in `s` at or after the index `pos`, or -1 if there is none. If `pos` is outside `0...len(s)`, returns -1.
+fn find*(s, sub: str, pos: int = 0): int
+
+// Returns `true` if `s` contains `prefix` at the index `pos`. If `pos` is outside `0...len(s)`, returns `false`.
+fn startswith*(s, prefix: str, pos: int = 0): bool
+
+// String starting at `pos` to integer
+fn atoi*(s: str, pos: int = 0): int
+
+// String starting at `pos` to real
+fn atof*(s: str, pos: int = 0): real
+
+// Integer to string
+fn itoa*(x: int): str
+
+// Real to string with `decimals` decimal places
+fn ftoa*(x: real, decimals: int): str
+
+// The ratio of a circle's circumference to its diameter. Multiply by two for a full turn in radians.
+const pi* = 3.14159265358979323846
+
+// Largest integer returned by the standard pseudo-random number generator.
+const randMax* = 0x7FFFFFFF
+
+// Initializes the pseudo-random number generator with `seed`. If `seed` is not positive, the generator state is not changed.
+fn srand*(seed: int)
+
+// Returns an integer pseudo-random number between 0 and `randMax` inclusive.
+fn rand*(): int
+
+// Returns a real pseudo-random number between 0 and 1 inclusive.
+fn frand*(): real
+
+// Date/time structure.
+type DateTime* = struct {
+
+    // Calendar component `second` of this date and time.
+    second: int
+
+    // Calendar component `minute` of this date and time.
+    minute: int
+
+    // Calendar component `hour` of this date and time.
+    hour: int
+
+    // Calendar component `day` of this date and time.
+    day: int
+
+    // Calendar component `month` of this date and time.
+    month: int
+
+    // Calendar component `year` of this date and time.
+    year: int
+
+    // Calendar component `dayOfWeek` of this date and time.
+    dayOfWeek: int
+
+    // Calendar component `dayOfYear` of this date and time.
+    dayOfYear: int
+
+    // Whether daylight saving time is in effect.
+    isDST: bool
+
+}
+
+// Returns the number of seconds since 00:00, January 1, 1970 UTC.
+fn time*(): int
+
+// Returns the number of seconds since the beginning of an implementation-defined era.
+fn clock*(): real
+
+// Converts the time `t`, i.e., the number of seconds since 00:00, January 1, 1970 UTC, to a date/time structure in local time.
+fn localtime*(t: int): DateTime
+
+// Converts the time `t`, i.e., the number of seconds since 00:00, January 1, 1970 UTC, to a date/time structure in UTC.
+fn gmtime*(t: int): DateTime
+
+// Converts the date/time structure `d`, treated as local time, to time.
+fn mktime*(d: DateTime): int
+
+// Returns the string representation of the date/time structure `d`.
+fn timestr*(d: DateTime): str
+
+// Returns the number of command line parameters.
+fn argc*(): int
+
+// Returns the `i`-th command line parameter, where `i` should be between 0 and  `argc() - 1 ` inclusive.
+fn argv*(i: int): str
+
+// Returns the environment variable with the specified `name`.
+fn getenv*(name: str): str
+
+// Invokes the command processor to execute a `command`. Returns a platform-specific result.
+fn system*(command: str): int

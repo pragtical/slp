@@ -1,0 +1,24 @@
+<*
+  Use `import std::collections::pair;` for pair support. The module provides `Pair`.
+*>
+module std::collections::pair;
+  <*
+    Returns `self.first == other.first && self.second == other.second`.
+  *>
+  fn bool Pair.equal(self, Pair other);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? Pair.to_format(&self, Formatter* f);
+
+  <*
+    @param [&out] a
+    @param [&out] b
+    @require $defined(*a = self.first) : "You cannot assign the first value to a"
+    @require $defined(*b = self.second) : "You cannot assign the second value to b"
+  *>
+  macro void Pair.unpack(&self, a, b);
+  <*
+    Represents pair in `collections/pair`. Available operations include `equal`, `to_format` and `unpack`.
+  *>
+  struct Pair;

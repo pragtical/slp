@@ -1,0 +1,79 @@
+--- Configure the compiled code cache.
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaCodeCache
+---@syntax LuaCodeCache stat|forever|never
+
+--- Provide a hook for the access_checker phase of request processing
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaHookAccessChecker
+---@syntax LuaHookAccessChecker /path/to/lua/script.lua hook_function_name [early|late]
+
+--- Provide a hook for the auth_checker phase of request processing
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaHookAuthChecker
+---@syntax LuaHookAuthChecker /path/to/lua/script.lua hook_function_name [early|late]
+
+--- Provide a hook for the check_user_id phase of request processing
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaHookCheckUserID
+---@syntax LuaHookCheckUserID /path/to/lua/script.lua hook_function_name [early|late]
+
+--- Provide a hook for the fixups phase of a request processing
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaHookFixups
+---@syntax LuaHookFixups /path/to/lua/script.lua hook_function_name
+
+--- Provide a hook for the insert_filter phase of request processing
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaHookInsertFilter
+---@syntax LuaHookInsertFilter /path/to/lua/script.lua hook_function_name
+
+--- Provide a hook for the access log phase of a request processing
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaHookLog
+---@syntax LuaHookLog /path/to/lua/script.lua log_function_name
+
+--- Provide a hook for the map_to_storage phase of request processing
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaHookMapToStorage
+---@syntax LuaHookMapToStorage /path/to/lua/script.lua hook_function_name
+
+--- Provide a hook for the pre_translate phase of a request processing
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaHookPreTranslate
+---@syntax LuaHookPreTranslate /path/to/lua/script.lua hook_function_name
+
+--- Provide a hook for the type_checker phase of request processing
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaHookTypeChecker
+---@syntax LuaHookTypeChecker /path/to/lua/script.lua hook_function_name
+
+--- Controls how parent configuration sections are merged into children
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaInherit
+---@syntax LuaInherit none|parent-first|parent-last
+
+--- Map a path to a lua handler
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaMapHandler
+---@syntax LuaMapHandler uri-pattern /path/to/lua/script.lua [function-name]
+
+--- Add a directory to lua's package.cpath
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaPackageCPath
+---@syntax LuaPackageCPath /path/to/include/?.soa
+
+--- Add a directory to lua's package.path
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaPackagePath
+---@syntax LuaPackagePath /path/to/include/?.lua
+
+--- Specify the base path for resolving relative paths for mod_lua directives
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaRoot
+---@syntax LuaRoot /path/to/a/directory
+
+--- One of once, request, conn, thread -- default is once
+--- Module `mod_lua`. Requires `AllowOverride All`.
+---@directive LuaScope
+---@syntax LuaScope once|request|conn|thread|server [min] [max]

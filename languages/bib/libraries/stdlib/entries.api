@@ -1,0 +1,50 @@
+--- Journal article. Supply `author`, `title`, `journal` and `year`. For example, `@article{key, author={A. B.}, title={T}, journal={J}, year=2025}`.
+---@keyword article
+
+--- Published book. Supply an author or editor, title, publisher and year. Put an edition in `edition`.
+---@keyword book
+
+--- Printed work without a named publisher. Only the title is required. Use `howpublished` to explain its distribution.
+---@keyword booklet
+
+--- Synonym of `inproceedings` in the standard bibliography styles. Use `booktitle` for the proceedings title.
+---@keyword conference
+
+--- Part of a book. Include `chapter` or `pages` alongside the book’s author or editor, title, publisher and year.
+---@keyword inbook
+
+--- Individually titled part of a collection. Use `author` for the contribution and `editor` for the collection.
+---@keyword incollection
+
+--- Conference contribution. Supply `author`, `title`, `booktitle` and `year`. Use `pages` for the paper’s range.
+---@keyword inproceedings
+
+--- Technical documentation. Supply `title`. Use `organization` for the issuing body and `edition` for a revision.
+---@keyword manual
+
+--- Master’s thesis. Include `author`, `title`, `school` and `year`. Override the designation with `type`.
+---@keyword mastersthesis
+
+--- Work with no more specific entry type. Include enough author, title, date and publication information to identify it.
+---@keyword misc
+
+--- Doctoral dissertation. Include `author`, `title`, `school` and `year`. Use `address` for the institution’s location.
+---@keyword phdthesis
+
+--- Complete conference proceedings. Supply `title` and `year`, and list volume editors in `editor`.
+---@keyword proceedings
+
+--- Technical report. Supply `author`, `title`, `institution` and `year`. Put a report identifier in `number`.
+---@keyword techreport
+
+--- Unpublished work with an author and title. Explain its status or availability in the required `note` field.
+---@keyword unpublished
+
+--- Define a reusable abbreviation, for example `@string{jml = "Journal of ML"}`. Reference it without quotes.
+---@keyword string
+
+--- Insert text into the bibliography output, for example a TeX command definition. Enclose the text in quotes or braces.
+---@keyword preamble
+
+--- Skip an enclosed comment in the bibliography database. Keep delimiters balanced.
+---@keyword comment

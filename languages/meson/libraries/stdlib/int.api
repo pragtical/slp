@@ -1,0 +1,19 @@
+--- All integer numbers. See Numbers for more information.
+---@class int
+---@container int
+
+--- Returns true if the number is even.
+---@method is_even()
+---@scope int
+---@return bool
+
+--- Returns true if the number is odd
+---@method is_odd()
+---@scope int
+---@return bool
+
+--- Returns the value of the number as a string.
+---@method to_string
+---@scope int
+---@param fill: int = ...
+---@return str

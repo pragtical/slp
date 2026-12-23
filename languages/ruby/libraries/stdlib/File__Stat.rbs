@@ -1,0 +1,131 @@
+# Objects of class File::Stat encapsulate common status information for File objects. The information is recorded at the moment the File::Stat object is created; changes made to the file after that point will not be reflected. File::Stat objects are returned by IO#stat, File::stat, File#lstat, and File::lstat. Many of these methods return platform-specific values, and not all values are meaningful on all systems. See also Kernel#test.
+class File::Stat < Comparable,Object
+
+  # Create a File::Stat object for the given file name (raising an exception if the file doesn't exist).
+  def initialize: (String file) -> void
+
+  # Returns the last access time for this file as an object of class Time.
+  def atime: () -> Time
+
+  # Returns the birth time for *stat*.
+  def birthtime: () -> Time
+
+  # Returns the native file system's block size. Will return `nil` on platforms that don't support this information.
+  def blksize: () -> Integer?
+
+  # Returns `true` if the file is a block device, `false` if it isn't or if the operating system doesn't support this feature.
+  def blockdev?: () -> bool
+
+  # Returns the number of native file system blocks allocated for this file, or `nil` if the operating system doesn't support this feature.
+  def blocks: () -> Integer?
+
+  # Returns `true` if the file is a character device, `false` if it isn't or if the operating system doesn't support this feature.
+  def chardev?: () -> bool
+
+  # Returns the change time for *stat* (that is, the time directory information about the file was changed, not the file itself).
+  def ctime: () -> Time
+
+  # Returns an integer representing the device on which *stat* resides.
+  def dev: () -> Integer
+
+  # Returns the major part of `File_Stat#dev` or `nil`.
+  def dev_major: () -> Integer
+
+  # Returns the minor part of `File_Stat#dev` or `nil`.
+  def dev_minor: () -> Integer
+  # Return true if the file mode in this status snapshot describes a directory.
+  def directory?: () -> bool
+
+  # Returns `true` if *stat* is executable or if the operating system doesn't distinguish executable files from nonexecutable files. The tests are made using the effective owner of the process.
+  def executable?: () -> bool
+
+  # Same as `executable?`, but tests using the real owner of the process.
+  def executable_real?: () -> bool
+
+  # Returns `true` if *stat* is a regular file (not a device file, pipe, socket, etc.).
+  def file?: () -> bool
+
+  # Identifies the type of *stat*. The return string is one of: ```file`'', ```directory`'', ```characterSpecial`'', ```blockSpecial`'', ```fifo`'', ```link`'', ```socket`'', or ```unknown`''.
+  def ftype: () -> String
+
+  # Returns the numeric group id of the owner of *stat*.
+  def gid: () -> Integer
+
+  # Returns true if the effective group id of the process is the same as the group id of *stat*. On Windows, returns `false`.
+  def grpowned?: () -> bool
+
+  # Returns the inode number for *stat*.
+  def ino: () -> Integer
+
+  # Produce a nicely formatted description of *stat*.
+  def inspect: () -> String
+
+  # Returns an integer representing the permission bits of *stat*. The meaning of the bits is platform dependent; on Unix systems, see `stat(2)`.
+  def mode: () -> Integer
+
+  # Returns the modification time of *stat*.
+  def mtime: () -> Time
+
+  # Returns the number of hard links to *stat*.
+  def nlink: () -> Integer
+
+  # Returns `true` if the effective user id of the process is the same as the owner of *stat*.
+  def owned?: () -> bool
+
+  # Returns `true` if the operating system supports pipes and *stat* is a pipe; `false` otherwise.
+  def pipe?: () -> bool
+
+  # Returns an integer representing the device type on which *stat* resides. Returns `nil` if the operating system doesn't support this feature.
+  def rdev: () -> Integer?
+
+  # Returns the major part of `File_Stat#rdev` or `nil`.
+  def rdev_major: () -> Integer
+
+  # Returns the minor part of `File_Stat#rdev` or `nil`.
+  def rdev_minor: () -> Integer
+
+  # Returns `true` if *stat* is readable by the effective user id of this process.
+  def readable?: () -> bool
+
+  # Returns `true` if *stat* is readable by the real user id of this process.
+  def readable_real?: () -> bool
+
+  # Returns `true` if *stat* has the set-group-id permission bit set, `false` if it doesn't or if the operating system doesn't support this feature.
+  def setgid?: () -> bool
+
+  # Returns `true` if *stat* has the set-user-id permission bit set, `false` if it doesn't or if the operating system doesn't support this feature.
+  def setuid?: () -> bool
+
+  # Returns the size of *stat* in bytes.
+  def size: () -> Integer
+
+  # Returns `nil` if *stat* is a zero-length file, the size of the file otherwise.
+  def size?: () -> Integer?
+
+  # Returns `true` if *stat* is a socket, `false` if it isn't or if the operating system doesn't support this feature.
+  def socket?: () -> bool
+
+  # Returns `true` if *stat* has its sticky bit set, `false` if it doesn't or if the operating system doesn't support this feature.
+  def sticky?: () -> bool
+
+  # Returns `true` if *stat* is a symbolic link, `false` if it isn't or if the operating system doesn't support this feature. As File::stat automatically follows symbolic links, #symlink? will always be `false` for an object returned by File::stat.
+  def symlink?: () -> bool
+
+  # Returns the numeric user id of the owner of *stat*.
+  def uid: () -> Integer
+
+  # If *stat* is readable by others, returns an integer representing the file permission bits of *stat*. Returns `nil` otherwise. The meaning of the bits is platform dependent; on Unix systems, see `stat(2)`.
+  def world_readable?: () -> Integer?
+
+  # If *stat* is writable by others, returns an integer representing the file permission bits of *stat*. Returns `nil` otherwise. The meaning of the bits is platform dependent; on Unix systems, see `stat(2)`.
+  def world_writable?: () -> Integer?
+
+  # Returns `true` if *stat* is writable by the effective user id of this process.
+  def writable?: () -> bool
+
+  # Returns `true` if *stat* is writable by the real user id of this process.
+  def writable_real?: () -> bool
+
+  # Returns `true` if *stat* is a zero-length file; `false` otherwise.
+  def zero?: () -> bool
+end

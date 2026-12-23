@@ -1,0 +1,281 @@
+<*
+  Use `import std::collections::fixedlist;` for fixedlist support. The module provides `ElementPredicate`, `ElementTest`, `type_is_overaligned` and `FixedList`.
+*>
+module std::collections::fixedlist;
+
+  <*
+    Alias for `fn bool(Type *type)` in `std::collections::fixedlist`.
+  *>
+  alias ElementPredicate;
+
+  <*
+    Alias for `fn bool(Type *type, any context)` in `std::collections::fixedlist`.
+  *>
+  alias ElementTest;
+  <*
+    Element is equatable in `collections/fixedlist`, defined as `types::is_equatable_type(Type)`.
+  *>
+  const ELEMENT_IS_EQUATABLE;
+  <*
+    Element is pointer in `collections/fixedlist`, defined as `Type::kind == POINTER`.
+  *>
+  const ELEMENT_IS_POINTER;
+
+  <*
+    @require index < self.size && index >= 0 : "Index was out of range"
+  *>
+  fn Type FixedList.get(&self, sz index);
+
+  <*
+    @require index < self.size && index >= 0 : "Index was out of range"
+  *>
+  fn Type* FixedList.get_ref(&self, sz index);
+  <*
+    Access an endpoint of the sequence without removing the element. Check for an empty input first.
+  *>
+  fn Type? FixedList.first(&self);
+  <*
+    Access an endpoint of the sequence without removing the element. Check for an empty input first.
+  *>
+  fn Type? FixedList.last(&self);
+  <*
+    Remove and return the last element. Check for an empty collection before consuming the result.
+  *>
+  fn Type? FixedList.pop(&self);
+
+  <*
+    @require self.size > 0
+  *>
+  fn Type? FixedList.pop_first(&self);
+  <*
+    Expose a view of the current buffer without transferring ownership. Copy it before resizing or releasing the backing storage.
+  *>
+  fn Type[] FixedList.array_view(&self);
+
+  <*
+    IMPORTANT The returned array must be freed using free_aligned.
+  *>
+  fn Type[] FixedList.to_aligned_array(&self, Allocator allocator);
+  <*
+    Convert the input to tarray.
+  *>
+  fn Type[] FixedList.to_tarray(&self);
+
+  <*
+    Check for presence of a value in a list.
+
+    @param [&in] self : "the list to find elements in"
+    @param value : "The value to search for"
+    @return "True if the value is found, false otherwise"
+  *>
+  fn bool FixedList.contains(&self, Type value);
+  <*
+    Compare the operands for equality. For sequences the length and order of the elements matter.
+  *>
+  fn bool FixedList.equals(&self, FixedList other_list);
+  <*
+    Test whether the collection contains no entries. This is independent of allocated capacity.
+  *>
+  fn bool FixedList.is_empty(&self);
+  <*
+    Test whether the input is full under the rules of `collections/fixedlist`. Returns `self.size == MAX_SIZE`.
+  *>
+  fn bool FixedList.is_full(&self);
+
+  <*
+    @param [&inout] self : "The list to remove elements from"
+    @param value : "The value to remove"
+    @return "true if the value was found"
+  *>
+  fn bool FixedList.remove_first_item(&self, Type value);
+
+  <*
+    @param [&inout] self : "The list to remove elements from"
+    @param value : "The value to remove"
+    @return "true if the value was found"
+  *>
+  fn bool FixedList.remove_last_item(&self, Type value);
+
+  <*
+    Add as many elements as possible to the new array,
+    returning the number of elements that didn't fit.
+  *>
+  fn sz FixedList.add_all_to_limit(&self, FixedList* other_list);
+  <*
+    Returns `Type::size * self.size`.
+  *>
+  fn sz FixedList.byte_size(&self);
+  <*
+    Returns `list_common::list_compact(self)`.
+  *>
+  fn sz FixedList.compact(&self);
+
+  <*
+    @param [&in] self
+    @return "The number non-null values in the list"
+  *>
+  fn sz FixedList.compact_count(&self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz FixedList.len(&self);
+
+  <*
+    Add as many values from this array as possible, returning the
+    number of elements that didn't fit.
+
+    @param [in] array
+  *>
+  fn sz FixedList.push_all_to_limit(&self, Type[] array);
+
+  <*
+    @param filter : "The function to determine if it should be removed or not"
+    @return "the number of deleted elements"
+  *>
+  fn sz FixedList.remove_if(&self, ElementPredicate filter);
+
+  <*
+    @param [&inout] self : "The list to remove elements from"
+    @param value : "The value to remove"
+    @return "the number of deleted elements."
+  *>
+  fn sz FixedList.remove_item(&self, Type value);
+  <*
+    Returns `list_common::list_remove_using_test(self, filter, false, context)`.
+  *>
+  fn sz FixedList.remove_using_test(&self, ElementTest filter, any context);
+
+  <*
+    @param selection : "The function to determine if it should be kept or not"
+    @return "the number of deleted elements"
+  *>
+  fn sz FixedList.retain_if(&self, ElementPredicate selection);
+  <*
+    Returns `list_common::list_remove_using_test(self, filter, true, context)`.
+  *>
+  fn sz FixedList.retain_using_test(&self, ElementTest filter, any context);
+  <*
+    Locate the matching item. `index_of` searches from the front and `rindex_of` from the back.
+  *>
+  fn sz? FixedList.index_of(&self, Type type);
+  <*
+    Locate the matching item. `index_of` searches from the front and `rindex_of` from the back.
+  *>
+  fn sz? FixedList.rindex_of(&self, Type type);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? FixedList.to_format(&self, Formatter* formatter);
+
+  <*
+    @require other_list.size + self.size <= MAX_SIZE
+  *>
+  fn void FixedList.add_all(&self, FixedList* other_list);
+  <*
+    Remove all current entries so the collection can be reused.
+  *>
+  fn void FixedList.clear(&self);
+
+  <*
+    @require self.size < MAX_SIZE : `List would exceed max size`
+    @require index <= self.size && index >= 0 : "Index was out of range"
+  *>
+  fn void FixedList.insert_at(&self, sz index, Type type);
+
+  <*
+    @require self.size < MAX_SIZE : `Tried to exceed the max size`
+  *>
+  fn void FixedList.push(&self, Type element);
+
+  <*
+    Add the values of an array to this list.
+
+    @param [in] array
+    @require array.len + self.size <= MAX_SIZE : `Size would exceed max.`
+    @ensure self.size >= array.len
+  *>
+  fn void FixedList.push_all(&self, Type[] array);
+
+  <*
+    @require self.size < MAX_SIZE : `List would exceed max size`
+  *>
+  fn void FixedList.push_front(&self, Type type);
+  <*
+    Remove each value supplied by the other collection. For sets the result counts the values actually removed.
+  *>
+  fn void FixedList.remove_all_from(&self, FixedList* other_list);
+
+  <*
+    Remove an element at a particular place.
+
+    @require index < self.size && index >= 0 : "The index is out of bounds"
+  *>
+  fn void FixedList.remove_at(&self, sz index);
+
+  <*
+    Removes an element at "index" by copying the last element to this slot and reducing
+    the length by 1.
+
+    @require index < self.size && index >= 0 : "Index out of bounds"
+  *>
+  fn void FixedList.remove_unordered_at(&self, sz index);
+
+  <*
+    Reverse the elements in a list.
+  *>
+  fn void FixedList.reverse(&self);
+
+  <*
+    @require index < self.size && index >= 0 : "Index was out of range"
+  *>
+  fn void FixedList.set(&self, sz index, Type value);
+
+  <*
+    @require index < self.size && index >= 0 : "Index was out of range"
+  *>
+  fn void FixedList.set_at(&self, sz index, Type type);
+  <*
+    Exchange two values in place without creating a second collection.
+  *>
+  fn void FixedList.swap(&self, sz i, sz j);
+
+  <*
+    @require index <= self.size && index >= 0 : "Index was out of range"
+  *>
+  fn void? FixedList.insert_at_try(&self, sz index, Type value);
+  <*
+    Returns `self.insert_at_try(0, type)`.
+  *>
+  fn void? FixedList.push_front_try(&self, Type type);
+
+  <*
+    Try to add an element. Will fail if it is full.
+
+    @return? mem::OUT_OF_MEMORY
+  *>
+  fn void? FixedList.push_try(&self, Type element);
+  <*
+    Remove the element at the indicated end and shift the remaining entries if necessary.
+  *>
+  fn void? FixedList.remove_first(&self);
+  <*
+    Remove the element at the indicated end and shift the remaining entries if necessary.
+  *>
+  fn void? FixedList.remove_last(&self);
+  <*
+    Returns `self.entries[index]`.
+  *>
+  macro Type FixedList.@item_at(&self, sz index);
+
+  <*
+    @require !type_is_overaligned() : "This function is not available on overaligned types"
+  *>
+  macro Type[] FixedList.to_array(&self, Allocator allocator);
+  <*
+    Returns `Type::alignment > mem::DEFAULT_MEM_ALIGNMENT`.
+  *>
+  macro bool type_is_overaligned();
+  <*
+    Represents fixed list in `collections/fixedlist`. Available operations include `get`, `get_ref` and `first`.
+  *>
+  struct FixedList;

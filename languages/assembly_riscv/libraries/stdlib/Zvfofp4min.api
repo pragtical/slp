@@ -1,0 +1,5 @@
+--- Converts a vector of OFP4 E2M1 values in vector register vs2 (EEW=4, EMUL=LMUL/2) to a vector of OFP8 E4M3 values in vector register vd (EEW=8, EMUL=LMUL), according to mask vm.
+---@instruction vfext.vf2
+---@syntax vfext.vf2 vd, vs2[, v0.t]
+---@provider RISC-V · Zvfofp4min 0.1.0 (development)
+---@example vfext.vf2 v8, v24, v0.t

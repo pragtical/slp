@@ -1,0 +1,7 @@
+;; clojure.test extensions for the Test Anything Protocol (TAP)
+(ns clojure.test.tap)
+  (defn ^Object print-tap-plan "Prints a TAP plan line like '1..n'. n is the number of tests" [n])
+  (defn ^Object print-tap-diagnostic "Prints a TAP diagnostic line. data is a (possibly multi-line) string." [data])
+  (defn ^Object print-tap-pass "Prints a TAP 'ok' line. msg is a string, with no line breaks" [msg])
+  (defn ^Object print-tap-fail "Prints a TAP 'not ok' line. msg is a string, with no line breaks" [msg])
+  (defn ^Object with-tap-output "Execute body with modified test reporting functions that produce TAP output" [& body])

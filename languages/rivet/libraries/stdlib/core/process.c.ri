@@ -1,0 +1,33 @@
+/// Returns the path name of the executable that started the current process.
+pub func process_executable() -> !string;
+
+/// Sets the current working directory to the new directory in `path`.
+pub func process_set_cwd(path: string) -> !;
+
+/// Returns the absolute path of the current working directory.
+pub func process_get_cwd() -> !string;
+
+/// Returns the OS-assigned process identifier associated with this
+/// process.
+pub func process_id() -> uint32;
+
+/// Terminates current thread execution immediately after displaying a
+/// message, followed by a backtrace.
+pub func process_panic(s: string := "", args: ...Stringable) -> never;
+
+/// Terminates the process in an abnormal fashion.
+///
+/// The function will never return and will immediately terminate the
+/// current process in a platform specific "abnormal" manner.
+///
+/// The process's termination will be similar to that from the C `abort()`
+/// function. On Unix, the process will terminate with signal `SIGABRT`,
+/// which typically means that the shell prints "Aborted".
+pub func process_abort() -> never;
+
+/// Terminates the current process with the specified exit code.
+///
+/// This function will never return and will immediately terminate the
+/// current process. The exit code is passed through to the underlying
+/// OS and will be available for consumption by another process.
+pub func process_exit(code: int32 := 0) -> never;

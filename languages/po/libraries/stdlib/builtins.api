@@ -1,0 +1,14 @@
+--- Disambiguate identical source messages.
+---@property msgctxt
+
+--- Source message used as the translation key.
+---@property msgid
+
+--- Plural form of the source message.
+---@property msgid_plural
+
+--- Translation for the current locale.
+---@property msgstr
+
+--- Flag a translation for review.
+---@property fuzzy

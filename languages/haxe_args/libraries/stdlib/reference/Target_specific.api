@@ -1,0 +1,75 @@
+--- Change the SWF version. Use `--swf-version <version>`.
+---@directive --swf-version
+---@syntax --swf-version <version>
+
+--- Change the SWF version. Use `-swf-version <version>`.
+---@directive -swf-version
+---@syntax -swf-version <version>
+
+--- Define SWF header (width:height:fps:color). Use `--swf-header <header>`.
+---@directive --swf-header
+---@syntax --swf-header <header>
+
+--- Define SWF header (width:height:fps:color). Use `-swf-header <header>`.
+---@directive -swf-header
+---@syntax -swf-header <header>
+
+--- More type strict flash API. Use `--flash-strict`.
+---@directive --flash-strict
+---@syntax --flash-strict
+
+--- Add the SWF library to the compiled SWF. Use `--swf-lib <file>`.
+---@directive --swf-lib
+---@syntax --swf-lib <file>
+
+--- Add the SWF library to the compiled SWF. Use `-swf-lib <file>`.
+---@directive -swf-lib
+---@syntax -swf-lib <file>
+
+--- Add the neko library path. Use `--neko-lib-path <directory>`.
+---@directive --neko-lib-path
+---@syntax --neko-lib-path <directory>
+
+--- Use the SWF library for type checking. Use `--swf-lib-extern <file>`.
+---@directive --swf-lib-extern
+---@syntax --swf-lib-extern <file>
+
+--- Use the SWF library for type checking. Use `-swf-lib-extern <file>`.
+---@directive -swf-lib-extern
+---@syntax -swf-lib-extern <file>
+
+--- Add an external JAR or directory of JAR files. Use `--java-lib <file>`.
+---@directive --java-lib
+---@syntax --java-lib <file>
+
+--- Add an external JAR or directory of JAR files. Use `-java-lib <file>`.
+---@directive -java-lib
+---@syntax -java-lib <file>
+
+--- Use an external JAR or directory of JAR files for type checking. Use `--java-lib-extern <file>`.
+---@directive --java-lib-extern
+---@syntax --java-lib-extern <file>
+
+--- Add an external .NET DLL file. Use `--net-lib <file>[@std]`.
+---@directive --net-lib
+---@syntax --net-lib <file>[@std]
+
+--- Add an external .NET DLL file. Use `-net-lib <file>[@std]`.
+---@directive -net-lib
+---@syntax -net-lib <file>[@std]
+
+--- Add a root std .NET DLL search path. Use `--net-std <file>`.
+---@directive --net-std
+---@syntax --net-std <file>
+
+--- Add a root std .NET DLL search path. Use `-net-std <file>`.
+---@directive -net-std
+---@syntax -net-std <file>
+
+--- Pass option <arg> to the native Java/C# compiler. Use `--c-arg <arg>`.
+---@directive --c-arg
+---@syntax --c-arg <arg>
+
+--- Pass option <arg> to the native Java/C# compiler. Use `-c-arg <arg>`.
+---@directive -c-arg
+---@syntax -c-arg <arg>

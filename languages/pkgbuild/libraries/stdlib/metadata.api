@@ -1,0 +1,99 @@
+--- Raise the numeric version priority when a release changes versioning schemes. Leave unset for the default priority.
+---@variable epoch
+---@type integer
+
+--- Give a short description of what the software does. Omit the package name and trailing period.
+---@variable pkgdesc
+---@type string
+
+--- Link the upstream project or its documentation.
+---@variable url
+---@type string
+
+--- List applicable license identifiers. Install any required license text into the package.
+---@variable license
+---@type array
+
+--- Relative name of the optional installation script containing pacman hooks.
+---@variable install
+---@type string
+
+--- Relative path to the change history distributed alongside the build recipe.
+---@variable changelog
+---@type string
+
+--- List full uppercase fingerprints of primary signing keys accepted for the source signatures.
+---@variable validpgpkeys
+---@type array
+
+--- List downloaded filenames to leave intact in `$srcdir` for custom extraction in `prepare()`.
+---@variable noextract
+---@type array
+
+--- Supply decimal CRC checksums in source order. Each element corresponds to one item in `source`.
+---@variable cksums
+---@type array
+
+--- MD5 digests in source order. Used by legacy package recipes.
+---@variable md5sums
+---@type array
+
+--- SHA-1 digests corresponding to the entries in `source`.
+---@variable sha1sums
+---@type array
+
+--- SHA-224 digests corresponding to the entries in `source`.
+---@variable sha224sums
+---@type array
+
+--- SHA-384 digests corresponding to the entries in `source`.
+---@variable sha384sums
+---@type array
+
+--- SHA-512 digests in source order. Keep architecture-specific arrays paired with matching source arrays.
+---@variable sha512sums
+---@type array
+
+--- BLAKE2b digests corresponding to the entries in `source`.
+---@variable b2sums
+---@type array
+
+--- Name groups that can be installed together. A package can belong to several groups.
+---@variable groups
+---@type array
+
+--- List configuration paths relative to the installation root. For example, `backup=('etc/example.conf')`.
+---@variable backup
+---@type array
+
+--- List packages needed only by `check()`. These are installed when tests run.
+---@variable checkdepends
+---@type array
+
+--- Describe optional features using entries such as `'graphviz: diagram export'`.
+---@variable optdepends
+---@type array
+
+--- List packages that cannot be installed alongside this one. Include a version constraint where needed.
+---@variable conflicts
+---@type array
+
+--- List additional package identities satisfied by this package. Bind a version when dependents require one.
+---@variable provides
+---@type array
+
+--- Identify earlier package names to replace during a system upgrade.
+---@variable replaces
+---@type array
+
+--- Override makepkg settings per package. Prefix a name with `!` to disable it, for example `options=('!strip')`.
+---@variable options
+---@type array
+
+--- Name the source package used for a split build. Defaults to the first name in `pkgname`.
+---@variable pkgbase
+---@type string
+
+--- Directory in which makepkg found the recipe. Use `$srcdir` for extracted sources.
+---@variable startdir
+---@type string

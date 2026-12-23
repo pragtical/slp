@@ -1,0 +1,26 @@
+--- Use the filesystem default mount options.
+---@property defaults
+
+--- Skip this entry during a mount-all operation.
+---@property noauto
+
+--- Allow startup to continue if the device is unavailable.
+---@property nofail
+
+--- Request a read-only mount.
+---@property ro
+
+--- Request a writable mount.
+---@property rw
+
+--- Ignore set-user-ID and set-group-ID bits.
+---@property nosuid
+
+--- Prevent direct execution from this mount.
+---@property noexec
+
+--- Identify the filesystem by its UUID.
+---@property UUID
+
+--- Identify the filesystem by its volume label.
+---@property LABEL

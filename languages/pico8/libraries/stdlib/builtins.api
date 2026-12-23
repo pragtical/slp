@@ -1,0 +1,88 @@
+--- Fill the screen with a color and reset the text cursor to the top left. The default color is black.
+---@function cls(col = 0)
+---@return nil
+
+--- Set a pixel at the specified coordinates. Omit the color to use the current draw color.
+---@function pset(x, y, col)
+---@return nil
+
+--- Read the palette index of a pixel in screen memory. Use `sget` to read the sprite sheet.
+---@function pget(x, y)
+---@return number
+
+--- Draw a sprite at pixel coordinates. Width and height count tiles. Use the final flags to mirror the image.
+---@function spr(n, x, y, w = 1, h = 1, flip_x = false, flip_y = false)
+---@return nil
+
+--- Copy a rectangle from the sprite sheet to a destination rectangle. Dimensions are in pixels and can differ for scaling.
+---@function sspr(sx, sy, sw, sh, dx, dy, dw, dh, flip_x, flip_y)
+---@return nil
+
+--- Draw map cells starting at a screen pixel position. A layer mask filters tiles by their sprite flags.
+---@function map(cel_x, cel_y, sx, sy, cel_w, cel_h, layer)
+---@return nil
+
+--- Read the sprite number stored at map cell coordinates. Multiply coordinates by eight to convert tiles to pixels.
+---@function mget(cel_x, cel_y)
+---@return number
+
+--- Change the sprite number at a map cell. Draw the map again to see the change.
+---@function mset(cel_x, cel_y, snum)
+---@return nil
+
+--- Read a held button for a player. With no button argument, return a bit mask of buttons.
+---@function btn(i, p = 0)
+---@return boolean
+
+--- Check for a fresh press or a repeat after the hold delay. Use `btn` for continuous movement.
+---@function btnp(i, p = 0)
+---@return boolean
+
+--- Fill an axis-aligned rectangle including both corner pixels. Use `rect` for just the outline.
+---@function rectfill(x0, y0, x1, y1, col)
+---@return nil
+
+--- Draw a filled disk around a center with a radius measured in pixels.
+---@function circfill(x, y, r, col)
+---@return nil
+
+--- Play a sound effect on an optional audio channel. Offset and length select notes from the effect.
+---@function sfx(n, channel, offset, length)
+---@return nil
+
+--- Start a music pattern. Use `music(-1)` to stop or supply a fade duration in milliseconds.
+---@function music(n, fade_len, channel_mask)
+---@return nil
+
+--- Add an element to a sequence, appending by default or inserting at the requested index. Return the element.
+---@function add(t, value, index)
+---@return value
+
+--- Remove the first occurrence of a value and shift later items down. Use `deli` to delete by position.
+---@function del(t, value)
+---@return value
+
+--- Draw a number in the half-open range from zero to `x`, or select a random element when given a sequence.
+---@function rnd(x = 1)
+---@return number
+
+--- Round down to the nearest integer. For example, `flr(-0.1)` gives `-1`.
+---@function flr(x)
+---@return number
+
+--- Read elapsed cart time in seconds. Use a difference between two readings to measure an interval.
+---@function time()
+---@return number
+
+--- Draw text at the cursor or at explicit coordinates in a chosen color. The result is the X coordinate after the text.
+---@function print(text, x, y, col)
+---@return number
+
+--- Runs once when the cartridge starts.
+---@function _init
+
+--- Update game state once per frame.
+---@function _update
+
+--- Render the current frame.
+---@function _draw

@@ -1,0 +1,79 @@
+<*
+  Use `import std::core::values;` for values support. The module provides `@all_const`, `@expand`, `@inner_kind` and `@kindof`.
+*>
+module std::core::values;
+  <*
+    Check at compile time whether every supplied expression is constant.
+  *>
+  macro @all_const(...);
+  <*
+    Expand for `core/values`. Usage: `values::@expand(value)`.
+  *>
+  macro @expand(String $value);
+  <*
+    Inner kind for `core/values`. Returns `TypeKind`.
+  *>
+  macro TypeKind @inner_kind(#value);
+  <*
+    Kindof for `core/values`. Returns `TypeKind`.
+  *>
+  macro TypeKind @kindof(#value);
+
+  <*
+    Return true if two values have the same type before any conversions.
+  *>
+  macro bool @is_bool(#value);
+  <*
+    Test whether the input is flat intlike under the rules of `core/values`.
+  *>
+  macro bool @is_flat_intlike(#value);
+  <*
+    Test whether the input is float under the rules of `core/values`.
+  *>
+  macro bool @is_float(#value);
+  <*
+    Test whether the input is floatlike under the rules of `core/values`.
+  *>
+  macro bool @is_floatlike(#value);
+  <*
+    Test whether the input is int under the rules of `core/values`.
+  *>
+  macro bool @is_int(#value);
+  <*
+    Test whether the input is promotable to float under the rules of `core/values`.
+  *>
+  macro bool @is_promotable_to_float(#value);
+  <*
+    Test whether the input is promotable to floatlike under the rules of `core/values`.
+  *>
+  macro bool @is_promotable_to_floatlike(#value);
+  <*
+    Test whether the input is same vector type under the rules of `core/values`.
+  *>
+  macro bool @is_same_vector_type(#value1, #value2);
+  <*
+    Test whether the input is vector under the rules of `core/values`.
+  *>
+  macro bool @is_vector(#value);
+  <*
+    Typematch for `core/values`. Returns `bool`.
+  *>
+  macro bool @typematch(#value1, #value2);
+  <*
+    Promote int for `core/values`. Usage: `values::promote_int(x)`.
+  *>
+  macro promote_int(x);
+  <*
+    Promote int same for `core/values`. Usage: `values::promote_int_same(x, y)`.
+  *>
+  macro promote_int_same(x, y);
+
+  <*
+    @require $defined($reflect(#value).size) : "@alignof only works on types with a definite alignment"
+  *>
+  macro sz @alignof(#value);
+
+  <*
+    @require $defined($reflect(#value).size) : "@sizeof only works on types with a definite size"
+  *>
+  macro sz @sizeof(#value);

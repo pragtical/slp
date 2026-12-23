@@ -1,0 +1,15 @@
+# Raised when a given name is invalid or undefined.
+class NameError < StandardError
+
+  # Construct a new NameError exception. If given the *name* parameter may subsequently be examined using the NameError#name method. *receiver* parameter allows to pass object in context of which the error happened. Example:
+  def initialize: (?string msg, ?String? name, ?receiver: T?) -> void
+
+  # Return a list of the local variable names defined where this NameError exception was raised.
+  def local_variables: () -> ::Array[Symbol]
+
+  # Return the name associated with this NameError exception.
+  def name: () -> String?
+
+  # Return the receiver associated with this NameError exception.
+  def receiver: () -> T?
+end

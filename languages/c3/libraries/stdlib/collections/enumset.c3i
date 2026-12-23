@@ -1,0 +1,60 @@
+<*
+  Use `import std::collections::enumset;` for enumset support. The module provides `EnumSet`.
+*>
+module std::collections::enumset;
+  <*
+    Is char array in `collections/enumset`, defined as `ENUM_COUNT > 128`.
+  *>
+  const IS_CHAR_ARRAY;
+  <*
+    Combine the two sets using intersection, union, symmetric difference or subtraction respectively.
+  *>
+  fn EnumSet EnumSet.and_of(&self, EnumSet s);
+  <*
+    Combine the two sets using intersection, union, symmetric difference or subtraction respectively.
+  *>
+  fn EnumSet EnumSet.diff_of(&self, EnumSet s);
+  <*
+    Combine the two sets using intersection, union, symmetric difference or subtraction respectively.
+  *>
+  fn EnumSet EnumSet.or_of(&self, EnumSet s);
+  <*
+    Combine the two sets using intersection, union, symmetric difference or subtraction respectively.
+  *>
+  fn EnumSet EnumSet.xor_of(&self, EnumSet s);
+  <*
+    Test membership without modifying the collection.
+  *>
+  fn bool EnumSet.has(&self, Enum v);
+  <*
+    Remove the matching entry from the collection. References into the affected storage can become invalid.
+  *>
+  fn bool EnumSet.remove(&self, Enum v);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? EnumSet.to_format(&set, Formatter* formatter);
+  <*
+    Add for `EnumSet`. Usage: `value.add(v)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/enumset.c3#L17)
+  *>
+  fn void EnumSet.add(&self, Enum v);
+  <*
+    Insert all supplied elements into the receiver. Reserve capacity first when the final size is known.
+  *>
+  fn void EnumSet.add_all(&self, EnumSet s);
+  <*
+    Remove all current entries so the collection can be reused.
+  *>
+  fn void EnumSet.clear(&self);
+  <*
+    Remove the supplied values from the receiver. Values that are already absent do not need to be inserted first.
+  *>
+  fn void EnumSet.remove_all(&self, EnumSet s);
+  <*
+    Keep only values that also occur in the supplied set.
+  *>
+  fn void EnumSet.retain_all(&self, EnumSet s);
+  <*
+    Represents enum set in `collections/enumset`. Available operations include `and_of`, `diff_of` and `or_of`.
+  *>
+  typedef EnumSet;

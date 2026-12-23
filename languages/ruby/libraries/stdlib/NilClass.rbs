@@ -1,0 +1,33 @@
+# The class of the singleton object `nil`.
+class NilClass
+
+  # Returns string `'nil'`:
+  def inspect: () -> "nil"
+
+  # Returns `true`. For all other objects, method `nil?` returns `false`.
+  def nil?: () -> true
+
+  # Returns zero as a Rational:
+  def rationalize: (?untyped eps) -> Rational
+
+  # Returns an empty Array.
+  def to_a: () -> [ ]
+
+  # Returns zero as a Complex:
+  def to_c: () -> Complex
+
+  # Always returns zero.
+  def to_f: () -> Float
+
+  # Returns an empty Hash.
+  def to_h: () -> { }
+
+  # Always returns zero.
+  def to_i: () -> 0
+
+  # Returns zero as a Rational:
+  def to_r: () -> Rational
+
+  # Returns an empty String:
+  def to_s: () -> ""
+end

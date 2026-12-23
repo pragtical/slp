@@ -1,0 +1,91 @@
+--- All strings have the following methods. Strings are immutable, all operations return their results as a new string.
+---@class str
+---@container str
+
+--- Returns `true` if string contains the string specified as the argument.
+---@method contains
+---@scope str
+---@param fragment: str = ...
+---@return bool
+
+--- Returns true if string ends with the string specified as the argument.
+---@method endswith
+---@scope str
+---@param fragment: str = ...
+---@return bool
+
+--- Strings can be built using the string formatting functionality.
+---@method format
+---@scope str
+---@param fmt: str = ...
+---@param ...value: int|bool|str
+---@return str
+
+--- The opposite of split, for example `'.'.join(['a', 'b', 'c'])` yields `'a.b.c'`.
+---@method join
+---@scope str
+---@param ...strings: str
+---@return str
+
+--- Search all occurrences of `old` and replace it with `new`
+---@method replace
+---@scope str
+---@param old: str = ...
+---@param new: str = ...
+---@return str
+
+--- Splits the string at the specified character (or whitespace if not set) and returns the parts in an array.
+---@method split
+---@scope str
+---@param split_string: str = ...
+---@return array[str]
+
+--- Splits the string into an array of lines. Unlike .split('\n'), the empty string produced an empty array, and if the string ends in a newline, splitlines() doesn't split on that last newline. '\n', '\r' and '\r\n' are all considered newlines.
+---@method splitlines()
+---@scope str
+---@return array[str]
+
+--- Returns true if string starts with the string specified as the argument.
+---@method startswith
+---@scope str
+---@param fragment: str = ...
+---@return bool
+
+--- Removes leading/ending characters from the string.
+---@method strip
+---@scope str
+---@param strip_chars: str = ...
+---@return str
+
+--- Returns a substring specified from `start` to `end`. Both `start` and `end` arguments are optional, so, for example, `'foobar'.substring()` will return `'foobar'`.
+---@method substring
+---@scope str
+---@param start: int = ...
+---@param end: int = ...
+---@return str
+
+--- Converts the string to an int and throws an error if it can't be
+---@method to_int()
+---@scope str
+---@return int
+
+--- Converts all characters to lower case
+---@method to_lower()
+---@scope str
+---@return str
+
+--- Converts all characters to upper case
+---@method to_upper()
+---@scope str
+---@return str
+
+--- Creates a string where every non-alphabetical non-number character is replaced with `_`.
+---@method underscorify()
+---@scope str
+---@return str
+
+--- Does semantic version comparison.
+---@method version_compare
+---@scope str
+---@param compare_string: str = ...
+---@return bool

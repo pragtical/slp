@@ -1,0 +1,307 @@
+--- This object is returned by `meson.get_compiler`. It represents a compiler for a given language and allows you to query its properties.
+---@class compiler
+---@container compiler
+
+--- Returns the alignment of the specified type. For C-like languages, the headers `stddef.h` and `stdio.h` are included implicitly for native compilation, only `stddef.h` is included when cross-compiling.
+---@method alignment
+---@scope compiler
+---@param typename: str = ...
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg prefix: str|array[str] = ...
+---@return int
+
+--- Returns true if the specified header is *usable* with the specified prefix, dependencies, and arguments.
+---@method check_header
+---@scope compiler
+---@param header_name: str = ...
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg no_builtin_args: bool = false
+---@kwarg prefix: str|array[str] = ...
+---@kwarg required: bool|feature = false
+---@return bool
+
+--- Returns an array containing the command(s) for the compiler.
+---@method cmd_array()
+---@scope compiler
+---@return array[str]
+
+--- Returns true if the code compiles.
+---@method compiles
+---@scope compiler
+---@param code: str|file = ...
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg name: str = ...
+---@kwarg no_builtin_args: bool = false
+---@kwarg required: bool|feature = false
+---@kwarg werror: bool = false
+---@return bool
+
+--- Computes the value of the given expression (as an example `1 + 2`). When cross compiling this is evaluated with an iterative algorithm, you can specify keyword arguments `low` (defaults to -1024), `high` (defaults to 1024) and `guess` to specify max and min values for the search and the value to try first. For C-like languages, the header `stddef.h` and `stdio.h` are included implicitly for native compilation, only `stddef.h` is included when cross-compiling.
+---@method compute_int
+---@scope compiler
+---@param expr: str = ...
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg guess: int = ...
+---@kwarg high: int = 1024
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg low: int = -1024
+---@kwarg no_builtin_args: bool = false
+---@kwarg prefix: str|array[str] = ...
+---@return int
+
+--- Tries to find the library specified in the positional argument.
+---@method find_library
+---@scope compiler
+---@param libname: str = ...
+---@kwarg dirs: array[str] = ...
+---@kwarg disabler: bool = false
+---@kwarg has_headers: array[str] = ...
+---@kwarg header_args: array[str] = ...
+---@kwarg header_dependencies: dep|array[dep] = ...
+---@kwarg header_include_directories: array[inc|str] = ...
+---@kwarg header_no_builtin_args: bool = false
+---@kwarg header_prefix: str = ...
+---@kwarg required: bool|feature = true
+---@kwarg static: bool = false
+---@return dep
+
+--- Given an array of strings, returns a single-element array containing the first argument that passes the `compiler.has_argument` test or an empty array if none pass.
+---@method first_supported_argument
+---@scope compiler
+---@param ...arg: str
+---@return array[str]
+
+--- Given an array of strings, returns the first argument that passes the `compiler.has_link_argument` test or an empty array if none pass.
+---@method first_supported_link_argument
+---@scope compiler
+---@param ...arg: str
+---@return array[str]
+
+--- returns a string identifying the type of arguments the compiler takes. Can be one of `gcc`, `msvc`, or an undefined string value. This method is useful for identifying compilers that are not gcc or msvc, but use the same argument syntax as one of those two compilers such as clang or icc, especially when they use different syntax on different operating systems.
+---@method get_argument_syntax()
+---@scope compiler
+---@return str
+
+--- Returns the given preprocessor symbol's value as a string or empty string if it is not defined.
+---@method get_define
+---@scope compiler
+---@param definename: str = ...
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg no_builtin_args: bool = false
+---@kwarg prefix: str|array[str] = ...
+---@return str
+
+--- Returns a string identifying the compiler. For example, `gcc`, `msvc`, and more.
+---@method get_id()
+---@scope compiler
+---@return str
+
+--- Returns a string identifying the linker. For example, `ld.bfd`, `link`, and more.
+---@method get_linker_id()
+---@scope compiler
+---@return str
+
+--- Returns an array containing only the arguments supported by the compiler, as if `compiler.has_argument` were called on them individually.
+---@method get_supported_arguments
+---@scope compiler
+---@param ...arg: str
+---@kwarg checked: str = 'off'
+---@return array[str]
+
+--- Returns an array containing any names that are supported GCC style attributes. Equivalent to `compiler.has_function_attribute` was called on each of them individually.
+---@method get_supported_function_attributes()
+---@scope compiler
+---@return array[str]
+
+--- Returns an array containing only the arguments supported by the compiler, as if `compiler.has_link_argument` were called on them individually.
+---@method get_supported_link_arguments
+---@scope compiler
+---@param ...arg: str
+---@return array[str]
+
+--- Returns `true` if the compiler accepts the specified command line argument, that is, can compile code without erroring out or printing a warning about an unknown flag.
+---@method has_argument
+---@scope compiler
+---@param argument: str = ...
+---@kwarg required: bool|feature = false
+---@return bool
+
+--- Returns true if the given preprocessor symbol is *defined*.
+---@method has_define
+---@scope compiler
+---@param definename: str = ...
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg no_builtin_args: bool = false
+---@kwarg prefix: str|array[str] = ...
+---@return bool
+
+--- Check that a function is available to the compiler and linker.
+---@method has_function
+---@scope compiler
+---@param funcname: str = ...
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg no_builtin_args: bool = false
+---@kwarg prefix: str|array[str] = ...
+---@kwarg required: bool|feature = false
+---@return bool
+
+--- Returns `true` if the compiler supports the GNU style (`__attribute__(...)`) `name`. This is preferable to manual compile checks as it may be optimized for compilers that do not support such attributes. This table lists all of the supported attributes.
+---@method has_function_attribute
+---@scope compiler
+---@param name: str = ...
+---@kwarg required: bool|feature = false
+---@return bool
+
+--- Check whether this compiler can include the named header.
+---@method has_header
+---@scope compiler
+---@param header_name: str = ...
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg no_builtin_args: bool = false
+---@kwarg prefix: str|array[str] = ...
+---@kwarg required: bool|feature = false
+---@return bool
+
+--- Detects whether a particular symbol is declared in the specified header.
+---@method has_header_symbol
+---@scope compiler
+---@param header: str = ...
+---@param symbol: str = ...
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg no_builtin_args: bool = false
+---@kwarg prefix: str|array[str] = ...
+---@kwarg required: bool|feature = false
+---@return bool
+
+--- Returns `true` if the linker accepts the specified command line argument, that is, can compile and link code without erroring out or printing a warning about an unknown flag. Link arguments will be passed to the compiler, so should usually have the `-Wl,` prefix. On VisualStudio a `/link` argument will be prepended.
+---@method has_link_argument
+---@scope compiler
+---@param argument: str = ...
+---@kwarg required: bool|feature = false
+---@return bool
+
+--- Returns true if the type has the specified member.
+---@method has_member
+---@scope compiler
+---@param typename: str = ...
+---@param membername: str = ...
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg no_builtin_args: bool = false
+---@kwarg prefix: str|array[str] = ...
+---@kwarg required: bool|feature = false
+---@return bool
+
+--- Returns `true` if the type has *all* the specified members.
+---@method has_members
+---@scope compiler
+---@param typename: str = ...
+---@param ...member: str
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg no_builtin_args: bool = false
+---@kwarg prefix: str|array[str] = ...
+---@kwarg required: bool|feature = false
+---@return bool
+
+--- the same as `compiler.has_argument` but takes multiple arguments and uses them all in a single compiler invocation.
+---@method has_multi_arguments
+---@scope compiler
+---@param ...arg: str
+---@kwarg required: bool|feature = false
+---@return bool
+
+--- the same as `compiler.has_link_argument` but takes multiple arguments and uses them all in a single compiler invocation.
+---@method has_multi_link_arguments
+---@scope compiler
+---@param ...arg: str
+---@kwarg required: bool|feature = false
+---@return bool
+
+--- Returns `true` if the specified token is a type.
+---@method has_type
+---@scope compiler
+---@param typename: str = ...
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg no_builtin_args: bool = false
+---@kwarg prefix: str|array[str] = ...
+---@kwarg required: bool|feature = false
+---@return bool
+
+--- Returns true if the code compiles and links.
+---@method links
+---@scope compiler
+---@param code: str|file = ...
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg name: str = ...
+---@kwarg no_builtin_args: bool = false
+---@kwarg required: bool|feature = false
+---@kwarg werror: bool = false
+---@return bool
+
+--- Preprocess an array of source files but do not compile them. The preprocessor will receive the same arguments (include directories, defines, etc) as with normal compilation. That includes for example args added with `add_project_arguments()`, or on the command line with `-Dc_args=-DFOO`.
+---@method preprocess
+---@scope compiler
+---@param ...source: str|file|custom_tgt|custom_idx|generated_list
+---@kwarg compile_args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg depends: array[build_tgt|custom_tgt] = ...
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg output: str = ...
+---@return array[custom_idx]
+
+--- Attempts to compile and execute the given code fragment.
+---@method run
+---@scope compiler
+---@param code: str|file = ...
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg name: str = ...
+---@kwarg no_builtin_args: bool = false
+---@kwarg required: bool|feature = false
+---@kwarg werror: bool = false
+---@return runresult
+
+--- returns the size of the given type (e.g. `'int'`) or -1 if the type is unknown. For C-like languages, the header `stddef.h` and `stdio.h` are included implicitly for native compilation, only `stddef.h` is included when cross-compiling.
+---@method sizeof
+---@scope compiler
+---@param typename: str = ...
+---@kwarg args: array[str] = ...
+---@kwarg dependencies: dep|array[dep] = ...
+---@kwarg include_directories: array[inc|str] = ...
+---@kwarg no_builtin_args: bool = false
+---@kwarg prefix: str|array[str] = ...
+---@return int
+
+--- Returns `true` if the C symbol mangling is one underscore (`_`) prefixed to the symbol.
+---@method symbols_have_underscore_prefix()
+---@scope compiler
+---@return bool
+
+--- Returns the compiler's version number as a string.
+---@method version()
+---@scope compiler
+---@return str

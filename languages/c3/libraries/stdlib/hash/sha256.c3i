@@ -1,0 +1,67 @@
+<*
+  Use `import std::hash::sha256;` for sha256 support. The module provides `HmacSha256`, `hkdf`, `hkdf_expand` and `hkdf_extract`.
+*>
+module std::hash::sha256;
+
+  <*
+    Alias for `Hmac{Sha256, HASH_SIZE, BLOCK_SIZE}` in `std::hash::sha256`.
+  *>
+  alias HmacSha256;
+
+  <*
+    Alias for `hmac::hkdf{Sha256, HASH_SIZE, BLOCK_SIZE}` in `std::hash::sha256`.
+  *>
+  alias hkdf;
+
+  <*
+    Alias for `hmac::hkdf_expand{Sha256, HASH_SIZE, BLOCK_SIZE}` in `std::hash::sha256`.
+  *>
+  alias hkdf_expand;
+
+  <*
+    Alias for `hmac::hkdf_extract{Sha256, HASH_SIZE, BLOCK_SIZE}` in `std::hash::sha256`.
+  *>
+  alias hkdf_extract;
+
+  <*
+    Alias for `hmac::hash{Sha256, HASH_SIZE, BLOCK_SIZE}` in `std::hash::sha256`.
+  *>
+  alias hmac;
+
+  <*
+    Alias for `hmac::pbkdf2{Sha256, HASH_SIZE, BLOCK_SIZE}` in `std::hash::sha256`.
+  *>
+  alias pbkdf2;
+  <*
+    Block size in `hash/sha256`, defined as `64`.
+  *>
+  const BLOCK_SIZE;
+  <*
+    Hash size in `hash/sha256`, defined as `32`.
+  *>
+  const HASH_SIZE;
+  <*
+    Finish processing the accumulated input and return the digest. Initialize a new state before processing another message.
+  *>
+  fn char[HASH_SIZE] Sha256.final(&self);
+
+  <*
+    Compute and return a hash value.
+
+    @param [in] data : "The input data to hash."
+  *>
+  fn char[HASH_SIZE] hash(char[] data);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void Sha256.init(&self);
+
+  <*
+    @param [in] data
+    @require data.len <= uint::max
+  *>
+  fn void Sha256.update(&self, char[] data);
+  <*
+    Represents sha256 in `hash/sha256`. Available operations include `final`, `init` and `update`.
+  *>
+  struct Sha256;

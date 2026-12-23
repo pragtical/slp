@@ -1,0 +1,25 @@
+require 'allocators.arena'
+
+--- Arena allocator record defined when instantiating the generic `ArenaAllocator`.
+local ArenaAllocatorT: type = @record{}
+
+--- Allocates `size` bytes and returns a pointer to the allocated memory block,
+--- advancing the internal arena offset.
+function ArenaAllocatorT:alloc(size: usize, flags: facultative(usize)): pointer
+
+--- Deallocates the allocated memory block pointed by `p`.
+function ArenaAllocatorT:dealloc(p: pointer): void
+
+--- Deallocate all allocations.
+--- rewinding the entire internal arena offset.
+function ArenaAllocatorT:deallocall(): void
+
+--- Changes the size of the memory block pointer by `p` from size `oldsize` bytes to `newsize` bytes.
+function ArenaAllocatorT:realloc(p: pointer, newsize: usize, oldsize: usize): pointer
+
+--- Generic used to instantiate a arena allocator type in the form of `ArenaAllocator(SIZE, ALIGN)`.
+---
+--- Argument `SIZE` is the arena fixed buffer size in bytes, must be multiple of `ALIGN`.
+--- Argument `ALIGN` is the default alignment for new allocations,
+--- must be at least 4 and in power of two, in case absent then `8` is used.
+global ArenaAllocator: type

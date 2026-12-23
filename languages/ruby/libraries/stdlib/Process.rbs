@@ -1,0 +1,108 @@
+# Module `Process` represents a process in the underlying operating system. Its methods support management of the current process and its child processes.
+class Process
+
+  # An internal API for fork. Do not call this method directly. Currently, this is called via Kernel#fork, Process.fork, and IO.popen with `"-"`.
+  def self._fork: () -> Integer
+
+  # Returns the name of the script being executed. The value is not affected by assigning a new value to $0.
+  def self.argv0: () -> String
+
+  # Returns a clock resolution as determined by POSIX function [clock_getres()](https://man7.org/linux/man-pages/man3/clock_getres.3.html):
+  def self.clock_getres: (Symbol | Integer clock_id, ?Symbol unit) -> (Float | Integer)
+
+  # Returns a clock time as determined by POSIX function [clock_gettime()](https://man7.org/linux/man-pages/man3/clock_gettime.3.html):
+  def self.clock_gettime: (Symbol | Integer clock_id) -> Float
+
+  # Returns a clock time as determined by POSIX function [clock_gettime()](https://man7.org/linux/man-pages/man3/clock_gettime.3.html):
+  def self.clock_gettime: (Symbol | Integer clock_id, :float_second | :float_millisecond | :float_microsecond unit) -> Float
+
+  # Returns a clock time as determined by POSIX function [clock_gettime()](https://man7.org/linux/man-pages/man3/clock_gettime.3.html):
+  def self.clock_gettime: (Symbol | Integer clock_id, :second | :millisecond | :microsecond | :nanosecond unit) -> Integer
+
+  # Detaches the current process from its controlling terminal and runs it in the background as system daemon; returns zero.
+  def self.daemon: (?untyped nochdir, ?untyped noclose) -> Integer
+
+  # Avoids the potential for a child process to become a [zombie process](https://en.wikipedia.org/wiki/Zombie_process). Process.detach prevents this by setting up a separate Ruby thread whose sole job is to reap the status of the process *pid* when it terminates.
+  def self.detach: (Integer pid) -> Process::Waiter
+
+  # Returns the effective group ID for the current process:
+  def self.egid: () -> Integer
+
+  # Returns the effective user ID for the current process.
+  def self.euid: () -> Integer
+
+  # Returns the process group ID for the given process ID +pid+:
+  def self.getpgid: (Integer pid) -> Integer
+
+  # Returns the process group ID for the current process:
+  def self.getpgrp: () -> Integer
+
+  # Returns the scheduling priority for specified process, process group, or user.
+  def self.getpriority: (Integer kind, Integer arg0) -> Integer
+
+  # Returns a 2-element array of the current (soft) limit and maximum (hard) limit for the given `resource`.
+  def self.getrlimit: (interned | Integer resource) -> [ Integer, Integer ]
+
+  # Returns the session ID of the given process ID `pid`, or of the current process if not given:
+  def self.getsid: (?Integer pid) -> Integer
+
+  # Returns the (real) group ID for the current process:
+  def self.gid: () -> Integer
+
+  # Returns an array of the group IDs in the supplemental group access list for the current process:
+  def self.groups: () -> ::Array[Integer]
+
+  # Sets the supplemental group access list; the new list includes:
+  def self.initgroups: (String username, Integer gid) -> ::Array[Integer]
+
+  # Sends a signal to each process specified by `ids` (which must specify at least one ID); returns the count of signals sent.
+  def self.kill: (Integer | interned signal, *Integer pids) -> Integer
+
+  # Returns the maximum number of group IDs allowed in the supplemental group access list:
+  def self.maxgroups: () -> Integer
+
+  # Returns the process ID of the current process:
+  def self.pid: () -> Integer
+
+  # Returns the process ID of the parent of the current process:
+  def self.ppid: () -> Integer
+
+  # Sets the process group ID for the process given by process ID `pid` to `pgid`.
+  def self.setpgid: (Integer pid, Integer arg0) -> Integer
+
+  # See Process.getpriority.
+  def self.setpriority: (Integer kind, Integer arg0, Integer priority) -> Integer
+
+  # Sets the process title that appears on the ps(1) command. Not necessarily effective on all platforms. No exception will be raised regardless of the result, nor will NotImplementedError be raised even if the platform does not support the feature.
+  def self.setproctitle: (String arg0) -> String
+
+  # Sets limits for the current process for the given `resource` to `cur_limit` (soft limit) and `max_limit` (hard limit); returns `nil`.
+  def self.setrlimit: (interned | Integer resource, Integer cur_limit, ?Integer max_limit) -> nil
+
+  # Establishes the current process as a new session and process group leader, with no controlling tty; returns the session ID:
+  def self.setsid: () -> Integer
+
+  # Returns a Process::Tms structure that contains user and system CPU times for the current process, and for its children processes:
+  def self.times: () -> Process::Tms
+
+  # Returns the (real) user ID of the current process.
+  def self.uid: () -> Integer
+
+  # Waits for a suitable child process to exit, returns its process ID, and sets `$?` to a Process::Status object containing information on that process. Which child it waits for depends on the value of the given `pid`:
+  def self.wait: (?Integer pid, ?Integer flags) -> Integer
+
+  # Like Process.waitpid, but returns an array containing the child process `pid` and Process::Status `status`:
+  def self.wait2: (?Integer pid, ?Integer flags) -> [ Integer, Process::Status ]
+
+  # Waits for all children, returns an array of 2-element arrays; each subarray contains the integer pid and Process::Status status for one of the reaped child processes:
+  def self.waitall: () -> ::Array[[ Integer, Process::Status ]]
+
+  # Waits for a suitable child process to exit, returns its process ID, and sets `$?` to a Process::Status object containing information on that process. Which child it waits for depends on the value of the given `pid`:
+  def self.waitpid: (?Integer pid, ?Integer flags) -> Integer
+
+  # Like Process.waitpid, but returns an array containing the child process `pid` and Process::Status `status`:
+  def self.waitpid2: (?Integer pid, ?Integer flags) -> [ Integer, Process::Status ]
+
+  # Notify the Ruby virtual machine that the boot sequence is finished, and that now is a good time to optimize the application. This is useful for long running applications.
+  def self.warmup: () -> bool
+end

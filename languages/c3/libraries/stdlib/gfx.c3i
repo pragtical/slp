@@ -1,0 +1,2405 @@
+<*
+  Use `import std::gfx;` for gfx support. The module provides `GfxConvertImageDataFn`, `GfxEventCallbacks`, `GfxGenericFn` and `GfxPoint`.
+*>
+module std::gfx;
+
+  <*
+    Alias for `fn void(char* dst_data, char* src_data, GfxColorLayout* src_layout, GfxColorLayout* dst_layout, sz count)` in `std::gfx`.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  alias GfxConvertImageDataFn;
+
+  <*
+    Alias for `EnumMap{GfxEventType, GfxGenericFn}` in `std::gfx`.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  alias GfxEventCallbacks;
+
+  <*
+    Alias for `fn void(GfxEvent* e)` in `std::gfx`.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  alias GfxGenericFn;
+
+  <*
+    Alias for `int[<2>]` in `std::gfx`.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  alias GfxPoint;
+
+  <*
+    Alias for `IntRect` in `std::gfx`.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  alias GfxRect;
+
+  <*
+    Alias for `fn void(GfxWindow* w, GfxRect rect)` in `std::gfx`.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  alias GfxRepaintFn;
+
+  <*
+    Alias for `int[<2>]` in `std::gfx`.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  alias GfxSize;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  bitstruct GfxEventMask;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  bitstruct GfxInitOption;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  bitstruct GfxKeyModifier;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  bitstruct GfxWindowFlags;
+
+  <*
+    Availability: `@feat(BSD, LINUX)`.
+  *>
+  bitstruct WlAnchor;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const Duration WAIT_FOREVER;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GFX_KEYS;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxEventMask ALL_EVENTS;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxEventMask DATA_DRAG_DROP_EVENTS;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxEventMask KEY_EVENTS;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxEventMask MONITOR_EVENTS;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxEventMask MOUSE_EVENTS;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxEventMask WINDOW_EVENTS;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxEventMask WINDOW_FOCUS_EVENTS;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxGlHints GLOBAL_HINTS;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxKeyModifier KEYMOD_ALT;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxKeyModifier KEYMOD_CAPS_LOCK;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxKeyModifier KEYMOD_CONTROL;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxKeyModifier KEYMOD_NUM_LOCK;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxKeyModifier KEYMOD_SCROLL_LOCK;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxKeyModifier KEYMOD_SHIFT;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxKeyModifier KEYMOD_SUPER;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxWindowFlags CAPTURE_RAW_MOUSE;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  const GfxWindowFlags WINDOWED_FULLSCREEN;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  constset GfxFlashRequest;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  constset GfxKey;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  constset GfxMonitorModeRequest;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  constset GfxWindowIconType;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  enum GfxDataTransferType;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  enum GfxDndActionType;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  enum GfxEventType;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  enum GfxFormat;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  enum GfxGlProfile;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  enum GfxGlReleaseBehavior;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  enum GfxGlRenderer;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  enum GfxMouseButton;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  enum GfxMouseIcon;
+
+  <*
+    Availability: `@feat(BSD, LINUX)`.
+  *>
+  enum WlKeyboardInteractivity;
+
+  <*
+    Availability: `@feat(BSD, LINUX)`.
+  *>
+  enum WlLayer;
+
+  <*
+    Failure indicating cannot retrieve gamma. Match `CANNOT_RETRIEVE_GAMMA` when handling an optional result from `std::gfx`.
+  *>
+  excuse CANNOT_RETRIEVE_GAMMA;
+
+  <*
+    Failure indicating clipboard could not be opened. Match `CLIPBOARD_COULD_NOT_BE_OPENED` when handling an optional result from `std::gfx`.
+  *>
+  excuse CLIPBOARD_COULD_NOT_BE_OPENED;
+
+  <*
+    Failure indicating clipboard did not contain type. Match `CLIPBOARD_DID_NOT_CONTAIN_TYPE` when handling an optional result from `std::gfx`.
+  *>
+  excuse CLIPBOARD_DID_NOT_CONTAIN_TYPE;
+
+  <*
+    Failure indicating clipboard write failed. Match `CLIPBOARD_WRITE_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse CLIPBOARD_WRITE_FAILED;
+
+  <*
+    Failure indicating could not own x11 clipboard. Match `COULD_NOT_OWN_X11_CLIPBOARD` when handling an optional result from `std::gfx`.
+  *>
+  excuse COULD_NOT_OWN_X11_CLIPBOARD;
+
+  <*
+    Failure indicating delegate creation failed. Match `DELEGATE_CREATION_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse DELEGATE_CREATION_FAILED;
+
+  <*
+    Failure indicating directx swap chain creation failed. Match `DIRECTX_SWAP_CHAIN_CREATION_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse DIRECTX_SWAP_CHAIN_CREATION_FAILED;
+
+  <*
+    Failure indicating egl binding failed. Match `EGL_BINDING_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse EGL_BINDING_FAILED;
+
+  <*
+    Failure indicating egl config not found. Match `EGL_CONFIG_NOT_FOUND` when handling an optional result from `std::gfx`.
+  *>
+  excuse EGL_CONFIG_NOT_FOUND;
+
+  <*
+    Failure indicating egl context creation failed. Match `EGL_CONTEXT_CREATION_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse EGL_CONTEXT_CREATION_FAILED;
+
+  <*
+    Failure indicating egl display not found. Match `EGL_DISPLAY_NOT_FOUND` when handling an optional result from `std::gfx`.
+  *>
+  excuse EGL_DISPLAY_NOT_FOUND;
+
+  <*
+    Failure indicating egl failed to init display. Match `EGL_FAILED_TO_INIT_DISPLAY` when handling an optional result from `std::gfx`.
+  *>
+  excuse EGL_FAILED_TO_INIT_DISPLAY;
+
+  <*
+    Failure indicating egl library not found. Match `EGL_LIBRARY_NOT_FOUND` when handling an optional result from `std::gfx`.
+  *>
+  excuse EGL_LIBRARY_NOT_FOUND;
+
+  <*
+    Failure indicating egl missing get proc addr. Match `EGL_MISSING_GET_PROC_ADDR` when handling an optional result from `std::gfx`.
+  *>
+  excuse EGL_MISSING_GET_PROC_ADDR;
+
+  <*
+    Failure indicating egl not supported. Match `EGL_NOT_SUPPORTED` when handling an optional result from `std::gfx`.
+  *>
+  excuse EGL_NOT_SUPPORTED;
+
+  <*
+    Failure indicating egl proc load failed. Match `EGL_PROC_LOAD_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse EGL_PROC_LOAD_FAILED;
+
+  <*
+    Failure indicating egl surface creation failed. Match `EGL_SURFACE_CREATION_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse EGL_SURFACE_CREATION_FAILED;
+
+  <*
+    Failure indicating failed to create wgl context. Match `FAILED_TO_CREATE_WGL_CONTEXT` when handling an optional result from `std::gfx`.
+  *>
+  excuse FAILED_TO_CREATE_WGL_CONTEXT;
+
+  <*
+    Failure indicating failed to create wgl pixel format. Match `FAILED_TO_CREATE_WGL_PIXEL_FORMAT` when handling an optional result from `std::gfx`.
+  *>
+  excuse FAILED_TO_CREATE_WGL_PIXEL_FORMAT;
+
+  <*
+    Failure indicating failed to load swap interval fn. Match `FAILED_TO_LOAD_SWAP_INTERVAL_FN` when handling an optional result from `std::gfx`.
+  *>
+  excuse FAILED_TO_LOAD_SWAP_INTERVAL_FN;
+
+  <*
+    Failure indicating failed to set wgl pixel format. Match `FAILED_TO_SET_WGL_PIXEL_FORMAT` when handling an optional result from `std::gfx`.
+  *>
+  excuse FAILED_TO_SET_WGL_PIXEL_FORMAT;
+
+  <*
+    Failure indicating gamma could not be set. Match `GAMMA_COULD_NOT_BE_SET` when handling an optional result from `std::gfx`.
+  *>
+  excuse GAMMA_COULD_NOT_BE_SET;
+
+  <*
+    Failure indicating general error. Match `GENERAL_ERROR` when handling an optional result from `std::gfx`.
+  *>
+  excuse GENERAL_ERROR;
+
+  <*
+    Failure indicating gfx context not initialized. Match `GFX_CONTEXT_NOT_INITIALIZED` when handling an optional result from `std::gfx`.
+  *>
+  excuse GFX_CONTEXT_NOT_INITIALIZED;
+
+  <*
+    Failure indicating glx no valid visual. Match `GLX_NO_VALID_VISUAL` when handling an optional result from `std::gfx`.
+  *>
+  excuse GLX_NO_VALID_VISUAL;
+
+  <*
+    Failure indicating glx visual configs not found. Match `GLX_VISUAL_CONFIGS_NOT_FOUND` when handling an optional result from `std::gfx`.
+  *>
+  excuse GLX_VISUAL_CONFIGS_NOT_FOUND;
+
+  <*
+    Failure indicating gl context not active. Match `GL_CONTEXT_NOT_ACTIVE` when handling an optional result from `std::gfx`.
+  *>
+  excuse GL_CONTEXT_NOT_ACTIVE;
+
+  <*
+    Failure indicating gl context not found. Match `GL_CONTEXT_NOT_FOUND` when handling an optional result from `std::gfx`.
+  *>
+  excuse GL_CONTEXT_NOT_FOUND;
+
+  <*
+    Failure indicating image could not load. Match `IMAGE_COULD_NOT_LOAD` when handling an optional result from `std::gfx`.
+  *>
+  excuse IMAGE_COULD_NOT_LOAD;
+
+  <*
+    Failure indicating missing gl get proc addr. Match `MISSING_GL_GET_PROC_ADDR` when handling an optional result from `std::gfx`.
+  *>
+  excuse MISSING_GL_GET_PROC_ADDR;
+
+  <*
+    Failure indicating missing opengl lib. Match `MISSING_OPENGL_LIB` when handling an optional result from `std::gfx`.
+  *>
+  excuse MISSING_OPENGL_LIB;
+
+  <*
+    Failure indicating missing vk get instance proc addr. Match `MISSING_VK_GET_INSTANCE_PROC_ADDR` when handling an optional result from `std::gfx`.
+  *>
+  excuse MISSING_VK_GET_INSTANCE_PROC_ADDR;
+
+  <*
+    Failure indicating missing vulkan lib. Match `MISSING_VULKAN_LIB` when handling an optional result from `std::gfx`.
+  *>
+  excuse MISSING_VULKAN_LIB;
+
+  <*
+    Failure indicating monitor mode change failed. Match `MONITOR_MODE_CHANGE_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse MONITOR_MODE_CHANGE_FAILED;
+
+  <*
+    Failure indicating mouse not supported. Match `MOUSE_NOT_SUPPORTED` when handling an optional result from `std::gfx`.
+  *>
+  excuse MOUSE_NOT_SUPPORTED;
+
+  <*
+    Failure indicating no data drag. Match `NO_DATA_DRAG` when handling an optional result from `std::gfx`.
+  *>
+  excuse NO_DATA_DRAG;
+
+  <*
+    Failure indicating nsapp creation failed. Match `NSAPP_CREATION_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse NSAPP_CREATION_FAILED;
+
+  <*
+    Failure indicating nswindow creation failed. Match `NSWINDOW_CREATION_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse NSWINDOW_CREATION_FAILED;
+
+  <*
+    Failure indicating opengl ctx creation failed. Match `OPENGL_CTX_CREATION_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse OPENGL_CTX_CREATION_FAILED;
+
+  <*
+    Failure indicating opengl pixel format load failed. Match `OPENGL_PIXEL_FORMAT_LOAD_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse OPENGL_PIXEL_FORMAT_LOAD_FAILED;
+
+  <*
+    Failure indicating operation not supported. Match `OPERATION_NOT_SUPPORTED` when handling an optional result from `std::gfx`.
+  *>
+  excuse OPERATION_NOT_SUPPORTED;
+
+  <*
+    Failure indicating surface creation failed. Match `SURFACE_CREATION_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse SURFACE_CREATION_FAILED;
+
+  <*
+    Failure indicating vulkan not loaded. Match `VULKAN_NOT_LOADED` when handling an optional result from `std::gfx`.
+  *>
+  excuse VULKAN_NOT_LOADED;
+
+  <*
+    Failure indicating wayland compositor not found. Match `WAYLAND_COMPOSITOR_NOT_FOUND` when handling an optional result from `std::gfx`.
+  *>
+  excuse WAYLAND_COMPOSITOR_NOT_FOUND;
+
+  <*
+    Failure indicating wayland display not loaded. Match `WAYLAND_DISPLAY_NOT_LOADED` when handling an optional result from `std::gfx`.
+  *>
+  excuse WAYLAND_DISPLAY_NOT_LOADED;
+
+  <*
+    Failure indicating wayland layer shell not supported. Match `WAYLAND_LAYER_SHELL_NOT_SUPPORTED` when handling an optional result from `std::gfx`.
+  *>
+  excuse WAYLAND_LAYER_SHELL_NOT_SUPPORTED;
+
+  <*
+    Failure indicating x11 ctx creation failed. Match `X11_CTX_CREATION_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse X11_CTX_CREATION_FAILED;
+
+  <*
+    Failure indicating x11 display not loaded. Match `X11_DISPLAY_NOT_LOADED` when handling an optional result from `std::gfx`.
+  *>
+  excuse X11_DISPLAY_NOT_LOADED;
+
+  <*
+    Failure indicating x11 window creation failed. Match `X11_WINDOW_CREATION_FAILED` when handling an optional result from `std::gfx`.
+  *>
+  excuse X11_WINDOW_CREATION_FAILED;
+
+  <*
+    Get the payload of a completed drag-and-drop on this window.
+
+    @return "The head of the dropped-item list, or null if this window has no drop"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxDataDropNode* GfxWindow.get_data_drop(&self);
+
+  <*
+    Read data of a given type from the system clipboard.
+
+    @param allocator : "Allocator for the returned payload"
+    @param type : "The data type to request"
+    @return "The clipboard contents"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxDataTransfer? read_clipboard(Allocator allocator, GfxDataTransferType type);
+
+  <*
+    Get the window's EGL context.
+
+    @return "The context, or null if the window is not backed by EGL"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxEglContext* GfxWindow.get_egl_context(&self);
+
+  <*
+    Create an EGL context and attach it to the window.
+
+    @param [in] hints : "Context attributes; use get_global_opengl_hints() for the defaults"
+    @return "The new context"
+    @require hints != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxEglContext*? GfxWindow.create_egl_context(&self, GfxGlHints* hints);
+
+  <*
+    Remove and return the oldest event in the queue.
+
+    @return "The oldest queued event"
+    @return? NO_MORE_ELEMENT : "If the queue is empty"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxEvent? event_queue_pop();
+
+  <*
+    Get the next queued event without pumping the platform.
+
+    Use this to drain what is already queued without giving the platform a chance to
+    deliver more; poll() is the usual choice.
+
+    If a window is given it instead picks the next queued event for that window, or one
+    that belongs to no window. Events belonging to other windows are not discarded: they stay
+    queued, in their original order, and remain available to those windows.
+
+    @param [in] window : "Optionally the window to filter on"
+    @return "The next event"
+    @return? NO_MORE_ELEMENT : "If the queue is empty"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxEvent? peep(GfxWindow* window = null);
+
+  <*
+    Get the next event for any window, pumping the platform first if the queue is empty.
+
+    This is the normal driver for an event loop; it both pumps the platform and drains
+    the queue. The platform is pumped at most once per drain, so looping on this until
+    it yields nothing costs a single pump.
+
+    While the user drags or resizes a window, or opens a menu, the platform runs its own
+    loop inside this call and it does not return until that finishes. wake()
+    cannot interrupt that. To keep drawing during it, install a set_repaint_callback callback,
+    which is invoked from inside the platform loop.
+
+    If a window is given it instead picks the next queued event for that window, or one
+    that belongs to no window. Events belonging to other windows are not discarded: they stay
+    queued, in their original order, and remain available to those windows.
+
+    @param [in] window : "Optionally only get events pertaining to a particular window"
+    @return "The next event"
+    @return? NO_MORE_ELEMENT : "If no event is pending"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxEvent? poll(GfxWindow* window = null);
+
+  <*
+    Block until an event arrives, the timeout expires, or wake() is called.
+
+    If an event was already queued this returns immediately without blocking. When the
+    wait ends because a platform event arrived, that event is dispatched before
+    returning, so it is available here rather than only on the next poll().
+
+    Returns nothing when the timeout expires, when the wait was interrupted by
+    wake(), or when the arriving event was filtered out by the receiving
+    window's enabled events. All three are ordinary outcomes, not errors.
+
+    Blocking is not possible while the platform owns the loop -- see poll().
+
+    @param duration : "How long to wait; WAIT_FOREVER to block indefinitely"
+    @return "The event that ended the wait"
+    @return? NO_MORE_ELEMENT : "On timeout, on interruption, or if the event was filtered"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxEvent? wait(Duration duration);
+
+  <*
+    Get the set of event types the window currently reports.
+
+    @return "The enabled event mask"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxEventMask GfxWindow.get_enabled_events(&self);
+
+  <*
+    Get the pixel format surfaces use natively on this platform.
+
+    Blitting a surface in this format avoids a conversion pass.
+
+    @return "RGBA8 on wasm, BGRA8 elsewhere"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxFormat native_format();
+
+  <*
+    Read the monitor's current gamma ramp.
+
+    @param allocator : "Allocator for the returned ramp"
+    @return "The current ramp, to be released with free()"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxGammaRamp? GfxMonitor.get_gamma_ramp(&self, Allocator allocator);
+
+  <*
+    Install a callback for one event type.
+
+    @param type : "The event type to handle"
+    @param func : "The callback, or null to remove the current one"
+    @return "The callback that was previously installed, or null if there was none"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxGenericFn set_event_callback(GfxEventType type, GfxGenericFn func);
+
+  <*
+    Get the window's OpenGL context.
+
+    @return "The context, or null if the window is not backed by OpenGL"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxGlContext* GfxWindow.get_opengl_context(&self);
+
+  <*
+    Create an OpenGL context and attach it to the window.
+
+    The context is owned by the window and released when it is destroyed, so calling
+    destroy_opengl_context() is only needed to drop it early.
+
+    @param [in] hints : "Context attributes; use get_global_opengl_hints() for the defaults"
+    @return "The new context"
+    @require hints != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxGlContext*? GfxWindow.create_opengl_context(&self, GfxGlHints* hints);
+
+  <*
+    Get the hints used for contexts created without explicit ones.
+
+    The returned pointer is mutable, so fields may be edited in place.
+
+    @return "The global OpenGL hints"
+    @ensure return != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxGlHints* get_global_opengl_hints();
+
+  <*
+    Translate a physical key into the key the current keyboard layout produces.
+
+    On layouts such as AZERTY or Dvorak this differs from the physical key. The key is the one
+    for the active layout with no modifier applied, and only an ASCII character is mapped. A key
+    without one, such as an arrow, a function key or a letter outside ASCII, is returned unchanged,
+    and so is every key on platforms without a layout API. The keypad keys are never mapped.
+
+    @return "The layout-mapped key"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxKey GfxKey.to_mapped(self);
+
+  <*
+    Get the key that marks the window as should-close while held.
+
+    @return "The exit key, or NULL if none is set"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxKey GfxWindow.get_exit_key(&self);
+
+  <*
+    Translate a platform keycode into a GfxKey.
+
+    @param keycode : "The platform-specific scancode"
+    @return "The matching key, or NULL if the code is unmapped"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxKey key_from_api(uint keycode);
+
+  <*
+    Find the monitor the window is currently on.
+
+    @return "The monitor containing the window"
+    @return? NOT_FOUND : "If no monitor could be determined"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxMonitor*? GfxWindow.find_monitor(&self);
+
+  <*
+    @return? NOT_FOUND : "If there is no monitor found"
+    @ensure return != null : "Return value cannot be null"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxMonitor*? get_primary_monitor();
+
+  <*
+    Get every connected monitor.
+
+    The returned slice is temp-allocated and valid until the next temp reset.
+
+    @return "All connected monitors, empty if none are known"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxMonitor*[] get_monitors();
+
+  <*
+    Get the monitor's current display mode.
+
+    @return "The active mode"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxMonitorMode GfxMonitor.get_mode(&self);
+
+  <*
+    Find the supported mode closest to a desired one.
+
+    Enclosing modes are scored by aspect ratio match, resolution, refresh rate, and color depth.
+
+    @param mode : "The desired mode"
+    @return "The best available match"
+    @return? NOT_FOUND : "If the monitor reports no usable mode"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxMonitorMode? GfxMonitor.get_best_matching_mode(&monitor, GfxMonitorMode mode);
+
+  <*
+    Get every display mode the monitor supports.
+
+    @param allocator : "Allocator for the returned slice"
+    @return "The supported modes"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxMonitorMode[] GfxMonitor.get_modes(&monitor, Allocator allocator);
+
+  <*
+    Create a mouse cursor from raw pixel data.
+
+    @param [in] data : "Cursor image, size.x * size.y pixels in the given format"
+    @param size : "Cursor dimensions in pixels"
+    @param format : "Pixel format of the image data"
+    @return "The new cursor, to be released with free_mouse()"
+    @return? IMAGE_COULD_NOT_LOAD : "If the data is null or the cursor could not be built"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxMouse*? create_mouse(void* data, GfxSize size, GfxFormat format);
+
+  <*
+    Get the platform image backing the surface.
+
+    @return "The native image handle"
+    @ensure return != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxNativeImage* GfxSurface.get_native_image(&self);
+
+  <*
+    Query the platform for the window's real size and update the cached value.
+
+    Use this when the window may have been resized outside gfx.
+
+    @return "The current size"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxPoint GfxWindow.fetch_size(&self);
+
+  <*
+    Get the (last) mouse position inside of a window.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxPoint GfxWindow.get_mouse(&win);
+
+  <*
+    Get the position of the window's top-left corner in screen coordinates.
+
+    @return "The window origin"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxPoint GfxWindow.get_origin(&win);
+
+  <*
+    Get the size of the window's content area, in screen coordinates.
+
+    This is not necessarily pixels on a scaled display; see get_size_in_pixels().
+
+    @return "The window size"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxPoint GfxWindow.get_size(&self);
+
+  <*
+    Get the window size in framebuffer pixels rather than screen coordinates.
+
+    On a HiDPI display this is larger than get_size().
+
+    @return "The size in pixels, or { -1, -1 } if no monitor could be determined"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxPoint GfxWindow.get_size_in_pixels(&self);
+
+  <*
+    Get the mouse position in screen coordinates, independent of any window.
+
+    @return "The global cursor position"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxPoint get_global_mouse();
+
+  <*
+    Get the position of an in-progress drag over this window.
+
+    @return "The drag position in window coordinates"
+    @return? NO_DATA_DRAG : "If nothing is being dragged over this window"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxPoint? GfxWindow.get_data_drag(&self);
+
+  <*
+    Get the monitor area not covered by OS furniture such as a taskbar.
+
+    @return "The usable rectangle in screen coordinates"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxRect GfxMonitor.get_workarea(&monitor);
+
+  <*
+    - Runs synchronously on the UI/event thread.
+    - May run while poll() or wait() is still on the stack.
+    - Is not queued or affected by event masks.
+    - Receives a damage hint in defined coordinates.
+    - Sees the latest window size.
+    - Does not make a graphics context current automatically.
+    - May draw/present, but must return promptly.
+    - Must not destroy the window, recursively pump events, or perform potentially reentrant native mutations.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxRepaintFn GfxWindow.set_repaint_callback(&self, GfxRepaintFn repaint_fn);
+
+  <*
+    Allocate a surface and initialize it from raw pixel data.
+
+    @param [in] data : "Source pixel data, w * h pixels in the given format"
+    @param w : "Surface width in pixels"
+    @param h : "Surface height in pixels"
+    @param format : "Pixel format of the source data"
+    @param [in] window : "Window the surface will be blitted to, or null for any"
+    @return "The new surface, to be released with destroy()"
+    @require w >= 0 && h >= 0 : "Dimensions may not be negative"
+    @ensure return != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxSurface*? create_surface(char* data, int w, int h, GfxFormat format, GfxWindow* window = null);
+
+  <*
+    Get the window receiving context-wide callbacks.
+
+    @return "The root window, or null if none is set"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxWindow* get_root_window();
+
+  <*
+    Create a layer-shell surface (dock, bar, wallpaper, notification, overlay).
+
+    @param name : "Window title / identifier"
+    @param w : "Initial width, 0 to let anchors dictate width"
+    @param h : "Initial height, 0 to let anchors dictate height"
+    @param config : "Layer-shell positioning and behavior parameters"
+    @param flags : "Optional standard window flags"
+    @return "The created layer-shell window"
+    @return? GFX_CONTEXT_NOT_INITIALIZED : "If gfx::init has not been called"
+    @return? WAYLAND_LAYER_SHELL_NOT_SUPPORTED : "If compositor lacks zwlr_layer_shell_v1"
+    @return? SURFACE_CREATION_FAILED : "If surface could not be created"
+
+    @require [flags] !flags.maximize && !flags.minimize && !flags.fullscreen && !flags.no_border : "Maximize, minimize, fullscreen and no-border options may not be used for layers"
+
+    Availability: `@feat(BSD, LINUX)`.
+  *>
+  fn GfxWindow*? create_layer_window(String name, int w, int h, WlLayerConfig config, GfxWindowFlags flags = {});
+
+  <*
+    Create a new window.
+
+    @param [in] name : "The window title"
+    @param x : "Starting x position"
+    @param y : "Starting y position"
+    @param w : "Window width"
+    @param h : "Window height"
+    @param flags : "Customizable window properties"
+
+    @return "The window"
+
+    @ensure return != null
+    @require [w] w >= 0 : "Width may not be negative"
+    @require [h] h >= 0 : "height may not be negative"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxWindow*? create_window(String name, int x, int y, int w, int h, GfxWindowFlags flags = {});
+
+  <*
+    Get the window's current property flags.
+
+    @return "The active window flags"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxWindowFlags GfxWindow.get_flags(&self);
+
+  <*
+    Get the platform-specific backing data for the window.
+
+    @return "The native handles for this window, valid until the window is destroyed"
+    @ensure return != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn GfxWindowSrc* GfxWindow.get_src(&self);
+
+  <*
+    Get the human-readable monitor name.
+
+    @return "The monitor name as reported by the OS"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn String GfxMonitor.get_name(&self);
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn String[] get_required_vulkan_extensions();
+
+  <*
+    Get the raw mouse movement accumulated during the current frame.
+
+    @return "Movement delta, reset on each poll"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn Vec2 get_mouse_delta();
+
+  <*
+    Get the scroll wheel movement accumulated during the current frame.
+
+    @return "Scroll delta, reset on each poll"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn Vec2 get_mouse_scroll();
+
+  <*
+    Create a Vulkan surface for the window.
+
+    @param instance : "The Vulkan instance to create the surface on"
+    @return "The new VkSurfaceKHR"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn VkSurfaceKHR? GfxWindow.create_vulkan_surface(&self, VkInstance instance);
+
+  <*
+    Create a WebGPU surface for the window.
+
+    @param instance : "The WGPU instance to create the surface on"
+    @return "The new WGPUSurface"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn WGPUSurface? GfxWindow.create_wgpu_surface(&self, WGPUInstance instance);
+
+  <*
+    Compare two monitor modes, testing only the properties named in the request.
+
+    @param [in] mon2 : "The mode to compare against"
+    @param request : "Which of size, refresh rate and colour depth to compare"
+    @return "True if every requested property matches"
+    @require mon2 != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxMonitorMode.equals_request(&self, GfxMonitorMode* mon2, GfxMonitorModeRequest request);
+
+  <*
+    Check whether the window accepts dropped files and data.
+
+    @return "True if drag-and-drop is enabled"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.allows_dnd(&win);
+
+  <*
+    Check whether a drag-and-drop payload was dropped on this window.
+
+    @return "True if a drop is available from get_data_drop()"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.did_data_drop(&self);
+
+  <*
+    Check whether the mouse entered this window during the current frame.
+
+    @return "True if a mouse-enter was recorded for this window"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.did_mouse_enter(&self);
+
+  <*
+    Check whether the mouse left this window during the current frame.
+
+    @return "True if a mouse-leave was recorded for this window"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.did_mouse_leave(&self);
+
+  <*
+    Check whether the window currently holds input focus.
+
+    @return "True if the window is focused"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.has_focus(&win);
+
+  <*
+    Check whether the window is drawn without a title bar and frame.
+
+    @return "True if the window is borderless"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.is_borderless(&win);
+
+  <*
+    Check whether a drag-and-drop operation is currently hovering this window.
+
+    @return "True if data is being dragged over the window"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.is_data_dragging(&self);
+
+  <*
+    Check whether the window is kept above other windows.
+
+    @return "True if the window is floating"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.is_floating(&self);
+
+  <*
+    Check whether the window is fullscreen.
+
+    @return "True if the window is fullscreen"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.is_fullscreen(&win);
+
+  <*
+    Check whether the window is hidden.
+
+    @return "True if the window is not currently shown"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.is_hidden(&self);
+
+  <*
+    Check whether the window is maximized.
+
+    @return "True if the window is maximized"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.is_maximized(&self);
+
+  <*
+    Check whether the window is minimized.
+
+    On some platforms this only becomes true once the minimize animation has started.
+
+    @return "True if the window is minimized"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.is_minimized(&self);
+
+  <*
+    Check whether the cursor is hidden over this window.
+
+    @return "True if the cursor is hidden"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.is_mouse_hidden(&self);
+
+  <*
+    Check whether the mouse is currently over the window.
+
+    @return "True if the pointer is inside the window"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.is_mouse_inside(&self);
+
+  <*
+    Check whether the window receives unaccelerated mouse motion.
+
+    @return "True if raw mouse mode is on"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.is_raw_mouse(&self);
+
+  <*
+    Set the window icon from raw pixel data.
+
+    @param [in] data_src : "Icon image, w * h pixels in the given format"
+    @param w : "Icon width in pixels"
+    @param h : "Icon height in pixels"
+    @param format : "Pixel format of the image data"
+    @param type : "Where the icon applies: the window, the taskbar, or both"
+    @return "True if the platform accepted the icon"
+    @require w >= 0 && h >= 0 : "Dimensions may not be negative"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.set_icon(&self, void* data_src, int w, int h, GfxFormat format, GfxWindowIconType type = BOTH);
+
+  <*
+    Check if a window should be closed.
+
+    @param [&in] self
+    @return "true is it is tagged as should close or its exit key is held down"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.should_close(&self);
+
+  <*
+    Check whether the window confines the mouse to its bounds.
+
+    @return "True if the mouse is captured"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool GfxWindow.will_capture_mouse(&self);
+
+  <*
+    Check whether an EGL extension is available.
+
+    @param [in] extension : "The extension name, for example EGL_KHR_create_context"
+    @return "True if the extension is present"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool egl_extension_is_supported(String extension);
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool get_vulkan_physical_device_presentation_support(VkInstance instance, VkPhysicalDevice physical_device, uint queue_family_index);
+
+  <*
+    Check whether a key is currently held.
+
+    @param key : "The key to test"
+    @param [in] window : "Only report if this window has focus, or null for any window"
+    @return "True if the key is down"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool is_key_down(GfxKey key, GfxWindow* window = null);
+
+  <*
+    Check whether a key went down during the current frame.
+
+    Unlike is_key_down() this is only true on the transition, so it fires once per press.
+
+    @param key : "The key to test"
+    @param [in] window : "Only report if this window has focus, or null for any window"
+    @return "True if the key is down now and was up on the previous poll"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool is_key_pressed(GfxKey key, GfxWindow* window = null);
+
+  <*
+    Check whether a key came up during the current frame.
+
+    @param key : "The key to test"
+    @param [in] window : "Only report if this window has focus, or null for any window"
+    @return "True if the key is up now and was down on the previous poll"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool is_key_released(GfxKey key, GfxWindow* window = null);
+
+  <*
+    Check whether a mouse button is currently held.
+
+    @param button : "The button to test"
+    @param [in] window : "Only report if this window has focus, or null for any window"
+    @return "True if the button is down"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool is_mouse_down(GfxMouseButton button, GfxWindow* window = null);
+
+  <*
+    Check whether a mouse button went down during the current frame.
+
+    Unlike is_mouse_down() this is only true on the transition, so it fires once per press.
+
+    @param button : "The button to test"
+    @return "True if the button is down now and was up on the previous poll"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool is_mouse_pressed(GfxMouseButton button);
+
+  <*
+    Check whether a mouse button came up during the current frame.
+
+    @param button : "The button to test"
+    @param [in] window : "Only report if this window has focus, or null for any window"
+    @return "True if the button is up now and was down on the previous poll"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool is_mouse_released(GfxMouseButton button, GfxWindow* window = null);
+
+  <*
+    Check whether an OpenGL extension is available.
+
+    Queries the GL extension list first, then any platform-specific list such as GLX or WGL.
+    Requires a current OpenGL context.
+
+    @param [in] extension : "The extension name, for example GL_ARB_multisample"
+    @return "True if the extension is present"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn bool opengl_extension_is_supported(String extension);
+
+  <*
+    Translate a GfxKey into the platform keycode it came from.
+
+    @return "The platform-specific scancode"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn uint GfxKey.to_api(self);
+
+  <*
+    Release the memory held by a gamma ramp and clear it.
+
+    Safe to call on an already-freed or zeroed ramp.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxGammaRamp.free(&self);
+
+  <*
+    Attach an arbitrary pointer to the monitor, for use in callbacks.
+
+    @param [in] user_ptr : "The pointer to store; gfx never dereferences it"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxMonitor.set_user_ptr(&self, void* user_ptr);
+
+  <*
+    Release a cursor created with create_mouse().
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxMouse.free_mouse(&self);
+
+  <*
+    @param [&drop] self : "The surface to reclaim"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxSurface.destroy(&self);
+
+  <*
+    Release the platform resources held by the surface, leaving the surface itself intact.
+
+    Use destroy() instead to also free a surface obtained from create_surface().
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxSurface.release(&self);
+
+  <*
+    Install an accelerated pixel conversion routine for this surface.
+
+    @param func : "The converter, or null to use the generic path"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxSurface.set_convert_fn(&self, GfxConvertImageDataFn func);
+
+  <*
+    Draw a surface into the window.
+
+    @param [in] surface : "The surface to present"
+    @require surface != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.blit_surface(&self, GfxSurface* surface);
+
+  <*
+    Centre the window on the monitor it currently occupies.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.center_on_screen(&self);
+
+  <*
+    Completely release a window
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.destroy(&self);
+
+  <*
+    Release an EGL context attached to the window.
+
+    @param [in] context : "The context to release"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.destroy_egl_context(&self, GfxEglContext* context);
+
+  <*
+    Release an OpenGL context attached to the window.
+
+    @param [in] context : "The context to release"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.destroy_opengl_context(&self, GfxGlContext* context);
+
+  <*
+    Request attention for the window, typically by flashing its taskbar entry.
+
+    @param request : "CANCEL to stop, BRIEFLY for a single flash, UNTIL_FOCUSED to flash until focused"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.flash(&self, GfxFlashRequest request);
+
+  <*
+    Give the window input focus and bring it to the front.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.focus(&self);
+
+  <*
+    Hide the window without destroying it.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.hide(&self);
+
+  <*
+    Maximize the window, remembering its current bounds for restore().
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.maximize(&self);
+
+  <*
+    Minimize the window to the taskbar or dock.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.minimize(&self);
+
+  <*
+    Move the window to a screen position, clearing its maximized state.
+
+    @param where : "New position of the top-left corner"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.move(&self, GfxPoint where);
+
+  <*
+    Warp the mouse to a position inside the window.
+
+    @param where : "Target position in window coordinates"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.move_mouse(&self, GfxPoint where);
+
+  <*
+    Move the window onto a monitor, keeping its position relative to that monitor's origin.
+
+    @param [in] m : "The target monitor"
+    @require m != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.move_to_monitor(&self, GfxMonitor* m);
+
+  <*
+    Bring the window to the front of the stacking order without focusing it.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.raise(&self);
+
+  <*
+    Resize the window's content area, clearing its maximized state.
+
+    @param size : "New content size"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.resize(&self, GfxSize size);
+
+  <*
+    Return the window to the size and position it had before being maximized or minimized.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.restore(&self);
+
+  <*
+    Resize the window by its monitor's content scale, for crisp sizing on HiDPI displays.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.scale_to_monitor(&self);
+
+  <*
+    Show or hide the window's title bar and frame.
+
+    @param border : "True for a bordered window, false for borderless"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_border(&self, bool border);
+
+  <*
+    Confine the mouse to the window, or release it.
+
+    @param capture : "True to capture the mouse"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_capture_mouse(&self, bool capture);
+
+  <*
+    Capture the mouse and switch to raw motion in one call.
+
+    @param enabled : "True to capture and use raw motion, false to undo both"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_capture_raw_mouse(&self, bool enabled);
+
+  <*
+    Enable every event type except the given ones.
+
+    @param events : "Mask of event types to suppress"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_disabled_events(&self, GfxEventMask events);
+
+  <*
+    Enable or disable drag-and-drop for the window.
+
+    @param allow : "True to accept dropped files and data"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_dnd(&self, bool allow);
+
+  <*
+    Replace the set of event types the window will report.
+
+    @param events : "Mask of event types to enable; all others are disabled"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_enabled_events(&self, GfxEventMask events);
+
+  <*
+    Enable or disable specific event types for the window.
+
+    @param event : "Mask of event types to change"
+    @param state : "True to enable the given types, false to disable them"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_event_state(&self, GfxEventMask event, bool state);
+
+  <*
+    Set a key that marks the window as should-close while held.
+
+    @param key : "The key to use, or NULL to disable"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_exit_key(&self, GfxKey key);
+
+  <*
+    Apply a new set of window property flags, updating only what changed.
+
+    @param flags : "The desired flags"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_flags(&win, GfxWindowFlags flags);
+
+  <*
+    Keep the window above other windows, or release it back to normal stacking.
+
+    @param floating : "True to keep the window on top"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_floating(&self, bool floating);
+
+  <*
+    Enter or leave fullscreen on the window's current monitor.
+
+    @param fullscreen : "True to go fullscreen, false to restore"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_fullscreen(&self, bool fullscreen);
+
+  <*
+    Move the layer surface to another z-order layer.
+
+    Availability: `@feat(BSD, LINUX)`.
+  *>
+  fn void GfxWindow.set_layer(&self, WlLayer layer);
+
+  <*
+    Set anchor edges for a layer surface.
+
+    Availability: `@feat(BSD, LINUX)`.
+  *>
+  fn void GfxWindow.set_layer_anchor(&self, WlAnchor anchor);
+
+  <*
+    Disambiguate which edge exclusive zone applies to when multiple anchors are set (protocol v5+).
+
+    Availability: `@feat(BSD, LINUX)`.
+  *>
+  fn void GfxWindow.set_layer_exclusive_edge(&self, WlAnchor edge);
+
+  <*
+    Set exclusive zone in pixels (>0 reserves space, 0 is normal, -1 ignores other zones).
+
+    Availability: `@feat(BSD, LINUX)`.
+  *>
+  fn void GfxWindow.set_layer_exclusive_zone(&self, int zone);
+
+  <*
+    Set keyboard focus interactivity (NONE, EXCLUSIVE, ON_DEMAND).
+
+    Availability: `@feat(BSD, LINUX)`.
+  *>
+  fn void GfxWindow.set_layer_keyboard_interactivity(&self, WlKeyboardInteractivity mode);
+
+  <*
+    Set margin offsets around the layer surface.
+
+    Availability: `@feat(BSD, LINUX)`.
+  *>
+  fn void GfxWindow.set_layer_margin(&self, WlMargin margin);
+
+  <*
+    Constrain how large the user may resize the window.
+
+    @param size : "Maximum content size; zero for no limit"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_max_size(&self, GfxSize size);
+
+  <*
+    Constrain how small the user may resize the window.
+
+    @param size : "Minimum content size; zero for no limit"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_min_size(&self, GfxSize size);
+
+  <*
+    Set the cursor shown over this window.
+
+    Passing null does nothing. The hidden cursor is applied without being recorded, so a
+    later show_mouse() restores the previous shape.
+
+    @param [in] mouse : "The cursor to use"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_mouse(&self, GfxMouse* mouse);
+
+  <*
+    Restore the ordinary arrow cursor over this window.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_mouse_default(&self);
+
+  <*
+    Let mouse input fall through the window to whatever is behind it.
+
+    @param passthrough : "True to make the window transparent to the mouse"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_mouse_passthrough(&self, bool passthrough);
+
+  <*
+    Set the cursor to one of the standard system shapes.
+
+    @param icon : "The cursor shape to use"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_mouse_standard(&self, GfxMouseIcon icon);
+
+  <*
+    Set the window title.
+
+    @param [in] name : "The new title"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_name(&self, String name);
+
+  <*
+    Set the opacity of the window on supported platforms.
+
+    @require [opacity] opacity >= 0.0 && opacity <= 1.0 : "Opacity must be in the range 0 to 1"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_opacity(&self, float opacity);
+
+  <*
+    Enable unaccelerated mouse motion, suitable for camera control.
+
+    @param enabled : "True for raw motion, false for the OS-accelerated pointer"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_raw_mouse_mode(&self, bool enabled);
+
+  <*
+    Set or clear the window's should-close flag.
+
+    Setting it runs the close callback, so a handler may veto the request; clearing it is
+    immediate and is how a close is cancelled from inside that callback.
+
+    @param should_close : "True to request a close, false to cancel one"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_should_close(&win, bool should_close);
+
+  <*
+    Attach an arbitrary pointer to the window, for use in callbacks.
+
+    @param [in] ptr : "The pointer to store; gfx never dereferences it"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.set_user_ptr(&self, void* ptr);
+
+  <*
+    Show a hidden window, restoring focus and maximized state if those flags are set.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.show(&self);
+
+  <*
+    Show or hide the cursor over this window.
+
+    @param show : "True to show the cursor, false to hide it"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.show_mouse(&self, bool show);
+
+  <*
+    Present the window's EGL back buffer.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.swap_egl_buffers(&self);
+
+  <*
+    Present the window's OpenGL back buffer.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.swap_opengl_buffers(&self);
+
+  <*
+    Set or clear a modifier in the window's recorded keyboard state.
+
+    @param mod : "The modifier to change"
+    @param enable : "True to set the modifier, false to clear it"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void GfxWindow.update_key_modifier(&self, GfxKeyModifier mod, bool enable);
+
+  <*
+    Convert a run of pixels from one channel layout to another.
+
+    @param [out] dst_data : "Destination pixel buffer"
+    @param [in] src_data : "Source pixel buffer"
+    @param [in] src_layout : "Channel offsets of the source format"
+    @param [in] dst_layout : "Channel offsets of the destination format"
+    @param count : "Number of pixels to convert"
+    @param is64bit : "Write every second destination pixel, for 64-bit destination rows"
+    @require src_layout != null && dst_layout != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void convert_image_data_64(char* dst_data, char* src_data, GfxColorLayout* src_layout, GfxColorLayout* dst_layout, sz count, bool is64bit);
+
+  <*
+    Copy an image, converting between pixel formats if they differ.
+
+    @param [out] dst_data : "Destination pixel buffer, at least w * h * dst_format.channels bytes"
+    @param w : "Image width in pixels"
+    @param h : "Image height in pixels"
+    @param dst_format : "Pixel format to write"
+    @param [in] src_data : "Source pixel buffer"
+    @param src_format : "Pixel format of the source"
+    @param func : "Optional accelerated converter, null to use the generic path"
+    @require w >= 0 && h >= 0 : "Dimensions may not be negative"
+    @require !@catch(w.overflow_mul(h)) : "Image dimensions overflow"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void copy_image_data(char* dst_data, int w, int h, GfxFormat dst_format, char* src_data, GfxFormat src_format, GfxConvertImageDataFn func);
+
+  <*
+    @require !@catch(dst_w.overflow_mul(dst_h))
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void copy_image_data_64(char* dst_data, int dst_w, int dst_h, GfxFormat dst_format, char* src_data, GfxFormat src_format, bool is64bit, GfxConvertImageDataFn func);
+
+  <*
+    Discard every event still in the queue.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void event_queue_flush();
+
+  <*
+    Append an event to the queue.
+
+    Does nothing when queueing is disabled. Superseded move, resize, drag and drop events
+    for the same window are removed before appending the newest one. If the queue is full
+    the new event is dropped, with an error logged.
+
+    @param [in] event : "The event to copy into the queue"
+    @require event != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void event_queue_push(GfxEvent* event);
+
+  <*
+    Shut down the global context: destroy every remaining window, release the standard
+    mouse cursors and monitor list, unload OpenGL and EGL, then clear the context.
+
+    Safe to call when not initialized, in which case it does nothing.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void finalize();
+
+  <*
+    Release the entire monitor list without firing callbacks.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void free_monitors();
+
+  <*
+    Re-scan the system for connected monitors and rebuild the monitor list.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void poll_monitors();
+
+  <*
+    Drop monitors marked as disconnected, firing the monitor callback for each.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void refresh_monitors();
+
+  <*
+    Restore the global OpenGL hints to their built-in defaults.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void reset_global_opengl_hints();
+
+  <*
+    Clear all recorded keyboard state, as if every key were released.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void reset_key();
+
+  <*
+    Install one callback for every event type.
+
+    @param func : "The callback to install"
+    @param [out] callbacks : "Receives the callbacks being replaced, may be null"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void set_all_event_callback(GfxGenericFn func, GfxEventCallbacks* callbacks);
+
+  <*
+    Toggles building the drag-and-drop (DND) linked list
+    @param allow : "set to true to allow DND building"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void set_build_dnd(bool allow);
+
+  <*
+    Make the given window's EGL context current on the calling thread.
+
+    @param [in] win : "The window whose context to make current"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void set_current_egl_window(GfxWindow* win);
+
+  <*
+    Make the given window's OpenGL context current on the calling thread.
+
+    @param [in] win : "The window whose context to make current"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void set_current_opengl_window(GfxWindow* win);
+
+  <*
+    Install one callback for an event type and the type that follows it.
+
+    Used for paired events such as press/release, so a single handler covers both.
+
+    @param type : "The first event type; the next ordinal is also set"
+    @param func : "The callback to install for both"
+    @param [out] first : "Receives the previous callback for type, may be null"
+    @param [out] second : "Receives the previous callback for the following type, may be null"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void set_dual_event_callback(GfxEventType type, GfxGenericFn func, GfxGenericFn* first, GfxGenericFn* second);
+
+  <*
+    Replace the hints used for contexts created without explicit ones.
+
+    @param [in] hints : "The hints to copy in"
+    @require hints != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void set_global_opengl_hints(GfxGlHints* hints);
+
+  <*
+    Enable or disable queueing of events.
+
+    With queueing off, events reach callbacks only and check_event() returns nothing.
+
+    @param queue : "True to queue events for polling"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void set_queue_events(bool queue);
+
+  <*
+    Enable unaccelerated mouse motion for the root window.
+
+    @param enabled : "True for raw motion, false for the OS-accelerated pointer"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void set_raw_mouse_mode(bool enabled);
+
+  <*
+    Set the window that receives context-wide callbacks such as monitor changes.
+
+    @param [in] win : "The window to use as root"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void set_root_window(GfxWindow* win);
+
+  <*
+    Unload the EGL library and clear its entry points.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void unload_egl();
+
+  <*
+    Unload the OpenGL library and clear its entry points.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void unload_opengl();
+
+  <*
+    Unload the Vulkan loader and clear its entry points.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void unload_vulkan();
+
+  <*
+    Interrupt a wait() in progress, which then returns with no event.
+
+    Safe to call when nothing is waiting, in which case the next wait()
+    returns immediately.
+
+    This has no effect on a poll() that has entered a platform modal loop, such as an
+    interactive resize or an open menu: that loop belongs to the window system and
+    cannot be cancelled. Draw from a set_repaint_callback callback instead.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void wake();
+
+  <*
+    Get the user pointer previously attached to the monitor.
+
+    @return "The stored pointer, or null if none was set"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void* GfxMonitor.get_user_ptr(&self);
+
+  <*
+    Get the user pointer previously attached to the window.
+
+    @return "The stored pointer, or null if none was set"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void* GfxWindow.get_user_ptr(&self);
+
+  <*
+    Get the EGL context current on the calling thread.
+
+    @return "The current EGL context, or null if there is none"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void* get_current_egl_context();
+
+  <*
+    Get the OpenGL context current on the calling thread.
+
+    @return "The current native OpenGL context, or null if there is none"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void* get_current_opengl_context();
+
+  <*
+    Look up an OpenGL function by name.
+
+    Requires OpenGL to have been loaded, by init() with .init_opengl set or by creating an OpenGL context.
+
+    @param [in] s : "The function name"
+    @return "The function pointer, or null if it is unavailable"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void* get_opengl_proc(ZString s);
+
+  <*
+    Create a Metal layer for the window, to render to with Metal.
+
+    The layer is a CAMetalLayer with the default Metal device (its `device`) and the BGRA8 pixel format. It is displayed, and the repaint
+    callback is run, inside the Core Animation transaction that resizes the window, so a frame drawn by the callback is shown together with
+    the new window size. The drawable size follows the size of the window in pixels. The layer presents with the transaction, so draw by:
+    commit the command buffer, waitUntilScheduled, then present the drawable.
+
+    It is only supported on MacOS.
+
+    @return "The CAMetalLayer"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void*? GfxWindow.create_metal_layer(&self);
+
+  <*
+    Find an egl function.
+
+    @param [in] name : "The name of the function to load"
+
+    @return "the function pointer"
+
+    @ensure return != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void*? find_egl_proc(ZString name);
+
+  <*
+    Change the monitor mode, matching only the properties named in the request.
+
+    @param [in] mode : "The desired mode"
+    @param request : "Which of size, refresh rate and colour depth must match"
+    @require mode != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void? GfxMonitor.request_mode(&self, GfxMonitorMode* mode, GfxMonitorModeRequest request);
+
+  <*
+    Change the monitor's mode to match the size of a window.
+
+    The window is moved to the monitor origin afterwards.
+
+    @param [in] win : "The window whose size to match"
+    @require win != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void? GfxMonitor.scale_to_window(&self, GfxWindow* win);
+
+  <*
+    Set the gamma of the monitor.
+
+    @param gamma : "The gamma exponent, greater than zero. 1.0 is identity, 2.2 is standard sRGB."
+
+    @require [gamma] gamma > 0.0 : "Gamma must be greater than zero"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void? GfxMonitor.set_gamma(&self, float gamma);
+
+  <*
+    Upload an explicit gamma ramp to the monitor.
+
+    Use set_gamma() instead to derive a ramp from a single exponent.
+
+    @param ramp : "Per-channel ramps; all three must be the same length"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void? GfxMonitor.set_gamma_ramp(&self, GfxGammaRamp ramp);
+
+  <*
+    Set the monitor to a mode obtained from get_modes().
+
+    @param [in] mode : "The mode to apply"
+    @require mode != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void? GfxMonitor.set_mode_native(&self, GfxMonitorMode* mode);
+
+  <*
+    Initialize an already allocated surface from raw pixel data.
+
+    @param [in] data : "Source pixel data, w * h pixels in the given format"
+    @param w : "Surface width in pixels"
+    @param h : "Surface height in pixels"
+    @param format : "Pixel format of the source data"
+    @param [in] window : "Window the surface will be blitted to, or null for any"
+    @require w >= 0 && h >= 0 : "Dimensions may not be negative"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void? GfxSurface.init(&self, void* data, int w, int h, GfxFormat format, GfxWindow* window = null);
+
+  <*
+    Create a DirectX swap chain for the window.
+
+    @param [in] factory : "The DXGI factory to create the swap chain from"
+    @param [in] device : "The D3D device the swap chain will present with"
+    @param [out] swapchain : "Receives the created swap chain"
+    @require factory != null && device != null && swapchain != null
+
+    Availability: `@feat(GFX_ENABLED) @feat(WIN32)`.
+  *>
+  fn void? GfxWindow.create_directx_swap_chain(&self, Win32_IDXGIFactory* factory, void* device, void** swapchain);
+
+  <*
+    Set the EGL buffer swap interval for the window.
+
+    The window's EGL context has to be current on the calling thread, otherwise a warning is logged.
+
+    @param swap_interval : "0 to disable vsync, 1 to sync to the display refresh"
+    @return? gfx::GL_CONTEXT_NOT_ACTIVE : "If it requires an active context and this isn't active, or the window has none"
+    @return? gfx::GL_CONTEXT_NOT_FOUND : "No active context was found"
+    @return? gfx::OPERATION_NOT_SUPPORTED : "The operation was not supported"
+    @return? gfx::GENERAL_ERROR : "If the operation failed for some other reason"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void? GfxWindow.set_egl_swap_interval(&self, int swap_interval);
+
+  <*
+    Set the OpenGL buffer swap interval for the window.
+
+    Requires the window's OpenGL context to be current on the calling thread. X11 (except with
+    GLX_EXT_swap_control), Win32 and EGL check that and log a warning if it is not. Not every platform honours this,
+    and GLX_SGI_swap_control, which only an old X11 driver has alone, can't disable vsync.
+
+    @param swap_interval : "0 to disable vsync, 1 to sync to the display refresh"
+    @return? gfx::GL_CONTEXT_NOT_ACTIVE : "If it requires an active context and this isn't active, or the window has none"
+    @return? gfx::GL_CONTEXT_NOT_FOUND : "No active context was found"
+    @return? gfx::OPERATION_NOT_SUPPORTED : "The operation was not supported"
+    @return? gfx::GENERAL_ERROR : "If the operation failed for some other reason"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void? GfxWindow.set_opengl_swap_interval(&self, int swap_interval);
+
+  <*
+    @require !_gfx.initialized : "Already initialized"
+    @require [class_name] class_name.len < 254 : "Class name is too long"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void? init(String class_name, GfxInitOption options = {});
+
+  <*
+    Load the EGL library and resolve its entry points.
+
+    Called by init() when .init_egl is set; only needed directly to defer the load.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void? load_egl();
+
+  <*
+    Load the OpenGL library and resolve its entry points.
+
+    Called by init() when .init_opengl is set; only needed directly to defer the load.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void? load_opengl();
+
+  <*
+    Load the Vulkan loader and resolve vkGetInstanceProcAddr.
+
+    Called by init() when .init_vulkan is set; only needed directly to defer the load.
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void? load_vulkan();
+
+  <*
+    Put data on the system clipboard.
+
+    @param [in] data : "The payload to publish"
+    @require data != null
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  fn void? write_clipboard(GfxDataTransfer* data);
+
+  <*
+    Lock the window to an aspect ratio while the user resizes it.
+
+    @param w : "Width part of the ratio; zero to remove the constraint"
+    @param h : "Height part of the ratio; zero to remove the constraint"
+
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  macro void GfxWindow.set_aspect_ratio(&self, int w, int h);
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxColorLayout;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxCommonEvent;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxDataDragEvent;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxDataDropEvent;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxDataDropNode;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxDataTransfer;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxEglContext;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxGammaRamp;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxGlContext;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxGlHints;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxKeyCharEvent;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxKeyEvent;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxMonitor;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxMonitorEvent;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxMonitorMode;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxMouseButtonEvent;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxMouseDeltaEvent;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxMouseMotionEvent;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxNativeImage;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxScaleUpdatedEvent;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxSurface;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxWindow;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxWindowFocusEvent;
+
+  <*
+    Availability: `@feat(GFX_ENABLED) @feat(BSD, LINUX)` or `@feat(GFX_ENABLED) @feat(MACOS)` or `@feat(GFX_ENABLED) @feat(WASM)` or `@feat(GFX_ENABLED) @feat(WIN32)`.
+  *>
+  struct GfxWindowSrc;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  struct GfxWindowUpdateEvent;
+
+  <*
+    Availability: `@feat(BSD, LINUX)`.
+  *>
+  struct WlLayerConfig;
+
+  <*
+    Availability: `@feat(BSD, LINUX)`.
+  *>
+  struct WlMargin;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  typedef GfxMouse;
+
+  <*
+    Availability: `@feat(GFX_ENABLED)`.
+  *>
+  union GfxEvent;

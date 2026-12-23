@@ -1,0 +1,67 @@
+<*
+Use `import std::os::macos::cg;` to access the target-specific declarations supported by your build.
+*>
+module std::os::macos::cg;
+
+  <*
+    Alias for `CGDisplayMode*` in `std::os::macos::cg`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias CGDisplayModeRef;
+
+  <*
+    Alias for `CGEvent*` in `std::os::macos::cg`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias CGEventRef;
+
+  <*
+    Alias for `env::ARCH_64_BIT ??? double : float` in `std::os::macos::cg`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias CGFloat;
+
+  <*
+    Platform type from `std::os::macos::cg`. Use `cg::CGPoint` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  struct CGPoint;
+
+  <*
+    Platform type from `std::os::macos::cg`. Use `cg::CGRect` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  struct CGRect;
+
+  <*
+    Platform type from `std::os::macos::cg`. Use `cg::CGSize` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  struct CGSize;
+
+  <*
+    Platform type from `std::os::macos::cg`. Use `cg::CGDirectDisplayID` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CGDirectDisplayID;
+
+  <*
+    Platform type from `std::os::macos::cg`. Use `cg::CGDisplayMode` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CGDisplayMode;
+
+  <*
+    Platform type from `std::os::macos::cg`. Use `cg::CGEvent` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  typedef CGEvent;

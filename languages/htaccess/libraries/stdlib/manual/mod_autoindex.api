@@ -1,0 +1,79 @@
+--- Alternate text to display for a file, instead of an icon selected by filename
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive AddAlt
+---@syntax AddAlt string file [file] ...
+
+--- Alternate text to display for a file instead of an icon selected by MIME-encoding
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive AddAltByEncoding
+---@syntax AddAltByEncoding string MIME-encoding [MIME-encoding] ...
+
+--- Alternate text to display for a file, instead of an icon selected by MIME content-type
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive AddAltByType
+---@syntax AddAltByType string MIME-type [MIME-type] ...
+
+--- Description to display for a file
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive AddDescription
+---@syntax AddDescription string file [file] ...
+
+--- Icon to display for a file selected by name
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive AddIcon
+---@syntax AddIcon icon name [name] ...
+
+--- Icon to display next to files selected by MIME content-encoding
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive AddIconByEncoding
+---@syntax AddIconByEncoding icon MIME-encoding [MIME-encoding] ...
+
+--- Icon to display next to files selected by MIME content-type
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive AddIconByType
+---@syntax AddIconByType icon MIME-type [MIME-type] ...
+
+--- Icon to display for files when no specific icon is configured
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive DefaultIcon
+---@syntax DefaultIcon url-path
+
+--- Name of the file that will be inserted at the top of the index listing
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive HeaderName
+---@syntax HeaderName filename
+
+--- Inserts text in the HEAD section of an index page.
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive IndexHeadInsert
+---@syntax IndexHeadInsert "markup ..."
+
+--- Adds to the list of files to hide when listing a directory
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive IndexIgnore
+---@syntax IndexIgnore file [file] ...
+
+--- Empties the list of files to hide when listing a directory
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive IndexIgnoreReset
+---@syntax IndexIgnoreReset ON|OFF
+
+--- Various configuration settings for directory indexing
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive IndexOptions
+---@syntax IndexOptions [+|-]option [[+|-]option] ...
+
+--- Sets the default ordering of the directory index
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive IndexOrderDefault
+---@syntax IndexOrderDefault Ascending|Descending Name|Date|Size|Description
+
+--- Adds a CSS stylesheet to the directory index
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive IndexStyleSheet
+---@syntax IndexStyleSheet url-path
+
+--- Name of the file that will be inserted at the end of the index listing
+--- Module `mod_autoindex`. Requires `AllowOverride Indexes`.
+---@directive ReadmeName
+---@syntax ReadmeName filename

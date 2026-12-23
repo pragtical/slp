@@ -1,0 +1,11 @@
+--- `clmul` produces the lower half of the 2*XLEN carry-less product.
+---@instruction clmul
+---@syntax clmul xd, xs1, xs2
+---@provider RISC-V · Zbkc
+---@example clmul a0, a1, a2
+
+--- `clmulh` produces the upper half of the 2*XLEN carry-less product.
+---@instruction clmulh
+---@syntax clmulh xd, xs1, xs2
+---@provider RISC-V · Zbkc
+---@example clmulh a0, a1, a2

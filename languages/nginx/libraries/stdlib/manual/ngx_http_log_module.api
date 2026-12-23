@@ -1,0 +1,19 @@
+--- Sets the path, format, and configuration for a buffered log write. Several logs can be specified on the same configuration level. Logging to syslog can be configured by specifying the “syslog:” prefix in the first parameter. The special value off cancels all access_log directives on the current level. If the format is not specified then the predefined “combined” format is used.
+--- Valid contexts: `http, server, location, if in location, limit_except`.
+---@directive access_log
+---@syntax access_log path [format [buffer=size] [gzip[=level]] [flush=time] [if=condition]];access_log off;
+
+--- Specifies log format.
+--- Valid contexts: `http`.
+---@directive log_format
+---@syntax log_format name [escape=default|json|none] string ...;
+
+--- Sets the path, format, and configuration for a buffered log write. Several logs can be specified on the same configuration level. Logging to syslog can be configured by specifying the “syslog:” prefix in the first parameter. The special value off cancels all access_log directives on the current level. If the format is not specified then the predefined “combined” format is used.
+--- Valid contexts: `http, server, location, if in location, limit_except`.
+---@directive ngx_http_log_module
+---@syntax access_log path [format [buffer=size] [gzip[=level]] [flush=time] [if=condition]];access_log off;
+
+--- Defines a cache that stores the file descriptors of frequently used logs whose names contain variables. The directive has the following parameters:
+--- Valid contexts: `http, server, location`.
+---@directive open_log_file_cache
+---@syntax open_log_file_cache max=N [inactive=time] [min_uses=N] [valid=time];open_log_file_cache off;

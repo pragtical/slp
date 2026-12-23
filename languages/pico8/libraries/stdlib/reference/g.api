@@ -1,0 +1,3 @@
+--- Gets the metatable for a table.
+---@function getmetatable( tbl )
+---@syntax getmetatable( tbl )

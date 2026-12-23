@@ -1,0 +1,73 @@
+--- Include the entry when mounting eligible filesystems with `mount -a`.
+---@property auto
+
+--- Allow the mount to use the normal execution permission checks on files.
+---@property exec
+
+--- Ignore character and block device special files on this mount.
+---@property nodev
+
+--- Interpret character and block device files according to filesystem and host policy.
+---@property dev
+
+--- Request synchronous filesystem I/O. This affects write behavior and throughput.
+---@property sync
+
+--- Permit asynchronous filesystem I/O when the filesystem supports it.
+---@property async
+
+--- Enable recording access times according to filesystem defaults.
+---@property atime
+
+--- Skip file and directory access-time updates on reads.
+---@property noatime
+
+--- Suppress access-time updates specifically for directory reads.
+---@property nodiratime
+
+--- Update access time when it is stale relative to modification or metadata changes, or sufficiently old.
+---@property relatime
+
+--- Request traditional access-time updates on each access.
+---@property strictatime
+
+--- Keep changed inode timestamps in memory until a later write or synchronization.
+---@property lazytime
+
+--- Attach an existing directory or file elsewhere. A plain bind mount excludes nested mounts.
+---@property bind
+
+--- Bind a tree including its submounts. Check for nested mount points before use.
+---@property rbind
+
+--- Treat a mount as dependent on network availability during startup.
+---@property _netdev
+
+--- Allow an ordinary user to mount the entry. That user can subsequently unmount it.
+---@property user
+
+--- Allow ordinary users to mount the entry and permit other users to unmount it.
+---@property users
+
+--- Restrict mounting of this entry to privileged callers.
+---@property nouser
+
+--- Permit mounting by the user who owns the device node.
+---@property owner
+
+--- Permit mounting by a member of the device node's group.
+---@property group
+
+--- Select a partition by its partition-table identifier. Use `PARTUUID=...` in the first field.
+---@property PARTUUID
+
+--- Select a partition by its partition label. This label belongs to the partition table.
+---@property PARTLABEL
+
+--- Honor permitted set-user-ID and set-group-ID bits on the mount.
+--- Use `nosuid` for untrusted media.
+---@property suid
+
+--- Update directory access times according to the filesystem's access-time policy.
+--- Use `nodiratime` to suppress these updates.
+---@property diratime

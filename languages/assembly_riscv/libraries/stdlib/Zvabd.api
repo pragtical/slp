@@ -1,0 +1,47 @@
+--- Computes the element-wise absolute difference of two signed integer SEW-bit source operands vs1 and vs2 and writes the result to vd according to mask vm.
+---@instruction vabd.vv
+---@syntax vabd.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · Zvabd 0.9.0 (frozen)
+---@example vabd.vv v8, v24, v16, v0.t
+
+--- Computes the element-wise absolute difference of signed integer operands from vector register vs2 and scalar register xs1, and writes the SEW-bit results to vd according to mask vm. The scalar is sign-extended or truncated to SEW.
+---@instruction vabd.vx
+---@syntax vabd.vx vd, vs2, xs1[, v0.t]
+---@provider RISC-V · Zvabd 0.9.0 (frozen)
+---@example vabd.vx v8, v24, a1, v0.t
+
+--- Computes the element-wise absolute difference of two unsigned integer SEW-bit source operands vs1 and vs2 and writes the result to vd according to mask vm.
+---@instruction vabdu.vv
+---@syntax vabdu.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · Zvabd 0.9.0 (frozen)
+---@example vabdu.vv v8, v24, v16, v0.t
+
+--- Computes the element-wise absolute difference of unsigned integer operands from vector register vs2 and scalar register xs1, and writes the SEW-bit results to vd according to mask vm. The scalar is sign-extended or truncated to SEW before being interpreted as an unsigned value.
+---@instruction vabdu.vx
+---@syntax vabdu.vx vd, vs2, xs1[, v0.t]
+---@provider RISC-V · Zvabd 0.9.0 (frozen)
+---@example vabdu.vx v8, v24, a1, v0.t
+
+--- Computes the element-wise absolute difference of two signed integer SEW-bit source operands vs1 and vs2, and accumulates the results into the elements of a 2*SEW-bit operand vd.
+---@instruction vwabda.vv
+---@syntax vwabda.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · Zvabd 0.9.0 (frozen)
+---@example vwabda.vv v8, v24, v16, v0.t
+
+--- Computes the element-wise absolute difference of signed integer operands from vector register vs2 and scalar register xs1, and accumulates the results into the 2*SEW-bit elements of vd. The scalar is sign-extended or truncated to SEW.
+---@instruction vwabda.vx
+---@syntax vwabda.vx vd, vs2, xs1[, v0.t]
+---@provider RISC-V · Zvabd 0.9.0 (frozen)
+---@example vwabda.vx v8, v24, a1, v0.t
+
+--- Computes the element-wise absolute difference of two unsigned integer SEW-bit source operands vs1 and vs2, and accumulates the results into the elements of a 2*SEW-bit operand vd.
+---@instruction vwabdau.vv
+---@syntax vwabdau.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · Zvabd 0.9.0 (frozen)
+---@example vwabdau.vv v8, v24, v16, v0.t
+
+--- Computes the element-wise absolute difference of unsigned integer operands from vector register vs2 and scalar register xs1, and accumulates the results into the 2*SEW-bit elements of vd. The scalar is sign-extended or truncated to SEW before being interpreted as an unsigned value.
+---@instruction vwabdau.vx
+---@syntax vwabdau.vx vd, vs2, xs1[, v0.t]
+---@provider RISC-V · Zvabd 0.9.0 (frozen)
+---@example vwabdau.vx v8, v24, a1, v0.t

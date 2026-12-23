@@ -1,0 +1,40 @@
+local Search = require "plugins.slp.importsearch"
+local Imports = require "plugins.slp.imports"
+local lua = require "plugins.slp.languages.lua.rules"
+
+local parse_import = Imports.literal(
+  "^%s*import%s+.-%s+from%s+require%s+['\"]([^'\"]+)",
+  "^%s*require%s*%(?%s*['\"]([^'\"]+)"
+)
+
+return require("plugins.slp.scanners.language").build {
+  import_search = Search.new {
+    packages = require "plugins.slp.languages.lua.rocks",
+    files = { "?.moon", "?/init.moon" },
+    relative = true,
+    names = Search.dotted,
+  },
+  imports = { ["import"] = parse_import, ["require"] = parse_import },
+  loops = {
+    ["for"] = {
+      line_start = true,
+      block = true,
+      separators = { ["in"] = true, ["="] = true },
+    },
+  },
+  accessors = { ["."] = lua.accessors["."], ["\\"] = lua.accessors[":"] },
+  arrow_receiver = function(s)
+    if s:peek().text == "=" and s:peek(2).text == ">" then return "self" end
+  end,
+  interpolation = {
+    { quotes = { '"' }, escape = "\\", { "#{", "}" } },
+  },
+  receivers = { self = "owner", super = "base" },
+  arrow_binding = true,
+  bases = { extends = true },
+  name = "MoonScript",
+  style = "code",
+  comment = "--",
+  functions = "function func fn def proc",
+  blocks = "indent",
+}

@@ -1,0 +1,14 @@
+--- Turns on the REST API interface in the surrounding location. Access to this location should be limited.
+--- Valid contexts: `location`.
+---@directive api
+---@syntax api [write=on|off];
+
+--- Turns on the REST API interface in the surrounding location. Access to this location should be limited.
+--- Valid contexts: `location`.
+---@directive ngx_http_api_module
+---@syntax api [write=on|off];
+
+--- This directive appeared in version 1.13.12.
+--- Valid contexts: `server, location, if in location`.
+---@directive status_zone
+---@syntax status_zone zone;

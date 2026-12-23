@@ -1,0 +1,109 @@
+--- Area of the current triangle.
+---@variable area
+
+--- Array that contains all the command line arguments.
+---
+--- ```freefem
+--- for (int i = 0; i < ARGV.n; i++)
+---     cout << ARGV[i] << endl;
+--- ```
+---@variable ARGV
+
+--- Return 1 if the current edge is on a boundary, 0 otherwise.
+---@variable BoundaryEdge
+
+--- Conjugate gradient solver.
+---
+--- ```freefem
+--- problem Laplacian (U, V, solver=CG) = ...
+--- ```
+---@variable CG
+
+--- Cholesky solver.
+---@variable Cholesky
+
+--- Crout solver.
+---@variable Crout
+
+--- Sign of `i-j` if the current edge is `[q_i, q_j]`.
+---@variable edgeOrientation
+
+--- False boolean value.
+---
+--- ```freefem
+--- bool b = false;
+--- ```
+---@variable false
+
+--- GMRES solver (Generalized minimal residual method).
+---@variable GMRES
+
+--- Size of the current triangle.
+---@variable hTriangle
+
+--- Include an `external library`.
+---@variable include
+
+--- Return 0 if the current edge is on a boundary, 1 otherwise.
+---@variable InternalEdge
+
+--- Label number of a boundary if the current point is on a boundary, 0 otherwise.
+---@variable label
+
+--- Length of the current edge.
+---@variable lenEdge
+
+--- Load a script.
+---@variable load
+
+--- LU solver.
+---@variable LU
+
+--- Number of adjacent triangles of the current edge.
+---@variable nTonEdge
+
+--- Index of the current edge in the triangle.
+---@variable nuEdge
+
+--- Index of the current triangle.
+---
+--- ```freefem
+--- fespace Vh(Th, P0);
+--- Vh n = nuTriangle;
+--- ```
+---@variable nuTriangle
+
+--- Pi = 3.14159.
+---
+--- ```freefem
+--- real Pi = pi;
+--- ```
+---@variable pi
+
+--- Region number of the current point. If the point is outside, then `region == notaregion` where `notaregion` is a **FreeFEM** integer constant.
+---@variable region
+
+--- Sparse matrix solver.
+---@variable sparsesolver
+
+--- True boolean value.
+---@variable true
+
+--- Verbosity level.
+---
+--- ```freefem
+--- int Verbosity = verbosity;
+--- verbosity = 0;
+--- ```
+---@variable verbosity
+
+--- **FreeFEM** version.
+---@variable version
+
+--- Volume of the current tetrahedra.
+---
+--- ```freefem
+--- fespace Vh0(Th, P0);
+--- Vh0 V = volume;
+--- ```
+---@variable volume

@@ -1,0 +1,3 @@
+--- Opaque object representing the result of a `generator.process` call.
+---@class generated_list
+---@container generated_list

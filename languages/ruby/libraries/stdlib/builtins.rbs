@@ -1,0 +1,12 @@
+# Write each argument to standard output with a terminating newline. With no arguments, write one blank line.
+def puts: (*objects) -> nil
+# Write arguments consecutively to standard output. Supply a newline explicitly if needed.
+def print: (*objects) -> nil
+# Print each argument's `inspect` representation for debugging. Return the single argument or an array for several arguments.
+def p: (*objects) -> Object
+# Load a feature from the load path once. Return false if already loaded, or raise `LoadError` if unavailable.
+def require: (name) -> boolean
+# Resolve the feature relative to the calling file. For example, `require_relative "helpers"` loads a sibling.
+def require_relative: (path) -> boolean
+# Signal an exception. With no arguments inside a rescue clause, rethrow the current exception.
+def raise: (exception, message=nil) -> never

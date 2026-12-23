@@ -1,0 +1,112 @@
+--- Emit initialized 8-bit elements.
+---@instruction db
+---@syntax db data
+---@provider NASM · PSEUDO
+---@example db 1
+
+--- Emit initialized 32-bit elements.
+---@instruction dd
+---@syntax dd data
+---@provider NASM · PSEUDO
+---@example dd 1
+
+--- Emit initialized 128-bit elements.
+---@instruction do
+---@syntax do data
+---@provider NASM · PSEUDO
+---@example do "0123456789abcdef"
+
+--- Emit initialized 64-bit elements.
+---@instruction dq
+---@syntax dq data
+---@provider NASM · PSEUDO
+---@example dq 1
+
+--- Emit initialized 80-bit elements.
+---@instruction dt
+---@syntax dt data
+---@provider NASM · PSEUDO
+---@example dt 1.0
+
+--- Emit initialized 16-bit elements.
+---@instruction dw
+---@syntax dw data
+---@provider NASM · PSEUDO
+---@example dw 1
+
+--- Emit initialized 256-bit elements.
+---@instruction dy
+---@syntax dy data
+---@provider NASM · PSEUDO
+---@example dy "vector"
+
+--- Emit initialized 512-bit elements.
+---@instruction dz
+---@syntax dz data
+---@provider NASM · PSEUDO
+---@example dz "vector"
+
+--- Bind a label to a constant expression without allocating storage.
+---
+--- Other operand forms
+---
+--- - `imm:imm · PSEUDO`
+--- - `{dfv} · PSEUDO`
+---@instruction equ
+---@syntax equ imm
+---@provider NASM · PSEUDO
+---@example buffer_size equ 1024
+
+--- Include a binary file at assembly time, optionally selecting an offset and length.
+---@instruction incbin
+---@syntax incbin "filename" [, offset [, length]]
+---@provider NASM · PSEUDO
+---@example incbin "sprite.bin"
+
+--- Reserve space for uninitialized 8-bit elements.
+---@instruction resb
+---@syntax resb imm
+---@provider NASM · PSEUDO
+---@example resb 1
+
+--- Reserve space for uninitialized 32-bit elements.
+---@instruction resd
+---@syntax resd imm
+---@provider NASM · PSEUDO
+---@example resd 1
+
+--- Reserve space for uninitialized 128-bit elements.
+---@instruction reso
+---@syntax reso imm
+---@provider NASM · PSEUDO
+---@example reso 1
+
+--- Reserve space for uninitialized 64-bit elements.
+---@instruction resq
+---@syntax resq imm
+---@provider NASM · PSEUDO
+---@example resq 1
+
+--- Reserve space for uninitialized 80-bit elements.
+---@instruction rest
+---@syntax rest imm
+---@provider NASM · PSEUDO
+---@example rest 1
+
+--- Reserve space for uninitialized 16-bit elements.
+---@instruction resw
+---@syntax resw imm
+---@provider NASM · PSEUDO
+---@example resw 1
+
+--- Reserve space for uninitialized 256-bit elements.
+---@instruction resy
+---@syntax resy imm
+---@provider NASM · PSEUDO
+---@example resy 1
+
+--- Reserve space for uninitialized 512-bit elements.
+---@instruction resz
+---@syntax resz imm
+---@provider NASM · PSEUDO
+---@example resz 1

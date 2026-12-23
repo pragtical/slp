@@ -1,0 +1,85 @@
+--- For each option option in option-list, in order, this command executes the command \ds@option. If this command is not defined then that option is silently ignored.
+---@directive ExecuteOptions
+---@syntax \ExecuteOptions{option-list}
+
+--- Lowercase cursive letter l (ordinary).
+---@directive ell
+---@syntax \ell
+
+--- Although it also changes fonts, the \emph{text} command is semantic, for text to be emphasized, and should not be used as a substitute for \textit. For example, \emph{start text \emph{middle text} end text} will result in the start text and end text in italics, but middle text will be in roman.
+---@directive emph
+---@syntax \emph
+
+--- Empty set symbol (ordinary). The variant form is \varnothing.
+---@directive emptyset
+---@syntax \emptyset
+
+--- Produce a list of things included with the letter. This command is optional; when it is used, it typically is put after \closing. Separate multiple lines with a double backslash, \\.
+---@directive encl
+---@syntax \encl{first enclosed object \\
+
+--- LaTeX provides many environments for delimiting certain behavior. An environment begins with \begin and ends with \end, like this:
+---@directive end
+---@syntax \end
+
+--- When you \include{filename}, inside filename.tex the material after \endinput will not be included. This command is optional; if filename.tex has no \endinput then LaTeX will read all of the file.
+---@directive endinput
+---@syntax \endinput
+
+--- Enlarge the \textheight for the current page. The required argument size must be a rigid length (Lengths). It may be positive or negative. This command is fragile (\protect).
+---@directive enlargethispage
+---@syntax \enlargethispage{size}
+---@example \enlargethispage*{size}
+
+--- Insert a horizontal space of 1/2em, 1em, or 2em. The em is a length defined by a font designer, often thought of as being the width of a capital M. One advantage of describing space in ems is that it can be more portable across documents than an absolute measurement such as points (Lengths/em).
+---@directive enspace
+---@syntax \enspace
+
+--- enumerate enumi enumerate enumii enumerate enumiii enumerate enumiv The enumerate environment uses the counters \enumi through \enumiv (Counters).
+---@directive enumi
+---@syntax \enumi
+
+--- enumerate enumi enumerate enumii enumerate enumiii enumerate enumiv The enumerate environment uses the counters \enumi through \enumiv (Counters).
+---@directive enumii
+---@syntax \enumii
+
+--- enumerate enumi enumerate enumii enumerate enumiii enumerate enumiv The enumerate environment uses the counters \enumi through \enumiv (Counters).
+---@directive enumiii
+---@syntax \enumiii
+
+--- enumerate enumi enumerate enumii enumerate enumiii enumerate enumiv The enumerate environment uses the counters \enumi through \enumiv (Counters).
+---@directive enumiv
+---@syntax \enumiv
+
+--- Lowercase lunate epsilon (ordinary). Similar to Greek text letter. More widely used in mathematics is the script small letter epsilon \varepsilon . Related: the set membership relation \in .
+---@directive epsilon
+---@syntax \epsilon
+
+--- Equivalence (relation).
+---@directive equiv
+---@syntax \equiv
+
+--- Lowercase Greek letter (ordinary).
+---@directive eta
+---@syntax \eta
+
+--- Selects one- or two-sided layout; default is oneside, except that in the book class the default is twoside.
+---@directive evensidemargin
+---@syntax \evensidemargin
+
+--- Existential quantifier (ordinary).
+---@directive exists
+---@syntax \exists
+
+--- Exponential \exp
+---@directive exp
+---@syntax \exp
+
+--- Make cross references to the external document document-basename.tex.
+---@directive externaldocument
+---@syntax \externaldocument{document-basename}
+---@example \externaldocument[reference-prefix]{document-basename}
+
+--- An \extracolsep{wd} command in an @-expression causes an extra space of width wd to appear to the left of all subsequent columns, until countermanded by another \extracolsep. Unlike right amount of intercolumn space to make the entire table 4 inches wide.
+---@directive extracolsep
+---@syntax \extracolsep

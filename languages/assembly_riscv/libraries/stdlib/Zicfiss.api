@@ -1,0 +1,41 @@
+--- C.SSPOPCHK pops a value from the shadow stack and checks it against link register `x5`.
+---@instruction c.sspopchk
+---@syntax c.sspopchk x5
+---@provider RISC-V · Zicfiss
+---@example c.sspopchk t0
+
+--- C.SSPUSH pushes link register `x1` to the shadow stack.
+---@instruction c.sspush
+---@syntax c.sspush x1
+---@provider RISC-V · Zicfiss
+---@example c.sspush ra
+
+--- Atomically exchange a register with shadow stack memory.
+---@instruction ssamoswap.d
+---@syntax ssamoswap.d xd, xs2, (xs1)
+---@provider RISC-V · Zicfiss
+---@example ssamoswap.d a0, a2, (a1)
+
+--- Atomically exchange a register with shadow stack memory.
+---@instruction ssamoswap.w
+---@syntax ssamoswap.w xd, xs2, (xs1)
+---@provider RISC-V · Zicfiss
+---@example ssamoswap.w a0, a2, (a1)
+
+--- SSPOPCHK pops a value from the shadow stack and checks it against link register `xs1`. The encoding restricts `xs1` to `x1` or `x5`.
+---@instruction sspopchk
+---@syntax sspopchk xs1
+---@provider RISC-V · Zicfiss
+---@example sspopchk ra
+
+--- SSPUSH pushes the value of link register `xs2` to the shadow stack. The encoding restricts `xs2` to `x1` or `x5`.
+---@instruction sspush
+---@syntax sspush xs2
+---@provider RISC-V · Zicfiss
+---@example sspush ra
+
+--- Read ssp into a Register.
+---@instruction ssrdp
+---@syntax ssrdp xd
+---@provider RISC-V · Zicfiss
+---@example ssrdp a0

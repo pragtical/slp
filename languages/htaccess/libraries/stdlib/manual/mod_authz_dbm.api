@@ -1,0 +1,9 @@
+--- Sets the name of the database file containing the list of user groups for authorization
+--- Module `mod_authz_dbm`. Requires `AllowOverride AuthConfig`.
+---@directive AuthDBMGroupFile
+---@syntax AuthDBMGroupFile file-path
+
+--- Sets the type of database file that is used to store list of user groups
+--- Module `mod_authz_dbm`. Requires `AllowOverride AuthConfig`.
+---@directive AuthzDBMType
+---@syntax AuthzDBMType default|SDBM|GDBM|NDBM|DB

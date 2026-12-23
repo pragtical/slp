@@ -1,0 +1,131 @@
+--- ij and IJ (except somewhat closer together than appears here).
+---@directive IJ
+---@syntax \IJ
+
+--- Because of this catcode situation, using the jobname in a conditional can become complicated. One solution is to use the macro \IfBeginWith from the xstring package in its star variant, which is insensitive to catcode. For example, in the following text the footnote ``Including Respublica Bananensis Francorum.'' is only present if the task name starts with my-doc.
+---@directive IfBeginWith
+---@syntax \IfBeginWith
+
+--- \IfFileExists executes true-code if LaTeX finds the file filename or false-code otherwise. In the first case it executing true-code and then inputs the file. Thus the command
+---@directive IfFileExists
+---@syntax \IfFileExists{filename}{true-code}{false-code}
+
+--- Imaginary part (ordinary). See: real part \Re.
+---@directive Im
+---@syntax \Im
+
+--- \IfFileExists executes true-code if LaTeX finds the file filename or false-code otherwise. In the first case it executing true-code and then inputs the file. Thus the command
+---@directive InputIfFileExists
+---@syntax \InputIfFileExists{filename}{true-code}{false-code}
+
+--- Note that \i produces a dotless i, and \j produces a dotless j. These are often used in place of their dotted counterparts when they are accented.
+---@directive i
+---@syntax \i
+
+--- If and only if (relation). It is \Longleftrightarrow with a \thickmuskip on either side.
+---@directive iff
+---@syntax \iff
+
+--- Both commands cause LaTeX to ignore blanks (that is, characters of catcode 10 such as space or tabulation) after the end of the command up to the first box or non-blank character. The first is a primitive command of TeX, and the second is LaTeX-specific.
+---@directive ignorespaces
+---@syntax \ignorespaces
+
+--- Both commands cause LaTeX to ignore blanks (that is, characters of catcode 10 such as space or tabulation) after the end of the command up to the first box or non-blank character. The first is a primitive command of TeX, and the second is LaTeX-specific.
+---@directive ignorespacesafterend
+---@syntax \ignorespacesafterend
+
+--- ij and IJ (except somewhat closer together than appears here).
+---@directive ij
+---@syntax \ij
+
+--- Dotless i; used when you are putting an accent on an i (Math accents).
+---@directive imath
+---@syntax \imath
+
+--- With the first, LaTeX writes string to the file immediately. Any macros in string are fully expanded (just as in \edef) so to prevent expansion you must use \noexpand, toks, etc., except that you should use # instead of ##).
+---@directive immediate
+---@syntax \immediate
+
+--- Set element (relation). See also: lowercase lunate epsilon \epsilon and small letter script epsilon \varepsilon.
+---@directive in
+---@syntax \in
+
+--- Bring material from the external file filename.tex into a LaTeX document.
+---@directive include
+---@syntax \include{filename} % in document body
+
+--- Include a graphics file. The starred form \includegraphics* will clip the graphic to the size specified, while for the unstarred form any part of the graphic that is outside the box of the specified size will over-print the surrounding area.
+---@directive includegraphics
+---@syntax \includegraphics{filename}
+---@example \includegraphics[urx,ury]{filename}
+---@example \includegraphics[llx,lly][urx,ury]{filename}
+---@example \includegraphics*{filename}
+
+--- Bring material from the external file filename.tex into a LaTeX document.
+---@directive includeonly
+---@syntax \includeonly{ % in document preamble
+
+--- Go into horizontal mode (Modes). The \indent command first outputs an empty box whose width is \parindent. These commands are robust (\protect).
+---@directive indent
+---@syntax \indent
+
+--- Declare an entry in the index. This command is fragile (\protect).
+---@directive index
+---@syntax \index{index-entry-string}
+
+--- The \index command writes the indexing information to the file root-name.idx file. Specifically, it writes text of the command \indexentry{index-entry-string}{page-num}, where page-num is the value of the \thepage counter. On occasion, when the \printindex command is confused, you have to delete this file to start with a fresh slate.
+---@directive indexentry
+---@syntax \indexentry
+
+--- However we cover the commands for completeness, and because the automated methods are based on these commands. There are three levels of entries. As the example shows, a main entry uses \item, subentries use \subitem, and the lowest level uses \subsubitem. Blank lines between entries have no effect. The example above includes \indexspace to produce vertical space in the output that some index styles use before the first entry starting with a new letter.
+---@directive indexspace
+---@syntax \indexspace
+
+--- Infimum \inf
+---@directive inf
+---@syntax \inf
+
+--- Infinity (ordinary).
+---@directive infty
+---@syntax \infty
+
+--- LaTeX processes the file as if its contents were inserted in the current file. For a more sophisticated inclusion mechanism see \include & \includeonly.
+---@directive input
+---@syntax \input{filename}
+
+--- \inputencoding In a few documents, such as a collection of journal articles from a variety of authors, changing the encoding in mid-document may be necessary. You can use the command \inputencoding{encoding-name} for this.
+---@directive inputencoding
+---@syntax \inputencoding
+
+--- Integral (operator).
+---@directive int
+---@syntax \int
+
+--- floats intextsep Space above and below a float in the middle of the main text; default 12pt plus2pt minus2pt for 10 point and 11 point documents, and 14pt plus4pt minus4pt for 12 point documents.
+---@directive intextsep
+---@syntax \intextsep
+
+--- Lowercase Greek letter (ordinary).
+---@directive iota
+---@syntax \iota
+
+--- Italics.
+---@directive it
+---@syntax \it
+
+--- Produce an unordered list, sometimes called a bullet list. There must be at least one \item within the environment; having none causes the LaTeX error Something's wrong--perhaps a missing \item.
+---@directive item
+---@syntax \item[optional label of first item] text of first item
+---@example \item[optional label of second item] text of second item
+
+--- list itemindent Extra horizontal space indentation, beyond leftmargin, of the each item's first line. Its default value is 0pt.
+---@directive itemindent
+---@syntax \itemindent
+
+--- list itemsep Vertical space between items, in addition to \parsep and \parskip. The defaults for the first three levels in LaTeX's article, book, and report classes at 10 point size are: 4pt plus2pt minus1pt, \parsep (that is, 2pt plus1pt minus1pt), and \topsep (that is, 2pt plus1pt minus1pt). The defaults at 11 point are: 4.5pt plus2pt minus1pt, \parsep (that is, 2pt plus1pt minus1pt), and \topsep (that is, 2pt plus1pt minus1pt). The defaults at 12 point are: 5pt plus2.5pt minus1pt, \parsep (that is, 2.5pt plus1pt minus1pt), and \topsep (that is, 2.5pt plus1pt minus1pt).
+---@directive itemsep
+---@syntax \itemsep
+
+--- Italics.
+---@directive itshape
+---@syntax \itshape

@@ -1,0 +1,9 @@
+--- Authorization realm for use in HTTP authentication
+--- Module `mod_authn_core`. Requires `AllowOverride AuthConfig`.
+---@directive AuthName
+---@syntax AuthName auth-domain
+
+--- Type of user authentication
+--- Module `mod_authn_core`. Requires `AllowOverride AuthConfig`.
+---@directive AuthType
+---@syntax AuthType None|Basic|Digest|Form

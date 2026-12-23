@@ -1,0 +1,17 @@
+/// Use `push(mut self, byte: uint8)`.
+pub func push(mut self, byte: uint8);
+
+/// Use `as_uint64(&self)`. Returns `uint64`.
+pub func as_uint64(&self) -> uint64;
+
+/// Use `as_uint(&self)`. Returns `uint`.
+pub func as_uint(&self) -> uint;
+
+/// Use `as_int(&self)`. Returns `int`.
+pub func as_int(&self) -> int;
+
+/// Use `as_string(&self)`. Returns `string`.
+pub func as_string(&self) -> string;
+
+/// Use `clear(mut self)`.
+pub func clear(mut self);

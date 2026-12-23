@@ -1,0 +1,115 @@
+<*
+  Use `import std::encoding::base32;` for base32 support. The module provides `encode_into`, `encode`, `tencode` and `decode`.
+*>
+module std::encoding::base32;
+  <*
+    Hex alphabet in `encoding/base32`, defined as `"0123456789ABCDEFGHIJKLMNOPQRSTUV"`.
+  *>
+  const Alphabet HEX_ALPHABET;
+  <*
+    Std alphabet in `encoding/base32`, defined as `"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"`.
+  *>
+  const Alphabet STD_ALPHABET;
+  <*
+    Hex constant used by `encoding/base32`. Refer to the named constant so the value follows the selected target.
+  *>
+  const Base32Alphabet HEX;
+  <*
+    Standard constant used by `encoding/base32`. Pass to `std.encoding.base32.encode_into()` and `std.encoding.base32.encode()`.
+  *>
+  const Base32Alphabet STANDARD;
+  <*
+    Default pad in `encoding/base32`, defined as `'='`.
+  *>
+  const char DEFAULT_PAD;
+  <*
+    No pad in `encoding/base32`, defined as `0`.
+  *>
+  const char NO_PAD;
+  <*
+    No padding in `encoding/base32`, defined as `-1`.
+  *>
+  const int NO_PADDING;
+  <*
+    Std padding in `encoding/base32`, defined as `'='`.
+  *>
+  const int STD_PADDING;
+
+  <*
+    Encode the content of src into dst, which must be properly sized.
+    @param [in] src : "The input to be encoded."
+    @param [inout] dst : "The encoded input."
+    @param padding : "The padding character or 0 if none"
+    @param alphabet : "The alphabet to use"
+    @require padding < 0xFF : "Invalid padding character"
+    @require dst.len >= encode_len(src.len, padding) : "Destination buffer too small"
+    @return "The encoded size."
+  *>
+  fn String encode_into(char[] dst, char[] src, char padding = DEFAULT_PAD, Base32Alphabet* alphabet = &STANDARD);
+
+  <*
+    Encode the content of src into a newly allocated string
+    @param [in] src : "The input to be encoded."
+    @param padding : "The padding character or 0 if none"
+    @param alphabet : "The alphabet to use"
+    @require padding < 0xFF : "Invalid padding character"
+    @return "The encoded string."
+  *>
+  fn String? encode(Allocator allocator, char[] src, char padding = DEFAULT_PAD, Base32Alphabet* alphabet = &STANDARD);
+  <*
+    Encode the supplied data as base32. Keep the returned data within the temporary allocation scope. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn String? tencode(char[] code, char padding = DEFAULT_PAD, Base32Alphabet* alphabet = &STANDARD);
+
+  <*
+    Decode the content of src into a newly allocated char array.
+    @param [in] src : "The input to be encoded."
+    @param padding : "The padding character or 0 if none"
+    @param alphabet : "The alphabet to use"
+    @require padding < 0xFF : "Invalid padding character"
+    @return "The decoded data."
+  *>
+  fn char[]? decode(Allocator allocator, char[] src, char padding = DEFAULT_PAD, Base32Alphabet* alphabet = &STANDARD);
+
+  <*
+    Decode the content of src into dst, which must be properly sized.
+    @param src : "The input to be decoded."
+    @param dst : "The decoded input."
+    @param padding : "The padding character or 0 if none"
+    @param alphabet : "The alphabet to use"
+    @require padding < 0xFF : "Invalid padding character"
+    @require dst.len >= decode_len(src.len, padding) : "Destination buffer too small"
+    @return "The resulting dst buffer"
+    @return? encoding::INVALID_PADDING, encoding::INVALID_CHARACTER
+  *>
+  fn char[]? decode_into(char[] dst, char[] src, char padding = DEFAULT_PAD, Base32Alphabet* alphabet = &STANDARD);
+  <*
+    Decode the base32 input. Keep the returned data within the temporary allocation scope. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn char[]? tdecode(char[] code, char padding = DEFAULT_PAD, Base32Alphabet* alphabet = &STANDARD);
+
+  <*
+    Calculate the length in bytes of the decoded data.
+    @param n : "Length in bytes of input."
+    @param padding : "The padding character or 0 if none"
+    @require padding < 0xFF : "Invalid padding character"
+    @return "Length in bytes of the decoded data."
+  *>
+  fn sz decode_len(sz n, char padding);
+
+  <*
+    Calculate the length in bytes of the encoded data.
+    @param n : "Length in bytes on input."
+    @param padding : "The padding character or 0 if none"
+    @require padding < 0xFF : "Invalid padding character"
+    @return "Length in bytes of the encoded data."
+  *>
+  fn sz encode_len(sz n, char padding);
+  <*
+    Represents base32 alphabet in `encoding/base32`. Pass to `std.encoding.base32.encode_into()` and `std.encoding.base32.encode()`.
+  *>
+  struct Base32Alphabet;
+  <*
+    Represents alphabet in `encoding/base32`. Refer to the type as `Alphabet` in declarations that use this module.
+  *>
+  typedef Alphabet;

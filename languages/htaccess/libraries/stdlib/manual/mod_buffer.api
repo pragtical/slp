@@ -1,0 +1,4 @@
+--- Maximum size in bytes to buffer by the buffer filter
+--- Module `mod_buffer`.
+---@directive BufferSize
+---@syntax BufferSize integer

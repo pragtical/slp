@@ -1,0 +1,3 @@
+--- Opaque object returned by `structured_sources`.
+---@class structured_src
+---@container structured_src

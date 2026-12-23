@@ -1,0 +1,22 @@
+import core/mem;
+
+/// Use `mem.from_boxedptr(ptr: boxedptr)`. Returns `&mut Self`.
+pub func from_boxedptr(ptr: boxedptr) -> &mut Self;
+
+/// Use `mem.boxed_alloc(size: uint, dtor: ?BoxedptrDestroy)`. Returns `boxedptr`.
+pub func boxed_alloc(size: uint, dtor: ?BoxedptrDestroy) -> boxedptr;
+
+/// Use `mem.boxed_zeroed(size: uint, dtor: ?BoxedptrDestroy)`. Returns `boxedptr`.
+pub func boxed_zeroed(size: uint, dtor: ?BoxedptrDestroy) -> boxedptr;
+
+/// Use `mem.boxed_resize(ptr: boxedptr, size: uint)`. Returns `boxedptr`.
+pub func boxed_resize(ptr: boxedptr, size: uint) -> boxedptr;
+
+/// Use `mem.boxed_ref_count(ptr: boxedptr)`. Returns `int`.
+pub func boxed_ref_count(ptr: boxedptr) -> int;
+
+/// Use `mem.boxed_retain(ptr: boxedptr)`. Returns `boxedptr`.
+pub func boxed_retain(ptr: boxedptr) -> boxedptr;
+
+/// Use `mem.boxed_release(ptr: boxedptr)`.
+pub func boxed_release(ptr: boxedptr);

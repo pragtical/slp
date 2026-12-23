@@ -1,0 +1,16 @@
+import std/env;
+
+/// User's home directory.
+pub var home_dir;
+
+/// Returns `true` if the environment variable exists.
+pub func exists(name: string) -> bool;
+
+/// Returns the value of the environment variable named by the key.
+pub func get(name: string) -> ?string;
+
+/// Sets the value of an environment variable with `name` to `value`.
+pub func set(name: string, value: string, overwrite: bool := true) -> !;
+
+/// Removes an environment variable with `name`.
+pub func remove(name: string) -> !;

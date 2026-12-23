@@ -1,0 +1,24 @@
+--- Specifies userIDs that are allowed access without password verification
+--- Module `mod_authn_anon`. Requires `AllowOverride AuthConfig`.
+---@directive Anonymous
+---@syntax Anonymous user [user] ...
+
+--- Sets whether the password entered will be logged in the error log
+--- Module `mod_authn_anon`. Requires `AllowOverride AuthConfig`.
+---@directive Anonymous_LogEmail
+---@syntax Anonymous_LogEmail On|Off
+
+--- Specifies whether blank passwords are allowed
+--- Module `mod_authn_anon`. Requires `AllowOverride AuthConfig`.
+---@directive Anonymous_MustGiveEmail
+---@syntax Anonymous_MustGiveEmail On|Off
+
+--- Sets whether the userID field may be empty
+--- Module `mod_authn_anon`. Requires `AllowOverride AuthConfig`.
+---@directive Anonymous_NoUserID
+---@syntax Anonymous_NoUserID On|Off
+
+--- Sets whether to check the password field for a correctly formatted email address
+--- Module `mod_authn_anon`. Requires `AllowOverride AuthConfig`.
+---@directive Anonymous_VerifyEmail
+---@syntax Anonymous_VerifyEmail On|Off

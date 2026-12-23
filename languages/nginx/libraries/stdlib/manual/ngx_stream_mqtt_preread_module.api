@@ -1,0 +1,9 @@
+--- Enables extracting information from the MQTT CONNECT message at the preread phase.
+--- Valid contexts: `stream, server`.
+---@directive mqtt_preread
+---@syntax mqtt_preread on | off;
+
+--- Enables extracting information from the MQTT CONNECT message at the preread phase.
+--- Valid contexts: `stream, server`.
+---@directive ngx_stream_mqtt_preread_module
+---@syntax mqtt_preread on | off;

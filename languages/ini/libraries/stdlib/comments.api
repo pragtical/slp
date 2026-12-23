@@ -1,0 +1,8 @@
+--- Begin a comment on its own line. Inline comment handling depends on the reader.
+---@keyword ;
+
+--- Begin a comment in readers that support hash comments. Some readers only recognize semicolons.
+---@keyword #
+
+--- Alternative key and value delimiter in readers such as ConfigParser. Check the consumer before mixing delimiters.
+---@keyword :

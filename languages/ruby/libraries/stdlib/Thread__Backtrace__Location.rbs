@@ -1,0 +1,18 @@
+# An object representation of a stack frame, initialized by Kernel#caller_locations.
+class Thread::Backtrace::Location
+
+  # Returns the full file path of this frame.
+  def absolute_path: () -> String?
+
+  # Returns the base label of this frame, which is usually equal to the label, without decoration.
+  def base_label: () -> String?
+
+  # Returns the label of this frame.
+  def label: () -> String?
+
+  # Returns the line number of this frame.
+  def lineno: () -> Integer
+
+  # Returns the file name of this frame. This will generally be an absolute path, unless the frame is in the main script, in which case it will be the script location passed on the command line.
+  def path: () -> String?
+end

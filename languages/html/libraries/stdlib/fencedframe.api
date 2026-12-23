@@ -1,0 +1,14 @@
+--- The fencedframe element represents a nested browsing context, embedding another HTML page into the current one.
+---@element fencedframe
+
+--- Specify the permissions policy applied to the embedded content.
+---@attribute allow
+---@scope fencedframe
+
+--- Height of the embedded frame in CSS pixels.
+---@attribute height
+---@scope fencedframe
+
+--- Width of the embedded frame in CSS pixels.
+---@attribute width
+---@scope fencedframe

@@ -1,0 +1,12 @@
+<*
+  Use `import std::core;` for core support. The module provides `AnyRaw` and `SliceRaw`.
+*>
+module std::core;
+  <*
+    Represents any raw in `core`. Refer to the type as `AnyRaw` in declarations that use this module.
+  *>
+  struct AnyRaw;
+  <*
+    Represents slice raw in `core`. Refer to the type as `SliceRaw` in declarations that use this module.
+  *>
+  struct SliceRaw;

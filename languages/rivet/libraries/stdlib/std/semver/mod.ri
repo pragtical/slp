@@ -1,0 +1,98 @@
+import std/semver;
+
+/// Represents the different types of version increments.
+pub enum Increment {
+
+  /// Use `Increment.Major` to select this variant.
+  Major,
+
+  /// Use `Increment.Minor` to select this variant.
+  Minor,
+
+}
+
+/// Use `EmptyInputError` from `std/semver`.
+pub struct EmptyInputError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `InvalidVersionFormatError` from `std/semver`.
+pub struct InvalidVersionFormatError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `InvalidVersionError` from `std/semver`.
+pub struct InvalidVersionError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Represents a semantic version in semver format.
+pub struct Version {
+
+  /// Access `Version.major` from `std/semver`.
+  pub major: uint;
+
+  /// Access `Version.minor` from `std/semver`.
+  pub minor: uint;
+
+  /// Access `Version.patch` from `std/semver`.
+  pub patch: uint;
+
+  /// Access `Version.prerelease` from `std/semver`.
+  pub prerelease: string;
+
+  /// Access `Version.metadata` from `std/semver`.
+  pub metadata: string;
+
+  /// Returns a `Version` structure parsed from `input` `string`.
+  pub func from_string(input: string) -> !Self;
+
+  /// Returns a `Version` structure with given `major`, `minor` and `patch` versions.
+  pub func build(major: uint, minor: uint, patch: uint) -> Self;
+
+  /// Returns a `Version` structure with incremented values.
+  pub func increment(self, typ: Increment) -> Self;
+
+  /// Satisfies returns `true` if the `input` expression can be validated to `true`
+  /// when run against this `Version`.
+  pub func satisfies(self, input: string) -> bool;
+
+  /// Use `Version.==(self, v2: Self)`. Returns `bool`.
+  pub func ==(self, v2: Self) -> bool;
+
+  /// Use `Version.!=(self, v2: Self)`. Returns `bool`.
+  pub func !=(self, v2: Self) -> bool;
+
+  /// Use `Version.>(self, v2: Self)`. Returns `bool`.
+  pub func >(self, v2: Self) -> bool;
+
+  /// Use `Version.<(self, v2: Self)`. Returns `bool`.
+  pub func <(self, v2: Self) -> bool;
+
+  /// Use `Version.>=(self, v2: Self)`. Returns `bool`.
+  pub func >=(self, v2: Self) -> bool;
+
+  /// Use `Version.<=(self, v2: Self)`. Returns `bool`.
+  pub func <=(self, v2: Self) -> bool;
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Converts the `input` version to a `Version` struct.
+/// coerce will strip any contents *after* the parsed version string.
+pub func coerce(input: string) -> !Version;
+
+/// Returns `true` if the `input` `string` can be converted to a semantic `Version`
+/// struct.
+pub func is_valid(input: string) -> bool;

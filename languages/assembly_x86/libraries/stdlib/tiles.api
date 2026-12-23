@@ -1,0 +1,287 @@
+--- Load the tile configuration from a 64-byte memory region before using tile registers.
+---@instruction ldtilecfg
+---@syntax ldtilecfg m512
+---@provider NASM · AMXTILE + LONG + X86_64
+---@example ldtilecfg zword [rax]
+
+--- STore TILE ConFiGuration.
+---@instruction sttilecfg
+---@syntax sttilecfg m512
+---@provider NASM · AMXTILE + LONG + X86_64
+---@example sttilecfg zword [rax]
+
+--- Load tile rows with word interleaving, selecting part 0.
+---@instruction t2rpntlvwz0
+---@syntax t2rpntlvwz0 tmm, m
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example t2rpntlvwz0 tmm0, [rax]
+
+--- Load tile rows with word interleaving, selecting part 0.
+---@instruction t2rpntlvwz0rs
+---@syntax t2rpntlvwz0rs tmm, m
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example t2rpntlvwz0rs tmm0, [rax]
+
+--- Load tile rows with word interleaving, selecting part 0.
+---@instruction t2rpntlvwz0rst1
+---@syntax t2rpntlvwz0rst1 tmm, m
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example t2rpntlvwz0rst1 tmm0, [rax]
+
+--- Load tile rows with word interleaving, selecting part 0.
+---@instruction t2rpntlvwz0t1
+---@syntax t2rpntlvwz0t1 tmm, m
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example t2rpntlvwz0t1 tmm0, [rax]
+
+--- Load tile rows with word interleaving, selecting part 1.
+---@instruction t2rpntlvwz1
+---@syntax t2rpntlvwz1 tmm, m
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example t2rpntlvwz1 tmm0, [rax]
+
+--- Load tile rows with word interleaving, selecting part 1.
+---@instruction t2rpntlvwz1rs
+---@syntax t2rpntlvwz1rs tmm, m
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example t2rpntlvwz1rs tmm0, [rax]
+
+--- Load tile rows with word interleaving, selecting part 1.
+---@instruction t2rpntlvwz1rst1
+---@syntax t2rpntlvwz1rst1 tmm, m
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example t2rpntlvwz1rst1 tmm0, [rax]
+
+--- Load tile rows with word interleaving, selecting part 1.
+---@instruction t2rpntlvwz1t1
+---@syntax t2rpntlvwz1t1 tmm, m
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example t2rpntlvwz1t1 tmm0, [rax]
+
+--- Tile Complex Matrix Multiply IMaginary part of FP16 tiles with Packed Single-precision accumulation.
+---@instruction tcmmimfp16ps
+---@syntax tcmmimfp16ps tmm, tmm, tmm
+---@provider NASM · AMXCOMPLEX + LONG + X86_64
+---@example tcmmimfp16ps tmm0, tmm1, tmm2
+
+--- Tile Complex Matrix Multiply ReaL part of FP16 tiles with Packed Single-precision accumulation.
+---@instruction tcmmrlfp16ps
+---@syntax tcmmrlfp16ps tmm, tmm, tmm
+---@provider NASM · AMXCOMPLEX + LONG + X86_64
+---@example tcmmrlfp16ps tmm0, tmm1, tmm2
+
+--- Accumulate imaginary products using a conjugated, transposed complex tile.
+---@instruction tconjtcmmimfp16ps
+---@syntax tconjtcmmimfp16ps tmm, tmm, tmm
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example tconjtcmmimfp16ps tmm0, tmm1, tmm2
+
+--- Conjugate and transpose half-precision complex tile elements.
+---@instruction tconjtfp16
+---@syntax tconjtfp16 tmm, tmm
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example tconjtfp16 tmm0, tmm1
+
+--- Convert a row of signed 32-bit tile elements to a packed single-precision vector.
+---
+--- Other operand forms
+---
+--- - `zmm, tmm, imm8 · AMXAVX512`
+---@instruction tcvtrowd2ps
+---@syntax tcvtrowd2ps zmm, tmm, r32
+---@provider NASM · AMXAVX512
+---@example tcvtrowd2ps zmm0, tmm1, edx
+
+--- Convert a tile row to bfloat16 and place results in the upper halves.
+---
+--- Other operand forms
+---
+--- - `zmm, tmm, imm8 · AMXAVX512`
+---@instruction tcvtrowps2bf16h
+---@syntax tcvtrowps2bf16h zmm, tmm, r32
+---@provider NASM · AMXAVX512
+---@example tcvtrowps2bf16h zmm0, tmm1, edx
+
+--- Convert a tile row to bfloat16 and place results in the lower halves.
+---
+--- Other operand forms
+---
+--- - `zmm, tmm, imm8 · AMXAVX512`
+---@instruction tcvtrowps2bf16l
+---@syntax tcvtrowps2bf16l zmm, tmm, r32
+---@provider NASM · AMXAVX512
+---@example tcvtrowps2bf16l zmm0, tmm1, edx
+
+--- Convert a tile row to half precision and place results in the upper halves.
+---
+--- Other operand forms
+---
+--- - `zmm, tmm, imm8 · AMXAVX512`
+---@instruction tcvtrowps2phh
+---@syntax tcvtrowps2phh zmm, tmm, r32
+---@provider NASM · AMXAVX512
+---@example tcvtrowps2phh zmm0, tmm1, edx
+
+--- Convert a tile row to half precision and place results in the lower halves.
+---
+--- Other operand forms
+---
+--- - `zmm, tmm, imm8 · AMXAVX512`
+---@instruction tcvtrowps2phl
+---@syntax tcvtrowps2phl zmm, tmm, r32
+---@provider NASM · AMXAVX512
+---@example tcvtrowps2phl zmm0, tmm1, edx
+
+--- Tile Dot Product of BF16 tiles with Packed Single-precision accumulation.
+---@instruction tdpbf16ps
+---@syntax tdpbf16ps tmm, tmm, tmm
+---@provider NASM · AMXBF16 + LONG + X86_64
+---@example tdpbf16ps tmm0, tmm1, tmm2
+
+--- Accumulate BF8 tile dot products in single precision.
+---@instruction tdpbf8ps
+---@syntax tdpbf8ps tmm, tmm, tmm
+---@provider NASM · AMXFP8
+---@example tdpbf8ps tmm0, tmm1, tmm2
+
+--- Accumulate mixed BF8 and HF8 tile dot products in single precision.
+---@instruction tdpbhf8ps
+---@syntax tdpbhf8ps tmm, tmm, tmm
+---@provider NASM · AMXFP8
+---@example tdpbhf8ps tmm0, tmm1, tmm2
+
+--- Tile Dot Product of Signed bytes by Signed bytes with Doubleword accumulation.
+---@instruction tdpbssd
+---@syntax tdpbssd tmm, tmm, tmm
+---@provider NASM · AMXINT8 + LONG + X86_64
+---@example tdpbssd tmm0, tmm1, tmm2
+
+--- Tile Dot Product of Signed bytes by Unsigned bytes with Doubleword accumulation.
+---@instruction tdpbsud
+---@syntax tdpbsud tmm, tmm, tmm
+---@provider NASM · AMXINT8 + LONG + X86_64
+---@example tdpbsud tmm0, tmm1, tmm2
+
+--- Tile Dot Product of Unsigned bytes by Signed bytes with Doubleword accumulation.
+---@instruction tdpbusd
+---@syntax tdpbusd tmm, tmm, tmm
+---@provider NASM · AMXINT8 + LONG + X86_64
+---@example tdpbusd tmm0, tmm1, tmm2
+
+--- Tile Dot Product of Unsigned bytes by Unsigned bytes with Doubleword accumulation.
+---@instruction tdpbuud
+---@syntax tdpbuud tmm, tmm, tmm
+---@provider NASM · AMXINT8 + LONG + X86_64
+---@example tdpbuud tmm0, tmm1, tmm2
+
+--- Tile Dot Product of FP16 tiles with Packed Single-precision accumulation.
+---@instruction tdpfp16ps
+---@syntax tdpfp16ps tmm, tmm, tmm
+---@provider NASM · AMXFP16 + LONG + X86_64
+---@example tdpfp16ps tmm0, tmm1, tmm2
+
+--- Accumulate mixed HF8 and BF8 tile dot products in single precision.
+---@instruction tdphbf8ps
+---@syntax tdphbf8ps tmm, tmm, tmm
+---@provider NASM · AMXFP8
+---@example tdphbf8ps tmm0, tmm1, tmm2
+
+--- Accumulate HF8 tile dot products in single precision.
+---@instruction tdphf8ps
+---@syntax tdphf8ps tmm, tmm, tmm
+---@provider NASM · AMXFP8
+---@example tdphf8ps tmm0, tmm1, tmm2
+
+--- Load a tile from memory using a base address and a row stride.
+---@instruction tileloadd
+---@syntax tileloadd tmm, m
+---@provider NASM · AMXTILE + APX + LONG + X86_64
+---@example tileloadd tmm0, [rax]
+
+--- Load a tile with a read-shared hint.
+---@instruction tileloaddrs
+---@syntax tileloaddrs tmm, m
+---@provider NASM · AMXMOVRS + AMXTILE + APX + LONG + X86_64
+---@example tileloaddrs tmm0, [rax]
+
+--- Load a tile with read-shared and T1 caching hints.
+---@instruction tileloaddrst1
+---@syntax tileloaddrst1 tmm, m
+---@provider NASM · AMXMOVRS + AMXTILE + APX + LONG + X86_64
+---@example tileloaddrst1 tmm0, [rax]
+
+--- TILE LOAD Data with T1 caching hint.
+---@instruction tileloaddt1
+---@syntax tileloaddt1 tmm, m
+---@provider NASM · AMXTILE + APX + LONG + X86_64
+---@example tileloaddt1 tmm0, [rax]
+
+--- Copy a tile row to a vector register.
+---
+--- Other operand forms
+---
+--- - `zmm, tmm, imm8 · AMXAVX512`
+---@instruction tilemovrow
+---@syntax tilemovrow zmm, tmm, r32
+---@provider NASM · AMXAVX512
+---@example tilemovrow zmm0, tmm1, edx
+
+--- TILE RELEASE register state.
+---@instruction tilerelease
+---@syntax tilerelease
+---@provider NASM · AMXTILE + LONG + X86_64
+---@example tilerelease
+
+--- Write a tile to memory using a base address and a row stride.
+---@instruction tilestored
+---@syntax tilestored m, tmm
+---@provider NASM · AMXTILE + APX + LONG + X86_64
+---@example tilestored [rax], tmm1
+
+--- Clear every element of a configured tile.
+---@instruction tilezero
+---@syntax tilezero tmm
+---@provider NASM · AMXTILE + LONG + X86_64
+---@example tilezero tmm0
+
+--- Multiply tiles using TF32 inputs and single-precision accumulation.
+---@instruction tmmultf32ps
+---@syntax tmmultf32ps tmm, tmm, tmm
+---@provider NASM · AMXTF32 + OBSOLETE
+---@example tmmultf32ps tmm0, tmm1, tmm2
+
+--- Accumulate the imaginary component of transposed half-precision complex tile products.
+---@instruction ttcmmimfp16ps
+---@syntax ttcmmimfp16ps tmm, tmm, tmm
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example ttcmmimfp16ps tmm0, tmm1, tmm2
+
+--- Accumulate the real component of transposed half-precision complex tile products.
+---@instruction ttcmmrlfp16ps
+---@syntax ttcmmrlfp16ps tmm, tmm, tmm
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example ttcmmrlfp16ps tmm0, tmm1, tmm2
+
+--- Accumulate bfloat16 tile dot products with a transposed source.
+---@instruction ttdpbf16ps
+---@syntax ttdpbf16ps tmm, tmm, tmm
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example ttdpbf16ps tmm0, tmm1, tmm2
+
+--- Accumulate half-precision tile dot products with a transposed source.
+---@instruction ttdpfp16ps
+---@syntax ttdpfp16ps tmm, tmm, tmm
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example ttdpfp16ps tmm0, tmm1, tmm2
+
+--- Multiply TF32 tiles with a transposed source and accumulate in single precision.
+---@instruction ttmmultf32ps
+---@syntax ttmmultf32ps tmm, tmm, tmm
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example ttmmultf32ps tmm0, tmm1, tmm2
+
+--- Transpose a tile of doubleword elements.
+---@instruction ttransposed
+---@syntax ttransposed tmm, tmm
+---@provider NASM · AMXTRANSPOSE + OBSOLETE
+---@example ttransposed tmm0, tmm1

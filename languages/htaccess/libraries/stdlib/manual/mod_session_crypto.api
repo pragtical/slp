@@ -1,0 +1,9 @@
+--- The crypto cipher to be used to encrypt the session
+--- Module `mod_session_crypto`.
+---@directive SessionCryptoCipher
+---@syntax SessionCryptoCipher name
+
+--- The key used to encrypt the session
+--- Module `mod_session_crypto`.
+---@directive SessionCryptoPassphrase
+---@syntax SessionCryptoPassphrase secret [ secret ... ]

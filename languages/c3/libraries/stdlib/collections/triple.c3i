@@ -1,0 +1,26 @@
+<*
+  Use `import std::collections::triple;` for triple support. The module provides `Triple`.
+*>
+module std::collections::triple;
+  <*
+    Compare the operands for equality. For sequences the length and order of the elements matter.
+  *>
+  fn bool Triple.equal(self, Triple other);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? Triple.to_format(&self, Formatter* f);
+
+  <*
+    @param [&out] a
+    @param [&out] b
+    @param [&out] c
+    @require $defined(*a = self.first) : "You cannot assign the first value to a"
+    @require $defined(*b = self.second) : "You cannot assign the second value to b"
+    @require $defined(*c = self.third) : "You cannot assign the third value to c"
+  *>
+  macro void Triple.unpack(&self, a, b, c);
+  <*
+    Represents triple in `collections/triple`. Available operations include `equal`, `to_format` and `unpack`.
+  *>
+  struct Triple;

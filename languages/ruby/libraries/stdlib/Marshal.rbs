@@ -1,0 +1,27 @@
+# The marshaling library converts collections of Ruby objects into a byte stream, allowing them to be stored outside the currently active script. This data may subsequently be read and the original objects reconstituted.
+class Marshal
+
+  # Serializes obj and all descendant objects. If anIO is specified, the serialized data will be written to it, otherwise the data will be returned as a String. If limit is specified, the traversal of subobjects will be limited to that depth. If limit is negative, no checking of depth will be performed.
+  def dump: (untyped obj, W port, ?int? limit) -> W
+
+  # Serializes obj and all descendant objects. If anIO is specified, the serialized data will be written to it, otherwise the data will be returned as a String. If limit is specified, the traversal of subobjects will be limited to that depth. If limit is negative, no checking of depth will be performed.
+  def self.dump: (untyped obj, W port, ?int? limit) -> W
+
+  # Serializes obj and all descendant objects. If anIO is specified, the serialized data will be written to it, otherwise the data will be returned as a String. If limit is specified, the traversal of subobjects will be limited to that depth. If limit is negative, no checking of depth will be performed.
+  def dump: (untyped obj, ?Integer limit) -> String
+
+  # Serializes obj and all descendant objects. If anIO is specified, the serialized data will be written to it, otherwise the data will be returned as a String. If limit is specified, the traversal of subobjects will be limited to that depth. If limit is negative, no checking of depth will be performed.
+  def self.dump: (untyped obj, ?Integer limit) -> String
+
+  # Returns the result of converting the serialized data in source into a Ruby object (possibly with associated subordinate objects). source may be either an instance of IO or an object that responds to to_str. If proc is specified, each object will be passed to the proc, as the object is being deserialized.
+  def self.load: (string | _Source source, ?freeze: boolish) -> untyped
+
+  # Returns the result of converting the serialized data in source into a Ruby object (possibly with associated subordinate objects). source may be either an instance of IO or an object that responds to to_str. If proc is specified, each object will be passed to the proc, as the object is being deserialized.
+  def self.load: (string | _Source source, _Proc[A] proc, ?freeze: boolish) -> A
+
+  # Alias for `load`. Returns the result of converting the serialized data in source into a Ruby object (possibly with associated subordinate objects). source may be either an instance of IO or an object that responds to to_str. If proc is specified, each object will be passed to the proc, as the object is being deserialized.
+  def self.restore: (::string | ::Marshal::_Source source, ?freeze: ::boolish) -> untyped
+
+  # Alias for `load`. Returns the result of converting the serialized data in source into a Ruby object (possibly with associated subordinate objects). source may be either an instance of IO or an object that responds to to_str. If proc is specified, each object will be passed to the proc, as the object is being deserialized.
+  def self.restore: (::string | ::Marshal::_Source source, ::Marshal::_Proc[A] proc, ?freeze: ::boolish) -> A
+end

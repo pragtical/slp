@@ -1,0 +1,28 @@
+--- Count down from a loaded preset. Call the instance every scan to detect edges.
+---@class CTD
+---@container CTD
+
+--- Decrement on a rising edge.
+---@property CD
+---@scope CTD
+---@type BOOL
+
+--- Load the preset value into the current count.
+---@property LD
+---@scope CTD
+---@type BOOL
+
+--- Starting count copied when LD is true.
+---@property PV
+---@scope CTD
+---@type INT
+
+--- Current count after this call.
+---@property CV
+---@scope CTD
+---@type INT
+
+--- True when the count is zero or less.
+---@property Q
+---@scope CTD
+---@type BOOL

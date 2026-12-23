@@ -1,0 +1,24 @@
+# Import `strconv` and use `strconv.` to access its exports.
+strconv = import("strconv")
+
+# ParseInt interprets s in the given base (2 to 36) and returns its value, or
+# an error if s is not a whole number in that base.
+ParseInt = fn(s, base) {}
+
+# Atoi is ParseInt in base 10.
+Atoi = fn(s) {}
+
+# ParseFloat returns the value of s as a float, or an error if s is not a
+# number. It accepts the forms 12, 12.5, .5 and -12.5.
+ParseFloat = fn(s) {}
+
+# FormatFloat returns f written with prec digits after the point. A negative
+# prec gives the shortest representation that reads back as the same value,
+# which is what string(f) does.
+FormatFloat = fn(f, prec) {}
+
+# Itoa returns the decimal representation of the integer i.
+Itoa = fn(i) {}
+
+# FormatInt returns the representation of i in the given base (2 to 36).
+FormatInt = fn(i, base) {}

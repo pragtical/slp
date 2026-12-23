@@ -1,0 +1,15 @@
+--- Write the supplied values followed by a line break.
+---@function println(values...)
+---@return null
+
+--- Write the supplied values without appending a newline. Use `println` to finish a line.
+---@function print(values...)
+---@return null
+
+--- Construct an empty object for storing named values.
+---@function new()
+---@return object
+
+--- Return a collection's size. Check the result before reading the first element.
+---@function len(value)
+---@return int

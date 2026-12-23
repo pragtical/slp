@@ -1,0 +1,79 @@
+/// Use `StringBuilder` from `core`.
+pub struct StringBuilder {
+
+  /// Returns a string builder with capacity `cap`.
+  pub func new(cap: uint := 0) -> Self;
+
+  /// Use `StringBuilder.from_string(s: string)`. Returns `Self`.
+  pub func from_string(s: string) -> Self;
+
+  /// Use `StringBuilder.write_byte(mut self, val: uint8)`.
+  pub func write_byte(mut self, val: uint8);
+
+  /// Use `StringBuilder.write_raw(mut self, s: [&]uint8)`.
+  pub func write_raw(mut self, s: [&]uint8);
+
+  /// Use `StringBuilder.write_raw_with_len(mut self, s: [&]uint8, len: uint)`.
+  pub func write_raw_with_len(mut self, s: [&]uint8, len: uint);
+
+  /// Use `StringBuilder.write(mut self, s: string)`.
+  pub func write(mut self, s: string);
+
+  /// Use `StringBuilder.writeln(mut self, s: string := "")`.
+  pub func writeln(mut self, s: string := "");
+
+  /// Use `StringBuilder.write_join(mut self, ss: [:]string, sep: string := "")`.
+  pub func write_join(mut self, ss: [:]string, sep: string := "");
+
+  /// Use `StringBuilder.write_fmt(mut self, s: string, args: ...Stringable)`.
+  pub func write_fmt(mut self, s: string, args: ...Stringable);
+
+  /// Use `StringBuilder.writeln_fmt(mut self, s: string, args: ...Stringable)`.
+  pub func writeln_fmt(mut self, s: string, args: ...Stringable);
+
+  /// Use `StringBuilder.last_n(self, n: uint)`. Returns `string`.
+  pub func last_n(self, n: uint) -> string;
+
+  /// Use `StringBuilder.after(self, n: uint)`. Returns `string`.
+  pub func after(self, n: uint) -> string;
+
+  /// Use `StringBuilder.go_back(mut self, n: uint)`.
+  pub func go_back(mut self, n: uint);
+
+  /// Use `StringBuilder.cut_last(mut self, n: uint)`. Returns `string`.
+  pub func cut_last(mut self, n: uint) -> string;
+
+  /// Use `StringBuilder.cut_to(mut self, pos: uint)`. Returns `string`.
+  pub func cut_to(mut self, pos: uint) -> string;
+
+  /// Use `StringBuilder.go_back_to(mut self, pos: uint)`.
+  pub func go_back_to(mut self, pos: uint);
+
+  /// Use `StringBuilder.byte_at(self, idx: uint)`. Returns `uint8`.
+  pub func byte_at(self, idx: uint) -> uint8;
+
+  /// Use `StringBuilder.first_byte(self)`. Returns `uint8`.
+  pub func first_byte(self) -> uint8;
+
+  /// Use `StringBuilder.last_byte(self)`. Returns `uint8`.
+  pub func last_byte(self) -> uint8;
+
+  /// Use `StringBuilder.clear(mut self)`.
+  pub func clear(mut self);
+
+  /// Returns the number of runes contained in `self`.
+  pub func runes_count(self) -> uint;
+
+  /// Use `StringBuilder.len(self)`. Returns `uint`.
+  pub func len(self) -> uint;
+
+  /// Use `StringBuilder.cap(self)`. Returns `uint`.
+  pub func cap(self) -> uint;
+
+  /// Use `StringBuilder.is_empty(self)`. Returns `bool`.
+  pub func is_empty(self) -> bool;
+
+  /// Convert the value to `string`.
+  pub func to_string(mut self) -> string;
+
+}

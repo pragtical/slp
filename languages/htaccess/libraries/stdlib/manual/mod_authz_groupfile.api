@@ -1,0 +1,4 @@
+--- Sets the name of a text file containing the list of user groups for authorization
+--- Module `mod_authz_groupfile`. Requires `AllowOverride AuthConfig`.
+---@directive AuthGroupFile
+---@syntax AuthGroupFile file-path

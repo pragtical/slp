@@ -1,0 +1,223 @@
+--- Push the next byte onto the return stack.
+--- Opcode `c0`.
+---@instruction LITr
+---@syntax LITr
+---@provider Uxn
+---@example LITr 2a
+
+--- Increment the top value, wrapping at the selected width. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `c1`.
+---@instruction INCkr
+---@syntax INCkr
+---@provider Uxn
+---@example LITr 03 INCkr
+
+--- Remove the top value. In keep mode the stack is unchanged. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `c2`.
+---@instruction POPkr
+---@syntax POPkr
+---@provider Uxn
+---@example LITr 03 POPkr
+
+--- Drop the second value, leaving the top value. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `c3`.
+---@instruction NIPkr
+---@syntax NIPkr
+---@provider Uxn
+---@example LITr 03 LITr 02 NIPkr
+
+--- Exchange the two top values. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `c4`.
+---@instruction SWPkr
+---@syntax SWPkr
+---@provider Uxn
+---@example LITr 03 LITr 02 SWPkr
+
+--- Rotate the three top values from `a b c` to `b c a`. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `c5`.
+---@instruction ROTkr
+---@syntax ROTkr
+---@provider Uxn
+---@example LITr 03 LITr 02 LITr 01 ROTkr
+
+--- Duplicate the top value. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `c6`.
+---@instruction DUPkr
+---@syntax DUPkr
+---@provider Uxn
+---@example LITr 03 DUPkr
+
+--- Copy the second value to the top. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `c7`.
+---@instruction OVRkr
+---@syntax OVRkr
+---@provider Uxn
+---@example LITr 03 LITr 02 OVRkr
+
+--- Push a byte equal to one when both values are equal, otherwise zero. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `c8`.
+---@instruction EQUkr
+---@syntax EQUkr
+---@provider Uxn
+---@example LITr 03 LITr 02 EQUkr
+
+--- Push a byte equal to one when the values differ, otherwise zero. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `c9`.
+---@instruction NEQkr
+---@syntax NEQkr
+---@provider Uxn
+---@example LITr 03 LITr 02 NEQkr
+
+--- Compare unsigned values, testing whether the lower item is greater than the top item. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `ca`.
+---@instruction GTHkr
+---@syntax GTHkr
+---@provider Uxn
+---@example LITr 03 LITr 02 GTHkr
+
+--- Compare unsigned values, testing whether the lower item is less than the top item. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `cb`.
+---@instruction LTHkr
+---@syntax LTHkr
+---@provider Uxn
+---@example LITr 03 LITr 02 LTHkr
+
+--- Transfer control to the supplied target. Use a signed byte displacement. Use the return stack. Preserve the input operands.
+--- Opcode `cc`.
+---@instruction JMPkr
+---@syntax JMPkr
+---@provider Uxn
+---@example LITr 00 JMPkr
+
+--- Jump if the condition byte below the target is nonzero. Use a signed byte displacement. Use the return stack. Preserve the input operands.
+--- Opcode `cd`.
+---@instruction JCNkr
+---@syntax JCNkr
+---@provider Uxn
+---@example LITr 03 LITr 00 JCNkr
+
+--- Save the next address on the opposite stack and jump to a subroutine. Use a signed byte displacement. Use the return stack. Preserve the input operands.
+--- Opcode `ce`.
+---@instruction JSRkr
+---@syntax JSRkr
+---@provider Uxn
+---@example LITr 00 JSRkr
+
+--- Transfer the top value to the other stack. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `cf`.
+---@instruction STHkr
+---@syntax STHkr
+---@provider Uxn
+---@example LITr 03 STHkr
+
+--- Read a value from zero page using a one-byte address. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `d0`.
+---@instruction LDZkr
+---@syntax LDZkr
+---@provider Uxn
+---@example LITr 03 LDZkr
+
+--- Store a value in zero page at the one-byte address on top. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `d1`.
+---@instruction STZkr
+---@syntax STZkr
+---@provider Uxn
+---@example LITr 03 LITr 02 STZkr
+
+--- Read relative to the next instruction using a signed byte displacement. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `d2`.
+---@instruction LDRkr
+---@syntax LDRkr
+---@provider Uxn
+---@example LITr 03 LDRkr
+
+--- Store relative to the next instruction using a signed byte displacement. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `d3`.
+---@instruction STRkr
+---@syntax STRkr
+---@provider Uxn
+---@example LITr 03 LITr 02 STRkr
+
+--- Read memory at a 16-bit absolute address. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `d4`.
+---@instruction LDAkr
+---@syntax LDAkr
+---@provider Uxn
+---@example LIT2r 0200 LDAkr
+
+--- Store the value below the 16-bit absolute address to memory. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `d5`.
+---@instruction STAkr
+---@syntax STAkr
+---@provider Uxn
+---@example LITr 03 LIT2r 0200 STAkr
+
+--- Read a device port. The port address always occupies one byte. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `d6`.
+---@instruction DEIkr
+---@syntax DEIkr
+---@provider Uxn
+---@example LITr 03 DEIkr
+
+--- Write the value below the port address to the device. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `d7`.
+---@instruction DEOkr
+---@syntax DEOkr
+---@provider Uxn
+---@example LITr 03 LITr 02 DEOkr
+
+--- Add two values and keep the low bits of the sum. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `d8`.
+---@instruction ADDkr
+---@syntax ADDkr
+---@provider Uxn
+---@example LITr 03 LITr 02 ADDkr
+
+--- Subtract the top value from the preceding one. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `d9`.
+---@instruction SUBkr
+---@syntax SUBkr
+---@provider Uxn
+---@example LITr 03 LITr 02 SUBkr
+
+--- Multiply two values and keep the low bits of the product. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `da`.
+---@instruction MULkr
+---@syntax MULkr
+---@provider Uxn
+---@example LITr 03 LITr 02 MULkr
+
+--- Divide the lower unsigned value by the upper value. Use a nonzero divisor. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `db`.
+---@instruction DIVkr
+---@syntax DIVkr
+---@provider Uxn
+---@example LITr 03 LITr 02 DIVkr
+
+--- Keep bits set in both operands. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `dc`.
+---@instruction ANDkr
+---@syntax ANDkr
+---@provider Uxn
+---@example LITr 03 LITr 02 ANDkr
+
+--- Keep bits set in either operand. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `dd`.
+---@instruction ORAkr
+---@syntax ORAkr
+---@provider Uxn
+---@example LITr 03 LITr 02 ORAkr
+
+--- Keep bits set in exactly one operand. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `de`.
+---@instruction EORkr
+---@syntax EORkr
+---@provider Uxn
+---@example LITr 03 LITr 02 EORkr
+
+--- Shift right by the low nibble of the control byte, then left by its high nibble. Operate on a byte. Use the return stack. Preserve the input operands.
+--- Opcode `df`.
+---@instruction SFTkr
+---@syntax SFTkr
+---@provider Uxn
+---@example LITr 03 LITr 02 SFTkr

@@ -1,0 +1,16 @@
+--- Insert `IN2` after the first `P` characters of `IN1`. Set `P` to zero to prepend.
+---@function INSERT(IN1: STRING, IN2: STRING, P: INT)
+---@return STRING
+
+--- Delete `L` characters starting at position `P`. The first character has position one.
+---@function DELETE(IN: STRING, L: INT, P: INT)
+---@return STRING
+
+--- Replace `L` characters of `IN1` starting at the one-based position `P` with `IN2`.
+---@function REPLACE(IN1: STRING, IN2: STRING, L: INT, P: INT)
+---@return STRING
+
+--- Find the first occurrence of `IN2` in `IN1`. The result is one-based or zero if there is no match.
+---@function FIND(IN1: STRING, IN2: STRING)
+---@return INT
+---@example pos := FIND('motor', 'tor');

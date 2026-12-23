@@ -1,0 +1,17 @@
+--- Boolean true in KDL 2.
+---@literal #true
+
+--- Boolean false in KDL 2.
+---@literal #false
+
+--- Null value in KDL 2.
+---@literal #null
+
+--- Positive infinity.
+---@literal #inf
+
+--- Negative infinity.
+---@literal #-inf
+
+--- Not a number.
+---@literal #nan

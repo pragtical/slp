@@ -1,0 +1,187 @@
+--- The `meson` object allows you to introspect various properties of the system. This object is always mapped in the `meson` variable.
+---@object meson
+---@container meson
+
+--- add an `@env` object (returned by `environment`) to the list of environments that will be applied when using `meson devenv` command line.
+---@method add_devenv
+---@scope meson
+---@param env: env|str|array[str]|dict[str]|dict[array[str]] = ...
+---@kwarg method: str = ...
+---@kwarg separator: str = ...
+---@return void
+
+--- Causes the script given as argument to run during `dist` operation after the distribution source has been generated but before it is archived. Note that this runs the script file that is in the _staging_ directory, not the one in the source directory. If the script file cannot be found in the staging directory, it is a hard error. The `MESON_DIST_ROOT` environment variables is set when dist scripts is run.
+---@method add_dist_script
+---@scope meson
+---@param script_name: str|file|program = ...
+---@param ...arg: str|file|program
+---@return void
+
+--- Causes the script given as an argument to be run during the install step, this script will have the environment variables `MESON_SOURCE_ROOT`, `MESON_BUILD_ROOT`, `MESON_INSTALL_PREFIX`, `MESON_INSTALL_DESTDIR_PREFIX`, and `MESONINTROSPECT` set. All positional arguments are passed as parameters.
+---@method add_install_script
+---@scope meson
+---@param script_name: str|file|program|exe|custom_tgt|custom_idx = ...
+---@param ...arg: str|file|program|exe|custom_tgt|custom_idx
+---@kwarg dry_run: bool = false
+---@kwarg install_tag: str = ...
+---@kwarg skip_if_destdir: bool = false
+---@return void
+
+--- Runs the given command after all project files have been generated. This script will have the environment variables `MESON_SOURCE_ROOT` and `MESON_BUILD_ROOT` set.
+---@method add_postconf_script
+---@scope meson
+---@param script_name: str|file|program = ...
+---@param ...arg: str|file|program
+---@return void
+
+--- Returns a string representing the current backend:
+---@method backend()
+---@scope meson
+---@return str
+
+--- Returns a string with the configuration line used to set the current project up.
+---@method build_options()
+---@scope meson
+---@return str
+
+--- Returns a string with the absolute path to the build root directory. This function will return the build root of the parent project if called from a subproject, which is usually not what you want. Try using `meson.current_build_dir` or `meson.project_build_root`. In the rare cases where the root of the main project is needed, use `meson.global_build_root` that has the same behaviour but with a more explicit name.
+---@method build_root()
+---@scope meson
+---@return str
+
+--- Returns true if the build machine can run binaries compiled for the host. This returns `true` unless you are cross compiling, need a helper to run host binaries, and don't have one. For example when cross compiling from Linux to Windows, one can use `wine` as the helper.
+---@method can_run_host_binaries()
+---@scope meson
+---@return bool
+
+--- Returns a string with the absolute path to the current build directory.
+---@method current_build_dir()
+---@scope meson
+---@return str
+
+--- Returns a string to the current source directory.
+---@method current_source_dir()
+---@scope meson
+---@return str
+
+--- Select a project compiler for feature checks. Use **native: true** for the build machine.
+---@method get_compiler
+---@scope meson
+---@param language: str = ...
+---@kwarg native: bool = false
+---@return compiler
+
+--- Returns the given property from a cross file, the optional fallback_value is returned if not cross compiling or the given property is not found.
+---@method get_cross_property
+---@scope meson
+---@param propname: str = ...
+---@param fallback_value: any = ...
+---@return any
+
+--- Returns the given property from a native or cross file. The optional fallback_value is returned if the given property is not found.
+---@method get_external_property
+---@scope meson
+---@param propname: str = ...
+---@param fallback_value: any = ...
+---@kwarg native: bool = ...
+---@return any
+
+--- Returns a string with the absolute path to the build root directory. This function will return the build root of the main project if called from a subproject, which is usually not what you want. It is usually preferable to use `meson.current_build_dir` or `meson.project_build_root`.
+---@method global_build_root()
+---@scope meson
+---@return str
+
+--- Returns a string with the absolute path to the source root directory. This function will return the source root of the main project if called from a subproject, which is usually not what you want. It is usually preferable to use `meson.current_source_dir` or `meson.project_source_root`.
+---@method global_source_root()
+---@scope meson
+---@return str
+
+--- Use `meson.can_run_host_binaries` instead.
+---@method has_exe_wrapper()
+---@scope meson
+---@return bool
+
+--- Checks whether the given property exist in a native or cross file.
+---@method has_external_property
+---@scope meson
+---@param propname: str = ...
+---@kwarg native: bool = ...
+---@return bool
+
+--- Installs a manifest file containing a list of all subprojects, their versions and license names to the file name given as the argument.
+---@method install_dependency_manifest
+---@scope meson
+---@param output_name: str = ...
+---@return void
+
+--- Returns `true` if the current build is a cross build and `false` otherwise.
+---@method is_cross_build()
+---@scope meson
+---@return bool
+
+--- Returns `true` if the current project is being built as a subproject of some other project and `false` otherwise.
+---@method is_subproject()
+---@scope meson
+---@return bool
+
+--- Returns `true` when doing a unity build (multiple sources are combined before compilation to reduce build time) and `false` otherwise.
+---@method is_unity()
+---@scope meson
+---@return bool
+
+--- Specifies that whenever `dependency` with `name` is used, Meson should not look it up on the system but instead return `dep_object`, which may either be the result of `dependency` or `declare_dependency`.
+---@method override_dependency
+---@scope meson
+---@param name: str = ...
+---@param dep_object: dep = ...
+---@kwarg native: bool = false
+---@kwarg static: bool = ...
+---@return void
+
+--- specifies that whenever `find_program` is used to find a program named `progname`, Meson should not look it up on the system but instead return `program`, which may either be the result of `find_program`, `configure_file` or `executable`.
+---@method override_find_program
+---@scope meson
+---@param progname: str = ...
+---@param program: exe|file|program = ...
+---@param native: bool = false
+---@return void
+
+--- Returns a string with the absolute path to the build root directory of the current (sub)project.
+---@method project_build_root()
+---@scope meson
+---@return str
+
+--- Returns the array of licenses specified in `project` function call.
+---@method project_license()
+---@scope meson
+---@return array[str]
+
+--- Returns the array of license files specified in the `project` function call.
+---@method project_license_files()
+---@scope meson
+---@return array[file]
+
+--- Returns the project name specified in the `project` function call.
+---@method project_name()
+---@scope meson
+---@return str
+
+--- Returns a string with the absolute path to the source root directory of the current (sub)project.
+---@method project_source_root()
+---@scope meson
+---@return str
+
+--- Returns the version string specified in `project` function call.
+---@method project_version()
+---@scope meson
+---@return str
+
+--- Returns a string with the absolute path to the source root directory.
+---@method source_root()
+---@scope meson
+---@return str
+
+--- Return a string with the version of Meson.
+---@method version()
+---@scope meson
+---@return str

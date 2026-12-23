@@ -1,0 +1,18 @@
+/// A sequence of integers. Use `1...3` for an inclusive range.
+class Range {
+  /// Number of positions in this range.
+  /// @return Int
+  var count;
+
+  /// Starting integer of the range.
+  /// @return Int
+  var from;
+
+  /// End of the range. The range operator determines whether it is included.
+  /// @return Int
+  var to;
+
+  /// Test membership without first materializing a list.
+  /// @return Bool
+  func contains(value) {}
+}

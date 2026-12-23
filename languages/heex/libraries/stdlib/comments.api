@@ -1,0 +1,5 @@
+--- Begin an Elixir template comment. Close it with `--%>`. Its contents are discarded during compilation.
+---@keyword <%!--
+
+--- Close a template comment started with `<%!--`.
+---@keyword --%>

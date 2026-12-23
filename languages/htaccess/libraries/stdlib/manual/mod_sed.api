@@ -1,0 +1,9 @@
+--- Sed command to filter request data (typically POST data)
+--- Module `mod_sed`.
+---@directive InputSed
+---@syntax InputSed sed-command
+
+--- Sed command for filtering response content
+--- Module `mod_sed`.
+---@directive OutputSed
+---@syntax OutputSed sed-command

@@ -1,0 +1,33 @@
+--- Provides information about the build machine -- the machine that is doing the actual compilation. See Cross-compilation.
+---@object build_machine
+---@container build_machine
+
+--- Returns a more specific CPU name, such as `i686`, `armv8l`, etc.
+---@method cpu()
+---@scope build_machine
+---@return str
+
+--- Returns the CPU family name. This table contains all known CPU families. These are guaranteed to continue working.
+---@method cpu_family()
+---@scope build_machine
+---@return str
+
+--- Returns `'big'` on big-endian systems and `'little'` on little-endian systems.
+---@method endian()
+---@scope build_machine
+---@return str
+
+--- Returns the name of the operating system kernel, such as `linux`, `xnu`, and `nt`. See here for a more complete list. These are more specific than `system`. If this cannot be detected (for the build machine), or is not set in the cross file (for the host machine when cross compiling), calling this method is fatal.
+---@method kernel()
+---@scope build_machine
+---@return str
+
+--- Returns the variant of the operating system, such as `ios` and `tvos`. See here for a more complete list. These are more specific than `system`. If this cannot be detected (for the build machine), or is not set in the cross file (for the host machine when cross compiling), calling this method is fatal.
+---@method subsystem()
+---@scope build_machine
+---@return str
+
+--- Returns the operating system name. This table lists all of the currently known operating system names. These are guaranteed to continue working.
+---@method system()
+---@scope build_machine
+---@return str

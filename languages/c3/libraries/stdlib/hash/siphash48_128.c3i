@@ -1,0 +1,14 @@
+<*
+Exact same as siphash48, but for 128-bit outputs. Algorithm internally changes slightly.
+*>
+module std::hash::siphash48_128;
+
+  <*
+    Alias for `SipHash { uint128, 4, 8 }` in `std::hash::siphash48_128`.
+  *>
+  alias SipHash48_128;
+
+  <*
+    Alias for `siphash::hash { uint128, 4, 8 }` in `std::hash::siphash48_128`.
+  *>
+  alias hash;

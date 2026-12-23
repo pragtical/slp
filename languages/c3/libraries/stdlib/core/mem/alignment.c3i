@@ -1,0 +1,20 @@
+<*
+  Use `import std::core::mem::alignment;` for alignment support. The module provides `UnalignedRef`.
+*>
+module std::core::mem::alignment;
+
+  <*
+    @return "The value at this address, loaded assuming ALIGNMENT"
+  *>
+  macro Type UnalignedRef.get(self);
+
+  <*
+    @param val : "The value to store"
+    @return "The value stored, written assuming ALIGNMENT"
+  *>
+  macro Type UnalignedRef.set(self, Type val);
+
+  <*
+    An UnalignedRef offers correctly aligned access to addresses that may be unaligned or overaligned.
+  *>
+  typedef UnalignedRef;

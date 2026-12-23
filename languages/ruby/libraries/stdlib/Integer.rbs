@@ -1,0 +1,528 @@
+# An Integer object represents an integer value.
+class Integer < Numeric
+
+  # Returns the integer square root of the non-negative integer `n`, which is the largest non-negative integer less than or equal to the square root of `numeric`.
+  def self.sqrt: (int n) -> Integer
+
+  # Raises an exception unless `object.to_int` returns an Integer object.
+  def self.try_convert: (int) -> Integer
+
+  # Raises an exception unless `object.to_int` returns an Integer object.
+  def self.try_convert: (untyped) -> Integer?
+
+  # Returns the absolute value of `self`.
+  def abs: () -> Integer
+
+  # Return the squared magnitude. For a real number this is equivalent to multiplying the value by itself.
+  def abs2: () -> Integer
+
+  # Returns `true` if all bits that are set (=1) in `mask` are also set in `self`; returns `false` otherwise.
+  def allbits?: (int mask) -> bool
+
+  # Return the argument in radians. A negative real number has angle π.
+  def angle: () -> (Integer | Float)
+
+  # Returns `true` if any bit that is set (=1) in `mask` is also set in `self`; returns `false` otherwise.
+  def anybits?: (int mask) -> bool
+
+  # Alias for `angle`.
+  def arg: () -> (::Integer | ::Float)
+
+  # Returns the number of bits of the value of `self`, which is the bit position of the highest-order bit that is different from the sign bit (where the least significant bit has bit position 1). If there is no such bit (zero or minus one), returns zero.
+  def bit_length: () -> Integer
+
+  # * When `self` is non-zero and `ndigits` is non-negative, returns `self`: 555.ceil # => 555 555.ceil(50) # => 555
+  def ceil: () -> Integer
+
+  # * When `self` is non-zero and `ndigits` is non-negative, returns `self`: 555.ceil # => 555 555.ceil(50) # => 555
+  def ceil: (int digits) -> (Integer | Float)
+
+  # Returns the result of division `self` by `numeric`. rounded up to the nearest integer.
+  def ceildiv: (Numeric other) -> Integer
+
+  # Returns a 1-character string containing the character represented by the value of `self`, according to the given `encoding`.
+  def chr: (?encoding) -> String
+
+  # Returns an array with both a `numeric` and a `int` represented as Integer objects or Float objects.
+  def coerce: (Numeric) -> [ Numeric, Numeric ]
+
+  # Return the complex conjugate. The imaginary part changes sign and a real number remains unchanged.
+  def conj: () -> Integer
+
+  # Return the complex conjugate. The imaginary part changes sign and a real number remains unchanged.
+  def conjugate: () -> Integer
+
+  # Returns `1`.
+  def denominator: () -> Integer
+
+  # Returns an array of integers representing the `base`-radix digits of `self`; the first element of the array represents the least significant digit:
+  def digits: (?int base) -> ::Array[Integer]
+
+  # Performs integer division; returns the integer result of dividing `self` by `numeric`:
+  def div: (Numeric) -> Integer
+
+  # Returns a 2-element array `[q, r]`, where
+  def divmod: (Integer) -> [ Integer, Integer ]
+
+  # Returns a 2-element array `[q, r]`, where
+  def divmod: (Float) -> [ Integer, Float ]
+
+  # Returns a 2-element array `[q, r]`, where
+  def divmod: (Rational) -> [ Integer, Rational ]
+
+  # Returns a 2-element array `[q, r]`, where
+  def divmod: (Numeric) -> [ Numeric, Numeric ]
+
+  # Calls the given block with each integer value from `self` down to `limit`; returns `self`:
+  def downto: (Numeric limit) { (Integer) -> void } -> Integer
+
+  # Calls the given block with each integer value from `self` down to `limit`; returns `self`:
+  def downto: (Numeric limit) -> ::Enumerator[Integer, self]
+
+  # Return a shallow copy. Immutable numbers can return themselves.
+  def dup: () -> Integer
+
+  # Compare for hash-key equality. Equal numeric values of different classes can be distinct keys.
+  def eql?: (untyped) -> bool
+
+  # Returns `true` if `self` is an even number, `false` otherwise.
+  def even?: () -> bool
+
+  # Returns the Float result of dividing `self` by `numeric`:
+  def fdiv: (Numeric) -> Float
+
+  # Test whether the value is finite. NaN and either infinity fail this test.
+  def finite?: () -> bool
+
+  # * When `self` is non-zero and `ndigits` is non-negative, returns `self`: 555.floor # => 555 555.floor(50) # => 555
+  def floor: (?int digits) -> Integer
+
+  # Returns the greatest common divisor of the two integers. The result is always positive. 0.gcd(x) and x.gcd(0) return x.abs.
+  def gcd: (Integer) -> Integer
+
+  # Returns an array with the greatest common divisor and the least common multiple of the two integers, [gcd, lcm].
+  def gcdlcm: (Integer) -> [ Integer, Integer ]
+
+  # Form a purely imaginary number with this coefficient. For example, `2.i` represents `0+2i`.
+  def i: () -> Complex
+
+  # Return the imaginary component. A real numeric value has an imaginary part of zero.
+  def imag: () -> Integer
+
+  # Return the imaginary component. A real numeric value has an imaginary part of zero.
+  def imaginary: () -> Integer
+
+  # Return the sign of an infinite value, or `nil` for a finite number.
+  def infinite?: () -> Integer?
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: () -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (2) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (3) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (4) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (5) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (6) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (7) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (8) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (9) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (10) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (11) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (12) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (13) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (14) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (15) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (16) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (17) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (18) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (19) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (20) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (21) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (22) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (23) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (24) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (25) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (26) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (27) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (28) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (29) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (30) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (31) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (32) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (33) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (34) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (35) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (36) -> ::String
+
+  # Alias for `to_s`. Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def inspect: (::int base) -> ::String
+
+  # Since `self` is already an Integer, always returns `true`.
+  def integer?: () -> true
+
+  # Returns the least common multiple of the two integers. The result is always positive. 0.lcm(x) and x.lcm(0) return zero.
+  def lcm: (Integer) -> Integer
+
+  # Return the absolute value, which is the distance from zero.
+  def magnitude: () -> Integer
+
+  # Alias for `%`. Returns `self` modulo `other` as a real number.
+  def modulo: (::Float) -> ::Float
+
+  # Alias for `%`. Returns `self` modulo `other` as a real number.
+  def modulo: (::Rational) -> ::Rational
+
+  # Alias for `%`. Returns `self` modulo `other` as a real number.
+  def modulo: (::Integer) -> ::Integer
+
+  # Alias for `%`. Returns `self` modulo `other` as a real number.
+  def modulo: (::Numeric) -> ::Numeric
+
+  # Test whether this number compares less than zero.
+  def negative?: () -> bool
+
+  # Returns the successor integer of `self` (equivalent to `self + 1`):
+  def next: () -> Integer
+
+  # Returns `true` if no bit that is set (=1) in `mask` is also set in `self`; returns `false` otherwise.
+  def nobits?: (int mask) -> bool
+
+  # Return the receiver unless it is zero, in which case return `nil`.
+  def nonzero?: () -> self?
+
+  # Returns `self`.
+  def numerator: () -> Integer
+
+  # Returns `true` if `self` is an odd number, `false` otherwise.
+  def odd?: () -> bool
+
+  # Returns `self`; intended for compatibility to character literals in Ruby 1.9.
+  def ord: () -> Integer
+
+  # Alias for `angle`.
+  def phase: () -> (::Integer | ::Float)
+
+  # Return a pair containing the magnitude and the argument in radians.
+  def polar: () -> [ Integer, Integer | Float ]
+
+  # Test whether this number compares greater than zero.
+  def positive?: () -> bool
+
+  # Returns (modular) exponentiation as:
+  def pow: (Integer other) -> (Integer | Rational)
+
+  # Returns (modular) exponentiation as:
+  def pow: (Integer other, Integer modulo) -> Integer
+
+  # Returns (modular) exponentiation as:
+  def pow: (Float) -> (Float | Complex)
+
+  # Returns (modular) exponentiation as:
+  def pow: (Rational) -> (Float | Rational | Complex)
+
+  # Returns (modular) exponentiation as:
+  def pow: (Complex) -> Complex
+
+  # Returns the predecessor of `self` (equivalent to `self - 1`):
+  def pred: () -> Integer
+
+  # Divide without forcing integer division. For example, `1.quo(2)` yields the rational number one half.
+  def quo: (Integer) -> Rational
+
+  # Divide without forcing integer division. For example, `1.quo(2)` yields the rational number one half.
+  def quo: (Float) -> Float
+
+  # Divide without forcing integer division. For example, `1.quo(2)` yields the rational number one half.
+  def quo: (Rational) -> Rational
+
+  # Divide without forcing integer division. For example, `1.quo(2)` yields the rational number one half.
+  def quo: (Complex) -> Complex
+
+  # Divide without forcing integer division. For example, `1.quo(2)` yields the rational number one half.
+  def quo: (Numeric) -> Numeric
+
+  # Returns the value as a rational. The optional argument `eps` is always ignored.
+  def rationalize: (?Numeric eps) -> Rational
+
+  # Return the real component of this number.
+  def real: () -> Integer
+
+  # Test whether the receiver is a real numeric type. A Complex object returns false even with zero imaginary part.
+  def real?: () -> true
+
+  # Return the real and imaginary components as an array in that order.
+  def rect: () -> [ Integer, Numeric ]
+
+  # Alias for `rect`.
+  def rectangular: () -> [ ::Integer, ::Numeric ]
+
+  # Returns the remainder after dividing `self` by `other`.
+  def remainder: (Integer) -> Integer
+
+  # Returns the remainder after dividing `self` by `other`.
+  def remainder: (Float) -> Float
+
+  # Returns the remainder after dividing `self` by `other`.
+  def remainder: (Rational) -> Rational
+
+  # Returns the remainder after dividing `self` by `other`.
+  def remainder: (Numeric) -> Numeric
+
+  # Returns `self` rounded to the nearest value with a precision of `ndigits` decimal digits.
+  def round: (?half: :up | :down | :even) -> Integer
+
+  # Returns `self` rounded to the nearest value with a precision of `ndigits` decimal digits.
+  def round: (int digits, ?half: :up | :down | :even) -> (Integer | Float)
+
+  # Returns the number of bytes in the machine representation of `self`; the value is system-dependent:
+  def size: () -> Integer
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: () { (Integer) -> void } -> void
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (Numeric limit, ?Integer step) { (Integer) -> void } -> void
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (Numeric limit, ?Numeric step) { (Numeric) -> void } -> void
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (to: Numeric, ?by: Integer) { (Integer) -> void } -> void
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (by: Numeric, ?to: Numeric) { (Numeric) -> void } -> void
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: () -> Enumerator[Integer, bot]
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (Numeric limit, ?Integer step) -> Enumerator[Integer]
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (Numeric limit, ?Numeric step) -> Enumerator[Numeric]
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (to: Numeric, ?by: Integer) -> Enumerator[Integer]
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (by: Numeric, ?to: Numeric) -> Enumerator[Numeric]
+
+  # Returns the successor integer of `self` (equivalent to `self + 1`):
+  def succ: () -> Integer
+
+  # Calls the given block `self` times with each integer in `(0..self-1)`:
+  def times: () { (Integer) -> void } -> Integer
+
+  # Calls the given block `self` times with each integer in `(0..self-1)`:
+  def times: () -> ::Enumerator[Integer, self]
+
+  # Convert to a complex number, using zero for the imaginary part of a real value.
+  def to_c: () -> Complex
+
+  # If the value of `self` does not fit in a Float, the result is infinity:
+  def to_f: () -> Float
+
+  # Returns `self` (which is already an Integer).
+  def to_i: () -> Integer
+
+  # Alias for `to_i`. Returns `self` (which is already an Integer).
+  def to_int: () -> ::Integer
+
+  # Returns the value as a rational.
+  def to_r: () -> Rational
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: () -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (2) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (3) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (4) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (5) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (6) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (7) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (8) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (9) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (10) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (11) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (12) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (13) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (14) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (15) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (16) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (17) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (18) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (19) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (20) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (21) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (22) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (23) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (24) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (25) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (26) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (27) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (28) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (29) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (30) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (31) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (32) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (33) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (34) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (35) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (36) -> String
+
+  # Returns a string containing the place-value representation of `self` in radix `base` (in 2..36).
+  def to_s: (int base) -> String
+
+  # Returns `self` truncated (toward zero) to a precision of `ndigits` decimal digits.
+  def truncate: () -> Integer
+
+  # Returns `self` truncated (toward zero) to a precision of `ndigits` decimal digits.
+  def truncate: (int ndigits) -> Integer
+
+  # Calls the given block with each integer value from `self` up to `limit`; returns `self`:
+  def upto: (Numeric limit) { (Integer) -> void } -> Integer
+
+  # Calls the given block with each integer value from `self` up to `limit`; returns `self`:
+  def upto: (Numeric limit) -> ::Enumerator[Integer, self]
+
+  # Returns `true` if `self` has a zero value, `false` otherwise.
+  def zero?: () -> bool
+end

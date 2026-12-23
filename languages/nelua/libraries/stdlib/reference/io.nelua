@@ -1,0 +1,73 @@
+require 'io'
+
+--- Namespace for I/O module.
+global io: type = @record{}
+
+--- Default error output file handle.
+global io.stderr: filestream
+
+--- Default output file handle.
+global io.stdout: filestream
+
+--- Default input file handle.
+global io.stdin: filestream
+
+--- Opens a file, in the mode specified in the string `mode`.
+--- In case of success, it returns an open file.
+function io.open(filename: string, mode: facultative(string)): (filestream, string, integer)
+
+--- Starts the program `prog` in a separated process and
+--- returns a file handle that you can use to read data from this program
+--- (if `mode` is "r", the default) or to write data to this program (if `mode` is "w").
+--- This function is system dependent and is not available on all platforms.
+function io.popen(prog: string, mode: facultative(string)): (filestream, string, integer)
+
+--- Closes a file.
+--- Without a `file`, closes the default output file.
+function io.close(file: facultative(filestream)): (boolean, string, integer)
+
+--- Save any written data to the default output file.
+function io.flush(): (boolean, string, integer)
+
+--- When called with a file name, it opens the named `file` (in text mode), and sets its handle as the default input file.
+--- When called with a file handle, it simply sets this file handle as the default input file.
+--- When called without arguments, it returns the current default input file.
+function io.input(file: overload(string,filestream,niltype)): filestream
+
+--- Similar to `io.input`, but operates over the default output file.
+function io.output(file: overload(string,filestream,niltype)): filestream
+
+--- In case of success, returns an open handle for a temporary file.
+--- This file is opened in update mode and it is automatically removed when the program ends.
+function io.tmpfile(): (filestream, string, integer)
+
+--- Read from default input, according to the given format.
+function io.read(fmt: overload(integer,string,niltype)): (string, string, integer)
+
+--- Writes the value of each of its arguments to the standard output.
+--- The arguments must be strings or numbers.
+--- In case of success, this function returns `true`.
+function io.write(...: varargs): (boolean, string, integer)
+
+--- Writes formatted values to the standard output, according to the given format.
+--- In case of success, this function returns `true`.
+function io.writef(fmt: string, ...: varargs): (boolean, string, integer)
+
+--- Like `io.writef` but also flushes the standard output.
+function io.printf(...: varargs): void
+
+--- Like `print`, but writes to `io.stdout` using `io.write`.
+function io.print(...: varargs): void
+
+--- Checks whether `obj` is a valid file handle.
+--- Returns the string `"file"` if `obj` is an open file handle,
+--- `"closed file"` if `obj` is a closed file handle,
+--- or `nil` if `obj` is not a file handle.
+function io.type(obj: auto): auto
+
+--- Opens the given file name in read mode
+--- and returns an iterator function that works like `file:lines(...)` over the opened file.
+---
+--- The call `io.lines()` (with no file name) is equivalent to `io.input():lines("l")`,
+--- that is, it iterates over the lines of the default input file.
+function io.lines(filename: facultative(string), fmt: overload(integer,string,niltype))

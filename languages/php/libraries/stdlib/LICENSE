@@ -1,0 +1,11 @@
+The PHP documentation in these stubs is adapted from the PHP Manual.
+Copyright © 1997–2026 by the PHP Documentation Group.
+Source: https://github.com/php/doc-en/tree/41246dd94b6bcde31634d64b0a81fa656c4c2437
+Original manual: https://www.php.net/manual/en/
+License: Creative Commons Attribution 3.0 or later.
+https://www.php.net/manual/en/cc.license.php
+https://creativecommons.org/licenses/by/3.0/
+
+The generator selects summaries, argument descriptions and return values,
+converts DocBook formatting to Markdown and combines them with PHP runtime
+signatures and original descriptions. See each @link for the manual entry.

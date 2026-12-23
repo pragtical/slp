@@ -1,0 +1,71 @@
+--- Atomic compare-and-swap doubleword.
+---@instruction amocas.d
+---@syntax amocas.d xd, xs2, (xs1)
+---@provider RISC-V · Zacas
+---@example amocas.d a0, a2, (a1)
+
+--- Atomic compare-and-swap doubleword (acquire).
+---@instruction amocas.d.aq
+---@syntax amocas.d.aq xd, xs2, (xs1)
+---@provider RISC-V · Zacas
+---@example amocas.d.aq a0, a2, (a1)
+
+--- Atomic compare-and-swap doubleword (acquire-release).
+---@instruction amocas.d.aqrl
+---@syntax amocas.d.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zacas
+---@example amocas.d.aqrl a0, a2, (a1)
+
+--- Atomic compare-and-swap doubleword (release).
+---@instruction amocas.d.rl
+---@syntax amocas.d.rl xd, xs2, (xs1)
+---@provider RISC-V · Zacas
+---@example amocas.d.rl a0, a2, (a1)
+
+--- Atomic compare-and-swap quadword.
+---@instruction amocas.q
+---@syntax amocas.q xd, xs2, (xs1)
+---@provider RISC-V · Zacas · RV64
+---@example amocas.q a0, a2, (a1)
+
+--- Atomic compare-and-swap quadword (acquire).
+---@instruction amocas.q.aq
+---@syntax amocas.q.aq xd, xs2, (xs1)
+---@provider RISC-V · Zacas · RV64
+---@example amocas.q.aq a0, a2, (a1)
+
+--- Atomic compare-and-swap quadword (acquire-release).
+---@instruction amocas.q.aqrl
+---@syntax amocas.q.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zacas · RV64
+---@example amocas.q.aqrl a0, a2, (a1)
+
+--- Atomic compare-and-swap quadword (release).
+---@instruction amocas.q.rl
+---@syntax amocas.q.rl xd, xs2, (xs1)
+---@provider RISC-V · Zacas · RV64
+---@example amocas.q.rl a0, a2, (a1)
+
+--- Atomic compare-and-swap word.
+---@instruction amocas.w
+---@syntax amocas.w xd, xs2, (xs1)
+---@provider RISC-V · Zacas
+---@example amocas.w a0, a2, (a1)
+
+--- Atomic compare-and-swap word (acquire).
+---@instruction amocas.w.aq
+---@syntax amocas.w.aq xd, xs2, (xs1)
+---@provider RISC-V · Zacas
+---@example amocas.w.aq a0, a2, (a1)
+
+--- Atomic compare-and-swap word (acquire-release).
+---@instruction amocas.w.aqrl
+---@syntax amocas.w.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zacas
+---@example amocas.w.aqrl a0, a2, (a1)
+
+--- Atomic compare-and-swap word (release).
+---@instruction amocas.w.rl
+---@syntax amocas.w.rl xd, xs2, (xs1)
+---@provider RISC-V · Zacas
+---@example amocas.w.rl a0, a2, (a1)

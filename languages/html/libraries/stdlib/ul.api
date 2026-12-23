@@ -1,0 +1,6 @@
+--- The ul element represents a list of items, where the order of the items is not important — that is, where changing the order would not materially change the meaning of the document.
+---@element ul
+
+--- This Boolean attribute hints that the list should be rendered in a compact style. The interpretation of this attribute depends on the user agent and it doesn't work in all browsers.
+---@attribute compact
+---@scope ul

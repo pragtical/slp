@@ -1,0 +1,14 @@
+--- Turns on module processing in the surrounding location.
+--- Valid contexts: `location`.
+---@directive f4f
+---@syntax f4f;
+
+--- Sets the size of the buffer used for reading the .f4x index file.
+--- Valid contexts: `http, server, location`.
+---@directive f4f_buffer_size
+---@syntax f4f_buffer_size size;
+
+--- Turns on module processing in the surrounding location.
+--- Valid contexts: `location`.
+---@directive ngx_http_f4f_module
+---@syntax f4f;

@@ -1,0 +1,124 @@
+--- Create a box with an enclosing frame, four rules surrounding the text. These commands are the same as \mbox and \makebox except for the frame (\mbox & \makebox). The \fbox command is robust, the \framebox command is fragile (\protect).
+---@directive fbox
+---@syntax \fbox{text}
+
+--- The rule has thickness \fboxrule and there is a blank space \fboxsep between the frame and the contents of the box.
+---@directive fboxrule
+---@syntax \fboxrule
+
+--- The rule has thickness \fboxrule and there is a blank space \fboxsep between the frame and the contents of the box.
+---@directive fboxsep
+---@syntax \fboxsep
+
+--- The \hfill command is equivalent to \hspace{\fill} and so the space can be discarded at line breaks. To avoid that instead use \hspace*{\fill} (\hspace).
+---@directive fill
+---@syntax \fill
+
+--- Musical flat (ordinary).
+---@directive flat
+---@syntax \flat
+
+--- floats floatpagefraction The minimum fraction of a float page that must be occupied by floats; default .5.
+---@directive floatpagefraction
+---@syntax \floatpagefraction
+
+--- floats floatsep Space between floats at the top or bottom of a page; default 12pt plus2pt minus2pt.
+---@directive floatsep
+---@syntax \floatsep
+
+--- Make all pages in the document after this declaration have the same height, by stretching the vertical space where necessary to fill out the page. This is most often used when making two-sided documents since the differences in facing pages can be glaring.
+---@directive flushbottom
+---@syntax \flushbottom
+
+--- By default, LaTeX uses arabic numbers as footnote markers. Change this with something like \renewcommand{\thefootnote}{\fnsymbol{footnote}}, which uses a sequence of symbols (\alph \Alph \arabic \roman \Roman \fnsymbol). To make this change global put that in the preamble. If you make the change local then you may want to reset the counter with \setcounter{footnote}{0}.
+---@directive fnsymbol
+---@syntax \fnsymbol
+
+--- Technically, LaTeX uses another font-specific value, the so-called slant parameter (namely \fontdimen1), to determine whether to possibly insert an italic correction, rather than tying the action to particular font commands.
+---@directive fontdimen
+---@syntax \fontdimen
+
+--- Select the font encoding, the encoding of the output font. There are a large number of valid encodings. The most common are OT1, Knuth's original encoding for Computer Modern (the default), and T1, also known as the Cork encoding, which has support for the accented characters used by the most widespread European languages (German, French, Italian, Polish and others), which allows TeX to hyphenate words containing accented letters. For more, see https://ctan.org/pkg/encguide.
+---@directive fontencoding
+---@syntax \fontencoding
+
+--- Select the font family. The web page https://tug.org/FontCatalogue/ provides one way to browse through many of the fonts easily used with LaTeX. Here are examples of some common families.
+---@directive fontfamily
+---@syntax \fontfamily
+
+--- Select the font series. A series combines a weight and a width. Typically, a font supports only a few of the possible combinations. Some common combined series values include:
+---@directive fontseries
+---@syntax \fontseries
+
+--- Select font shape. Valid shapes are:
+---@directive fontshape
+---@syntax \fontshape
+
+--- Set the font size and the line spacing. The unit of both parameters defaults to points (pt). The line spacing is the nominal vertical space between lines, baseline to baseline. It is stored in the parameter \baselineskip. The default \baselineskip for the Computer Modern typeface is 1.2 times the \fontsize. Changing \baselineskip directly is inadvisable since its value is reset every time a size change happens; instead use \baselinestretch. (\baselineskip & \baselinestretch).
+---@directive fontsize
+---@syntax \fontsize
+
+--- Place a footnote text at the bottom of the current page, with a footnote marker at the current position in the text.
+---@directive footnote
+---@syntax \footnote{text}
+---@example \footnote[number]{text}
+
+--- Put the current footnote mark in the text. To specify associated text for the footnote see \footnotetext. The optional argument number causes the command to use that number to determine the footnote mark. This command can be used in inner paragraph mode (Modes).
+---@directive footnotemark
+---@syntax \footnotemark
+---@example \footnotemark[number]
+
+--- footnote footnoterule Produces the rule separating the main text on a page from the page's footnotes. Default dimensions in the standard document classes (except slides, where it does not appear) are: vertical thickness of 0.4pt, and horizontal size of 0.4\columnwidth long. Change the rule with something like this.
+---@directive footnoterule
+---@syntax \footnoterule
+
+--- footnote footnotesep The height of the strut placed at the beginning of the footnote (\strut). By default, this is set to the normal strut for \footnotesize fonts (Font sizes), therefore there is no extra space between footnotes. This is 6.65pt for 10pt, 7.7pt for 11pt, and 8.4pt for 12pt. Change it as with \setlength{\footnotesep}{11pt}.
+---@directive footnotesep
+---@syntax \footnotesep
+
+--- Select the footnotesize font size within the current group. The document class determines its point size.
+---@directive footnotesize
+---@syntax {\footnotesize Text}
+
+--- Place text at the bottom of the page as a footnote. It pairs with \footnotemark (\footnotemark) and can come anywhere after that command, but must appear in outer paragraph mode (Modes). The optional argument number changes the number of the footnote mark.
+---@directive footnotetext
+---@syntax \footnotetext{text}
+---@example \footnotetext[number]{text}
+
+--- page layout parameters footskip Distance from the baseline of the last line of text to the baseline of the page footer. The default in the article and report classes is 30pt. In the book class the default is: when the type size is 10pt the default is 0.35in, while at 11pt it is 0.38in, and at 12pt it is 30pt.
+---@directive footskip
+---@syntax \footskip
+
+--- Universal quantifier (ordinary).
+---@directive forall
+---@syntax \forall
+
+--- Produces the fraction. Used as: \begin{displaymath} \frac{1}{\sqrt{2\pi\sigma}} \end{displaymath}. In inline math mode it comes out small; see the discussion of \displaystyle (Math formulas).
+---@directive frac
+---@syntax \frac{numerator}{denominator}
+
+--- Puts a rectangular frame around contents. The reference point is the bottom left corner of the frame. In contrast to \framebox (\framebox (picture)), this command puts no extra space between the frame and the object. It is fragile (\protect).
+---@directive frame
+---@syntax \frame{contents}
+
+--- Create a box with an enclosing frame, four rules surrounding the text. These commands are the same as \mbox and \makebox except for the frame (\mbox & \makebox). The \fbox command is robust, the \framebox command is fragile (\protect).
+---@directive framebox
+---@syntax \framebox{text}
+---@example \framebox[width]{text}
+---@example \framebox[width][position]{text}
+
+--- \frenchspacing causes LaTeX to make spacing after all punctuation, including periods, be the same as the space between words in the middle of a sentence. \nonfrenchspacing switches back to the default handling in which spacing after most punctuation stretches
+---@directive frenchspacing
+---@syntax \frenchspacing
+
+--- \mainmatter \backmatter
+---@directive frontmatter
+---@syntax \frontmatter
+
+--- Downward curving arc (ordinary).
+---@directive frown
+---@syntax \frown
+
+--- Declarations to make TeX more picky or less picky about line breaking. Declaring \fussy usually avoids too much space between words, at the cost of an occasional overfull box. Conversely, \sloppy avoids overfull boxes while suffering loose interword spacing.
+---@directive fussy
+---@syntax \fussy

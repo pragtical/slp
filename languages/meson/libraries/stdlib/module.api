@@ -1,0 +1,8 @@
+--- Base type for all modules.
+---@class module
+---@container module
+
+--- Return whether lookup succeeded. Check this before using an optional result.
+---@method found()
+---@scope module
+---@return bool

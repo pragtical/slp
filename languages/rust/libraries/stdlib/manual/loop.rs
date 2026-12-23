@@ -1,0 +1,4 @@
+/// Loop indefinitely.
+impl loop {
+
+}

@@ -1,0 +1,12 @@
+# The Comparable mixin is used by classes whose objects may be ordered.
+class Comparable
+
+  # Returns `false` if *obj* `<=>` *min* is less than zero or if *obj* `<=>` *max* is greater than zero, `true` otherwise.
+  def between?: (untyped min, untyped max) -> bool
+
+  # In `(min, max)` form, returns *min* if *obj* `<=>` *min* is less than zero, *max* if *obj* `<=>` *max* is greater than zero, and *obj* otherwise.
+  def clamp: (A min, B max) -> (self | A | B)
+
+  # In `(min, max)` form, returns *min* if *obj* `<=>` *min* is less than zero, *max* if *obj* `<=>` *max* is greater than zero, and *obj* otherwise.
+  def clamp: (Range[A]) -> (self | A)
+end

@@ -1,0 +1,53 @@
+--- Create a BoundFunc that supplies the given leading arguments on each call.
+--- `BoundFunc := Func.Bind(Param1, Param2, ...)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Func.htm)
+---@method Bind(Param1, Param2, ...)
+---@syntax BoundFunc := Func.Bind(Param1, Param2, ...)
+---@scope Func
+
+--- Invoke the referenced function with the supplied arguments and return its result.
+--- `Func.Call(Param1, Param2, ...) ; Requires [v1.1.19+]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Func.htm)
+---@method Call(Param1, Param2, ...)
+---@syntax Func.Call(Param1, Param2, ...) ; Requires [v1.1.19+]
+---@scope Func
+
+--- True for a built-in function. User-defined functions report false.
+--- `Boolean := Func.IsBuiltIn` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Func.htm)
+---@property IsBuiltIn
+---@syntax Boolean := Func.IsBuiltIn
+---@scope Func
+
+--- Test whether the parameter at a one-based position is declared ByRef.
+--- `Boolean := Func.IsByRef([ParamIndex])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Func.htm)
+---@method IsByRef([ParamIndex])
+---@syntax Boolean := Func.IsByRef([ParamIndex])
+---@scope Func
+
+--- Test whether a parameter may be omitted when calling this function.
+--- `Boolean := Func.IsOptional([ParamIndex])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Func.htm)
+---@method IsOptional([ParamIndex])
+---@syntax Boolean := Func.IsOptional([ParamIndex])
+---@scope Func
+
+--- Check whether extra arguments can be collected after the fixed parameters.
+--- `Boolean := Func.IsVariadic` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Func.htm)
+---@property IsVariadic
+---@syntax Boolean := Func.IsVariadic
+---@scope Func
+
+--- Read the number of declared non-variadic parameters. Check IsVariadic before treating this as a hard limit.
+--- `ParamCount := Func.MaxParams` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Func.htm)
+---@property MaxParams
+---@syntax ParamCount := Func.MaxParams
+---@scope Func
+
+--- Read the number of required parameters. Optional arguments are excluded.
+--- `ParamCount := Func.MinParams` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Func.htm)
+---@property MinParams
+---@syntax ParamCount := Func.MinParams
+---@scope Func
+
+--- Read the name of the referenced function for display or logging.
+--- `FunctionName := Func.Name` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Func.htm)
+---@property Name
+---@syntax FunctionName := Func.Name
+---@scope Func

@@ -1,0 +1,64 @@
+<*
+  Use `import std::encoding::csv;` for CSV support. The module provides `CsvQuoteParsing`, `@each_row`, `CsvReader` and `CsvRow`.
+*>
+module std::encoding::csv;
+  <*
+    Represents CSV quote parsing in `encoding/csv`. Pass to `CsvReader.init()` and `std.encoding.csv.@each_row()`.
+  *>
+  enum CsvQuoteParsing;
+
+  <*
+    @param [&inout] allocator
+  *>
+  fn CsvRow? CsvReader.read_row(self, Allocator allocator);
+  <*
+    Returns `self.read_row(tmem) @inline`.
+  *>
+  fn CsvRow? CsvReader.tread_row(self);
+
+  <*
+    @require col < self.list.len
+  *>
+  fn String CsvRow.get_col(&self, sz col);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz CsvRow.len(&self);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? CsvRow.to_format(&self, Formatter* f);
+
+  <*
+    @param stream : "The stream to read from"
+    @param [in] separator : "The separator string, by default ','"
+    @param quote_parsing : "How quotes are parsed"
+    @param quote_character : `The quote character by default '"'`
+    @require separator.len > 0
+  *>
+  fn void CsvReader.init(&self, InStream stream, String separator = ",", CsvQuoteParsing quote_parsing = NONE, char quote_character = '"');
+
+  <*
+    @require self.allocator != null  : `Row already freed`
+  *>
+  fn void CsvRow.free(&self);
+  <*
+    Consume the rest of the CSV record without returning its columns, respecting quoted fields.
+  *>
+  fn void? CsvReader.skip_row(self);
+  <*
+    Run the body for each parsed CSV record. Copy any borrowed field text needed after advancing the reader.
+  *>
+  macro void? @each_row(InStream stream, String separator = ",", int max_rows = int::max, CsvQuoteParsing quote_parsing = NONE, char quote_character = '"'; @body(String[] row));
+  <*
+    Run the body for each parsed CSV record. Copy any borrowed field text needed after advancing the reader.
+  *>
+  macro void? CsvReader.@each_row(self, int rows = int::max; @body(String[] row));
+  <*
+    Represents CSV reader in `encoding/csv`. Available operations include `read_row`, `tread_row` and `init`.
+  *>
+  struct CsvReader;
+  <*
+    Represents CSV row in `encoding/csv`. Returned by `CsvReader.read_row()` and `CsvReader.tread_row()`.
+  *>
+  struct CsvRow;

@@ -1,0 +1,64 @@
+<*
+  Use `import std::hash::ripemd;` for ripemd support. The module provides `hash` and `RipeMd`.
+*>
+module std::hash::ripemd;
+
+  <*
+    Unchanging block size.
+  *>
+  const BLOCK_SIZE;
+
+  <*
+    Ultimate digest's size in bytes.
+  *>
+  const DIGEST_BYTES;
+  <*
+    Permissible sizes bits constant used by `hash/ripemd`. Refer to the named constant so the value follows the selected target.
+  *>
+  const sz[4] PERMISSIBLE_SIZES_BITS;
+
+  <*
+    RIPE-MD initial values.
+  *>
+  const uint[10] H;
+
+  <*
+    RIPE-MD constant values.
+  *>
+  const uint[9] K;
+
+  <*
+    Finalize the RIPE-MD hash context and return the final hash value.
+    This implicitly destroys the underlying hash structure for the sake of security.
+  *>
+  fn char[DIGEST_BYTES] RipeMd.final(&self);
+
+  <*
+    Initialize the RIPE-MD hash context.
+  *>
+  fn void RipeMd.init(&self);
+
+  <*
+    Apply a transformation to some input data, but DO NOT inline the contents of the macro within the parent call.
+
+    @param in : "Data or message block to process."
+  *>
+  fn void RipeMd.transform(&self, uint[BLOCK_SIZE / uint::size] in);
+
+  <*
+    Update the RIPE-MD hash context with the given data.
+
+    @param [in] data : "The data to digest."
+  *>
+  fn void RipeMd.update(&self, char[] data);
+
+  <*
+    Compute the RIPE-MD hash of the given data.
+
+    @param [in] data : "The data to hash."
+  *>
+  macro char[*] hash(char[] data);
+  <*
+    Represents ripe md in `hash/ripemd`. Available operations include `final`, `init` and `transform`.
+  *>
+  struct RipeMd;

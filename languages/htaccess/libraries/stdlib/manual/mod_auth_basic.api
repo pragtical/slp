@@ -1,0 +1,19 @@
+--- Sets whether authorization and authentication are passed to lower level modules
+--- Module `mod_auth_basic`. Requires `AllowOverride AuthConfig`.
+---@directive AuthBasicAuthoritative
+---@syntax AuthBasicAuthoritative On|Off
+
+--- Fake basic authentication using the given expressions for username and password
+--- Module `mod_auth_basic`. Requires `AllowOverride AuthConfig`.
+---@directive AuthBasicFake
+---@syntax AuthBasicFake off|username [password]
+
+--- Sets the authentication provider(s) for this location
+--- Module `mod_auth_basic`. Requires `AllowOverride AuthConfig`.
+---@directive AuthBasicProvider
+---@syntax AuthBasicProvider provider-name [provider-name] ...
+
+--- Check passwords against the authentication providers as if Digest Authentication was in force instead of Basic Authentication.
+--- Module `mod_auth_basic`. Requires `AllowOverride AuthConfig`.
+---@directive AuthBasicUseDigestAlgorithm
+---@syntax AuthBasicUseDigestAlgorithm MD5|Off

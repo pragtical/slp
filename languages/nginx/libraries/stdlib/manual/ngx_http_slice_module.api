@@ -1,0 +1,9 @@
+--- Sets the size of the slice. The zero value disables splitting responses into slices. Note that a too low value may result in excessive memory usage and opening a large number of files.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_slice_module
+---@syntax slice size;
+
+--- Sets the size of the slice. The zero value disables splitting responses into slices. Note that a too low value may result in excessive memory usage and opening a large number of files.
+--- Valid contexts: `http, server, location`.
+---@directive slice
+---@syntax slice size;

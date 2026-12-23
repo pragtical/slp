@@ -1,0 +1,18 @@
+# Raised by `exit` to initiate the termination of the script.
+class SystemExit < Exception
+
+  # Create a new `SystemExit` exception with the given status and message. Status is true, false, or an integer. If status is not given, true is used.
+  def initialize: () -> void
+
+  # Create a new `SystemExit` exception with the given status and message. Status is true, false, or an integer. If status is not given, true is used.
+  def initialize: (string msg) -> void
+
+  # Create a new `SystemExit` exception with the given status and message. Status is true, false, or an integer. If status is not given, true is used.
+  def initialize: (true | false | int status, ?string msg) -> void
+
+  # Return the status value associated with this system exit.
+  def status: () -> Integer
+
+  # Returns `true` if exiting successful, `false` if not.
+  def success?: () -> bool
+end

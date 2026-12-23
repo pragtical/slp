@@ -1,0 +1,79 @@
+--- List of base directories of the file set. The `target_sources` command sets or adds to the `BASE_DIRS` file set property and is the usual way to manipulate it.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/BASE_DIRS.html)
+---@property BASE_DIRS
+
+--- Preprocessor definitions for compiling a source file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/COMPILE_DEFINITIONS.html)
+---@property COMPILE_DEFINITIONS
+
+--- List of additional options to pass to the compiler.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/COMPILE_OPTIONS.html)
+---@property COMPILE_OPTIONS
+
+--- `CXX_SCAN_FOR_MODULES` is a boolean specifying whether CMake will scan the file set's sources for C++ module dependencies. See also the `CXX_SCAN_FOR_MODULES` source file property and the `CXX_SCAN_FOR_MODULES` target property settings.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/CXX_SCAN_FOR_MODULES.html)
+---@property CXX_SCAN_FOR_MODULES
+
+--- List of preprocessor include file search directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/INCLUDE_DIRECTORIES.html)
+---@property INCLUDE_DIRECTORIES
+
+--- `INDEPENDENT_FILES` is a boolean specifying that any `GENERATED` sources in the file set are not necessary for the compilation of other sources in the same target. Stated another way, these files are "independent" and their presence is never necessary for compilation of other sources (e.g., via `#include`).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/INDEPENDENT_FILES.html)
+---@property INDEPENDENT_FILES
+
+--- List of public compile definitions requirements for a file set.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/INTERFACE_COMPILE_DEFINITIONS.html)
+---@property INTERFACE_COMPILE_DEFINITIONS
+
+--- List of public compile options requirements for a file set.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/INTERFACE_COMPILE_OPTIONS.html)
+---@property INTERFACE_COMPILE_OPTIONS
+
+--- List of public include directories requirements for a file set.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/INTERFACE_INCLUDE_DIRECTORIES.html)
+---@property INTERFACE_INCLUDE_DIRECTORIES
+
+--- List of interface sources to compile into consuming targets. The `target_sources` command sets or adds to the `INTERFACE_SOURCES` file set property for the file sets defined with the `PUBLIC` or `INTERFACE` keyword and is the usual way to manipulate it.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/INTERFACE_SOURCES.html)
+---@property INTERFACE_SOURCES
+
+--- Ninja only: Pool used for compiling.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/JOB_POOL_COMPILE.html)
+---@property JOB_POOL_COMPILE
+
+--- Specify the language used to compile members of a `SOURCES` file set.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/LANGUAGE.html)
+---@property LANGUAGE
+
+--- Patterns specification for instantiating a rule.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/RULE_PATTERNS.html)
+---@property RULE_PATTERNS
+
+--- The scope of the file set.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/SCOPE.html)
+---@property SCOPE
+
+--- This property allows you to exclude a source files of the specific file set from the linting process. The linting process involves running tools such as `<LANG>_CPPLINT`, `<LANG>_CLANG_TIDY`, `<LANG>_CPPCHECK`, `<LANG>_ICSTAT`, `<LANG>_PVS_STUDIO` and `<LANG>_INCLUDE_WHAT_YOU_USE` on the source files, as well as compiling header files as part of `VERIFY_INTERFACE_HEADER_SETS`. By setting `SKIP_LINTING` on a file set, the mentioned linting tools will not be executed for the files of that particular file set. If the `SKIP_LINTING` file set property is set, it takes precedence over this source-file and target-wide properties.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/SKIP_LINTING.html)
+---@property SKIP_LINTING
+
+--- The file set sources will be skipped by `PRECOMPILE_HEADERS` feature.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/SKIP_PRECOMPILE_HEADERS.html)
+---@property SKIP_PRECOMPILE_HEADERS
+
+--- Setting this property to true ensures the source files of the file set will be skipped by unity builds when its associated target has its `UNITY_BUILD` property set to true. The source files of the file set will instead be compiled on their own in the same way as it would with unity builds disabled.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/SKIP_UNITY_BUILD_INCLUSION.html)
+---@property SKIP_UNITY_BUILD_INCLUSION
+
+--- This specifies the list of paths to sources for the file set. The `target_sources` command sets or adds to the `SOURCES` file set property for the file sets defined with the `PRIVATE` or `PUBLIC` keyword and is the usual way to manipulate it.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/SOURCES.html)
+---@property SOURCES
+
+--- Define a grouping for source files of the file set in IDE project generation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/SOURCE_GROUP.html)
+---@property SOURCE_GROUP
+
+--- The type of the file set.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_fs/TYPE.html)
+---@property TYPE

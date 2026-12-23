@@ -1,0 +1,8 @@
+--- Boolean true, written without quotes.
+---@literal true
+
+--- Boolean false, written without quotes.
+---@literal false
+
+--- Explicit absence of a value. Distinct from a missing object member.
+---@literal null

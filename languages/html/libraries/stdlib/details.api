@@ -1,0 +1,10 @@
+--- The details element represents a disclosure widget from which the user can obtain additional information or controls.
+---@element details
+
+--- This Boolean attribute indicates whether or not the details — that is, the contents of the `<details>` element — are currently visible. The default, `false`, means the details are not visible.
+---@attribute open
+---@scope details
+
+--- This attribute enables multiple `<details>` elements to be connected, with only one open at a time. This allows developers to easily create UI features such as accordions without scripting.
+---@attribute name
+---@scope details

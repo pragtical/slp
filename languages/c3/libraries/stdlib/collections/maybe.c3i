@@ -1,0 +1,36 @@
+<*
+  Use `import std::collections::maybe;` for maybe support. The module provides `value` and `Maybe`.
+*>
+module std::collections::maybe;
+  <*
+    Empty constant used by `collections/maybe`. Refer to the named constant so the value follows the selected target.
+  *>
+  const Maybe EMPTY;
+  <*
+    Value for `collections/maybe`. Usage: `maybe::value(val)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/maybe.c3#L26)
+  *>
+  fn Maybe value(Type val);
+  <*
+    Compare the operands for equality. For sequences the length and order of the elements matter.
+  *>
+  fn bool Maybe.equals(self, Maybe other);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? Maybe.to_format(&self, Formatter* f);
+  <*
+    Reset for `Maybe`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/maybe.c3#L21)
+  *>
+  fn void Maybe.reset(&self);
+  <*
+    Set for `Maybe`. Usage: `value.set(val)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/maybe.c3#L16)
+  *>
+  fn void Maybe.set(&self, Type val);
+  <*
+    Returns `self.has_value ? self.value : NOT_FOUND~`.
+  *>
+  macro Type? Maybe.get(self);
+  <*
+    Represents maybe in `collections/maybe`. Returned by `std.collections.maybe.value()`.
+  *>
+  struct Maybe;

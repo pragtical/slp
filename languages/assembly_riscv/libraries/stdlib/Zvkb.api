@@ -1,0 +1,53 @@
+--- Performs a bitwise AND operation between vector register vs2 and the bitwise NOT of vector register vs1, storing results in vector register vd according to mask vm.
+---@instruction vandn.vv
+---@syntax vandn.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · Zvkb
+---@example vandn.vv v8, v24, v16, v0.t
+
+--- Performs a bitwise AND operation between vector register vs2 and the bitwise NOT of scalar register xs1, storing results in vector register vd according to mask vm.
+---@instruction vandn.vx
+---@syntax vandn.vx vd, vs2, xs1[, v0.t]
+---@provider RISC-V · Zvkb
+---@example vandn.vx v8, v24, a1, v0.t
+
+--- Reverses the order of the bits within each byte of each element of vector register vs2, storing results in vector register vd according to mask vm.
+---@instruction vbrev8.v
+---@syntax vbrev8.v vd, vs2[, v0.t]
+---@provider RISC-V · Zvkb
+---@example vbrev8.v v8, v24, v0.t
+
+--- Reverses the byte order within each element of vector register vs2, storing results in vector register vd according to mask vm. This is equivalent to a byte-level reversal of each element.
+---@instruction vrev8.v
+---@syntax vrev8.v vd, vs2[, v0.t]
+---@provider RISC-V · Zvkb
+---@example vrev8.v v8, v24, v0.t
+
+--- Rotates each element in vector register vs2 left by the amount specified in vector register vs1, storing results in vector register vd according to mask vm. The rotation amount is taken modulo the element width.
+---@instruction vrol.vv
+---@syntax vrol.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · Zvkb
+---@example vrol.vv v8, v24, v16, v0.t
+
+--- Rotates each element in vector register vs2 left by the amount specified in scalar register xs1, storing results in vector register vd according to mask vm. The rotation amount is taken modulo the element width.
+---@instruction vrol.vx
+---@syntax vrol.vx vd, vs2, xs1[, v0.t]
+---@provider RISC-V · Zvkb
+---@example vrol.vx v8, v24, a1, v0.t
+
+--- Rotates each element in vector register vs2 right by the immediate shift amount, storing results in vector register vd according to mask vm. The rotation amount is taken modulo the element width.
+---@instruction vror.vi
+---@syntax vror.vi vd, vs2, imm[, v0.t]
+---@provider RISC-V · Zvkb
+---@example vror.vi v8, v24, 1, v0.t
+
+--- Rotates each element in vector register vs2 right by the amount specified in vector register vs1, storing results in vector register vd according to mask vm. The rotation amount is taken modulo the element width.
+---@instruction vror.vv
+---@syntax vror.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · Zvkb
+---@example vror.vv v8, v24, v16, v0.t
+
+--- Rotates each element in vector register vs2 right by the amount specified in scalar register xs1, storing results in vector register vd according to mask vm. The rotation amount is taken modulo the element width.
+---@instruction vror.vx
+---@syntax vror.vx vd, vs2, xs1[, v0.t]
+---@provider RISC-V · Zvkb
+---@example vror.vx v8, v24, a1, v0.t

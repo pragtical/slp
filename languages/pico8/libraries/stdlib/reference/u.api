@@ -1,0 +1,6 @@
+--- Returns the elements from the given table.
+--- - tbl: The table to unpack.
+--- - i: First index to unpack. Default is 1.
+--- - j: Last index to unpack. Default is #tbl.
+---@function unpack( tbl, [i,] [j] )
+---@syntax unpack( tbl, [i,] [j] )

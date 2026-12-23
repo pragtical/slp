@@ -1,0 +1,72 @@
+# A class that provides the functionality of Kernel#set_trace_func in a well-structured Object-Oriented API.
+class TracePoint
+
+  # Returns a new TracePoint object, not enabled by default.
+  def self.new: (*_ToSym events) { (instance tp) -> void } -> TracePoint
+
+  # Generally, while a TracePoint callback is running, other registered callbacks are not called to avoid confusion from reentrance. This method allows reentrance within a given block. Use this method carefully to avoid infinite callback invocation.
+  def self.allow_reentry: () { (nil) -> T } -> T
+
+  # Returns internal information of TracePoint.
+  def self.stat: () -> untyped
+
+  # A convenience method for TracePoint.new that activates the trace automatically.
+  def self.trace: (*_ToSym events) { (instance tp) -> void } -> TracePoint
+
+  # Returns the generated binding object from the event.
+  def binding: () -> Binding?
+
+  # Returns the called name of the method being called.
+  def callee_id: () -> Symbol?
+
+  # Returns the class or module of the method being called.
+  def defined_class: () -> (Class | Module)?
+
+  # Deactivates the trace.
+  def disable: () -> bool
+
+  # Deactivates the trace.
+  def disable: () { () -> T } -> T
+
+  # Activates the trace.
+  def enable: (?target: Method | UnboundMethod | RubyVM::InstructionSequence | Proc | nil, ?target_line: int?, ?target_thread: Thread | :default | nil) -> bool
+
+  # Activates the trace.
+  def enable: (?target: Method | UnboundMethod | RubyVM::InstructionSequence | Proc | nil, ?target_line: int?, ?target_thread: Thread | :default | nil) { () -> T } -> T
+
+  # Returns the current status of the trace.
+  def enabled?: () -> bool
+
+  # Returns the type of event.
+  def event: () -> ::Symbol
+
+  # Returns a string containing a human-readable TracePoint status.
+  def inspect: () -> String
+
+  # Returns the line number of the event.
+  def lineno: () -> Integer
+
+  # Returns the name at the definition of the method being called.
+  def method_id: () -> Symbol?
+
+  # Returns the path of the file being executed.
+  def path: () -> String
+
+  # Returns the parameter definitions of the method or block that the current hook belongs to. The format is the same as for Method#parameters.
+  def parameters: () -> Method::param_types?
+
+  # Returns the exception raised on the `:raise` event or rescued on the `:rescue` event.
+  def raised_exception: () -> Exception
+
+  # Returns the return value from `:return`, `:c_return`, and `:b_return` events.
+  def return_value: () -> untyped
+
+  # Returns the trace object during the event.
+  def self: () -> untyped
+
+  # Returns the compiled source code (String) from eval methods on the `:script_compiled` event. If loaded from a file, it returns `nil`.
+  def eval_script: () -> String?
+
+  # Returns the compiled instruction sequence represented by a RubyVM::InstructionSequence instance on the `:script_compiled` event.
+  def instruction_sequence: () -> RubyVM::InstructionSequence
+end

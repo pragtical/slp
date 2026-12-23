@@ -1,0 +1,707 @@
+<*
+  Use `import std::core::mem::allocators;` for allocators support. The module provides `AllocMap`, `mem`, `tmem` and `VmemOptions`.
+*>
+module std::core::mem::allocators;
+
+  <*
+    Alias for `HashMap { uptr, Allocation }` in `std::core::mem::allocators`.
+  *>
+  alias AllocMap;
+
+  <*
+    The default heap allocator for the current thread.
+  *>
+  alias mem;
+
+  <*
+    The current thread's active temp allocator, see `push_pool`/`pop_pool` and `@pool`.
+  *>
+  alias tmem;
+
+  <*
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  bitstruct VmemOptions;
+
+  <*
+    Default prefix for holding a size in a malloc block
+  *>
+  const DEFAULT_SIZE_PREFIX;
+
+  <*
+    Default alignment required
+  *>
+  const DEFAULT_SIZE_PREFIX_ALIGNMENT;
+
+  <*
+    Availability: `@feat(LIBC)`.
+  *>
+  const LibcAllocator LIBC_ALLOCATOR;
+  <*
+    Max backtrace in `core/mem/allocators`, defined as `16`.
+  *>
+  const MAX_BACKTRACE;
+  <*
+    Null allocator constant used by `core/mem/allocators`. Refer to the named constant so the value follows the selected target.
+  *>
+  const NullAllocator NULL_ALLOCATOR;
+  <*
+    Wasm block size in `core/mem/allocators`, defined as `65536`.
+  *>
+  const sz WASM_BLOCK_SIZE;
+
+  <*
+    Failure indicating vmem reserve failed. Match `VMEM_RESERVE_FAILED` when handling an optional result from `std::core::mem::allocators`.
+  *>
+  excuse VMEM_RESERVE_FAILED;
+  <*
+    Returns `self.map.tvalues()`.
+  *>
+  fn Allocation[] TrackingAllocator.allocations_tlist(&self);
+
+  <*
+    Initialize a memory arena for use using the provided bytes.
+
+    @param [inout] data : "The memory to use for the arena."
+  *>
+  fn ArenaAllocator* ArenaAllocator.init(&self, char[] data);
+
+  <*
+    @require size >= 16
+  *>
+  fn BackedArenaAllocator*? new_backed_allocator(sz size, Allocator allocator);
+
+  <*
+    Push the current pool manually, must be partnered with a `pop_pool(state)`.
+
+    @param reserve : "A hint on how much memory should be reserved on the old temp allocator for out of order allocations"
+    @return "The stored state, to pass into the 'pop_pool' call"
+
+    @require [reserve] reserve >= 0 : "Reserve may not be negative"
+  *>
+  fn PoolState push_pool(sz reserve = 0);
+
+  <*
+    @require !self.derived
+
+    Availability: `@feat(!POSIX & !WIN32, !VMEM_TEMP)` or `@feat(POSIX, WIN32)`.
+  *>
+  fn TempAllocator*? TempAllocator.derive_allocator(&self, sz reserve = 0);
+
+  <*
+    @require size >= 64
+    @require realloc_size >= 64
+    @require allocator.type != TempAllocator : "You may not create a temp allocator with a TempAllocator as the backing allocator."
+    @require min_size > TempAllocator::size + 64 : "Min size must meaningfully hold the data + some bytes"
+
+    Availability: `@feat(!POSIX & !WIN32, !VMEM_TEMP)` or `@feat(POSIX, WIN32)`.
+  *>
+  fn TempAllocator*? new_temp_allocator(Allocator allocator, sz size, sz reserve = temp_allocator_reserve_size, sz min_size = temp_allocator_min_size, sz realloc_size = temp_allocator_realloc_size);
+  <*
+    Check whether the receiver contains leaks before accessing it. Returns `self.map.len() > 0`.
+  *>
+  fn bool TrackingAllocator.has_leaks(&self);
+
+  <*
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn bool Vmem.owns_pointer(&self, void* ptr);
+  <*
+    Obtain a block of storage from this allocator. Keep the allocator alive until the block has been released.
+  *>
+  fn char[]? WasmMemory.allocate_block(&self, sz bytes);
+
+  <*
+    "Mark" the current state of the arena allocator by returning the use count.
+
+    @return `The value to pass to 'reset' in order to reset to the current use.`
+  *>
+  fn sz ArenaAllocator.mark(&self);
+  <*
+    Returns `self.used`.
+  *>
+  fn sz BackedArenaAllocator.mark(&self);
+
+  <*
+    @return "the total allocated memory not yet freed."
+  *>
+  fn sz TrackingAllocator.allocated(&self);
+
+  <*
+    @return "the number of non-freed allocations."
+  *>
+  fn sz TrackingAllocator.allocation_count(&self);
+
+  <*
+    @return "the maximum amount of memory allocated"
+  *>
+  fn sz TrackingAllocator.max_allocated(&self);
+
+  <*
+    @return "the total memory allocated (freed or not)."
+  *>
+  fn sz TrackingAllocator.total_allocated(&self);
+
+  <*
+    @return "the total number of allocations (freed or not)."
+  *>
+  fn sz TrackingAllocator.total_allocation_count(&self);
+
+  <*
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn sz Vmem.mark(&self);
+
+  <*
+    Round an alignment up to at least the default memory alignment.
+
+    @param alignment : "The requested alignment, 0 meaning 'no particular alignment'"
+    @return "`alignment` if it's at least DEFAULT_MEM_ALIGNMENT, otherwise DEFAULT_MEM_ALIGNMENT"
+  *>
+  fn sz alignment_for_allocation(sz alignment);
+
+  <*
+    Reset the usage completely.
+  *>
+  fn void ArenaAllocator.clear(&self);
+
+  <*
+    Implements the Allocator interface method.
+
+    @param [drop] ptr : "The pointer to release"
+    @require ptr != null
+  *>
+  fn void ArenaAllocator.release(&self, void* ptr, bool);
+
+  <*
+    Reset to a previous mark.
+
+    @param mark : `The previous mark.`
+    @require mark <= self.used : "Invalid mark - out of range"
+  *>
+  fn void ArenaAllocator.reset(&self, sz mark);
+  <*
+    Release the resources held by this instance. Outstanding references to its internal storage become invalid.
+  *>
+  fn void BackedArenaAllocator.destroy(&self);
+  <*
+    Drop a held reference or allocation. Do not access the released storage through stale references.
+  *>
+  fn void BackedArenaAllocator.release(&self, void* old_pointer, bool);
+  <*
+    Reset for `BackedArenaAllocator`. Updates `self.last_page` and `self.used`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/allocators/backed_arena_allocator.c3#L74)
+  *>
+  fn void BackedArenaAllocator.reset(&self, sz mark);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void DynamicArenaAllocator.free(&self);
+
+  <*
+    @param [&inout] allocator
+    @require page_size >= 128
+  *>
+  fn void DynamicArenaAllocator.init(&self, Allocator allocator, sz page_size);
+
+  <*
+    @require ptr != null
+    @require self.page != null  : `tried to free pointer on invalid allocator`
+  *>
+  fn void DynamicArenaAllocator.release(&self, void* ptr, bool);
+  <*
+    Reset for `DynamicArenaAllocator`. Updates `self.page`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/allocators/dynamic_arena.c3#L124)
+  *>
+  fn void DynamicArenaAllocator.reset(&self);
+  <*
+    Drop a held reference or allocation. Do not access the released storage through stale references.
+  *>
+  fn void LazyTempAllocator.release(&self, void* old_ptr, bool aligned);
+
+  <*
+    Availability: `@feat(LIBC)` or `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void LibcAllocator.release(&self, void* old_ptr, bool aligned);
+  <*
+    Drop a held reference or allocation. Do not access the released storage through stale references.
+  *>
+  fn void NullAllocator.release(&self, void* old_ptr, bool aligned);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void OnStackAllocator.free(&self);
+
+  <*
+    Initialize a memory arena for use using the provided bytes.
+
+    @param [&inout] allocator
+  *>
+  fn void OnStackAllocator.init(&self, char[] data, Allocator allocator);
+
+  <*
+    @require old_pointer != null
+  *>
+  fn void OnStackAllocator.release(&self, void* old_pointer, bool aligned);
+
+  <*
+    @require allocator != null  : "An underlying memory provider must be given"
+    @require !self.free_list : "The allocator may not be already initialized"
+  *>
+  fn void SimpleHeapAllocator.init(&self, MemoryAllocFn allocator);
+  <*
+    Drop a held reference or allocation. Do not access the released storage through stale references.
+  *>
+  fn void SimpleHeapAllocator.release(&self, void* old_pointer, bool aligned);
+
+  <*
+    @require self.allocated : "Only a top level allocator should be freed."
+
+    Availability: `@feat(!POSIX & !WIN32, !VMEM_TEMP)` or `@feat(POSIX, WIN32)`.
+  *>
+  fn void TempAllocator.free(&self);
+
+  <*
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn void TempAllocator.release(&self, void* old_pointer, bool b);
+
+  <*
+    Availability: `@feat(!POSIX & !WIN32, !VMEM_TEMP)`.
+  *>
+  fn void TempAllocator.release(&self, void* old_pointer, bool);
+
+  <*
+    Reset the entire temp allocator, which will merge all the children into it.
+
+    Availability: `@feat(!POSIX & !WIN32, !VMEM_TEMP)` or `@feat(POSIX, WIN32)`.
+  *>
+  fn void TempAllocator.reset(&self);
+  <*
+    Remove all current entries so the collection can be reused.
+  *>
+  fn void TrackingAllocator.clear(&self);
+
+  <*
+    Free this tracking allocator.
+  *>
+  fn void TrackingAllocator.free(&self);
+
+  <*
+    Initialize a tracking allocator to wrap (and track) another allocator.
+
+    @param [&inout] allocator : "The allocator to track"
+  *>
+  fn void TrackingAllocator.init(&self, Allocator allocator);
+  <*
+    Write a diagnostic summary of tracked allocations to the selected output.
+  *>
+  fn void TrackingAllocator.print_report(&self);
+  <*
+    Drop a held reference or allocation. Do not access the released storage through stale references.
+  *>
+  fn void TrackingAllocator.release(&self, void* old_pointer, bool is_aligned);
+
+  <*
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn void Vmem.free(&self);
+
+  <*
+    Implements the Allocator interface method.
+
+    @require ptr != null
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn void Vmem.release(&self, void* ptr, bool);
+
+  <*
+    @require mark <= self.allocated : "Invalid mark"
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn void Vmem.reset(&self, sz mark);
+
+  <*
+    Call this to destroy any memory used by the temp allocators. This will invalidate all temp memory.
+  *>
+  fn void destroy_temp_allocators();
+
+  <*
+    Pop the current pool manually after a `push_pool`.
+
+    @param [&inout] old : "The old state to restore to, from the push_pool call"
+  *>
+  fn void pop_pool(PoolState old);
+
+  <*
+    Availability: `@feat(!POSIX & !WIN32, !VMEM_TEMP)`.
+  *>
+  fn void temp_allocator_destroy(TempAllocator* self);
+
+  <*
+    Implements the Allocator interface method.
+
+    @require !alignment || math::is_power_of_2(alignment)
+    @require alignment <= mem::MAX_MEMORY_ALIGNMENT : `alignment too big`
+    @require size > 0
+    @return? mem::INVALID_ALLOC_SIZE, mem::OUT_OF_MEMORY
+  *>
+  fn void*? ArenaAllocator.acquire(&self, sz size, AllocInitType init_type, sz alignment);
+
+  <*
+    Implements the Allocator interface method.
+
+    @require !alignment || math::is_power_of_2(alignment)
+    @require alignment <= mem::MAX_MEMORY_ALIGNMENT : `alignment too big`
+    @require old_pointer != null
+    @require size > 0
+    @return? mem::INVALID_ALLOC_SIZE, mem::OUT_OF_MEMORY
+  *>
+  fn void*? ArenaAllocator.resize(&self, void *old_pointer, sz size, sz alignment);
+
+  <*
+    @require size > 0
+    @require !alignment || math::is_power_of_2(alignment)
+    @require alignment <= mem::MAX_MEMORY_ALIGNMENT : `alignment too big`
+  *>
+  fn void*? BackedArenaAllocator.acquire(&self, sz size, AllocInitType init_type, sz alignment);
+  <*
+    Request a different size for an existing allocation. Use the resulting location because storage may move.
+  *>
+  fn void*? BackedArenaAllocator.resize(&self, void* pointer, sz size, sz alignment);
+
+  <*
+    @require size > 0 : `acquire expects size > 0`
+    @require !alignment || math::is_power_of_2(alignment)
+    @return? mem::INVALID_ALLOC_SIZE, mem::OUT_OF_MEMORY
+  *>
+  fn void*? DynamicArenaAllocator.acquire(&self, sz size, AllocInitType init_type, sz alignment);
+
+  <*
+    @require size > 0 : `Resize doesn't support zeroing`
+    @require old_pointer != null : `Resize doesn't handle null pointers`
+    @require self.page != null  : `tried to realloc pointer on invalid allocator`
+    @return? mem::INVALID_ALLOC_SIZE, mem::OUT_OF_MEMORY
+  *>
+  fn void*? DynamicArenaAllocator.resize(&self, void* old_pointer, sz size, sz alignment);
+  <*
+    Acquire for `LazyTempAllocator`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/allocators/temp_allocator.c3#L416)
+  *>
+  fn void*? LazyTempAllocator.acquire(&self, sz bytes, AllocInitType init_type, sz alignment);
+  <*
+    Request a different size for an existing allocation. Use the resulting location because storage may move.
+  *>
+  fn void*? LazyTempAllocator.resize(&self, void* old_ptr, sz new_bytes, sz alignment);
+
+  <*
+    Availability: `@feat(LIBC)` or `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void*? LibcAllocator.acquire(&self, sz bytes, AllocInitType init_type, sz alignment);
+
+  <*
+    Availability: `@feat(LIBC)` or `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void*? LibcAllocator.resize(&self, void* old_ptr, sz new_bytes, sz alignment);
+  <*
+    Returns `mem::OUT_OF_MEMORY~`.
+  *>
+  fn void*? NullAllocator.acquire(&self, sz bytes, AllocInitType init_type, sz alignment);
+  <*
+    Request a different size for an existing allocation. Use the resulting location because storage may move.
+  *>
+  fn void*? NullAllocator.resize(&self, void* old_ptr, sz new_bytes, sz alignment);
+
+  <*
+    @require alignment <= mem::MAX_MEMORY_ALIGNMENT : `alignment too big`
+    @require size > 0
+  *>
+  fn void*? OnStackAllocator.acquire(&self, sz size, AllocInitType init_type, sz alignment);
+
+  <*
+    @require size > 0
+    @require old_pointer != null
+    @require alignment <= mem::MAX_MEMORY_ALIGNMENT : `alignment too big`
+  *>
+  fn void*? OnStackAllocator.resize(&self, void* old_pointer, sz size, sz alignment);
+  <*
+    Acquire for `SimpleHeapAllocator`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/allocators/heap_allocator.c3#L31)
+  *>
+  fn void*? SimpleHeapAllocator.acquire(&self, sz size, AllocInitType init_type, sz alignment);
+  <*
+    Request a different size for an existing allocation. Use the resulting location because storage may move.
+  *>
+  fn void*? SimpleHeapAllocator.resize(&self, void* old_pointer, sz size, sz alignment);
+
+  <*
+    @require size > 0
+    @require !alignment || math::is_power_of_2(alignment)
+    @require alignment <= mem::MAX_MEMORY_ALIGNMENT : `alignment too big`
+
+    Availability: `@feat(!POSIX & !WIN32, !VMEM_TEMP)` or `@feat(POSIX, WIN32)`.
+  *>
+  fn void*? TempAllocator.acquire(&self, sz size, AllocInitType init_type, sz alignment);
+
+  <*
+    Availability: `@feat(!POSIX & !WIN32, !VMEM_TEMP)` or `@feat(POSIX, WIN32)`.
+  *>
+  fn void*? TempAllocator.resize(&self, void* pointer, sz size, sz alignment);
+  <*
+    Returns `self.mutex.@in_lock()`.
+  *>
+  fn void*? TrackingAllocator.acquire(&self, sz size, AllocInitType init_type, sz alignment);
+  <*
+    Request a different size for an existing allocation. Use the resulting location because storage may move.
+  *>
+  fn void*? TrackingAllocator.resize(&self, void* old_pointer, sz size, sz alignment);
+
+  <*
+    Implements the Allocator interface method.
+
+    @require !alignment || math::is_power_of_2(alignment)
+    @require alignment <= mem::MAX_MEMORY_ALIGNMENT : `alignment too big`
+    @require size > 0
+    @return? mem::INVALID_ALLOC_SIZE, mem::OUT_OF_MEMORY
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn void*? Vmem.acquire(&self, sz size, AllocInitType init_type, sz alignment);
+
+  <*
+    Implements the Allocator interface method.
+
+    @require !alignment || math::is_power_of_2(alignment)
+    @require alignment <= mem::MAX_MEMORY_ALIGNMENT : `alignment too big`
+    @require old_pointer != null
+    @require size > 0
+    @return? mem::INVALID_ALLOC_SIZE, mem::OUT_OF_MEMORY
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn void*? Vmem.resize(&self, void *old_pointer, sz size, sz alignment);
+  <*
+    Write a diagnostic summary of tracked allocations to the selected output.
+  *>
+  fn void? TrackingAllocator.fprint_report(&self, OutStream out);
+
+  <*
+    Implements the Allocator interface method.
+
+    @require !reserve_page_size || math::is_power_of_2(reserve_page_size)
+    @require reserve_page_size <= preferred_size : "The min reserve_page_size size must be less or equal to the preferred size"
+    @require preferred_size >= 1 * mem::KB : "The preferred size must exceed 1 KB"
+    @return? mem::INVALID_ALLOC_SIZE, mem::OUT_OF_MEMORY, VMEM_RESERVE_FAILED
+
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  fn void? Vmem.init(&self, sz preferred_size, sz reserve_page_size = 0, VmemOptions options = { true, true, env::COMPILER_SAFE_MODE }, sz min_size = 0);
+
+  <*
+    Given some memory, create an arena allocator on the stack for it.
+
+    @param [own] bytes : `The bytes to use, may be empty.`
+
+    @return `An arena allocator using the bytes`
+  *>
+  macro ArenaAllocator* wrap(char[] bytes);
+  <*
+    Test whether the input is aligned under the rules of `core/mem/allocators`. Returns `self.size & PAGE_IS_ALIGNED == PAGE_IS_ALIGNED`.
+  *>
+  macro bool ExtraPage.is_aligned(&self);
+
+  <*
+    Availability: `@feat(!POSIX & !WIN32, !VMEM_TEMP)`.
+  *>
+  macro bool TempAllocatorPage.is_aligned(&self);
+  <*
+    Returns `self.size & ~PAGE_IS_ALIGNED`.
+  *>
+  macro sz ExtraPage.pagesize(&self);
+
+  <*
+    Availability: `@feat(!POSIX & !WIN32, !VMEM_TEMP)`.
+  *>
+  macro sz TempAllocatorPage.pagesize(&self);
+
+  <*
+    Support aligned alloc on top of a standard alloc function, by prefixing the allocation with an
+    `AlignedBlock` header.
+
+    @param #alloc_fn : "The underlying (unaligned) allocation function to acquire the real allocation with"
+    @param bytes : "The number of bytes to allocate"
+    @param alignment : "The required alignment, must be a power of 2"
+    @return "A pointer aligned to `alignment`, holding `bytes` usable bytes. Must be released using `@aligned_free`"
+
+    @require [bytes] bytes > 0 : "A non-zero amount bytes were expected."
+    @require [bytes] bytes < sz::max - (AlignedBlock::size + alignment) : "Too big block allocated"
+    @require [alignment] alignment > 0 : "A non-zero alignment was expected"
+  *>
+  macro void*? @aligned_alloc(#alloc_fn, sz bytes, sz alignment);
+
+  <*
+    Support aligned alloc on top of a standard alloc function taking a context, by prefixing the
+    allocation with an `AlignedBlock` header.
+
+    @param context : "The context value to forward to `#alloc_fn`"
+    @param #alloc_fn : "The underlying (unaligned) allocation function to acquire the real allocation with"
+    @param bytes : "The number of bytes to allocate"
+    @param alignment : "The required alignment, must be a power of 2"
+    @return "A pointer aligned to `alignment`, holding `bytes` usable bytes. Must be released using `@aligned_free_fn`"
+
+    @require [bytes] bytes > 0 : "A non-zero amount bytes were expected."
+    @require [bytes] bytes < sz::max - (AlignedBlock::size + alignment) : "Too big block allocated"
+    @require [alignment] alignment > 0 : "A non-zero alignment was expected"
+  *>
+  macro void*? @aligned_alloc_fn(context, #alloc_fn, sz bytes, sz alignment);
+
+  <*
+    Support aligned realloc on top of a standard calloc/free pair, by relocating the header added
+    by `@aligned_alloc`.
+
+    @param #calloc_fn : "The underlying (unaligned) allocation function used to acquire the new, larger block"
+    @param #free_fn : "The underlying (unaligned) free function used to release the old block"
+    @param [&drop] old_pointer : "The aligned pointer previously returned by `@aligned_alloc`"
+    @param bytes : "The new size in bytes"
+    @param alignment : "The required alignment, must be a power of 2"
+    @return "A new aligned pointer of the requested size, with the old data preserved"
+
+    @require [bytes] bytes > 0 : "A non-zero amount bytes were expected."
+    @require [bytes] bytes < sz::max - (AlignedBlock::size + alignment) : "Too big block allocated"
+    @require [alignment] alignment > 0 : "A non-zero alignment was expected"
+  *>
+  macro void*? @aligned_realloc(#calloc_fn, #free_fn, void* old_pointer, sz bytes, sz alignment);
+
+  <*
+    Support aligned realloc on top of a standard calloc/free pair taking a context, by relocating
+    the header added by `@aligned_alloc_fn`.
+
+    @param context : "The context value to forward to `#calloc_fn`/`#free_fn`"
+    @param #calloc_fn : "The underlying (unaligned) allocation function used to acquire the new, larger block"
+    @param #free_fn : "The underlying (unaligned) free function used to release the old block"
+    @param [&drop] old_pointer : "The aligned pointer previously returned by `@aligned_alloc_fn`"
+    @param bytes : "The new size in bytes"
+    @param alignment : "The required alignment, must be a power of 2"
+    @return "A new aligned pointer of the requested size, with the old data preserved"
+
+    @require [bytes] bytes > 0 : "A non-zero amount bytes were expected."
+    @require [bytes] bytes < sz::max - (AlignedBlock::size + alignment) : "Too big block allocated"
+    @require [alignment] alignment > 0 : "A non-zero alignment was expected"
+  *>
+  macro void*? @aligned_realloc_fn(context, #calloc_fn, #free_fn, void* old_pointer, sz bytes, sz alignment);
+
+  <*
+    Support aligned free for something allocated using `@aligned_alloc`.
+
+    @param #free_fn : "The underlying (unaligned) free function to release the real allocation with"
+    @param [&drop] old_pointer : "The aligned pointer previously returned by `@aligned_alloc`"
+  *>
+  macro void? @aligned_free(#free_fn, void* old_pointer);
+
+  <*
+    Support aligned free for something allocated using `@aligned_alloc_fn`.
+
+    @param context : "The context value to forward to `#free_fn`"
+    @param #free_fn : "The underlying (unaligned) free function to release the real allocation with"
+    @param [&drop] old_pointer : "The aligned pointer previously returned by `@aligned_alloc_fn`"
+  *>
+  macro void? @aligned_free_fn(context, #free_fn, void* old_pointer);
+
+  <*
+    Header stored just before the memory returned by `@aligned_alloc`/`@aligned_alloc_fn`, so it
+    can later be located and freed/resized via `@aligned_free`/`@aligned_realloc` and friends.
+  *>
+  struct AlignedBlock;
+  <*
+    Represents allocation in `core/mem/allocators`. Returned by `TrackingAllocator.allocations_tlist()`.
+  *>
+  struct Allocation;
+  <*
+    Represents arena allocator in `core/mem/allocators`. Returned by `std.core.mem.allocators.wrap()`.
+  *>
+  struct ArenaAllocator;
+
+  <*
+    The backed arena allocator provides an allocator that will allocate from a pre-allocated chunk of memory
+    provided by it's backing allocator. The allocator supports mark / reset operations, so it can be used
+    as a stack (push-pop) allocator. If the initial memory is used up, it will fall back to regular allocations,
+    that will be safely freed on `reset`.
+
+    While this allocator is similar to the dynamic arena, it supports multiple "save points", which the dynamic arena
+    doesn't.
+  *>
+  struct BackedArenaAllocator;
+
+  <*
+    The dynamic arena allocator is an arena allocator that can grow by adding additional arena "pages".
+    It only supports reset, at which point all pages except the first one is released to the backing
+    allocator.
+
+    If you want multiple save points, use the BackedArenaAllocator instead.
+
+    The advantage over the BackedArenaAllocator, is that when allocating beyond the first "page", it will
+    retain the characteristics of an arena allocator (allocating a large piece of memory then handing off
+    memory from that memory), whereas the BackedArenaAllocator will have heap allocator characteristics.
+  *>
+  struct DynamicArenaAllocator;
+
+  <*
+    The OnStackAllocator is similar to the ArenaAllocator: it allocates from a chunk of memory
+    given to it.
+
+    The difference is that when it runs out of memory it will go directly to its backing allocator
+    rather than failing.
+
+    It is utilized by the @stack_mem macro as an alternative to the temp allocator.
+  *>
+  struct OnStackAllocator;
+  <*
+    Represents on stack allocator header in `core/mem/allocators`. Refer to the type as `OnStackAllocatorHeader` in declarations that use this module.
+  *>
+  struct OnStackAllocatorHeader;
+
+  <*
+    The SimpleHeapAllocator implements a simple heap allocator on top of an allocator function.
+
+    It uses the given allocator function to allocate memory from some source, but never frees it.
+    This allocator is intended to be used in environments where there isn't any native libc malloc,
+    and it has to be emulated from a memory region, or wrapping linear memory as is the case for plain WASM.
+  *>
+  struct SimpleHeapAllocator;
+
+  <*
+    Availability: `@feat(!POSIX & !WIN32, !VMEM_TEMP)` or `@feat(POSIX, WIN32)`.
+  *>
+  struct TempAllocator;
+
+  <*
+    Availability: `@feat(!POSIX & !WIN32, !VMEM_TEMP)`.
+  *>
+  struct TempAllocatorPage;
+  <*
+    Represents tracking allocator in `core/mem/allocators`. Available operations include `allocations_tlist`, `has_leaks` and `allocated`.
+  *>
+  struct TrackingAllocator;
+
+  <*
+    Availability: `@feat(POSIX, WIN32)`.
+  *>
+  struct Vmem;
+  <*
+    Represents wasm memory in `core/mem/allocators`. Available operations include `allocate_block`.
+  *>
+  struct WasmMemory;
+
+  <*
+    The LibcAllocator is a wrapper around malloc to conform to the Allocator interface.
+
+    Availability: `@feat(LIBC)`.
+  *>
+  typedef LibcAllocator;
+  <*
+    Represents null allocator in `core/mem/allocators`. Available operations include `release`, `acquire` and `resize`.
+  *>
+  typedef NullAllocator;
+
+  <*
+    Opaque handle to a previous temp allocator state, returned by `push_pool` and consumed by `pop_pool`.
+  *>
+  typedef PoolState;

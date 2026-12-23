@@ -1,0 +1,282 @@
+# A `Hash` maps each of its unique keys to a specific value.
+class Hash < Enumerable,Object
+
+  # Otherwise if `obj` responds to `:to_hash`, calls `obj.to_hash` and returns the result.
+  def self.try_convert: (_ToHash[U, V]) -> ::Hash[U, V]
+
+  # Otherwise if `obj` responds to `:to_hash`, calls `obj.to_hash` and returns the result.
+  def self.try_convert: (untyped) -> (::Hash[untyped, untyped] | nil)
+
+  # Returns `true` if any element satisfies a given criterion; `false` otherwise.
+  def any?: () -> bool
+
+  # Returns `true` if any element satisfies a given criterion; `false` otherwise.
+  def any?: (untyped pattern) -> bool
+
+  # Returns `true` if any element satisfies a given criterion; `false` otherwise.
+  def any?: () { (K, V) -> boolish } -> bool
+
+  # Returns `nil` if key `key` is not found.
+  def assoc: (K arg0) -> [ K, V ]?
+
+  # Removes all hash entries; returns `self`.
+  def clear: () -> Hash
+
+  # Returns a copy of `self` with all `nil`-valued entries removed: h = {foo: 0, bar: nil, baz: 2, bat: nil} h1 = h.compact h1 # => {:foo=>0, :baz=>2}
+  def compact: () -> ::Hash[K, V]
+
+  # Returns `nil` if no entries were removed.
+  def compact!: () -> self?
+
+  # Sets `self` to consider only identity in comparing keys; two keys are considered the same only if they are the same object; returns `self`.
+  def compare_by_identity: () -> Hash
+
+  # Returns `true` if #compare_by_identity has been called, `false` otherwise.
+  def compare_by_identity?: () -> bool
+
+  # Supply key-value pairs for hash pattern matching. The array of requested keys can be nil when the full mapping is needed.
+  def deconstruct_keys: (Array[K] | nil) -> Hash
+
+  # Returns the default value for the given `key`. The returned value will be determined either by the default proc or by the default value. See [Default Values](rdoc-ref:Hash@Default+Values).
+  def default: (?K arg0) -> V?
+
+  # Returns the default proc for `self` (see Default Values): h = {} h.default_proc # => nil h.default_proc = proc {|hash, key| "Default value for #{key}" } h.default_proc.class # => Proc
+  def default_proc: () -> (Proc | nil)
+
+  # Deletes the entry for the given `key` and returns its associated value.
+  def delete: (K arg0) -> V?
+
+  # Deletes the entry for the given `key` and returns its associated value.
+  def delete: (K arg0) { (K arg0) -> U } -> (U | V)
+
+  # If no block given, returns a new Enumerator: h = {foo: 0, bar: 1, baz: 2} e = h.delete_if # => #<Enumerator: {:foo=>0, :bar=>1, :baz=>2}:delete_if> e.each { |key, value| value > 0 } # => {:foo=>0}
+  def delete_if: () { (K, V) -> boolish } -> Hash
+
+  # If no block given, returns a new Enumerator: h = {foo: 0, bar: 1, baz: 2} e = h.delete_if # => #<Enumerator: {:foo=>0, :bar=>1, :baz=>2}:delete_if> e.each { |key, value| value > 0 } # => {:foo=>0}
+  def delete_if: () -> ::Enumerator[[ K, V ], self]
+
+  # Finds and returns the object in nested objects that is specified by `key` and `identifiers`. The nested objects may be instances of various classes. See [Dig Methods](rdoc-ref:dig_methods.rdoc).
+  def dig: (K, *untyped) -> untyped
+
+  # Output: foo: 0 bar: 1 baz: 2
+  def each: () { ([ K, V ] arg0) -> untyped } -> Hash
+
+  # Output: foo: 0 bar: 1 baz: 2
+  def each: () -> ::Enumerator[[ K, V ], self]
+
+  # Output: foo bar baz
+  def each_key: () { (K arg0) -> untyped } -> ::Hash[K, V]
+
+  # Output: foo bar baz
+  def each_key: () -> ::Enumerator[K, self]
+
+  # Alias for `each`.
+  def each_pair: () { ([ K, V ] arg0) -> untyped } -> Hash
+
+  # Alias for `each`.
+  def each_pair: () -> ::Enumerator[[ K, V ], self]
+
+  # Output: 0 1 2
+  def each_value: () { (V arg0) -> untyped } -> Hash
+
+  # Output: 0 1 2
+  def each_value: () -> ::Enumerator[V, self]
+
+  # Returns `true` if there are no hash entries, `false` otherwise: {}.empty? # => true {foo: 0, bar: 1, baz: 2}.empty? # => false
+  def empty?: () -> bool
+
+  # Returns `true` if all of the following are true: * `object` is a `Hash` object. * `hash` and `object` have the same keys (regardless of order). * For each key `key`, `h[key].eql?(object[key])`.
+  def eql?: (untyped) -> bool
+
+  # Any given `keys` that are not found are ignored.
+  def except: (*K) -> ::Hash[K, V]
+
+  # Raises KeyError if neither `default_value` nor a block was given.
+  def fetch: (K arg0) -> V
+
+  # Raises KeyError if neither `default_value` nor a block was given.
+  def fetch: (K arg0, X arg1) -> (V | X)
+
+  # Raises KeyError if neither `default_value` nor a block was given.
+  def fetch: (K arg0) { (K arg0) -> X } -> (V | X)
+
+  # Returns a new empty Array if no arguments given.
+  def fetch_values: (*K) -> ::Array[V]
+
+  # Returns a new empty Array if no arguments given.
+  def fetch_values: (*K) { (K) -> X } -> ::Array[V | X]
+
+  # Returns a new Enumerator if no block given: h = {foo: 0, bar: 1, baz: 2} e = h.select # => #<Enumerator: {:foo=>0, :bar=>1, :baz=>2}:select> e.each {|key, value| value < 2 } # => {:foo=>0, :bar=>1}
+  def filter: () { (K, V) -> boolish } -> ::Hash[K, V]
+
+  # Returns a new Enumerator if no block given: h = {foo: 0, bar: 1, baz: 2} e = h.select # => #<Enumerator: {:foo=>0, :bar=>1, :baz=>2}:select> e.each {|key, value| value < 2 } # => {:foo=>0, :bar=>1}
+  def filter: () -> ::Enumerator[[ K, V ], ::Hash[K, V]]
+
+  # Returns `self`, whose entries are those for which the block returns a truthy value: h = {foo: 0, bar: 1, baz: 2} h.select! {|key, value| value < 2 } => {:foo=>0, :bar=>1}
+  def filter!: () { (K, V) -> boolish } -> self?
+
+  # Returns `self`, whose entries are those for which the block returns a truthy value: h = {foo: 0, bar: 1, baz: 2} h.select! {|key, value| value < 2 } => {:foo=>0, :bar=>1}
+  def filter!: () -> ::Enumerator[[ K, V ], self?]
+
+  # Returns a new Array object that is a 1-dimensional flattening of `self`.
+  def flatten: () -> ::Array[K | V]
+
+  # Returns a new Array object that is a 1-dimensional flattening of `self`.
+  def flatten: (1 level) -> ::Array[K | V]
+
+  # Returns a new Array object that is a 1-dimensional flattening of `self`.
+  def flatten: (Integer level) -> Array[untyped]
+
+  # Returns `true` if `key` is a key in `self`, otherwise `false`.
+  def has_key?: (K arg0) -> bool
+
+  # Returns `true` if `value` is a value in `self`, otherwise `false`.
+  def has_value?: (V arg0) -> bool
+
+  # Returns the Integer hash-code for the hash.
+  def hash: () -> Integer
+
+  # Alias for `has_key?`. Returns `true` if `key` is a key in `self`, otherwise `false`.
+  def include?: (K arg0) -> bool
+
+  # Returns a new String containing the hash entries:
+  def inspect: () -> String
+
+  # Overwrites any repeated new keys: (see [Entry Order](rdoc-ref:Hash@Entry+Order)): h = {foo: 0, bar: 0, baz: 0} h.invert # => {0=>:baz}
+  def invert: () -> ::Hash[V, K]
+
+  # Returns a new Enumerator if no block given: h = {foo: 0, bar: 1, baz: 2} e = h.keep_if # => #<Enumerator: {:foo=>0, :bar=>1, :baz=>2}:keep_if> e.each { |key, value| key.start_with?('b') } # => {:bar=>1, :baz=>2}
+  def keep_if: () { (K, V) -> boolish } -> Hash
+
+  # Returns a new Enumerator if no block given: h = {foo: 0, bar: 1, baz: 2} e = h.keep_if # => #<Enumerator: {:foo=>0, :bar=>1, :baz=>2}:keep_if> e.each { |key, value| key.start_with?('b') } # => {:bar=>1, :baz=>2}
+  def keep_if: () -> ::Enumerator[[ K, V ], self]
+
+  # Returns `nil` if no such value is found.
+  def key: (V) -> K?
+
+  # Alias for `has_key?`. Returns `true` if `key` is a key in `self`, otherwise `false`.
+  def key?: (K arg0) -> bool
+
+  # Returns a new Array containing all keys in `self`: h = {foo: 0, bar: 1, baz: 2} h.keys # => [:foo, :bar, :baz]
+  def keys: () -> ::Array[K]
+
+  # Returns the count of entries in `self`:
+  def length: () -> Integer
+
+  # Alias for `has_key?`. Returns `true` if `key` is a key in `self`, otherwise `false`.
+  def member?: (K arg0) -> bool
+
+  # Returns the new `Hash` formed by merging each of `other_hashes` into a copy of `self`.
+  def merge: (*::Hash[A, B] other_hashes) -> ::Hash[A | K, B | V]
+
+  # Returns the new `Hash` formed by merging each of `other_hashes` into a copy of `self`.
+  def merge: (*::Hash[A, B] other_hashes) { (K key, V oldval, B newval) -> C } -> ::Hash[A | K, B | V | C]
+
+  # Merges each of `other_hashes` into `self`; returns `self`.
+  def merge!: (*::Hash[K, V] other_hashes) -> Hash
+
+  # Merges each of `other_hashes` into `self`; returns `self`.
+  def merge!: (*::Hash[K, V] other_hashes) { (K key, V oldval, V newval) -> V } -> Hash
+
+  # Returns `nil` if no such value found.
+  def rassoc: (V) -> [ K, V ]?
+
+  # Rebuilds the hash table by recomputing the hash index for each key; returns `self`.
+  def rehash: () -> Hash
+
+  # Returns a new Enumerator if no block given: h = {foo: 0, bar: 1, baz: 2} e = h.reject # => #<Enumerator: {:foo=>0, :bar=>1, :baz=>2}:reject> h1 = e.each {|key, value| key.start_with?('b') } h1 # => {:foo=>0}
+  def reject: () -> ::Enumerator[[ K, V ], ::Hash[K, V]]
+
+  # Returns a new Enumerator if no block given: h = {foo: 0, bar: 1, baz: 2} e = h.reject # => #<Enumerator: {:foo=>0, :bar=>1, :baz=>2}:reject> h1 = e.each {|key, value| key.start_with?('b') } h1 # => {:foo=>0}
+  def reject: () { (K, V) -> boolish } -> ::Hash[K, V]
+
+  # Returns `nil` if no entries are removed.
+  def reject!: () -> ::Enumerator[[ K, V ], self?]
+
+  # Returns `nil` if no entries are removed.
+  def reject!: () { (K, V) -> boolish } -> self?
+
+  # Replaces the entire contents of `self` with the contents of `other_hash`; returns `self`: h = {foo: 0, bar: 1, baz: 2} h.replace({bat: 3, bam: 4}) # => {:bat=>3, :bam=>4}
+  def replace: (Hash[K, V]) -> Hash
+
+  # Alias for `filter`.
+  def select: () { (K, V) -> ::boolish } -> ::Hash[K, V]
+
+  # Alias for `filter`.
+  def select: () -> ::Enumerator[[ K, V ], ::Hash[K, V]]
+
+  # Alias for `filter!`. Returns `self`, whose entries are those for which the block returns a truthy value: h = {foo: 0, bar: 1, baz: 2} h.select! {|key, value| value < 2 } => {:foo=>0, :bar=>1}
+  def select!: () { (K, V) -> ::boolish } -> self?
+
+  # Alias for `filter!`. Returns `self`, whose entries are those for which the block returns a truthy value: h = {foo: 0, bar: 1, baz: 2} h.select! {|key, value| value < 2 } => {:foo=>0, :bar=>1}
+  def select!: () -> ::Enumerator[[ K, V ], self?]
+
+  # Returns nil if the hash is empty.
+  def shift: () -> [ K, V ]?
+
+  # Alias for `length`. Returns the count of entries in `self`:
+  def size: () -> ::Integer
+
+  # Any given `keys` that are not found are ignored.
+  def slice: (*K) -> ::Hash[K, V]
+
+  # Alias for `[]=`. Associates the given `value` with the given `key`; returns `value`.
+  def store: (K arg0, V arg1) -> V
+
+  # Returns a new Array of 2-element Array objects; each nested Array contains a key-value pair from `self`: h = {foo: 0, bar: 1, baz: 2} h.to_a # => [[:foo, 0], [:bar, 1], [:baz, 2]]
+  def to_a: () -> ::Array[[ K, V ]]
+
+  # For an instance of `Hash`, returns `self`.
+  def to_h: () -> Hash[K, V]
+
+  # For an instance of `Hash`, returns `self`.
+  def to_h: () { (K, V) -> [ A, B ] } -> Hash[A, B]
+
+  # Returns `self`.
+  def to_hash: () -> Hash
+
+  # Returns a Proc object that maps a key to its value: h = {foo: 0, bar: 1, baz: 2} proc = h.to_proc proc.class # => Proc proc.call(:foo) # => 0 proc.call(:bar) # => 1 proc.call(:nosuch) # => nil
+  def to_proc: () -> ^(K) -> V?
+
+  # Alias for `inspect`. Returns a new String containing the hash entries:
+  def to_s: () -> ::String
+
+  # Returns a new `Hash` object; each entry has: * A key provided by the block. * The value from `self`.
+  def transform_keys: () -> Enumerator[K, Hash[untyped, V]]
+
+  # Returns a new `Hash` object; each entry has: * A key provided by the block. * The value from `self`.
+  def transform_keys: () { (K) -> A } -> Hash[A, V]
+
+  # Same as Hash#transform_keys but modifies the receiver in place instead of returning a new hash.
+  def transform_keys!: () -> Enumerator[K, self]
+
+  # Same as Hash#transform_keys but modifies the receiver in place instead of returning a new hash.
+  def transform_keys!: () { (K) -> K } -> Hash
+
+  # Returns a new `Hash` object; each entry has: * A key from `self`. * A value provided by the block.
+  def transform_values: () -> Enumerator[V, Hash[K, untyped]]
+
+  # Returns a new `Hash` object; each entry has: * A key from `self`. * A value provided by the block.
+  def transform_values: () { (V) -> A } -> Hash[K, A]
+
+  # Returns a new Enumerator if no block given: h = {foo: 0, bar: 1, baz: 2} e = h.transform_values! # => #<Enumerator: {:foo=>0, :bar=>100, :baz=>200}:transform_values!> h1 = e.each {|value| value * 100} h1 # => {:foo=>0, :bar=>100, :baz=>200}
+  def transform_values!: () -> Enumerator[V, self]
+
+  # Returns a new Enumerator if no block given: h = {foo: 0, bar: 1, baz: 2} e = h.transform_values! # => #<Enumerator: {:foo=>0, :bar=>100, :baz=>200}:transform_values!> h1 = e.each {|value| value * 100} h1 # => {:foo=>0, :bar=>100, :baz=>200}
+  def transform_values!: () { (V) -> V } -> Hash
+
+  # Alias for `merge!`. Merges each of `other_hashes` into `self`; returns `self`.
+  def update: (*::Hash[K, V] other_hashes) -> Hash
+
+  # Alias for `merge!`. Merges each of `other_hashes` into `self`; returns `self`.
+  def update: (*::Hash[K, V] other_hashes) { (K key, V oldval, V newval) -> V } -> Hash
+
+  # Alias for `has_value?`. Returns `true` if `value` is a value in `self`, otherwise `false`.
+  def value?: (V arg0) -> bool
+
+  # Returns a new Array containing all values in `self`: h = {foo: 0, bar: 1, baz: 2} h.values # => [0, 1, 2]
+  def values: () -> ::Array[V]
+
+  # The [default values](rdoc-ref:Hash@Default+Values) are returned for any keys that are not found: h.values_at(:hello, :foo) # => [nil, 0]
+  def values_at: (*K arg0) -> ::Array[V?]
+end

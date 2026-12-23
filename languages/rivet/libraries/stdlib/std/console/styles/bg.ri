@@ -1,0 +1,49 @@
+import std/console/styles;
+
+/// Use `styles.bg_black(msg: string)`. Returns `string`.
+pub func bg_black(msg: string) -> string;
+
+/// Use `styles.bg_blue(msg: string)`. Returns `string`.
+pub func bg_blue(msg: string) -> string;
+
+/// Use `styles.bg_cyan(msg: string)`. Returns `string`.
+pub func bg_cyan(msg: string) -> string;
+
+/// Use `styles.bg_green(msg: string)`. Returns `string`.
+pub func bg_green(msg: string) -> string;
+
+/// Use `styles.bg_magenta(msg: string)`. Returns `string`.
+pub func bg_magenta(msg: string) -> string;
+
+/// Use `styles.bg_red(msg: string)`. Returns `string`.
+pub func bg_red(msg: string) -> string;
+
+/// Use `styles.bg_white(msg: string)`. Returns `string`.
+pub func bg_white(msg: string) -> string;
+
+/// Use `styles.bg_yellow(msg: string)`. Returns `string`.
+pub func bg_yellow(msg: string) -> string;
+
+/// Use `styles.bg_bright_black(msg: string)`. Returns `string`.
+pub func bg_bright_black(msg: string) -> string;
+
+/// Use `styles.bg_bright_blue(msg: string)`. Returns `string`.
+pub func bg_bright_blue(msg: string) -> string;
+
+/// Use `styles.bg_bright_cyan(msg: string)`. Returns `string`.
+pub func bg_bright_cyan(msg: string) -> string;
+
+/// Use `styles.bg_bright_green(msg: string)`. Returns `string`.
+pub func bg_bright_green(msg: string) -> string;
+
+/// Use `styles.bg_bright_magenta(msg: string)`. Returns `string`.
+pub func bg_bright_magenta(msg: string) -> string;
+
+/// Use `styles.bg_bright_red(msg: string)`. Returns `string`.
+pub func bg_bright_red(msg: string) -> string;
+
+/// Use `styles.bg_bright_white(msg: string)`. Returns `string`.
+pub func bg_bright_white(msg: string) -> string;
+
+/// Use `styles.bg_bright_yellow(msg: string)`. Returns `string`.
+pub func bg_bright_yellow(msg: string) -> string;

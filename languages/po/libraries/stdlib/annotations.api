@@ -1,0 +1,34 @@
+--- Carry a comment extracted from the source. The extraction tool refreshes it when rebuilding the catalog.
+---@keyword #.
+
+--- List source references such as `src/menu.c:42`. Multiple locations may share one message.
+---@keyword #:
+
+--- Begin a comma-separated flag list. Review entries marked `fuzzy` before compilation.
+---@keyword #,
+
+--- Retain an obsolete translation for reference. Removed messages stay outside the compiled catalog.
+---@keyword #~
+
+--- Mark a message with C printf directives. Preserve argument types and positions across translations.
+---@keyword c-format
+
+--- Mark a string containing literal percent signs that could be mistaken for C format directives.
+---@keyword no-c-format
+
+--- Check percent-style Python substitutions, including mapping keys such as `%(name)s`.
+---@keyword python-format
+
+--- Check the replacement fields used by Python's `str.format`.
+---@keyword python-brace-format
+
+--- Translate the first plural form. Add one indexed translation per form required by the catalog header.
+---@keyword msgstr[0]
+
+--- Preserve the previous source text, for example `#| msgid "Old title"`.
+--- Compare it with the current message when reviewing a fuzzy translation.
+---@keyword #|
+
+--- Keep this message on its original lines when the catalog is rewritten.
+--- Use `#, no-wrap` to preserve deliberate formatting.
+---@keyword no-wrap

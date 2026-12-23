@@ -1,0 +1,4 @@
+--- Close one direction of a GNU awk two-way pipe. Pass `"to"` after the last write or `"from"` after reading. Use the same expression that opened the pipe.
+---@function close(expression, how)
+---@return number
+---@provider GNU awk

@@ -1,0 +1,9 @@
+--- Action to take if a single acceptable document is not found
+--- Module `mod_negotiation`. Requires `AllowOverride FileInfo`.
+---@directive ForceLanguagePriority
+---@syntax ForceLanguagePriority None|Prefer|Fallback [Prefer|Fallback]
+
+--- The precedence of language variants for cases where the client does not express a preference
+--- Module `mod_negotiation`. Requires `AllowOverride FileInfo`.
+---@directive LanguagePriority
+---@syntax LanguagePriority MIME-lang [MIME-lang] ...

@@ -1,0 +1,23 @@
+--- Class containing the static entry point.
+---@directive --main
+
+--- Add a directory to the class search path.
+---@directive --class-path
+
+--- Select a haxelib library and optionally a version.
+---@directive --library
+
+--- Set a conditional compilation flag.
+---@directive --define
+
+--- Execute through the interpreter.
+---@directive --interp
+
+--- Write JavaScript to the given output file.
+---@directive --js
+
+--- Write Neko bytecode.
+---@directive --neko
+
+--- Begin another compilation in this file.
+---@directive --next

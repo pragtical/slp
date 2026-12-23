@@ -1,0 +1,66 @@
+/// Access `ErrnoError` from `core`.
+pub alias ErrnoError := c.ErrnoError;
+
+/// Use `last_errno_error()`. Returns `c.ErrnoError`.
+pub func last_errno_error() -> c.ErrnoError;
+
+/// This trait is used for errors throwed with result types (!T).
+pub trait Throwable {
+
+}
+
+/// Use `InvalidArgumentError` from `core`.
+pub struct InvalidArgumentError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `OutOfMemoryError` from `core`.
+pub struct OutOfMemoryError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `ReadFailedError` from `core`.
+pub struct ReadFailedError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `InvalidSyntaxError` from `core`.
+pub struct InvalidSyntaxError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `InvalidBaseError` from `core`.
+pub struct InvalidBaseError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `InvalidBitSizeError` from `core`.
+pub struct InvalidBitSizeError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `ValueOutOfRangeError` from `core`.
+pub struct ValueOutOfRangeError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}

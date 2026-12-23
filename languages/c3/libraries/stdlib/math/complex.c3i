@@ -1,0 +1,96 @@
+<*
+  Use `import std::math::complex;` for complex support. The module provides `ComplexNumber`.
+*>
+module std::math::complex;
+  <*
+    Identity constant used by `math/complex`. Refer to the named constant so the value follows the selected target.
+  *>
+  const ComplexNumber IDENTITY;
+  <*
+    Imaginary constant used by `math/complex`. Refer to the named constant so the value follows the selected target.
+  *>
+  const ComplexNumber IMAGINARY;
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? ComplexNumber.to_format(&self, Formatter* f);
+  <*
+    Add corresponding components.
+  *>
+  macro ComplexNumber ComplexNumber.add(self, ComplexNumber b);
+  <*
+    Add each for `ComplexNumber`. Usage: `value.add_each(b)`.
+  *>
+  macro ComplexNumber ComplexNumber.add_each(self, Real b);
+  <*
+    Add real for `ComplexNumber`. Usage: `value.add_real(r)`.
+  *>
+  macro ComplexNumber ComplexNumber.add_real(self, Real r);
+  <*
+    Update the receiver in place with the result of add. Copy the operand first if its original value is still needed.
+  *>
+  macro ComplexNumber ComplexNumber.add_this(&self, ComplexNumber b);
+  <*
+    Return the conjugate, preserving the real part and reversing the sign of the imaginary components.
+  *>
+  macro ComplexNumber ComplexNumber.conjugate(self);
+  <*
+    Div for `ComplexNumber`. Usage: `value.div(b)`.
+  *>
+  macro ComplexNumber ComplexNumber.div(self, ComplexNumber b);
+  <*
+    Div real for `ComplexNumber`. Usage: `value.div_real(r)`.
+  *>
+  macro ComplexNumber ComplexNumber.div_real(self, Real r);
+  <*
+    Div real inverse for `ComplexNumber`. Usage: `value.div_real_inverse(r)`.
+  *>
+  macro ComplexNumber ComplexNumber.div_real_inverse(ComplexNumber c, Real r);
+  <*
+    Compute the multiplicative inverse. The input must be invertible.
+  *>
+  macro ComplexNumber ComplexNumber.inverse(self);
+  <*
+    Compute the product.
+  *>
+  macro ComplexNumber ComplexNumber.mul(self, ComplexNumber b);
+  <*
+    Reverse the sign of each component.
+  *>
+  macro ComplexNumber ComplexNumber.negate(self);
+  <*
+    Apply a scale factor along each coordinate axis.
+  *>
+  macro ComplexNumber ComplexNumber.scale(self, Real r);
+  <*
+    Subtract corresponding components.
+  *>
+  macro ComplexNumber ComplexNumber.sub(self, ComplexNumber b);
+  <*
+    Sub each for `ComplexNumber`. Usage: `value.sub_each(b)`.
+  *>
+  macro ComplexNumber ComplexNumber.sub_each(self, Real b);
+  <*
+    Sub real for `ComplexNumber`. Usage: `value.sub_real(r)`.
+  *>
+  macro ComplexNumber ComplexNumber.sub_real(self, Real r);
+  <*
+    Sub real inverse for `ComplexNumber`. Usage: `value.sub_real_inverse(r)`.
+  *>
+  macro ComplexNumber ComplexNumber.sub_real_inverse(self, Real r);
+  <*
+    Update the receiver in place with the result of sub. Copy the operand first if its original value is still needed.
+  *>
+  macro ComplexNumber ComplexNumber.sub_this(&self, ComplexNumber b);
+  <*
+    Compare corresponding components for equality. For approximate floating-point comparisons use a tolerance.
+  *>
+  macro bool ComplexNumber.equals(self, ComplexNumber b);
+  <*
+    Equals real for `ComplexNumber`. Usage: `value.equals_real(r)`.
+  *>
+  macro bool ComplexNumber.equals_real(self, Real r);
+  <*
+    Represents complex number in `math/complex`. Available operations include `to_format`, `add` and `add_each`.
+  *>
+  union ComplexNumber;

@@ -1,0 +1,4 @@
+--- Provides information about the target machine -- the machine on which the compiled binary's output will run. Hence, this object should only be used while cross-compiling a compiler. See Cross-compilation.
+---@object target_machine
+---@container target_machine
+---@extends build_machine

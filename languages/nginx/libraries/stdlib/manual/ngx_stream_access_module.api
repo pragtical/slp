@@ -1,0 +1,14 @@
+--- Allows access for the specified network or address. If the special value unix: is specified, allows access for all UNIX-domain sockets.
+--- Valid contexts: `stream, server`.
+---@directive allow
+---@syntax allow address | CIDR | unix: | all;
+
+--- Denies access for the specified network or address. If the special value unix: is specified, denies access for all UNIX-domain sockets.
+--- Valid contexts: `stream, server`.
+---@directive deny
+---@syntax deny address | CIDR | unix: | all;
+
+--- Allows access for the specified network or address. If the special value unix: is specified, allows access for all UNIX-domain sockets.
+--- Valid contexts: `stream, server`.
+---@directive ngx_stream_access_module
+---@syntax allow address | CIDR | unix: | all;

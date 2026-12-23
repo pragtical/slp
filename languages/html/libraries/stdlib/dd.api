@@ -1,0 +1,6 @@
+--- The dd element represents the description, definition, or value, part of a term-description group in a description list (dl element).
+---@element dd
+
+--- If the value of this attribute is set to `yes`, the definition text will not wrap. The default value is `no`.
+---@attribute nowrap
+---@scope dd

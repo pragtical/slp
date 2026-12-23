@@ -1,0 +1,63 @@
+--- Thread-first macro. Take the first value and splice it into the second form as its first argument. The value of the second form is spliced into the first arg of the third, etc.
+---@function ->(val, ...)
+---@return macro
+
+--- Thread-last macro. Same as ->, except splices the value into the last position of each form rather than the first.
+---@function ->>(val, ...)
+---@return macro
+
+--- Nil-safe thread-first macro. Same as -> except will short-circuit with nil when it encounters a nil value.
+---@function -?>(val, ?e, ...)
+---@return macro
+
+--- Nil-safe thread-last macro. Same as ->> except will short-circuit with nil when it encounters a nil value.
+---@function -?>>(val, ?e, ...)
+---@return macro
+
+--- Nil-safe table look up. Same as . (dot), except will short-circuit with nil when it encounters a nil value in any of subsequent keys.
+---@function ?.(tbl, ...)
+---@return macro
+
+--- Evaluate val and splice it into the first argument of subsequent forms.
+---@function doto(val, ...)
+---@return macro
+
+--- Like `let`, but invokes (v:close) on each binding after evaluating the body. The body is evaluated inside `xpcall` so that bound values will be closed upon encountering an error before propagating it.
+---@function with-open(closable-bindings, ...)
+---@return macro
+
+--- Return a sequential table made by advancing a range as specified by for, and evaluating an expression that returns values to be inserted sequentially into the table. This can be thought of as a range comprehension. If the body evaluates to nil that element is omitted. For example, (fcollect [i 1 10 2] (when (not= i 3) (* i i))) returns [1 25 49 81] Supports an &into clause after the range to put results in an existing table. Supports early termination with an &until clause.
+---@function fcollect(iter-tbl, value-expr, ...)
+---@return macro
+
+--- Accumulation macro. It takes a binding table and an expression as its arguments. In the binding table, the first form starts out bound to the second value, which is an initial accumulator. The rest are an iterator binding table in the format `each` takes. It runs through the iterator in each step of which the given expression is evaluated, and the accumulator is set to the value of the expression. It eventually returns the final value of the accumulator. For example, (accumulate [total 0 _ n (pairs {:apple 2 :orange 3})] (+ total n)) returns 5
+---@function accumulate(iter-tbl, body, ...)
+---@return macro
+
+--- Identical to accumulate, but after the accumulator the binding table is the same as `for` instead of `each`. Like collect to fcollect, will iterate over a numerical range like `for` rather than an iterator.
+---@function faccumulate(iter-tbl, body, ...)
+---@return macro
+
+--- Function literal with nil-checked arguments. Like `fn`, but will throw an exception if a declared argument is passed in as nil, unless that argument's name begins with a question mark.
+---@function λ(...)
+---@return macro
+
+--- Create a function of arity n that applies its arguments to f. Deprecated.
+---@function pick-args(n, f)
+---@return macro
+
+--- Define a single macro.
+---@function macro(name, ...)
+---@return macro
+
+--- Print the resulting form after performing macroexpansion. With a second argument, returns expanded form as a string instead of printing.
+---@function macrodebug(form, return?)
+---@return macro
+
+--- Bind a table of macros from each macro module according to a binding form. Each binding form can be either a symbol or a k/v destructuring table. Example: (import-macros mymacros :my-macros ; bind to symbol {:macro1 alias : macro2} :proj.macros) ; import by name
+---@function import-macros(binding1, module-name1, ...)
+---@return macro
+
+--- Enter into a debug REPL and print the message when condition is false/nil. Works as a drop-in replacement for Lua's `assert`. REPL `,return` command returns values to assert in place to continue execution.
+---@function assert-repl(condition, ...)
+---@return macro

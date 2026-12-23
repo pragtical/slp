@@ -1,0 +1,15 @@
+<*
+Best for security-focused applications.
+See std::hash::siphash for more information.
+*>
+module std::hash::siphash48;
+
+  <*
+    Alias for `SipHash { ulong, 4, 8 }` in `std::hash::siphash48`.
+  *>
+  alias SipHash48;
+
+  <*
+    Alias for `siphash::hash { ulong, 4, 8 }` in `std::hash::siphash48`.
+  *>
+  alias hash;

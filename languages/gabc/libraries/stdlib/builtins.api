@@ -1,0 +1,20 @@
+--- Title of the chant.
+---@property name
+
+--- Mode of the melody.
+---@property mode
+
+--- Short label by the initial.
+---@property annotation
+
+--- Text placed by the score heading.
+---@property commentary
+
+--- Author of the piece.
+---@property author
+
+--- Copyright information for the source.
+---@property copyright
+
+--- Liturgical role of the chant.
+---@property office-part

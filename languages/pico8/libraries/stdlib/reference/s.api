@@ -1,0 +1,119 @@
+--- Draws a sprite, or a range of sprites, on the screen.
+--- - n: The sprite number. When drawing a range of sprites, this is the upper-left corner.
+--- - x: The x coordinate.
+--- - y: The y coordinate.
+--- - w: The width of the range, as a number of sprites. Non-integer values may be used to draw partial sprites. The default is 1.0.
+--- - h: The height of the range, as a number of sprites. Non-integer values may be used to draw partial sprites. The default is 1.0.
+--- - flip_x: If true, the sprite is drawn inverted left to right. The default is false.
+--- - flip_y: If true, the sprite is drawn inverted top to bottom. The default is false.
+---@function spr( n, x, y, [w,] [h,] [flip_x,] [flip_y] )
+---@syntax spr( n, x, y, [w,] [h,] [flip_x,] [flip_y] )
+
+--- Gets the color value of a pixel on the sprite sheet.
+--- - x: The x coordinate on the sprite sheet.
+--- - y: The y coordinate on the sprite sheet.
+---@function sget( x, y )
+---@syntax sget( x, y )
+
+--- Sets the color value of a pixel on the sprite sheet.
+--- - x: The x coordinate on the sprite sheet.
+--- - y: The y coordinate on the sprite sheet.
+--- - c: The color value to set. If unspecified, the color of the current draw state will be used.
+---@function sset( x, y, [c] )
+---@syntax sset( x, y, [c] )
+
+--- Updates the metatable for a table.
+--- - tbl: The table whose metatable to modify.
+--- - metatbl: The new metatable.
+--- - return-value: The same tbl that was passed in.
+---@function setmetatable( tbl, metatbl )
+---@syntax setmetatable( tbl, metatbl )
+
+--- Gets the substring of a string.
+--- - str: The string.
+--- - start: The starting index, counting from 1 at the left, or -1 at the right.
+--- - end: The ending index, counting from 1 at the left, or -1 at the right. (default -1)
+---@function sub( str, start, [end] )
+---@syntax sub( str, start, [end] )
+
+--- Split a string into a table of elements delimited by the given separator (defaults to
+--- - str: The string.
+--- - separator: The separator (defaults to 
+--- - convert_numbers: When convert_numbers is true, numerical tokens are stored as numbers (defaults to true).
+---@function split( str, [separator,] [convert_numbers] )
+---@syntax split( str, [separator,] [convert_numbers] )
+
+--- Plays a sound effect.
+--- - n: The number of the sound effect to play (0-63), -1 to stop playing sound on the given channel, or -2 to release the sound of the given channel from looping.
+--- - channel: The channel to use for the sound effect (0-3). The default is -1, which chooses an available channel automatically. Can be -2 to stop playing the given sound effect on any channels it plays on.
+--- - offset: The note position in the sound effect to start playing (0-31). The default is 0 (the beginning).
+--- - length: The number of notes in the sound effect to play (0-31). The default is to play the entire sound effect.
+---@function sfx( n, [channel,] [offset,] [length] )
+---@syntax sfx( n, [channel,] [offset,] [length] )
+
+--- Calculates the sine of an angle.
+--- - angle: The angle, using a full circle range of 0.0-1.0 measured clockwise (0.0 to the right).
+---@function sin( angle )
+---@syntax sin( angle )
+
+--- Calculates the square root of a number.
+---@function sqrt( num )
+---@syntax sqrt( num )
+
+--- Draws a rectangle of pixels from the sprite sheet, optionally stretching the image to fit a rectangle on the screen.
+--- - sx: The x coordinate of the upper left corner of the rectangle in the sprite sheet.
+--- - sy: The y coordinate of the upper left corner of the rectangle in the sprite sheet.
+--- - sw: The width of the rectangle in the sprite sheet, as a number of pixels.
+--- - sh: The height of the rectangle in the sprite sheet, as a number of pixels.
+--- - dx: The x coordinate of the upper left corner of the rectangle area of the screen.
+--- - dy: The y coordinate of the upper left corner of the rectangle area of the screen.
+--- - dw: The width of the rectangle area of the screen. The default is to match the image width (sw).
+--- - dh: The height of the rectangle area of the screen. The default is to match the image height (sh).
+--- - flip_x: If true, the image is drawn inverted left to right. The default is false.
+--- - flip_y: If true, the image is drawn inverted top to bottom. The default is false.
+---@function sspr( sx, sy, sw, sh, dx, dy, [dw,] [dh,] [flip_x,] [flip_y] )
+---@syntax sspr( sx, sy, sw, sh, dx, dy, [dw,] [dh,] [flip_x,] [flip_y] )
+
+--- Initializes the random number generator with an explicit seed value.
+---@function srand( val )
+---@syntax srand( val )
+
+--- Shifts the bits of a number to the left.
+--- Deprecated by PICO-8.
+---@function shl( num, bits )
+---@syntax shl( num, bits )
+
+--- Returns the sign of a number, 1 for positive, -1 for negative
+---@function sgn( [number] )
+---@syntax sgn( [number] )
+
+--- Shifts the bits of a number to the right.
+--- Deprecated by PICO-8.
+---@function shr( num, bits )
+---@syntax shr( num, bits )
+
+--- Returns information about the current runtime environment.
+--- - n: The ID of the information to return.
+---@function stat( n )
+---@syntax stat( n )
+
+--- Buffers and dispatches GPIO writes at the end of each frame, allowing clock cycling at higher and/or more regular speeds than is possible by manually bit-banging using poke() calls.
+--- - channel: the channel to fread from/write to
+--- - address: the PICO-8 memory location to read from/write to.
+--- - length: number of bytes to send. 1/8ths are allowed to send partial bit strings.
+---@function serial( channel, address, length)
+---@syntax serial( channel, address, length)
+
+--- Selects from the given parameters.
+--- - index: Index to return parameters from, or '#' to return number of parameters
+--- - ...: parameters
+---@function select( index, ... )
+---@syntax select( index, ... )
+
+--- Stops the program's execution and returns to the command prompt.
+--- - message: An optional message to print before stopping.
+--- - x: The x coordinate of the upper left corner to start printing.
+--- - y: The y coordinate of the upper left corner to start printing.
+--- - col: The color to use for the text.
+---@function stop( [message,] [x,] [y,] [col] )
+---@syntax stop( [message,] [x,] [y,] [col] )

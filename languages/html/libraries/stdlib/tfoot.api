@@ -1,0 +1,6 @@
+--- The tfoot element represents the block of rows that consist of the column summaries (footers) for the parent table element, if the tfoot element has a parent and it is a table.
+---@element tfoot
+
+--- This enumerated attribute specifies how horizontal alignment of each cell content will be handled.
+---@attribute align
+---@scope tfoot

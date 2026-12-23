@@ -1,0 +1,406 @@
+--- Without arguments or with the -p option, alias prints the list of aliases on the standard output in a form that allows them to be reused as input. 
+---@function alias
+---@return status
+---@syntax alias [-p] [name[=value] ...]
+
+--- Resume each suspended job jobspec in the background, as if it had been started with ‘&’. If jobspec is not supplied, the shell uses its notion of the current job. bg returns zero unless it is run when job control is not enabled, or, when run with job control enabled, any jobspec was not found or specifies a job that was started without job control.
+---@function bg
+---@return status
+---@syntax bg [jobspec ...]
+
+--- Display current Readline (see Command Line Editing) key and function bindings, bind a key sequence to a Readline function or macro or to a shell command, or set a Readline variable. Each non-option argument is a key binding or command as it would appear in a Readline initialization file (see Readline Init File), but each binding or command must be passed as a separate argument; e.g., ‘"\C-x\C-r":re-read-init-file’.
+---@function bind
+---@return status
+---@syntax bind [-m keymap] [-lsvSVX] bind [-m keymap] [-q function] [-u function] [-r keyseq] bind [-m keymap] -f filename bind [-m keymap] -x keyseq[: ]shell-command bind [-m keymap] keyseq:function-name bind [-m keymap] keyseq:readline-command bind [-m keymap] -p|-P [readline-command] bind readline-command-line
+---@option -P List current Readline function names and bindings. If arguments remain after option processing, bind treats them as readline command names and restricts output to those names.
+---@option -S Display Readline key sequences bound to macros and the strings they output.
+---@option -V List current Readline variable names and values.
+---@option -X List all key sequences bound to shell commands and the associated commands in a format that can be reused as an argument to a subsequent bind command.
+---@option -f Read key bindings from filename.
+---@option -l List the names of all Readline functions.
+---@option -m Use keymap as the keymap to be affected by the subsequent bindings. Acceptable keymap names are emacs, emacs-standard, emacs-meta, emacs-ctlx, vi, vi-move, vi-command, and vi-insert. vi is equivalent to vi-command (vi-move is also a synonym); emacs is equivalent to emacs-standard.
+---@option -p Display Readline function names and bindings in such a way that they can be used as an argument to a subsequent bind command or in a Readline initialization file. If arguments remain after option processing, bind treats them as readline command names and restricts output to those names.
+---@option -q Display key sequences that invoke the named Readline function.
+---@option -r Remove any current binding for keyseq.
+---@option -s Display Readline key sequences bound to macros and the strings they output in such a way that they can be used as an argument to a subsequent bind command or in a Readline initialization file.
+---@option -u Unbind all key sequences bound to the named Readline function.
+---@option -v Display Readline variable names and values in such a way that they can be used as an argument to a subsequent bind command or in a Readline initialization file.
+---@option -x Cause shell-command to be executed whenever keyseq is entered. 
+
+--- Exit from a for, while, until, or select loop. If n is supplied, break exits the nth enclosing loop. n must be greater than or equal to 1. The return status is zero unless n is not greater than or equal to 1.
+---@function break
+---@return status
+---@syntax break [n]
+
+--- Execute the specified shell builtin shell-builtin, passing it args, and return its exit status. This is useful when defining a shell function with the same name as a shell builtin, retaining the functionality of the builtin within the function. The return status is non-zero if shell-builtin is not a shell builtin command.
+---@function builtin
+---@return status
+---@syntax builtin [shell-builtin [args]]
+
+--- Returns the context of any active subroutine call (a shell function or a script executed with the . or source builtins).
+---@function caller
+---@return status
+---@syntax caller [expr]
+
+--- Change the current working directory to directory. If directory is not supplied, the value of the HOME shell variable is used as directory. If the shell variable CDPATH exists, and directory does not begin with a slash, cd uses it as a search path: cd searches each directory name in CDPATH for directory, with alternative directory names in CDPATH separated by a colon (‘:’). A null directory name in CDPATH means the same thing as the current directory.
+---@function cd
+---@return status
+---@syntax cd [-L] [-@] [directory] cd -P [-e] [-@] [directory]
+
+--- The command builtin runs command with arguments ignoring any shell function named command. 
+---@function command
+---@return status
+---@syntax command [-pVv] command [arguments ...]
+
+--- Generate possible completion matches for word according to the options, which may be any option accepted by the complete builtin with the exceptions of -p, -r, -D, -E, and -I, and write the matches to the standard output.
+---@function compgen
+---@return status
+---@syntax compgen [-V varname] [option] [word]
+
+--- Specify how arguments to each name should be completed.
+---@function complete
+---@return status
+---@syntax complete [-abcdefgjksuv] [-o comp-option] [-DEI] [-A action] [-G globpat] [-W wordlist] [-F function] [-C command] [-X filterpat] [-P prefix] [-S suffix] name [name ...] complete -pr [-DEI] [name ...]
+---@option -A The action may be one of the following to generate a list of possible completions:
+---@option -C command is executed in a subshell environment, and its output is used as the possible completions. Arguments are passed as with the -F option.
+---@option -F The shell function function is executed in the current shell environment. When it is executed, the first argument ($1) is the name of the command whose arguments are being completed, the second argument ($2) is the word being completed, and the third argument ($3) is the word preceding the word being completed, as described above (see Programmable Completion). When function finishes, programmable completion retrieves the possible completions from the value of the COMPREPLY array variable.
+---@option -G Expand the filename expansion pattern globpat to generate the possible completions.
+---@option -P Add prefix to the beginning of each possible completion after all other options have been applied.
+---@option -S Append suffix to each possible completion after all other options have been applied.
+---@option -W Split the wordlist using the characters in the IFS special variable as delimiters, and expand each resulting word. Shell quoting is honored within wordlist in order to provide a mechanism for the words to contain shell metacharacters or characters in the value of IFS. The possible completions are the members of the resultant list which match a prefix of the word being completed.
+---@option -o The comp-option controls several aspects of the compspec’s behavior beyond the simple generation of completions. comp-option may be one of:
+
+--- Modify completion options for each name according to the options, or for the currently-executing completion if no names are supplied. If no options are given, display the completion options for each name or the current completion. The possible values of option are those valid for the complete builtin described above.
+---@function compopt
+---@return status
+---@syntax compopt [-o option] [-DEI] [+o option] [name]
+
+--- continue resumes the next iteration of an enclosing for, while, until, or select loop. If n is supplied, Bash resumes the execution of the nth enclosing loop. n must be greater than or equal to 1. The return status is zero unless n is not greater than or equal to 1.
+---@function continue
+---@return status
+---@syntax continue [n]
+
+--- Declare variables and give them attributes. If no names are given, then display the values of variables or shell functions instead.
+---@function declare
+---@return status
+---@syntax declare [-aAfFgiIlnrtux] [-p] [name[=value] ...]
+---@option -A Each name is an associative array variable (see Arrays).
+---@option -a Each name is an indexed array variable (see Arrays).
+---@option -f Each name refers to a shell function.
+---@option -i The variable is to be treated as an integer; arithmetic evaluation (see Shell Arithmetic) is performed when the variable is assigned a value.
+---@option -l When the variable is assigned a value, all upper-case characters are converted to lower-case. The upper-case attribute is disabled.
+---@option -n Give each name the nameref attribute, making it a name reference to another variable. That other variable is defined by the value of name. All references, assignments, and attribute modifications to name, except for those using or changing the -n attribute itself, are performed on the variable referenced by name’s value. The nameref attribute cannot be applied to array variables.
+---@option -r Make names readonly. These names cannot then be assigned values by subsequent assignment statements or unset.
+---@option -t Give each name the trace attribute. Traced functions inherit the DEBUG and RETURN traps from the calling shell. The trace attribute has no special meaning for variables.
+---@option -u When the variable is assigned a value, all lower-case characters are converted to upper-case. The lower-case attribute is disabled.
+---@option -x Mark each name for export to subsequent commands via the environment.
+
+--- Without options, display the list of currently remembered directories. Directories are added to the list with the pushd command; the popd command removes directories from the list. The current directory is always the first directory in the stack.
+---@function dirs
+---@return status
+---@syntax dirs [-clpv] [+N | -N]
+---@option -c Clears the directory stack by deleting all of the elements.
+---@option -l Produces a listing using full pathnames; the default listing format uses a tilde to denote the home directory.
+---@option -p Causes dirs to print the directory stack with one entry per line.
+---@option -v Causes dirs to print the directory stack with one entry per line, prefixing each entry with its index in the stack.
+
+--- Without options, remove each id from the table of active jobs. Each id may be a job specification jobspec or a process ID pid; if id is a pid, disown uses the job containing pid as jobspec.
+---@function disown
+---@return status
+---@syntax disown [-ar] [-h] [id ...]
+
+--- Output the args, separated by spaces, terminated with a newline. The return status is 0 unless a write error occurs. If -n is specified, the trailing newline is not printed.
+---@function echo
+---@return status
+---@syntax echo [-neE] [arg ...]
+
+--- Enable and disable builtin shell commands. Disabling a builtin allows an executable file which has the same name as a shell builtin to be executed without specifying a full pathname, even though the shell normally searches for builtins before files.
+---@function enable
+---@return status
+---@syntax enable [-a] [-dnps] [-f filename] [name ...]
+
+--- The arguments are concatenated together into a single command, separated by spaces. Bash then reads and executes this command and returns its exit status as the exit status of eval. If there are no arguments or only empty arguments, the return status is zero.
+---@function eval
+---@return status
+---@syntax eval [arguments]
+
+--- If command is supplied, it replaces the shell without creating a new process. command cannot be a shell builtin or function. The arguments become the arguments to command If the -l option is supplied, the shell places a dash at the beginning of the zeroth argument passed to command. This is what the login program does. The -c option causes command to be executed with an empty environment. If -a is supplied, the shell passes name as the zeroth argument to command.
+---@function exec
+---@return status
+---@syntax exec [-cl] [-a name] [command [arguments]]
+
+--- Exit the shell, returning a status of n to the shell’s parent. If n is omitted, the exit status is that of the last command executed. Any trap on EXIT is executed before the shell terminates.
+---@function exit
+---@return status
+---@syntax exit [n]
+
+--- Mark each name to be passed to subsequently executed commands in the environment. If the -f option is supplied, the names refer to shell functions; otherwise the names refer to shell variables.
+---@function export
+---@return status
+---@syntax export [-fn] [-p] [name[=value]]
+
+--- Does nothing; returns a non-zero status.
+---@function false
+---@return status
+---@syntax false
+
+--- The first form selects a range of commands from first to last from the history list and displays or edits and re-executes them. Both first and last may be specified as a string (to locate the most recent command beginning with that string) or as a number (an index into the history list, where a negative number is used as an offset from the current command number).
+---@function fc
+---@return status
+---@syntax fc [-e ename] [-lnr] [first] [last] fc -s [pat=rep] [command]
+
+--- Resume the job jobspec in the foreground and make it the current job. If jobspec is not supplied, fg resumes the current job. The return status is that of the command placed into the foreground, or non-zero if run when job control is disabled or, when run with job control enabled, jobspec does not specify a valid job or jobspec specifies a job that was started without job control.
+---@function fg
+---@return status
+---@syntax fg [jobspec]
+
+--- getopts is used by shell scripts or functions to parse positional parameters and obtain options and their arguments. optstring contains the option characters to be recognized; if a character is followed by a colon, the option is expected to have an argument, which should be separated from it by whitespace. The colon (‘:’) and question mark (‘?’) may not be used as option characters.
+---@function getopts
+---@return status
+---@syntax getopts optstring name [arg ...]
+
+--- Each time hash is invoked, it remembers the full filenames of the commands specified as name arguments, so they need not be searched for on subsequent invocations. The commands are found by searching through the directories listed in $PATH. Any previously-remembered filename associated with name is discarded. The -p option inhibits the path search, and hash uses filename as the location of name.
+---@function hash
+---@return status
+---@syntax hash [-r] [-p filename] [-dt] [name]
+
+--- Display helpful information about builtin commands. If pattern is specified, help gives detailed help on all commands matching pattern as described below; otherwise it displays a list of all builtins and shell compound commands.
+---@function help
+---@return status
+---@syntax help [-dms] [pattern]
+---@option -d Display a short description of each pattern
+---@option -m Display the description of each pattern in a manpage-like format
+---@option -s Display only a short usage synopsis for each pattern
+
+--- With no options, display the history list with numbers. Entries prefixed with a ‘*’ have been modified. An argument of n lists only the last n entries. If the shell variable HISTTIMEFORMAT is set and not null, it is used as a format string for strftime(3) to display the time stamp associated with each displayed history entry. If history uses HISTTIMEFORMAT, it does not print an intervening space between the formatted time stamp and the history entry.
+---@function history
+---@return status
+---@syntax history [n] history -c history -d offset history -d start-end history [-anrw] [filename] history -ps arg
+---@option -a Append the "new" history lines to the history file. These are history lines entered since the beginning of the current Bash session, but not already appended to the history file.
+---@option -c Clear the history list. This may be combined with the other options to replace the history list.
+---@option -d Delete the history entry at position offset. If offset is positive, it should be specified as it appears when the history is displayed. If offset is negative, it is interpreted as relative to one greater than the last history position, so negative indices count back from the end of the history, and an index of ‘-1’ refers to the current history -d command. Delete the range of history entries between positions start and end, inclusive. Positive and negative values for start and end are interpreted as described above.
+---@option -n Read the history lines not already read from the history file and add them to the current history list. These are lines appended to the history file since the beginning of the current Bash session.
+---@option -p Perform history substitution on the args and display the result on the standard output, without storing the results in the history list.
+---@option -r Read the history file and append its contents to the history list.
+---@option -s Add the args to the end of the history list as a single entry. The last command in the history list is removed before adding the args.
+---@option -w Write the current history list to the history file, overwriting the history file.
+
+--- The first form lists the active jobs. The options have the following meanings:
+---@function jobs
+---@return status
+---@syntax jobs [-lnprs] [jobspec] jobs -x command [arguments]
+---@option -l List process IDs in addition to the normal information.
+---@option -n Display information only about jobs that have changed status since the user was last notified of their status.
+---@option -p List only the process ID of the job’s process group leader.
+---@option -r Display only running jobs.
+---@option -s Display only stopped jobs.
+
+--- Send a signal specified by sigspec or signum to the processes named by each id. Each id may be a job specification jobspec or process ID pid. sigspec is either a case-insensitive signal name such as SIGINT (with or without the SIG prefix) or a signal number; signum is a signal number. If sigspec and signum are not present, kill sends SIGTERM.
+---@function kill
+---@return status
+---@syntax kill [-s sigspec] [-n signum] [-sigspec] id [...] kill -l|-L [exit_status]
+
+--- The let builtin allows arithmetic to be performed on shell variables. Each expression is evaluated as an arithmetic expression according to the rules given below in Shell Arithmetic. If the last expression evaluates to 0, let returns 1; otherwise let returns 0.
+---@function let
+---@return status
+---@syntax let expression [expression ...]
+
+--- For each argument, create a local variable named name, and assign it value. The option can be any of the options accepted by declare. local can only be used within a function; it makes the variable name have a visible scope restricted to that function and its children. It is an error to use local when not within a function.
+---@function local
+---@return status
+---@syntax local [option] name[=value] ...
+
+--- Exit a login shell, returning a status of n to the shell’s parent.
+---@function logout
+---@return status
+---@syntax logout [n]
+
+--- Read lines from the standard input, or from file descriptor fd if the -u option is supplied, into the indexed array variable array. The variable MAPFILE is the default array. Options, if supplied, have the following meanings:
+---@function mapfile
+---@return status
+---@syntax mapfile [-d delim] [-n count] [-O origin] [-s count] [-t] [-u fd] [-C callback] [-c quantum] [array]
+---@option -C Evaluate callback each time quantum lines are read. The -c option specifies quantum.
+---@option -O Begin assigning to array at index origin. The default index is 0.
+---@option -c Specify the number of lines read between each call to callback.
+---@option -d Use the first character of delim to terminate each input line, rather than newline. If delim is the empty string, mapfile will terminate a line when it reads a NUL character.
+---@option -n Copy at most count lines. If count is 0, copy all lines.
+---@option -s Discard the first count lines read.
+---@option -t Remove a trailing delim (default newline) from each line read.
+---@option -u Read lines from file descriptor fd instead of the standard input.
+
+--- Remove elements from the directory stack. The elements are numbered from 0 starting at the first directory listed by dirs; that is, popd is equivalent to popd +0.
+---@function popd
+---@return status
+---@syntax popd [-n] [+N | -N]
+---@option -n Suppress the normal change of directory when removing directories from the stack, only manipulate the stack.
+
+--- Write the formatted arguments to the standard output under the control of the format. The -v option assigns the output to the variable var rather than printing it to the standard output.
+---@function printf
+---@return status
+---@syntax printf [-v var] format [arguments]
+
+--- Add a directory to the top of the directory stack, or rotate the stack, making the new top of the stack the current working directory. With no arguments, pushd exchanges the top two elements of the directory stack.
+---@function pushd
+---@return status
+---@syntax pushd [-n] [+N | -N | dir]
+---@option -n Suppress the normal change of directory when rotating or adding directories to the stack, only manipulate the stack.
+
+--- Print the absolute pathname of the current working directory. If the -P option is supplied, or the -o physical option to the set builtin (see The Set Builtin) is enabled, the pathname printed will not contain symbolic links. If the -L option is supplied, the pathname printed may contain symbolic links. The return status is zero unless an error is encountered while determining the name of the current directory or an invalid option is supplied.
+---@function pwd
+---@return status
+---@syntax pwd [-LP]
+
+--- Read one line from the standard input, or from the file descriptor fd supplied as an argument to the -u option, split it into words as described above in Word Splitting, and assign the first word to the first name, the second word to the second name, and so on. 
+---@function read
+---@return status
+---@syntax read [-Eers] [-a aname] [-d delim] [-i text] [-n nchars] [-N nchars] [-p prompt] [-t timeout] [-u fd] [name ...]
+---@option -E If the standard input is coming from a terminal, read uses Readline (see Command Line Editing) to obtain the line. Readline uses the current (or default, if line editing was not previously active) editing settings, but uses Bash’s default completion, including programmable completion.
+---@option -N read returns after reading exactly nchars characters rather than waiting for a complete line of input, unless it encounters EOF or read times out. Delimiter characters in the input are not treated specially and do not cause read to return until it has read nchars characters. The result is not split on the characters in IFS; the intent is that the variable is assigned exactly the characters read (with the exception of backslash; see the -r option below).
+---@option -a The words are assigned to sequential indices of the array variable aname, starting at 0. All elements are removed from aname before the assignment. Other name arguments are ignored.
+---@option -d The first character of delim terminates the input line, rather than newline. If delim is the empty string, read will terminate a line when it reads a NUL character.
+---@option -e If the standard input is coming from a terminal, read uses Readline (see Command Line Editing) to obtain the line. Readline uses the current (or default, if line editing was not previously active) editing settings, but uses Readline’s default filename completion.
+---@option -i If Readline is being used to read the line, read places text into the editing buffer before editing begins.
+---@option -n read returns after reading nchars characters rather than waiting for a complete line of input, unless it encounters EOF or read times out, but honors a delimiter if it reads fewer than nchars characters before the delimiter.
+---@option -p Display prompt, without a trailing newline, before attempting to read any input, but only if input is coming from a terminal.
+---@option -r If this option is given, backslash does not act as an escape character. The backslash is considered to be part of the line. In particular, a backslash-newline pair may not then be used as a line continuation.
+---@option -s Silent mode. If input is coming from a terminal, characters are not echoed.
+---@option -t Cause read to time out and return failure if it does not read a complete line of input (or a specified number of characters) within timeout seconds. 
+---@option -u Read input from file descriptor fd instead of the standard input.
+
+--- Read lines from the standard input into the indexed array variable array, or from file descriptor fd if the -u option is supplied.
+---@function readarray
+---@return status
+---@syntax readarray [-d delim] [-n count] [-O origin] [-s count] [-t] [-u fd] [-C callback] [-c quantum] [array]
+
+--- Mark each name as readonly. 
+---@function readonly
+---@return status
+---@syntax readonly [-aAf] [-p] [name[=value]] ...
+
+--- Stop executing a shell function or sourced file and return the value n to its caller. If n is not supplied, the return value is the exit status of the last command executed. If return is executed by a trap handler, the last command used to determine the status is the last command executed before the trap handler. If return is executed during a DEBUG trap, the last command used to determine the status is the last command executed by the trap handler before return was invoked.
+---@function return
+---@return status
+---@syntax return [n]
+
+--- If no options or arguments are supplied, set displays the names and values of all shell variables and functions, sorted according to the current locale, in a format that may be reused as input for setting or resetting the currently-set variables. Read-only variables cannot be reset. In POSIX mode, only shell variables are listed.
+---@function set
+---@return status
+---@syntax set [-abefhkmnptuvxBCEHPT] [-o option-name] [--] [-] [argument ...] set [+abefhkmnptuvxBCEHPT] [+o option-name] [--] [-] [argument ...] set -o set +o
+---@option -a Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands.
+---@option -b Cause the status of terminated background jobs to be reported immediately, rather than before printing the next primary prompt or, under some circumstances, when a foreground command exits. This is effective only when job control is enabled.
+---@option -e Exit immediately if a pipeline (see Pipelines), which may consist of a single simple command (see Simple Commands), a list (see Lists of Commands), or a compound command (see Compound Commands) returns a non-zero status. 
+---@option -f Disable filename expansion (globbing).
+---@option -h Locate and remember (hash) commands as they are looked up for execution. This option is enabled by default.
+---@option -k All arguments in the form of assignment statements are placed in the environment for a command, not just those that precede the command name.
+---@option -m Job control is enabled (see Job Control). All processes run in a separate process group. When a background job completes, the shell prints a line containing its exit status.
+---@option -n Read commands but do not execute them. This may be used to check a script for syntax errors. This option is ignored by interactive shells.
+---@option -o Set the option corresponding to option-name. If -o is supplied with no option-name, set prints the current shell options settings. If +o is supplied with no option-name, set prints a series of set commands to recreate the current option settings on the standard output. Valid option names are:
+---@option -p Turn on privileged mode. 
+---@option -r Enable restricted shell mode (see The Restricted Shell). This option cannot be unset once it has been set.
+---@option -t Exit after reading and executing one command.
+---@option -u Treat unset variables and parameters other than the special parameters ‘@’ or ‘*’, or array variables subscripted with ‘@’ or ‘*’, as an error when performing parameter expansion. An error message will be written to the standard error, and a non-interactive shell will exit.
+---@option -v Print shell input lines to standard error as they are read.
+---@option -x Print a trace of simple commands, for commands, case commands, select commands, and arithmetic for commands and their arguments or associated word lists to the standard error after they are expanded and before they are executed. The shell prints the expanded value of the PS4 variable before the command and its expanded arguments.
+
+--- Shift the positional parameters to the left by n: the positional parameters from n+1 … $# are renamed to $1 … $#-n. Parameters represented by the numbers $# down to $#-n+1 are unset. n must be a non-negative number less than or equal to $#. If n is not supplied, it is assumed to be 1. If n is zero or greater than $#, the positional parameters are not changed. The return status is zero unless n is greater than $# or less than zero, non-zero otherwise.
+---@function shift
+---@return status
+---@syntax shift [n]
+
+--- Toggle the values of settings controlling optional shell behavior. The settings can be either those listed below, or, if the -o option is used, those available with the -o option to the set builtin command (see The Set Builtin).
+---@function shopt
+---@return status
+---@syntax shopt [-pqsu] [-o] [optname ...]
+---@option -o Restricts the values of optname to be those defined for the -o option to the set builtin (see The Set Builtin).
+---@option -q Suppresses normal output; the return status indicates whether the optname is set or unset. If multiple optname arguments are supplied with -q, the return status is zero if all optnames are enabled; non-zero otherwise.
+---@option -s Enable (set) each optname.
+---@option -u Disable (unset) each optname.
+
+--- A synonym for . (see Bourne Shell Builtins).
+---@function source
+---@return status
+---@syntax source [-p path] filename [arguments]
+
+--- Suspend the execution of this shell until it receives a SIGCONT signal. A login shell, or a shell without job control enabled, cannot be suspended; the -f option will override this and force the suspension. The return status is 0 unless the shell is a login shell or job control is not enabled and -f is not supplied.
+---@function suspend
+---@return status
+---@syntax suspend [-f]
+
+--- Evaluate a conditional expression expr and return a status of 0 (true) or 1 (false). Each operator and operand must be a separate argument. Expressions are composed of the primaries described below in Bash Conditional Expressions. test does not accept any options, nor does it accept and ignore an argument of -- as signifying the end of options. When using the [ form, the last argument to the command must be a ].
+---@function test
+---@return status
+---@syntax test expr
+
+--- Print out the user and system times used by the shell and its children. The return status is zero.
+---@function times
+---@return status
+---@syntax times
+
+--- The action is a command that is read and executed when the shell receives any of the signals sigspec. If action is absent (and there is a single sigspec) or equal to ‘-’, each specified sigspec’s disposition is reset to the value it had when the shell was started. If action is the null string, then the signal specified by each sigspec is ignored by the shell and commands it invokes.
+---@function trap
+---@return status
+---@syntax trap [-lpP] [action] [sigspec ...]
+
+--- Does nothing, returns a 0 status.
+---@function true
+---@return status
+---@syntax true
+
+--- Indicate how each name would be interpreted if used as a command name.
+---@function type
+---@return status
+---@syntax type [-afptP] [name ...]
+
+--- The typeset command is supplied for compatibility with the Korn shell. It is a synonym for the declare builtin command.
+---@function typeset
+---@return status
+---@syntax typeset [-afFgrxilnrtux] [-p] [name[=value] ...]
+
+--- ulimit provides control over the resources available to the shell and to processes it starts, on systems that allow such control. If an option is given, it is interpreted as follows:
+---@function ulimit
+---@return status
+---@syntax ulimit [-HS] -a ulimit [-HS] [-bcdefiklmnpqrstuvxPRT] [limit]
+---@option -H Change and report the hard limit associated with a resource.
+---@option -P The maximum number of pseudoterminals.
+---@option -R The maximum time a real-time process can run before blocking, in microseconds.
+---@option -S Change and report the soft limit associated with a resource.
+---@option -T The maximum number of threads.
+---@option -a Report all current limits; no limits are set.
+---@option -b The maximum socket buffer size.
+---@option -c The maximum size of core files created.
+---@option -d The maximum size of a process’s data segment.
+---@option -e The maximum scheduling priority ("nice").
+---@option -f The maximum size of files written by the shell and its children.
+---@option -i The maximum number of pending signals.
+---@option -k The maximum number of kqueues that may be allocated.
+---@option -l The maximum size that may be locked into memory.
+---@option -m The maximum resident set size (many systems do not honor this limit).
+---@option -n The maximum number of open file descriptors (most systems do not allow this value to be set).
+---@option -p The pipe buffer size.
+---@option -q The maximum number of bytes in POSIX message queues.
+---@option -r The maximum real-time scheduling priority.
+---@option -s The maximum stack size.
+---@option -t The maximum amount of cpu time in seconds.
+---@option -u The maximum number of processes available to a single user.
+---@option -v The maximum amount of virtual memory available to the shell, and, on some systems, to its children.
+---@option -x The maximum number of file locks.
+
+--- Set the shell process’s file creation mask to mode. 
+---@function umask
+---@return status
+---@syntax umask [-p] [-S] [mode]
+
+--- Remove each name from the list of aliases. If -a is supplied, remove all aliases. The return value is true unless a supplied name is not a defined alias. Aliases are described in Aliases.
+---@function unalias
+---@return status
+---@syntax unalias [-a] [name ... ]
+
+--- Remove each variable or function name. 
+---@function unset
+---@return status
+---@syntax unset [-fnv] [name]
+
+--- Wait until the child process specified by each id exits and return the exit status of the last id. Each id may be a process ID pid or a job specification jobspec; if a jobspec is supplied, wait waits for all processes in the job.
+---@function wait
+---@return status
+---@syntax wait [-fn] [-p varname] [id ...]

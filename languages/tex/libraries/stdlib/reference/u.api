@@ -1,0 +1,91 @@
+--- Double-line upward-pointing arrow (relation). Similar: single-line up-pointing arrow \uparrow.
+---@directive Uparrow
+---@syntax \Uparrow
+
+--- Double-line upward-and-downward-pointing arrow (relation). Similar: single-line upward-and-downward-pointing arrow \updownarrow.
+---@directive Updownarrow
+---@syntax \Updownarrow
+
+--- uppercase Greek letter (ordinary).
+---@directive Upsilon
+---@syntax \Upsilon
+
+--- Use a symbol or accent not from the current encoding.
+---@directive UseTextAccent
+---@syntax \UseTextAccent{encoding}{\cmd}{text}
+
+--- Use a symbol or accent not from the current encoding.
+---@directive UseTextSymbol
+---@syntax \UseTextSymbol{encoding}{\cmd}
+
+--- o Breve accent.
+---@directive u
+---@syntax \u
+
+--- Declarations to change the letters and symbols in math to be in a bold font, or to countermand that and bring back the regular (non-bold) default, respectively. They must be used when not in math mode or display math mode (Modes). Both commands are fragile (\protect).
+---@directive unboldmath
+---@syntax \unboldmath \( math \)
+
+--- Related to this, \underbar{text} produces a bar under text. The argument is always processed in LR mode (Modes). The bar is always a fixed position under the baseline, thus crossing through descenders. See also \underline in Over- and Underlining.
+---@directive underbar
+---@syntax \underbar
+
+--- Put a brace under math. For example: (1-\underbrace{1/2)+(1/2}-1/3). The result looks like: (1-\underbrace{1/2)+(1/2}-1/3).
+---@directive underbrace
+---@syntax \underbrace
+
+--- Underline math. For example: \underline{x+y}. The result looks like: \underline{x+y}.
+---@directive underline
+---@syntax \underline
+
+--- The picture environment has one required argument, a pair of positive real numbers (width,height). Multiply these by the value \unitlength to get the nominal size of the output, i.e. the space that LaTeX reserves on the output page. This nominal size need not be how large the picture really is; LaTeX will draw things from the picture outside the picture's box.
+---@directive unitlength
+---@syntax \unitlength
+
+--- Left-pointing not-filled underlined arrowhead, that is, triangle, with a line under (binary). NeedsAMSSymb For the normal subgroup symbol use \vartrianglelefteq (which is a relation and so gives better spacing).
+---@directive unlhd
+---@syntax \unlhd
+
+--- Right-pointing not-filled underlined arrowhead, that is, triangle, with a line under (binary). NeedsAMSSymb For the normal subgroup symbol and use \vartrianglerighteq (which is a relation and so gives better spacing).
+---@directive unrhd
+---@syntax \unrhd
+
+--- Single-line upward-pointing arrow, diverges (relation). Similar: double-line up-pointing arrow \Uparrow.
+---@directive uparrow
+---@syntax \uparrow
+
+--- Single-line upward-and-downward-pointing arrow (relation). Similar: double-line upward-and-downward-pointing arrow \Updownarrow.
+---@directive updownarrow
+---@syntax \updownarrow
+
+--- , Up harpoon, with barb on right side (relation). Synonym: restriction. NeedsAMSSymb
+---@directive upharpoonright
+---@syntax \upharpoonright
+
+--- Multiset union, a union symbol with a plus symbol in the middle (binary). Similar: union \cup. Related: variable-sized operator \biguplus.
+---@directive uplus
+---@syntax \uplus
+
+--- Upright (default).
+---@directive upshape
+---@syntax \upshape
+
+--- Lowercase Greek letter (ordinary).
+---@directive upsilon
+---@syntax \upsilon
+
+--- Produce the box most recently saved in the box register box-cmd by the commands \sbox or \savebox, or the lrbox environment. For more information and examples, \sbox & \savebox. (Note that the variable name box-cmd starts with a backslash, \.) This command is robust (\protect).
+---@directive usebox
+---@syntax \usebox{box-cmd}
+
+--- Used in the second argument of the list environment (list), this declares that list items will be numbered by counter. It initializes counter to zero, and arranges that when \item is called without its optional argument then counter is incremented by \refstepcounter, making its value be the current ref value (\ref). This command is fragile (\protect).
+---@directive usecounter
+---@syntax \usecounter{counter}
+
+--- The same as invoking \fontencoding, \fontfamily, \fontseries and \fontshape with the given parameters, followed by \selectfont. For example:
+---@directive usefont
+---@syntax \usefont
+
+--- To load a package pkg, with the package options given in the comma-separated list options:
+---@directive usepackage
+---@syntax \usepackage

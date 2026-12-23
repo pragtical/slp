@@ -1,0 +1,165 @@
+<*
+  Use `import std::math::ease;` for ease support. The module provides `JumpAt`, `back_in`, `back_inout` and `back_out`.
+*>
+module std::math::ease;
+  <*
+    Represents jump at in `math/ease`. Pass to `std.math.ease.steps()`.
+  *>
+  enum JumpAt;
+  <*
+    Map animation progress through the back in easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float back_in(float t, float s = 1.70158f);
+  <*
+    Map animation progress through the back inout easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float back_inout(float t, float s = 1.70158f);
+  <*
+    Map animation progress through the back out easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float back_out(float t, float s = 1.70158f);
+  <*
+    Map animation progress through the bounce in easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float bounce_in(float t);
+  <*
+    Map animation progress through the bounce inout easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float bounce_inout(float t);
+  <*
+    Map animation progress through the bounce out easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float bounce_out(float t);
+  <*
+    Map animation progress through the circ in easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float circ_in(float t);
+  <*
+    Map animation progress through the circ inout easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float circ_inout(float t);
+  <*
+    Map animation progress through the circ out easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float circ_out(float t);
+
+  <*
+    A cubic Bézier curve from (0, 0) to (1, 1) through the control points (x1, y1) and (x2, y2), like CSS
+    `cubic-bezier(x1, y1, x2, y2)`. The input `t` is the x coordinate, and the result is the y coordinate,
+    which `y1` and `y2` outside of [0, 1] make overshoot.
+
+    @require x1 >= 0 && x1 <= 1 && x2 >= 0 && x2 <= 1 : "The x coordinates must be in [0, 1]"
+  *>
+  fn float cubic_bezier(float t, float x1, float y1, float x2, float y2);
+  <*
+    Map animation progress through the cubic in easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float cubic_in(float t);
+  <*
+    Map animation progress through the cubic inout easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float cubic_inout(float t);
+  <*
+    Map animation progress through the cubic out easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float cubic_out(float t);
+  <*
+    Map animation progress through the elastic in easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float elastic_in(float t);
+  <*
+    Map animation progress through the elastic inout easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float elastic_inout(float t);
+  <*
+    Map animation progress through the elastic out easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float elastic_out(float t);
+  <*
+    Map animation progress through the expo in easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float expo_in(float t);
+  <*
+    Map animation progress through the expo inout easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float expo_inout(float t);
+  <*
+    Map animation progress through the expo out easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float expo_out(float t);
+  <*
+    Map animation progress through the linear easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float linear(float t);
+  <*
+    Map animation progress through the quad in easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float quad_in(float t);
+  <*
+    Map animation progress through the quad inout easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float quad_inout(float t);
+  <*
+    Map animation progress through the quad out easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float quad_out(float t);
+  <*
+    Map animation progress through the quart in easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float quart_in(float t);
+  <*
+    Map animation progress through the quart inout easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float quart_inout(float t);
+  <*
+    Map animation progress through the quart out easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float quart_out(float t);
+  <*
+    Map animation progress through the quint in easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float quint_in(float t);
+  <*
+    Map animation progress through the quint inout easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float quint_inout(float t);
+  <*
+    Map animation progress through the quint out easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float quint_out(float t);
+  <*
+    Map animation progress through the sine in easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float sine_in(float t);
+  <*
+    Map animation progress through the sine inout easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float sine_inout(float t);
+  <*
+    Map animation progress through the sine out easing curve. Use normalized time between zero and one to interpolate between endpoints.
+  *>
+  fn float sine_out(float t);
+  <*
+    Interpolate smoothly between the endpoints while keeping values outside the interval clamped.
+  *>
+  fn float smootherstep(float t);
+  <*
+    Interpolate smoothly between the endpoints while keeping values outside the interval clamped.
+  *>
+  fn float smoothstep(float t);
+
+  <*
+    Divide the range into `count` equal steps, like CSS `steps(count, jump-*)`. Unlike CSS, `t <= 0` is always 0.
+
+    @require count > 0 : "At least one step is required"
+    @require at != NONE || count > 1 : "JumpAt.NONE needs at least two steps"
+  *>
+  fn float steps(float t, int count, JumpAt at = END);
+
+  <*
+    Clamp a time between 0 and 1.
+
+    @require values::@is_promotable_to_float(t) : `The input must be integer or floating type`
+    @ensure return >= 0 && return <= 1
+  *>
+  macro float @clamped(#ease, t);

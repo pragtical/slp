@@ -1,0 +1,47 @@
+--- Fix the segment count used to approximate a circle. A positive value overrides `$fa` and `$fs`.
+---@variable $fn
+---@type number
+
+--- Set the minimum angle per segment in degrees when the fragment count is automatic.
+---@variable $fa
+---@type number
+
+--- Set the minimum segment length used in automatic curve tessellation.
+---@variable $fs
+---@type number
+
+--- Read the animation time. Use `rotate([0,0,360*$t])` to animate a turn.
+---@variable $t
+---@type number
+
+--- Read or set the viewport rotation in degrees.
+---@variable $vpr
+---@type vector
+
+--- Read or set the viewport translation vector.
+---@variable $vpt
+---@type vector
+
+--- Read or set the distance between camera and target.
+---@variable $vpd
+---@type number
+
+--- Read or set the camera field of view in degrees where supported.
+---@variable $vpf
+---@type number
+
+--- Number of child shapes supplied to the current module. Check before indexing `children`.
+---@variable $children
+---@type number
+
+--- Depth of the module call chain used by `parent_module`.
+---@variable $parent_modules
+---@type number
+
+--- True for preview evaluation. Use this to reduce detail while editing.
+---@variable $preview
+---@type boolean
+
+--- Ratio of circumference to diameter. OpenSCAD trigonometric functions use degrees.
+---@variable PI
+---@type number

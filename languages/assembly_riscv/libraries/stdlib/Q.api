@@ -1,0 +1,203 @@
+--- `fadd.q` is analogous to `fadd.d` and performs quad-precision floating-point addition between `fs1` and `fs2` and writes the final result to `fd`.
+---@instruction fadd.q
+---@syntax fadd.q fd, fs1, fs2, rm
+---@provider RISC-V · Q
+---@example fadd.q fa0, fa1, fa2, rne
+
+--- The `fclass.q` instruction examines the value in floating-point register `fs1` and writes to integer register `xd` a 10-bit mask that indicates the class of the floating-point number.
+---@instruction fclass.q
+---@syntax fclass.q xd, fs1
+---@provider RISC-V · Q
+---@example fclass.q a0, fa1
+
+--- `fcvt.d.q` converts a quad-precision floating-point number to a double-precision floating-point number.
+---@instruction fcvt.d.q
+---@syntax fcvt.d.q fd, fs1, rm
+---@provider RISC-V · Q
+---@example fcvt.d.q fa0, fa1, rne
+
+--- `fcvt.h.q` converts a Quad-precision Floating-point number to a Half-precision Floating-point number.
+---@instruction fcvt.h.q
+---@syntax fcvt.h.q fd, fs1, rm
+---@provider RISC-V · Q
+---@example fcvt.h.q fa0, fa1, rne
+
+--- `fcvt.l.q` converts a quad-precision floating-point number to a signed 64-bit integer.
+---@instruction fcvt.l.q
+---@syntax fcvt.l.q xd, fs1, rm
+---@provider RISC-V · Q · RV64
+---@example fcvt.l.q a0, fa1, rne
+
+--- `fcvt.lu.q` converts a quad-precision floating-point number to an unsigned 64-bit integer.
+---@instruction fcvt.lu.q
+---@syntax fcvt.lu.q xd, fs1, rm
+---@provider RISC-V · Q · RV64
+---@example fcvt.lu.q a0, fa1, rne
+
+--- `fcvt.q.d` converts a double-precision floating-point number to a quad-precision floating-point number.
+---@instruction fcvt.q.d
+---@syntax fcvt.q.d fd, fs1, rm
+---@provider RISC-V · Q
+---@example fcvt.q.d fa0, fa1, rne
+
+--- `fcvt.q.h` converts a half-precision floating-point number to a quad-precision floating-point number.
+---@instruction fcvt.q.h
+---@syntax fcvt.q.h fd, fs1, rm
+---@provider RISC-V · Q
+---@example fcvt.q.h fa0, fa1, rne
+
+--- `fcvt.q.l` converts a 64-bit signed integer, into a quad-precision floating-point number.
+---@instruction fcvt.q.l
+---@syntax fcvt.q.l fd, xs1, rm
+---@provider RISC-V · Q · RV64
+---@example fcvt.q.l fa0, a1, rne
+
+--- `fcvt.q.lu` converts a 64-bit unsigned integer, into a quad-precision floating-point number.
+---@instruction fcvt.q.lu
+---@syntax fcvt.q.lu fd, xs1, rm
+---@provider RISC-V · Q · RV64
+---@example fcvt.q.lu fa0, a1, rne
+
+--- `fcvt.q.s` converts a single-precision floating-point number to a quad-precision floating-point number.
+---@instruction fcvt.q.s
+---@syntax fcvt.q.s fd, fs1, rm
+---@provider RISC-V · Q
+---@example fcvt.q.s fa0, fa1, rne
+
+--- `fcvt.q.w` converts a 32-bit signed integer into a quad-precision floating-point number.
+---@instruction fcvt.q.w
+---@syntax fcvt.q.w fd, xs1, rm
+---@provider RISC-V · Q
+---@example fcvt.q.w fa0, a1, rne
+
+--- `fcvt.q.wu` converts a 32-bit unsigned integer into a quad-precision floating-point number.
+---@instruction fcvt.q.wu
+---@syntax fcvt.q.wu fd, xs1, rm
+---@provider RISC-V · Q
+---@example fcvt.q.wu fa0, a1, rne
+
+--- `fcvt.s.q` converts a quad-precision floating-point number to a single-precision floating-point number.
+---@instruction fcvt.s.q
+---@syntax fcvt.s.q fd, fs1, rm
+---@provider RISC-V · Q
+---@example fcvt.s.q fa0, fa1, rne
+
+--- `fcvt.w.q` converts a quad-precision floating-point number to a 32-bit signed integer.
+---@instruction fcvt.w.q
+---@syntax fcvt.w.q xd, fs1, rm
+---@provider RISC-V · Q
+---@example fcvt.w.q a0, fa1, rne
+
+--- `fcvt.wu.q` converts a quad-precision floating-point number to a 32-bit unsigned integer.
+---@instruction fcvt.wu.q
+---@syntax fcvt.wu.q xd, fs1, rm
+---@provider RISC-V · Q
+---@example fcvt.wu.q a0, fa1, rne
+
+--- Floating-Point Divide Quad-Precision.
+---@instruction fdiv.q
+---@syntax fdiv.q fd, fs1, fs2, rm
+---@provider RISC-V · Q
+---@example fdiv.q fa0, fa1, fa2, rne
+
+--- The `feq.q` performs the specified comparison between floating-point registers `fs1` and `fs2`, and writes 1 to integer register `xd` if the conditon hold, and 0 otherwise.
+---@instruction feq.q
+---@syntax feq.q xd, fs1, fs2
+---@provider RISC-V · Q
+---@example feq.q a0, fa1, fa2
+
+--- The `fle.q` performs the specified comparison between floating-point registers `fs1` and `fs2`, and writes 1 to integer register `xd` if the condition holds, and 0 otherwise.
+---@instruction fle.q
+---@syntax fle.q xd, fs1, fs2
+---@provider RISC-V · Q
+---@example fle.q a0, fa1, fa2
+
+--- The `flq` instruction loads a quad-precision floating-point value from memory at address `xs1` + `imm` into floating-point register `fd`. It does not modify the bits being transferred; in particular, the payloads of non-canonical NaNs are preserved.
+---@instruction flq
+---@syntax flq fd, imm(xs1)
+---@provider RISC-V · Q
+---@example flq fa0, 0(a1)
+
+--- The `flt.q` performs the specified comparison between floating-point registers `fs1` and `fs2`, and writes 1 to integer register `xd` if the conditon hold, and 0 otherwise.
+---@instruction flt.q
+---@syntax flt.q xd, fs1, fs2
+---@provider RISC-V · Q
+---@example flt.q a0, fa1, fa2
+
+--- The `fmadd.q` instruction performs a floating-point multiply-add operation on the values in registers `fs1`, `fs2`, and `fs3`. It computes the result as `(fs1 * fs2) + fs3` and writes the result to the destination register `fd`.
+---@instruction fmadd.q
+---@syntax fmadd.q fd, fs1, fs2, fs3, rm
+---@provider RISC-V · Q
+---@example fmadd.q fa0, fa1, fa2, fa3, rne
+
+--- The `fmax.q` instruction writes the larger/maximum of `fs1` and `fs2` to `fd`.
+---@instruction fmax.q
+---@syntax fmax.q fd, fs1, fs2
+---@provider RISC-V · Q
+---@example fmax.q fa0, fa1, fa2
+
+--- The `fmin.q` instruction writes the smaller/minimum of `fs1` and `fs2` to `fd`.
+---@instruction fmin.q
+---@syntax fmin.q fd, fs1, fs2
+---@provider RISC-V · Q
+---@example fmin.q fa0, fa1, fa2
+
+--- The `fmsub.q` instruction performs a floating-point multiply-subtract operation on the values in registers `fs1`, `fs2`, and `fs3`. It computes the result as `(fs1 * fs2) - fs3` and writes the result to the destination register `fd`.
+---@instruction fmsub.q
+---@syntax fmsub.q fd, fs1, fs2, fs3, rm
+---@provider RISC-V · Q
+---@example fmsub.q fa0, fa1, fa2, fa3, rne
+
+--- `fmul.q` performs quad-precision floating-point multiplication, between `fs1` and `fs2`.
+---@instruction fmul.q
+---@syntax fmul.q fd, fs1, fs2, rm
+---@provider RISC-V · Q
+---@example fmul.q fa0, fa1, fa2, rne
+
+--- The `fnmadd.q` instruction multiplies the values in `fs1` and `fs2`, negates the product, adds the value in `fs3`, and writes the final result to `fd`. `fnmadd.q` computes `-(fs1 * fs2) + fs3`.
+---@instruction fnmadd.q
+---@syntax fnmadd.q fd, fs1, fs2, fs3, rm
+---@provider RISC-V · Q
+---@example fnmadd.q fa0, fa1, fa2, fa3, rne
+
+--- The `fnmsub.q` instruction multiplies the values in `fs1` and `fs2`, negates the product, subtracts the value in `fs3`, and writes the final result to `fd`. `fnmsub.q` computes `-(fs1 * fs2) - fs3`.
+---@instruction fnmsub.q
+---@syntax fnmsub.q fd, fs1, fs2, fs3, rm
+---@provider RISC-V · Q
+---@example fnmsub.q fa0, fa1, fa2, fa3, rne
+
+--- The `fsgnj.q` instruction produces a result that takes all bits except the sign bit from `fs1`.
+---@instruction fsgnj.q
+---@syntax fsgnj.q fd, fs1, fs2
+---@provider RISC-V · Q
+---@example fsgnj.q fa0, fa1, fa2
+
+--- The `fsgnjn.q` instruction produces a result that takes all bits except the sign bit from `fs1`.
+---@instruction fsgnjn.q
+---@syntax fsgnjn.q fd, fs1, fs2
+---@provider RISC-V · Q
+---@example fsgnjn.q fa0, fa1, fa2
+
+--- The `fsgnjx.q` instruction produces a result that takes all bits except the sign bit from `fs1`.
+---@instruction fsgnjx.q
+---@syntax fsgnjx.q fd, fs1, fs2
+---@provider RISC-V · Q
+---@example fsgnjx.q fa0, fa1, fa2
+
+--- The `fsq` instruction stores a quad-precision floating-point value in `fs2` to memory at address `xs1` + `imm`. It does not modify the bits being transferred; in particular, the payloads of non-canonical NaNs are preserved.
+---@instruction fsq
+---@syntax fsq fs2, imm(xs1)
+---@provider RISC-V · Q
+---@example fsq fa2, 0(a1)
+
+--- The `fsqrt.q` instruction computes the square root of the value in `fs1` and writes the result to `fd`.
+---@instruction fsqrt.q
+---@syntax fsqrt.q fd, fs1, rm
+---@provider RISC-V · Q
+---@example fsqrt.q fa0, fa1, rne
+
+--- The `fsub.q` instruction performs the quad-precision floating-point subtraction of `fs2` from `fs1`. It computes the result as `fs1 - fs2` and writes the result to the destination register `fd`.
+---@instruction fsub.q
+---@syntax fsub.q fd, fs1, fs2, rm
+---@provider RISC-V · Q
+---@example fsub.q fa0, fa1, fa2, rne

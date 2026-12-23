@@ -1,0 +1,23 @@
+--- Move to the next cell.
+---@operator >
+
+--- Move to the previous cell.
+---@operator <
+
+--- Increment the current cell.
+---@operator +
+
+--- Decrement the current cell.
+---@operator -
+
+--- Output the current cell as a byte.
+---@operator .
+
+--- Read a byte into the current cell.
+---@operator ,
+
+--- Skip to the matching closing bracket when the current cell is zero.
+---@operator [
+
+--- Repeat the loop while the current cell is nonzero.
+---@operator ]

@@ -1,0 +1,26 @@
+--- Place the XML declaration first. For example, `<?xml version="1.0" encoding="UTF-8"?>` declares the document encoding.
+---@keyword <?xml
+
+--- Declare the root element and optional document type definition before the document element.
+---@keyword <!DOCTYPE
+
+--- Include literal markup in character data. End with `]]>`. CDATA sections cannot nest.
+---@keyword <![CDATA[
+
+--- Start a comment. Close it with `-->` and avoid a double hyphen inside the text.
+---@keyword <!--
+
+--- Declare allowed element content in a DTD, for example `<!ELEMENT title (#PCDATA)>`.
+---@keyword <!ELEMENT
+
+--- Declare a DTD attribute's type and default, for example `<!ATTLIST item id ID #REQUIRED>`.
+---@keyword <!ATTLIST
+
+--- Bind a name to replacement text in a document type definition.
+---@keyword <!ENTITY
+
+--- Identify an external format for an unparsed entity or a notation attribute.
+---@keyword <!NOTATION
+
+--- Assign a document-wide identifier. Choose a unique XML name without a colon.
+---@keyword xml:id

@@ -1,0 +1,239 @@
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.0
+---@syntax mop.r.0 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.0 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.1
+---@syntax mop.r.1 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.1 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.10
+---@syntax mop.r.10 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.10 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.11
+---@syntax mop.r.11 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.11 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.12
+---@syntax mop.r.12 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.12 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.13
+---@syntax mop.r.13 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.13 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.14
+---@syntax mop.r.14 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.14 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.15
+---@syntax mop.r.15 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.15 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.16
+---@syntax mop.r.16 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.16 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.17
+---@syntax mop.r.17 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.17 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.18
+---@syntax mop.r.18 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.18 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.19
+---@syntax mop.r.19 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.19 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.2
+---@syntax mop.r.2 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.2 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.20
+---@syntax mop.r.20 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.20 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.21
+---@syntax mop.r.21 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.21 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.22
+---@syntax mop.r.22 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.22 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.23
+---@syntax mop.r.23 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.23 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.24
+---@syntax mop.r.24 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.24 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.25
+---@syntax mop.r.25 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.25 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.26
+---@syntax mop.r.26 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.26 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.27
+---@syntax mop.r.27 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.27 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.28
+---@syntax mop.r.28 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.28 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.29
+---@syntax mop.r.29 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.29 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.3
+---@syntax mop.r.3 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.3 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.30
+---@syntax mop.r.30 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.30 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.31
+---@syntax mop.r.31 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.31 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.4
+---@syntax mop.r.4 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.4 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.5
+---@syntax mop.r.5 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.5 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.6
+---@syntax mop.r.6 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.6 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.7
+---@syntax mop.r.7 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.7 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.8
+---@syntax mop.r.8 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.8 a0, a1
+
+--- Unless redefined by another extension, this instruction simply writes 0 to X[xd]. The encoding allows future extensions to define it to read X[xs1], as well as write X[xd].
+---@instruction mop.r.9
+---@syntax mop.r.9 xd, xs1
+---@provider RISC-V · Zimop
+---@example mop.r.9 a0, a1
+
+--- The Zimop extension defines 8 MOP instructions named MOP.RR.n, where n is an integer between 0 and 7, inclusive.
+---@instruction mop.rr.0
+---@syntax mop.rr.0 xd, xs1, xs2
+---@provider RISC-V · Zimop
+---@example mop.rr.0 a0, a1, a2
+
+--- The Zimop extension defines 8 MOP instructions named MOP.RR.n, where n is an integer between 0 and 7, inclusive.
+---@instruction mop.rr.1
+---@syntax mop.rr.1 xd, xs1, xs2
+---@provider RISC-V · Zimop
+---@example mop.rr.1 a0, a1, a2
+
+--- The Zimop extension defines 8 MOP instructions named MOP.RR.n, where n is an integer between 0 and 7, inclusive.
+---@instruction mop.rr.2
+---@syntax mop.rr.2 xd, xs1, xs2
+---@provider RISC-V · Zimop
+---@example mop.rr.2 a0, a1, a2
+
+--- The Zimop extension defines 8 MOP instructions named MOP.RR.n, where n is an integer between 0 and 7, inclusive.
+---@instruction mop.rr.3
+---@syntax mop.rr.3 xd, xs1, xs2
+---@provider RISC-V · Zimop
+---@example mop.rr.3 a0, a1, a2
+
+--- The Zimop extension defines 8 MOP instructions named MOP.RR.n, where n is an integer between 0 and 7, inclusive.
+---@instruction mop.rr.4
+---@syntax mop.rr.4 xd, xs1, xs2
+---@provider RISC-V · Zimop
+---@example mop.rr.4 a0, a1, a2
+
+--- The Zimop extension defines 8 MOP instructions named MOP.RR.n, where n is an integer between 0 and 7, inclusive.
+---@instruction mop.rr.5
+---@syntax mop.rr.5 xd, xs1, xs2
+---@provider RISC-V · Zimop
+---@example mop.rr.5 a0, a1, a2
+
+--- The Zimop extension defines 8 MOP instructions named MOP.RR.n, where n is an integer between 0 and 7, inclusive.
+---@instruction mop.rr.6
+---@syntax mop.rr.6 xd, xs1, xs2
+---@provider RISC-V · Zimop
+---@example mop.rr.6 a0, a1, a2
+
+--- The Zimop extension defines 8 MOP instructions named MOP.RR.n, where n is an integer between 0 and 7, inclusive.
+---@instruction mop.rr.7
+---@syntax mop.rr.7 xd, xs1, xs2
+---@provider RISC-V · Zimop
+---@example mop.rr.7 a0, a1, a2

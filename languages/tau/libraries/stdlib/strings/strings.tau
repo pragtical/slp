@@ -1,0 +1,96 @@
+# Import `strings` and use `strings.` to access its exports.
+strings = import("strings")
+
+# Check whether `sub` occurs as a contiguous substring of `str`.
+Contains = fn(str, sub) {}
+
+# Test whether at least one character from `chars` occurs in `str`.
+ContainsAny = fn(str, chars) {}
+
+# Count non-overlapping occurrences of `sub`.
+Count = fn(str, sub) {}
+
+# Split once at the separator. Inspect `Found` before using the `Before` and `After` fields.
+Cut = fn(str, sub) {}
+
+# Use `strings.HasPrefix(str, pre)` after importing `strings`.
+HasPrefix = fn(str, pre) {}
+
+# Use `strings.HasSuffix(str, sub)` after importing `strings`.
+HasSuffix = fn(str, sub) {}
+
+# Find the byte offset of the first match. Check for a negative result before slicing.
+Index = fn(str, sub) {}
+
+# Use `strings.IndexAny(str, chars)` after importing `strings`.
+IndexAny = fn(str, chars) {}
+
+# Insert a separator between successive string elements. The original list is unchanged.
+Join = fn(arr, sep) {}
+
+# Use `strings.LastIndex(str, sub)` after importing `strings`.
+LastIndex = fn(str, sub) {}
+
+# Use `strings.LastIndexAny(str, chars)` after importing `strings`.
+LastIndexAny = fn(str, chars) {}
+
+# Use `strings.Repeat(str, n)` after importing `strings`.
+Repeat = fn(str, n) {}
+
+# Use `strings.Reverse(str)` after importing `strings`.
+Reverse = fn(str) {}
+
+# Use `strings.SplitAfterN(str, sep, n)` after importing `strings`.
+SplitAfterN = fn(str, sep, n) {}
+
+# Use `strings.SplitAfter(str, sep)` after importing `strings`.
+SplitAfter = fn(str, sep) {}
+
+# Use `strings.SplitN(str, sep, n)` after importing `strings`.
+SplitN = fn(str, sep, n) {}
+
+# Split text at every separator. For example, `strings.Split("a,b", ",")` returns two strings.
+Split = fn(str, sep) {}
+
+# Fields splits around runs of whitespace, dropping the empty pieces.
+Fields = fn(str) {}
+
+# Use `strings.TrimPrefix(str, pre)` after importing `strings`.
+TrimPrefix = fn(str, pre) {}
+
+# Use `strings.TrimSuffix(str, sub)` after importing `strings`.
+TrimSuffix = fn(str, sub) {}
+
+# Use `strings.ReplaceAll(str, old, new)` after importing `strings`.
+ReplaceAll = fn(str, old, new) {}
+
+# Use `strings.Replace(str, old, new, n)` after importing `strings`.
+Replace = fn(str, old, new, n) {}
+
+# Use `strings.ToUpper(str)` after importing `strings`.
+ToUpper = fn(str) {}
+
+# Use `strings.ToLower(str)` after importing `strings`.
+ToLower = fn(str) {}
+
+# Use `strings.ToTitle(str)` after importing `strings`.
+ToTitle = fn(str) {}
+
+# Use `strings.TrimLeft(str, cutset)` after importing `strings`.
+TrimLeft = fn(str, cutset) {}
+
+# Use `strings.TrimRight(str, cutset)` after importing `strings`.
+TrimRight = fn(str, cutset) {}
+
+# PadLeft returns str padded with pad until it is width long, or str itself
+# if it is already that long. Pad defaults to a space.
+PadLeft = fn(str, width, pad) {}
+
+# PadRight is PadLeft, with the padding on the other side.
+PadRight = fn(str, width, pad) {}
+
+# Use `strings.Trim(str, cutset)` after importing `strings`.
+Trim = fn(str, cutset) {}
+
+# Remove leading and trailing whitespace. Interior spaces are preserved.
+TrimSpace = fn(str) {}

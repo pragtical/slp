@@ -1,0 +1,48 @@
+"""
+Omit this selection when the condition holds.
+"""
+directive @skip(if: Boolean!) on FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT
+
+"""
+Include this selection only when the condition holds.
+"""
+directive @include(if: Boolean!) on FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT
+
+"""
+Mark a schema element as obsolete.
+"""
+directive @deprecated(reason: String = "No longer supported") on FIELD_DEFINITION | ARGUMENT_DEFINITION | INPUT_FIELD_DEFINITION | ENUM_VALUE
+
+"""
+Attach a URL describing the serialization and coercion rules of a custom scalar. Clients can inspect this URL through schema introspection.
+"""
+directive @specifiedBy(url: String!) on SCALAR
+
+"""
+Signed 32-bit integer.
+"""
+scalar Int
+
+"""
+Double-precision numeric value.
+"""
+scalar Float
+
+"""
+Identifier serialized as a string.
+"""
+scalar ID
+
+"""
+True or false.
+"""
+scalar Boolean
+
+"""
+A sequence of Unicode characters.
+"""
+scalar String
+"""
+Choose exactly one non-null field of the input object. Declare the alternatives as nullable fields without defaults.
+"""
+directive @oneOf on INPUT_OBJECT

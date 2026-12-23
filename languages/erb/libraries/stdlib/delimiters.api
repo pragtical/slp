@@ -1,0 +1,16 @@
+--- Write a template comment. Its text is omitted from the generated output.
+---@keyword <%#
+
+--- Render a literal opening delimiter, for example when documenting an embedded template.
+---@keyword <%%
+
+--- Suppress the following newline when the ERB renderer has trim mode `-` enabled.
+---@keyword -%>
+
+--- Write a literal closing delimiter inside a Ruby code tag. ERB turns
+--- `%%>` into `%>` without ending the surrounding tag.
+---@keyword %%>
+
+--- With explicit trim mode enabled, remove indentation before a tag
+--- at the start of a line. Pair `<%-` with `-%>` to omit the entire line.
+---@keyword <%-

@@ -1,0 +1,99 @@
+--- Read-only property giving a `semicolon-separated list <CMake Language Lists>` of the produced artifacts, if any, by the rule as specified by the `BYPRODUCTS` option of the `add_custom_rule` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/BYPRODUCTS.html)
+---@property BYPRODUCTS
+
+--- Read-only property giving a `semicolon-separated list <CMake Language Lists>` of the arguments of the rule as specified by the first `COMMAND` option of the `add_custom_rule` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/COMMAND.html)
+---@property COMMAND
+
+--- Read-only property giving the count of `COMMAND` options of the `add_custom_rule` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/COMMAND_COUNT.html)
+---@property COMMAND_COUNT
+
+--- `COMMAND_EXPAND_LISTS` is a boolean specifying that the lists in the `COMMAND` arguments of the `add_custom_rule` command will be expanded, including those created with `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/COMMAND_EXPAND_LISTS.html)
+---@property COMMAND_EXPAND_LISTS
+
+--- Read-only property giving a `semicolon-separated list <CMake Language Lists>` of the arguments of the rule as specified by the `<INDEX>`th `COMMAND` option of the `add_custom_rule` command. The index range is starting at `0`. If the index specified is out of the range of commands, `NOTFOUND` is returned.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/COMMAND_INDEX.html)
+---@property COMMAND_<INDEX>
+
+--- Display the given message before the commands are executed at build time. Arguments to `COMMENT` may use `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/COMMENT.html)
+---@property COMMENT
+
+--- Preprocessor definitions for compiling the file set's sources associated with this rule.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/COMPILE_DEFINITIONS.html)
+---@property COMPILE_DEFINITIONS
+
+--- List of options to pass to the compiler.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/COMPILE_OPTIONS.html)
+---@property COMPILE_OPTIONS
+
+--- Read-only property giving a `semicolon-separated list <CMake Language Lists>` of the dependencies, if any, of the rule as specified by the `DEPENDS` option of the `add_custom_rule` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/DEPENDS.html)
+---@property DEPENDS
+
+--- `DEPENDS_EXPLICIT_ONLY` is a boolean indicating that the rule's `DEPENDS` argument represents all files required by the command and implicit dependencies are not required.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/DEPENDS_EXPLICIT_ONLY.html)
+---@property DEPENDS_EXPLICIT_ONLY
+
+--- Read-only property giving the dependency file, if any, of the rule as specified by the `DEPFILE` option of the `add_custom_rule` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/DEPFILE.html)
+---@property DEPFILE
+
+--- Read-only property giving a `semicolon-separated list <CMake Language Lists>` of the file set configurators, as specified by `CONFIGURATOR FOR_FILE_SET` option, given in the order of their evaluation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/FILE_SET_CONFIGURATORS.html)
+---@property FILE_SET_CONFIGURATORS
+
+--- Indication of whether a rule is globally visible.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/GLOBAL.html)
+---@property GLOBAL
+
+--- List of preprocessor include file search directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/INCLUDE_DIRECTORIES.html)
+---@property INCLUDE_DIRECTORIES
+
+--- `Ninja only <Ninja Generators>`: Pool used for compiling.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/JOB_POOL_COMPILE.html)
+---@property JOB_POOL_COMPILE
+
+--- `JOB_SERVER_AWARE` is a boolean specifying that the commands produced by the instantiation of the rule are GNU Make job server aware.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/JOB_SERVER_AWARE.html)
+---@property JOB_SERVER_AWARE
+
+--- Read-only property giving the name of the rule.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/NAME.html)
+---@property NAME
+
+--- Read-only property giving a `semicolon-separated list <CMake Language Lists>` of outputs of the rule as specified by the `OUTPUT` option of the `add_custom_rule` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/OUTPUT.html)
+---@property OUTPUT
+
+--- Specify the name and the type of the file set storing the files produced by the instantiation of a rule.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/OUTPUT_FILE_SET.html)
+---@property OUTPUT_FILE_SET
+
+--- Specify the base directories for the output file set.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/OUTPUT_FILE_SET_BASE_DIRS.html)
+---@property OUTPUT_FILE_SET_BASE_DIRS
+
+--- Read-only property giving the name of the parent rule for rules created by `add_custom_rule(FROM_RULE)` command. This is an empty string for other rules.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/PARENT_RULE.html)
+---@property PARENT_RULE
+
+--- Read-only property giving a `semicolon-separated list <CMake Language Lists>` of the source configurators, as specified by `CONFIGURATOR FOR_SOURCE` option, given in the order of their evaluation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/SOURCE_CONFIGURATORS.html)
+---@property SOURCE_CONFIGURATORS
+
+--- `USES_TERMINAL` is a boolean which request that the commands produced by the instantiation of the rule will be given direct access to the terminal if possible. With the `Ninja Generators`, this places the command in the `console` `pool <JOB_POOLS>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/USES_TERMINAL.html)
+---@property USES_TERMINAL
+
+--- `VERBATIM` is a boolean indicating that all arguments to the commands produced by the instantiation of the rule will be escaped properly for the build tool so that the invoked command receives each argument unchanged. Note that one level of escapes is still used by the CMake language processor before `add_custom_command` command even sees the arguments.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/VERBATIM.html)
+---@property VERBATIM
+
+--- Execute the commands produced by the instantiation of the rule with the given current working directory. If it is a relative path, it will be interpreted relative to the build tree directory corresponding to the current source directory of the target. If not specified, the default value is the build directory corresponding to the current source directory of the target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_rule/WORKING_DIRECTORY.html)
+---@property WORKING_DIRECTORY

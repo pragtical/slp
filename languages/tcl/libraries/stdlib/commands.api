@@ -1,0 +1,790 @@
+--- A class that does not allow direct instances of itself. Use `oo::abstract method ?arg ...?`.
+---@function oo::abstract(method ?arg ...?)
+---@syntax oo::abstract method ?arg ...?
+
+--- Execute a command after a time delay. Use `after ms`.
+---@function after(ms)
+---@syntax after ms
+
+--- Execute a command after a time delay. Use `after ms ?script script script ...?`.
+---@function after(ms ?script script script ...?)
+---@syntax after ms ?script script script ...?
+
+--- Execute a command after a time delay. Use `after cancel id`.
+---@function after(cancel id)
+---@syntax after cancel id
+
+--- Execute a command after a time delay. Use `after cancel script script script ...`.
+---@function after(cancel script script script ...)
+---@syntax after cancel script script script ...
+
+--- Execute a command after a time delay. Use `after idle ?script script script ...?`.
+---@function after(idle ?script script script ...?)
+---@syntax after idle ?script script script ...?
+
+--- Execute a command after a time delay. Use `after info ?id?`.
+---@function after(info ?id?)
+---@syntax after info ?id?
+
+--- Append to variable. Use `append varName ?value value value ...?`.
+---@function append(varName ?value value value ...?)
+---@syntax append varName ?value value value ...?
+
+--- Apply an anonymous function. Use `apply func ?arg1 arg2 ...?`.
+---@function apply(func ?arg1 arg2 ...?)
+---@syntax apply func ?arg1 arg2 ...?
+
+--- Manipulate array variables. Use `array option arrayName ?arg arg ...?`.
+---@function array(option arrayName ?arg arg ...?)
+---@syntax array option arrayName ?arg arg ...?
+
+--- Command invoked to process background errors. Use `bgerror message`.
+---@function bgerror(message)
+---@syntax bgerror message
+
+--- Insert and extract fields from binary strings. Use `binary decode format ?-option value ...? data`.
+---@function binary(decode format ?-option value ...? data)
+---@syntax binary decode format ?-option value ...? data
+
+--- Insert and extract fields from binary strings. Use `binary encode format ?-option value ...? data`.
+---@function binary(encode format ?-option value ...? data)
+---@syntax binary encode format ?-option value ...? data
+
+--- Insert and extract fields from binary strings. Use `binary format formatString ?arg arg ...?`.
+---@function binary(format formatString ?arg arg ...?)
+---@syntax binary format formatString ?arg arg ...?
+
+--- Insert and extract fields from binary strings. Use `binary scan string formatString ?varName varName ...?`.
+---@function binary(scan string formatString ?varName varName ...?)
+---@syntax binary scan string formatString ?varName varName ...?
+
+--- Abort looping command. See `break` in the Tcl command manual.
+---@function break()
+
+--- Build info. See `buildinfo` in the Tcl command manual.
+---@function buildinfo()
+
+--- Evaluate script and trap exceptional returns. Use `catch script ?resultVarName? ?optionsVarName?`.
+---@function catch(script ?resultVarName? ?optionsVarName?)
+---@syntax catch script ?resultVarName? ?optionsVarName?
+
+--- Change working directory. Use `cd ?dirName?`.
+---@function cd(?dirName?)
+---@syntax cd ?dirName?
+
+--- Read, write and manipulate channels. Use `chan option ?arg arg ...?`.
+---@function chan(option ?arg arg ...?)
+---@syntax chan option ?arg arg ...?
+
+--- The class of all classes. Use `oo::class method ?arg ...?`.
+---@function oo::class(method ?arg ...?)
+---@syntax oo::class method ?arg ...?
+
+--- Create link from local variable to variable in class. Use `classvariable variableName ?...?`.
+---@function classvariable(variableName ?...?)
+---@syntax classvariable variableName ?...?
+
+--- Obtain and manipulate dates and times. Use `clock add timeVal ?count unit ...? ?-option value?`.
+---@function clock(add timeVal ?count unit ...? ?-option value?)
+---@syntax clock add timeVal ?count unit ...? ?-option value?
+
+--- Obtain and manipulate dates and times. Use `clock clicks ?-option?`.
+---@function clock(clicks ?-option?)
+---@syntax clock clicks ?-option?
+
+--- Obtain and manipulate dates and times. Use `clock format timeVal ?-option value ...?`.
+---@function clock(format timeVal ?-option value ...?)
+---@syntax clock format timeVal ?-option value ...?
+
+--- Obtain and manipulate dates and times. Use `clock microseconds`.
+---@function clock(microseconds)
+---@syntax clock microseconds
+
+--- Obtain and manipulate dates and times. Use `clock milliseconds`.
+---@function clock(milliseconds)
+---@syntax clock milliseconds
+
+--- Obtain and manipulate dates and times. Use `clock scan inputString ?-option value ...?`.
+---@function clock(scan inputString ?-option value ...?)
+---@syntax clock scan inputString ?-option value ...?
+
+--- Obtain and manipulate dates and times. Use `clock seconds`.
+---@function clock(seconds)
+---@syntax clock seconds
+
+--- Close an open channel. Use `close channel ?r(ead)|w(rite)?`.
+---@function close(channel ?r(ead)|w(rite)?)
+---@syntax close channel ?r(ead)|w(rite)?
+
+--- Join lists together. Use `concat ?arg arg ...?`.
+---@function concat(?arg arg ...?)
+---@syntax concat ?arg arg ...?
+
+--- Create and initialize a constant. Use `const varName value`.
+---@function const(varName value)
+---@syntax const varName value
+
+--- Skip to the next iteration of a loop. See `continue` in the Tcl command manual.
+---@function continue()
+
+--- Implementation of the Tcl http package cookie jar protocol. See `cookiejar` in the Tcl command manual.
+---@function cookiejar()
+
+--- Create copies of objects and classes. Use `oo::copy sourceObject ?targetObject? ?targetNamespace?`.
+---@function oo::copy(sourceObject ?targetObject? ?targetNamespace?)
+---@syntax oo::copy sourceObject ?targetObject? ?targetNamespace?
+
+--- Execute a Dynamic Data Exchange command. Use `dde execute ?-async? ?-binary? service topic data`.
+---@function dde(execute ?-async? ?-binary? service topic data)
+---@syntax dde execute ?-async? ?-binary? service topic data
+
+--- Execute a Dynamic Data Exchange command. Use `dde poke ?-binary? service topic item data`.
+---@function dde(poke ?-binary? service topic item data)
+---@syntax dde poke ?-binary? service topic item data
+
+--- Execute a Dynamic Data Exchange command. Use `dde request ?-binary? service topic item`.
+---@function dde(request ?-binary? service topic item)
+---@syntax dde request ?-binary? service topic item
+
+--- Execute a Dynamic Data Exchange command. Use `dde services service topic`.
+---@function dde(services service topic)
+---@syntax dde services service topic
+
+--- Execute a Dynamic Data Exchange command. Use `dde eval ?-async? topic cmd ?arg arg ...?`.
+---@function dde(eval ?-async? topic cmd ?arg arg ...?)
+---@syntax dde eval ?-async? topic cmd ?arg arg ...?
+
+--- Manipulate dictionaries. Use `dict option arg ?arg ...?`.
+---@function dict(option arg ?arg ...?)
+---@syntax dict option arg ?arg ...?
+
+--- Manipulate encodings. Use `encoding option ?arg arg ...?`.
+---@function encoding(option ?arg arg ...?)
+---@syntax encoding option ?arg arg ...?
+
+--- Check for end of file condition on channel. Use `eof channel`.
+---@function eof(channel)
+---@syntax eof channel
+
+--- Generate an error. Use `error message ?info? ?code?`.
+---@function error(message ?info? ?code?)
+---@syntax error message ?info? ?code?
+
+--- Evaluate a Tcl script. Use `eval arg ?arg ...?`.
+---@function eval(arg ?arg ...?)
+---@syntax eval arg ?arg ...?
+
+--- Invoke subprocesses. Use `exec ?switches? arg ?arg ...? ?&?`.
+---@function exec(?switches? arg ?arg ...? ?&?)
+---@syntax exec ?switches? arg ?arg ...? ?&?
+
+--- End the application. Use `exit ?returnCode?`.
+---@function exit(?returnCode?)
+---@syntax exit ?returnCode?
+
+--- Evaluate an expression. Use `expr arg ?arg arg ...?`.
+---@function expr(arg ?arg arg ...?)
+---@syntax expr arg ?arg arg ...?
+
+--- Test whether the last input operation exhausted all available input. Use `fblocked channel`.
+---@function fblocked(channel)
+---@syntax fblocked channel
+
+--- Set and get options on a channel. Use `fconfigure channel`.
+---@function fconfigure(channel)
+---@syntax fconfigure channel
+
+--- Set and get options on a channel. Use `fconfigure channel name`.
+---@function fconfigure(channel name)
+---@syntax fconfigure channel name
+
+--- Set and get options on a channel. Use `fconfigure channel name value ?name value ...?`.
+---@function fconfigure(channel name value ?name value ...?)
+---@syntax fconfigure channel name value ?name value ...?
+
+--- Copy data from one channel to another. Use `fcopy inputChan outputChan ?-size size? ?-command callback?`.
+---@function fcopy(inputChan outputChan ?-size size? ?-command callback?)
+---@syntax fcopy inputChan outputChan ?-size size? ?-command callback?
+
+--- Manipulate file names and attributes. Use `file option name ?arg arg ...?`.
+---@function file(option name ?arg arg ...?)
+---@syntax file option name ?arg arg ...?
+
+--- Execute a script when a channel becomes readable or writable. Use `fileevent channel readable ?script?`.
+---@function fileevent(channel readable ?script?)
+---@syntax fileevent channel readable ?script?
+
+--- Execute a script when a channel becomes readable or writable. Use `fileevent channel writable ?script?`.
+---@function fileevent(channel writable ?script?)
+---@syntax fileevent channel writable ?script?
+
+--- File name conventions supported by Tcl commands. See `filename` in the Tcl command manual.
+---@function filename()
+
+--- Flush buffered output for a channel. Use `flush channel`.
+---@function flush(channel)
+---@syntax flush channel
+
+--- 'For' loop. Use `for start test next body`.
+---@function for(start test next body)
+---@syntax for start test next body
+
+--- Iterate over all elements in one or more lists. Use `foreach varname list body`.
+---@function foreach(varname list body)
+---@syntax foreach varname list body
+
+--- Iterate over all elements in one or more lists. Use `foreach varlist1 list1 ?varlist2 list2 ...? body`.
+---@function foreach(varlist1 list1 ?varlist2 list2 ...? body)
+---@syntax foreach varlist1 list1 ?varlist2 list2 ...? body
+
+--- Format a string in the style of sprintf. Use `format formatString ?arg arg ...?`.
+---@function format(formatString ?arg arg ...?)
+---@syntax format formatString ?arg arg ...?
+
+--- Floating point number classification of Tcl values. Use `fpclassify value`.
+---@function fpclassify(value)
+---@syntax fpclassify value
+
+--- Read a line from a channel. Use `gets channel ?varName?`.
+---@function gets(channel ?varName?)
+---@syntax gets channel ?varName?
+
+--- Return names of files that match patterns. Use `glob ?switches? ?pattern ...?`.
+---@function glob(?switches? ?pattern ...?)
+---@syntax glob ?switches? ?pattern ...?
+
+--- Access global variables. Use `global ?varname ...?`.
+---@function global(?varname ...?)
+---@syntax global ?varname ...?
+
+--- Manipulate the history list. Use `history ?option? ?arg arg ...?`.
+---@function history(?option? ?arg arg ...?)
+---@syntax history ?option? ?arg arg ...?
+
+--- Client-side implementation of the HTTP/1.1 protocol. See `http` in the Tcl command manual.
+---@function http()
+
+--- Support for normalization of Internationalized Domain Names. Use `tcl::idna decode hostname`.
+---@function tcl::idna(decode hostname)
+---@syntax tcl::idna decode hostname
+
+--- Support for normalization of Internationalized Domain Names. Use `tcl::idna encode hostname`.
+---@function tcl::idna(encode hostname)
+---@syntax tcl::idna encode hostname
+
+--- Support for normalization of Internationalized Domain Names. Use `tcl::idna puny decode string ?case?`.
+---@function tcl::idna(puny decode string ?case?)
+---@syntax tcl::idna puny decode string ?case?
+
+--- Support for normalization of Internationalized Domain Names. Use `tcl::idna puny encode string ?case?`.
+---@function tcl::idna(puny encode string ?case?)
+---@syntax tcl::idna puny encode string ?case?
+
+--- Support for normalization of Internationalized Domain Names. Use `tcl::idna version`.
+---@function tcl::idna(version)
+---@syntax tcl::idna version
+
+--- Execute scripts conditionally. Use `if expr1 ?then? body1 elseif expr2 ?then? body2 elseif ... ?else? ?bodyN?`.
+---@function if(expr1 ?then? body1 elseif expr2 ?then? body2 elseif ... ?else? ?bodyN?)
+---@syntax if expr1 ?then? body1 elseif expr2 ?then? body2 elseif ... ?else? ?bodyN?
+
+--- Increment the value of a variable. Use `incr varName ?increment?`.
+---@function incr(varName ?increment?)
+---@syntax incr varName ?increment?
+
+--- Information about the state of the Tcl interpreter. Use `info option ?arg arg ...?`.
+---@function info(option ?arg arg ...?)
+---@syntax info option ?arg arg ...?
+
+--- Create and manipulate Tcl interpreters. Use `interp subcommand ?arg arg ...?`.
+---@function interp(subcommand ?arg arg ...?)
+---@syntax interp subcommand ?arg arg ...?
+
+--- Create a string by joining together list elements. Use `join list ?joinString?`.
+---@function join(list ?joinString?)
+---@syntax join list ?joinString?
+
+--- Append list elements onto a variable. Use `lappend varName ?value value value ...?`.
+---@function lappend(varName ?value value value ...?)
+---@syntax lappend varName ?value value value ...?
+
+--- Assign list elements to variables. Use `lassign list ?varName ...?`.
+---@function lassign(list ?varName ...?)
+---@syntax lassign list ?varName ...?
+
+--- Replace elements of a list stored in variable. Use `ledit listVar first last ?value value ...?`.
+---@function ledit(listVar first last ?value value ...?)
+---@syntax ledit listVar first last ?value value ...?
+
+--- Retrieve an element from a list. Use `lindex list ?index ...?`.
+---@function lindex(list ?index ...?)
+---@syntax lindex list ?index ...?
+
+--- Create link from command to method of object. Use `link methodName ?...?`.
+---@function link(methodName ?...?)
+---@syntax link methodName ?...?
+
+--- Create link from command to method of object. Use `link {commandName methodName} ?...?`.
+---@function link({commandName methodName} ?...?)
+---@syntax link {commandName methodName} ?...?
+
+--- Insert elements into a list. Use `linsert list index ?element element ...?`.
+---@function linsert(list index ?element element ...?)
+---@syntax linsert list index ?element element ...?
+
+--- Create a list. Use `list ?arg arg ...?`.
+---@function list(?arg arg ...?)
+---@syntax list ?arg arg ...?
+
+--- Count the number of elements in a list. Use `llength list`.
+---@function llength(list)
+---@syntax llength list
+
+--- Iterate over all elements in one or more lists and collect results. Use `lmap varname list body`.
+---@function lmap(varname list body)
+---@syntax lmap varname list body
+
+--- Iterate over all elements in one or more lists and collect results. Use `lmap varlist1 list1 ?varlist2 list2 ...? body`.
+---@function lmap(varlist1 list1 ?varlist2 list2 ...? body)
+---@syntax lmap varlist1 list1 ?varlist2 list2 ...? body
+
+--- Load machine code and initialize new commands. Use `load ?-global? ?-lazy? ?--? fileName`.
+---@function load(?-global? ?-lazy? ?--? fileName)
+---@syntax load ?-global? ?-lazy? ?--? fileName
+
+--- Load machine code and initialize new commands. Use `load ?-global? ?-lazy? ?--? fileName prefix`.
+---@function load(?-global? ?-lazy? ?--? fileName prefix)
+---@syntax load ?-global? ?-lazy? ?--? fileName prefix
+
+--- Load machine code and initialize new commands. Use `load ?-global? ?-lazy? ?--? fileName prefix interp`.
+---@function load(?-global? ?-lazy? ?--? fileName prefix interp)
+---@syntax load ?-global? ?-lazy? ?--? fileName prefix interp
+
+--- Get and remove an element in a list. Use `lpop varName ?index ...?`.
+---@function lpop(varName ?index ...?)
+---@syntax lpop varName ?index ...?
+
+--- Return one or more adjacent elements from a list. Use `lrange list first last`.
+---@function lrange(list first last)
+---@syntax lrange list first last
+
+--- Remove elements from a list by index. Use `lremove list ?index ...?`.
+---@function lremove(list ?index ...?)
+---@syntax lremove list ?index ...?
+
+--- Build a list by repeating elements. Use `lrepeat count ?element ...?`.
+---@function lrepeat(count ?element ...?)
+---@syntax lrepeat count ?element ...?
+
+--- Replace elements in a list with new elements. Use `lreplace list first last ?element element ...?`.
+---@function lreplace(list first last ?element element ...?)
+---@syntax lreplace list first last ?element element ...?
+
+--- Reverse the order of a list. Use `lreverse list`.
+---@function lreverse(list)
+---@syntax lreverse list
+
+--- See if a list contains a particular element. Use `lsearch ?options? list pattern`.
+---@function lsearch(?options? list pattern)
+---@syntax lsearch ?options? list pattern
+
+--- Build a numeric sequence returned as a list. Use `lseq start ?(..|to)? end ??by? step?`.
+---@function lseq(start ?(..|to)? end ??by? step?)
+---@syntax lseq start ?(..|to)? end ??by? step?
+
+--- Build a numeric sequence returned as a list. Use `lseq start count count ??by? step?`.
+---@function lseq(start count count ??by? step?)
+---@syntax lseq start count count ??by? step?
+
+--- Build a numeric sequence returned as a list. Use `lseq count ?by step?`.
+---@function lseq(count ?by step?)
+---@syntax lseq count ?by step?
+
+--- Change an element in a list. Use `lset varName ?index ...? newValue`.
+---@function lset(varName ?index ...? newValue)
+---@syntax lset varName ?index ...? newValue
+
+--- Sort the elements of a list. Use `lsort ?options? list`.
+---@function lsort(?options? list)
+---@syntax lsort ?options? list
+
+--- Mathematical functions for Tcl expressions. See `mathfunc` in the Tcl command manual.
+---@function mathfunc()
+
+--- Mathematical operators as Tcl commands. See `mathop` in the Tcl command manual.
+---@function mathop()
+
+--- Control Tcl memory debugging capabilities. Use `memory option ?arg arg ...?`.
+---@function memory(option ?arg arg ...?)
+---@syntax memory option ?arg arg ...?
+
+--- Tcl message catalog. See `msgcat` in the Tcl command manual.
+---@function msgcat()
+
+--- Create and manipulate contexts for commands and variables. Use `namespace subcommand ?arg ...?`.
+---@function namespace(subcommand ?arg ...?)
+---@syntax namespace subcommand ?arg ...?
+
+--- The root class of the class hierarchy. Use `oo::object method ?arg ...?`.
+---@function oo::object(method ?arg ...?)
+---@syntax oo::object method ?arg ...?
+
+--- Open a file-based or command pipeline channel. Use `open fileName`.
+---@function open(fileName)
+---@syntax open fileName
+
+--- Open a file-based or command pipeline channel. Use `open fileName access`.
+---@function open(fileName access)
+---@syntax open fileName access
+
+--- Open a file-based or command pipeline channel. Use `open fileName access permissions`.
+---@function open(fileName access permissions)
+---@syntax open fileName access permissions
+
+--- Facilities for package loading and version control. Use `package files package`.
+---@function package(files package)
+---@syntax package files package
+
+--- Facilities for package loading and version control. Use `package forget ?package package ...?`.
+---@function package(forget ?package package ...?)
+---@syntax package forget ?package package ...?
+
+--- Facilities for package loading and version control. Use `package ifneeded package version ?script?`.
+---@function package(ifneeded package version ?script?)
+---@syntax package ifneeded package version ?script?
+
+--- Facilities for package loading and version control. Use `package names`.
+---@function package(names)
+---@syntax package names
+
+--- Facilities for package loading and version control. Use `package present package ?requirement...?`.
+---@function package(present package ?requirement...?)
+---@syntax package present package ?requirement...?
+
+--- Facilities for package loading and version control. Use `package present -exact package version`.
+---@function package(present -exact package version)
+---@syntax package present -exact package version
+
+--- Facilities for package loading and version control. Use `package provide package ?version?`.
+---@function package(provide package ?version?)
+---@syntax package provide package ?version?
+
+--- Facilities for package loading and version control. Use `package require package ?requirement...?`.
+---@function package(require package ?requirement...?)
+---@syntax package require package ?requirement...?
+
+--- Facilities for package loading and version control. Use `package require -exact package version`.
+---@function package(require -exact package version)
+---@syntax package require -exact package version
+
+--- Facilities for package loading and version control. Use `package unknown ?command?`.
+---@function package(unknown ?command?)
+---@syntax package unknown ?command?
+
+--- Facilities for package loading and version control. Use `package vcompare version1 version2`.
+---@function package(vcompare version1 version2)
+---@syntax package vcompare version1 version2
+
+--- Facilities for package loading and version control. Use `package versions package`.
+---@function package(versions package)
+---@syntax package versions package
+
+--- Facilities for package loading and version control. Use `package vsatisfies version requirement...`.
+---@function package(vsatisfies version requirement...)
+---@syntax package vsatisfies version requirement...
+
+--- Facilities for package loading and version control. Use `package prefer ?latest|stable?`.
+---@function package(prefer ?latest|stable?)
+---@syntax package prefer ?latest|stable?
+
+--- Construct an appropriate 'package ifneeded' command for a given package specification. See `pkg::create` in the Tcl command manual.
+---@function pkg::create()
+
+--- Retrieve process identifiers. Use `pid ?fileId?`.
+---@function pid(?fileId?)
+---@syntax pid ?fileId?
+
+--- Build an index for automatic loading of packages. Use `pkg_mkIndex ?options...? dir ?pattern pattern ...?`.
+---@function pkg_mkIndex(?options...? dir ?pattern pattern ...?)
+---@syntax pkg_mkIndex ?options...? dir ?pattern pattern ...?
+
+--- System identification support code and utilities. See `platform` in the Tcl command manual.
+---@function platform()
+
+--- System identification support code and utilities. See `platform::shell` in the Tcl command manual.
+---@function platform::shell()
+
+--- Facilities for prefix matching. See `tcl::prefix` in the Tcl command manual.
+---@function tcl::prefix()
+
+--- Create a Tcl procedure. Use `proc name args body`.
+---@function proc(name args body)
+---@syntax proc name args body
+
+--- Subprocess management. See `tcl::process` in the Tcl command manual.
+---@function tcl::process()
+
+--- Write to a channel. Use `puts ?-nonewline? ?channel? string`.
+---@function puts(?-nonewline? ?channel? string)
+---@syntax puts ?-nonewline? ?channel? string
+
+--- Return the absolute path of the current working directory. See `pwd` in the Tcl command manual.
+---@function pwd()
+
+--- Syntax of Tcl regular expressions. See `re_syntax` in the Tcl command manual.
+---@function re_syntax()
+
+--- Read from a channel. Use `read ?-nonewline? channel`.
+---@function read(?-nonewline? channel)
+---@syntax read ?-nonewline? channel
+
+--- Read from a channel. Use `read channel numChars`.
+---@function read(channel numChars)
+---@syntax read channel numChars
+
+--- Command handler API for channels implemented in Tcl code. See `refchan` in the Tcl command manual.
+---@function refchan()
+
+--- Match a regular expression against a string. Use `regexp ?switches? exp string ?matchVar? ?subMatchVar subMatchVar ...?`.
+---@function regexp(?switches? exp string ?matchVar? ?subMatchVar subMatchVar ...?)
+---@syntax regexp ?switches? exp string ?matchVar? ?subMatchVar subMatchVar ...?
+
+--- Manipulate the Windows registry. Use `registry ?-mode? option keyName ?arg arg ...?`.
+---@function registry(?-mode? option keyName ?arg arg ...?)
+---@syntax registry ?-mode? option keyName ?arg arg ...?
+
+--- Perform substitutions based on regular expression pattern matching. Use `regsub ?switches? exp string subSpec ?varName?`.
+---@function regsub(?switches? exp string subSpec ?varName?)
+---@syntax regsub ?switches? exp string subSpec ?varName?
+
+--- Rename or delete a command. Use `rename oldName newName`.
+---@function rename(oldName newName)
+---@syntax rename oldName newName
+
+--- Return from a procedure, or set return code of a script. Use `return ?result?`.
+---@function return(?result?)
+---@syntax return ?result?
+
+--- Return from a procedure, or set return code of a script. Use `return ?-code code? ?result?`.
+---@function return(?-code code? ?result?)
+---@syntax return ?-code code? ?result?
+
+--- Return from a procedure, or set return code of a script. Use `return ?option value ...? ?result?`.
+---@function return(?option value ...? ?result?)
+---@syntax return ?option value ...? ?result?
+
+--- Creating and manipulating safe interpreters. See `safe` in the Tcl command manual.
+---@function safe()
+
+--- Parse string using conversion specifiers in the style of sscanf. Use `scan string format ?varName varName ...?`.
+---@function scan(string format ?varName varName ...?)
+---@syntax scan string format ?varName varName ...?
+
+--- Change the access position for an open channel. Use `seek channel offset ?origin?`.
+---@function seek(channel offset ?origin?)
+---@syntax seek channel offset ?origin?
+
+--- Current method call introspection. Use `self ?subcommand?`.
+---@function self(?subcommand?)
+---@syntax self ?subcommand?
+
+--- Read and write variables. Use `set varName ?value?`.
+---@function set(varName ?value?)
+---@syntax set varName ?value?
+
+--- A class that does only allows one instance of itself. Use `oo::singleton method ?arg ...?`.
+---@function oo::singleton(method ?arg ...?)
+---@syntax oo::singleton method ?arg ...?
+
+--- Open a TCP network connection. Use `socket ?options? host port`.
+---@function socket(?options? host port)
+---@syntax socket ?options? host port
+
+--- Open a TCP network connection. Use `socket -server command ?options? port`.
+---@function socket(-server command ?options? port)
+---@syntax socket -server command ?options? port
+
+--- Evaluate a file or resource as a Tcl script. Use `source fileName`.
+---@function source(fileName)
+---@syntax source fileName
+
+--- Evaluate a file or resource as a Tcl script. Use `source -encoding encodingName fileName`.
+---@function source(-encoding encodingName fileName)
+---@syntax source -encoding encodingName fileName
+
+--- Split a string into a proper Tcl list. Use `split string ?splitChars?`.
+---@function split(string ?splitChars?)
+---@syntax split string ?splitChars?
+
+--- Manipulate strings. Use `string option arg ?arg ...?`.
+---@function string(option arg ?arg ...?)
+---@syntax string option arg ?arg ...?
+
+--- Perform backslash, command, and variable substitutions. Use `subst ?-nobackslashes? ?-nocommands? ?-novariables? string`.
+---@function subst(?-nobackslashes? ?-nocommands? ?-novariables? string)
+---@syntax subst ?-nobackslashes? ?-nocommands? ?-novariables? string
+
+--- Evaluate one of several scripts, depending on a given value. Use `switch ?options? value pattern body ?pattern body ...?`.
+---@function switch(?options? value pattern body ?pattern body ...?)
+---@syntax switch ?options? value pattern body ?pattern body ...?
+
+--- Evaluate one of several scripts, depending on a given value. Use `switch ?options? value {pattern body ?pattern body ...?}`.
+---@function switch(?options? value {pattern body ?pattern body ...?})
+---@syntax switch ?options? value {pattern body ?pattern body ...?}
+
+--- Replace the current procedure with another command. Use `tailcall command ?arg ...?`.
+---@function tailcall(command ?arg ...?)
+---@syntax tailcall command ?arg ...?
+
+--- Test harness support code and utilities. See `tcltest` in the Tcl command manual.
+---@function tcltest()
+
+--- Return current access position for an open channel. Use `tell channel`.
+---@function tell(channel)
+---@syntax tell channel
+
+--- Generate a machine-readable error. Use `throw type message`.
+---@function throw(type message)
+---@syntax throw type message
+
+--- Time the execution of a script. Use `time script ?count?`.
+---@function time(script ?count?)
+---@syntax time script ?count?
+
+--- Calibrated performance measurements of script execution time. Use `timerate script ?time? ?max-count?`.
+---@function timerate(script ?time? ?max-count?)
+---@syntax timerate script ?time? ?max-count?
+
+--- Calibrated performance measurements of script execution time. Use `timerate ?-direct? ?-overhead estimate? script ?time? ?max-count?`.
+---@function timerate(?-direct? ?-overhead estimate? script ?time? ?max-count?)
+---@syntax timerate ?-direct? ?-overhead estimate? script ?time? ?max-count?
+
+--- Calibrated performance measurements of script execution time. Use `timerate ?-calibrate? ?-direct? script ?time? ?max-count?`.
+---@function timerate(?-calibrate? ?-direct? script ?time? ?max-count?)
+---@syntax timerate ?-calibrate? ?-direct? script ?time? ?max-count?
+
+--- Facilities for locating and loading of Tcl Modules. See `tm` in the Tcl command manual.
+---@function tm()
+
+--- Monitor variable accesses, command usages and command executions. Use `trace option ?arg arg ...?`.
+---@function trace(option ?arg arg ...?)
+---@syntax trace option ?arg arg ...?
+
+--- Command handler API for channel transforms implemented in Tcl code. See `transchan` in the Tcl command manual.
+---@function transchan()
+
+--- Trap and process errors and exceptions. Use `try body ?handler...? ?finally script?`.
+---@function try(body ?handler...? ?finally script?)
+---@syntax try body ?handler...? ?finally script?
+
+--- Handle attempts to use non-existent commands. Use `unknown cmdName ?arg arg ...?`.
+---@function unknown(cmdName ?arg arg ...?)
+---@syntax unknown cmdName ?arg arg ...?
+
+--- Unload machine code. Use `unload ?switches? fileName`.
+---@function unload(?switches? fileName)
+---@syntax unload ?switches? fileName
+
+--- Unload machine code. Use `unload ?switches? fileName prefix`.
+---@function unload(?switches? fileName prefix)
+---@syntax unload ?switches? fileName prefix
+
+--- Unload machine code. Use `unload ?switches? fileName prefix interp`.
+---@function unload(?switches? fileName prefix interp)
+---@syntax unload ?switches? fileName prefix interp
+
+--- Delete variables. Use `unset ?-nocomplain? ?--? ?name name name ...?`.
+---@function unset(?-nocomplain? ?--? ?name name name ...?)
+---@syntax unset ?-nocomplain? ?--? ?name name name ...?
+
+--- Process pending events and idle callbacks. Use `update ?idletasks?`.
+---@function update(?idletasks?)
+---@syntax update ?idletasks?
+
+--- Execute a script in a different stack frame. Use `uplevel ?level? arg ?arg ...?`.
+---@function uplevel(?level? arg ?arg ...?)
+---@syntax uplevel ?level? arg ?arg ...?
+
+--- Create link to variable in a different stack frame. Use `upvar ?level? otherVar myVar ?otherVar myVar ...?`.
+---@function upvar(?level? otherVar myVar ?otherVar myVar ...?)
+---@syntax upvar ?level? otherVar myVar ?otherVar myVar ...?
+
+--- Create and initialize a namespace variable. Use `variable name`.
+---@function variable(name)
+---@syntax variable name
+
+--- Create and initialize a namespace variable. Use `variable ?name value...?`.
+---@function variable(?name value...?)
+---@syntax variable ?name value...?
+
+--- Process events until a variable is written. Use `vwait varName`.
+---@function vwait(varName)
+---@syntax vwait varName
+
+--- Process events until a variable is written. Use `vwait ?options? ?varName ...?`.
+---@function vwait(?options? ?varName ...?)
+---@syntax vwait ?options? ?varName ...?
+
+--- Execute script repeatedly as long as a condition is met. Use `while test body`.
+---@function while(test body)
+---@syntax while test body
+
+--- Mount and work with ZIP files within Tcl. Use `zipfs canonical ?mountpoint? filename`.
+---@function zipfs(canonical ?mountpoint? filename)
+---@syntax zipfs canonical ?mountpoint? filename
+
+--- Mount and work with ZIP files within Tcl. Use `zipfs exists filename`.
+---@function zipfs(exists filename)
+---@syntax zipfs exists filename
+
+--- Mount and work with ZIP files within Tcl. Use `zipfs find directoryName`.
+---@function zipfs(find directoryName)
+---@syntax zipfs find directoryName
+
+--- Mount and work with ZIP files within Tcl. Use `zipfs info filename`.
+---@function zipfs(info filename)
+---@syntax zipfs info filename
+
+--- Mount and work with ZIP files within Tcl. Use `zipfs list ?(-glob|-regexp)? ?pattern?`.
+---@function zipfs(list ?(-glob|-regexp)? ?pattern?)
+---@syntax zipfs list ?(-glob|-regexp)? ?pattern?
+
+--- Mount and work with ZIP files within Tcl. Use `zipfs lmkimg outfile inlist ?password? ?infile?`.
+---@function zipfs(lmkimg outfile inlist ?password? ?infile?)
+---@syntax zipfs lmkimg outfile inlist ?password? ?infile?
+
+--- Mount and work with ZIP files within Tcl. Use `zipfs lmkzip outfile inlist ?password?`.
+---@function zipfs(lmkzip outfile inlist ?password?)
+---@syntax zipfs lmkzip outfile inlist ?password?
+
+--- Mount and work with ZIP files within Tcl. Use `zipfs mkimg outfile indir ?strip? ?password? ?infile?`.
+---@function zipfs(mkimg outfile indir ?strip? ?password? ?infile?)
+---@syntax zipfs mkimg outfile indir ?strip? ?password? ?infile?
+
+--- Mount and work with ZIP files within Tcl. Use `zipfs mkkey password`.
+---@function zipfs(mkkey password)
+---@syntax zipfs mkkey password
+
+--- Mount and work with ZIP files within Tcl. Use `zipfs mkzip outfile indir ?strip? ?password?`.
+---@function zipfs(mkzip outfile indir ?strip? ?password?)
+---@syntax zipfs mkzip outfile indir ?strip? ?password?
+
+--- Mount and work with ZIP files within Tcl. Use `zipfs mount ?zipfile? ?mountpoint? ?password?`.
+---@function zipfs(mount ?zipfile? ?mountpoint? ?password?)
+---@syntax zipfs mount ?zipfile? ?mountpoint? ?password?
+
+--- Mount and work with ZIP files within Tcl. Use `zipfs mountdata data mountpoint`.
+---@function zipfs(mountdata data mountpoint)
+---@syntax zipfs mountdata data mountpoint
+
+--- Mount and work with ZIP files within Tcl. Use `zipfs root`.
+---@function zipfs(root)
+---@syntax zipfs root
+
+--- Mount and work with ZIP files within Tcl. Use `zipfs unmount mountpoint`.
+---@function zipfs(unmount mountpoint)
+---@syntax zipfs unmount mountpoint
+
+--- Compression and decompression operations. Use `zlib subcommand arg ...`.
+---@function zlib(subcommand arg ...)
+---@syntax zlib subcommand arg ...

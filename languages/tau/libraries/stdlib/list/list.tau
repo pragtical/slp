@@ -1,0 +1,40 @@
+# Import `list` and use `list.` to access its exports.
+list = import("list")
+
+# Each calls f(x) for every element.
+Each = fn(xs, f) {}
+
+# Map returns the list of f(x) for every element.
+Map = fn(xs, f) {}
+
+# Filter returns the elements for which f(x) is true.
+Filter = fn(xs, f) {}
+
+# Reduce folds the list from the left starting from acc.
+Reduce = fn(xs, acc, f) {}
+
+# Index returns the position of the first element equal to x, -1 if absent.
+Index = fn(xs, x) {}
+
+# Contains reports whether x is in xs.
+Contains = fn(xs, x) {}
+
+# Find returns the first element for which f(x) is true, null if there is none.
+Find = fn(xs, f) {}
+
+# Copy returns a new list with the same elements. slice() would share the
+# same underlying array, so writing into it would touch the original.
+Copy = fn(xs) {}
+
+# Reverse returns the elements in the opposite order.
+Reverse = fn(xs) {}
+
+# Range returns the integers from start (included) to stop (excluded).
+Range = fn(start, stop) {}
+
+# Join concatenates the elements as strings separated by sep.
+Join = fn(xs, sep) {}
+
+# Sort returns the elements ordered by less(a, b), which must be true when a
+# comes first. Pass null to order with the < operator.
+Sort = fn(xs, less) {}

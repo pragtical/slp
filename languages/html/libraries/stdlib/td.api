@@ -1,0 +1,30 @@
+--- The td element represents a data cell in a table.
+---@element td
+
+--- Number of columns occupied by this cell. Use a positive integer.
+---@attribute colspan
+---@scope td
+
+--- Number of rows occupied by this cell. Zero extends it through the end of the row group.
+---@attribute rowspan
+---@scope td
+
+--- Space-separated IDs of the table header cells associated with this data or header cell.
+---@attribute headers
+---@scope td
+
+--- This attribute contains a short abbreviated description of the cell's content. Some user-agents, such as speech readers, may present this description before the content itself.
+---@attribute abbr
+---@scope td
+
+--- This enumerated attribute specifies how the cell content's horizontal alignment will be handled.
+---@attribute align
+---@scope td
+
+--- This attribute contains a list of space-separated strings. Each string is the `id` of a group of cells that this header applies to.
+---@attribute axis
+---@scope td
+
+--- This attribute defines the background color of each cell in a column. It consists of a 6-digit hexadecimal code as defined in sRGB and is prefixed by '#'. This attribute may be used with one of sixteen predefined color strings:
+---@attribute bgcolor
+---@scope td

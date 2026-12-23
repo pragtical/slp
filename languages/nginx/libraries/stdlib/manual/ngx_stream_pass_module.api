@@ -1,0 +1,9 @@
+--- Sets server address to pass client connection to. The address can be specified as an IP address and a port:
+--- Valid contexts: `server`.
+---@directive ngx_stream_pass_module
+---@syntax pass address;
+
+--- Sets server address to pass client connection to. The address can be specified as an IP address and a port:
+--- Valid contexts: `server`.
+---@directive pass
+---@syntax pass address;

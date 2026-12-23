@@ -1,0 +1,4 @@
+<*
+  Use `import std;` for std support. Access its declarations through the module namespace.
+*>
+module std;

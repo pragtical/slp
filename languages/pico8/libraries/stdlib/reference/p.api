@@ -1,0 +1,84 @@
+--- Gets the color value of a pixel at the given coordinates.
+---@function pget( x, y )
+---@syntax pget( x, y )
+
+--- Change the transparency of a color in the draw state for subsequent draw calls.
+--- - col: The number of the color to modify.
+--- - t: If true, treat this color as transparent. If false, treat this color as opaque.
+---@function palt( [col,] [t] )
+---@syntax palt( [col,] [t] )
+
+--- Sets a pixel in the graphics buffer.
+--- - x: The x coordinate.
+--- - y: The y coordinate.
+--- - c: The color value. If not specified, uses the current color of the draw state.
+---@function pset( x, y, [c] )
+---@syntax pset( x, y, [c] )
+
+--- Prints a string of characters to the screen.
+--- - text: The Lua string of characters to print.
+--- - x: The x coordinate of the upper left corner to start printing.
+--- - y: The y coordinate of the upper left corner to start printing.
+--- - color: The color to use for the text.
+--- - return-value: The x coordinate of the next character to be printed (can be used to calculate printed width)
+---@function print( text, [x,] [y,] [color] )
+---@syntax print( text, [x,] [y,] [color] )
+
+--- Changes the draw state so all instances of a given color are replaced with a new color.
+--- - c0: The number of the original color to replace.
+--- - c1: The number of the new color to use instead.
+--- - p: 0 to modify the palette used by draw operations, 1 to modify the palette for the screen already drawn, or 2 to modify the secondary screen palette. The default is 0.
+---@function pal( c0, c1, [p] )
+---@syntax pal( c0, c1, [p] )
+
+--- Prints a string to a console window that is running PICO-8, or to a file or the clipboard.
+--- - str: The string to print.
+--- - filename: The name of a file to append the output, instead of printing to the console. If this is the string "@clip
+--- - overwrite: If filename is provided and is the name of a file and overwrite is true, this overwrites the file. The default is false, which appends the message to the end of the file.
+---@function printh( str, [filename,] [overwrite] )
+---@syntax printh( str, [filename,] [overwrite] )
+
+--- Creates a table from the given parameters.
+---@function pack( ... )
+---@syntax pack( ... )
+
+--- Reads one or more bytes from contiguous memory locations starting at addr.
+--- - addr: The address of the first memory location.
+--- - n: The number of bytes to return. (1 by default, 8192 max.)
+---@function peek( addr, [n] )
+---@syntax peek( addr, [n] )
+
+--- Returns an iterator of key-value pairs for all elements in a table, for use with for...in.
+---@function pairs( tbl )
+---@syntax pairs( tbl )
+
+--- Writes one or more bytes to contiguous memory locations.
+--- - addr: The address of the first memory location.
+--- - value: The byte value to write to memory. Defaults to 0.
+--- - ...: Additional byte values to be written consecutively to memory.
+---@function poke( addr, [value,] [...] )
+---@syntax poke( addr, [value,] [...] )
+
+--- Writes one or more 32-bit fixed-point PICO-8 number values to contiguous groups of four consecutive memory locations.
+--- - addr: The address of the first memory location.
+--- - ...: The 32-bit values to write to memory. If these are omitted, a zero is written to the first 4 bytes.
+---@function poke4( addr, [...] )
+---@syntax poke4( addr, [...] )
+
+--- Writes one or more 16-bit values to contiguous groups of two consecutive memory locations.
+--- - addr: The address of the first memory location.
+--- - ...: The 16-bit values to write to memory. If these are omitted, a zero is written to the first 2 bytes.
+---@function poke2( addr, [...] )
+---@syntax poke2( addr, [...] )
+
+--- Reads one or more 16-bit values from contiguous groups of two consecutive memory locations.
+--- - addr: The address of the first memory location.
+--- - n: The number of values to return. (1 by default, 8192 max.)
+---@function peek2( addr, [n] )
+---@syntax peek2( addr, [n] )
+
+--- Reads one or more 32-bit fixed-point number values from contiguous groups of four consecutive memory locations.
+--- - addr: The address of the first memory location.
+--- - n: The number of values to return. (1 by default, 8192 max.)
+---@function peek4( addr, [n] )
+---@syntax peek4( addr, [n] )

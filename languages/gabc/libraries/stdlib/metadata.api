@@ -1,0 +1,45 @@
+--- State the license and attribution of this transcription. Keep rights to the source edition in `score-copyright`.
+---@property gabc-copyright
+---@example gabc-copyright: CC BY 4.0;
+
+--- Record the copyright notice of the printed score independently of the transcription.
+---@property score-copyright
+
+--- Describe the feast or occasion in the liturgical year.
+---@property occasion
+---@example occasion: Easter;
+
+--- Give the verse meter of a metrical hymn. Omit this for unmeasured prose.
+---@property meter
+
+--- Credit the arranger when the melody is an adaptation.
+---@property arranger
+
+--- Date the original work or indicate its century. Use `transcription-date` for the digital edition.
+---@property date
+
+--- Identify the manuscript from which the melody was transcribed.
+---@property manuscript
+
+--- Supply the catalog or folio reference within the manuscript.
+---@property manuscript-reference
+
+--- Record the library, monastery or archive that holds the source.
+---@property manuscript-storage-place
+
+--- Identify the printed edition used to produce this transcription.
+---@property book
+
+--- Give the language of the sung text. The typesetter can use it to select vowel rules.
+---@property language
+---@example language: latin;
+
+--- Credit the person who entered the GABC file.
+---@property transcriber
+
+--- Date the transcription independently of the composition.
+---@property transcription-date
+---@example transcription-date: 2025;
+
+--- Keep an editorial note in the header before the `%%` separator.
+---@property user-notes

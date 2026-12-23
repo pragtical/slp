@@ -1,0 +1,71 @@
+--- Loads a 8-bit value from memory into register xd. It computes an effective address by adding the zero-extended offset, to the base address in register xs1. It expands to `lbu` `xd, offset(xs1)`.
+---@instruction c.lbu
+---@syntax c.lbu xd, imm(xs1)
+---@provider RISC-V · Zcb
+---@example c.lbu a0, 0(a1)
+
+--- Loads a 16-bit value from memory into register xd. It computes an effective address by adding the zero-extended offset, to the base address in register xs1. It expands to `lh` `xd, offset(xs1)`.
+---@instruction c.lh
+---@syntax c.lh xd, imm(xs1)
+---@provider RISC-V · Zcb
+---@example c.lh a0, 0(a1)
+
+--- Loads a 16-bit value from memory into register xd. It computes an effective address by adding the zero-extended offset, to the base address in register xs1. It expands to `lhu` `xd, offset(xs1)`.
+---@instruction c.lhu
+---@syntax c.lhu xd, imm(xs1)
+---@provider RISC-V · Zcb
+---@example c.lhu a0, 0(a1)
+
+--- Multiplies XLEN bits of the source operands from rsd' and xs2' and writes the lowest XLEN bits of the result to rsd'.
+---@instruction c.mul
+---@syntax c.mul xd, xs2
+---@provider RISC-V · Zcb
+---@example c.mul a0, a2
+
+--- Takes a single source/destination operand. This instruction takes the one's complement of xd'/xs1' and writes the result to the same register.
+---@instruction c.not
+---@syntax c.not xd
+---@provider RISC-V · Zcb
+---@example c.not a0
+
+--- Stores a 8-bit value from register xs2 into memory. It computes an effective address by adding the zero-extended offset, to the base address in register xs1. It expands to `sb` `xs2, offset(xs1)`.
+---@instruction c.sb
+---@syntax c.sb xs2, imm(xs1)
+---@provider RISC-V · Zcb
+---@example c.sb a2, 0(a1)
+
+--- Takes a single source/destination operand. This instruction sign-extends the least-significant byte of the source to XLEN by copying the most-significant bit in the byte (i.e., bit 7) to all of the more-significant bits.
+---@instruction c.sext.b
+---@syntax c.sext.b xd
+---@provider RISC-V · Zcb
+---@example c.sext.b a0
+
+--- Takes a single source/destination operand. This instruction sign-extends the least-significant halfword of the source to XLEN by copying the most-significant bit in the halfword (i.e., bit 15) to all of the more-significant bits.
+---@instruction c.sext.h
+---@syntax c.sext.h xd
+---@provider RISC-V · Zcb
+---@example c.sext.h a0
+
+--- Stores a 16-bit value from register xs2 into memory. It computes an effective address by adding the zero-extended offset, to the base address in register xs1. It expands to `sh` `xs2, offset(xs1)`.
+---@instruction c.sh
+---@syntax c.sh xs2, imm(xs1)
+---@provider RISC-V · Zcb
+---@example c.sh a2, 0(a1)
+
+--- Takes a single source/destination operand. This instruction zero-extends the least-significant byte of the source to XLEN by inserting 0's into all of the bits more significant than 7.
+---@instruction c.zext.b
+---@syntax c.zext.b xd
+---@provider RISC-V · Zcb
+---@example c.zext.b a0
+
+--- Takes a single source/destination operand. This instruction zero-extends the least-significant halfword of the source to XLEN by inserting 0's into all of the bits more significant than 15.
+---@instruction c.zext.h
+---@syntax c.zext.h xd
+---@provider RISC-V · Zcb
+---@example c.zext.h a0
+
+--- Takes a single source/destination operand. It zero-extends the least-significant word of the operand to XLEN bits by inserting zeros into all of the bits more significant than 31.
+---@instruction c.zext.w
+---@syntax c.zext.w xd
+---@provider RISC-V · Zcb · RV64
+---@example c.zext.w a0

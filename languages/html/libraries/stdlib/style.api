@@ -1,0 +1,18 @@
+--- The style element allows authors to embed style information in their documents. The style element is one of several inputs to the styling processing model. The element does not represent content for the user.
+---@element style
+
+--- This attribute defines which media the style should be applied to. Its value is a media query, which defaults to `all` if the attribute is missing.
+---@attribute media
+---@scope style
+
+--- A cryptographic nonce (number used once) used to allow inline styles in a style-src Content-Security-Policy. The server must generate a unique nonce value each time it transmits a policy. It is critical to provide a nonce that cannot be guessed as bypassing a resource’s policy is otherwise trivial.
+---@attribute nonce
+---@scope style
+
+--- This attribute defines the styling language as a MIME type (charset should not be specified). This attribute is optional and defaults to `text/css` if it is not specified — there is very little reason to include this in modern web documents.
+---@attribute type
+---@scope style
+
+--- This attribute specifies alternative style sheet sets.
+---@attribute title
+---@scope style

@@ -1,0 +1,13 @@
+<*
+  Use `import std::hash::wyhash2;` for wyhash2 support. The module provides `hash` and `wyr3`.
+*>
+module std::hash::wyhash2;
+
+  <*
+    @require input.len <= 16 : `wyhash2 is not usable for inputs over 16 bytes in length.`
+  *>
+  fn ulong hash(char[] input, ulong seed = 0);
+  <*
+    Apply wyr3 to the running state for `hash/wyhash2`. Keep the same algorithm variant across all chunks.
+  *>
+  fn ulong wyr3(char* in, sz len);

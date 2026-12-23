@@ -1,0 +1,39 @@
+--- Number of command-line arguments including the program name. Iterate from `1` to `ARGC - 1` for the input arguments.
+---@variable ARGC
+---@type number
+
+--- Command-line arguments indexed from zero. Delete a file entry in `BEGIN` to skip that input.
+---@variable ARGV
+---@type array
+
+--- Format used for number-to-string conversion outside `print`. The initial format is `"%.6g"`.
+---@variable CONVFMT
+---@type string
+
+--- Process environment indexed by name. For example, `ENVIRON["HOME"]` reads the home directory.
+---@variable ENVIRON
+---@type array
+
+--- Name of the current input file, or `"-"` for standard input. Use alongside `FNR` for locations.
+---@variable FILENAME
+---@type string
+
+--- Format for numeric output from `print`. Use `printf` for per-value formatting.
+---@variable OFMT
+---@type string
+
+--- Text appended after each `print` record. Initially a newline. Set `ORS = ""` to suppress it.
+---@variable ORS
+---@type string
+
+--- Length of the match from the latest `match` call. A value of zero is an empty match and −1 is a miss.
+---@variable RLENGTH
+---@type number
+
+--- One-based position set by `match`. When positive, `substr(s, RSTART, RLENGTH)` extracts the matched text.
+---@variable RSTART
+---@type number
+
+--- Separator used to combine multidimensional subscripts into a single key. Avoid changing it after storing keys.
+---@variable SUBSEP
+---@type string

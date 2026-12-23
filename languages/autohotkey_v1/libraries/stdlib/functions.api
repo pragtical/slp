@@ -1,0 +1,618 @@
+--- Return the inverse cosine in radians. Supply a value between -1 and 1.
+--- `Value := ACos(Number)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function ACos(Number)
+---@syntax Value := ACos(Number)
+---@return number
+
+--- Return the inverse sine in radians. Supply a value between -1 and 1.
+--- `Value := ASin(Number)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function ASin(Number)
+---@syntax Value := ASin(Number)
+---@return number
+
+--- Return the principal inverse tangent in radians.
+--- `Value := ATan(Number)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function ATan(Number)
+---@syntax Value := ATan(Number)
+---@return number
+
+--- Return the magnitude of a number without its sign.
+--- `Value := Abs(Number)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function Abs(Number)
+---@syntax Value := Abs(Number)
+---@return number
+
+--- Return the numeric value of the first character. Use Ord for a full Unicode code point.
+--- `Number := Asc(String)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Asc.htm)
+---@function Asc(String)
+---@syntax Number := Asc(String)
+---@return integer
+
+--- Round toward positive infinity. Integral inputs are unchanged.
+--- `Value := Ceil(Number)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function Ceil(Number)
+---@syntax Value := Ceil(Number)
+---@return number
+
+--- Convert a numeric character code to a character in the current build.
+--- `String := Chr(Number)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Chr.htm)
+---@function Chr(Number)
+---@syntax String := Chr(Number)
+---@return string
+
+--- Get an active instance of a registered COM application. The application must already be running.
+--- `ComObject := ComObjActive(CLSID)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjActive.htm)
+---@function ComObjActive(CLSID)
+---@syntax ComObject := ComObjActive(CLSID)
+
+--- Allocate a COM safe array with the requested element type and dimensions.
+--- `ArrayObj := ComObjArray(VarType, Count1 [, Count2, ... Count8])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjArray.htm)
+---@function ComObjArray(VarType, Count1 [, Count2, ... Count8])
+---@syntax ArrayObj := ComObjArray(VarType, Count1 [, Count2, ... Count8])
+
+--- Connect an automation object's events to script handlers. Omit the sink to disconnect.
+--- `ComObjConnect(ComObject [, PrefixOrSink])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjConnect.htm)
+---@function ComObjConnect(ComObject [, PrefixOrSink])
+---@syntax ComObjConnect(ComObject [, PrefixOrSink])
+
+--- Create a COM object using its ProgID or class identifier.
+--- `ComObject := ComObjCreate(CLSID [, IID])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjCreate.htm)
+---@function ComObjCreate(CLSID [, IID])
+---@syntax ComObject := ComObjCreate(CLSID [, IID])
+---@return ComObject
+
+--- Wrap an interface pointer for COM automation. Check ownership before releasing it.
+--- `ComObject := ComObjEnwrap(DispPtr)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjActive.htm)
+---@function ComObjEnwrap(DispPtr)
+---@syntax ComObject := ComObjEnwrap(DispPtr)
+
+--- Control automatic reporting of COM errors and return the previous setting.
+--- `Enabled := ComObjError([Enable])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjError.htm)
+---@function ComObjError([Enable])
+---@syntax Enabled := ComObjError([Enable])
+
+--- Inspect or change flags on a COM wrapper. The mask selects which bits change.
+--- `Flags := ComObjFlags(ComObject [, NewFlags, Mask])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjFlags.htm)
+---@function ComObjFlags(ComObject [, NewFlags, Mask])
+---@syntax Flags := ComObjFlags(ComObject [, NewFlags, Mask])
+
+--- Bind to an object identified by a COM moniker such as a document path.
+--- `ComObject := ComObjGet(Name)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjGet.htm)
+---@function ComObjGet(Name)
+---@syntax ComObject := ComObjGet(Name)
+
+--- Create a placeholder for an omitted optional COM argument.
+--- `ParamObj := ComObjMissing()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjActive.htm)
+---@function ComObjMissing()
+---@syntax ParamObj := ComObjMissing()
+
+--- Wrap a value with an explicit COM variant type.
+--- `ParamObj := ComObjParameter(VarType, Value [, Flags])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjActive.htm)
+---@function ComObjParameter(VarType, Value [, Flags])
+---@syntax ParamObj := ComObjParameter(VarType, Value [, Flags])
+
+--- Request a particular COM interface. Release a successful interface pointer when finished.
+--- `InterfacePointer := ComObjQuery(ComObject, IID)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjQuery.htm)
+---@function ComObjQuery(ComObject, IID)
+---@syntax InterfacePointer := ComObjQuery(ComObject, IID)
+
+--- Request a particular COM interface. Release a successful interface pointer when finished.
+--- `InterfacePointer := ComObjQuery(ComObject, SID, IID)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjQuery.htm)
+---@function ComObjQuery(ComObject, SID, IID)
+---@syntax InterfacePointer := ComObjQuery(ComObject, SID, IID)
+
+--- Inspect a COM wrapper's variant type or retrieve named type information.
+--- `Info := ComObjType(ComObject [, InfoType])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjType.htm)
+---@function ComObjType(ComObject [, InfoType])
+---@syntax Info := ComObjType(ComObject [, InfoType])
+
+--- Obtain the underlying COM interface pointer from a wrapper. Observe reference ownership.
+--- `DispPtr := ComObjUnwrap(ComObject)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjActive.htm)
+---@function ComObjUnwrap(ComObject)
+---@syntax DispPtr := ComObjUnwrap(ComObject)
+
+--- Read the value or pointer held by a COM wrapper.
+--- `Value := ComObjValue(ComObject)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjValue.htm)
+---@function ComObjValue(ComObject)
+---@syntax Value := ComObjValue(ComObject)
+
+--- Create a COM wrapper with the supplied variant type and value.
+--- `ParamObj := ComObject(VarType, Value [, Flags])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ComObjActive.htm)
+---@function ComObject(VarType, Value [, Flags])
+---@syntax ParamObj := ComObject(VarType, Value [, Flags])
+
+--- Return the cosine of an angle in radians.
+--- `Value := Cos(Number)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function Cos(Number)
+---@syntax Value := Cos(Number)
+---@return number
+
+--- Pass a native function name followed by type and value pairs. Use `Ptr` for pointer-sized arguments.
+--- `Result := DllCall("[DllFile\]Function" [, Type1, Arg1, Type2, Arg2, "CDecl ReturnType"])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/DllCall.htm)
+---@function DllCall("[DllFile\]Function" [, Type1, Arg1, Type2, Arg2, "CDecl ReturnType"])
+---@syntax Result := DllCall("[DllFile\]Function" [, Type1, Arg1, Type2, Arg2, "CDecl ReturnType"])
+
+--- Create an exception object with a message and optional context. Pass it to Throw.
+--- `Exception(Message [, What, Extra])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Throw.htm)
+---@function Exception(Message [, What, Extra])
+---@syntax Exception(Message [, What, Extra])
+
+--- Raise Euler's number to the given power.
+--- `Value := Exp(N)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function Exp(N)
+---@syntax Value := Exp(N)
+---@return number
+
+--- Specify `"r"` for reading or `"a"` to append. Check for zero before using the file, and call `Close()` when finished.
+--- `File := FileOpen(Filename, Flags [, Encoding])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/FileOpen.htm)
+---@function FileOpen(Filename, Flags [, Encoding])
+---@syntax File := FileOpen(Filename, Flags [, Encoding])
+---@return File
+
+--- Substitute arguments into a format string, for example `Format("{:04}", 12)` produces `0012`.
+--- `String := Format(FormatStr [, Values...])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Format.htm)
+---@function Format(FormatStr [, Values...])
+---@syntax String := Format(FormatStr [, Values...])
+---@return string
+
+--- Obtain a callable function reference by name. Test the result before calling a dynamic name.
+--- `FunctionReference := Func(FunctionName)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Func.htm)
+---@function Func(FunctionName)
+---@syntax FunctionReference := Func(FunctionName)
+---@return Func
+
+--- Resolve a key name, virtual key or scan code to its display name.
+--- `String := GetKeyName(Key)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/GetKey.htm)
+---@function GetKeyName(Key)
+---@syntax String := GetKeyName(Key)
+
+--- Return the scan code for a named key. Zero means no code was found.
+--- `Number := GetKeySC(Key)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/GetKey.htm)
+---@function GetKeySC(Key)
+---@syntax Number := GetKeySC(Key)
+
+--- Read a key or button state. Use physical mode to distinguish hardware input when the hook is installed.
+--- `KeyIsDown := GetKeyState(KeyName [, Mode])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/GetKeyState.htm)
+---@function GetKeyState(KeyName [, Mode])
+---@syntax KeyIsDown := GetKeyState(KeyName [, Mode])
+---@return integer
+
+--- Return the virtual key code for a key name. Zero means the key is unknown.
+--- `Number := GetKeyVK(Key)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/GetKey.htm)
+---@function GetKeyVK(Key)
+---@syntax Number := GetKeyVK(Key)
+
+--- Handle a request for a GUI context menu. Use the supplied control and coordinates to choose a menu.
+--- `GuiContextMenu(GuiHwnd, CtrlHwnd, EventInfo, IsRightClick, X, Y)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Gui.htm)
+---@function GuiContextMenu(GuiHwnd, CtrlHwnd, EventInfo, IsRightClick, X, Y)
+---@syntax GuiContextMenu(GuiHwnd, CtrlHwnd, EventInfo, IsRightClick, X, Y)
+
+--- Handle a window resize. Inspect the event information before repositioning controls.
+--- `GuiSize(GuiHwnd, EventInfo, Width, Height)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Gui.htm)
+---@function GuiSize(GuiHwnd, EventInfo, Width, Height)
+---@syntax GuiSize(GuiHwnd, EventInfo, Width, Height)
+
+--- Define or change a hotstring at runtime. Include the options and abbreviation in the first argument.
+--- `OldValue := Hotstring("EndChars" [, NewValue])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Hotstring.htm)
+---@function Hotstring("EndChars" [, NewValue])
+---@syntax OldValue := Hotstring("EndChars" [, NewValue])
+
+--- Define or change a hotstring at runtime. Include the options and abbreviation in the first argument.
+--- `OldValue := Hotstring("MouseReset" [, NewValue])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Hotstring.htm)
+---@function Hotstring("MouseReset" [, NewValue])
+---@syntax OldValue := Hotstring("MouseReset" [, NewValue])
+
+--- Define or change a hotstring at runtime. Include the options and abbreviation in the first argument.
+--- `Hotstring("Reset")` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Hotstring.htm)
+---@function Hotstring("Reset")
+---@syntax Hotstring("Reset")
+
+--- Define or change a hotstring at runtime. Include the options and abbreviation in the first argument.
+--- `Hotstring(NewOptions)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Hotstring.htm)
+---@function Hotstring(NewOptions)
+---@syntax Hotstring(NewOptions)
+
+--- Define or change a hotstring at runtime. Include the options and abbreviation in the first argument.
+--- `Hotstring(String [, Replacement, OnOffToggle])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Hotstring.htm)
+---@function Hotstring(String [, Replacement, OnOffToggle])
+---@syntax Hotstring(String [, Replacement, OnOffToggle])
+
+--- Define or change a hotstring at runtime. Include the options and abbreviation in the first argument.
+--- `Hotstring(SubFunction [, Value1])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Hotstring.htm)
+---@function Hotstring(SubFunction [, Value1])
+---@syntax Hotstring(SubFunction [, Value1])
+
+--- Add an image to an image list. Use the returned index when assigning a list item icon.
+--- `IconIndex := IL_Add(ImageListID, IconFileName [, IconNumber])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function IL_Add(ImageListID, IconFileName [, IconNumber])
+---@syntax IconIndex := IL_Add(ImageListID, IconFileName [, IconNumber])
+
+--- Add an image to an image list. Use the returned index when assigning a list item icon.
+--- `IconIndex := IL_Add(ImageListID, PicFileName, MaskColor, Resize)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function IL_Add(ImageListID, PicFileName, MaskColor, Resize)
+---@syntax IconIndex := IL_Add(ImageListID, PicFileName, MaskColor, Resize)
+
+--- Allocate an image list for a ListView or TreeView. Keep its handle for later updates.
+--- `ImageListID := IL_Create([InitialCount, GrowCount, LargeIcons])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function IL_Create([InitialCount, GrowCount, LargeIcons])
+---@syntax ImageListID := IL_Create([InitialCount, GrowCount, LargeIcons])
+
+--- Release an image list after detaching it from controls.
+--- `IsDestroyed := IL_Destroy(ImageListID)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function IL_Destroy(ImageListID)
+---@syntax IsDestroyed := IL_Destroy(ImageListID)
+
+--- Evaluate a condition and execute the following statement or block only if it succeeds.
+--- `If(Expression)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IfExpression.htm)
+---@function If(Expression)
+---@syntax If(Expression)
+
+--- Capture typed input. Start the hook with `Start()` and inspect `EndReason` after `Wait()`.
+--- `InputHook := InputHook([Options, EndKeys, MatchList])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/InputHook.htm)
+---@function InputHook([Options, EndKeys, MatchList])
+---@syntax InputHook := InputHook([Options, EndKeys, MatchList])
+---@return InputHook
+
+--- Test whether a ByRef parameter actually refers to a caller variable.
+--- `Boolean := IsByRef(ParameterVar)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IsByRef.htm)
+---@function IsByRef(ParameterVar)
+---@syntax Boolean := IsByRef(ParameterVar)
+
+--- Check whether a named function or callable exists before invoking it dynamically.
+--- `MinParamsPlus1 := IsFunc(FunctionName)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IsFunc.htm)
+---@function IsFunc(FunctionName)
+---@syntax MinParamsPlus1 := IsFunc(FunctionName)
+---@return integer
+
+--- Test whether a label exists before using a dynamic Gosub.
+--- `Boolean := IsLabel(LabelName)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IsLabel.htm)
+---@function IsLabel(LabelName)
+---@syntax Boolean := IsLabel(LabelName)
+---@return integer
+
+--- Test whether a variable has been assigned. An assigned empty string is still set.
+--- `Boolean := IsSet(Var)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/IsSet.htm)
+---@function IsSet(Var)
+---@syntax Boolean := IsSet(Var)
+
+--- Remove matching characters from the start of a string. The default set is spaces and tabs.
+--- `NewString := LTrim(String [, OmitChars])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Trim.htm)
+---@function LTrim(String [, OmitChars])
+---@syntax NewString := LTrim(String [, OmitChars])
+---@return string
+
+--- Append a row to the current ListView and return its row number.
+--- `RowNumber := LV_Add([Options, Col1, Col2, ...])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function LV_Add([Options, Col1, Col2, ...])
+---@syntax RowNumber := LV_Add([Options, Col1, Col2, ...])
+
+--- Delete a ListView row. Omitting the row number removes every row.
+--- `IsDeleted := LV_Delete([RowNumber])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function LV_Delete([RowNumber])
+---@syntax IsDeleted := LV_Delete([RowNumber])
+
+--- Delete a ListView column by its one-based number.
+--- `IsDeleted := LV_DeleteCol(ColumnNumber)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function LV_DeleteCol(ColumnNumber)
+---@syntax IsDeleted := LV_DeleteCol(ColumnNumber)
+
+--- Count rows in the current ListView. Options can restrict the count to selected rows or request columns.
+--- `Count := LV_GetCount([Mode])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function LV_GetCount([Mode])
+---@syntax Count := LV_GetCount([Mode])
+
+--- Find the next matching row. Start from zero and stop when the result is zero.
+--- `RowNumber := LV_GetNext([StartingRowNumber, RowType])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function LV_GetNext([StartingRowNumber, RowType])
+---@syntax RowNumber := LV_GetNext([StartingRowNumber, RowType])
+
+--- Read a ListView cell into the output variable. Row zero selects the column heading.
+--- `IsRetrieved := LV_GetText(OutputVar, RowNumber [, ColumnNumber])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function LV_GetText(OutputVar, RowNumber [, ColumnNumber])
+---@syntax IsRetrieved := LV_GetText(OutputVar, RowNumber [, ColumnNumber])
+
+--- Insert a ListView row before the supplied row number.
+--- `RowNumber := LV_Insert(RowNumber [, Options, Col1, Col2, ...])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function LV_Insert(RowNumber [, Options, Col1, Col2, ...])
+---@syntax RowNumber := LV_Insert(RowNumber [, Options, Col1, Col2, ...])
+
+--- Insert a column with optional width, alignment and heading.
+--- `ColumnNumber := LV_InsertCol(ColumnNumber [, Options, ColumnTitle])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function LV_InsertCol(ColumnNumber [, Options, ColumnTitle])
+---@syntax ColumnNumber := LV_InsertCol(ColumnNumber [, Options, ColumnTitle])
+
+--- Update ListView row text or attributes. Row zero applies the change to all rows.
+--- `RowNumber := LV_Modify(RowNumber [, Options, NewCol1, NewCol2, ...])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function LV_Modify(RowNumber [, Options, NewCol1, NewCol2, ...])
+---@syntax RowNumber := LV_Modify(RowNumber [, Options, NewCol1, NewCol2, ...])
+
+--- Change the width, label or sorting behavior of a ListView column.
+--- `IsModified := LV_ModifyCol([ColumnNumber, Options, ColumnTitle])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function LV_ModifyCol([ColumnNumber, Options, ColumnTitle])
+---@syntax IsModified := LV_ModifyCol([ColumnNumber, Options, ColumnTitle])
+
+--- Associate an image list with the current ListView and return the previous handle.
+--- `PrevImageListID := LV_SetImageList(ImageListID [, IconType])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ListView.htm)
+---@function LV_SetImageList(ImageListID [, IconType])
+---@syntax PrevImageListID := LV_SetImageList(ImageListID [, IconType])
+
+--- Return the natural logarithm of a positive number.
+--- `Value := Ln(Number)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function Ln(Number)
+---@syntax Value := Ln(Number)
+---@return number
+
+--- Load an image and return a Windows handle. Inspect the output image type to select the correct cleanup routine.
+--- `Handle := LoadPicture(Filename [, Options, OutImageType])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/LoadPicture.htm)
+---@function LoadPicture(Filename [, Options, OutImageType])
+---@syntax Handle := LoadPicture(Filename [, Options, OutImageType])
+
+--- Return the base-ten logarithm of a positive number.
+--- `Value := Log(Number)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function Log(Number)
+---@syntax Value := Log(Number)
+---@return number
+
+--- Return the largest numeric argument. A nonnumeric argument can produce an empty result.
+--- `Number := Max(Number1 [, Number2, ...])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function Max(Number1 [, Number2, ...])
+---@syntax Number := Max(Number1 [, Number2, ...])
+---@return number
+
+--- Look up the Windows menu handle for a script menu.
+--- `Handle := MenuGetHandle(MenuName)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/MenuGetHandle.htm)
+---@function MenuGetHandle(MenuName)
+---@syntax Handle := MenuGetHandle(MenuName)
+
+--- Resolve a Windows menu handle to its AutoHotkey menu name.
+--- `MenuName := MenuGetName(Handle)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/MenuGetName.htm)
+---@function MenuGetName(Handle)
+---@syntax MenuName := MenuGetName(Handle)
+
+--- Return the smallest numeric argument. Supply at least one value.
+--- `Number := Min(Number1 [, Number2, ...])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function Min(Number1 [, Number2, ...])
+---@syntax Number := Min(Number1 [, Number2, ...])
+---@return number
+
+--- Return the remainder of division. The divisor must be nonzero.
+--- `Value := Mod(Dividend, Divisor)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function Mod(Dividend, Divisor)
+---@syntax Value := Mod(Dividend, Divisor)
+---@return number
+
+--- Read a typed value at a byte offset. Ensure the source buffer contains the entire value.
+--- `Number := NumGet(VarOrAddress [, Offset, Type])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/NumGet.htm)
+---@function NumGet(VarOrAddress [, Offset, Type])
+---@syntax Number := NumGet(VarOrAddress [, Offset, Type])
+
+--- Read a typed value at a byte offset. Ensure the source buffer contains the entire value.
+--- `Number := NumGet(VarOrAddress [, Type])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/NumGet.htm)
+---@function NumGet(VarOrAddress [, Type])
+---@syntax Number := NumGet(VarOrAddress [, Type])
+
+--- Write a typed value at a byte offset. Allocate sufficient buffer space before writing.
+--- `NumPut(Number, VarOrAddress [, Offset, Type])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/NumPut.htm)
+---@function NumPut(Number, VarOrAddress [, Offset, Type])
+---@syntax NumPut(Number, VarOrAddress [, Offset, Type])
+
+--- Write a typed value at a byte offset. Allocate sufficient buffer space before writing.
+--- `NumPut(Number, VarOrAddress [, Type])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/NumPut.htm)
+---@function NumPut(Number, VarOrAddress [, Type])
+---@syntax NumPut(Number, VarOrAddress [, Type])
+
+--- Retain a reference to an object pointer. Balance it with ObjRelease.
+--- `ObjAddRef(Ptr)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ObjAddRef.htm)
+---@function ObjAddRef(Ptr)
+---@syntax ObjAddRef(Ptr)
+
+--- Create a callable bound to an object method and optional leading arguments.
+--- `BoundFunc := ObjBindMethod(Obj, Method, Params)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ObjBindMethod.htm)
+---@function ObjBindMethod(Obj, Method, Params)
+---@syntax BoundFunc := ObjBindMethod(Obj, Method, Params)
+
+--- Read the base object without invoking property handlers.
+--- `BaseObject := ObjGetBase(Object)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@function ObjGetBase(Object)
+---@syntax BaseObject := ObjGetBase(Object)
+
+--- Read an object's own key without consulting inherited keys or meta-functions.
+--- `Value := ObjRawGet(Object, Key)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@function ObjRawGet(Object, Key)
+---@syntax Value := ObjRawGet(Object, Key)
+
+--- Store a key directly on an object without invoking a setter.
+--- `ObjRawSet(Object, Key, Value)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@function ObjRawSet(Object, Key, Value)
+---@syntax ObjRawSet(Object, Key, Value)
+
+--- Release one retained object reference. Do not reuse a pointer after its last reference is gone.
+--- `ObjRelease(Ptr)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/ObjAddRef.htm)
+---@function ObjRelease(Ptr)
+---@syntax ObjRelease(Ptr)
+
+--- Change the object used to resolve inherited properties.
+--- `ObjSetBase(Object, BaseObject)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Object.htm)
+---@function ObjSetBase(Object, BaseObject)
+---@syntax ObjSetBase(Object, BaseObject)
+
+--- Register a callback for clipboard updates. The callback receives the clipboard content type.
+--- `OnClipboardChange(Callback [, AddRemove])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/OnClipboardChange.htm)
+---@function OnClipboardChange(Callback [, AddRemove])
+---@syntax OnClipboardChange(Callback [, AddRemove])
+
+--- Register a callback to inspect unhandled exceptions.
+--- `OnError(Callback [, AddRemove])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/OnError.htm)
+---@function OnError(Callback [, AddRemove])
+---@syntax OnError(Callback [, AddRemove])
+
+--- Register a handler to run before the script exits. Keep cleanup brief.
+--- `OnExit(Callback [, AddRemove])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/OnExit.htm)
+---@function OnExit(Callback [, AddRemove])
+---@syntax OnExit(Callback [, AddRemove])
+
+--- Register a callback for a Windows message number. Keep the callback brief.
+--- `OnMessage(MsgNumber [, Callback, MaxThreads])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/OnMessage.htm)
+---@function OnMessage(MsgNumber [, Callback, MaxThreads])
+---@syntax OnMessage(MsgNumber [, Callback, MaxThreads])
+
+--- Return the Unicode code point at the start of a string.
+--- `Number := Ord(String)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Ord.htm)
+---@function Ord(String)
+---@syntax Number := Ord(String)
+
+--- Remove matching characters from the end of a string. The default set is spaces and tabs.
+--- `NewString := RTrim(String [, OmitChars])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Trim.htm)
+---@function RTrim(String [, OmitChars])
+---@syntax NewString := RTrim(String [, OmitChars])
+---@return string
+
+--- Obtain a native callback address for a script function. Match the parameter count and calling convention.
+--- `Address := RegisterCallback(Function [, Options, ParamCount, EventInfo])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/RegisterCallback.htm)
+---@function RegisterCallback(Function [, Options, ParamCount, EventInfo])
+---@syntax Address := RegisterCallback(Function [, Options, ParamCount, EventInfo])
+
+--- Set an icon in a status bar part. Supply the source file and icon number.
+--- `SB_SetIcon(FileName [, IconNumber, PartNumber])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/GuiControls.htm)
+---@function SB_SetIcon(FileName [, IconNumber, PartNumber])
+---@syntax SB_SetIcon(FileName [, IconNumber, PartNumber])
+
+--- Divide the current status bar into parts. The last part uses the remaining width.
+--- `SB_SetParts([Width1, Width2, ... Width255])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/GuiControls.htm)
+---@function SB_SetParts([Width1, Width2, ... Width255])
+---@syntax SB_SetParts([Width1, Width2, ... Width255])
+
+--- Update text in a numbered part of the current status bar.
+--- `SB_SetText(NewText [, PartNumber, Style])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/GuiControls.htm)
+---@function SB_SetText(NewText [, PartNumber, Style])
+---@syntax SB_SetText(NewText [, PartNumber, Style])
+
+--- Return the sine of an angle in radians.
+--- `Value := Sin(Number)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function Sin(Number)
+---@syntax Value := Sin(Number)
+---@return number
+
+--- Return the nonnegative square root. Negative input yields an empty result.
+--- `Value := Sqrt(Number)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function Sqrt(Number)
+---@syntax Value := Sqrt(Number)
+---@return number
+
+--- Decode text from a memory buffer. Supply an explicit length if there is no terminator.
+--- `String := StrGet(Source [, Encoding])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StrGet.htm)
+---@function StrGet(Source [, Encoding])
+---@syntax String := StrGet(Source [, Encoding])
+
+--- Decode text from a memory buffer. Supply an explicit length if there is no terminator.
+--- `String := StrGet(Source [, Length, Encoding])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StrGet.htm)
+---@function StrGet(Source [, Length, Encoding])
+---@syntax String := StrGet(Source [, Length, Encoding])
+
+--- Encode a string into a buffer. Query the required capacity before writing.
+--- `ReqBufSize := StrPut(String [, Encoding])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StrPut.htm)
+---@function StrPut(String [, Encoding])
+---@syntax ReqBufSize := StrPut(String [, Encoding])
+
+--- Encode a string into a buffer. Query the required capacity before writing.
+--- `CharCount := StrPut(String, Target [, Encoding])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StrPut.htm)
+---@function StrPut(String, Target [, Encoding])
+---@syntax CharCount := StrPut(String, Target [, Encoding])
+
+--- Encode a string into a buffer. Query the required capacity before writing.
+--- `CharCount := StrPut(String, Target [, Length, Encoding])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/StrPut.htm)
+---@function StrPut(String, Target [, Length, Encoding])
+---@syntax CharCount := StrPut(String, Target [, Length, Encoding])
+
+--- Insert a TreeView item and return its ID. Use a parent ID of zero for a root item.
+--- `ItemID := TV_Add(Name, [ParentItemID, Options])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/TreeView.htm)
+---@function TV_Add(Name, [ParentItemID, Options])
+---@syntax ItemID := TV_Add(Name, [ParentItemID, Options])
+
+--- Delete a TreeView item and its descendants. Omit the ID to clear the control.
+--- `IsDeleted := TV_Delete([ItemID])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/TreeView.htm)
+---@function TV_Delete([ItemID])
+---@syntax IsDeleted := TV_Delete([ItemID])
+
+--- Check a TreeView item attribute such as its checked or expanded state.
+--- `ItemID := TV_Get(ItemID, Attribute)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/TreeView.htm)
+---@function TV_Get(ItemID, Attribute)
+---@syntax ItemID := TV_Get(ItemID, Attribute)
+
+--- Find the first child of a TreeView item. A zero result means there is no child.
+--- `ChildItemID := TV_GetChild(ItemID)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/TreeView.htm)
+---@function TV_GetChild(ItemID)
+---@syntax ChildItemID := TV_GetChild(ItemID)
+
+--- Count all TreeView items including collapsed descendants.
+--- `Count := TV_GetCount()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/TreeView.htm)
+---@function TV_GetCount()
+---@syntax Count := TV_GetCount()
+
+--- Find the next TreeView item. Use the traversal option to include descendants.
+--- `NextItemID := TV_GetNext([ItemID, ItemType])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/TreeView.htm)
+---@function TV_GetNext([ItemID, ItemType])
+---@syntax NextItemID := TV_GetNext([ItemID, ItemType])
+
+--- Return the parent ID of a TreeView item. A root item has no parent.
+--- `ParentItemID := TV_GetParent(ItemID)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/TreeView.htm)
+---@function TV_GetParent(ItemID)
+---@syntax ParentItemID := TV_GetParent(ItemID)
+
+--- Find the preceding sibling of a TreeView item.
+--- `PrevItemID := TV_GetPrev(ItemID)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/TreeView.htm)
+---@function TV_GetPrev(ItemID)
+---@syntax PrevItemID := TV_GetPrev(ItemID)
+
+--- Return the selected TreeView item ID or zero when none is selected.
+--- `ItemID := TV_GetSelection()` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/TreeView.htm)
+---@function TV_GetSelection()
+---@syntax ItemID := TV_GetSelection()
+
+--- Read a TreeView item's label into the output variable.
+--- `ItemID := TV_GetText(OutputVar, ItemID)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/TreeView.htm)
+---@function TV_GetText(OutputVar, ItemID)
+---@syntax ItemID := TV_GetText(OutputVar, ItemID)
+
+--- Set TreeView item text or change attributes such as selection and expansion.
+--- `ItemID := TV_Modify(ItemID [, Options, NewName])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/TreeView.htm)
+---@function TV_Modify(ItemID [, Options, NewName])
+---@syntax ItemID := TV_Modify(ItemID [, Options, NewName])
+
+--- Attach an image list to the TreeView and return its previous handle.
+--- `PrevImageListID := TV_SetImageList(ImageListID [, IconType])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/TreeView.htm)
+---@function TV_SetImageList(ImageListID [, IconType])
+---@syntax PrevImageListID := TV_SetImageList(ImageListID [, IconType])
+
+--- Return the tangent of an angle measured in radians.
+--- `Value := Tan(Number)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Math.htm)
+---@function Tan(Number)
+---@syntax Value := Tan(Number)
+---@return number
+
+--- Remove matching characters from both ends of a string. The default set is spaces and tabs.
+--- `NewString := Trim(String [, OmitChars])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/Trim.htm)
+---@function Trim(String [, OmitChars])
+---@syntax NewString := Trim(String [, OmitChars])
+---@return string
+
+--- Reserve storage for a variable or inspect its current capacity in bytes.
+--- `GrantedCapacity := VarSetCapacity(TargetVar [, RequestedCapacity, FillByte])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/VarSetCapacity.htm)
+---@function VarSetCapacity(TargetVar [, RequestedCapacity, FillByte])
+---@syntax GrantedCapacity := VarSetCapacity(TargetVar [, RequestedCapacity, FillByte])
+
+--- Compare version strings. The result is negative, zero or positive according to their order.
+--- `Result := VerCompare(VersionA, VersionB)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/VerCompare.htm)
+---@function VerCompare(VersionA, VersionB)
+---@syntax Result := VerCompare(VersionA, VersionB)
+
+--- Repeat a block while the expression is true. The condition is checked before each iteration.
+--- `While(Expression)` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/While.htm)
+---@function While(Expression)
+---@syntax While(Expression)
+
+--- Return the matching active window's handle, or zero if the active window does not match.
+--- `HWND := WinActive([WinTitle, WinText, ExcludeTitle, ExcludeText])` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/WinActive.htm)
+---@function WinActive([WinTitle, WinText, ExcludeTitle, ExcludeText])
+---@syntax HWND := WinActive([WinTitle, WinText, ExcludeTitle, ExcludeText])
+---@return integer

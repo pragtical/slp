@@ -1,0 +1,5 @@
+--- Base64-encoded digest of the module file tree or its go.mod file.
+---@property h1:
+
+--- A version with this suffix identifies the module manifest checksum.
+---@property go.mod

@@ -1,0 +1,9 @@
+--- Sets a value for the specified variable. The value can contain text, variables, and their combination.
+--- Valid contexts: `server`.
+---@directive ngx_stream_set_module
+---@syntax set $variable value;
+
+--- Sets a value for the specified variable. The value can contain text, variables, and their combination.
+--- Valid contexts: `server`.
+---@directive set
+---@syntax set $variable value;

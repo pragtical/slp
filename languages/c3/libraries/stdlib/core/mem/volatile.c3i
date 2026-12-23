@@ -1,0 +1,20 @@
+<*
+A `Volatile` wraps a value of `Type` so every access to it goes through a volatile
+load/store, preventing the compiler from optimizing accesses away.
+*>
+module std::core::mem::volatile;
+
+  <*
+    @return "The current value, read with a volatile load"
+  *>
+  macro Type Volatile.get(&self);
+
+  <*
+    @param val : "The value to store"
+    @return "The value stored"
+  *>
+  macro Type Volatile.set(&self, Type val);
+  <*
+    Represents volatile in `core/mem/volatile`. Available operations include `get` and `set`.
+  *>
+  typedef Volatile;

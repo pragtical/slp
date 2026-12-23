@@ -1,0 +1,135 @@
+# Import `time` and use `time.` to access its exports.
+time = import("time")
+
+# Use `time.Millisecond` after importing `time`.
+Millisecond = 1
+
+# Use `time.Second` after importing `time`.
+Second = 1000
+
+# Use `time.Minute` after importing `time`.
+Minute = 60000
+
+# Use `time.Hour` after importing `time`.
+Hour = 3600000
+
+# Now returns the wall clock time in milliseconds since the Unix epoch.
+Now = fn() {}
+
+# Unix returns the wall clock time in whole seconds since the Unix epoch.
+Unix = fn() {}
+
+# Mono returns a monotonic timestamp in milliseconds. Only differences
+# between two of these have a meaning.
+Mono = fn() {}
+
+# Since returns the milliseconds elapsed since the monotonic timestamp t.
+Since = fn(t) {}
+
+# Sleep pauses the current tau routine for ms milliseconds.
+Sleep = fn(ms) {}
+
+# Measure returns the milliseconds taken by f().
+Measure = fn(f) {}
+
+# Date returns what the wall clock time sec, in seconds since the Unix epoch,
+# stands for: Year, Month (1 to 12), Day, Hour, Minute, Second, the Weekday
+# with Sunday as 0, and the YearDay starting at 1.
+#
+# The calendar arithmetic is the one Howard Hinnant wrote for chrono: days
+# are counted from the first of March so that the leap day falls at the end
+# of the year, where it does no harm.
+Date = fn(sec) {}
+
+# DateIn is Date with a zone: offset is the seconds between that zone and
+# UTC, 3600 for Rome in winter and 7200 in summer. The fields read as the
+# clock on that wall reads, while Unix stays the instant it is.
+DateIn = fn(sec, offset) {}
+
+# LocalOffset is the offset of the local zone at the instant sec, or right
+# now when sec is null.
+LocalOffset = fn(sec) {}
+
+# LocalZone is the abbreviation of the local zone at that instant: CET, CEST.
+LocalZone = fn(sec) {}
+
+# Local returns the date sec stands for where this machine is.
+Local = fn(sec) {}
+
+# Now returns the local date of this instant.
+NowLocal = fn() {}
+
+# FromDate returns the seconds since the epoch of the given UTC date, the way
+# back from Date.
+FromDate = fn(year, month, day, hour, minute, second) {}
+
+# FromDateIn is FromDate in a zone: the date is read as the clock of that
+# zone reads it, and the instant comes back in UTC.
+FromDateIn = fn(year, month, day, hour, minute, second, offset) {}
+
+# Use `time.Sunday` after importing `time`.
+Sunday = 0
+
+# Use `time.Monday` after importing `time`.
+Monday = 1
+
+# Use `time.Tuesday` after importing `time`.
+Tuesday = 2
+
+# Use `time.Wednesday` after importing `time`.
+Wednesday = 3
+
+# Use `time.Thursday` after importing `time`.
+Thursday = 4
+
+# Use `time.Friday` after importing `time`.
+Friday = 5
+
+# Use `time.Saturday` after importing `time`.
+Saturday = 6
+
+# ISOWeekday numbers the days from Monday as 1 to Sunday as 7.
+ISOWeekday = fn(t) {}
+
+# IsWeekend reports whether the date falls on a Saturday or a Sunday.
+IsWeekend = fn(t) {}
+
+# StartOfDay returns the instant the day of t begins, in its own zone.
+StartOfDay = fn(t) {}
+
+# StartOfWeek returns the instant the week holding t begins, with first
+# saying which day that is: Monday in most of Europe, Sunday elsewhere. With
+# no first, Monday.
+StartOfWeek = fn(t, first) {}
+
+# Week returns the number of the week holding t, counting from the first week
+# that starts on a first day, with the days before it in week 0. It is what a
+# calendar on a wall shows.
+Week = fn(t, first) {}
+
+# ISOWeek returns the ISO 8601 year and week of t: weeks start on Monday and
+# week 1 is the one holding the 4th of January, so the first days of January
+# can belong to the last week of the year before.
+ISOWeek = fn(t) {}
+
+# IsLeap reports whether the year has a 29th of February.
+IsLeap = fn(y) {}
+
+# Format writes t, a date from Date, in the given layout. The verbs are the
+# ones of strftime, the handful that are worth having:
+#
+# %Y year      %m month     %d day     %j day of the year
+# %H hour      %M minute    %S second
+# %b month name, short      %B month name
+# %a day name, short        %A day name
+# %z offset from UTC        %% a per cent sign
+#
+# With no layout the date is written as RFC 3339: 2006-01-02T15:04:05Z.
+Format = fn(t, layout) {}
+
+# Parse reads a date written as RFC 3339, "2006-01-02T15:04:05Z", and returns
+# the seconds since the epoch. The time part may be left out.
+Parse = fn(s) {}
+
+# String writes the date of the wall clock time sec as RFC 3339.
+String = fn(sec) {}

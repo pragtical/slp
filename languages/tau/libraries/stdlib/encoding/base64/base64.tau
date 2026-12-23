@@ -1,0 +1,16 @@
+# Import `encoding/base64` and use `base64.` to access its exports.
+base64 = import("encoding/base64")
+
+# EncodedLen is how long the encoding of n bytes is, padding included.
+EncodedLen = fn(n) {}
+
+# EncodeToString returns the base64 form of data, a string or bytes.
+EncodeToString = fn(data) {}
+
+# URLEncodeToString is EncodeToString with the URL safe alphabet and no
+# padding, the form a token or a filename is written in.
+URLEncodeToString = fn(data) {}
+
+# DecodeString returns the bytes s stands for. Both alphabets are understood
+# and the padding is optional, since it carries nothing the length doesn't.
+DecodeString = fn(s) {}

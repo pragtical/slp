@@ -1,0 +1,6 @@
+--- The data element links a given piece of content with a machine-readable translation.
+---@element data
+
+--- This attribute specifies the machine-readable translation of the content of the element.
+---@attribute value
+---@scope data

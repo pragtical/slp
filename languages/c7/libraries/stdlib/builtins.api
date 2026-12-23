@@ -1,0 +1,78 @@
+--- Set the window caption before initialization, for example `(= title "Grid")`.
+---@variable title
+---@type string
+
+--- Set the grid width in character cells, for example `(= width 40)`.
+---@variable width
+---@type number
+
+--- Set the grid height in character cells. The last row is `(- height 1)`.
+---@variable height
+---@type number
+
+--- True when cel7 was started with the `-debug` option.
+---@variable debug
+---@type boolean
+
+--- Assign a function that sets up state once graphics are ready.
+--- For example, `(= init (fn () (color 7)))` selects the initial color.
+---@function init()
+
+--- Assign the function called each frame. Keep its work bounded so events
+--- can be handled between frames.
+---@function step()
+
+--- Handle a key press. Bind `(= keydown (fn (key) (print key)))` to
+--- inspect the code received for each key.
+---@function keydown(key)
+
+--- Handle a key release. Clear movement flags set by `keydown` here.
+---@function keyup(key)
+
+--- Divide two numbers and take the integer quotient. Check the divisor first.
+---@function //(a, b)
+---@return number
+
+--- Find the remainder. `(% tick width)` cycles through columns for nonnegative ticks.
+---@function %(a, b)
+---@return number
+
+--- Request application shutdown, for example from a key handler.
+---@function quit()
+
+--- Draw a random number using `n` as the upper bound.
+---@function rand(n)
+---@return number
+
+--- Write one byte to the cel7 memory map. Palette data begins at `0x4000`,
+--- the 96-glyph font atlas at `0x4040`, and screen data at `0x52a0`.
+--- Save the original byte with `peek` before changing it.
+---@function poke(address, byte)
+
+--- Write consecutive bytes starting at an address. Restore a saved glyph
+--- with `(poke 16448 glyph)` after reading it with `peek`.
+---@function poke(address, string)
+
+--- Read a single byte from cel7 memory. `(peek 16384)` reads the first
+--- palette byte. Use the two-argument form for a whole region.
+---@function peek(address)
+---@return number
+
+--- Read a block of bytes as a string. `(peek 16448 49)` reads the first
+--- 7×7 glyph. Check that the range fits in memory.
+---@function peek(address, length)
+---@return string
+
+--- Select the color for subsequent drawing. Use `(color 7)` before `put`.
+---@function color(index)
+
+--- Draw text beginning at a grid position. `(put 0 0 "Hello")` writes
+--- in the upper-left corner.
+---@function put(x, y, values...)
+
+--- Read the character in a grid cell. Use this to inspect an occupied cell.
+---@function get(x, y)
+
+--- Draw a rectangle of repeated characters. `(fill 0 0 width height " ")`
+--- clears the grid using the current color.
+---@function fill(x, y, width, height, character)

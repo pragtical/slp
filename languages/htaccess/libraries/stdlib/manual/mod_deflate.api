@@ -1,0 +1,14 @@
+--- Maximum size of inflated request bodies
+--- Module `mod_deflate`.
+---@directive DeflateInflateLimitRequestBody
+---@syntax DeflateInflateLimitRequestBody value
+
+--- Maximum number of times the inflation ratio for request bodies can be crossed
+--- Module `mod_deflate`.
+---@directive DeflateInflateRatioBurst
+---@syntax DeflateInflateRatioBurst value
+
+--- Maximum inflation ratio for request bodies
+--- Module `mod_deflate`.
+---@directive DeflateInflateRatioLimit
+---@syntax DeflateInflateRatioLimit value

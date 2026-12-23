@@ -1,0 +1,1021 @@
+<*
+This module provides functionality for escaping and unescaping strings
+with standard C-style escape sequences, similar to what's used in JSON
+and other string literals.
+*>
+module std::core::string;
+
+  <*
+    Char16 is a UTF16 "character"
+  *>
+  alias Char16;
+
+  <*
+    Char32 is a UTF32 codepoint
+  *>
+  alias Char32;
+  <*
+    B1 b dig in `core/string`, defined as `2`.
+  *>
+  const B1B_DIG;
+  <*
+    Kmax in `core/string`, defined as `128`.
+  *>
+  const KMAX;
+  <*
+    Mask in `core/string`, defined as `KMAX - 1`.
+  *>
+  const MASK;
+  <*
+    B1 b max constant used by `core/string`. Refer to the named constant so the value follows the selected target.
+  *>
+  const uint[2] B1B_MAX;
+  <*
+    Represents splitter type in `core/string`. Refer to the type as `SplitterType` in declarations that use this module.
+  *>
+  enum SplitterType;
+
+  <*
+    Failure indicating buffer exceeded. Match `BUFFER_EXCEEDED` when handling an optional result from `std::core::string`.
+  *>
+  excuse BUFFER_EXCEEDED;
+
+  <*
+    Failure indicating conversion failed. Match `CONVERSION_FAILED` when handling an optional result from `std::core::string`.
+  *>
+  excuse CONVERSION_FAILED;
+
+  <*
+    Failure indicating empty string. Match `EMPTY_STRING` when handling an optional result from `std::core::string`.
+  *>
+  excuse EMPTY_STRING;
+
+  <*
+    Failure indicating float out of range. Match `FLOAT_OUT_OF_RANGE` when handling an optional result from `std::core::string`.
+  *>
+  excuse FLOAT_OUT_OF_RANGE;
+
+  <*
+    Failure indicating integer overflow. Match `INTEGER_OVERFLOW` when handling an optional result from `std::core::string`.
+  *>
+  excuse INTEGER_OVERFLOW;
+
+  <*
+    Failure indicating invalid escape sequence. Match `INVALID_ESCAPE_SEQUENCE` when handling an optional result from `std::core::string`.
+  *>
+  excuse INVALID_ESCAPE_SEQUENCE;
+
+  <*
+    Failure indicating invalid hex escape. Match `INVALID_HEX_ESCAPE` when handling an optional result from `std::core::string`.
+  *>
+  excuse INVALID_HEX_ESCAPE;
+
+  <*
+    Failure indicating invalid unicode escape. Match `INVALID_UNICODE_ESCAPE` when handling an optional result from `std::core::string`.
+  *>
+  excuse INVALID_UNICODE_ESCAPE;
+
+  <*
+    Failure indicating invalid utf16. Match `INVALID_UTF16` when handling an optional result from `std::core::string`.
+  *>
+  excuse INVALID_UTF16;
+
+  <*
+    Failure indicating invalid utf8. Match `INVALID_UTF8` when handling an optional result from `std::core::string`.
+  *>
+  excuse INVALID_UTF8;
+
+  <*
+    Failure indicating malformed float. Match `MALFORMED_FLOAT` when handling an optional result from `std::core::string`.
+  *>
+  excuse MALFORMED_FLOAT;
+
+  <*
+    Failure indicating malformed integer. Match `MALFORMED_INTEGER` when handling an optional result from `std::core::string`.
+  *>
+  excuse MALFORMED_INTEGER;
+
+  <*
+    Failure indicating negative value. Match `NEGATIVE_VALUE` when handling an optional result from `std::core::string`.
+  *>
+  excuse NEGATIVE_VALUE;
+
+  <*
+    Failure indicating unterminated string. Match `UNTERMINATED_STRING` when handling an optional result from `std::core::string`.
+  *>
+  excuse UNTERMINATED_STRING;
+
+  <*
+    Alias for `String.to_utf16` using the temp allocator.
+  *>
+  fn Char16[]? String.to_temp_utf16(self);
+
+  <*
+    Convert an UTF-8 string to UTF-16
+
+    @param [in] self
+    @param [&inout] allocator
+    @return "The UTF-16 string as a slice, allocated using the given allocator"
+    @return? INVALID_UTF8 : "If the string contained an invalid UTF-8 sequence"
+  *>
+  fn Char16[]? String.to_utf16(self, Allocator allocator);
+
+  <*
+    Alias for `String.to_utf32` using the temp allocator.
+  *>
+  fn Char32[]? String.to_temp_utf32(self);
+
+  <*
+    Convert an UTF-8 string to UTF-32.
+
+    @param [in] self
+    @param [&inout] allocator
+    @return "The UTF-32 string as a slice, allocated using the given allocator"
+    @return? INVALID_UTF8 : "If the string contained an invalid UTF-8 sequence"
+  *>
+  fn Char32[]? String.to_utf32(self, Allocator allocator);
+
+  <*
+    Convert a number to a given base. If the base is not given, then
+    it will be inferred from the number if the string starts with 0x 0o or 0b and the
+    base is given as 10.
+
+    Furthermore it will skip any spaces before and after the number.
+
+    @param [in] self
+    @param base : "The base to convert to"
+    @require base > 0 && base <= 16 : "Unsupported base"
+    @return? MALFORMED_INTEGER : "When the value has some illegal character"
+    @return? INTEGER_OVERFLOW : "If the value does not fit in the given type"
+    @return? EMPTY_STRING : "If the string was empty"
+    @return? NEGATIVE_VALUE : "If the type was unsigned, and the value had a - prefix"
+  *>
+  fn IntType? to_integer(String self, int base = 10);
+
+  <*
+    Create a Splitter to track tokenizing of a string. Tokenize will turn "foo:bar::baz" into
+    "foo", "bar" and "baz", if you want the empty string to be present, use `tokenize_all`
+    instead.
+
+    @param [in] self
+    @param [in] split : "The string to use for splitting, an empty string gives each byte as a token"
+    @return "A Splitter to track the state"
+  *>
+  fn Splitter String.tokenize(self, String split);
+
+  <*
+    Create a Splitter to track tokenizing of a string. Tokenize will turn "foo:bar::baz" into
+    "foo", "bar" and "baz", if you want the empty string to be present, use `tokenize_all`
+    instead.
+
+    @param [in] self
+    @param [in] split : "The string to use for splitting, an empty string gives each byte as a token"
+    @param skip_last : "Set to true to not include the last empty token if present (default: false)"
+    @return "A Splitter to track the state"
+  *>
+  fn Splitter String.tokenize_all(self, String split, bool skip_last = false);
+
+  <*
+    Returns a copy of the string with the first character converted to ASCII upper case.
+
+    @param [in] self
+    @param [&inout] allocator
+    @return `a new String with the first character converted to ASCII upper case.`
+  *>
+  fn String String.capitalize_copy(self, Allocator allocator);
+
+  <*
+    Concatenate two strings into a newly allocated string.
+
+    @param [in] self
+    @param [&inout] allocator
+    @param [in] s2 : "The string to append after self"
+    @return "A new zero-terminated string containing self followed by s2"
+  *>
+  fn String String.concat(self, Allocator allocator, String s2);
+
+  <*
+    Copy this string, by duplicating the string, always adding a zero byte
+    sentinel, so that it safely can be converted to a ZString by a
+    cast.
+
+    @param [in] self
+    @param [&inout] allocator
+  *>
+  fn String String.copy(self, Allocator allocator);
+
+  <*
+    Escape a string by adding quotes and converting special characters to escape sequences.
+
+    @param [in] s : "The string to escape"
+    @param [&inout] allocator : "The allocator to use for the result"
+    @param strip_quotes : "Do not include beginning and end quotes, defaults to false"
+    @return "The escaped string with surrounding quotes, can safely be cast to ZString"
+  *>
+  fn String String.escape(String s, Allocator allocator, bool strip_quotes = false);
+
+  <*
+    Convert a string from `PascalCase` to `snake_case`.
+
+    @param [in] self
+    @param [&inout] allocator
+    @return `"foo_bar" from "FooBar" the resulting pointer may safely be cast to ZString.`
+  *>
+  fn String String.pascal_to_snake_copy(self, Allocator allocator);
+
+  <*
+    Replace all instances of one substring with a different string.
+
+    @param [in] self
+    @param [in] needle : `The string to be replaced`
+    @param [in] new_str : `The replacement string`
+    @param [&inout] allocator : `The allocator to use for the String`
+    @return "The new string with the elements replaced"
+  *>
+  fn String String.replace(self, Allocator allocator, String needle, String new_str);
+
+  <*
+    Convert a string from `snake_case` to PascalCase.
+
+    @param [in] self
+    @param [&inout] allocator
+    @return `"FooBar" from "foo_bar" the resulting pointer may safely be cast to ZString.`
+  *>
+  fn String String.snake_to_pascal_copy(self, Allocator allocator);
+
+  <*
+    Strip the front of the string if the prefix exists.
+
+    @param [in] self
+    @param [in] prefix
+    @pure
+    @return `the substring with the prefix removed`
+  *>
+  fn String String.strip_prefix(self, String prefix);
+
+  <*
+    Strip the end of the string if the suffix exists.
+
+    @param [in] self
+    @param [in] suffix
+    @pure
+    @return `the substring with the suffix removed`
+  *>
+  fn String String.strip_suffix(self, String suffix);
+
+  <*
+    Alias for `String.concat` using the temp allocator.
+  *>
+  fn String String.tconcat(self, String s2);
+
+  <*
+    Alias for `String.copy` using the temp allocator.
+  *>
+  fn String String.tcopy(self);
+
+  <*
+    Escape a string using the temp allocator.
+
+    @param [in] s : "The string to escape"
+    @param strip_quotes : "Do not include beginning and end quotes, defaults to false"
+    @return "The escaped string with surrounding quotes"
+  *>
+  fn String String.tescape(String s, bool strip_quotes = false);
+
+  <*
+    Returns a string converted to ASCII lower case.
+
+    @param [in] self
+    @param [&inout] allocator
+    @return `a new String converted to ASCII lower case.`
+  *>
+  fn String String.to_lower_copy(self, Allocator allocator);
+
+  <*
+    Alias for `String.to_lower_copy` using the temp allocator.
+  *>
+  fn String String.to_lower_tcopy(self);
+
+  <*
+    Returns a string converted to ASCII upper case.
+
+    @param [in] self
+    @param [&inout] allocator
+    @return `a new String converted to ASCII upper case.`
+  *>
+  fn String String.to_upper_copy(self, Allocator allocator);
+
+  <*
+    @param [in] self
+    @return `a temporary String converted to ASCII upper case.`
+  *>
+  fn String String.to_upper_tcopy(self);
+
+  <*
+    Replace all instances of one substring with a different string, allocating the new string on the temp allocator.
+
+    @param [in] self
+    @param [in] needle : `The string to be replaced`
+    @param [in] new_str : `The replacement string`
+    @return "The new string with the elements replaced"
+  *>
+  fn String String.treplace(self, String needle, String new_str);
+
+  <*
+    Strip characters from both ends. For example, `"  OK ".trim()` yields `"OK"`.
+
+    Remove characters from the front and end of a string.
+
+    @param [in] self : `The string to trim`
+    @param [in] to_trim : `The set of characters to trim, defaults to whitespace`
+    @pure
+    @return `a substring of the string passed in`
+  *>
+  fn String String.trim(self, String to_trim = " \n\t\r\f\v");
+
+  <*
+    Remove characters from the front and end of a string.
+
+    @param [in] self : `The string to trim`
+    @param to_trim : `The set of characters to trim, defaults to whitespace`
+    @pure
+    @return `a substring of the string passed in`
+  *>
+  fn String String.trim_charset(self, AsciiCharset to_trim = ascii::WHITESPACE_SET);
+
+  <*
+    Remove characters from the front of a string.
+
+    @param [in] self : `The string to trim`
+    @param [in] to_trim : `The set of characters to trim, defaults to whitespace`
+    @pure
+    @return `a substring of the string passed in`
+  *>
+  fn String String.trim_left(self, String to_trim = " \n\t\r\f\v");
+
+  <*
+    Remove characters from the end of a string.
+
+    @param [in] self : `The string to trim`
+    @param [in] to_trim : `The set of characters to trim, defaults to whitespace`
+    @pure
+    @return `a substring of the string passed in`
+  *>
+  fn String String.trim_right(self, String to_trim = " \n\t\r\f\v");
+
+  <*
+    Copy the ZString's content into a newly allocated String.
+
+    @param [&in] self
+    @param [&inout] allocator
+    @return "A new String, safe to convert to a ZString"
+  *>
+  fn String ZString.copy(self, Allocator allocator);
+
+  <*
+    View a ZString as a String, without copying.
+
+    @param [&own] self
+    @return "A String view of the same memory, not including the zero terminator"
+  *>
+  fn String ZString.str_view(self);
+
+  <*
+    Alias for `ZString.copy` using the temp allocator.
+
+    @param [&in] self
+  *>
+  fn String ZString.tcopy(self);
+
+  <*
+    Return a new String created using the formatting function, the resulting string must fit the buffer.
+
+    @param [inout] buffer : `The buffer to use`
+    @param [in] fmt : `The formatting string`
+  *>
+  fn String bformat(char[] buffer, String fmt, args...);
+
+  <*
+    Return a new String created using the formatting function, this function will implicitly
+    use the temp allocator.
+
+    @param [&inout] allocator : `The allocator to use`
+    @param [in] fmt : `The formatting string`
+  *>
+  fn String format(Allocator allocator, String fmt, args...);
+
+  <*
+    Join together an array of strings via a "joiner" sequence, which is inserted between each element.
+
+    @param [&inout] allocator : "The allocator to use."
+    @param [in] s : "An array of strings to join in sequence."
+    @param [in] joiner : "The string used to join each element of `s`."
+    @return "A single string containing the result, allocated via `allocator`, safe to convert to a ZString."
+  *>
+  fn String join(Allocator allocator, String[] s, String joiner);
+
+  <*
+    Use `string::tformat("%d items", count)` for a temporary string. Copy it before the temporary allocator is reset.
+
+    Return a temporary String created using the formatting function.
+
+    @param [in] fmt : `The formatting string`
+  *>
+  fn String tformat(String fmt, args...);
+
+  <*
+    Advance the splitter and return the next token.
+
+    @param [&inout] self
+    @return "The next token"
+    @return? NO_MORE_ELEMENT : "if there are no more tokens"
+  *>
+  fn String? Splitter.next(&self);
+
+  <*
+    Unescape a quoted string using the temp allocator.
+
+    @param [in] s : "The quoted string to unescape"
+    @param allow_unquoted : "Set to true to unescape strings not surrounded by quotes, defaults to false"
+    @param lenient : "Be lenient with escapes, resolving unknown sequences to the escape character, defaults to false"
+    @return "The unescaped string without quotes"
+    @return? UNTERMINATED_STRING, INVALID_ESCAPE_SEQUENCE, INVALID_HEX_ESCAPE, INVALID_UNICODE_ESCAPE
+  *>
+  fn String? String.tunescape(String s, bool allow_unquoted = false, bool lenient = false);
+
+  <*
+    Unescape a quoted string by parsing escape sequences.
+
+    @param [in] s : "The quoted string to unescape"
+    @param [&inout] allocator : "The allocator to use for the result"
+    @param allow_unquoted : "Set to true to unescape strings not surrounded by quotes, defaults to false"
+    @param lenient : "Be lenient with escapes, resolving unknown sequences to the escape character, defaults to false"
+    @return "The unescaped string without quotes, safe to convert to ZString"
+    @return? UNTERMINATED_STRING, INVALID_ESCAPE_SEQUENCE, INVALID_HEX_ESCAPE, INVALID_UNICODE_ESCAPE
+  *>
+  fn String? String.unescape(String s, Allocator allocator, bool allow_unquoted = false, bool lenient = false);
+
+  <*
+    Convert an UTF-16 string to UTF-8.
+
+    @param [&inout] allocator
+    @param [in] utf16
+    @return "The UTF-8 string, allocated using the given allocator"
+    @return? INVALID_UTF16 : "If the string contained an invalid UTF-16 sequence"
+  *>
+  fn String? from_utf16(Allocator allocator, Char16[] utf16);
+
+  <*
+    Convert raw UTF-16 bytes (not necessarily aligned) to UTF-8.
+
+    @param [&inout] allocator
+    @param [in] utf16 : "The raw bytes making up the UTF-16 units"
+    @param swap_endianess : "Set to true if the bytes are in the non-native endianness"
+    @return "The UTF-8 string, allocated using the given allocator"
+    @return? INVALID_UTF16 : "If the string contained an invalid UTF-16 sequence"
+  *>
+  fn String? from_utf16_bytes(Allocator allocator, char[] utf16, bool swap_endianess);
+
+  <*
+    Convert an UTF-32 string to UTF-8.
+
+    @param [&inout] allocator
+    @param [in] utf32
+    @return "The UTF-8 string, allocated using the given allocator"
+  *>
+  fn String? from_utf32(Allocator allocator, Char32[] utf32);
+
+  <*
+    Convert raw UTF-32 bytes (not necessarily aligned) to UTF-8.
+
+    @param [&inout] allocator
+    @param [in] utf32 : "The raw bytes making up the UTF-32 codepoints"
+    @param swap_endianess : "Set to true if the bytes are in the non-native endianness"
+    @return "The UTF-8 string, allocated using the given allocator"
+  *>
+  fn String? from_utf32_bytes(Allocator allocator, char[] utf32, bool swap_endianess);
+
+  <*
+    Convert a zero-terminated UTF-16 WString to UTF-8.
+
+    @param [&inout] allocator
+    @param [&in] wstring
+    @return "The UTF-8 string, allocated using the given allocator"
+    @return? INVALID_UTF16 : "If the string contained an invalid UTF-16 sequence"
+  *>
+  fn String? from_wstring(Allocator allocator, WString wstring);
+
+  <*
+    Alias for `from_utf16` using the temp allocator.
+  *>
+  fn String? tfrom_utf16(Char16[] utf16);
+
+  <*
+    Alias for `from_wstring` using the temp allocator.
+  *>
+  fn String? tfrom_wstring(WString wstring);
+
+  <*
+    @param [own] self
+    @return "An iterator over the string's characters"
+  *>
+  fn StringIterator String.iterator(self);
+
+  <*
+    Split a string into parts, e.g "a|b|c" split with "|" yields { "a", "b", "c" }
+
+    @param [in] self
+    @param [in] delimiter
+    @param max : "Max number of elements, 0 means no limit, defaults to 0"
+    @param skip_empty : "True to skip empty elements"
+    @param [&inout] allocator : "The allocator to use for the String[]"
+
+    @require delimiter.len > 0 : "The delimiter must be at least 1 character long"
+    @ensure return.len > 0 || skip_empty
+  *>
+  fn String[] String.split(self, Allocator allocator, String delimiter, sz max = 0, bool skip_empty = false);
+
+  <*
+    This function is identical to String.split, but implicitly uses the
+    temporary allocator.
+
+    @param [in] s
+    @param [in] delimiter
+    @param max : "Max number of elements, 0 means no limit, defaults to 0"
+    @param skip_empty : "True to skip empty elements"
+  *>
+  fn String[] String.tsplit(s, String delimiter, sz max = 0, bool skip_empty = false);
+
+  <*
+    Split a string into parts, e.g "a|b|c" split with "|" yields { "a", "b", "c" }
+
+    @param [in] s
+    @param [in] delimiter
+    @param [inout] buffer
+    @param max : "Max number of elements, 0 means no limit, defaults to 0"
+    @require delimiter.len > 0 : "The delimiter must be at least 1 character long"
+    @ensure return.len > 0 || skip_empty
+    @return? BUFFER_EXCEEDED : `If there are more elements than would fit the buffer`
+  *>
+  fn String[]? String.split_to_buffer(s, String delimiter, String[] buffer, sz max = 0, bool skip_empty = false);
+
+  <*
+    Alias for `String.to_wstring` using the temp allocator.
+  *>
+  fn WString? String.to_temp_wstring(self);
+
+  <*
+    Convert an UTF-8 string to a zero-terminated UTF-16 WString.
+
+    @param [in] self
+    @param [&inout] allocator
+    @return "The WString, allocated using the given allocator"
+    @return? INVALID_UTF8 : "If the string contained an invalid UTF-8 sequence"
+  *>
+  fn WString? String.to_wstring(self, Allocator allocator);
+
+  <*
+    Copy this string into a newly allocated, zero-terminated ZString.
+
+    @param [in] self
+    @param [&inout] allocator
+    @return "A ZString allocated using the allocator, must be released using `mem::free`"
+  *>
+  fn ZString String.zstr_copy(self, Allocator allocator);
+
+  <*
+    Alias for `String.zstr_copy` using the temp allocator.
+  *>
+  fn ZString String.zstr_tcopy(self);
+
+  <*
+    Return a temporary ZString created using the formatting function.
+
+    @param [in] fmt : `The formatting string`
+  *>
+  fn ZString tformat_zstr(String fmt, args...);
+
+  <*
+    @param [&in] self
+    @return "true once `next()` has no more tokens to produce"
+  *>
+  fn bool Splitter.at_end(&self);
+
+  <*
+    Test whether the substring occurs anywhere in the receiver. Use `name.contains(".")` to test for a dot.
+
+    Check if a substring is found in the string.
+
+    @param [in] s
+    @param [in] substr : "The string to look for."
+    @pure
+    @return "true if the string contains the substring, false otherwise"
+  *>
+  fn bool String.contains(s, String substr);
+
+  <*
+    Check if a character is found in the string.
+
+    @param [in] s
+    @param character : "The character to look for."
+    @pure
+    @return "true if the string contains the character, false otherwise"
+  *>
+  fn bool String.contains_char(s, char character);
+
+  <*
+    Check if the String ends with the suffix.
+
+    @param [in] self
+    @param [in] suffix
+    @pure
+    @return `'true' if the string ends with the suffix`
+  *>
+  fn bool String.ends_with(self, String suffix);
+
+  <*
+    Check if the String starts with the prefix.
+
+    @param [in] self
+    @param [in] prefix
+    @pure
+    @return `'true' if the string starts with the prefix`
+  *>
+  fn bool String.starts_with(self, String prefix);
+
+  <*
+    Compare two ZStrings for byte-for-byte equality, stopping at the first zero terminator.
+    A null ZString is considered different from any non-null ZString.
+
+    @param [in] self
+    @param [in] other
+    @return "true if both ZStrings have the same content"
+
+    @pure
+  *>
+  fn bool ZString.eq(self, ZString other);
+
+  <*
+    Check if a character needs to be escaped in a string literal.
+
+    @param c : "The character to check"
+    @return "True if the character needs escaping"
+  *>
+  fn bool needs_escape(char c);
+
+  <*
+    Convert the string to a number in the range 0-255.
+  *>
+  fn char? String.to_char(self, int base = 10);
+
+  <*
+    @param [in] self
+    @return? MALFORMED_FLOAT : "When the value has some illegal character"
+    @return? FLOAT_OUT_OF_RANGE : "If the value does not fit in a double"
+  *>
+  fn double? String.to_double(self);
+
+  <*
+    @param [in] self
+    @return? MALFORMED_FLOAT : "When the value has some illegal character"
+    @return? FLOAT_OUT_OF_RANGE : "If the value does not fit in a float"
+  *>
+  fn float? String.to_float(self);
+
+  <*
+    Alias for `to_integer{ichar}`. See `to_integer` for parameters and faults.
+  *>
+  fn ichar? String.to_ichar(self, int base = 10);
+
+  <*
+    Compare two strings byte-by-byte, lexicographically.
+
+    @param [in] self
+    @param [in] s
+    @pure
+    @return "negative if self < s, 0 if equal, positive if self > s"
+  *>
+  fn int String.compare_to(self, String s);
+
+  <*
+    Compare two strings case-insensitively (ASCII only), lexicographically.
+
+    @param [in] self
+    @param [in] s
+    @pure
+    @return "negative if self < s, 0 if equal, positive if self > s"
+  *>
+  fn int String.compare_to_ignore_case(self, String s);
+
+  <*
+    Alias for `to_integer{int128}`. See `to_integer` for parameters and faults.
+  *>
+  fn int128? String.to_int128(self, int base = 10);
+
+  <*
+    Alias for `to_integer{int}`. See `to_integer` for parameters and faults.
+  *>
+  fn int? String.to_int(self, int base = 10);
+
+  <*
+    Alias for `to_integer{long}`. See `to_integer` for parameters and faults.
+  *>
+  fn long? String.to_long(self, int base = 10);
+
+  <*
+    Alias for `to_integer{short}`. See `to_integer` for parameters and faults.
+  *>
+  fn short? String.to_short(self, int base = 10);
+
+  <*
+    Check how many non-overlapping instances of a substring there is.
+
+    If the substring has zero length, the number of matches is zero.
+
+    @param [in] self : "The string to search"
+    @param [in] substr : "The string to look for."
+    @pure
+    @return "The number of times matched"
+  *>
+  fn sz String.count(self, String substr);
+
+  <*
+    @param [in] s
+    @pure
+    @return "The number of UTF-8 codepoints in the string, which may be fewer than the byte length"
+  *>
+  fn sz String.utf8_codepoints(s);
+
+  <*
+    @param [&in] self
+    @return "The number of Char16 units before the zero terminator"
+
+    @pure
+  *>
+  fn sz WString.len(self);
+
+  <*
+    Count the number of UTF-8 codepoints in a zero-terminated string.
+
+    @param [&in] str
+    @return "The number of UTF-8 codepoints, which may be fewer than the byte length"
+
+    @pure
+  *>
+  fn sz ZString.char_len(str);
+
+  <*
+    @param [&in] self
+    @return "The number of bytes before the zero terminator"
+
+    @pure
+  *>
+  fn sz ZString.len(self);
+
+  <*
+    Calculate the length needed for an escaped string (including quotes).
+
+    @param [in] s : "The string to check"
+    @param strip_quotes : "Whether quotes are added"
+    @return "The length needed for the escaped version"
+
+    @pure
+  *>
+  fn sz escape_len(String s, bool strip_quotes = false);
+
+  <*
+    Find the index of the first incidence of a string.
+
+    @param [in] self
+    @param [in] substr
+    @return "the index of the substring"
+    @return? NOT_FOUND : "if the substring cannot be found"
+
+    @pure
+    @ensure (!substr && return == 0) || return < self.len
+  *>
+  fn sz? String.index_of(self, String substr);
+
+  <*
+    Find the index of the first incidence of a string.
+
+    @param [in] self
+    @param character : "The character to look for"
+    @pure
+    @ensure return < self.len
+    @return "the index of the character"
+    @return? NOT_FOUND : "if the character cannot be found"
+  *>
+  fn sz? String.index_of_char(self, char character);
+
+  <*
+    Find the index of the first incidence of a character.
+
+    @param [in] self
+    @param character : "The character to look for"
+    @param start_index : "The index to start with, may exceed max index."
+    @pure
+    @ensure return < self.len
+    @return "the index of the character"
+    @return? NOT_FOUND : "if the character cannot be found starting from the start_index"
+  *>
+  fn sz? String.index_of_char_from(self, char character, sz start_index);
+
+  <*
+    Find the index of the first incidence of a one of the chars.
+
+    @param [in] self
+    @param [in] characters : "The characters to look for"
+    @pure
+    @ensure return < self.len
+    @return "the index of the character"
+    @return? NOT_FOUND : "if the character cannot be found"
+  *>
+  fn sz? String.index_of_chars(String self, char[] characters);
+
+  <*
+    Find the index of the last incidence of a string.
+
+    @param [in] self
+    @param [in] substr
+    @return "the index of the substring"
+    @return? NOT_FOUND : "if the substring cannot be found"
+
+    @pure
+    @ensure (substr.len == 0 && return == self.len) || return < self.len
+  *>
+  fn sz? String.rindex_of(self, String substr);
+
+  <*
+    Find the index of the first incidence of a character starting from the end.
+
+    @param [in] self
+    @param character : "the character to find"
+    @pure
+    @ensure return < self.len
+    @return "the index of the character"
+    @return? NOT_FOUND : "if the character cannot be found"
+  *>
+  fn sz? String.rindex_of_char(self, char character);
+
+  <*
+    Alias for `to_integer{uint128}`. See `to_integer` for parameters and faults.
+  *>
+  fn uint128? String.to_uint128(self, int base = 10);
+
+  <*
+    Alias for `to_integer{uint}`. See `to_integer` for parameters and faults.
+  *>
+  fn uint? String.to_uint(self, int base = 10);
+
+  <*
+    Alias for `to_integer{ulong}`. See `to_integer` for parameters and faults.
+  *>
+  fn ulong? String.to_ulong(self, int base = 10);
+
+  <*
+    Alias for `to_integer{ushort}`. See `to_integer` for parameters and faults.
+  *>
+  fn ushort? String.to_ushort(self, int base = 10);
+
+  <*
+    Reset the splitter back to the start of the string, so `next()` starts over.
+
+    @param [&inout] self
+  *>
+  fn void Splitter.reset(&self);
+
+  <*
+    Movifies the current string from `snake_case` to PascalCase.
+
+    @param [&inout] self
+  *>
+  fn void String.convert_snake_to_pascal(&self);
+
+  <*
+    Convert a string to ASCII lower case in place.
+
+    @param [inout] self
+    @pure
+  *>
+  fn void String.convert_to_lower(self);
+
+  <*
+    Convert a string to ASCII upper case.
+
+    @param [inout] self
+    @pure
+  *>
+  fn void String.convert_to_upper(self);
+
+  <*
+    Free a string previously allocated via `String.copy` (or similar) using the given allocator.
+    A string with a null `ptr` is left untouched.
+
+    @param [&inout] self
+    @param [&inout] allocator : "The allocator that allocated the string"
+  *>
+  fn void String.free(&self, Allocator allocator);
+
+  <*
+    Create a slice of an UTF16 encoded string at compile time.
+
+    @param $string : "The string to encode"
+  *>
+  macro Char16[] @char16(String $string);
+
+  <*
+    Create a pointer to an UTF32 encoded string at compile time.
+
+    @param $string : "The string to encode"
+  *>
+  macro Char32* @wstring32(String $string);
+
+  <*
+    Create a slice of an UTF32 encoded string at compile time.
+
+    @param $string : "The string to encode"
+  *>
+  macro Char32[] @char32(String $string);
+
+  <*
+    Create a compile-time formatted string constant.
+
+    @param $format : "The compile-time format string"
+    @return "The formatted string, computed at compile time"
+  *>
+  macro String @sprintf(String $format, ...);
+
+  <*
+    This macro will create a string description of a struct.
+
+    @param [&inout] allocator : "The allocator to use"
+    @param x : "The struct to create a description of"
+  *>
+  macro String from_struct(Allocator allocator, x);
+
+  <*
+    This macro will create a temporary string description of a struct.
+
+    @param x : "The struct to create a description of"
+  *>
+  macro String tfrom_struct(x);
+
+  <*
+    Alias for `string::join` using the temp allocator.
+  *>
+  macro String tjoin(String[] s, String joiner);
+
+  <*
+    Create a WString (an UTF16 encoded string) at compile time.
+
+    @param $string : "The string to encode"
+  *>
+  macro WString @wstring(String $string);
+
+  <*
+    Check if a character is in a set.
+
+    @param c : `the character to check`
+    @param [in] set : `String containing the characters`
+    @pure
+    @return `True if a character is in the set`
+  *>
+  macro bool char_in_set(char c, String set);
+
+  <*
+    @require chars.len > 0
+  *>
+  macro double? decfloat(char[] chars, int $bits, int $emin, int sign);
+  <*
+    Hexfloat for `core/string`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/string_to_real.c3#L330)
+  *>
+  macro double? hexfloat(char[] chars, int $bits, int $emin, int sign);
+
+  <*
+    Splitter is handles tokenizing strings.
+  *>
+  struct Splitter;
+
+  <*
+    A slice of bytes used for text. A substring may share the original buffer. Use `ZString` when a C function requires a terminating zero.
+  *>
+  typedef String;
+
+  <*
+    WString is a pointer to a zero terminated array of Char16.
+
+    Depending on the platform, this may or may not correspond to wchar_t.
+    For Windows, wchar_t is generally 16 bits, on MacOS it is 32 bits.
+    However, for both MacOS and Linux, regular C strings (ZString)
+    will be UTF-8 encoded, so there is no need to use the wchar_t versions
+    of functions outside of encoding functions.
+  *>
+  typedef WString;
+
+  <*
+    ZString is a pointer to a zero terminated array of chars.
+
+    Use ZString when you need to interop with C zero terminated strings.
+  *>
+  typedef ZString;

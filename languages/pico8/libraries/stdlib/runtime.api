@@ -1,0 +1,25 @@
+--- Compare the identity of two tables without calling an `__eq` metamethod.
+--- Use this to check whether two references point to the same table.
+---@function rawequal(tbl1, tbl2)
+---@return boolean
+---@example local shared = rawequal(a, b)
+
+--- List local cartridges and subdirectories on PICO-8's virtual drive.
+--- Omit `directory` for the current folder. Directory names end in `/`.
+--- A cartridge launched from the BBS receives `nil`.
+---@function ls(directory)
+---@syntax ls([directory])
+---@return table|nil
+---@example local carts = ls("games") or {}
+
+--- Write a cartridge to the virtual drive. Supply a cartridge filename
+--- such as `demo.p8` at the PICO-8 console.
+---@function save(filename)
+---@example save("demo.p8")
+
+--- Define this callback in place of `_update` to request 60 updates per
+--- second. Keep the work in each frame within half the usual 30 Hz budget.
+--- The host may still skip drawing frames.
+---@function _update60()
+---@return nil
+---@example function _update60() x += 0.5 end

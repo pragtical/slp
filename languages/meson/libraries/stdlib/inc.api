@@ -1,0 +1,8 @@
+--- Opaque wrapper for storing include directories
+---@class inc
+---@container inc
+
+--- Returns a list of strings of absolute paths to the directories contained within the object. Unless the path is a system path, there will be a path relative to the source root and one relative to the build root. System paths are provided as-is.
+---@method to_list()
+---@scope inc
+---@return array[str]

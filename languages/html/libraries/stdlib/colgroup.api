@@ -1,0 +1,10 @@
+--- The colgroup element represents a group of one or more columns in the table that is its parent, if it has a parent and that is a table element.
+---@element colgroup
+
+--- Number of consecutive table columns to which these settings apply. The default is one.
+---@attribute span
+---@scope colgroup
+
+--- This enumerated attribute specifies how horizontal alignment of each column cell content will be handled.
+---@attribute align
+---@scope colgroup

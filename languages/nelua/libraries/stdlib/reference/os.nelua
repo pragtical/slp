@@ -1,0 +1,88 @@
+require 'os'
+
+--- Namespace for OS module.
+global os: type = @record{}
+
+--- Passes command to be executed by an operating system shell.
+---
+--- Its first result is `true` if the command terminated successfully, or `false` otherwise.
+--- After this first result the function returns a string plus a number, as follows:
+function os.execute(command: facultative(string)): (boolean, string, integer)
+
+--- Calls the ISO C function `exit` to terminate the host program.
+function os.exit(code: overload(integer,boolean,niltype)): void
+
+--- Sets the value of the process environment variable `varname` to `value`.
+--- In case the variable already exists, then it is overwritten, otherwise it is added.
+--- If `value` is not present, then the variable is removed.
+function os.setenv(varname: string, value: facultative(string)): (boolean, string, integer)
+
+--- Returns the value of the process environment variable `varname`.
+--- In case the variable is not defined, an empty string is returned.
+function os.getenv(varname: string): string
+
+--- Deletes the file (or empty directory, on POSIX systems) with the given name.
+function os.remove(filename: string): (boolean, string, integer)
+
+--- Renames the file or directory named `oldname` to `newname`.
+function os.rename(oldname: string, newname: string): (boolean, string, integer)
+
+--- Sets the current locale of the program.
+---
+--- `locale` is a system-dependent string specifying a locale.
+--- `category` is an optional string describing which category to change:
+--- `"all"`, `"collate"`, `"ctype"`, `"monetary"`, `"numeric"`, or `"time"`;
+--- the default category is "all".
+function os.setlocale(locale: facultative(string), category: facultative(string)): string
+
+--- Returns a string with a file name that can be used for a temporary file.
+function os.tmpname(): string
+
+--- Returns a string or a table containing date and time,
+--- formatted according to the given string `format`.
+---
+--- If the `formattime` argument is present, this is the time to be formatted
+--- (see the `os.time` function for a description of this value).
+--- Otherwise, `date` formats the current time.
+function os.date(format: facultative(string), formattime: facultative(integer)): string
+
+--- Returns an approximation of the amount in seconds of CPU time used by the program,
+--- as returned by the underlying ISO C function `clock`.
+function os.clock(): number
+
+--- Returns the difference, in seconds, from time `t1` to time `t2`
+--- (where the times are values returned by `os.time`).
+function os.difftime(t2: integer, t1: integer): number
+
+--- Time description, used by function `os.time`.
+global os.timedesc: type = @record{}
+
+--- Returns the current time when called without arguments,
+--- or a time representing the local date and time specified by the given time description.
+---
+--- When the function is called, the values in these fields do not need to be inside their valid ranges.
+--- For instance, if sec is -10, it means 10 seconds before the time specified by the other fields.
+--- If hour is 1000, it means 1000 hours after the time specified by the other fields.
+function os.time(desc: facultative(os.timedesc)): integer
+
+--- Like `os.time`, returns the current time but using a high resolution clock.
+---
+--- Returns two integers, the number of seconds since the "epoch" (same value as `os.time`)
+--- plus the remaining number of nanoseconds.
+function os.realtime(): (integer, integer)
+
+--- Get time elapsed in seconds since its first call using a high resolution timer.
+--- Returns a number greater than or equal to `0` on success, otherwise `-1`.
+---
+--- In the first successful call `0` is returned,
+--- in subsequent calls the relative time in seconds since the first call is returned.
+--- This is typically used to compute time differences with high precision.
+function os.now(): number
+
+--- Sleep the current OS thread for `secs` seconds.
+--- Returns true on success, otherwise false.
+---
+--- The operation typically has at least millisecond precision,
+--- the sleep time will be typically the requested one,
+--- but can be a little lower or higher depending on the system.
+function os.sleep(secs: number): boolean

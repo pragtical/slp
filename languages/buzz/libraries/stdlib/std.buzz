@@ -1,0 +1,57 @@
+/// Import `"buzz:std"` to access this namespace with `std\`.
+namespace std;
+
+/// If condition is false print message and exit program
+/// @param condition assert condition
+/// @param message message printed if `condition` is false
+export fun assert(condition: bool, message: str? = null) > void;
+
+/// Prints value on stdout
+/// @param value value to print
+export fun print(value: str) > void;
+
+/// Parse integer, returns null if string does not represent a integer
+/// @param string string to parse
+/// @return integer parsed or null
+export fun parseInt(string: str) > int?;
+
+/// Parse double, returns null if string does not represent a double
+/// @param string string to parse
+/// @return double parsed or null
+export fun parseDouble(string: str) > double?;
+
+/// Cast integer to a double value
+/// @param n value to cast
+/// @return casted value
+export fun toInt(n: double) > int;
+
+/// Cast double to a integer value
+/// @param n value to cast
+/// @return casted value
+export fun toDouble(n: int) > double;
+
+/// Cast double or integer to userdata
+/// @param n value to cast
+/// @return casted value or 0 if value provided is not a number
+export fun toUd(n: any) > ud;
+
+/// Parse ud, returns false if string does not represent a ud (u64)
+/// @param string string to parse
+/// @return ud parsed or null
+export fun parseUd(string: str) > ud?;
+
+/// Return ascii char for given byte
+export fun char(byte: int) > str;
+
+/// Return evenly distributed random number between `min` and `max`
+/// @param min Minimum value, if omitted `0`
+/// @param max Maximum value, if omitted `min + 1`
+/// @return Random value
+export fun random(min: int? = null, max: int? = null) > int;
+
+/// Call `std\currentFiber`.
+/// @return Current fiber
+export fun currentFiber() > fib<any, any>;
+
+/// Returns the command line arguments with which the script was launched
+export fun args() > [str];

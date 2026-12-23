@@ -1,0 +1,36 @@
+/// Root of the Gravity object model. Use introspection to discover the members of a runtime object.
+class Object {
+  /// Inspect the runtime's size estimate for this value.
+  /// @return Int
+  func _size() {}
+
+  /// Attach a named closure to the receiver. Supply a string as the name.
+  func bind(name, closure) {}
+
+  /// Remove a previously bound method from the receiver.
+  func unbind(name) {}
+
+  /// Create a copy of this object. Nested values may remain shared.
+  func clone() {}
+
+  /// Inspect the class of an instance.
+  /// @return Class
+  var class;
+
+  /// Get the metaclass that holds class-level behavior.
+  /// @return Class
+  var meta;
+
+  /// Test whether this receiver can handle the named operation.
+  /// @return Bool
+  func respondTo(name) {}
+
+  /// List method information provided by the runtime.
+  func methods() {}
+
+  /// Inspect the available properties of this receiver.
+  func properties() {}
+
+  /// Request the combined runtime description of this object.
+  func introspection() {}
+}

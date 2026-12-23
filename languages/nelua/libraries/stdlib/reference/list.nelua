@@ -1,0 +1,78 @@
+require 'list'
+
+--- List node record defined when instantiating the generic `list`.
+local listnodeT: type = @record{}
+
+--- List record defined when instantiating the generic `list`.
+local listT: type = @record{}
+
+--- Creates a list using a custom allocator instance.
+--- This is only to be used when not using the default allocator.
+function listT.make(allocator: Allocator): listT
+
+--- Remove all elements from the list.
+function listT:clear(): void
+
+--- Resets the list to zeroed state, freeing all used resources.
+function listT:destroy(): void
+
+--- Effectively the same as `destroy`, called when a to-be-closed variable goes out of scope.
+function listT:__close(): void
+
+--- Inserts an element at beginning of the list.
+function listT:pushfront(value: T): void
+
+--- Inserts an element at the end of the list.
+function listT:pushback(value: T): void
+
+--- Inserts an element before element node `pos`.
+--- Returns the inserted element node reference.
+--- If `pos` is `nilptr`, then the element is added at the end of the list.
+function listT:insert(pos: *listnodeT, value: T): *listnodeT
+
+--- Removes the first element and returns it.
+--- If the list is empty, then throws a runtime error on debug builds.
+function listT:popfront(): T
+
+--- Removes the first element and returns it.
+--- If the list is empty, then throws a runtime error on debug builds.
+function listT:popback(): T
+
+--- Find an element in the list, returning it's node reference when found.
+function listT:find(value: T): *listnodeT
+
+--- Erases a node from the list.
+--- Returns the node reference of the next element.
+--- If the node not in the list, then throws a runtime error on debug builds.
+function listT:erase(node: *listnodeT): *listnodeT
+
+--- Returns whether the list is empty.
+function listT:empty(): boolean
+
+--- Returns the number of elements in the list.
+function listT:__len(): isize
+
+--- Returns the next node of the list and its element.
+--- Used with `pairs()` iterator.
+function listT:__next(node: *listnodeT): (boolean, *listnodeT, T)
+
+--- Returns the next node of the list and its element by reference.
+--- Used with `mpairs()` iterator.
+function listT:__mnext(node: *listnodeT): (boolean, *listnodeT, *T)
+
+--- Allow using `pairs()` to iterate the container.
+function listT:__pairs(): (auto, *listT, *listnodeT)
+
+--- Allow using `mpairs()` to iterate the container.
+function listT:__mpairs(): (auto, *listT, *listnodeT)
+
+--- Initializes list elements from a fixed array.
+--- Used to initialize list elements with curly braces (`{}`).
+function listT.__convert(values: an_arrayT): listT
+
+--- Generic used to instantiate a list type in the form of `list(T, Allocator)`.
+---
+--- Argument `T` is the value type that the list will store.
+--- Argument `Allocator` is an allocator type for the container storage,
+--- in case absent then then `DefaultAllocator` is used.
+global list: type

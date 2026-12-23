@@ -1,0 +1,191 @@
+--- The `fadd.d` instruction is analogous to `fadd.s` and performs double-precision floating-point addition of `fs1` and `fs2` and writes the final result to `fd`.
+---@instruction fadd.d
+---@syntax fadd.d fd, fs1, fs2, rm
+---@provider RISC-V · D
+---@example fadd.d fa0, fa1, fa2, rne
+
+--- The `fclass.d` instruction is defined analogously to its single-precision counterpart, but operates on double-precision operands. It examines the value in floating-point register `fs1` and writes to integer register `xd` a 10-bit mask that indicates the class of the floating point number.
+---@instruction fclass.d
+---@syntax fclass.d xd, fs1
+---@provider RISC-V · D
+---@example fclass.d a0, fa1
+
+--- The `fcvt.d.l` instruction converts a 64-bit signed integer, in integer register `xs1` into a double-precision floating-point number in floating-point register `fd`.
+---@instruction fcvt.d.l
+---@syntax fcvt.d.l fd, xs1, rm
+---@provider RISC-V · D · RV64
+---@example fcvt.d.l fa0, a1, rne
+
+--- The `fcvt.d.lu` instruction converts to or from a 64-bit unsigned integer, `xs1` into a double-precision floating-point number in floating-point register `fd`.
+---@instruction fcvt.d.lu
+---@syntax fcvt.d.lu fd, xs1, rm
+---@provider RISC-V · D · RV64
+---@example fcvt.d.lu fa0, a1, rne
+
+--- The single-precision to double-precision conversion instruction, `fcvt.d.s` is encoded in the OP-FP major opcode space and both the source and destination are floating-point registers.
+---@instruction fcvt.d.s
+---@syntax fcvt.d.s fd, fs1, rm
+---@provider RISC-V · D
+---@example fcvt.d.s fa0, fa1, rne
+
+--- The `fcvt.d.w` instruction converts a 32-bit signed integer, in integer register `xs1` into a double-precision floating-point number in floating-point register `fd`. Note `fcvt.d.w` always produces an exact result and is unaffected by rounding mode.
+---@instruction fcvt.d.w
+---@syntax fcvt.d.w fd, xs1, rm
+---@provider RISC-V · D
+---@example fcvt.d.w fa0, a1, rne
+
+--- The `fcvt.d.wu` instruction converts a 32-bit unsigned integer in integer register `xs1` into a double-precision floating-point number in floating-point register `fd`. Note `fcvt.d.wu` always produces an exact result and is unaffected by rounding mode.
+---@instruction fcvt.d.wu
+---@syntax fcvt.d.wu fd, xs1, rm
+---@provider RISC-V · D
+---@example fcvt.d.wu fa0, a1, rne
+
+--- The `fcvt.l.d` instruction converts a double-precision floating-point number in floating-point register `fs1` to a signed 64-bit integer, in integer register `xd`.
+---@instruction fcvt.l.d
+---@syntax fcvt.l.d xd, fs1, rm
+---@provider RISC-V · D · RV64
+---@example fcvt.l.d a0, fa1, rne
+
+--- The `fcvt.lu.d` instruction converts a double-precision floating-point number in floating-point register `fs1` to an unsigned 64-bit integer, in integer register `xd`.
+---@instruction fcvt.lu.d
+---@syntax fcvt.lu.d xd, fs1, rm
+---@provider RISC-V · D · RV64
+---@example fcvt.lu.d a0, fa1, rne
+
+--- The `fcvt.s.d` instruction converts a double-precision floating-point number to a single-precision floating-point number.
+---@instruction fcvt.s.d
+---@syntax fcvt.s.d fd, fs1, rm
+---@provider RISC-V · D
+---@example fcvt.s.d fa0, fa1, rne
+
+--- The `fcvt.w.d` instruction converts a double-precision floating-point number in floating-point register `fs1` to a signed 32-bit integer, in integer register `xd`.
+---@instruction fcvt.w.d
+---@syntax fcvt.w.d xd, fs1, rm
+---@provider RISC-V · D
+---@example fcvt.w.d a0, fa1, rne
+
+--- The `fcvt.wu.d` instruction converts a double-precision floating-point number in floating-point register `fs1` to an unsigned 32-bit integer, in integer register `xd`.
+---@instruction fcvt.wu.d
+---@syntax fcvt.wu.d xd, fs1, rm
+---@provider RISC-V · D
+---@example fcvt.wu.d a0, fa1, rne
+
+--- The `fdiv.d` instruction performs the double-precision floating-point division of `fs1` by `fs2`. It is defined analogously to its single-precision counterpart, but operates on double-precision operands and produces double-precision results.
+---@instruction fdiv.d
+---@syntax fdiv.d fd, fs1, fs2, rm
+---@provider RISC-V · D
+---@example fdiv.d fa0, fa1, fa2, rne
+
+--- The `feq.d` instruction writes 1 to `xd` if `fs1` and `fs2` are equal, and 0 otherwise. It is defined analogously to its single-precision counterpart, but operates on double-precision operands.
+---@instruction feq.d
+---@syntax feq.d xd, fs1, fs2
+---@provider RISC-V · D
+---@example feq.d a0, fa1, fa2
+
+--- The `fld` instruction loads a double-precision floating-point value from memory into floating-point register `fd`.
+---@instruction fld
+---@syntax fld fd, imm(xs1)
+---@provider RISC-V · D
+---@example fld fa0, 0(a1)
+
+--- The `fle.d` instruction writes 1 to `xd` if `fs1` is less than or equal to `fs2`, and 0 otherwise. It is defined analogously to its single-precision counterpart, but operates on double-precision operands.
+---@instruction fle.d
+---@syntax fle.d xd, fs1, fs2
+---@provider RISC-V · D
+---@example fle.d a0, fa1, fa2
+
+--- The `flt.d` instruction writes 1 to `xd` if `fs1` is less than `fs2`, and 0 otherwise. It is defined analogously to its single-precision counterpart, but operates on double-precision operands.
+---@instruction flt.d
+---@syntax flt.d xd, fs1, fs2
+---@provider RISC-V · D
+---@example flt.d a0, fa1, fa2
+
+--- The `fmadd.d` instruction multiplies the values in `fs1` and `fs2`, adds the value in `fs3`, and writes the final result to `fd`.
+---@instruction fmadd.d
+---@syntax fmadd.d fd, fs1, fs2, fs3, rm
+---@provider RISC-V · D
+---@example fmadd.d fa0, fa1, fa2, fa3, rne
+
+--- The `fmax.d` instruction writes larger of `fs1` and `fs2` to `fd`.
+---@instruction fmax.d
+---@syntax fmax.d fd, fs1, fs2
+---@provider RISC-V · D
+---@example fmax.d fa0, fa1, fa2
+
+--- The `fmin.d` instruction writes smaller of `fs1` and `fs2` to `fd`.
+---@instruction fmin.d
+---@syntax fmin.d fd, fs1, fs2
+---@provider RISC-V · D
+---@example fmin.d fa0, fa1, fa2
+
+--- The `fmsub.d` instruction multiplies the values in `fs1` and `fs2`, subtracts the value in `fs3`, and writes the final result to `fd`.
+---@instruction fmsub.d
+---@syntax fmsub.d fd, fs1, fs2, fs3, rm
+---@provider RISC-V · D
+---@example fmsub.d fa0, fa1, fa2, fa3, rne
+
+--- The `fmul.d` instruction performs the double-precision floating-point multiplication between `fs1` and `fs2`. It is defined analogously to its single-precision counterpart, but operates on double-precision operands and produces double-precision results.
+---@instruction fmul.d
+---@syntax fmul.d fd, fs1, fs2, rm
+---@provider RISC-V · D
+---@example fmul.d fa0, fa1, fa2, rne
+
+--- The `fmv.d.x` instruction moves the double-precision value encoded in `IEEE 754-2008` standard encoding from the integer register `xs1` to the floating-point register `fd`.
+---@instruction fmv.d.x
+---@syntax fmv.d.x fd, xs1
+---@provider RISC-V · D · RV64
+---@example fmv.d.x fa0, a1
+
+--- The `fmv.x.d` instruction moves the double-precision value in floating-point register `fs1` to a representation in `IEEE 754-2008` standard encoding in integer register `xd`.
+---@instruction fmv.x.d
+---@syntax fmv.x.d xd, fs1
+---@provider RISC-V · D · RV64
+---@example fmv.x.d a0, fa1
+
+--- The `fnmadd.d` instruction multiplies the values in `fs1` and `fs2`, negates the product, subtracts the value in `fs3`, and writes the final result to `fd`.
+---@instruction fnmadd.d
+---@syntax fnmadd.d fd, fs1, fs2, fs3, rm
+---@provider RISC-V · D
+---@example fnmadd.d fa0, fa1, fa2, fa3, rne
+
+--- The `fnmsub.d` instruction multiplies the values in `fs1` and `fs2`, negates the product, adds the value in `fs3`, and writes the final result to `fd`.
+---@instruction fnmsub.d
+---@syntax fnmsub.d fd, fs1, fs2, fs3, rm
+---@provider RISC-V · D
+---@example fnmsub.d fa0, fa1, fa2, fa3, rne
+
+--- The `fsd` instruction stores a double-precision value from the floating-point registers to memory.
+---@instruction fsd
+---@syntax fsd fs2, imm(xs1)
+---@provider RISC-V · D
+---@example fsd fa2, 0(a1)
+
+--- The `fsgnj.d` instruction produces a result that takes all bits except the sign bit from `fs1`.
+---@instruction fsgnj.d
+---@syntax fsgnj.d fd, fs1, fs2
+---@provider RISC-V · D
+---@example fsgnj.d fa0, fa1, fa2
+
+--- The `fsgnjn.d` instruction produces a result that takes all bits except the sign bit from `fs1`.
+---@instruction fsgnjn.d
+---@syntax fsgnjn.d fd, fs1, fs2
+---@provider RISC-V · D
+---@example fsgnjn.d fa0, fa1, fa2
+
+--- The `fsgnjx.d` instruction produces a result that takes all bits except the sign bit from `fs1`.
+---@instruction fsgnjx.d
+---@syntax fsgnjx.d fd, fs1, fs2
+---@provider RISC-V · D
+---@example fsgnjx.d fa0, fa1, fa2
+
+--- The `fsqrt.d` instruction computes the square root of `fs1` and result is written in `fd`. It is defined analogously to its single-precision counterpart, but operates on double-precision operands and produces double-precision results.
+---@instruction fsqrt.d
+---@syntax fsqrt.d fd, fs1, rm
+---@provider RISC-V · D
+---@example fsqrt.d fa0, fa1, rne
+
+--- The `fsub.d` instruction is analogous to `fsub.s` and performs double-precision floating-point subtraction between `fs1` and `fs2` and writes the final result to `fd`.
+---@instruction fsub.d
+---@syntax fsub.d fd, fs1, fs2, rm
+---@provider RISC-V · D
+---@example fsub.d fa0, fa1, fa2, rne

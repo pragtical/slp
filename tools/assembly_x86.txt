@@ -1,0 +1,602 @@
+aadd Atomically add the register to memory without changing flags or returning the previous value
+aand Atomically AND the register into memory without changing flags
+adc Add both operands and the carry flag. Use after a lower-word addition
+add Add the source to the destination and update arithmetic flags, including carry and signed overflow
+altinst Enter the alternate instruction set on Centaur processors with that mode enabled
+and Keep bits set in both operands
+andn Invert the first source and AND the result with the second source
+aor Atomically OR the register into memory without changing flags
+arpl Adjust a selector's requested privilege level and report any change in ZF
+axor Atomically XOR the register into memory without changing flags
+bb0_reset Reset the first legacy branch buffer
+bb1_reset Reset the second legacy branch buffer
+bextr Extract a contiguous bit field. The low two bytes of the control operand give the start bit and length
+blcs Set the lowest clear bit of the source while preserving the other bits
+blsr Clear the lowest set bit. A zero input sets carry
+bndcl Check an address against the lower bound in a bounds register
+bndcn Check the complemented upper bound of a bounds register
+bndcu Check an address against an upper bound
+bndldx Load the bounds associated with a pointer
+bndmk Form lower and upper address bounds
+bndmov Copy a pair of address bounds
+bndstx Save bounds associated with a pointer
+bound Trap if the signed index lies outside the pair of bounds in memory
+brkpt Enter the breakpoint handler
+bsf Return the index of the least significant set bit. A zero source sets ZF and leaves the result undefined
+bsr Return the index of the most significant set bit. A zero source sets ZF and leaves the result undefined
+bswap Reverse the byte order in a 32-bit or 64-bit register
+bt Copy the selected bit of the first operand to the carry flag
+btr Copy the selected bit to carry and clear the bit in the destination
+bts Copy the selected bit to carry and set the bit in the destination
+call Push the return address and transfer control to a procedure
+cbw Sign-extend the byte in AL to fill AX
+ccs_encrypt Process cipher blocks through the Zhaoxin GMI unit using the implicit buffer registers
+ccs_hash Update a digest from the input buffer through the Zhaoxin GMI unit
+cl1invmb Invalidate L1 lines tagged as message-passing buffer data on Intel SCC
+clac Clear the alignment-check flag, disabling supervisor access to user pages under SMAP
+clc Clear the carry flag before an arithmetic operation
+cld Clear the direction flag so string operations increment their indices
+cldemote Hint that the addressed cache line may move to a more distant cache level
+clevict0 Request eviction of the addressed cache line from L1
+clevict1 Request eviction of the addressed cache line from L2
+clflush Write back a dirty cache line, then invalidate the line containing the given address
+clgi Clear the AMD global interrupt flag
+cli Clear the interrupt-enable flag where the privilege level permits
+clrssbsy Clear the busy bit on a supervisor shadow stack token
+clts Clear the task-switched flag in CR0
+clui Clear the user-interrupt flag
+clwb Write a modified cache line back to memory. The processor may retain a clean copy
+cmc Invert the carry flag without changing the other arithmetic flags
+cmp Set arithmetic flags as for subtraction, leaving both operands unchanged
+cmps Compare source and destination strings, set flags and advance both indices
+cmpsd Compare two scalar double-precision values using the immediate predicate. Without operands, compare doublewords at the string indices and advance both indices
+cmpxchg Compare the accumulator with the destination. If equal, store the source and set ZF. Otherwise load the destination into the accumulator
+cmpxchg486 Compare and exchange using the early 486 encoding
+cpu_read Read an implementation-specific processor register
+cpu_write Write an implementation-specific processor register
+cpuid Query processor features using a leaf in EAX and, when applicable, a subleaf in ECX. Results overwrite EAX, EBX, ECX and EDX
+dec Subtract one, preserving the carry flag
+delay Stall the current hardware thread for the interval specified by the register
+div Divide the unsigned double-width accumulator by the operand. With a 32-bit divisor, EDX:EAX supplies the dividend and EAX and EDX receive the quotient and remainder. Zero or quotient overflow raises a divide error
+dmint Request a debug-mode interrupt
+emms Mark all x87 stack slots empty after MMX operations so x87 instructions can resume
+encls Invoke a privileged enclave-management operation selected by EAX
+enclu Invoke a user-mode enclave operation selected by EAX
+enclv Invoke a virtualization operation for enclaves
+encodekey128 Encode a 128-bit AES key into a Key Locker handle
+encodekey256 Encode a 256-bit AES key into a Key Locker handle
+endbr32 Mark a valid indirect branch target for 32-bit control-flow enforcement
+endbr64 Mark a valid indirect branch target for 64-bit control-flow enforcement
+enqcmd Submit a work descriptor to a shared device queue. Check ZF for retry
+enqcmds Submit a supervisor work descriptor to a shared device queue
+enter Allocate a stack frame with the specified local size and nesting level
+equ Bind a label to a constant expression without allocating storage
+erets Return from a FRED event to supervisor mode
+eretu Return from a FRED event to user mode
+extrq Extract a bit field from the low quadword and place it at the least significant end
+f2xm1 Compute two raised to ST0 minus one, for an input between -1 and 1
+fabs Clear the sign bit of ST0
+fadd Add two floating-point values on the x87 stack or use a memory source
+faddp Add ST0 to the selected stack entry and pop
+fbld Convert a packed decimal integer in memory and push it on the x87 stack
+fbstp Store a packed decimal integer and pop the x87 stack
+fchs Reverse the sign of ST0
+fclex Check pending exceptions and clear x87 exception flags
+fcom Compare ST0 with a floating-point operand and set x87 condition codes
+fcomi Compare ST0 and another stack register, writing ZF, PF and CF
+fcomip Compare, write integer flags and pop the x87 stack
+fcomp Compare floating-point values and pop ST0
+fcompp Compare ST0 with ST1 and pop both values
+fcos Compute the cosine of ST0 in radians
+fdecstp Decrement the x87 stack-top index without moving the data
+fdisi Disable interrupts on the original 8087
+fdiv Divide the destination by the floating-point source
+fdivp Divide the selected stack entry by ST0 and pop
+fdivr Divide the floating-point source by the destination
+fdivrp Divide ST0 by the selected stack entry, store the quotient there and pop
+feni Enable interrupts on the original 8087
+ffree Mark an x87 register empty without popping it
+ffreep Mark an x87 register empty and pop the stack
+fiadd Convert a signed integer from memory and add it to ST0
+ficom Compare ST0 with a signed integer from memory
+ficomp Compare ST0 with an integer and pop
+fidiv Divide ST0 by a signed integer from memory
+fidivr Divide a signed integer from memory by ST0
+fild Push a signed integer converted to extended precision
+fimul Multiply ST0 by a signed integer from memory
+fincstp Increment the x87 stack-top index without moving data
+finit Check pending exceptions and reset the x87 environment
+fist Round ST0 to a signed integer and store it in memory
+fistp Store ST0 as a rounded signed integer and pop
+fisttp Truncate ST0 to a signed integer, store it and pop
+fisub Subtract a signed integer from ST0
+fisubr Subtract ST0 from a signed integer loaded from memory
+fld Push a floating-point value on the x87 stack
+fld1 Push the constant 1 onto the x87 stack
+fldcw Load the x87 control word, including the rounding mode
+fldenv Restore x87 environment fields from memory
+fldl2e Push the base-2 logarithm of e
+fldl2t Push the base-2 logarithm of 10
+fldlg2 Push the base-10 logarithm of 2
+fldln2 Push the natural logarithm of 2
+fldpi Push the x87 approximation of pi
+fldz Push positive zero on the x87 stack
+fmul Multiply the destination by the floating-point source
+fmulp Multiply the selected stack entry by ST0 and pop
+fnclex Clear x87 exception flags without checking pending exceptions
+fndisi Disable original 8087 interrupts without waiting
+fneni Enable original 8087 interrupts without waiting
+fninit Reset the x87 environment without first checking for exceptions
+fnop Perform an x87 no-operation
+fnsave Save and reset the x87 state without waiting
+fnsetpm Signal protected-mode entry to the 80287 without first waiting for pending exceptions
+fnstcw Store the x87 control word without waiting
+fnstdw Read the coprocessor diagnostic word into AX without waiting for pending exceptions
+fnstenv Store the x87 environment without waiting
+fnstsg Read the coprocessor signature into AX without waiting for pending exceptions
+fnstsw Store the x87 status word without waiting
+fpatan Compute the arctangent using ST1 and ST0, then pop
+fprem Compute a partial remainder with the quotient truncated toward zero
+fprem1 Compute an IEEE partial remainder with the quotient rounded to nearest
+fptan Compute the tangent in radians and push 1 on success
+frichop Round ST0 to an integer toward zero, ignoring the current rounding mode
+frinear Round ST0 to the nearest integer with ties going to the even integer
+frint2 Round ST0 to the nearest integer with ties going away from zero
+frndint Round ST0 to an integral value using the current rounding mode
+frstor Restore the saved x87 registers and environment
+frstpm Return the coprocessor to real-address mode on the 80287XL
+fsave Save and reset the x87 environment and data registers
+fscale Scale ST0 by two raised to the truncated value of ST1
+fsetpm Set the 80287 to protected mode
+fsin Compute the sine of ST0 in radians
+fsincos Compute sine and cosine, leaving cosine at the stack top
+fsqrt Compute the square root of ST0
+fst Copy ST0 to another register or memory
+fstcw Store the x87 control word
+fstdw Wait for pending x87 exceptions and read the coprocessor diagnostic word into AX
+fstenv Save the x87 environment and mask exceptions
+fstp Store ST0 and pop the x87 stack
+fstpnce Store ST0 into the selected x87 register and pop the stack using the obsolete alternate encoding
+fstsg Wait for pending x87 exceptions and read the coprocessor signature into AX
+fstsw Store the x87 status word
+fsub Subtract a floating-point source from the destination
+fsubp Subtract ST0 from the selected stack entry and pop
+fsubr Subtract the destination from the floating-point source
+fsubrp Subtract a stack entry from ST0, store the result there and pop
+ftst Compare ST0 with zero and record the result in the x87 condition codes
+ftstp Compare ST0 with zero, update the x87 condition codes and pop the stack
+fucom Compare x87 values, allowing quiet NaNs as unordered inputs
+fucomi Compare x87 values, reporting unordered results through integer flags
+fucomip Perform an unordered comparison, set integer flags and pop
+fucomp Perform an unordered comparison and pop once
+fucompp Perform an unordered comparison and pop twice
+fwait Check pending unmasked floating-point exceptions
+fxam Classify the value in ST0 using x87 condition codes
+fxch Exchange ST0 with the selected x87 register
+fxrstor Restore floating-point, MMX and SIMD state from aligned memory
+fxsave Save floating-point, MMX and SIMD state to 16-byte-aligned memory
+fxtract Separate ST0 into a significand and an exponent
+fyl2x Multiply ST1 by the base-2 logarithm of ST0 and pop
+fyl2xp1 Multiply ST1 by the base-2 logarithm of one plus ST0 and pop
+getsec Execute the trusted-execution function selected by EAX
+getsecq Execute the SMX leaf selected by EAX with the 64-bit encoding of `getsec`
+hlt Suspend instruction execution until a qualifying event occurs
+hreset Reset selected processor history using the mask in EAX
+ibts Insert a bit string into the destination using the legacy encoding
+icebp Generate a debug exception using the single-byte F1 encoding
+idiv Divide the signed double-width accumulator by the operand and truncate toward zero. For a signed value in EAX, use `cdq` first to extend into EDX:EAX. Zero or quotient overflow raises a divide error
+imul Multiply signed integers. One explicit operand gives a double-width product in the accumulator pair. Two or three operands keep the low half
+in Read from an I/O port into the accumulator
+inc Add one, preserving the carry flag
+incbin Include a binary file at assembly time, optionally selecting an offset and length
+incssp Advance the shadow stack pointer by the count in the low byte
+ins Read a port into memory at the destination index and advance that index
+insertq Insert low source bits into a field of the destination quadword selected by a length and index
+int01 Raise a debug exception
+int03 Raise a breakpoint exception
+int1 Raise a debug exception
+invd Invalidate internal caches without writing back modified data
+invept Invalidate translations derived from extended page tables
+invlpg Invalidate cached translations for the page containing a linear address
+invlpga Invalidate an AMD translation for a specified virtual address and ASID
+invlpgb Broadcast a translation invalidation to other processors. Use `tlbsync` to wait for completion
+invpcid Invalidate translations associated with a process context
+invvpid Invalidate translations associated with a virtual processor ID
+iret Return from an interrupt, restoring instruction pointer, code segment and flags
+jcxz Jump if CX is zero without changing flags
+jknzd Branch to the target if any bit of the mask register is set
+jkzd Branch to the target if all bits of the mask register are zero
+jmp Transfer control to the target without saving a return address
+jmpabs Jump to an absolute 64-bit immediate address
+jmpe Transfer control to the legacy IA-64 execution environment
+kandnr Keep bits set in the destination mask but clear in the source mask
+kconcath Combine the high portions of two mask registers in a general-purpose register
+kconcatl Combine the low portions of two mask registers in a general-purpose register
+kextract Copy the mask selected by the immediate from the general-purpose register
+kmerge2l1h Shift the old high mask byte down and insert the low source byte into the high byte
+kmerge2l1l Keep the low destination byte and insert the low source mask byte into the high byte
+kshiftl Shift mask bits left by the immediate count and fill low positions with zeros
+kshl Shift mask bits left by the immediate count and fill low positions with zeros
+kunpck Combine the low parts of two mask registers
+lahf Copy SF, ZF, AF, PF and CF into their corresponding bits of AH
+lar Load access rights for a visible segment selector
+ldmxcsr Load SIMD floating-point status, exception masks and rounding controls from the specified doubleword
+lds Load a far pointer and set DS
+ldtilecfg Load the tile configuration from a 64-byte memory region before using tile registers
+lea Compute the address described by the memory operand without reading that location
+leave Release the local stack frame and restore the previous frame pointer
+les Load a far pointer and set ES
+lfence Order prior loads before later loads and block later instructions until the fence completes
+lfs Load a far pointer and set FS
+lgdt Load the global descriptor table register
+lgs Load a far pointer and set GS
+lidt Load the interrupt descriptor table register
+lkgs Load the kernel GS base from a descriptor
+lldt Load the local descriptor table register
+llwpcb Load an AMD lightweight profiling control block
+lmsw Set the machine status word from the low bits of the source
+loadall Restore processor state using the legacy LOADALL format
+loadall286 Restore processor state using the 80286 LOADALL format
+loadiwkey Load the internal wrapping key for Key Locker
+lock Make a supported memory read-modify-write atomic
+lods Read from the source index into the accumulator and adjust the source index
+loop Decrement the count register and branch if it remains nonzero
+loope Decrement the count and branch when nonzero and ZF is set
+loopne Decrement the count and branch when nonzero and ZF is clear
+loopnz Decrement the count and branch when nonzero and ZF is clear
+loopz Decrement the count and branch when nonzero and ZF is set
+lsl Load the limit of a visible segment descriptor
+lss Load a far pointer and set SS
+ltr Load the task register from a selector
+lwpins Insert an event into an AMD lightweight profiling stream
+lwpval Record a value for AMD lightweight profiling
+mcommit Commit previous stores to persistent memory on processors that implement the AMD MCOMMIT extension
+mfence Order prior loads and stores before subsequent loads and stores
+montmul Invoke the VIA Montgomery multiplication operation
+mov Copy the source into the destination without changing arithmetic flags. At most one operand may refer to memory
+movabs Move a value using the absolute address or full-width immediate form
+movd Transfer 32 bits between a SIMD register and memory or a general-purpose register
+movq Copy a quadword between MMX or XMM registers or between a register and memory
+movrs Load data with a read-shared hint
+movs Copy from the source index to the destination index and advance both
+movsd Move a scalar double-precision value. Without operands, copy one doubleword between the string indices and advance both
+movzx Copy the smaller source and fill the remaining high destination bits with zeros
+mul Multiply the unsigned accumulator by the source. With a 32-bit source the full product is returned in EDX:EAX
+mwait Wait for an event on a location previously armed with `monitor`. Other events can also end the wait
+nop Leave the processor state unchanged apart from advancing the instruction pointer
+nop2 Emit a two-byte no-operation
+not Complement every bit without changing flags
+or Set bits that occur in either operand
+out Write the accumulator to an I/O port
+outs Send data from the source index to a port and advance the source index
+paddsiw Add packed 16-bit integers with saturation
+palignr Join the destination and source, shift right by the immediate byte count and retain the low part
+pause Hint that the processor is in a spin-wait loop. Recheck the condition after the pause
+paveb Average packed unsigned bytes
+pblendw Copy each word selected by a set immediate bit from the source, retaining the other destination words
+pbndkb Bind a key using the platform key-management operation
+pcmpestri64 Compare explicitly sized strings using RAX and RDX for lengths and return the selected index in ECX
+pcmpestrm64 Compare explicitly sized strings using RAX and RDX for lengths and return a mask in XMM0
+pcommit Request persistence of earlier stores using the withdrawn encoding
+pconfig Execute a platform configuration operation selected by EAX
+pdep Scatter consecutive low source bits into positions marked by ones in the mask
+pdistib Accumulate differences between packed unsigned bytes
+pext Gather source bits selected by the mask into consecutive low bits of the destination
+pinsrb Insert a byte into the destination lane selected by the immediate
+pinsrw Insert a word into the destination lane selected by the immediate
+pmachriw Multiply packed integers, round their high halves and accumulate
+pmagw Compare packed words by magnitude
+pmovmskb Pack each source byte's most significant bit into a general-purpose register
+pmulhriw Multiply packed integers and round the high halves
+pmulhrw Multiply corresponding signed words, round the products and keep their high halves
+pmulhrwa Multiply packed words and keep rounded high halves using the AMD encoding
+pmulhrwc Multiply packed words and keep rounded high halves using the Cyrix encoding
+pmvgezb Move bytes selected by a nonnegative mask
+pmvlzb Move bytes selected by a negative mask
+pmvnzb Move bytes selected by a nonzero mask
+pmvzb Move bytes selected by a zero mask
+pop Read the top of the stack into the destination and advance the stack pointer
+pop2 Pop two registers from the stack
+pop2p Pop a register pair using the APX paired stack hint
+popa Restore the general-purpose registers, skipping the saved stack pointer
+popf Restore writable flag bits from the stack
+popp Pop a register using the APX paired stack hint
+prefetchrst2 Prefetch a cache line with a read-shared hint
+pshufb Reorder bytes in a lane using source indices. An index with its top bit set clears that output byte
+pshufw Reorder four words using four two-bit selectors encoded in the immediate
+psmash Split a 2 MiB reverse-map entry into 4 KiB entries on AMD SEV-SNP
+psubsiw Subtract packed signed words with saturation
+ptwrite Emit an operand value into the processor trace stream
+push Decrement the stack pointer and store the operand on the stack
+push2 Push two registers onto the stack
+push2p Push a register pair using the APX paired stack hint
+pusha Push the general-purpose registers including the original stack pointer
+pushf Push a copy of the flags register
+pushp Push a register using the APX paired stack hint
+pvalidate Validate or invalidate a guest page in the reverse map table
+rdfsbase Read the FS segment base into a general-purpose register when FSGSBASE is enabled
+rdgsbase Read the GS segment base into a general-purpose register when FSGSBASE is enabled
+rdm Read the legacy debug-mode register
+rdmsr Read a model-specific register into EDX:EAX
+rdmsrlist Read a list of model-specific registers
+rdpid Read the processor identifier stored in IA32_TSC_AUX without reading the timestamp counter
+rdpkru Read the protection-key rights register into EAX
+rdpru Read the processor register selected by ECX into EDX:EAX. Only the processor-defined user-readable registers are available
+rdrand Request a hardware-generated random value. Check carry before consuming the result
+rdseed Request a hardware-generated seed value. A clear carry flag means no value was available
+rdshr Read a legacy shadow register
+rdssp Read the current shadow stack pointer
+rdudbg Read processor debugging state using an undocumented, model-specific encoding
+rep Repeat a string operation while the count is nonzero
+repe Repeat a string comparison while equal and the count remains nonzero
+repne Repeat a string comparison while unequal and the count remains nonzero
+repnz Repeat a string comparison while ZF is clear and the count remains nonzero
+repz Repeat a string comparison while ZF is set and the count remains nonzero
+ret Pop a return address and resume the caller. An immediate also releases that many stack bytes
+retf Return to a far caller by popping the instruction pointer and code segment
+retn Pop the return address of a near procedure
+rmpadjust Adjust access rights in an AMD reverse map table entry
+rmpquery Query an AMD reverse-map table entry for a physical page
+rmpupdate Update the reverse-map table entry for a physical page on AMD SEV-SNP
+rol Rotate bits left, wrapping the high bit into the low position and the carry flag
+rolx Rotate bits left without affecting flags
+ror Rotate bits right, wrapping the low bit into the high position and the carry flag
+rsdc Restore a cached segment descriptor
+rsldt Restore the cached local descriptor table
+rsm Resume execution after system management mode
+rstorssp Restore a shadow stack pointer from a token
+rsts Restore the saved task state
+sahf Restore SF, ZF, AF, PF and CF from the corresponding bits in AH
+sal Arithmetic left shift, equivalent to `shl`. Vacated low bits become zero
+salc Set AL to all ones if carry is set, otherwise clear it
+salx Shift left without modifying flags
+sar Shift right arithmetically, filling the high bits with copies of the sign bit
+saveprevssp Save a restore token for the previous shadow stack pointer
+sbb Subtract the source and the carry flag. Use after a lower-word subtraction
+scas Compare the accumulator to memory and adjust the destination index
+seamcall Transfer control to a privileged Intel TDX module leaf from the host
+seamops Perform a SEAM service selected by the module inside SEAM root operation
+seamret Return from SEAM root operation to the calling host
+senduipi Send a user interrupt using an entry in the target table
+setssbsy Mark the supervisor shadow stack busy
+sfence Order previous stores before later stores become globally visible
+sgdt Store the global descriptor table register
+shl Shift left and fill the low bits with zeros. The last shifted-out bit enters the carry flag
+shr Shift right logically, filling the high bits with zeros
+sidt Store the interrupt descriptor table register
+skinit Initiate an AMD secure loader
+sldt Store the local descriptor table selector
+slwpcb Save the AMD lightweight profiling control block
+smint Request a system management interrupt
+smintold Request a system management interrupt using the older encoding
+smsw Read the machine status word
+spflt Select the events included in the performance-monitoring filter for the current thread
+stac Set the alignment-check flag for supervisor access to user memory
+stc Set the carry flag, for example before adding with carry
+std Set the direction flag so string operations decrement their indices. Use `cld` to restore forward traversal
+stgi Set the AMD global interrupt flag
+sti Enable maskable interrupts after the next instruction
+storeall Save the internal state of an 80286 to its fixed state area
+stos Store the accumulator to the destination string and adjust the index
+str Store the task register selector
+stui Set the user interrupt flag
+sub Subtract the source from the destination and update arithmetic flags
+svdc Save a cached segment descriptor
+svldt Save the cached local descriptor table
+svts Save the current task state
+swapgs Exchange the active and kernel GS bases
+syscall Enter the system call handler. In 64-bit mode this overwrites RCX and R11
+sysenter Enter a kernel procedure through the fast system call mechanism
+sysexit Return to user mode from a SYSENTER handler
+sysexitq Return from a fast system call to a 64-bit user context using the SYSEXIT encoding with REX.W
+sysret Return from a SYSCALL handler to the saved user context
+sysretq Return from a system call to 64-bit user mode using RCX for the return address
+tconjtcmmimfp16ps Accumulate imaginary products using a conjugated, transposed complex tile
+tconjtfp16 Conjugate and transpose half-precision complex tile elements
+tcvtrowd2ps Convert a row of signed 32-bit tile elements to a packed single-precision vector
+tcvtrowps2bf16h Convert a tile row to bfloat16 and place results in the upper halves
+tcvtrowps2bf16l Convert a tile row to bfloat16 and place results in the lower halves
+tcvtrowps2phh Convert a tile row to half precision and place results in the upper halves
+tcvtrowps2phl Convert a tile row to half precision and place results in the lower halves
+tdcall Invoke a TDX module leaf from a trust domain
+tdpbf8ps Accumulate BF8 tile dot products in single precision
+tdpbhf8ps Accumulate mixed BF8 and HF8 tile dot products in single precision
+tdphbf8ps Accumulate mixed HF8 and BF8 tile dot products in single precision
+tdphf8ps Accumulate HF8 tile dot products in single precision
+test Set flags from a bitwise AND without saving the result
+testui Report the current user interrupt flag in CF
+tileloadd Load a tile from memory using a base address and a row stride
+tileloaddrs Load a tile with a read-shared hint
+tileloaddrst1 Load a tile with read-shared and T1 caching hints
+tilemovrow Copy a tile row to a vector register
+tilestored Write a tile to memory using a base address and a row stride
+tilezero Clear every element of a configured tile
+tlbsync Wait for earlier `invlpgb` broadcast invalidations to finish
+tmmultf32ps Multiply tiles using TF32 inputs and single-precision accumulation
+tpause Request an optimized wait state until the timestamp counter reaches the deadline in EDX:EAX or an earlier wake event occurs
+ttcmmimfp16ps Accumulate the imaginary component of transposed half-precision complex tile products
+ttcmmrlfp16ps Accumulate the real component of transposed half-precision complex tile products
+ttdpbf16ps Accumulate bfloat16 tile dot products with a transposed source
+ttdpfp16ps Accumulate half-precision tile dot products with a transposed source
+ttmmultf32ps Multiply TF32 tiles with a transposed source and accumulate in single precision
+ttransposed Transpose a tile of doubleword elements
+tzcnti Find the first set bit above the initial destination index. Carry signals that no such bit exists
+ud0 Raise an invalid-opcode exception using the UD0 encoding
+ud1 Raise an invalid-opcode exception using the UD1 encoding
+ud2 Raise an invalid-opcode exception deliberately, for example at an unreachable code path
+ud2a Raise an invalid-opcode exception using the UD2 encoding
+udb Emit an undefined byte encoding
+udw Emit an undefined word encoding
+uiret Restore user-mode execution after a user interrupt
+umov Transfer data with the legacy user-mode move encoding
+unpck Interleave low mask elements
+unpckbw Combine low mask bytes into a word
+unpckdq Combine low mask doublewords into a quadword
+unpckwd Combine low mask words into a doubleword
+urdmsr Read a model-specific register enabled for user mode
+uwrmsr Write a model-specific register enabled for user mode
+v4fmaddps Accumulate four packed single-precision fused multiply-adds
+v4fmaddss Accumulate four scalar single-precision fused multiply-adds
+v4fnmaddps Subtract four packed single-precision products from the accumulator
+v4fnmaddss Subtract four scalar single-precision products from the accumulator
+vaddnpd Negate the sum of corresponding packed double-precision elements
+vaddnps Negate the sum of corresponding packed single-precision elements
+vaddph Add corresponding half-precision floating-point elements from two packed sources
+vaddps Add corresponding single-precision floating-point elements from two packed sources
+vaddsetsps Add packed single-precision elements and record result signs in a mask
+vbcstnebf16ps Broadcast a bfloat16 memory value converted to single precision
+vbitrev Reverse the order of bits in vector elements
+vbmacor16x16x16 Combine 16-by-16 binary matrix products using OR
+vbmacxor16x16x16 Combine 16-by-16 binary matrix products using XOR
+vcomisbf16 Compare two scalar bfloat16 values and update arithmetic flags
+vcvt2ps2phx Convert two packed single-precision sources to half precision
+vcvtfxpntdq2ps Convert signed fixed-point doublewords to packed single-precision values with immediate scaling
+vcvtfxpntpd2dq Convert packed doubles to signed fixed-point doublewords with immediate scaling
+vcvtfxpntpd2udq Convert packed doubles to unsigned fixed-point doublewords with immediate scaling
+vcvtfxpntps2dq Convert packed single-precision values to signed fixed-point doublewords
+vcvtfxpntps2udq Convert packed single-precision values to unsigned fixed-point doublewords
+vcvtfxpntudq2ps Convert unsigned fixed-point doublewords to packed single-precision values
+vcvthf82ph Expand packed HF8 floating-point values to half precision
+vdpphps Accumulate half-precision dot products in single-precision lanes
+vendscaleph Apply the scale factor to packed half-precision values
+vendscalesh Apply the scale factor to a scalar half-precision value
+verr Set ZF if the segment selected by the operand is readable
+verw Set ZF if the segment selected by the operand is writable
+vexp223ps Approximate two raised to each single-precision input with about 23 bits of precision
+vfixupnanpd Repair exceptional double-precision results using the control table while passing NaNs through
+vfixupnanps Repair exceptional single-precision results using the control table while passing NaNs through
+vfmadd233ps Multiply packed singles using the specially permuted last source and add that source before rounding
+vgatherpf0hintdpd Hint that the indexed double-precision addresses will be gathered into L1
+vgatherpf0hintdps Hint that the indexed single-precision addresses will be gathered into L1
+vgmaxabsps Compare absolute magnitudes and select the maximum in each single-precision lane
+vgmaxpd Select the larger double-precision element in each active lane
+vgmaxps Select the larger single-precision element in each active lane
+vgminpd Select the smaller double-precision element in each active lane
+vgminps Select the smaller single-precision element in each active lane
+vldmxcsr Load the SIMD floating-point control and status register from a doubleword in memory
+vldqqu Load an unaligned vector from memory
+vloadunpackhd Load the high part of an unaligned vector of doublewords into active lanes
+vloadunpackhpd Load the high part of an unaligned double-precision vector
+vloadunpackhps Load the high part of an unaligned single-precision vector
+vloadunpackhq Load the high part of an unaligned vector of quadwords
+vloadunpackld Load the low part of an unaligned vector of doublewords
+vloadunpacklpd Load the low part of an unaligned double-precision vector
+vloadunpacklps Load the low part of an unaligned single-precision vector
+vloadunpacklq Load the low part of an unaligned vector of quadwords
+vlog2ps Approximate the base-two logarithm of each single-precision element
+vmcall Request a service from a virtual machine monitor
+vmclear Clear a virtual machine control structure and make it inactive
+vmfunc Invoke a virtual machine function selected in EAX
+vmgexit Request a guest exit for encrypted virtualization
+vmlaunch Enter a virtual machine for the first time with this control structure
+vmload Load guest state from a virtual machine control block
+vmmcall Call an AMD virtual machine monitor
+vmovd Transfer a doubleword between an XMM register and a general register or memory
+vmovnrapd Store aligned packed doubles with a hint to avoid a read for ownership
+vmovnraps Store aligned packed singles with a hint to avoid a read for ownership
+vmovnrngoapd Store aligned packed doubles with no-read and non-globally-ordered hints
+vmovnrngoaps Store aligned packed singles with no-read and non-globally-ordered hints
+vmovntqq Store a vector using a non-temporal hint
+vmovq Copy a quadword between the low vector lane and another register or memory
+vmovqqa Move an aligned vector
+vmovqqu Move an unaligned vector
+vmovw Transfer a 16-bit word between the low XMM lane and a register or memory
+vmptrld Load the current virtual machine control structure pointer
+vmptrst Store the current virtual machine control structure pointer
+vmread Read a field of the current virtual machine control structure
+vmresume Reenter a previously launched virtual machine
+vmrun Run the guest described by an AMD virtual machine control block
+vmsave Save guest state to an AMD virtual machine control block
+vmwrite Write a field of the current virtual machine control structure
+vmxoff Leave VMX operation
+vmxon Enter VMX operation
+vp2intersectd Compare all pairs of doublewords and produce two intersection masks
+vp2intersectq Compare all pairs of quadwords and produce two intersection masks
+vp4dpwssd Accumulate four signed word dot products in doublewords
+vp4dpwssds Accumulate four signed word dot products with signed saturation
+vpackstorehd Store the high part of an unaligned vector of doublewords
+vpackstorehpd Store the high part of an unaligned double-precision vector
+vpackstorehps Store the high part of an unaligned single-precision vector
+vpackstorehq Store the high part of an unaligned vector of quadwords
+vpackstoreld Store the low part of an unaligned vector of doublewords
+vpackstorelpd Store the low part of an unaligned double-precision vector
+vpackstorelps Store the low part of an unaligned single-precision vector
+vpackstorelq Store the low part of an unaligned vector of quadwords
+vpadcd Add packed doublewords with incoming per-lane carry bits from the mask
+vpaddsetcd Add doublewords and return the unsigned carry from each lane in a mask
+vpaddsetsd Add doublewords and record the sign of each result in a mask
+vpalignr Concatenate corresponding source lanes, shift right by the immediate byte count and keep the low portion
+vpblendw Use each bit of the immediate to select the source for a corresponding 16-bit element
+vpcmpestri64 Compare explicitly sized strings with 64-bit lengths and return an index in ECX using VEX encoding
+vpcmpestrm64 Compare explicitly sized strings with 64-bit lengths and return a mask in XMM0 using VEX encoding
+vpermf32x4 Rearrange four groups of four single-precision elements using the immediate selector
+vpinsrb Copy the source vector and replace the byte selected by the immediate
+vpinsrw Copy the source vector and replace the word selected by the immediate
+vpmadd231d Multiply corresponding doublewords and add the products to the destination
+vpmadd233d Multiply doublewords with a specially permuted source and accumulate into the last source value
+vpmovmskb Pack the sign bit of each source byte into successive bits of the destination integer
+vpmulhd Keep the high half of each signed doubleword product
+vpmulhud Keep the high half of each unsigned doubleword product
+vpperm Select bytes from either input and apply the operation specified by each control byte
+vprefetch0 Hint that the addressed line will be read soon and request it in L1
+vprefetch1 Hint that the addressed line will be read and request it in L2
+vprefetch2 Prefetch the addressed line with the T2 temporal locality hint
+vprefetche0 Request the addressed line in L1 with exclusive ownership for a future store
+vprefetche1 Request the addressed line in L2 with exclusive ownership for a future store
+vprefetche2 Request exclusive ownership with the T2 temporal locality hint
+vprefetchenta Request exclusive ownership for a non-temporal access to the addressed line
+vprefetchnta Prefetch the addressed line for a non-temporal read
+vprotb Rotate each packed byte by its signed count. Positive counts rotate left and negative counts rotate right
+vpsbbd Subtract packed doublewords with one incoming borrow bit per active lane
+vpsbbrd Reverse the source order and subtract doublewords with per-lane borrow bits
+vpshufb Select bytes within each 128-bit lane using the index vector. A set high bit produces zero
+vpsubrd Subtract destination doublewords from corresponding source doublewords
+vpsubrsetbd Reverse subtract doublewords and save unsigned borrows in the mask
+vpsubsetbd Subtract doublewords and save unsigned borrows in the mask
+vrcp23ps Approximate each single-precision reciprocal with about 23 bits of precision
+vrndfxpntpd Round packed doubles to fixed-point precision selected by the immediate
+vrndfxpntps Round packed singles to fixed-point precision selected by the immediate
+vrsqrt23ps Approximate each single-precision reciprocal square root with about 23 bits of precision
+vscaleps Scale each single-precision element by a power of two selected by the corresponding integer
+vscatterpf0hintdpd Hint that the indexed double-precision addresses will be used for a scatter
+vscatterpf0hintdps Hint that the indexed single-precision addresses will be used for a scatter
+vsubrpd Subtract the first packed double-precision source from the second
+vsubrps Subtract the first packed single-precision source from the second
+wait Check for pending unmasked floating-point exceptions
+wbinvd Write back modified cache lines and invalidate the caches
+wbnoinvd Write back modified cache lines without invalidating them
+wrfsbase Replace the FS segment base with a general-purpose register when FSGSBASE is enabled
+wrgsbase Replace the GS segment base with a general-purpose register when FSGSBASE is enabled
+wrmsr Write EDX:EAX to the model-specific register selected by ECX
+wrmsrlist Write a list of model-specific registers
+wrmsrns Write a model-specific register without serialization
+wrpkru Replace the protection-key rights register with EAX
+wrshr Write a legacy shadow register
+wrss Write to a shadow stack
+wrudbg Write processor debugging state using an undocumented, model-specific encoding
+wruss Write to a user shadow stack from supervisor mode
+xabort Abort a hardware transaction with an eight-bit status value
+xadd Add the source to the destination and return the original destination in the source
+xbegin Start a hardware transaction and specify the fallback address
+xbts Extract a bit string using the legacy encoding
+xchg Swap the two operands. A memory operand makes the exchange atomic
+xend Commit a hardware transaction
+xlat Replace AL with the byte at the table base plus the unsigned AL index
+xnor Compute the bitwise complement of the exclusive OR of two masks
+xor Set bits that differ. Using the same register twice clears it
+xresldtrk Resume tracking loads inside a hardware transaction
+xrstor Restore selected extended processor state components from aligned memory
+xrstors Restore selected supervisor and user state from a compacted image
+xsave Save the extended state components selected by EDX:EAX
+xsavec Save extended processor state in compacted format
+xsaveopt Save extended state with optimizations for unmodified components
+xsaves Save selected user and supervisor state in compacted format
+xsetbv Write the extended control register selected by ECX
+xsha1 Update the SHA-1 state using the VIA hashing unit
+xsha256 Update the SHA-256 state using the VIA hashing unit
+xsha512 Update a SHA-512 digest using the PadLock hardware hashing engine
+xsha512_alt Alternate encoding for a PadLock SHA-512 digest update
+xstore Store random bytes supplied by the VIA hardware generator
+xstore_alt Alternate PadLock encoding for writing hardware-generated random bytes to the destination
+xsusldtrk Suspend tracking loads inside a hardware transaction
+xtest Set ZF to report whether execution is outside a hardware transaction

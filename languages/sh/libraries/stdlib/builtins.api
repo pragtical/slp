@@ -1,0 +1,149 @@
+--- Write formatted output. To reuse it in a variable, Bash supports `-v name`.
+---@function printf(format, arguments...)
+---@syntax printf [-v var] format [arguments ...]
+---@option -v Store the formatted output in the following variable instead of printing it.
+---@return status
+
+--- Assign fields from an input line to shell variables.
+---@function read(options, names...)
+---@syntax read [options] [name ...]
+---@option -a Assign fields to the named indexed array.
+---@option -d Use the first character of the next argument as the delimiter. An empty argument selects NUL.
+---@option -e Use Readline for terminal input.
+---@option -E Use Readline with programmable completion.
+---@option -i With Readline, prefill the input with the supplied text.
+---@option -n Return after at most this many characters or at the delimiter.
+---@option -N Read exactly this many characters unless interrupted by EOF or a timeout.
+---@option -p Display the prompt before reading from a terminal.
+---@option -r Treat backslashes literally. Use `IFS= read -r line` to preserve whitespace and escapes.
+---@option -s Disable echo while reading from a terminal.
+---@option -t Fail if input takes longer than the given number of seconds.
+---@option -u Read from the specified file descriptor.
+---@return status
+
+--- Change the current shell's directory. With no arguments, go to the home directory. Check the exit status before using relative paths.
+---@function cd(options, directory)
+---@syntax cd [-L | -P [-e]] [-@] [directory]
+---@option - Return to the previous working directory and print its name.
+---@option -L Use the logical path. Process `..` before resolving symbolic links.
+---@option -P Resolve symbolic links before processing `..`.
+---@option -e With `-P`, fail if Bash cannot determine the new working directory.
+---@option -@ On supported systems, expose a file’s extended attributes as a directory.
+---@option -- End option parsing. Use `cd -- -logs` for a directory whose name begins with a dash.
+---@return status
+
+--- Print the current working directory. Use `-P` to resolve symbolic links.
+---@function pwd(options)
+---@syntax pwd [-LP]
+---@option -L Print the logical directory using `PWD` when possible.
+---@option -P Print the physical directory with symbolic links resolved.
+---@return status
+
+--- Make variables available in the environment of subsequently launched commands. For example, `export LANG=C`.
+---@function export(names...)
+---@syntax export [-fn] [name[=value] ...] or export -p
+---@option -f Export shell functions by name.
+---@option -n Remove the export attribute.
+---@option -p List exported declarations in reusable form.
+---@return status
+
+--- Remove a variable or function definition from the current shell. A read-only variable cannot be unset.
+---@function unset(names...)
+---@syntax unset [-fvn] [name ...]
+---@option -v Remove shell variables.
+---@option -f Remove shell functions.
+---@option -n Remove the name reference itself, leaving its target intact.
+---@return status
+
+--- Evaluate a file, numeric or string condition. An exit status of zero means true. Quote variable expansions.
+---@function test(expression)
+---@syntax test expression
+---@option -e Check whether the path exists.
+---@option -d Check whether the path is a directory.
+---@option -f Check whether the path is a regular file.
+---@option -r Check whether the file is readable.
+---@option -w Check whether the file is writable.
+---@option -x Check whether the file is executable.
+---@option -n Check for a nonempty string.
+---@option -z Check for an empty string.
+---@return status
+
+--- Execute a file in the current shell so its variables and functions remain available. The portable spelling is `.`.
+---@function source(filename, arguments...)
+---@syntax source filename [arguments ...]
+---@return status
+
+--- Define a command shortcut or list aliases. Use a shell function when the shortcut needs arguments.
+---@function alias(names...)
+---@syntax alias [-p] [name[=value] ...]
+---@option -p Print aliases in reusable form.
+---@return status
+
+--- Run a command while bypassing function lookup. Use `command -v name` to inspect how the shell resolves a name.
+---@function command(options, name, arguments...)
+---@syntax command [-pVv] command [arguments ...]
+---@option -p Search a default path that includes standard utilities.
+---@option -v Print how the command would resolve without running it.
+---@option -V Describe how the shell would interpret the command.
+---@return status
+
+--- Write arguments separated by spaces and normally a newline. Use `printf` for portable handling of escapes and leading hyphens.
+---@function echo(arguments...)
+---@syntax echo [-neE] [argument ...]
+---@option -n Suppress the trailing newline.
+---@option -e Interpret backslash escapes.
+---@option -E Disable backslash escapes.
+---@return status
+
+--- Parse short options in a loop. Read an option argument from `OPTARG` and the next argument position from `OPTIND`.
+---@function getopts(optstring, name, args...)
+---@syntax getopts optstring name [arguments ...]
+---@return status
+
+--- Discard leading positional parameters and renumber the remaining ones, removing one by default.
+---@function shift(n = 1)
+---@syntax shift [n]
+---@return status
+
+--- Register shell code for a signal or exit condition. For example, `trap cleanup EXIT` schedules cleanup on shell exit.
+---@function trap(action, signals...)
+---@syntax trap [-lp] [action] [signal ...]
+---@option -l List signal names and numbers.
+---@option -p Print the current traps in reusable form.
+---@return status
+
+--- Wait for background jobs. With a process ID, return the completion status of that process.
+---@function wait(ids...)
+---@syntax wait [-fn] [-p var] [id ...]
+---@option -n Wait for any one of the given jobs or children.
+---@option -f With job control, wait for termination even if the job changes status.
+---@option -p With `-n`, store the identifier of the completed job or process in the named variable.
+---@return status
+
+--- Show how a command name resolves, including aliases, functions, built-ins and executable paths.
+---@function type(names...)
+---@syntax type [-afptP] name ...
+---@option -a List every matching command location.
+---@option -f Skip shell functions.
+---@option -p Print the executable path when the name resolves to a file.
+---@option -P Force a PATH search even for builtins and functions.
+---@option -t Print the command category, such as `builtin` or `file`.
+---@return status
+
+--- Home directory used by `cd`.
+---@variable HOME
+
+--- Directories searched for commands.
+---@variable PATH
+
+--- Current working directory.
+---@variable PWD
+
+--- Characters used to split input fields.
+---@variable IFS
+
+--- Value of the option parsed by `getopts`.
+---@variable OPTARG
+
+--- Index of the next option.
+---@variable OPTIND

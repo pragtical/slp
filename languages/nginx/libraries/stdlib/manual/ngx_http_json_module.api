@@ -1,0 +1,14 @@
+--- Sets the maximum nesting depth of JSON documents. A document nested deeper is considered invalid. Acceptable values are in the range from 1 to 256.
+--- Valid contexts: `http`.
+---@directive json_max_depth
+---@syntax json_max_depth number;
+
+--- Sets the variable to the value extracted from the JSON document held in the source variable at the given path.
+--- Valid contexts: `http`.
+---@directive json_set
+---@syntax json_set $variable $source path;
+
+--- Sets the maximum nesting depth of JSON documents. A document nested deeper is considered invalid. Acceptable values are in the range from 1 to 256.
+--- Valid contexts: `http`.
+---@directive ngx_http_json_module
+---@syntax json_max_depth number;

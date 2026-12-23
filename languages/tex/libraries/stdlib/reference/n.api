@@ -1,0 +1,202 @@
+--- Lappish letter eng, also used in phonetics.
+---@directive NG
+---@syntax \NG
+
+--- Specifies the format that this class must be run under. Often issued as the first line of a class file, and most often used as: \NeedsTeXFormat{LaTeX2e}. When a document using that class is processed, the format being run must exactly match the format name given, including case. If it does not match then execution stops with an error like This file needs format `LaTeX2e' but this is `plain'..
+---@directive NeedsTeXFormat
+---@syntax \NeedsTeXFormat{format}[format-date]
+
+--- Hamilton's del, or differential, operator (ordinary).
+---@directive nabla
+---@syntax \nabla
+
+--- Optional. Sender's name, used for printing on the envelope together with the return address.
+---@directive name
+---@syntax \name{name}
+
+--- Musical natural notation (ordinary).
+---@directive natural
+---@syntax \natural
+
+--- Not equal (relation). Synonym: \neq.
+---@directive ne
+---@syntax \ne
+
+--- North-east arrow (relation).
+---@directive nearrow
+---@syntax \nearrow
+
+--- Logical negation (ordinary). Synonym: \lnot. Sometimes instead used for negation: \sim.
+---@directive neg
+---@syntax \neg
+
+--- Normally -4.0mu plus 2.0mu minus 4.0mu. With the amsmath package, or as of the 2020-10-01 LaTeX release, can be used in text mode as well as math mode; before that, in math mode only.
+---@directive negmedspace
+---@syntax \negmedspace
+
+--- Normally -5.0mu plus 2.0mu minus 4.0mu. With the amsmath package, or as of the 2020-10-01 LaTeX release, can be used in text mode as well as math mode; otherwise, in math mode only.
+---@directive negthickspace
+---@syntax \negthickspace
+
+--- These produce unbreakable and unstretchable spaces of 1/6em and -1/6em, respectively. These are the text mode equivalents of \, and \! (Spacing in math mode/\thinspace).
+---@directive negthinspace
+---@syntax \negthinspace
+
+--- Not equal (relation). Synonym: \ne.
+---@directive neq
+---@syntax \neq
+
+--- Define a new command. An existing definition is an error. Pass the number of arguments in square brackets and refer to them as `#1`, `#2` and so on in the replacement text.
+---@directive newcommand
+---@syntax \newcommand{\cmd}{defn}
+---@example \newcommand{\cmd}[nargs]{defn}
+---@example \newcommand{\cmd}[nargs][optargdefault]{defn}
+---@example \newcommand*{\cmd}{defn}
+
+--- Globally defines a new counter named countername and initialize it to zero (Counters).
+---@directive newcounter
+---@syntax \newcounter{countername}
+---@example \newcounter{countername}[supercounter]
+
+--- Define or redefine the environment env, that is, create the construct \begin{env} body \end{env}.
+---@directive newenvironment
+---@syntax \newenvironment{env}{begdef}{enddef}
+---@example \newenvironment{env}[nargs]{begdef}{enddef}
+---@example \newenvironment{env}[nargs][optargdefault]{begdef}{enddef}
+---@example \newenvironment*{env}{begdef}{enddef}
+
+--- This command is obsolete. This description is here only to help with old documents. New documents should define fonts in families through the New Font Selection Scheme which allows you to, for example, associate a boldface with a roman (Fonts).
+---@directive newfont
+---@syntax \newfont
+
+--- Declare a new entry for a glossary. The label must be unique for the document. The settings associated with the label are pairs: key=value.
+---@directive newglossaryentry
+---@syntax \newglossaryentry{label}
+
+--- The \label macro writes reference information into the auxiliary file, as a line like this: \newlabel{key}{{currentlabel}{pagenumber}...}. The currentlabel is the value of the macro \@currentlabel at the time \label is processed. \@currentlabel is updated whenever you call \refstepcounter{counter} directly or indirectly; e.g., with a sectioning command such as \section, or with \caption within a figure environment.
+---@directive newlabel
+---@syntax \newlabel
+
+--- Allocate a new length register (Lengths). The required argument \len has to be a control sequence (Control sequences), and as such must begin with a backslash, \ under normal circumstances. The new register holds rubber lengths such as 72.27pt or 1in plus.2in minus.1in (a LaTeX length register is what plain TeX calls a skip register). The initial value is zero. The control sequence \len must not be already defined.
+---@directive newlength
+---@syntax \newlength{\len}
+
+--- In ordinary text, this ends a line in a way that does not right-justify it, so the text before the end of line is not stretched. That is, in paragraph mode (Modes), the \newline command is equivalent to double-backslash (\\). This command is fragile (\protect).
+---@directive newline
+---@syntax \newline
+
+--- End the current page. This command is robust (\protect).
+---@directive newpage
+---@syntax \newpage
+
+--- Related to this, the etoolbox package offers three commands and their starred forms: \newrobustcmd(*) \renewrobustcmd(*), and \providerobustcmd(*). They are similar to \newcommand, \renewcommand, and \providecommand and their own starred forms, but define a robust cmd. They have two possible advantages compared to \DeclareRobustCommand:
+---@directive newrobustcmd
+---@syntax \newrobustcmd
+
+--- Define the control word \cmd (Control words) to refer to a new bin for storing material. These bins hold material that has been typeset, to use multiple times or to measure or manipulate (Boxes). The bin name \cmd is required, must start with a backslash, \, and must not already be a defined command. This command is fragile (\protect).
+---@directive newsavebox
+---@syntax \newsavebox{\cmd}
+
+--- Define a new theorem-like environment. You can specify one of numbered_within and numbered_like, or neither, but not both.
+---@directive newtheorem
+---@syntax \newtheorem{name}{title}
+---@example \newtheorem{name}{title}[numbered_within]
+---@example \newtheorem{name}[numbered_like]{title}
+
+--- Place the tie accent over the braced text argument.
+---@directive newtie
+---@syntax \newtie{AB}
+
+--- The \newwrite allocates a stream number, giving it a symbolic name to make life easier, so that stream \newwrite\myfile\the\myfile produces something like stream 3. Then \openout associates the stream number with the given file name. TeX ultimately executed \write3 which puts the string in the file.
+---@directive newwrite
+---@syntax \newwrite
+
+--- Lappish letter eng, also used in phonetics.
+---@directive ng
+---@syntax \ng
+
+--- Reflected membership epsilon; has the member (relation). Synonym: \owns. Similar: is a member of \in.
+---@directive ni
+---@syntax \ni
+
+--- The tie character, ~, produces a normal word space between before and after at which the line will not be broken. The command \nobreakspace and the Unicode input character U+00A0 are synonyms. The character is also included in Latin 1 and other 8-bit encodings.
+---@directive nobreakspace
+---@syntax \nobreakspace
+
+--- Produces no output but writes keys to the auxiliary file jobname.aux (Jobname).
+---@directive nocite
+---@syntax \nocite{keys}
+
+--- One advantage of these commands is that they automatically insert italic corrections if needed (\/). Specifically, they insert the italic correction unless the following character is in the list \nocorrlist, which by default consists of period and comma. To suppress the automatic insertion of italic correction, use \nocorr at the start or end of the command argument, such as \textit{\nocorr text} or \textsc{text \nocorr}.
+---@directive nocorr
+---@syntax \nocorr
+
+--- One advantage of these commands is that they automatically insert italic corrections if needed (\/). Specifically, they insert the italic correction unless the following character is in the list \nocorrlist, which by default consists of period and comma. To suppress the automatic insertion of italic correction, use \nocorr at the start or end of the command argument, such as \textit{\nocorr text} or \textsc{text \nocorr}.
+---@directive nocorrlist
+---@syntax \nocorrlist
+
+--- Prevent LaTeX from writing any auxiliary files. The only output will be the .log and .pdf (or .dvi) files. This command must go in the preamble.
+---@directive nofiles
+---@syntax \nofiles
+
+--- Go into horizontal mode (Modes). The \indent command first outputs an empty box whose width is \parindent. These commands are robust (\protect).
+---@directive noindent
+---@syntax \noindent
+
+--- Encourage or discourage a line break. The optional zero-to-four is an integer lying between 0 and 4 that allows you to soften the instruction. The default is 4, so that without the optional argument these commands entirely force or prevent the break. But for instance, \nolinebreak[1] is a suggestion that another place may be better. The higher the number, the more insistent the request. Both commands are fragile (\protect).
+---@directive nolinebreak
+---@syntax \nolinebreak
+---@example \nolinebreak[zero-to-four]
+
+--- \frenchspacing causes LaTeX to make spacing after all punctuation, including periods, be the same as the space between words in the middle of a sentence. \nonfrenchspacing switches back to the default handling in which spacing after most punctuation stretches
+---@directive nonfrenchspacing
+---@syntax \nonfrenchspacing
+
+--- The unstarred form eqnarray places an equation number on every line (using the equation counter), unless that line contains a \nonumber command. The starred form eqnarray* omits equation numbering, while otherwise being the same.
+---@directive nonumber
+---@syntax \nonumber
+
+--- Encourage or discourage a page break. The optional zero-to-four is an integer that allows you to soften the request. The default is 4, so that without the optional argument these commands entirely force or prevent the break. But for instance \nopagebreak[1] suggests to LaTeX that another spot might be preferable. The higher the number, the more insistent the request. Both commands are fragile (\protect).
+---@directive nopagebreak
+---@syntax \nopagebreak
+---@example \nopagebreak[zero-to-four]
+
+--- Main document font.
+---@directive normalfont
+---@syntax \normalfont
+
+--- If you declare \reversemarginpar then LaTeX will place subsequent marginal notes in the opposite margin to that given in the prior paragraph. Revert that to the default position with \normalmarginpar.
+---@directive normalmarginpar
+---@syntax \normalmarginpar
+
+--- Reset the LaTeX space factors to the default values (\spacefactor). The name comes from the name of the associated table mentioned above (Space factor description), which is \sfcode. It defines the space factor value for every character.
+---@directive normalsfcodes
+---@syntax \normalsfcodes
+
+--- Select the normalsize font size within the current group. The document class determines its point size.
+---@directive normalsize
+---@syntax {\normalsize Text}
+
+--- following operator (relation).
+---@directive not
+---@syntax \not
+
+--- Not an element of (relation). Similar: not subset of \nsubseteq.
+---@directive notin
+---@syntax \notin
+
+--- Lowercase Greek letter (ordinary).
+---@directive nu
+---@syntax \nu
+
+--- Typeset its argument flush left in a box. This is used in a \contentsline command to typeset the section number (\contentsline).
+---@directive numberline
+---@syntax \numberline{number}
+
+--- Any place where you may write an integer, or a TeX dimen, or TeX glue, or muglue, you can instead write an expression to compute that type of quantity.
+---@directive numexpr
+---@syntax \numexpr expression
+
+--- North-west arrow (relation).
+---@directive nwarrow
+---@syntax \nwarrow

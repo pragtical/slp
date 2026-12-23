@@ -1,0 +1,291 @@
+# An instance of class IO (commonly called a *stream*) represents an input/output stream in the underlying operating system. Class IO is the basis for input and output in Ruby.
+class IO < File::Constants,Enumerable,Object
+
+  # Invokes Posix system call [posix_fadvise(2)](https://linux.die.net/man/2/posix_fadvise), which announces an intention to access data from the current file in a particular manner.
+  def advise: (:normal | :sequential | :random | :willneed | :dontneed | :noreuse advise, ?Integer offset, ?Integer len) -> nil
+
+  # Returns `true` if the underlying file descriptor of *ios* will be closed at its finalization or at calling #close, otherwise `false`.
+  def autoclose?: () -> bool
+
+  # Sets the stream's data mode as binary (see [Data Mode](rdoc-ref:File@Data+Mode)).
+  def binmode: () -> IO
+
+  # Returns `true` if the stream is on binary mode, `false` otherwise. See [Data Mode](rdoc-ref:File@Data+Mode).
+  def binmode?: () -> bool
+
+  # Closes the stream for both reading and writing if open for either or both; returns `nil`. See [Open and Closed Streams](rdoc-ref:IO@Open+and+Closed+Streams).
+  def close: () -> nil
+
+  # Returns `true` if the stream will be closed on exec, `false` otherwise:
+  def close_on_exec?: () -> bool
+
+  # Closes the stream for reading if open for reading; returns `nil`. See [Open and Closed Streams](rdoc-ref:IO@Open+and+Closed+Streams).
+  def close_read: () -> nil
+
+  # Closes the stream for writing if open for writing; returns `nil`. See [Open and Closed Streams](rdoc-ref:IO@Open+and+Closed+Streams).
+  def close_write: () -> nil
+
+  # Returns `true` if the stream is closed for both reading and writing, `false` otherwise. See [Open and Closed Streams](rdoc-ref:IO@Open+and+Closed+Streams).
+  def closed?: () -> bool
+
+  # Calls the given block with each byte (0..255) in the stream; returns `self`. See [Byte IO](rdoc-ref:IO@Byte+IO).
+  def each_byte: () { (Integer byte) -> void } -> IO
+
+  # Calls the given block with each byte (0..255) in the stream; returns `self`. See [Byte IO](rdoc-ref:IO@Byte+IO).
+  def each_byte: () -> ::Enumerator[Integer, self]
+
+  # Calls the given block with each character in the stream; returns `self`. See [Character IO](rdoc-ref:IO@Character+IO).
+  def each_char: () { (String c) -> void } -> IO
+
+  # Calls the given block with each character in the stream; returns `self`. See [Character IO](rdoc-ref:IO@Character+IO).
+  def each_char: () -> ::Enumerator[String, self]
+
+  # Calls the given block with each codepoint in the stream; returns `self`:
+  def each_codepoint: () { (Integer c) -> void } -> IO
+
+  # Calls the given block with each codepoint in the stream; returns `self`:
+  def each_codepoint: () -> ::Enumerator[Integer, self]
+
+  # Returns `true` if the stream is positioned at its end, `false` otherwise; see [Position](rdoc-ref:IO@Position):
+  def eof: () -> bool
+
+  # Invokes Posix system call [fcntl(2)](https://linux.die.net/man/2/fcntl), which provides a mechanism for issuing low-level commands to control or query a file-oriented I/O stream. Arguments and results are platform dependent.
+  def fcntl: (Integer integer_cmd, String | Integer argument) -> Integer
+
+  # Immediately writes to disk all data buffered in the stream, via the operating system's: `fdatasync(2)`, if supported, otherwise via `fsync(2)`, if supported; otherwise raises an exception.
+  def fdatasync: () -> Integer?
+
+  # Returns the integer file descriptor for the stream:
+  def fileno: () -> Integer
+
+  # Flushes data buffered in `self` to the operating system (but does not necessarily flush data buffered in the operating system):
+  def flush: () -> IO
+
+  # Immediately writes to disk all data buffered in the stream, via the operating system's `fsync(2)`.
+  def fsync: () -> Integer?
+
+  # Reads and returns the next byte (in range 0..255) from the stream; returns `nil` if already at end-of-stream. See [Byte IO](rdoc-ref:IO@Byte+IO).
+  def getbyte: () -> Integer?
+
+  # Reads and returns the next 1-character string from the stream; returns `nil` if already at end-of-stream. See [Character IO](rdoc-ref:IO@Character+IO).
+  def getc: () -> String?
+
+  # Reads and returns a line from the stream; assigns the return value to `$_`. See [Line IO](rdoc-ref:IO@Line+IO).
+  def gets: (string? sep, ?int limit, ?chomp: boolish) -> String?
+
+  # Reads and returns a line from the stream; assigns the return value to `$_`. See [Line IO](rdoc-ref:IO@Line+IO).
+  def gets: (?int limit, ?chomp: boolish) -> String?
+
+  # Creates and returns a new IO object (file stream) from a file descriptor.
+  def initialize: (int fd, ?string | int mode, ?path: string?, ?external_encoding: String | Encoding | nil, ?internal_encoding: String | Encoding | nil, ?encoding: String | Encoding | nil, ?textmode: boolish, ?binmode: boolish, ?autoclose: boolish, ?mode: String) -> void
+
+  # Returns a string representation of `self`:
+  def inspect: () -> String
+
+  # Returns the Encoding object that represents the encoding of the internal string, if conversion is specified, or `nil` otherwise.
+  def internal_encoding: () -> Encoding
+
+  # Invokes Posix system call [ioctl(2)](https://linux.die.net/man/2/ioctl), which issues a low-level command to an I/O device.
+  def ioctl: (Integer integer_cmd, String | Integer argument) -> Integer
+
+  # Returns `true` if the stream is associated with a terminal device (tty), `false` otherwise:
+  def isatty: () -> bool
+
+  # Returns the current line number for the stream; see [Line Number](rdoc-ref:IO@Line+Number).
+  def lineno: () -> Integer
+
+  # Returns the path associated with the IO, or `nil` if there is no path associated with the IO. It is not guaranteed that the path exists on the filesystem.
+  def path: () -> String?
+
+  # Returns the process ID of a child process associated with the stream, which will have been set by IO#popen, or `nil` if the stream was not created by IO#popen:
+  def pid: () -> Integer
+
+  # Writes the given objects to the stream; returns `nil`. Appends the output record separator `$OUTPUT_RECORD_SEPARATOR` (`$\`), if it is not `nil`. See [Line IO](rdoc-ref:IO@Line+IO).
+  def print: (*untyped objects) -> nil
+
+  # Formats and writes `objects` to the stream.
+  def printf: (String format_string, *untyped objects) -> nil
+
+  # Writes a character to the stream. See [Character IO](rdoc-ref:IO@Character+IO).
+  def putc: (Numeric | String object) -> (Numeric | String)
+
+  # Writes the given `objects` to the stream, which must be open for writing; returns `nil`.\ Writes a newline after each that does not already end with a newline sequence. If called without arguments, writes a newline. See [Line IO](rdoc-ref:IO@Line+IO).
+  def puts: (*untyped objects) -> nil
+
+  # Reads bytes from the stream; the stream must be opened for reading (see [Access Modes](rdoc-ref:File@Access+Modes)):
+  def read: (?nil, ?string outbuf) -> String
+
+  # Reads bytes from the stream; the stream must be opened for reading (see [Access Modes](rdoc-ref:File@Access+Modes)):
+  def read: (int? length, ?string outbuf) -> String?
+
+  # Reads at most *maxlen* bytes from *ios* using the read(2) system call after O_NONBLOCK is set for the underlying file descriptor.
+  def read_nonblock: (int len, ?string buf, ?exception: true) -> String
+
+  # Reads at most *maxlen* bytes from *ios* using the read(2) system call after O_NONBLOCK is set for the underlying file descriptor.
+  def read_nonblock: (int len, ?string buf, exception: false) -> (String | :wait_readable | nil)
+
+  # Reads and returns the next byte (in range 0..255) from the stream; raises EOFError if already at end-of-stream. See [Byte IO](rdoc-ref:IO@Byte+IO).
+  def readbyte: () -> Integer
+
+  # Reads and returns the next 1-character string from the stream; raises EOFError if already at end-of-stream. See [Character IO](rdoc-ref:IO@Character+IO).
+  def readchar: () -> String
+
+  # Reads a line as with IO#gets, but raises EOFError if already at end-of-stream.
+  def readline: (?String sep, ?Integer limit, ?chomp: boolish) -> String
+
+  # Reads and returns all remaining line from the stream; does not modify `$_`. See [Line IO](rdoc-ref:IO@Line+IO).
+  def readlines: (?String sep, ?Integer limit, ?chomp: boolish) -> ::Array[String]
+
+  # Reads up to `maxlen` bytes from the stream; returns a string (either a new string or the given `out_string`). Its encoding is:
+  def readpartial: (int maxlen, ?string outbuf) -> String
+
+  # Reassociates the stream with another stream, which may be of a different class. This method may be used to redirect an existing stream to a new destination.
+  def reopen: (IO other_IO_or_path) -> IO
+
+  # Reassociates the stream with another stream, which may be of a different class. This method may be used to redirect an existing stream to a new destination.
+  def reopen: (String other_IO_or_path, ?String mode_str) -> IO
+
+  # Repositions the stream to its beginning, setting both the position and the line number to zero; see [Position](rdoc-ref:IO@Position) and [Line Number](rdoc-ref:IO@Line+Number):
+  def rewind: () -> Integer
+
+  # Seeks to the position given by integer `offset` (see [Position](rdoc-ref:IO@Position)) and constant `whence`, which is one of:
+  def seek: (Integer amount, ?Integer whence) -> Integer
+
+  # Argument `ext_enc`, if given, must be an Encoding object or a String with the encoding name; it is assigned as the encoding for the stream.
+  def set_encoding: (?String | Encoding ext_or_ext_int_enc) -> IO
+
+  # Argument `ext_enc`, if given, must be an Encoding object or a String with the encoding name; it is assigned as the encoding for the stream.
+  def set_encoding: (?String | Encoding ext_or_ext_int_enc, ?String | Encoding int_enc) -> IO
+
+  # If the stream begins with a BOM ([byte order marker](https://en.wikipedia.org/wiki/Byte_order_mark)), consumes the BOM and sets the external encoding accordingly; returns the result encoding if found, or `nil` otherwise:
+  def set_encoding_by_bom: () -> Encoding?
+
+  # Returns status information for *ios* as an object of type File::Stat.
+  def stat: () -> File::Stat
+
+  # Returns the current sync mode of the stream. When sync mode is true, all output is immediately flushed to the underlying operating system and is not buffered by Ruby internally. See also #fsync.
+  def sync: () -> bool
+
+  # Behaves like IO#readpartial, except that it uses low-level system functions.
+  def sysread: (Integer maxlen, String outbuf) -> String
+
+  # Behaves like IO#seek, except that it:
+  def sysseek: (Integer amount, ?Integer whence) -> Integer
+
+  # Writes the given `object` to self, which must be opened for writing (see Modes); returns the number bytes written. If `object` is not a string is converted via method to_s:
+  def syswrite: (_ToS object) -> Integer
+
+  # Returns the current position (in bytes) in `self` (see [Position](rdoc-ref:IO@Position)):
+  def tell: () -> Integer
+
+  # Alias for `tell`. Returns the current position (in bytes) in `self` (see [Position](rdoc-ref:IO@Position)):
+  def pos: () -> ::Integer
+
+  # Get the internal timeout duration or nil if it was not set.
+  def timeout: () -> io_timeout
+
+  # Returns `self`.
+  def to_io: () -> IO
+
+  # Alias for `isatty`. Returns `true` if the stream is associated with a terminal device (tty), `false` otherwise:
+  def tty?: () -> bool
+
+  # Pushes back ("unshifts") the given data onto the stream's buffer, placing the data so that it is next to be read; returns `nil`. See [Byte IO](rdoc-ref:IO@Byte+IO).
+  def ungetbyte: (String | Integer object) -> nil
+
+  # Pushes back ("unshifts") the given data onto the stream's buffer, placing the data so that it is next to be read; returns `nil`. See [Character IO](rdoc-ref:IO@Character+IO).
+  def ungetc: (String object) -> nil
+
+  # Writes each of the given `objects` to `self`, which must be opened for writing (see [Access Modes](rdoc-ref:File@Access+Modes)); returns the total number bytes written; each of `objects` that is not a string is converted via method `to_s`:
+  def write: (*_ToS string) -> Integer
+
+  # Writes the given string to *ios* using the write(2) system call after O_NONBLOCK is set for the underlying file descriptor.
+  def write_nonblock: (_ToS s, ?exception: true) -> Integer
+
+  # Writes the given string to *ios* using the write(2) system call after O_NONBLOCK is set for the underlying file descriptor.
+  def write_nonblock: (_ToS s, exception: false) -> (Integer | :wait_writable | nil)
+
+  # Behaves like IO.read, except that the stream is opened in binary mode with ASCII-8BIT encoding.
+  def self.binread: (String name, ?Integer? length, ?Integer offset) -> String
+
+  # Behaves like IO.write, except that the stream is opened in binary mode with ASCII-8BIT encoding.
+  def self.binwrite: (String name, _ToS string, ?Integer offset, ?mode: String mode) -> Integer
+
+  # Copies from the given `src` to the given `dst`, returning the number of bytes copied.
+  def self.copy_stream: (String | _Reader | _ReaderPartial src, String | _Writer dst, ?Integer? copy_length, ?Integer src_offset) -> Integer
+
+  # Executes the given command `cmd` as a subprocess whose $stdin and $stdout are connected to a new stream `io`.
+  def self.popen: (string | cmd_array cmd, ?string | int mode, ?path: string?, ?external_encoding: String | Encoding | nil, ?internal_encoding: String | Encoding | nil, ?encoding: String | Encoding | nil, ?textmode: boolish, ?binmode: boolish, ?autoclose: boolish, ?mode: String, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: Kernel::redirect_fd, ?out: Kernel::redirect_fd, ?err: Kernel::redirect_fd, ?close_others: boolish, ?chdir: String) -> IO
+
+  # Executes the given command `cmd` as a subprocess whose $stdin and $stdout are connected to a new stream `io`.
+  def self.popen: (Hash[string, string?] env, string | cmd_array cmd, ?string | int mode, ?path: string?, ?external_encoding: String | Encoding | nil, ?internal_encoding: String | Encoding | nil, ?encoding: String | Encoding | nil, ?textmode: boolish, ?binmode: boolish, ?autoclose: boolish, ?mode: String, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: Kernel::redirect_fd, ?out: Kernel::redirect_fd, ?err: Kernel::redirect_fd, ?close_others: boolish, ?chdir: String) -> IO
+
+  # Executes the given command `cmd` as a subprocess whose $stdin and $stdout are connected to a new stream `io`.
+  def self.popen: (string | cmd_array cmd, ?string | int mode, ?path: string?, ?external_encoding: String | Encoding | nil, ?internal_encoding: String | Encoding | nil, ?encoding: String | Encoding | nil, ?textmode: boolish, ?binmode: boolish, ?autoclose: boolish, ?mode: String, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: Kernel::redirect_fd, ?out: Kernel::redirect_fd, ?err: Kernel::redirect_fd, ?close_others: boolish, ?chdir: String) { (instance) -> X } -> X
+
+  # Executes the given command `cmd` as a subprocess whose $stdin and $stdout are connected to a new stream `io`.
+  def self.popen: (Hash[string, string?] env, string | cmd_array cmd, ?string | int mode, ?path: string?, ?external_encoding: String | Encoding | nil, ?internal_encoding: String | Encoding | nil, ?encoding: String | Encoding | nil, ?textmode: boolish, ?binmode: boolish, ?autoclose: boolish, ?mode: String, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: Kernel::redirect_fd, ?out: Kernel::redirect_fd, ?err: Kernel::redirect_fd, ?close_others: boolish, ?chdir: String) { (instance) -> X } -> X
+
+  # Calls the block with each successive line read from the stream.
+  def self.foreach: (string | _ToPath path, ?String sep, ?Integer limit, ?external_encoding: String | Encoding | nil, ?internal_encoding: String | Encoding | nil, ?encoding: String | Encoding | nil, ?textmode: boolish, ?binmode: boolish, ?autoclose: boolish, ?mode: String, ?chomp: boolish) { (String line) -> void } -> nil
+
+  # Calls the block with each successive line read from the stream.
+  def self.foreach: (string | _ToPath path, ?String sep, ?Integer limit, ?external_encoding: String | Encoding | nil, ?internal_encoding: String | Encoding | nil, ?encoding: String | Encoding | nil, ?textmode: boolish, ?binmode: boolish, ?autoclose: boolish, ?mode: String, ?chomp: boolish) -> ::Enumerator[String, nil]
+
+  # Creates a pair of pipe endpoints, `read_io` and `write_io`, connected to each other.
+  def self.pipe: (?String | Encoding | nil ext_or_ext_int_enc, ?String | Encoding | nil int_enc, ?external_encoding: String | Encoding | nil, ?internal_encoding: String | Encoding | nil, ?encoding: String | Encoding | nil, ?textmode: boolish, ?binmode: boolish, ?autoclose: boolish, ?mode: String, ?chomp: boolish) -> [ IO, IO ]
+
+  # Creates a pair of pipe endpoints, `read_io` and `write_io`, connected to each other.
+  def self.pipe: (?String | Encoding | nil ext_or_ext_int_enc, ?String | Encoding | nil int_enc, ?external_encoding: String | Encoding | nil, ?internal_encoding: String | Encoding | nil, ?encoding: String | Encoding | nil, ?textmode: boolish, ?binmode: boolish, ?autoclose: boolish, ?mode: String, ?chomp: boolish) { (IO read_io, IO write_io) -> X } -> X
+
+  # Opens the stream, reads and returns some or all of its content, and closes the stream; returns `nil` if no bytes were read.
+  def self.read: (String name, ?Integer? length, ?Integer offset, ?external_encoding: String | Encoding | nil, ?internal_encoding: String | Encoding | nil, ?encoding: String | Encoding | nil, ?textmode: boolish, ?binmode: boolish, ?autoclose: boolish, ?mode: String) -> String
+
+  # Returns an array of all lines read from the stream.
+  def self.readlines: (String | _ToPath name, ?String sep, ?Integer limit, ?external_encoding: String | Encoding | nil, ?internal_encoding: String | Encoding | nil, ?encoding: String | Encoding | nil, ?textmode: boolish, ?binmode: boolish, ?autoclose: boolish, ?mode: String, ?chomp: boolish) -> ::Array[String]
+
+  # Invokes system call [select(2)](https://linux.die.net/man/2/select), which monitors multiple file descriptors, waiting until one or more of the file descriptors becomes ready for some class of I/O operation.
+  def self.select: (::Array[X & io]? read_array, ?::Array[Y & io]? write_array, ?::Array[Z & io]? error_array) -> [ Array[X], Array[Y], Array[Z] ]
+
+  # Invokes system call [select(2)](https://linux.die.net/man/2/select), which monitors multiple file descriptors, waiting until one or more of the file descriptors becomes ready for some class of I/O operation.
+  def self.select: (::Array[X & io]? read_array, ?::Array[Y & io]? write_array, ?::Array[Z & io]? error_array, Time::_Timeout? timeout) -> [ Array[X], Array[Y], Array[Z] ]?
+
+  # Opens the file at the given path with the given mode and permissions; returns the integer file descriptor.
+  def self.sysopen: (String path, ?String mode, ?String perm) -> Integer
+
+  # Attempts to convert `object` into an IO object via method `to_io`; returns the new IO object if successful, or `nil` otherwise:
+  def self.try_convert: (_ToIO obj) -> IO
+
+  # Attempts to convert `object` into an IO object via method `to_io`; returns the new IO object if successful, or `nil` otherwise:
+  def self.try_convert: (untyped obj) -> IO?
+
+  # Opens the stream, writes the given `data` to it, and closes the stream; returns the number of bytes written.
+  def self.write: (String path, _ToS data, ?Integer offset, ?external_encoding: String | Encoding | nil, ?internal_encoding: String | Encoding | nil, ?encoding: String | Encoding | nil, ?textmode: boolish, ?binmode: boolish, ?autoclose: boolish, ?mode: String) -> Integer
+
+  # Alias for `new`. Synonym for IO.new.
+  def self.for_fd: (::int fd, ?::string | ::int mode, ?path: ::string?, ?external_encoding: ::String | ::Encoding | nil, ?internal_encoding: ::String | ::Encoding | nil, ?encoding: ::String | ::Encoding | nil, ?textmode: ::boolish, ?binmode: ::boolish, ?autoclose: ::boolish, ?mode: ::String) -> ::IO
+
+  # Creates a new IO object, via IO.new with the given arguments.
+  def self.open: (int fd, ?string | int mode, ?path: string?, ?external_encoding: String | Encoding | nil, ?internal_encoding: String | Encoding | nil, ?encoding: String | Encoding | nil, ?textmode: boolish, ?binmode: boolish, ?autoclose: boolish, ?mode: String) -> IO
+
+  # Creates a new IO object, via IO.new with the given arguments.
+  def self.open: (int fd, ?string | int mode, ?path: string?, ?external_encoding: String | Encoding | nil, ?internal_encoding: String | Encoding | nil, ?encoding: String | Encoding | nil, ?textmode: boolish, ?binmode: boolish, ?autoclose: boolish, ?mode: String) { (instance) -> X } -> X
+
+  # Calls the block with each remaining line read from the stream; returns `self`. Does nothing if already at end-of-stream; See [Line IO](rdoc-ref:IO@Line+IO).
+  def each_line: (?string sep, ?int limit, ?chomp: boolish) { (String line) -> void } -> IO
+
+  # Calls the block with each remaining line read from the stream; returns `self`. Does nothing if already at end-of-stream; See [Line IO](rdoc-ref:IO@Line+IO).
+  def each_line: (?string sep, ?int limit, ?chomp: boolish) -> ::Enumerator[String, self]
+
+  # Alias for `each_line`. Calls the block with each remaining line read from the stream; returns `self`. Does nothing if already at end-of-stream; See [Line IO](rdoc-ref:IO@Line+IO).
+  def each: (?::string sep, ?::int limit, ?chomp: ::boolish) { (::String line) -> void } -> IO
+
+  # Alias for `each_line`. Calls the block with each remaining line read from the stream; returns `self`. Does nothing if already at end-of-stream; See [Line IO](rdoc-ref:IO@Line+IO).
+  def each: (?::string sep, ?::int limit, ?chomp: ::boolish) -> ::Enumerator[::String, self]
+
+  # Alias for `eof`. Returns `true` if the stream is positioned at its end, `false` otherwise; see [Position](rdoc-ref:IO@Position):
+  def eof?: () -> bool
+
+  # Alias for `fileno`. Returns the integer file descriptor for the stream:
+  def to_i: () -> ::Integer
+end

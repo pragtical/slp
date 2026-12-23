@@ -1,0 +1,653 @@
+--- Provides a hint for generating a keyboard shortcut for the current element. This attribute consists of a space-separated list of characters. The browser should use the first one that exists on the computer keyboard layout.
+---@attribute accesskey
+
+--- Controls whether and how text input is automatically capitalized as it is entered/edited by the user. It can have the following values:
+---@attribute autocapitalize
+
+--- Controls whether autocorrection of editable text is enabled for spelling and/or punctuation errors.
+---@attribute autocorrect
+---@value off
+---@value on
+
+--- Indicates that an element should be focused on page load, or when the `<dialog>` that it is part of is displayed.
+---@attribute autofocus
+
+--- A space-separated list of the classes of the element. Classes allows CSS and JavaScript to select and access specific elements via the class selectors or functions like the method `Document.getElementsByClassName()`.
+---@attribute class
+
+--- An enumerated attribute indicating if the element should be editable by the user. If so, the browser modifies its widget to allow editing. The attribute must take one of the following values:
+---@attribute contenteditable
+---@value false
+---@value plaintext-only
+---@value true
+
+--- The `**id**` of a `<menu>` to use as the contextual menu for this element.
+---@attribute contextmenu
+
+--- An enumerated attribute indicating the directionality of the element's text. It can have the following values:
+---@attribute dir
+---@value auto
+---@value ltr
+---@value rtl
+
+--- An enumerated attribute indicating whether the element can be dragged, using the Drag and Drop API. It can have the following values:
+---@attribute draggable
+---@value false
+---@value true
+
+--- An enumerated attribute indicating what types of content can be dropped on an element, using the Drag and Drop API. It can have the following values:
+---@attribute dropzone
+
+--- An enumerated attribute defining what action label (or icon) to present for the enter key on virtual keyboards.
+---@attribute enterkeyhint
+---@value done
+---@value enter
+---@value go
+---@value next
+---@value previous
+---@value search
+---@value send
+
+--- Used to transitively export shadow parts from a nested shadow tree into a containing light tree.
+---@attribute exportparts
+
+--- A Boolean attribute indicates that the element is not yet, or is no longer, _relevant_. For example, it can be used to hide elements of the page that can't be used until the login process has been completed. The browser won't render such elements. This attribute must not be used to hide content that could legitimately be shown.
+---@attribute hidden
+
+--- Defines a unique identifier (ID) which must be unique in the whole document. Its purpose is to identify the element when linking (using a fragment identifier), scripting, or styling (with CSS).
+---@attribute id
+
+--- Indicates that the element and all of its flat tree descendants become _inert_. Modal `<dialog>`s generated with `showModal()` escape inertness, meaning that they don't inherit inertness from their ancestors, but can only be made inert by having the `inert` attribute explicitly set on themselves.
+---@attribute inert
+
+--- Provides a hint to browsers as to the type of virtual keyboard configuration to use when editing this element or its contents. Used primarily on `<input>` elements, but is usable on any element while in `contenteditable` mode.
+---@attribute inputmode
+
+--- Allows you to specify that a standard HTML element should behave like a registered custom built-in element (see Using custom elements for more details).
+---@attribute is
+
+--- The unique, global identifier of an item.
+---@attribute itemid
+
+--- Used to add properties to an item. Every HTML element may have an `itemprop` attribute specified, where an `itemprop` consists of a name and value pair.
+---@attribute itemprop
+
+--- Properties that are not descendants of an element with the `itemscope` attribute can be associated with the item using an `itemref`. It provides a list of element ids (not `itemid`s) with additional properties elsewhere in the document.
+---@attribute itemref
+
+--- `itemscope` (usually) works along with `itemtype` to specify that the HTML contained in a block is about a particular item. `itemscope` creates the Item and defines the scope of the `itemtype` associated with it. `itemtype` is a valid URL of a vocabulary (such as schema.org) that describes the item and its properties context.
+---@attribute itemscope
+
+--- Specifies the URL of the vocabulary that will be used to define `itemprop`s (item properties) in the data structure. `itemscope` is used to set the scope of where in the data structure the vocabulary set by `itemtype` will be active.
+---@attribute itemtype
+
+--- Helps define the language of an element: the language that non-editable elements are in, or the language that editable elements should be written in by the user. The attribute contains one “language tag” (made of hyphen-separated “language subtags”) in the format defined in _Tags for Identifying Languages (BCP47)_. **xml:lang** has priority over it.
+---@attribute lang
+
+--- Defines a cryptographic nonce ("number used once") which can be used by Content Security Policy to determine whether or not a given fetch will be allowed to proceed for a given element.
+---@attribute nonce
+
+--- A space-separated list of the part names of the element. Part names allows CSS to select and style specific elements in a shadow tree via the `::part` pseudo-element.
+---@attribute part
+
+--- Designates an element as a popover element.
+---@attribute popover
+---@value auto
+---@value hint
+---@value manual
+
+--- Specify the accessibility role. Prefer a native element with the appropriate semantics when possible.
+---@attribute role
+---@value alert
+---@value alertdialog
+---@value application
+---@value article
+---@value banner
+---@value button
+---@value cell
+---@value checkbox
+---@value columnheader
+---@value combobox
+---@value complementary
+---@value contentinfo
+---@value definition
+---@value dialog
+---@value directory
+---@value doc-abstract
+---@value doc-acknowledgments
+---@value doc-afterword
+---@value doc-appendix
+---@value doc-backlink
+---@value doc-biblioentry
+---@value doc-bibliography
+---@value doc-biblioref
+---@value doc-chapter
+---@value doc-colophon
+---@value doc-conclusion
+---@value doc-cover
+---@value doc-credit
+---@value doc-credits
+---@value doc-dedication
+---@value doc-endnote
+---@value doc-endnotes
+---@value doc-epigraph
+---@value doc-epilogue
+---@value doc-errata
+---@value doc-example
+---@value doc-footnote
+---@value doc-foreword
+---@value doc-glossary
+---@value doc-glossref
+---@value doc-index
+---@value doc-introduction
+---@value doc-noteref
+---@value doc-notice
+---@value doc-pagebreak
+---@value doc-pagelist
+---@value doc-part
+---@value doc-preface
+---@value doc-prologue
+---@value doc-pullquote
+---@value doc-qna
+---@value doc-subtitle
+---@value doc-tip
+---@value doc-toc
+---@value document
+---@value feed
+---@value figure
+---@value form
+---@value grid
+---@value gridcell
+---@value group
+---@value heading
+---@value img
+---@value link
+---@value list
+---@value listbox
+---@value listitem
+---@value log
+---@value main
+---@value marquee
+---@value math
+---@value menu
+---@value menubar
+---@value menuitem
+---@value menuitemcheckbox
+---@value menuitemradio
+---@value navigation
+---@value none
+---@value note
+---@value option
+---@value presentation
+---@value progressbar
+---@value radio
+---@value radiogroup
+---@value region
+---@value row
+---@value rowgroup
+---@value rowheader
+---@value scrollbar
+---@value search
+---@value searchbox
+---@value separator
+---@value slider
+---@value spinbutton
+---@value status
+---@value switch
+---@value tab
+---@value table
+---@value tablist
+---@value tabpanel
+---@value term
+---@value text
+---@value textbox
+---@value timer
+---@value toolbar
+---@value tooltip
+---@value tree
+---@value treegrid
+---@value treeitem
+
+--- Assigns a slot in a shadow DOM shadow tree to an element: An element with a `slot` attribute is assigned to the slot created by the `<slot>` element whose `name` attribute's value matches that `slot` attribute's value.
+---@attribute slot
+
+--- An enumerated attribute defines whether the element may be checked for spelling errors. It may have the following values:
+---@attribute spellcheck
+---@value false
+---@value true
+
+--- Contains CSS styling declarations to be applied to the element. Note that it is recommended for styles to be defined in a separate file or files. This attribute and the `<style>` element have mainly the purpose of allowing for quick styling, for example for testing purposes.
+---@attribute style
+
+--- An integer attribute indicating if the element can take input focus (is _focusable_), if it should participate to sequential keyboard navigation, and if so, at what position. It can take several values:
+---@attribute tabindex
+
+--- Contains a text representing advisory information related to the element it belongs to. Such information can typically, but not necessarily, be presented to the user as a tooltip.
+---@attribute title
+
+--- An enumerated attribute that is used to specify whether an element's attribute values and the values of its `Text` node children are to be translated when the page is localized, or whether to leave them unchanged. It can have the following values:
+---@attribute translate
+---@value no
+---@value yes
+
+--- When specified on an element that the element's content is editable (for example, it is an `<input>` or `<textarea>` element, or an element with the `contenteditable` attribute set), it controls the on-screen virtual keyboard behavior on devices such as tablets, mobile phones, or other devices where a hardware keyboard may not be available.
+---@attribute virtualkeyboardpolicy
+---@value false
+---@value true
+
+--- The loading of a resource has been aborted.
+---@attribute onabort
+
+--- An element has lost focus (does not bubble).
+---@attribute onblur
+
+--- The user agent can play the media, but estimates that not enough data has been loaded to play the media up to its end without having to stop for further buffering of content.
+---@attribute oncanplay
+
+--- The user agent can play the media up to its end without having to stop for further buffering of content.
+---@attribute oncanplaythrough
+
+--- The change event is fired for <input>, <select>, and <textarea> elements when a change to the element's value is committed by the user.
+---@attribute onchange
+
+--- A pointing device button has been pressed and released on an element.
+---@attribute onclick
+
+--- The right button of the mouse is clicked (before the context menu is displayed).
+---@attribute oncontextmenu
+
+--- A pointing device button is clicked twice on an element.
+---@attribute ondblclick
+
+--- An element or text selection is being dragged (every 350ms).
+---@attribute ondrag
+
+--- A drag operation is being ended (by releasing a mouse button or hitting the escape key).
+---@attribute ondragend
+
+--- A dragged element or text selection enters a valid drop target.
+---@attribute ondragenter
+
+--- A dragged element or text selection leaves a valid drop target.
+---@attribute ondragleave
+
+--- An element or text selection is being dragged over a valid drop target (every 350ms).
+---@attribute ondragover
+
+--- The user starts dragging an element or text selection.
+---@attribute ondragstart
+
+--- An element is dropped on a valid drop target.
+---@attribute ondrop
+
+--- The duration attribute has been updated.
+---@attribute ondurationchange
+
+--- The media has become empty; for example, this event is sent if the media has already been loaded (or partially loaded), and the load() method is called to reload it.
+---@attribute onemptied
+
+--- Playback has stopped because the end of the media was reached.
+---@attribute onended
+
+--- A resource failed to load.
+---@attribute onerror
+
+--- An element has received focus (does not bubble).
+---@attribute onfocus
+
+--- The value of an element changes or the content of an element with the attribute contenteditable is modified.
+---@attribute oninput
+
+--- A submittable element has been checked and doesn't satisfy its constraints.
+---@attribute oninvalid
+
+--- A key is pressed down.
+---@attribute onkeydown
+
+--- A key is pressed down and that key normally produces a character value (use input instead).
+---@attribute onkeypress
+
+--- A key is released.
+---@attribute onkeyup
+
+--- A resource and its dependent resources have finished loading.
+---@attribute onload
+
+--- The first frame of the media has finished loading.
+---@attribute onloadeddata
+
+--- The metadata has been loaded.
+---@attribute onloadedmetadata
+
+--- Progress has begun.
+---@attribute onloadstart
+
+--- A pointing device button (usually a mouse) is pressed on an element.
+---@attribute onmousedown
+
+--- A pointing device is moved over an element.
+---@attribute onmousemove
+
+--- A pointing device is moved off the element that has the listener attached or off one of its children.
+---@attribute onmouseout
+
+--- A pointing device is moved onto the element that has the listener attached or onto one of its children.
+---@attribute onmouseover
+
+--- A pointing device button is released over an element.
+---@attribute onmouseup
+
+--- A pointing device is moved onto the element that has the listener attached.
+---@attribute onmouseenter
+
+--- A pointing device is moved off the element that has the listener attached.
+---@attribute onmouseleave
+
+--- Playback has been paused.
+---@attribute onpause
+
+--- Playback has begun.
+---@attribute onplay
+
+--- Playback is ready to start after having been paused or delayed due to lack of data.
+---@attribute onplaying
+
+--- In progress.
+---@attribute onprogress
+
+--- The playback rate has changed.
+---@attribute onratechange
+
+--- A form is reset.
+---@attribute onreset
+
+--- The document view has been resized.
+---@attribute onresize
+
+--- The readyState attribute of a document has changed.
+---@attribute onreadystatechange
+
+--- The document view or an element has been scrolled.
+---@attribute onscroll
+
+--- A seek operation completed.
+---@attribute onseeked
+
+--- A seek operation began.
+---@attribute onseeking
+
+--- Some text is being selected.
+---@attribute onselect
+
+--- A contextmenu event was fired on/bubbled to an element that has a contextmenu attribute
+---@attribute onshow
+
+--- The user agent is trying to fetch media data, but data is unexpectedly not forthcoming.
+---@attribute onstalled
+
+--- A form is submitted.
+---@attribute onsubmit
+
+--- Media data loading has been suspended.
+---@attribute onsuspend
+
+--- The time indicated by the currentTime attribute has been updated.
+---@attribute ontimeupdate
+
+--- The volume has changed.
+---@attribute onvolumechange
+
+--- Playback has stopped because of a temporary lack of data.
+---@attribute onwaiting
+
+--- The pointer is unlikely to produce any more events.
+---@attribute onpointercancel
+
+--- The pointer enters the active buttons state.
+---@attribute onpointerdown
+
+--- Pointing device is moved inside the hit-testing boundary.
+---@attribute onpointerenter
+
+--- Pointing device is moved out of the hit-testing boundary.
+---@attribute onpointerleave
+
+--- The pointer was locked or released.
+---@attribute onpointerlockchange
+
+--- It was impossible to lock the pointer for technical reasons or because the permission was denied.
+---@attribute onpointerlockerror
+
+--- The pointer changed coordinates.
+---@attribute onpointermove
+
+--- The pointing device moved out of hit-testing boundary or leaves detectable hover range.
+---@attribute onpointerout
+
+--- The pointing device is moved into the hit-testing boundary.
+---@attribute onpointerover
+
+--- The pointer leaves the active buttons state.
+---@attribute onpointerup
+
+--- Identifies the currently active element when DOM focus is on a `composite` widget, `textbox`, `group`, or `application`.
+---@attribute aria-activedescendant
+
+--- Indicates whether assistive technologies will present all, or only parts of, the changed region based on the change notifications defined by the `aria-relevant` attribute.
+---@attribute aria-atomic
+---@value false
+---@value true
+
+--- Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be presented if they are made.
+---@attribute aria-autocomplete
+---@value both
+---@value inline
+---@value list
+---@value none
+
+--- Indicates an element is being modified and that assistive technologies _MAY_ want to wait until the modifications are complete before exposing them to the user.
+---@attribute aria-busy
+---@value false
+---@value true
+
+--- Indicates the current "checked" state of checkboxes, radio buttons, and other widgets. See related `aria-pressed` and `aria-selected`.
+---@attribute aria-checked
+---@value false
+---@value mixed
+---@value true
+---@value undefined
+
+--- Defines the total number of columns in a `table`, `grid`, or `treegrid`. See related `aria-colindex`.
+---@attribute aria-colcount
+
+--- Defines an element's column index or position with respect to the total number of columns within a `table`, `grid`, or `treegrid`. See related `aria-colcount` and `aria-colspan`.
+---@attribute aria-colindex
+
+--- Defines the number of columns spanned by a cell or gridcell within a `table`, `grid`, or `treegrid`. See related `aria-colindex` and `aria-rowspan`.
+---@attribute aria-colspan
+
+--- Identifies the element (or elements) whose contents or presence are controlled by the current element. See related `aria-owns`.
+---@attribute aria-controls
+
+--- Indicates the element that represents the current item within a container or set of related elements.
+---@attribute aria-current
+---@value date
+---@value false
+---@value location
+---@value page
+---@value step
+---@value time
+---@value true
+
+--- Identifies the element (or elements) that describes the object. See related `aria-labelledby`.
+---@attribute aria-describedby
+
+--- Indicates that the element is perceivable but disabled, so it is not editable or otherwise operable. See related `aria-hidden` and `aria-readonly`.
+---@attribute aria-disabled
+---@value false
+---@value true
+
+--- \[Deprecated in ARIA 1.1\] Indicates what functions can be performed when a dragged object is released on the drop target.
+---@attribute aria-dropeffect
+---@value copy
+---@value execute
+---@value link
+---@value move
+---@value none
+---@value popup
+
+--- Identifies the element that provides an error message for the object. See related `aria-invalid` and `aria-describedby`.
+---@attribute aria-errormessage
+
+--- Indicates whether the element, or another grouping element it controls, is currently expanded or collapsed.
+---@attribute aria-expanded
+---@value false
+---@value true
+---@value undefined
+
+--- Identifies the next element (or elements) in an alternate reading order of content which, at the user's discretion, allows assistive technology to override the general default of reading in document source order.
+---@attribute aria-flowto
+
+--- \[Deprecated in ARIA 1.1\] Indicates an element's "grabbed" state in a drag-and-drop operation.
+---@attribute aria-grabbed
+---@value false
+---@value true
+---@value undefined
+
+--- Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element.
+---@attribute aria-haspopup
+---@value dialog
+---@value false
+---@value grid
+---@value listbox
+---@value menu
+---@value tree
+---@value true
+
+--- Indicates whether the element is exposed to an accessibility API. See related `aria-disabled`.
+---@attribute aria-hidden
+---@value false
+---@value true
+
+--- Indicates the entered value does not conform to the format expected by the application. See related `aria-errormessage`.
+---@attribute aria-invalid
+---@value false
+---@value grammar
+---@value spelling
+---@value true
+
+--- Defines a string value that labels the current element. See related `aria-labelledby`.
+---@attribute aria-label
+
+--- Identifies the element (or elements) that labels the current element. See related `aria-describedby`.
+---@attribute aria-labelledby
+
+--- Defines the hierarchical level of an element within a structure.
+---@attribute aria-level
+
+--- Indicates that an element will be updated, and describes the types of updates the user agents, assistive technologies, and user can expect from the live region.
+---@attribute aria-live
+---@value assertive
+---@value off
+---@value polite
+
+--- Indicates whether an element is modal when displayed.
+---@attribute aria-modal
+---@value false
+---@value true
+
+--- Indicates whether a text box accepts multiple lines of input or only a single line.
+---@attribute aria-multiline
+---@value false
+---@value true
+
+--- Indicates that the user may select more than one item from the current selectable descendants.
+---@attribute aria-multiselectable
+---@value false
+---@value true
+
+--- Indicates whether the element's orientation is horizontal, vertical, or unknown/ambiguous.
+---@attribute aria-orientation
+---@value horizontal
+---@value undefined
+---@value vertical
+
+--- Identifies an element (or elements) in order to define a visual, functional, or contextual parent/child relationship between DOM elements where the DOM hierarchy cannot be used to represent the relationship. See related `aria-controls`.
+---@attribute aria-owns
+
+--- Defines a short hint (a word or short phrase) intended to aid the user with data entry when the control has no value. A hint could be a sample value or a brief description of the expected format.
+---@attribute aria-placeholder
+
+--- Defines an element's number or position in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM. See related `aria-setsize`.
+---@attribute aria-posinset
+
+--- Indicates the current "pressed" state of toggle buttons. See related `aria-checked` and `aria-selected`.
+---@attribute aria-pressed
+---@value false
+---@value mixed
+---@value true
+---@value undefined
+
+--- Indicates that the element is not editable, but is otherwise operable. See related `aria-disabled`.
+---@attribute aria-readonly
+---@value false
+---@value true
+
+--- Indicates what notifications the user agent will trigger when the accessibility tree within a live region is modified. See related `aria-atomic`.
+---@attribute aria-relevant
+---@value additions
+---@value additions text
+---@value all
+---@value removals
+---@value text
+
+--- Indicates that user input is required on the element before a form may be submitted.
+---@attribute aria-required
+---@value false
+---@value true
+
+--- Defines a human-readable, author-localized description for the role of an element.
+---@attribute aria-roledescription
+
+--- Defines the total number of rows in a `table`, `grid`, or `treegrid`. See related `aria-rowindex`.
+---@attribute aria-rowcount
+
+--- Defines an element's row index or position with respect to the total number of rows within a `table`, `grid`, or `treegrid`. See related `aria-rowcount` and `aria-rowspan`.
+---@attribute aria-rowindex
+
+--- Defines the number of rows spanned by a cell or gridcell within a `table`, `grid`, or `treegrid`. See related `aria-rowindex` and `aria-colspan`.
+---@attribute aria-rowspan
+
+--- Indicates the current "selected" state of various widgets. See related `aria-checked` and `aria-pressed`.
+---@attribute aria-selected
+---@value false
+---@value true
+---@value undefined
+
+--- Defines the number of items in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM. See related `aria-posinset`.
+---@attribute aria-setsize
+
+--- Indicates if items in a table or grid are sorted in ascending or descending order.
+---@attribute aria-sort
+---@value ascending
+---@value descending
+---@value none
+---@value other
+
+--- Defines the maximum allowed value for a range widget.
+---@attribute aria-valuemax
+
+--- Defines the minimum allowed value for a range widget.
+---@attribute aria-valuemin
+
+--- Defines the current value for a range widget. See related `aria-valuetext`.
+---@attribute aria-valuenow
+
+--- Defines the human readable text alternative of `aria-valuenow` for a range widget.
+---@attribute aria-valuetext
+
+--- Identifies the element that provides a detailed, extended description for the object. See related `aria-describedby`.
+---@attribute aria-details
+
+--- Indicates keyboard shortcuts that an author has implemented to activate or give focus to an element.
+---@attribute aria-keyshortcuts

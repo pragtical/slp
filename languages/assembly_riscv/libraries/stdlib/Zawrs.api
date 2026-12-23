@@ -1,0 +1,11 @@
+--- To mitigate the wasteful looping in such usages, a `wrs.nto` (WRS-with-no-timeout) instruction is provided.
+---@instruction wrs.nto
+---@syntax wrs.nto
+---@provider RISC-V · Zawrs
+---@example wrs.nto
+
+--- Instead of polling for a store to a specific memory location, software registers a reservation set that includes all the bytes of the memory location using the LR instruction.
+---@instruction wrs.sto
+---@syntax wrs.sto
+---@provider RISC-V · Zawrs
+---@example wrs.sto

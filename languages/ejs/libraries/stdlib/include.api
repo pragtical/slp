@@ -1,0 +1,3 @@
+--- Render a partial relative to the current template filename. Pass extra locals as the second argument. Use `<%- include('row', { item }) %>` for an HTML partial.
+---@function include(path, data)
+---@return string

@@ -1,0 +1,223 @@
+--- Jump by the inline 16-bit relative displacement when the condition byte is nonzero. Assemble with `?label`.
+--- Opcode `20`.
+---@instruction JCI
+---@syntax JCI
+---@provider Uxn
+---@example #01 ?done ( JCI ) #02 POP @done BRK
+
+--- Increment the top value, wrapping at the selected width. Operate on a 16-bit value.
+--- Opcode `21`.
+---@instruction INC2
+---@syntax INC2
+---@provider Uxn
+---@example #0003 INC2
+
+--- Remove the top value. In keep mode the stack is unchanged. Operate on a 16-bit value.
+--- Opcode `22`.
+---@instruction POP2
+---@syntax POP2
+---@provider Uxn
+---@example #0003 POP2
+
+--- Drop the second value, leaving the top value. Operate on a 16-bit value.
+--- Opcode `23`.
+---@instruction NIP2
+---@syntax NIP2
+---@provider Uxn
+---@example #0003 #0002 NIP2
+
+--- Exchange the two top values. Operate on a 16-bit value.
+--- Opcode `24`.
+---@instruction SWP2
+---@syntax SWP2
+---@provider Uxn
+---@example #0003 #0002 SWP2
+
+--- Rotate the three top values from `a b c` to `b c a`. Operate on a 16-bit value.
+--- Opcode `25`.
+---@instruction ROT2
+---@syntax ROT2
+---@provider Uxn
+---@example #0003 #0002 #0001 ROT2
+
+--- Duplicate the top value. Operate on a 16-bit value.
+--- Opcode `26`.
+---@instruction DUP2
+---@syntax DUP2
+---@provider Uxn
+---@example #0003 DUP2
+
+--- Copy the second value to the top. Operate on a 16-bit value.
+--- Opcode `27`.
+---@instruction OVR2
+---@syntax OVR2
+---@provider Uxn
+---@example #0003 #0002 OVR2
+
+--- Push a byte equal to one when both values are equal, otherwise zero. Operate on a 16-bit value.
+--- Opcode `28`.
+---@instruction EQU2
+---@syntax EQU2
+---@provider Uxn
+---@example #0003 #0002 EQU2
+
+--- Push a byte equal to one when the values differ, otherwise zero. Operate on a 16-bit value.
+--- Opcode `29`.
+---@instruction NEQ2
+---@syntax NEQ2
+---@provider Uxn
+---@example #0003 #0002 NEQ2
+
+--- Compare unsigned values, testing whether the lower item is greater than the top item. Operate on a 16-bit value.
+--- Opcode `2a`.
+---@instruction GTH2
+---@syntax GTH2
+---@provider Uxn
+---@example #0003 #0002 GTH2
+
+--- Compare unsigned values, testing whether the lower item is less than the top item. Operate on a 16-bit value.
+--- Opcode `2b`.
+---@instruction LTH2
+---@syntax LTH2
+---@provider Uxn
+---@example #0003 #0002 LTH2
+
+--- Transfer control to the supplied target. Use a 16-bit absolute address.
+--- Opcode `2c`.
+---@instruction JMP2
+---@syntax JMP2
+---@provider Uxn
+---@example #0104 JMP2
+
+--- Jump if the condition byte below the target is nonzero. Use a 16-bit absolute address.
+--- Opcode `2d`.
+---@instruction JCN2
+---@syntax JCN2
+---@provider Uxn
+---@example #03 #0106 JCN2
+
+--- Save the next address on the opposite stack and jump to a subroutine. Use a 16-bit absolute address.
+--- Opcode `2e`.
+---@instruction JSR2
+---@syntax JSR2
+---@provider Uxn
+---@example #0104 JSR2
+
+--- Transfer the top value to the other stack. Operate on a 16-bit value.
+--- Opcode `2f`.
+---@instruction STH2
+---@syntax STH2
+---@provider Uxn
+---@example #0003 STH2
+
+--- Read a value from zero page using a one-byte address. Operate on a 16-bit value.
+--- Opcode `30`.
+---@instruction LDZ2
+---@syntax LDZ2
+---@provider Uxn
+---@example #03 LDZ2
+
+--- Store a value in zero page at the one-byte address on top. Operate on a 16-bit value.
+--- Opcode `31`.
+---@instruction STZ2
+---@syntax STZ2
+---@provider Uxn
+---@example #0003 #02 STZ2
+
+--- Read relative to the next instruction using a signed byte displacement. Operate on a 16-bit value.
+--- Opcode `32`.
+---@instruction LDR2
+---@syntax LDR2
+---@provider Uxn
+---@example #03 LDR2
+
+--- Store relative to the next instruction using a signed byte displacement. Operate on a 16-bit value.
+--- Opcode `33`.
+---@instruction STR2
+---@syntax STR2
+---@provider Uxn
+---@example #0003 #02 STR2
+
+--- Read memory at a 16-bit absolute address. Operate on a 16-bit value.
+--- Opcode `34`.
+---@instruction LDA2
+---@syntax LDA2
+---@provider Uxn
+---@example #0200 LDA2
+
+--- Store the value below the 16-bit absolute address to memory. Operate on a 16-bit value.
+--- Opcode `35`.
+---@instruction STA2
+---@syntax STA2
+---@provider Uxn
+---@example #0003 #0200 STA2
+
+--- Read a device port. The port address always occupies one byte. Operate on a 16-bit value.
+--- Opcode `36`.
+---@instruction DEI2
+---@syntax DEI2
+---@provider Uxn
+---@example #03 DEI2
+
+--- Write the value below the port address to the device. Operate on a 16-bit value.
+--- Opcode `37`.
+---@instruction DEO2
+---@syntax DEO2
+---@provider Uxn
+---@example #0003 #02 DEO2
+
+--- Add two values and keep the low bits of the sum. Operate on a 16-bit value.
+--- Opcode `38`.
+---@instruction ADD2
+---@syntax ADD2
+---@provider Uxn
+---@example #0003 #0002 ADD2
+
+--- Subtract the top value from the preceding one. Operate on a 16-bit value.
+--- Opcode `39`.
+---@instruction SUB2
+---@syntax SUB2
+---@provider Uxn
+---@example #0003 #0002 SUB2
+
+--- Multiply two values and keep the low bits of the product. Operate on a 16-bit value.
+--- Opcode `3a`.
+---@instruction MUL2
+---@syntax MUL2
+---@provider Uxn
+---@example #0003 #0002 MUL2
+
+--- Divide the lower unsigned value by the upper value. Use a nonzero divisor. Operate on a 16-bit value.
+--- Opcode `3b`.
+---@instruction DIV2
+---@syntax DIV2
+---@provider Uxn
+---@example #0003 #0002 DIV2
+
+--- Keep bits set in both operands. Operate on a 16-bit value.
+--- Opcode `3c`.
+---@instruction AND2
+---@syntax AND2
+---@provider Uxn
+---@example #0003 #0002 AND2
+
+--- Keep bits set in either operand. Operate on a 16-bit value.
+--- Opcode `3d`.
+---@instruction ORA2
+---@syntax ORA2
+---@provider Uxn
+---@example #0003 #0002 ORA2
+
+--- Keep bits set in exactly one operand. Operate on a 16-bit value.
+--- Opcode `3e`.
+---@instruction EOR2
+---@syntax EOR2
+---@provider Uxn
+---@example #0003 #0002 EOR2
+
+--- Shift right by the low nibble of the control byte, then left by its high nibble. Operate on a 16-bit value.
+--- Opcode `3f`.
+---@instruction SFT2
+---@syntax SFT2
+---@provider Uxn
+---@example #0003 #02 SFT2

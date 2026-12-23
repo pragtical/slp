@@ -1,0 +1,10 @@
+/// Import `"buzz:gc"` to access this namespace with `gc\`.
+namespace gc;
+
+/// Returns the number of allocated bytes
+/// @return allocated bytes
+export fun allocated() > int;
+
+/// Triggers a GC sweep
+/// May raise `CollectError`.
+export fun collect() > void;

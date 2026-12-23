@@ -1,0 +1,4 @@
+--- Demonstration directive to illustrate the Apache module API
+--- Module `mod_example_hooks`.
+---@directive Example
+---@syntax Example

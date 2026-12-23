@@ -1,0 +1,34 @@
+--- Turns on module processing in a surrounding location.
+--- Valid contexts: `location`.
+---@directive mp4
+---@syntax mp4;
+
+--- Sets the initial size of the buffer used for processing MP4 files.
+--- Valid contexts: `http, server, location`.
+---@directive mp4_buffer_size
+---@syntax mp4_buffer_size size;
+
+--- Limits the rate of response transmission to a client. The rate is limited based on the average bitrate of the MP4 file served. To calculate the rate, the bitrate is multiplied by the specified factor. The special value “on” corresponds to the factor of 1.1. The special value “off” disables rate limiting. The limit is set per a request, and so if a client simultaneously opens two connections, the overall rate will be twice as much as the specified limit.
+--- Valid contexts: `http, server, location`.
+---@directive mp4_limit_rate
+---@syntax mp4_limit_rate on | off | factor;
+
+--- Sets the initial amount of media data (measured in playback time) after which the further transmission of the response to a client will be rate limited.
+--- Valid contexts: `http, server, location`.
+---@directive mp4_limit_rate_after
+---@syntax mp4_limit_rate_after time;
+
+--- During metadata processing, a larger buffer may become necessary. Its size cannot exceed the specified size, or else nginx will return the 500 (Internal Server Error) server error, and log the following message:
+--- Valid contexts: `http, server, location`.
+---@directive mp4_max_buffer_size
+---@syntax mp4_max_buffer_size size;
+
+--- This directive appeared in version 1.21.4.
+--- Valid contexts: `http, server, location`.
+---@directive mp4_start_key_frame
+---@syntax mp4_start_key_frame on | off;
+
+--- Turns on module processing in a surrounding location.
+--- Valid contexts: `location`.
+---@directive ngx_http_mp4_module
+---@syntax mp4;

@@ -1,0 +1,18 @@
+import java.security.UnrecoverableKeyException;
+
+/**
+ * This exception is thrown if a key in the keystore cannot be recovered.
+ */
+public class UnrecoverableKeyException extends UnrecoverableEntryException {
+
+  /**
+   * Constructs an `UnrecoverableKeyException` with no detail message.
+   */
+  public UnrecoverableKeyException();
+
+  /**
+   * Constructs an `UnrecoverableKeyException` with the specified detail message, which provides more information about why this exception has been thrown.
+   * @param msg the detail message.
+   */
+  public UnrecoverableKeyException(String msg);
+}

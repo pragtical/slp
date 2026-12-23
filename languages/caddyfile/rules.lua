@@ -1,0 +1,23 @@
+local Search = require "plugins.slp.importsearch"
+local Imports = require "plugins.slp.imports"
+
+return require("plugins.slp.scanners.language").build {
+  import_search = Search.new {
+    literal = true,
+    files = { "?" },
+    relative = true,
+  },
+  imports = { ["import"] = Imports.literal('^%s*import%s+"?([%w_./%-]+)') },
+  quotes = { { "`", "`" } },
+  interpolation = {
+    { unquoted = true, quotes = { '"', "`" }, { "{$", "}", names = true } },
+  },
+  record_blocks = { open = "{", close = "}", label = "^(.+)" },
+  records = {
+    { "section", "^%(?()([^%s%)]+)%)?%s*{" },
+    { "directive", "^()([^%s{}]+)" },
+  },
+  name = "Caddyfile",
+  style = "config",
+  comment = "#",
+}

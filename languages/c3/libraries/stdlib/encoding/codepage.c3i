@@ -1,0 +1,117 @@
+<*
+Module providing generic single‑byte code page to UTF‑8 conversion.
+
+This module implements a compact, table‑driven approach for single-byte
+(8‑bit) encodings (e.g. CP437, CP850, CP866, CP125x). It is designed so
+that each concrete code page only needs to supply a small, static
+mapping table; the conversion logic is shared.
+
+The design has two main goals:
+
+- Fast decode from code page to UTF‑8 with a single table lookup per byte.
+- Memory‑efficient encode from UTF‑8 to code page without a large
+Unicode‑to‑byte array (no 64k reverse map per code page).
+
+The design of CodePageTable and the packed reverse mapping is conceptually
+similar to golang.org/x/text/encoding/charmap.
+*>
+module std::encoding::codepage;
+
+  <*
+    Default replacement byte used when encoding from UTF‑8 to a single‑byte
+    code page and a Unicode scalar cannot be represented.
+
+    By convention, 0x1A is the ASCII/IBM SUB (substitute) control character.
+  *>
+  const char REPLACEMENT_CHAR;
+  <*
+    Represents code page in `encoding/codepage`. Pass to `std.encoding.codepage.decode()` and `std.encoding.codepage.decode_into()`.
+  *>
+  enum CodePage;
+
+  <*
+    Returns a CodePage for the given charset name.
+
+    @param [in] charset_name   :  "A name, case insensitive, using _ or - for separator"
+    @return "The CodePage for the name"
+
+    @return? NOT_FOUND : "If the charset is unknown or unsupported"
+  *>
+  fn CodePage? by_name(String charset_name);
+  <*
+    Decode the codepage input. Handle malformed input before consuming the result. The allocator determines the lifetime of the returned storage.
+  *>
+  fn String? decode(Allocator allocator, char[] src, CodePage code_page);
+
+  <*
+    Decode a code-page byte buffer into a UTF‑8 string.
+
+    @param dst            : "Destination output string in UTF-8."
+    @param src            : "Input byte array in the given code page."
+    @param code_page      : "Code page for this encoding."
+    @return "String in UTF-8."
+  *>
+  fn String? decode_into(char[] dst, char[] src, CodePage code_page);
+  <*
+    Encode the supplied data as codepage. Handle malformed input before consuming the result. The allocator determines the lifetime of the returned storage.
+  *>
+  fn char[]? encode(Allocator allocator, char[] src, CodePage code_page, char replacement = REPLACEMENT_CHAR);
+
+  <*
+    Encode a UTF‑8 string into a single‑byte code page.
+
+    @param dst            : "Destination output byte array in the target code page"
+    @param src            : "Input byte array in UTF-8"
+    @param code_page      : "Code page for this encoding."
+    @param replacement    : "Byte to emit when Unicode scalar cannot be represented in the target code page."
+    @return "Byte array in the given code page."
+  *>
+  fn char[]? encode_into(char[] dst, char[] src, CodePage code_page, char replacement = REPLACEMENT_CHAR);
+
+  <*
+    Compute the number of UTF‑8 bytes produced when decoding src with the given
+    code page table.
+    @param src                : "Input byte array in the given code page."
+    @param code_page          : "Code page for this encoding."
+  *>
+  fn sz decode_len(char[] src, CodePage code_page);
+
+  <*
+    Compute the number of output bytes produced when
+    encoding src from UTF‑8 to a single‑byte code page.
+    @param src                : "Input byte array in UTF-8"
+  *>
+  fn sz encode_len(char[] src);
+
+  <*
+    CodePageTable contains the bidirectional mapping tables for a single‑byte code
+    page in a compact packed form.
+
+    to_codepoint is the forward map from code‑page byte (0x00–0xFF) to its UTF‑8
+    sequence. The array index is the raw byte value, each entry occupying 4 bytes:
+
+    - Byte 0 is the length of the UTF‑8 sequence (0–4)
+    - Bytes 1:len are the UTF‑8 bytes for the mapped Unicode scalar
+
+    The table therefore uses 256 * 4 bytes and is stored as a flat
+    char[1024] array, where entry i starts at offset i*4.
+
+    from_codepoint is the reverse map from Unicode scalar value to code‑page byte,
+    also stored as a packed char[1024] array. It contains 256 entries of 4 bytes
+    each, where each 4‑byte chunk is interpreted as a little‑endian uint
+    with the following packing scheme:
+
+    high 8 bits = code‑page byte value (0x00–0xFF)
+    low 24 bits = Unicode scalar value (code point)
+
+    In other words:
+
+    entry = (byte_value << 24) | codepoint;
+
+    Ordering:
+    The 256 packed uint entries in from_codepoint are sorted by the low 24 bits
+    (code points). This allows binary search over Unicode scalar values without
+    a 64k reverse‑lookup table. For any given code page, there are at most
+    256 mappings, so a log2(256) or 8 step search is sufficient.
+  *>
+  struct CodePageTable;

@@ -1,0 +1,23 @@
+--- Write a value to the output for debugging. The host controls where the output appears.
+---@function print(value)
+---@return void
+
+--- Count elements of a collection before indexing or iterating over it.
+---@function len(value)
+---@return int
+
+--- Compute the absolute value of a number.
+---@function abs(value)
+---@return number
+
+--- Select the smallest of the supplied values.
+---@function min(a, b)
+---@return number
+
+--- Select the largest of the supplied values.
+---@function max(a, b)
+---@return number
+
+--- Compute a square root.
+---@function sqrt(value: float)
+---@return float

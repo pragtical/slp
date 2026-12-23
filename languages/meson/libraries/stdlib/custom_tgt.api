@@ -1,0 +1,19 @@
+--- This object is returned by `custom_target` and contains a target with the following methods:
+---@class custom_tgt
+---@container custom_tgt
+---@extends tgt
+
+--- Returns an opaque object that references this target, and can be used as a source in other targets. When it is used as such it will make that target depend on this custom target, but the only source added will be the one that corresponds to the index of the custom target's output argument.
+---@method [index]()
+---@scope custom_tgt
+---@return custom_idx
+
+--- Return the absolute path of this build output or program.
+---@method full_path()
+---@scope custom_tgt
+---@return str
+
+--- Returns an array of opaque objects that references this target, and can be used as a source in other targets. This can be used to iterate outputs with `foreach` loop.
+---@method to_list()
+---@scope custom_tgt
+---@return array[custom_idx]

@@ -1,0 +1,126 @@
+# A `Symbol` object represents a named identifier inside the Ruby interpreter.
+class Symbol < Comparable
+
+  # Returns an array of all symbols currently in Ruby's symbol table:
+  def self.all_symbols: () -> Array[Symbol]
+
+  # Equivalent to `sym.to_s.capitalize.to_sym`.
+  def capitalize: () -> Symbol
+
+  # Equivalent to `sym.to_s.capitalize.to_sym`.
+  def capitalize: (:ascii | :lithuanian | :turkic) -> Symbol
+
+  # Equivalent to `sym.to_s.capitalize.to_sym`.
+  def capitalize: (:lithuanian, :turkic) -> Symbol
+
+  # Equivalent to `sym.to_s.capitalize.to_sym`.
+  def capitalize: (:turkic, :lithuanian) -> Symbol
+
+  # Like Symbol#<=>, but case-insensitive; equivalent to `self.to_s.casecmp(object.to_s)`:
+  def casecmp: (untyped object) -> (-1 | 0 | 1)?
+
+  # Returns `true` if `self` and `object` are equal after Unicode case folding, otherwise `false`:
+  def casecmp?: (untyped object) -> bool?
+
+  # Equivalent to `sym.to_s.downcase.to_sym`.
+  def downcase: () -> Symbol
+
+  # Equivalent to `sym.to_s.downcase.to_sym`.
+  def downcase: (:ascii | :fold | :lithuanian | :turkic) -> Symbol
+
+  # Equivalent to `sym.to_s.downcase.to_sym`.
+  def downcase: (:lithuanian, :turkic) -> Symbol
+
+  # Equivalent to `sym.to_s.downcase.to_sym`.
+  def downcase: (:turkic, :lithuanian) -> Symbol
+
+  # Returns `true` if `self` is `:''`, `false` otherwise.
+  def empty?: () -> bool
+
+  # Equivalent to `self.to_s.encoding`; see String#encoding.
+  def encoding: () -> Encoding
+
+  # Equivalent to `self.to_s.end_with?`; see String#end_with?.
+  def end_with?: (*string suffixes) -> bool
+
+  # Alias for `to_s`. Returns a string representation of `self` (not including the leading colon):
+  def id2name: () -> ::String
+
+  # Returns a string representation of `self` (including the leading colon):
+  def inspect: () -> String
+
+  # Alias for `to_sym`.
+  def intern: () -> Symbol
+
+  # Equivalent to `self.to_s.length`; see String#length.
+  def length: () -> Integer
+
+  # Equivalent to `self.to_s.match`, including possible updates to global variables; see String#match.
+  def match: (Regexp | string pattern, ?int offset) -> MatchData?
+
+  # Equivalent to `self.to_s.match`, including possible updates to global variables; see String#match.
+  def match: (Regexp | string pattern, ?int offset) { (MatchData matchdata) -> T } -> T?
+
+  # Equivalent to `sym.to_s.match?`; see String#match.
+  def match?: (Regexp | string pattern, ?int offset) -> bool
+
+  # Equivalent to `self.to_s.succ.to_sym`:
+  def next: () -> Symbol
+
+  # Returns a frozen string representation of `self` (not including the leading colon):
+  def name: () -> String
+
+  # Alias for `length`. Equivalent to `self.to_s.length`; see String#length.
+  def size: () -> ::Integer
+
+  # Alias for `[]`. Equivalent to `symbol.to_s[]`; see String#[].
+  def slice: (::int start, ?::int length) -> ::String?
+
+  # Alias for `[]`. Equivalent to `symbol.to_s[]`; see String#[].
+  def slice: (::range[::int?] range) -> ::String?
+
+  # Alias for `[]`. Equivalent to `symbol.to_s[]`; see String#[].
+  def slice: (::Regexp regexp, ?::MatchData::capture backref) -> ::String?
+
+  # Alias for `[]`. Equivalent to `symbol.to_s[]`; see String#[].
+  def slice: (::String substring) -> ::String?
+
+  # Equivalent to `self.to_s.start_with?`; see String#start_with?.
+  def start_with?: (*Regexp | string prefixes) -> bool
+
+  # Alias for `next`. Equivalent to `self.to_s.succ.to_sym`:
+  def succ: () -> ::Symbol
+
+  # Equivalent to `sym.to_s.swapcase.to_sym`.
+  def swapcase: () -> Symbol
+
+  # Equivalent to `sym.to_s.swapcase.to_sym`.
+  def swapcase: (:ascii | :lithuanian | :turkic) -> Symbol
+
+  # Equivalent to `sym.to_s.swapcase.to_sym`.
+  def swapcase: (:lithuanian, :turkic) -> Symbol
+
+  # Equivalent to `sym.to_s.swapcase.to_sym`.
+  def swapcase: (:turkic, :lithuanian) -> Symbol
+
+  # Returns a Proc object which calls the method with name of `self` on the first parameter and passes the remaining parameters to the method.
+  def to_proc: () -> Proc
+
+  # Returns a string representation of `self` (not including the leading colon):
+  def to_s: () -> String
+
+  # Related: String#to_sym.
+  def to_sym: () -> Symbol
+
+  # Equivalent to `sym.to_s.upcase.to_sym`.
+  def upcase: () -> Symbol
+
+  # Equivalent to `sym.to_s.upcase.to_sym`.
+  def upcase: (:ascii | :lithuanian | :turkic) -> Symbol
+
+  # Equivalent to `sym.to_s.upcase.to_sym`.
+  def upcase: (:lithuanian, :turkic) -> Symbol
+
+  # Equivalent to `sym.to_s.upcase.to_sym`.
+  def upcase: (:turkic, :lithuanian) -> Symbol
+end

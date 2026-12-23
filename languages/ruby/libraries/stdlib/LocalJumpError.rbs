@@ -1,0 +1,9 @@
+# Raised when Ruby can't yield as requested.
+class LocalJumpError < StandardError
+
+  # Returns the exit value associated with this `LocalJumpError`.
+  def exit_value: () -> untyped
+
+  # The reason this block was terminated: :break, :redo, :retry, :next, :return, or :noreason.
+  def reason: () -> Symbol
+end

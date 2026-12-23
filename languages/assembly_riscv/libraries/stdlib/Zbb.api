@@ -1,0 +1,83 @@
+--- Counts the number of 0's before the first 1, starting at the most-significant bit (i.e., XLEN-1) and progressing to bit 0. Accordingly, if the input is 0, the output is XLEN, and if the most-significant bit of the input is a 1, the output is 0.
+---@instruction clz
+---@syntax clz xd, xs1
+---@provider RISC-V · Zbb
+---@example clz a0, a1
+
+--- Counts the number of 0's before the first 1 starting at bit 31 and progressing to bit 0. Accordingly, if the least-significant word is 0, the output is 32, and if the most-significant bit of the word (_i.e._, bit 31) is a 1, the output is 0.
+---@instruction clzw
+---@syntax clzw xd, xs1
+---@provider RISC-V · Zbb · RV64
+---@example clzw a0, a1
+
+--- Counts the number of 1's (i.e., set bits) in the source register.
+---@instruction cpop
+---@syntax cpop xd, xs1
+---@provider RISC-V · Zbb
+---@example cpop a0, a1
+
+--- Counts the number of 1's (i.e., set bits) in the least-significant word of the source register.
+---@instruction cpopw
+---@syntax cpopw xd, xs1
+---@provider RISC-V · Zbb · RV64
+---@example cpopw a0, a1
+
+--- Counts the number of 0's before the first 1, starting at the least-significant bit (i.e., 0) and progressing to the most-significant bit (i.e., XLEN-1). Accordingly, if the input is 0, the output is XLEN, and if the least-significant bit of the input is a 1, the output is 0.
+---@instruction ctz
+---@syntax ctz xd, xs1
+---@provider RISC-V · Zbb
+---@example ctz a0, a1
+
+--- Counts the number of 0's before the first 1, starting at the least-significant bit (i.e., 0) and progressing to the most-significant bit of the least-significant word (i.e., 31).
+---@instruction ctzw
+---@syntax ctzw xd, xs1
+---@provider RISC-V · Zbb · RV64
+---@example ctzw a0, a1
+
+--- Returns the larger of two signed integers.
+---@instruction max
+---@syntax max xd, xs1, xs2
+---@provider RISC-V · Zbb
+---@example max a0, a1, a2
+
+--- Returns the larger of two unsigned integers.
+---@instruction maxu
+---@syntax maxu xd, xs1, xs2
+---@provider RISC-V · Zbb
+---@example maxu a0, a1, a2
+
+--- Returns the smaller of two signed integers.
+---@instruction min
+---@syntax min xd, xs1, xs2
+---@provider RISC-V · Zbb
+---@example min a0, a1, a2
+
+--- Returns the smaller of two unsigned integers.
+---@instruction minu
+---@syntax minu xd, xs1, xs2
+---@provider RISC-V · Zbb
+---@example minu a0, a1, a2
+
+--- Combines the bits within each byte using bitwise logical OR. This sets the bits of each byte in the result xd to all zeros if no bit within the respective byte of xs1 is set, or to all ones if any bit within the respective byte of xs1 is set.
+---@instruction orc.b
+---@syntax orc.b xd, xs1
+---@provider RISC-V · Zbb
+---@example orc.b a0, a1
+
+--- Sign-extends the least-significant byte in the source to XLEN by copying the most-significant bit in the byte (i.e., bit 7) to all of the more-significant bits.
+---@instruction sext.b
+---@syntax sext.b xd, xs1
+---@provider RISC-V · Zbb
+---@example sext.b a0, a1
+
+--- Sign-extends the least-significant halfword in the source to XLEN by copying the most-significant bit in the halfword (i.e., bit 15) to all of the more-significant bits.
+---@instruction sext.h
+---@syntax sext.h xd, xs1
+---@provider RISC-V · Zbb
+---@example sext.h a0, a1
+
+--- Zero-extends the least-significant halfword of the source to XLEN by inserting 0's into all of the bits more significant than 15.
+---@instruction zext.h
+---@syntax zext.h xd, xs1
+---@provider RISC-V · Zbb
+---@example zext.h a0, a1

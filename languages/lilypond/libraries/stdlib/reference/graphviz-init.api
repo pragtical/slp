@@ -1,0 +1,14 @@
+--- Start recording grob callbacks for Graphviz. Pass the callbacks, label formatters, allowlist and blocklist.
+--- Arguments `(list? list? list? list?)`.
+---@function graphvizSetupCallbacks(callbacks, formatting, whitelst, blacklst)
+---@syntax \graphvizSetupCallbacks callbacks formatting whitelst blacklst
+
+--- Write the recorded graph in DOT format to an open output port.
+--- Arguments `(port?)`.
+---@function graphvizWriteGraph(output-port)
+---@syntax \graphvizWriteGraph output-port
+
+--- Stop recording grob events after exporting the graph. This clears the installed callbacks.
+--- Arguments `()`.
+---@function graphvizReleaseCallbacks()
+---@syntax \graphvizReleaseCallbacks 

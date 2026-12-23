@@ -1,0 +1,564 @@
+# A `String` object has an arbitrary sequence of bytes, typically representing text or binary data. A `String` object may be created using String::new or as literals.
+class String < Comparable
+
+  # Otherwise if `object` responds to `:to_str`, calls `object.to_str` and returns the result.
+  def self.try_convert: (String object) -> String
+
+  # Otherwise if `object` responds to `:to_str`, calls `object.to_str` and returns the result.
+  def self.try_convert: (_ToStr object) -> String
+
+  # Otherwise if `object` responds to `:to_str`, calls `object.to_str` and returns the result.
+  def self.try_convert: (untyped object) -> String?
+
+  # Returns a new String that is a copy of `string`.
+  def initialize: (?string source, ?encoding: encoding, ?capacity: int) -> void
+
+  # Alias for `replace`. Replaces the contents of `self` with the contents of `other_string`:
+  def initialize_copy: (::string other_string) -> String
+
+  # Concatenates each object in `objects` into `self` without any encoding validation or conversion and returns `self`:
+  def append_as_bytes: (String) -> String
+
+  # Returns `true` if `self` contains only ASCII characters, `false` otherwise:
+  def ascii_only?: () -> bool
+
+  # Returns a copy of `self` that has ASCII-8BIT encoding; the underlying bytes are not modified:
+  def b: () -> String
+
+  # Returns the Integer byte-based index of the first occurrence of the given `substring`, or `nil` if none found:
+  def byteindex: (Regexp | string pattern, ?int offset) -> Integer?
+
+  # Returns the Integer byte-based index of the *last* occurrence of the given `substring`, or `nil` if none found:
+  def byterindex: (Regexp | string pattern, ?int offset) -> Integer?
+
+  # Returns an array of the bytes in `self`:
+  def bytes: () -> Array[Integer]
+
+  # Returns an array of the bytes in `self`:
+  def bytes: () { (Integer byte) -> void } -> String
+
+  # Returns the count of bytes (not characters) in `self`:
+  def bytesize: () -> Integer
+
+  # Returns a substring of `self`, or `nil` if the substring cannot be constructed.
+  def byteslice: (int start, ?int length) -> String?
+
+  # Returns a substring of `self`, or `nil` if the substring cannot be constructed.
+  def byteslice: (range[int?] range) -> String?
+
+  # Replaces some or all of the content of `self` with `str`, and returns `self`. The portion of the string affected is determined using the same criteria as String#byteslice, except that `length` cannot be omitted. If the replacement string is not the same length as the text it is replacing, the string will be adjusted accordingly.
+  def bytesplice: (Integer start, int length, string str) -> String
+
+  # Replaces some or all of the content of `self` with `str`, and returns `self`. The portion of the string affected is determined using the same criteria as String#byteslice, except that `length` cannot be omitted. If the replacement string is not the same length as the text it is replacing, the string will be adjusted accordingly.
+  def bytesplice: (int start, int length, string str, int str_start, int str_length) -> String
+
+  # Replaces some or all of the content of `self` with `str`, and returns `self`. The portion of the string affected is determined using the same criteria as String#byteslice, except that `length` cannot be omitted. If the replacement string is not the same length as the text it is replacing, the string will be adjusted accordingly.
+  def bytesplice: (range[int?] range, string str, ?range[int?] str_range) -> String
+
+  # Returns a string containing the characters in `self`; the first character is upcased; the remaining characters are downcased:
+  def capitalize: () -> String
+
+  # Returns a string containing the characters in `self`; the first character is upcased; the remaining characters are downcased:
+  def capitalize: (:ascii | :lithuanian | :turkic) -> String
+
+  # Returns a string containing the characters in `self`; the first character is upcased; the remaining characters are downcased:
+  def capitalize: (:lithuanian, :turkic) -> String
+
+  # Returns a string containing the characters in `self`; the first character is upcased; the remaining characters are downcased:
+  def capitalize: (:turkic, :lithuanian) -> String
+
+  # Upcases the first character in `self`; downcases the remaining characters; returns `self` if any changes were made, `nil` otherwise:
+  def capitalize!: () -> self?
+
+  # Upcases the first character in `self`; downcases the remaining characters; returns `self` if any changes were made, `nil` otherwise:
+  def capitalize!: (:ascii | :lithuanian | :turkic) -> self?
+
+  # Upcases the first character in `self`; downcases the remaining characters; returns `self` if any changes were made, `nil` otherwise:
+  def capitalize!: (:lithuanian, :turkic) -> self?
+
+  # Upcases the first character in `self`; downcases the remaining characters; returns `self` if any changes were made, `nil` otherwise:
+  def capitalize!: (:turkic, :lithuanian) -> self?
+
+  # See [Case Mapping](rdoc-ref:case_mapping.rdoc).
+  def casecmp: (string other) -> (-1 | 0 | 1)
+
+  # See [Case Mapping](rdoc-ref:case_mapping.rdoc).
+  def casecmp: (untyped) -> (-1 | 0 | 1)?
+
+  # Returns `true` if `self` and `other_string` are equal after Unicode case folding, otherwise `false`:
+  def casecmp?: (string other) -> bool
+
+  # Returns `true` if `self` and `other_string` are equal after Unicode case folding, otherwise `false`:
+  def casecmp?: (untyped) -> bool?
+
+  # Returns a centered copy of `self`.
+  def center: (int width, ?string pad_string) -> String
+
+  # Returns an array of the characters in `self`:
+  def chars: () -> Array[String]
+
+  # Returns an array of the characters in `self`:
+  def chars: () { (String char) -> void } -> String
+
+  # Returns a new string copied from `self`, with trailing characters possibly removed:
+  def chomp: (?string? separator) -> String
+
+  # Like String#chomp, but modifies `self` in place; returns `nil` if no modification made, `self` otherwise.
+  def chomp!: (nil) -> nil
+
+  # Like String#chomp, but modifies `self` in place; returns `nil` if no modification made, `self` otherwise.
+  def chomp!: (?string? separator) -> self?
+
+  # Returns a new string copied from `self`, with trailing characters possibly removed.
+  def chop: () -> String
+
+  # Like String#chop, but modifies `self` in place; returns `nil` if `self` is empty, `self` otherwise.
+  def chop!: () -> self?
+
+  # Returns a string containing the first character of `self`:
+  def chr: () -> String
+
+  # Removes the contents of `self`:
+  def clear: () -> String
+
+  # Returns an array of the codepoints in `self`; each codepoint is the integer value for a character:
+  def codepoints: () -> Array[Integer]
+
+  # Returns an array of the codepoints in `self`; each codepoint is the integer value for a character:
+  def codepoints: () { (Integer codepoint) -> void } -> String
+
+  # Concatenates each object in `objects` to `self` and returns `self`:
+  def concat: (*string | Integer string_or_codepoints) -> String
+
+  # Returns the total number of characters in `self` that are specified by the given `selectors` (see [Multiple Character Selectors](rdoc-ref:character_selectors.rdoc@Multiple+Character+Selectors)):
+  def count: (selector selector_0, *selector more_selectors) -> Integer
+
+  # Returns the string generated by calling `crypt(3)` standard library function with `str` and `salt_str`, in this order, as its arguments. Please do not use this method any longer. It is legacy; provided only for backward compatibility with ruby scripts in earlier days. It is bad to use in contemporary programs for several reasons:
+  def crypt: (string salt_str) -> String
+
+  # Alias for `-@`. Returns a frozen, possibly pre-existing copy of the string.
+  def dedup: () -> String
+
+  # Returns a copy of `self` with characters specified by `selectors` removed (see [Multiple Character Selectors](rdoc-ref:character_selectors.rdoc@Multiple+Character+Selectors)):
+  def delete: (selector selector_0, *selector more_selectors) -> String
+
+  # Like String#delete, but modifies `self` in place. Returns `self` if any changes were made, `nil` otherwise.
+  def delete!: (selector selector_0, *selector more_selectors) -> self?
+
+  # Returns a copy of `self` with leading substring `prefix` removed:
+  def delete_prefix: (string prefix) -> String
+
+  # Like String#delete_prefix, except that `self` is modified in place. Returns `self` if the prefix is removed, `nil` otherwise.
+  def delete_prefix!: (string prefix) -> self?
+
+  # Returns a copy of `self` with trailing substring `suffix` removed:
+  def delete_suffix: (string suffix) -> String
+
+  # Like String#delete_suffix, except that `self` is modified in place. Returns `self` if the suffix is removed, `nil` otherwise.
+  def delete_suffix!: (string suffix) -> self?
+
+  # Returns a string containing the downcased characters in `self`:
+  def downcase: () -> String
+
+  # Returns a string containing the downcased characters in `self`:
+  def downcase: (:ascii | :fold | :lithuanian | :turkic) -> String
+
+  # Returns a string containing the downcased characters in `self`:
+  def downcase: (:lithuanian, :turkic) -> String
+
+  # Returns a string containing the downcased characters in `self`:
+  def downcase: (:turkic, :lithuanian) -> String
+
+  # Downcases the characters in `self`; returns `self` if any changes were made, `nil` otherwise:
+  def downcase!: () -> self?
+
+  # Downcases the characters in `self`; returns `self` if any changes were made, `nil` otherwise:
+  def downcase!: (:ascii | :fold | :lithuanian | :turkic) -> self?
+
+  # Downcases the characters in `self`; returns `self` if any changes were made, `nil` otherwise:
+  def downcase!: (:lithuanian, :turkic) -> self?
+
+  # Downcases the characters in `self`; returns `self` if any changes were made, `nil` otherwise:
+  def downcase!: (:turkic, :lithuanian) -> self?
+
+  # Returns a printable version of `self`, enclosed in double-quotes, with special characters escaped, and with non-printing characters replaced by hexadecimal notation:
+  def dump: () -> String
+
+  # Calls the given block with each successive byte from `self`; returns `self`:
+  def each_byte: () -> Enumerator[Integer, self]
+
+  # Calls the given block with each successive byte from `self`; returns `self`:
+  def each_byte: () { (Integer byte) -> void } -> String
+
+  # Calls the given block with each successive character from `self`; returns `self`:
+  def each_char: () -> Enumerator[String, self]
+
+  # Calls the given block with each successive character from `self`; returns `self`:
+  def each_char: () { (String char) -> void } -> String
+
+  # Calls the given block with each successive codepoint from `self`; each codepoint is the integer value for a character; returns `self`:
+  def each_codepoint: () -> Enumerator[Integer, self]
+
+  # Calls the given block with each successive codepoint from `self`; each codepoint is the integer value for a character; returns `self`:
+  def each_codepoint: () { (Integer codepoint) -> void } -> String
+
+  # Calls the given block with each successive grapheme cluster from `self` (see [Unicode Grapheme Cluster Boundaries](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries) ); returns `self`:
+  def each_grapheme_cluster: () -> Enumerator[String, self]
+
+  # Calls the given block with each successive grapheme cluster from `self` (see [Unicode Grapheme Cluster Boundaries](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries) ); returns `self`:
+  def each_grapheme_cluster: () { (String grapheme_cluter) -> void } -> String
+
+  # With a block given, forms the substrings ("lines") that are the result of splitting `self` at each occurrence of the given line separator `line_sep`; passes each line to the block; returns `self`:
+  def each_line: (?string? separator, ?chomp: boolish) -> Enumerator[String, self]
+
+  # With a block given, forms the substrings ("lines") that are the result of splitting `self` at each occurrence of the given line separator `line_sep`; passes each line to the block; returns `self`:
+  def each_line: (?string? separator, ?chomp: boolish) { (String line) -> void } -> String
+
+  # Returns `true` if the length of `self` is zero, `false` otherwise:
+  def empty?: () -> bool
+
+  # Returns a copy of `self` transcoded as determined by `dst_encoding`. By default, raises an exception if `self` contains an invalid byte or a character not defined in `dst_encoding`; that behavior may be modified by encoding options; see below.
+  def encode: (?encoding source_encoding, ?encoding? from_encoding, ?invalid: :replace ?, ?undef: :replace ?, ?replace: string?, ?xml: (:text | :attr)?, ?newline: (:universal | :crlf | :cr | :lf)?, ?universal_newline: boolish, ?cr_newline: boolish, ?crlf_newline: boolish, ?lf_newline: boolish, ?fallback: ^(String) -> string? | Method | _EncodeFallbackAref) -> String
+
+  # Like #encode, but applies encoding changes to `self`; returns `self`.
+  def encode!: (?encoding source_encoding, ?encoding? from_encoding, ?invalid: :replace ?, ?undef: :replace ?, ?replace: string?, ?xml: (:text | :attr)?, ?newline: (:universal | :crlf | :cr | :lf)?, ?universal_newline: boolish, ?cr_newline: boolish, ?crlf_newline: boolish, ?lf_newline: boolish, ?fallback: ^(String) -> string? | Method | _EncodeFallbackAref) -> String
+
+  # Returns the Encoding object that represents the encoding of obj.
+  def encoding: () -> Encoding
+
+  # Returns whether `self` ends with any of the given `strings`.
+  def end_with?: (*string suffixes) -> bool
+
+  # Returns `true` if `object` has the same length and content; as `self`; `false` otherwise:
+  def eql?: (untyped other) -> bool
+
+  # Changes the encoding of `self` to `encoding`, which may be a string encoding name or an Encoding object; returns self:
+  def force_encoding: (encoding enc) -> String
+
+  # Prevent further mutation of the receiver. An attempt to modify a frozen string raises `FrozenError`.
+  def freeze: () -> String
+
+  # Returns the byte at zero-based `index` as an integer, or `nil` if `index` is out of range:
+  def getbyte: (int index) -> Integer?
+
+  # Returns an array of the grapheme clusters in `self` (see [Unicode Grapheme Cluster Boundaries](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries) ):
+  def grapheme_clusters: () -> Array[String]
+
+  # Returns an array of the grapheme clusters in `self` (see [Unicode Grapheme Cluster Boundaries](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries) ):
+  def grapheme_clusters: () { (String grapheme_cluter) -> void } -> String
+
+  # Returns a copy of `self` with all occurrences of the given `pattern` replaced.
+  def gsub: (Regexp | string pattern, string | hash[String, _ToS] replacement) -> String
+
+  # Returns a copy of `self` with all occurrences of the given `pattern` replaced.
+  def gsub: (Regexp | string pattern) -> Enumerator[String, String]
+
+  # Returns a copy of `self` with all occurrences of the given `pattern` replaced.
+  def gsub: (Regexp | string pattern) { (String match) -> _ToS } -> String
+
+  # Performs the specified substring replacement(s) on `self`; returns `self` if any replacement occurred, `nil` otherwise.
+  def gsub!: (Regexp | string pattern, string | hash[String, _ToS] replacement) -> self?
+
+  # Performs the specified substring replacement(s) on `self`; returns `self` if any replacement occurred, `nil` otherwise.
+  def gsub!: (Regexp | string pattern) -> Enumerator[String, self?]
+
+  # Performs the specified substring replacement(s) on `self`; returns `self` if any replacement occurred, `nil` otherwise.
+  def gsub!: (Regexp | string pattern) { (String match) -> _ToS } -> self?
+
+  # Returns the integer hash value for `self`. The value is based on the length, content and encoding of `self`.
+  def hash: () -> Integer
+
+  # Interprets the leading substring of `self` as a string of hexadecimal digits (with an optional sign and an optional `0x`) and returns the corresponding number; returns zero if there is no such leading substring:
+  def hex: () -> Integer
+
+  # s = 'foo' s.include?('f') # => true s.include?('fo') # => true s.include?('food') # => false
+  def include?: (string other_string) -> bool
+
+  # Returns the integer index of the first match for the given argument, or `nil` if none found; the search of `self` is forward, and begins at position `offset` (in characters).
+  def index: (Regexp | string pattern, ?int offset) -> Integer?
+
+  # Inserts the given `other_string` into `self`; returns `self`.
+  def insert: (int index, string other_str) -> String
+
+  # Returns a printable version of `self`, enclosed in double-quotes, and with special characters escaped:
+  def inspect: () -> String
+
+  # Returns the `Symbol` corresponding to *str*, creating the symbol if it did not previously exist. See Symbol#id2name.
+  def intern: () -> Symbol
+
+  # Returns the count of characters (not bytes) in `self`:
+  def length: () -> Integer
+
+  # Forms substrings ("lines") of `self` according to the given arguments (see String#each_line for details); returns the lines in an array.
+  def lines: (?string? separator, ?chomp: boolish) -> Array[String]
+
+  # Forms substrings ("lines") of `self` according to the given arguments (see String#each_line for details); returns the lines in an array.
+  def lines: (?string? separator, ?chomp: boolish) { (String line) -> void } -> String
+
+  # Returns a left-justified copy of `self`.
+  def ljust: (int size, ?string pad_string) -> String
+
+  # Returns a copy of `self` with leading whitespace removed; see [Whitespace in Strings](rdoc-ref:String@Whitespace+in+Strings):
+  def lstrip: () -> String
+
+  # Like String#lstrip, except that any modifications are made in `self`; returns `self` if any modification are made, `nil` otherwise.
+  def lstrip!: () -> self?
+
+  # Returns a MatchData object (or `nil`) based on `self` and the given `pattern`.
+  def match: (Regexp | string pattern, ?int offset) -> MatchData?
+
+  # Returns a MatchData object (or `nil`) based on `self` and the given `pattern`.
+  def match: (Regexp | string pattern, ?int offset) { (MatchData matchdata) -> T } -> T?
+
+  # Returns `true` or `false` based on whether a match is found for `self` and `pattern`.
+  def match?: (Regexp | string pattern, ?int offset) -> bool
+
+  # Alias for `succ`. Returns the successor to `self`. The successor is calculated by incrementing characters.
+  def next: () -> ::String
+
+  # Alias for `succ!`. Equivalent to String#succ, but modifies `self` in place; returns `self`.
+  def next!: () -> String
+
+  # Interprets the leading substring of `self` as a string of octal digits (with an optional sign) and returns the corresponding number; returns zero if there is no such leading substring:
+  def oct: () -> Integer
+
+  # Returns the integer ordinal of the first character of `self`:
+  def ord: () -> Integer
+
+  # Returns a 3-element array of substrings of `self`.
+  def partition: (Regexp | string pattern) -> [ String, String, String ]
+
+  # Prepends each string in `other_strings` to `self` and returns `self`:
+  def prepend: (*string other_strings) -> String
+
+  # Replaces the contents of `self` with the contents of `other_string`:
+  def replace: (string other_string) -> String
+
+  # Returns a new string with the characters from `self` in reverse order.
+  def reverse: () -> String
+
+  # Returns `self` with its characters reversed:
+  def reverse!: () -> String
+
+  # Returns the Integer index of the *last* occurrence of the given `substring`, or `nil` if none found:
+  def rindex: (Regexp | string pattern, ?int offset) -> Integer?
+
+  # Returns a right-justified copy of `self`.
+  def rjust: (int size, ?string pad_string) -> String
+
+  # Returns a 3-element array of substrings of `self`.
+  def rpartition: (Regexp | string pattern) -> [ String, String, String ]
+
+  # Returns a copy of the receiver with trailing whitespace removed; see [Whitespace in Strings](rdoc-ref:String@Whitespace+in+Strings):
+  def rstrip: () -> String
+
+  # Like String#rstrip, except that any modifications are made in `self`; returns `self` if any modification are made, `nil` otherwise.
+  def rstrip!: () -> self?
+
+  # Matches a pattern against `self`; the pattern is:
+  def scan: (Regexp pattern) -> Array[String | Array[String?]]
+
+  # Matches a pattern against `self`; the pattern is:
+  def scan: (Regexp pattern) { (String | Array[String?] matches) -> void } -> String
+
+  # Matches a pattern against `self`; the pattern is:
+  def scan: (string pattern) -> Array[String]
+
+  # Matches a pattern against `self`; the pattern is:
+  def scan: (string pattern) { (String match) -> void } -> String
+
+  # Returns a copy of `self` with each invalid byte sequence replaced by the given `replacement_string`.
+  def scrub: (?string? replacement) -> String
+
+  # Returns a copy of `self` with each invalid byte sequence replaced by the given `replacement_string`.
+  def scrub: (?nil) { (String bytes) -> string } -> String
+
+  # Like String#scrub, except that any replacements are made in `self`.
+  def scrub!: (?string? replacement) -> String
+
+  # Like String#scrub, except that any replacements are made in `self`.
+  def scrub!: (?nil) { (String bytes) -> string } -> String
+
+  # Sets the byte at zero-based `index` to `integer`; returns `integer`:
+  def setbyte: (int index, T byte) -> T
+
+  # Alias for `length`. Returns the count of characters (not bytes) in `self`:
+  def size: () -> ::Integer
+
+  # Alias for `[]`. Returns the substring of `self` specified by the arguments. See examples at [String Slices](rdoc-ref:String@String+Slices).
+  def slice: (::int start, ?::int length) -> ::String?
+
+  # Alias for `[]`. Returns the substring of `self` specified by the arguments. See examples at [String Slices](rdoc-ref:String@String+Slices).
+  def slice: (::range[::int?] range) -> ::String?
+
+  # Alias for `[]`. Returns the substring of `self` specified by the arguments. See examples at [String Slices](rdoc-ref:String@String+Slices).
+  def slice: (::Regexp regexp, ?::MatchData::capture backref) -> ::String?
+
+  # Alias for `[]`. Returns the substring of `self` specified by the arguments. See examples at [String Slices](rdoc-ref:String@String+Slices).
+  def slice: (::String substring) -> ::String?
+
+  # Removes and returns the substring of `self` specified by the arguments. See [String Slices](rdoc-ref:String@String+Slices).
+  def slice!: (int index, ?int length) -> String?
+
+  # Removes and returns the substring of `self` specified by the arguments. See [String Slices](rdoc-ref:String@String+Slices).
+  def slice!: (range[int?] range) -> String?
+
+  # Removes and returns the substring of `self` specified by the arguments. See [String Slices](rdoc-ref:String@String+Slices).
+  def slice!: (String substring) -> String?
+
+  # Removes and returns the substring of `self` specified by the arguments. See [String Slices](rdoc-ref:String@String+Slices).
+  def slice!: (Regexp regexp, ?MatchData::capture backref) -> String?
+
+  # Returns an array of substrings of `self` that are the result of splitting `self` at each occurrence of the given field separator `field_sep`.
+  def split: (?Regexp | string | nil pattern, ?int limit) -> Array[String]
+
+  # Returns an array of substrings of `self` that are the result of splitting `self` at each occurrence of the given field separator `field_sep`.
+  def split: (?Regexp | string | nil pattern, ?int limit) { (String substring) -> void } -> String
+
+  # Returns a copy of `self` with characters specified by `selectors` "squeezed" (see [Multiple Character Selectors](rdoc-ref:character_selectors.rdoc@Multiple+Character+Selectors)):
+  def squeeze: (*selector selectors) -> String
+
+  # Like String#squeeze, but modifies `self` in place. Returns `self` if any changes were made, `nil` otherwise.
+  def squeeze!: (*selector selectors) -> self?
+
+  # Returns whether `self` starts with any of the given `string_or_regexp`.
+  def start_with?: (*Regexp | string prefixes) -> bool
+
+  # Returns a copy of the receiver with leading and trailing whitespace removed; see [Whitespace in Strings](rdoc-ref:String@Whitespace+in+Strings):
+  def strip: () -> String
+
+  # Like String#strip, except that any modifications are made in `self`; returns `self` if any modification are made, `nil` otherwise.
+  def strip!: () -> self?
+
+  # Returns a copy of `self` with only the first occurrence (not all occurrences) of the given `pattern` replaced.
+  def sub: (Regexp | string pattern, string | hash[String, _ToS] replacement) -> String
+
+  # Returns a copy of `self` with only the first occurrence (not all occurrences) of the given `pattern` replaced.
+  def sub: (Regexp | string pattern) { (String match) -> _ToS } -> String
+
+  # Replaces the first occurrence (not all occurrences) of the given `pattern` on `self`; returns `self` if a replacement occurred, `nil` otherwise.
+  def sub!: (Regexp | string pattern, string | hash[String, _ToS] replacement) -> self?
+
+  # Replaces the first occurrence (not all occurrences) of the given `pattern` on `self`; returns `self` if a replacement occurred, `nil` otherwise.
+  def sub!: (Regexp | string pattern) { (String match) -> _ToS } -> self?
+
+  # Returns the successor to `self`. The successor is calculated by incrementing characters.
+  def succ: () -> String
+
+  # Equivalent to String#succ, but modifies `self` in place; returns `self`.
+  def succ!: () -> String
+
+  # Returns a basic `n`-bit checksum of the characters in `self`; the checksum is the sum of the binary value of each byte in `self`, modulo `2**n - 1`:
+  def sum: (?int bits) -> Integer
+
+  # Returns a string containing the characters in `self`, with cases reversed; each uppercase character is downcased; each lowercase character is upcased:
+  def swapcase: () -> String
+
+  # Returns a string containing the characters in `self`, with cases reversed; each uppercase character is downcased; each lowercase character is upcased:
+  def swapcase: (:ascii | :lithuanian | :turkic) -> String
+
+  # Returns a string containing the characters in `self`, with cases reversed; each uppercase character is downcased; each lowercase character is upcased:
+  def swapcase: (:lithuanian, :turkic) -> String
+
+  # Returns a string containing the characters in `self`, with cases reversed; each uppercase character is downcased; each lowercase character is upcased:
+  def swapcase: (:turkic, :lithuanian) -> String
+
+  # Upcases each lowercase character in `self`; downcases uppercase character; returns `self` if any changes were made, `nil` otherwise:
+  def swapcase!: () -> self?
+
+  # Upcases each lowercase character in `self`; downcases uppercase character; returns `self` if any changes were made, `nil` otherwise:
+  def swapcase!: (:ascii | :lithuanian | :turkic) -> self?
+
+  # Upcases each lowercase character in `self`; downcases uppercase character; returns `self` if any changes were made, `nil` otherwise:
+  def swapcase!: (:lithuanian, :turkic) -> self?
+
+  # Upcases each lowercase character in `self`; downcases uppercase character; returns `self` if any changes were made, `nil` otherwise:
+  def swapcase!: (:turkic, :lithuanian) -> self?
+
+  # Returns `self` interpreted as a Complex object; leading whitespace and trailing garbage are ignored:
+  def to_c: () -> Complex
+
+  # Returns the result of interpreting leading characters in `self` as a Float:
+  def to_f: () -> Float
+
+  # Returns the result of interpreting leading characters in `self` as an integer in the given `base` (which must be in (0, 2..36)):
+  def to_i: (?int radix) -> Integer
+
+  # Returns the result of interpreting leading characters in `str` as a rational. Leading whitespace and extraneous characters past the end of a valid number are ignored. Digit sequences can be separated by an underscore. If there is not a valid number at the start of `str`, zero is returned. This method never raises an exception.
+  def to_r: () -> Rational
+
+  # Returns `self` if `self` is a `String`, or `self` converted to a `String` if `self` is a subclass of `String`.
+  def to_s: () -> String
+
+  # Alias for `to_s`. Returns `self` if `self` is a `String`, or `self` converted to a `String` if `self` is a subclass of `String`.
+  def to_str: () -> ::String
+
+  # Alias for `intern`. Returns the `Symbol` corresponding to *str*, creating the symbol if it did not previously exist. See Symbol#id2name.
+  def to_sym: () -> ::Symbol
+
+  # Returns a copy of `self` with each character specified by string `selector` translated to the corresponding character in string `replacements`. The correspondence is *positional*:
+  def tr: (selector source, string relpacement) -> String
+
+  # Like String#tr, but modifies `self` in place. Returns `self` if any changes were made, `nil` otherwise.
+  def tr!: (selector source, string relpacement) -> self?
+
+  # Like String#tr, but also squeezes the modified portions of the translated string; returns a new string (translated and squeezed).
+  def tr_s: (selector source, string replacement) -> String
+
+  # Like String#tr_s, but modifies `self` in place. Returns `self` if any changes were made, `nil` otherwise.
+  def tr_s!: (selector source, string replacement) -> self?
+
+  # Returns an unescaped version of `self`:
+  def undump: () -> String
+
+  # Returns a copy of `self` with [Unicode normalization](https://unicode.org/reports/tr15) applied.
+  def unicode_normalize: (?:nfc | :nfd | :nfkc | :nfkd form) -> String
+
+  # Like String#unicode_normalize, except that the normalization is performed on `self`.
+  def unicode_normalize!: (?:nfc | :nfd | :nfkc | :nfkd form) -> String
+
+  # Returns `true` if `self` is in the given `form` of Unicode normalization, `false` otherwise. The `form` must be one of `:nfc`, `:nfd`, `:nfkc`, or `:nfkd`.
+  def unicode_normalized?: (?:nfc | :nfd | :nfkc | :nfkd) -> bool
+
+  # Extracts data from `self`.
+  def unpack: (string template, ?offset: int) -> Array[Integer | Float | String | nil]
+
+  # Extracts data from `self`.
+  def unpack: (string template, ?offset: int) { (Integer | Float | String | nil value) -> void } -> nil
+
+  # Like String#unpack, but unpacks and returns only the first extracted object. See [Packed Data](rdoc-ref:packed_data.rdoc).
+  def unpack1: (string template, ?offset: int) -> (Integer | Float | String)?
+
+  # Returns a string containing the upcased characters in `self`:
+  def upcase: () -> String
+
+  # Returns a string containing the upcased characters in `self`:
+  def upcase: (:ascii | :lithuanian | :turkic) -> String
+
+  # Returns a string containing the upcased characters in `self`:
+  def upcase: (:lithuanian, :turkic) -> String
+
+  # Returns a string containing the upcased characters in `self`:
+  def upcase: (:turkic, :lithuanian) -> String
+
+  # Upcases the characters in `self`; returns `self` if any changes were made, `nil` otherwise:
+  def upcase!: () -> self?
+
+  # Upcases the characters in `self`; returns `self` if any changes were made, `nil` otherwise:
+  def upcase!: (:ascii | :lithuanian | :turkic) -> self?
+
+  # Upcases the characters in `self`; returns `self` if any changes were made, `nil` otherwise:
+  def upcase!: (:lithuanian, :turkic) -> self?
+
+  # Upcases the characters in `self`; returns `self` if any changes were made, `nil` otherwise:
+  def upcase!: (:turkic, :lithuanian) -> self?
+
+  # With a block given, calls the block with each `String` value returned by successive calls to String#succ; the first value is `self`, the next is `self.succ`, and so on; the sequence terminates when value `other_string` is reached; returns `self`:
+  def upto: (string other_string, ?boolish exclusive) -> Enumerator[String, self]
+
+  # With a block given, calls the block with each `String` value returned by successive calls to String#succ; the first value is `self`, the next is `self.succ`, and so on; the sequence terminates when value `other_string` is reached; returns `self`:
+  def upto: (string other_string, ?boolish exclusive) { (String s) -> void } -> String
+
+  # Returns `true` if `self` is encoded correctly, `false` otherwise:
+  def valid_encoding?: () -> bool
+end

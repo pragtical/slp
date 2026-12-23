@@ -1,0 +1,16 @@
+--- The pre element represents a block of preformatted text, in which structure is represented by typographic conventions rather than by elements.
+---@element pre
+
+--- Contains the _preferred_ count of characters that a line should have. It was a non-standard synonym of `width`. To achieve such an effect, use CSS `width` instead.
+---@attribute cols
+---@scope pre
+
+--- Contains the _preferred_ count of characters that a line should have. Though technically still implemented, this attribute has no visual effect; to achieve such an effect, use CSS `width` instead.
+---@attribute width
+---@scope pre
+
+--- Is a _hint_ indicating how the overflow must happen. In modern browser this hint is ignored and no visual effect results in its present; to achieve such an effect, use CSS `white-space` instead.
+---@attribute wrap
+---@scope pre
+---@value hard
+---@value soft

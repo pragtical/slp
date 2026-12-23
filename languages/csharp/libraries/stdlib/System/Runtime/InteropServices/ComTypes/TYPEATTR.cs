@@ -1,0 +1,62 @@
+using System.Runtime.InteropServices.ComTypes;
+
+/// <summary>Contains attributes of a `UCOMITypeInfo`.</summary>
+public struct TYPEATTR {
+
+  /// <summary>Specifies the byte alignment for an instance of this type.</summary>
+  public short cbAlignment;
+
+  /// <summary>The size of an instance of this type.</summary>
+  public int cbSizeInstance;
+
+  /// <summary>The size of this type's virtual method table (VTBL).</summary>
+  public short cbSizeVft;
+
+  /// <summary>Indicates the number of functions on the interface this structure describes.</summary>
+  public short cFuncs;
+
+  /// <summary>Indicates the number of implemented interfaces on the interface this structure describes.</summary>
+  public short cImplTypes;
+
+  /// <summary>Indicates the number of variables and data fields on the interface described by this structure.</summary>
+  public short cVars;
+
+  /// <summary>Reserved for future use.</summary>
+  public int dwReserved;
+
+  /// <summary>The GUID of the type information.</summary>
+  public Guid guid;
+
+  /// <summary>IDL attributes of the described type.</summary>
+  public IDLDESC idldescType;
+
+  /// <summary>Locale of member names and documentation strings.</summary>
+  public int lcid;
+
+  /// <summary>Reserved for future use.</summary>
+  public IntPtr lpstrSchema;
+
+  /// <summary>A constant used with the `System.Runtime.InteropServices.TYPEATTR.memidConstructor` and `System.Runtime.InteropServices.TYPEATTR.memidDestructor` fields.</summary>
+  public const int MEMBER_ID_NIL;
+
+  /// <summary>ID of constructor, or `System.Runtime.InteropServices.TYPEATTR.MEMBER_ID_NIL` if none.</summary>
+  public int memidConstructor;
+
+  /// <summary>ID of destructor, or `System.Runtime.InteropServices.TYPEATTR.MEMBER_ID_NIL` if none.</summary>
+  public int memidDestructor;
+
+  /// <summary>If `System.Runtime.InteropServices.TYPEATTR.typekind` == `System.Runtime.InteropServices.TYPEKIND.TKIND_ALIAS`, specifies the type for which this type is an alias.</summary>
+  public TYPEDESC tdescAlias;
+
+  /// <summary>A `System.Runtime.InteropServices.TYPEKIND` value describing the type this information describes.</summary>
+  public TYPEKIND typekind;
+
+  /// <summary>Major version number.</summary>
+  public short wMajorVerNum;
+
+  /// <summary>Minor version number.</summary>
+  public short wMinorVerNum;
+
+  /// <summary>A `System.Runtime.InteropServices.TYPEFLAGS` value describing this information.</summary>
+  public TYPEFLAGS wTypeFlags;
+}

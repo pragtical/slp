@@ -1,0 +1,72 @@
+--- uppercase Greek letter (ordinary).
+---@directive Gamma
+---@syntax \Gamma
+
+--- Lowercase Greek letter (ordinary).
+---@directive gamma
+---@syntax \gamma
+
+--- Greatest common divisor \gcd
+---@directive gcd
+---@syntax \gcd
+
+--- Greater than or equal to (relation). This is a synonym for \geq.
+---@directive ge
+---@syntax \ge
+
+--- Greater than or equal to (relation). This is a synonym for \ge.
+---@directive geq
+---@syntax \geq
+
+--- Is assigned the value (relation). Synonym: \leftarrow.
+---@directive gets
+---@syntax \gets
+
+--- Much greater than (relation). Similar: much less than \ll.
+---@directive gg
+---@syntax \gg
+
+--- Refer to a glossary entry. The entries are declared with \newglossaryentry (\newglossaryentry).
+---@directive gls
+---@syntax \gls{label}
+
+--- Any place where you may write an integer, or a TeX dimen, or TeX glue, or muglue, you can instead write an expression to compute that type of quantity.
+---@directive glueexpr
+---@syntax \glueexpr expression
+
+--- Declare a list of directories to search for graphics files. This allows you to later say something like \includegraphics{lion.png} instead of having to give its path.
+---@directive graphicspath
+---@syntax \graphicspath{list of directories inside curly braces}
+
+--- graphpap Draw a coordinate grid. Requires the graphpap package. The grid's origin is (x_init,y_init). Grid lines come every spacing units (the default is 10). The grid extends x_dimen units to the right and y_dimen units up. All arguments must be positive integers.
+---@directive graphpaper
+---@syntax \graphpaper(x_init,y_init)(x_dimen,y_dimen)
+---@example \graphpaper[spacing](x_init,y_init)(x_dimen,y_dimen)
+
+--- Math grave accent
+---@directive grave
+---@syntax \grave
+
+--- , , , Double and single angle quotation marks, commonly used in French. The commands @guillemotleft and @guillemotright are synonyms for @guillemet...; these are misspellings inherited from Adobe. (Guillemots are seabirds; guillemets are French quotes.)
+---@directive guillemetleft
+---@syntax \guillemetleft
+
+--- , , , Double and single angle quotation marks, commonly used in French. The commands @guillemotleft and @guillemotright are synonyms for @guillemet...; these are misspellings inherited from Adobe. (Guillemots are seabirds; guillemets are French quotes.)
+---@directive guillemetright
+---@syntax \guillemetright
+
+--- , , , Double and single angle quotation marks, commonly used in French. The commands @guillemotleft and @guillemotright are synonyms for @guillemet...; these are misspellings inherited from Adobe. (Guillemots are seabirds; guillemets are French quotes.)
+---@directive guillemotleft
+---@syntax \guillemotleft
+
+--- , , , Double and single angle quotation marks, commonly used in French. The commands @guillemotleft and @guillemotright are synonyms for @guillemet...; these are misspellings inherited from Adobe. (Guillemots are seabirds; guillemets are French quotes.)
+---@directive guillemotright
+---@syntax \guillemotright
+
+--- , , , Double and single angle quotation marks, commonly used in French. The commands @guillemotleft and @guillemotright are synonyms for @guillemet...; these are misspellings inherited from Adobe. (Guillemots are seabirds; guillemets are French quotes.)
+---@directive guilsinglleft
+---@syntax \guilsinglleft
+
+--- , , , Double and single angle quotation marks, commonly used in French. The commands @guillemotleft and @guillemotright are synonyms for @guillemet...; these are misspellings inherited from Adobe. (Guillemots are seabirds; guillemets are French quotes.)
+---@directive guilsinglright
+---@syntax \guilsinglright

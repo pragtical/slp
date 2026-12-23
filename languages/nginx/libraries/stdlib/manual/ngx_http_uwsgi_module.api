@@ -1,0 +1,339 @@
+--- This directive appeared in version 1.29.3.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_uwsgi_module
+---@syntax uwsgi_allow_upstream string ...;
+
+--- This directive appeared in version 1.29.3.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_allow_upstream
+---@syntax uwsgi_allow_upstream string ...;
+
+--- Makes outgoing connections to a uwsgi server originate from the specified local IP address with an optional port (1.11.2). Parameter value can contain variables (1.3.12). The special value off (1.3.12) cancels the effect of the uwsgi_bind directive inherited from the previous configuration level, which allows the system to auto-assign the local IP address and port.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_bind
+---@syntax uwsgi_bind address [transparent] | off;
+
+--- This directive appeared in version 1.29.3.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_bind_dynamic
+---@syntax uwsgi_bind_dynamic on | off;
+
+--- Sets the size of the buffer used for reading the first part of the response received from the uwsgi server. This part usually contains a small response header; if it exceeds the buffer size, the response is considered invalid. By default, the buffer size is equal to one memory page. This is either 4K or 8K, depending on a platform. It can be made smaller, however.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_buffer_size
+---@syntax uwsgi_buffer_size size;
+
+--- Enables or disables buffering of responses from the uwsgi server.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_buffering
+---@syntax uwsgi_buffering on | off;
+
+--- Sets the number and size of the buffers used for reading a response from the uwsgi server, for a single connection. By default, the buffer size is equal to one memory page. This is either 4K or 8K, depending on a platform.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_buffers
+---@syntax uwsgi_buffers number size;
+
+--- When buffering of responses from the uwsgi server is enabled, limits the total size of buffers that can be busy sending a response to the client while the response is not yet fully read. In the meantime, the rest of the buffers can be used for reading the response and, if needed, buffering part of the response to a temporary file. By default, size is limited by the size of two buffers set by the uwsgi_buffer_size and uwsgi_buffers directives.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_busy_buffers_size
+---@syntax uwsgi_busy_buffers_size size;
+
+--- Defines a shared memory zone used for caching. The same zone can be used in several places. Parameter value can contain variables (1.7.9). The off parameter disables caching inherited from the previous configuration level.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_cache
+---@syntax uwsgi_cache zone | off;
+
+--- This directive appeared in version 1.11.10.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_cache_background_update
+---@syntax uwsgi_cache_background_update on | off;
+
+--- Defines conditions under which the response will not be taken from a cache. If at least one value of the string parameters is not empty and is not equal to “0” then the response will not be taken from the cache:
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_cache_bypass
+---@syntax uwsgi_cache_bypass string ...;
+
+--- Defines a key for caching, for example
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_cache_key
+---@syntax uwsgi_cache_key string;
+
+--- This directive appeared in version 1.1.12.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_cache_lock
+---@syntax uwsgi_cache_lock on | off;
+
+--- This directive appeared in version 1.7.8.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_cache_lock_age
+---@syntax uwsgi_cache_lock_age time;
+
+--- This directive appeared in version 1.1.12.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_cache_lock_timeout
+---@syntax uwsgi_cache_lock_timeout time;
+
+--- This directive appeared in version 1.11.6.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_cache_max_range_offset
+---@syntax uwsgi_cache_max_range_offset number;
+
+--- If the client request method is listed in this directive then the response will be cached. “GET” and “HEAD” methods are always added to the list, though it is recommended to specify them explicitly. See also the uwsgi_no_cache directive.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_cache_methods
+---@syntax uwsgi_cache_methods GET | HEAD | POST ...;
+
+--- Sets the number of requests after which the response will be cached.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_cache_min_uses
+---@syntax uwsgi_cache_min_uses number;
+
+--- Sets the path and other parameters of a cache. Cache data are stored in files. The file name in a cache is a result of applying the MD5 function to the cache key. The levels parameter defines hierarchy levels of a cache: from 1 to 3, each level accepts values 1 or 2. For example, in the following configuration
+--- Valid contexts: `http`.
+---@directive uwsgi_cache_path
+---@syntax uwsgi_cache_path path [levels=levels] [use_temp_path=on|off] keys_zone=name:size [inactive=time] [max_size=size] [min_free=size] [manager_files=number] [manager_sleep=time] [manager_threshold=time] [loader_files=number] [loader_sleep=time] [loader_threshold=time] [purger=on|off] [purger_files=number] [purger_sleep=time] [purger_threshold=time];
+
+--- This directive appeared in version 1.5.7.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_cache_purge
+---@syntax uwsgi_cache_purge string ...;
+
+--- This directive appeared in version 1.5.7.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_cache_revalidate
+---@syntax uwsgi_cache_revalidate on | off;
+
+--- Determines in which cases a stale cached response can be used when an error occurs during communication with the uwsgi server. The directive’s parameters match the parameters of the uwsgi_next_upstream directive.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_cache_use_stale
+---@syntax uwsgi_cache_use_stale error | timeout | invalid_header | updating | http_500 | http_503 | http_403 | http_404 | http_429 | off ...;
+
+--- Sets caching time for different response codes. For example, the following directives
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_cache_valid
+---@syntax uwsgi_cache_valid [code ...] time;
+
+--- Defines a timeout for establishing a connection with a uwsgi server. It should be noted that this timeout cannot usually exceed 75 seconds.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_connect_timeout
+---@syntax uwsgi_connect_timeout time;
+
+--- This directive appeared in version 1.7.7.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_force_ranges
+---@syntax uwsgi_force_ranges on | off;
+
+--- By default, nginx does not pass the header fields “Status” and “X-Accel-...” from the response of a uwsgi server to a client. The uwsgi_hide_header directive sets additional fields that will not be passed. If, on the contrary, the passing of fields needs to be permitted, the uwsgi_pass_header directive can be used.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_hide_header
+---@syntax uwsgi_hide_header field;
+
+--- Determines whether the connection with a uwsgi server should be closed when a client closes the connection without waiting for a response.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ignore_client_abort
+---@syntax uwsgi_ignore_client_abort on | off;
+
+--- Disables processing of certain response header fields from the uwsgi server. The following fields can be ignored: “X-Accel-Redirect”, “X-Accel-Expires”, “X-Accel-Limit-Rate” (1.1.6), “X-Accel-Buffering” (1.1.6), “X-Accel-Charset” (1.1.6), “Expires”, “Cache-Control”, “Set-Cookie” (0.8.44), and “Vary” (1.7.7).
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ignore_headers
+---@syntax uwsgi_ignore_headers field ...;
+
+--- Determines whether a uwsgi server responses with codes greater than or equal to 300 should be passed to a client or be intercepted and redirected to nginx for processing with the error_page directive.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_intercept_errors
+---@syntax uwsgi_intercept_errors on | off;
+
+--- This directive appeared in version 1.7.7.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_limit_rate
+---@syntax uwsgi_limit_rate rate;
+
+--- When buffering of responses from the uwsgi server is enabled, and the whole response does not fit into the buffers set by the uwsgi_buffer_size and uwsgi_buffers directives, a part of the response can be saved to a temporary file. This directive sets the maximum size of the temporary file. The size of data written to the temporary file at a time is set by the uwsgi_temp_file_write_size directive.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_max_temp_file_size
+---@syntax uwsgi_max_temp_file_size size;
+
+--- Sets the value of the modifier1 field in the uwsgi packet header.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_modifier1
+---@syntax uwsgi_modifier1 number;
+
+--- Sets the value of the modifier2 field in the uwsgi packet header.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_modifier2
+---@syntax uwsgi_modifier2 number;
+
+--- Specifies in which cases a request should be passed to the next server:
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_next_upstream
+---@syntax uwsgi_next_upstream error | timeout | denied | invalid_header | http_500 | http_503 | http_403 | http_404 | http_429 | non_idempotent | off ...;
+
+--- This directive appeared in version 1.7.5.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_next_upstream_timeout
+---@syntax uwsgi_next_upstream_timeout time;
+
+--- This directive appeared in version 1.7.5.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_next_upstream_tries
+---@syntax uwsgi_next_upstream_tries number;
+
+--- Defines conditions under which the response will not be saved to a cache. If at least one value of the string parameters is not empty and is not equal to “0” then the response will not be saved:
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_no_cache
+---@syntax uwsgi_no_cache string ...;
+
+--- Sets a parameter that should be passed to the uwsgi server. The value can contain text, variables, and their combination. These directives are inherited from the previous configuration level if and only if there are no uwsgi_param directives defined on the current level.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_param
+---@syntax uwsgi_param parameter value [if_not_empty];
+
+--- Sets the protocol and address of a uwsgi server. As a protocol, “uwsgi” or “suwsgi” (secured uwsgi, uwsgi over SSL) can be specified. The address can be specified as a domain name or IP address, and a port:
+--- Valid contexts: `location, if in location`.
+---@directive uwsgi_pass
+---@syntax uwsgi_pass [protocol://]address;
+
+--- Permits passing otherwise disabled header fields from a uwsgi server to a client.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_pass_header
+---@syntax uwsgi_pass_header field;
+
+--- Indicates whether the original request body is passed to the uwsgi server. See also the uwsgi_pass_request_headers directive.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_pass_request_body
+---@syntax uwsgi_pass_request_body on | off;
+
+--- Indicates whether the header fields of the original request are passed to the uwsgi server. See also the uwsgi_pass_request_body directive.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_pass_request_headers
+---@syntax uwsgi_pass_request_headers on | off;
+
+--- Defines a timeout for reading a response from the uwsgi server. The timeout is set only between two successive read operations, not for the transmission of the whole response. If the uwsgi server does not transmit anything within this time, the connection is closed.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_read_timeout
+---@syntax uwsgi_read_timeout time;
+
+--- This directive appeared in version 1.7.11.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_request_buffering
+---@syntax uwsgi_request_buffering on | off;
+
+--- This directive appeared in version 1.29.3.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_request_dynamic
+---@syntax uwsgi_request_dynamic on | off;
+
+--- Sets a timeout for transmitting a request to the uwsgi server. The timeout is set only between two successive write operations, not for the transmission of the whole request. If the uwsgi server does not receive anything within this time, the connection is closed.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_send_timeout
+---@syntax uwsgi_send_timeout time;
+
+--- This directive appeared in version 1.15.6.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_socket_keepalive
+---@syntax uwsgi_socket_keepalive on | off;
+
+--- This directive appeared in version 1.31.3.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_socket_rcvbuf
+---@syntax uwsgi_socket_rcvbuf size;
+
+--- This directive appeared in version 1.31.3.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_socket_sndbuf
+---@syntax uwsgi_socket_sndbuf size;
+
+--- This directive appeared in version 1.7.8.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_certificate
+---@syntax uwsgi_ssl_certificate file;
+
+--- This directive appeared in version 1.27.4.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_certificate_cache
+---@syntax uwsgi_ssl_certificate_cache off;uwsgi_ssl_certificate_cache max=N [inactive=time] [valid=time];
+
+--- This directive appeared in version 1.7.8.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_certificate_key
+---@syntax uwsgi_ssl_certificate_key file;
+
+--- This directive appeared in version 1.5.8.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_ciphers
+---@syntax uwsgi_ssl_ciphers ciphers;
+
+--- This directive appeared in version 1.19.4.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_conf_command
+---@syntax uwsgi_ssl_conf_command name value;
+
+--- This directive appeared in version 1.7.0.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_crl
+---@syntax uwsgi_ssl_crl file;
+
+--- This directive appeared in version 1.27.2.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_key_log
+---@syntax uwsgi_ssl_key_log path;
+
+--- This directive appeared in version 1.7.0.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_name
+---@syntax uwsgi_ssl_name name;
+
+--- This directive appeared in version 1.7.8.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_password_file
+---@syntax uwsgi_ssl_password_file file;
+
+--- This directive appeared in version 1.5.8.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_protocols
+---@syntax uwsgi_ssl_protocols [SSLv2] [SSLv3] [TLSv1] [TLSv1.1] [TLSv1.2] [TLSv1.3];
+
+--- This directive appeared in version 1.7.0.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_server_name
+---@syntax uwsgi_ssl_server_name on | off;
+
+--- This directive appeared in version 1.5.8.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_session_reuse
+---@syntax uwsgi_ssl_session_reuse on | off;
+
+--- This directive appeared in version 1.7.0.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_trusted_certificate
+---@syntax uwsgi_ssl_trusted_certificate file;
+
+--- This directive appeared in version 1.7.0.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_verify
+---@syntax uwsgi_ssl_verify on | off;
+
+--- This directive appeared in version 1.7.0.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_ssl_verify_depth
+---@syntax uwsgi_ssl_verify_depth number;
+
+--- Enables saving of files to a disk. The on parameter saves files with paths corresponding to the directives alias or root. The off parameter disables saving of files. In addition, the file name can be set explicitly using the string with variables:
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_store
+---@syntax uwsgi_store on | off | string;
+
+--- Sets access permissions for newly created files and directories, e.g.:
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_store_access
+---@syntax uwsgi_store_access users:permissions ...;
+
+--- Limits the size of data written to a temporary file at a time, when buffering of responses from the uwsgi server to temporary files is enabled. By default, size is limited by two buffers set by the uwsgi_buffer_size and uwsgi_buffers directives. The maximum size of a temporary file is set by the uwsgi_max_temp_file_size directive.
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_temp_file_write_size
+---@syntax uwsgi_temp_file_write_size size;
+
+--- Defines a directory for storing temporary files with data received from uwsgi servers. Up to three-level subdirectory hierarchy can be used underneath the specified directory. For example, in the following configuration
+--- Valid contexts: `http, server, location`.
+---@directive uwsgi_temp_path
+---@syntax uwsgi_temp_path path [level1 [level2 [level3]]];

@@ -1,0 +1,11 @@
+<*
+Use `import std::os::win32::wsa;` to access the target-specific declarations supported by your build.
+*>
+module std::os::win32::wsa;
+
+  <*
+    Platform type from `std::os::win32::wsa`. Use `wsa::WSAError` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  constset WSAError;

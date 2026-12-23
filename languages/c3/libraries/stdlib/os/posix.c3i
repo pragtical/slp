@@ -1,0 +1,634 @@
+<*
+Use `import std::os::posix;` to access the target-specific declarations supported by your build.
+*>
+module std::os::posix;
+
+  <*
+    Alias for `fn CInt(void** buffer, CInt size)` in `std::os::posix`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias BacktraceFn;
+
+  <*
+    Alias for `uint` in `std::os::posix`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias Mode_t;
+
+  <*
+    Alias for `fn void*(void*)` in `std::os::posix`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias PosixThreadFn;
+
+  <*
+    Platform type from `std::os::posix`. Use `posix::PosixUContext_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX) @feat(!DARWIN) @feat(!LINUX, !X86_64)`.
+  *>
+  alias PosixUContext_t;
+
+  <*
+    Alias for `posix_spawn` in `std::os::posix`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias spawn;
+
+  <*
+    Alias for `posix_spawn_file_actions_addclose` in `std::os::posix`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias spawn_file_actions_addclose;
+
+  <*
+    Alias for `posix_spawn_file_actions_adddup2` in `std::os::posix`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias spawn_file_actions_adddup2;
+
+  <*
+    Alias for `posix_spawn_file_actions_destroy` in `std::os::posix`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias spawn_file_actions_destroy;
+
+  <*
+    Alias for `posix_spawn_file_actions_init` in `std::os::posix`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias spawn_file_actions_init;
+
+  <*
+    Alias for `posix_spawnp` in `std::os::posix`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias spawnp;
+
+  <*
+    Use the named platform constant `posix::MAP_ANONYMOUS`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt MAP_ANONYMOUS;
+
+  <*
+    Use the named platform constant `posix::MAP_FILE`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt MAP_FILE;
+
+  <*
+    Use the named platform constant `posix::MAP_PRIVATE`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt MAP_PRIVATE;
+
+  <*
+    Use the named platform constant `posix::MAP_SHARED`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt MAP_SHARED;
+
+  <*
+    Use the named platform constant `posix::WNOHANG`. A target definition is `1`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt WNOHANG;
+
+  <*
+    Use the named platform constant `posix::WUNTRACES`. A target definition is `2`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt WUNTRACES;
+
+  <*
+    Use the named platform constant `posix::SC_PAGESIZE`. A target definition is `30`.
+
+    Availability: `@feat(POSIX) @feat(DARWIN)` or `@feat(POSIX) @feat(LINUX)`.
+  *>
+  const CInt _SC_PAGESIZE;
+
+  <*
+    Use the named platform constant `posix::WCOREFLAG`. A target definition is `0x80`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt __WCOREFLAG;
+
+  <*
+    Use the named platform constant `posix::W_CONTINUED`. A target definition is `0xffff`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt __W_CONTINUED;
+
+  <*
+    Use the named platform constant `posix::CLOCK_BOOTTIME`. A target definition is `CLOCK_UPTIME`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX, ANDROID)` or `@feat(OPENBSD)`.
+  *>
+  const CLOCK_BOOTTIME;
+
+  <*
+    Use the named platform constant `posix::CLOCK_BOOTTIME_ALARM`. A target definition is `9`.
+
+    Availability: `@feat(LINUX, ANDROID)`.
+  *>
+  const CLOCK_BOOTTIME_ALARM;
+
+  <*
+    Use the named platform constant `posix::CLOCK_MONOTONIC`. A target definition is `3`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX, ANDROID)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WASI)`.
+  *>
+  const CLOCK_MONOTONIC;
+
+  <*
+    Use the named platform constant `posix::CLOCK_MONOTONIC_COARSE`. A target definition is `CLOCK_MONOTONIC_FAST`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX, ANDROID)`.
+  *>
+  const CLOCK_MONOTONIC_COARSE;
+
+  <*
+    Use the named platform constant `posix::CLOCK_MONOTONIC_FAST`. A target definition is `12`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CLOCK_MONOTONIC_FAST;
+
+  <*
+    Use the named platform constant `posix::CLOCK_MONOTONIC_PRECISE`. A target definition is `11`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CLOCK_MONOTONIC_PRECISE;
+
+  <*
+    Use the named platform constant `posix::CLOCK_MONOTONIC_RAW`. A target definition is `4`.
+
+    Availability: `@feat(DARWIN)` or `@feat(LINUX, ANDROID)`.
+  *>
+  const CLOCK_MONOTONIC_RAW;
+
+  <*
+    Use the named platform constant `posix::CLOCK_MONOTONIC_RAW_APPROX`. A target definition is `5`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CLOCK_MONOTONIC_RAW_APPROX;
+
+  <*
+    Use the named platform constant `posix::CLOCK_PROCESS_CPUTIME_ID`. A target definition is `0x40000000`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX, ANDROID)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CLOCK_PROCESS_CPUTIME_ID;
+
+  <*
+    Use the named platform constant `posix::CLOCK_PROF`. A target definition is `2`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)`.
+  *>
+  const CLOCK_PROF;
+
+  <*
+    Use the named platform constant `posix::CLOCK_REALTIME`. A target definition is `0`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX, ANDROID)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WASI)`.
+  *>
+  const CLOCK_REALTIME;
+
+  <*
+    Use the named platform constant `posix::CLOCK_REALTIME_ALARM`. A target definition is `8`.
+
+    Availability: `@feat(LINUX, ANDROID)`.
+  *>
+  const CLOCK_REALTIME_ALARM;
+
+  <*
+    Use the named platform constant `posix::CLOCK_REALTIME_COARSE`. A target definition is `CLOCK_REALTIME_FAST`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX, ANDROID)`.
+  *>
+  const CLOCK_REALTIME_COARSE;
+
+  <*
+    Use the named platform constant `posix::CLOCK_REALTIME_FAST`. A target definition is `10`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CLOCK_REALTIME_FAST;
+
+  <*
+    Use the named platform constant `posix::CLOCK_REALTIME_PRECISE`. A target definition is `9`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CLOCK_REALTIME_PRECISE;
+
+  <*
+    Use the named platform constant `posix::CLOCK_SECOND`. A target definition is `13`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CLOCK_SECOND;
+
+  <*
+    Use the named platform constant `posix::CLOCK_TAI`. A target definition is `11`.
+
+    Availability: `@feat(LINUX, ANDROID)`.
+  *>
+  const CLOCK_TAI;
+
+  <*
+    Use the named platform constant `posix::CLOCK_THREAD_CPUTIME_ID`. A target definition is `0x20000000`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX, ANDROID)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CLOCK_THREAD_CPUTIME_ID;
+
+  <*
+    Use the named platform constant `posix::CLOCK_UPTIME`. A target definition is `5`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(OPENBSD)`.
+  *>
+  const CLOCK_UPTIME;
+
+  <*
+    Use the named platform constant `posix::CLOCK_UPTIME_FAST`. A target definition is `8`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CLOCK_UPTIME_FAST;
+
+  <*
+    Use the named platform constant `posix::CLOCK_UPTIME_PRECISE`. A target definition is `7`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CLOCK_UPTIME_PRECISE;
+
+  <*
+    Use the named platform constant `posix::CLOCK_UPTIME_RAW`. A target definition is `8`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CLOCK_UPTIME_RAW;
+
+  <*
+    Use the named platform constant `posix::CLOCK_UPTIME_RAW_APPROX`. A target definition is `9`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CLOCK_UPTIME_RAW_APPROX;
+
+  <*
+    Use the named platform constant `posix::CLOCK_VIRTUAL`. A target definition is `1`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(NETBSD)`.
+  *>
+  const CLOCK_VIRTUAL;
+
+  <*
+    Use the named platform constant `posix::DT_BLK`. A target definition is `6`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const DT_BLK;
+
+  <*
+    Use the named platform constant `posix::DT_CHR`. A target definition is `2`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const DT_CHR;
+
+  <*
+    Use the named platform constant `posix::DT_DIR`. A target definition is `4`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const DT_DIR;
+
+  <*
+    Use the named platform constant `posix::DT_FIFO`. A target definition is `1`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const DT_FIFO;
+
+  <*
+    Use the named platform constant `posix::DT_LNK`. A target definition is `10`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const DT_LNK;
+
+  <*
+    Use the named platform constant `posix::DT_REG`. A target definition is `8`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const DT_REG;
+
+  <*
+    Use the named platform constant `posix::DT_SOCK`. A target definition is `12`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const DT_SOCK;
+
+  <*
+    Use the named platform constant `posix::DT_UNKNOWN`. A target definition is `0`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const DT_UNKNOWN;
+
+  <*
+    Use the named platform constant `posix::DT_WHT`. A target definition is `14`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const DT_WHT;
+
+  <*
+    Use the named platform constant `posix::MADV_DONTNEED`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const MADV_DONTNEED;
+
+  <*
+    Use the named platform constant `posix::MADV_NORMAL`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const MADV_NORMAL;
+
+  <*
+    Use the named platform constant `posix::MADV_RANDOM`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const MADV_RANDOM;
+
+  <*
+    Use the named platform constant `posix::MADV_SEQUENTIAL`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const MADV_SEQUENTIAL;
+
+  <*
+    Use the named platform constant `posix::MADV_WILLNEED`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const MADV_WILLNEED;
+
+  <*
+    Use the named platform constant `posix::PROT_EXEC`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const PROT_EXEC;
+
+  <*
+    Use the named platform constant `posix::PROT_NONE`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const PROT_NONE;
+
+  <*
+    Use the named platform constant `posix::PROT_READ`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const PROT_READ;
+
+  <*
+    Use the named platform constant `posix::PROT_WRITE`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const PROT_WRITE;
+
+  <*
+    Use the named platform constant `posix::PTHREAD_MUTEX_ERRORCHECK`. A target definition is `env::LINUX || env::ANDROID || env::EMSCRIPTEN ? 2 : 1`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const PTHREAD_MUTEX_ERRORCHECK;
+
+  <*
+    Use the named platform constant `posix::PTHREAD_MUTEX_NORMAL`. A target definition is `0`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const PTHREAD_MUTEX_NORMAL;
+
+  <*
+    Use the named platform constant `posix::PTHREAD_MUTEX_RECURSIVE`. A target definition is `env::LINUX || env::ANDROID || env::EMSCRIPTEN ? 1 : 2`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const PTHREAD_MUTEX_RECURSIVE;
+
+  <*
+    Use the named platform constant `posix::REG_RIP`. A target definition is `16`.
+
+    Availability: `@feat(POSIX) @feat(LINUX) @feat(X86_64)`.
+  *>
+  const REG_RIP;
+
+  <*
+    Use the named platform constant `posix::MAP_FAILED`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const void* MAP_FAILED;
+
+  <*
+    Call `backtrace` from `std::os::posix`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX) @feat(!OPENBSD & !NETBSD)`.
+  *>
+  fn CInt backtrace(void** buffer, CInt size);
+
+  <*
+    Call `xdg_user_dir_lookup` from `std::os::posix`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  fn String? xdg_user_dir_lookup(Allocator allocator, String type);
+
+  <*
+    Call `install_signal_handler` from `std::os::posix`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  fn void install_signal_handler(CInt signal, SigActionFunction func);
+
+  <*
+    Call `wEXITSTATUS` from `std::os::posix`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  macro CInt wEXITSTATUS(CInt status);
+
+  <*
+    Call `wSTOPSIG` from `std::os::posix`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  macro CInt wSTOPSIG(CInt status);
+
+  <*
+    Call `wTERMSIG` from `std::os::posix`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  macro CInt wTERMSIG(CInt status);
+
+  <*
+    Call `wWCOREDUMP` from `std::os::posix`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  macro CInt wWCOREDUMP(CInt status);
+
+  <*
+    Call `w_EXITCODE` from `std::os::posix`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  macro CInt w_EXITCODE(CInt ret, CInt sig);
+
+  <*
+    Call `w_STOPCODE` from `std::os::posix`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  macro CInt w_STOPCODE(CInt sig);
+
+  <*
+    Call `wIFCONTINUED` from `std::os::posix`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  macro bool wIFCONTINUED(CInt status);
+
+  <*
+    Call `wIFEXITED` from `std::os::posix`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  macro bool wIFEXITED(CInt status);
+
+  <*
+    Call `wIFSIGNALED` from `std::os::posix`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  macro bool wIFSIGNALED(CInt status);
+
+  <*
+    Call `wIFSTOPPED` from `std::os::posix`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  macro bool wIFSTOPPED(CInt status);
+
+  <*
+    Call `stack_instruction` from `std::os::posix`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  macro void* stack_instruction(PosixUContext_t* uc);
+
+  <*
+    Platform type from `std::os::posix`. Use `posix::LibcFPState` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX) @feat(LINUX) @feat(X86_64)`.
+  *>
+  struct LibcFPState;
+
+  <*
+    Platform type from `std::os::posix`. Use `posix::MContext_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX) @feat(LINUX & AARCH64)` or `@feat(POSIX) @feat(LINUX) @feat(X86_64)`.
+  *>
+  struct MContext_t;
+
+  <*
+    Platform type from `std::os::posix`. Use `posix::PosixUContext_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX) @feat(DARWIN)` or `@feat(POSIX) @feat(LINUX & X86_64)`.
+  *>
+  struct PosixUContext_t;
+
+  <*
+    Platform type from `std::os::posix`. Use `posix::Posix_dirent` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  struct Posix_dirent;
+
+  <*
+    Platform type from `std::os::posix`. Use `posix::Posix_spawn_file_actions_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  struct Posix_spawn_file_actions_t;
+
+  <*
+    Platform type from `std::os::posix`. Use `posix::Posix_spawnattr_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  struct Posix_spawnattr_t;
+
+  <*
+    Platform type from `std::os::posix`. Use `posix::Pthread_sched_param` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX) @feat(DARWIN)`.
+  *>
+  struct Pthread_sched_param;
+
+  <*
+    Platform type from `std::os::posix`. Use `posix::DIRPtr` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  typedef DIRPtr;
+
+  <*
+    Platform type from `std::os::posix`. Use `posix::Greg_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX) @feat(LINUX) @feat(X86_64)`.
+  *>
+  typedef Greg_t;
+
+  <*
+    Platform type from `std::os::posix`. Use `posix::Pthread_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  typedef Pthread_t;

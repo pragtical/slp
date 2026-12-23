@@ -1,0 +1,1779 @@
+--- A `semicolon-separated list <CMake Language Lists>` of files or directories that will be removed as a part of the global `clean` target. It can be used to specify files and directories that are generated as part of building the target or that are directly associated with the target in some way (e.g. created as a result of running the target).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ADDITIONAL_CLEAN_FILES.html)
+---@property ADDITIONAL_CLEAN_FILES
+
+--- On AIX, CMake automatically exports all symbols from shared libraries, and from executables with the `ENABLE_EXPORTS` target property set. Explicitly disable this boolean property to suppress the behavior and export no symbols by default. In this case it is expected that the project will use other means to export some symbols.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AIX_EXPORT_ALL_SYMBOLS.html)
+---@property AIX_EXPORT_ALL_SYMBOLS
+
+--- On AIX, enable or disable creation of a shared library archive for a `SHARED` library target:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AIX_SHARED_LIBRARY_ARCHIVE.html)
+---@property AIX_SHARED_LIBRARY_ARCHIVE
+
+--- Read-only property containing the name of target aliased by this target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ALIASED_TARGET.html)
+---@property ALIASED_TARGET
+
+--- Read-only property indicating of whether an `ALIAS target <Alias Targets>` is globally visible.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ALIAS_GLOBAL.html)
+---@property ALIAS_GLOBAL
+
+--- Set the additional options for Android Ant build system. This is a string value containing all command line options for the Ant build. This property is initialized by the value of the `CMAKE_ANDROID_ANT_ADDITIONAL_OPTIONS` variable if it is set when a target is created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_ANT_ADDITIONAL_OPTIONS.html)
+---@property ANDROID_ANT_ADDITIONAL_OPTIONS
+
+--- When `Cross Compiling for Android with NVIDIA Nsight Tegra Visual Studio Edition`, this property sets the Android target API version (e.g. `15`). The version number must be a positive decimal integer. This property is initialized by the value of the `CMAKE_ANDROID_API` variable if it is set when a target is created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_API.html)
+---@property ANDROID_API
+
+--- Set the Android MIN API version (e.g. `9`). The version number must be a positive decimal integer. This property is initialized by the value of the `CMAKE_ANDROID_API_MIN` variable if it is set when a target is created. Native code builds using this API version.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_API_MIN.html)
+---@property ANDROID_API_MIN
+
+--- When `Cross Compiling for Android with NVIDIA Nsight Tegra Visual Studio Edition`, this property sets the Android target architecture.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_ARCH.html)
+---@property ANDROID_ARCH
+
+--- Set the Android assets directories to copy into the main assets folder before build. This a string property that contains the directory paths separated by semicolon. This property is initialized by the value of the `CMAKE_ANDROID_ASSETS_DIRECTORIES` variable if it is set when a target is created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_ASSETS_DIRECTORIES.html)
+---@property ANDROID_ASSETS_DIRECTORIES
+
+--- When `Cross Compiling for Android with NVIDIA Nsight Tegra Visual Studio Edition`, this property specifies whether to build an executable as an application package on Android.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_GUI.html)
+---@property ANDROID_GUI
+
+--- Set the Android property that specifies JAR dependencies. This is a string value property. This property is initialized by the value of the `CMAKE_ANDROID_JAR_DEPENDENCIES` variable if it is set when a target is created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_JAR_DEPENDENCIES.html)
+---@property ANDROID_JAR_DEPENDENCIES
+
+--- Set the Android property that specifies directories to search for the JAR libraries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_JAR_DIRECTORIES.html)
+---@property ANDROID_JAR_DIRECTORIES
+
+--- Set the Android property that defines the Java source code root directories. This a string property that contains the directory paths separated by semicolon. This property is initialized by the value of the `CMAKE_ANDROID_JAVA_SOURCE_DIR` variable if it is set when a target is created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_JAVA_SOURCE_DIR.html)
+---@property ANDROID_JAVA_SOURCE_DIR
+
+--- Set the Android property that specifies the .so dependencies. This is a string property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_NATIVE_LIB_DEPENDENCIES.html)
+---@property ANDROID_NATIVE_LIB_DEPENDENCIES
+
+--- Set the Android property that specifies directories to search for the `.so` libraries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_NATIVE_LIB_DIRECTORIES.html)
+---@property ANDROID_NATIVE_LIB_DIRECTORIES
+
+--- Set the Android property that defines the maximum number of a parallel Android NDK compiler processes (e.g. `4`). This property is initialized by the value of the `CMAKE_ANDROID_PROCESS_MAX` variable if it is set when a target is created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_PROCESS_MAX.html)
+---@property ANDROID_PROCESS_MAX
+
+--- When this property is set to true that enables the ProGuard tool to shrink, optimize, and obfuscate the code by removing unused code and renaming classes, fields, and methods with semantically obscure names. This property is initialized by the value of the `CMAKE_ANDROID_PROGUARD` variable if it is set when a target is created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_PROGUARD.html)
+---@property ANDROID_PROGUARD
+
+--- Set the Android property that specifies the location of the ProGuard config file. Leave empty to use the default one. This a string property that contains the path to ProGuard config file. This property is initialized by the value of the `CMAKE_ANDROID_PROGUARD_CONFIG_PATH` variable if it is set when a target is created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_PROGUARD_CONFIG_PATH.html)
+---@property ANDROID_PROGUARD_CONFIG_PATH
+
+--- Set the Android property that states the location of the secure properties file. This is a string property that contains the file path. This property is initialized by the value of the `CMAKE_ANDROID_SECURE_PROPS_PATH` variable if it is set when a target is created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_SECURE_PROPS_PATH.html)
+---@property ANDROID_SECURE_PROPS_PATH
+
+--- Set the Android property that defines whether or not to skip the Ant build step. This is a boolean property initialized by the value of the `CMAKE_ANDROID_SKIP_ANT_STEP` variable if it is set when a target is created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_SKIP_ANT_STEP.html)
+---@property ANDROID_SKIP_ANT_STEP
+
+--- When `Cross Compiling for Android with NVIDIA Nsight Tegra Visual Studio Edition`, this property specifies the type of STL support for the project. This is a string property that could set to the one of the following values:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ANDROID_STL_TYPE.html)
+---@property ANDROID_STL_TYPE
+
+--- Output directory in which to build `ARCHIVE <Archive Output Artifacts>` target files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ARCHIVE_OUTPUT_DIRECTORY.html)
+---@property ARCHIVE_OUTPUT_DIRECTORY
+
+--- Per-configuration output directory for `ARCHIVE <Archive Output Artifacts>` target files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ARCHIVE_OUTPUT_DIRECTORY_CONFIG.html)
+---@property ARCHIVE_OUTPUT_DIRECTORY_<CONFIG>
+
+--- Output name for `ARCHIVE <Archive Output Artifacts>` target files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ARCHIVE_OUTPUT_NAME.html)
+---@property ARCHIVE_OUTPUT_NAME
+
+--- Per-configuration output name for `ARCHIVE <Archive Output Artifacts>` target files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ARCHIVE_OUTPUT_NAME_CONFIG.html)
+---@property ARCHIVE_OUTPUT_NAME_<CONFIG>
+
+--- `AUTOGEN_BETTER_GRAPH_MULTI_CONFIG` is a boolean property that can be set on a target to have better dependency graph for multi-configuration generators. When this property is enabled, `CMake` will generate more per-config targets. Thus, the dependency graph will be more accurate for multi-configuration generators and some recompilations will be avoided.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOGEN_BETTER_GRAPH_MULTI_CONFIG.html)
+---@property AUTOGEN_BETTER_GRAPH_MULTI_CONFIG
+
+--- Directory where `AUTOMOC`, `AUTOUIC` and `AUTORCC` generate files for the target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOGEN_BUILD_DIR.html)
+---@property AUTOGEN_BUILD_DIR
+
+--- Command line length limit for autogen targets, i.e. `moc` or `uic`, that triggers the use of response files on Windows instead of passing all arguments to the command line.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOGEN_COMMAND_LINE_LENGTH_MAX.html)
+---@property AUTOGEN_COMMAND_LINE_LENGTH_MAX
+
+--- Switch for forwarding origin target dependencies to the corresponding `<ORIGIN>_autogen <<ORIGIN>_autogen>` target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOGEN_ORIGIN_DEPENDS.html)
+---@property AUTOGEN_ORIGIN_DEPENDS
+
+--- Number of parallel `moc` or `uic` processes to start when using `AUTOMOC` and `AUTOUIC`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOGEN_PARALLEL.html)
+---@property AUTOGEN_PARALLEL
+
+--- Additional target dependencies of the corresponding `<ORIGIN>_autogen <<ORIGIN>_autogen>` target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOGEN_TARGET_DEPENDS.html)
+---@property AUTOGEN_TARGET_DEPENDS
+
+--- `AUTOGEN_USE_SYSTEM_INCLUDE` is a boolean property that can be set on a target to indicate that the autogen target include directory should be added as a system include directory or normal include directory to the target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOGEN_USE_SYSTEM_INCLUDE.html)
+---@property AUTOGEN_USE_SYSTEM_INCLUDE
+
+--- Should the target be processed with auto-moc (for Qt projects).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOMOC.html)
+---@property AUTOMOC
+
+--- Boolean value used by `AUTOMOC` to determine if the compiler pre definitions file `moc_predefs.h` should be generated.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOMOC_COMPILER_PREDEFINES.html)
+---@property AUTOMOC_COMPILER_PREDEFINES
+
+--- Filter definitions used by `AUTOMOC` to extract file names from a source file that are registered as additional dependencies for the `moc` file of the source file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOMOC_DEPEND_FILTERS.html)
+---@property AUTOMOC_DEPEND_FILTERS
+
+--- `AUTOMOC_EXECUTABLE` is file path pointing to the `moc` executable to use for `AUTOMOC` enabled files. Setting this property will make CMake skip the automatic detection of the `moc` binary as well as the sanity-tests normally run to ensure that the binary is available and working as expected.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOMOC_EXECUTABLE.html)
+---@property AUTOMOC_EXECUTABLE
+
+--- Specifies zero or more include directories for AUTOMOC to pass explicitly to the Qt Meta-Object Compiler (`moc`) instead of automatically discovering a target's include directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOMOC_INCLUDE_DIRECTORIES.html)
+---@property AUTOMOC_INCLUDE_DIRECTORIES
+
+--- A `semicolon-separated list <CMake Language Lists>` of macro names used by `AUTOMOC` to determine if a C++ file needs to be processed by `moc`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOMOC_MACRO_NAMES.html)
+---@property AUTOMOC_MACRO_NAMES
+
+--- Additional options for `moc` when using `AUTOMOC`
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOMOC_MOC_OPTIONS.html)
+---@property AUTOMOC_MOC_OPTIONS
+
+--- When this property is `ON`, CMake will generate the `-p` path prefix option for `moc` on `AUTOMOC` enabled Qt targets.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOMOC_PATH_PREFIX.html)
+---@property AUTOMOC_PATH_PREFIX
+
+--- Should the target be processed with auto-rcc (for Qt projects).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTORCC.html)
+---@property AUTORCC
+
+--- `AUTORCC_EXECUTABLE` is file path pointing to the `rcc` executable to use for `AUTORCC` enabled files. Setting this property will make CMake skip the automatic detection of the `rcc` binary as well as the sanity-tests normally run to ensure that the binary is available and working as expected.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTORCC_EXECUTABLE.html)
+---@property AUTORCC_EXECUTABLE
+
+--- Additional options for `rcc` when using `AUTORCC`
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTORCC_OPTIONS.html)
+---@property AUTORCC_OPTIONS
+
+--- Should the target be processed with auto-uic (for Qt projects).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOUIC.html)
+---@property AUTOUIC
+
+--- `AUTOUIC_EXECUTABLE` is file path pointing to the `uic` executable to use for `AUTOUIC` enabled files. Setting this property will make CMake skip the automatic detection of the `uic` binary as well as the sanity-tests normally run to ensure that the binary is available and working as expected.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOUIC_EXECUTABLE.html)
+---@property AUTOUIC_EXECUTABLE
+
+--- Additional options for `uic` when using `AUTOUIC`
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOUIC_OPTIONS.html)
+---@property AUTOUIC_OPTIONS
+
+--- Search path list used by `AUTOUIC` to find included `.ui` files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/AUTOUIC_SEARCH_PATHS.html)
+---@property AUTOUIC_SEARCH_PATHS
+
+--- This read-only property reports the value of the `CMAKE_CURRENT_BINARY_DIR` variable in the directory in which the target was defined.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/BINARY_DIR.html)
+---@property BINARY_DIR
+
+--- A `semicolon-separated list <CMake Language Lists>` specifying runtime path (`RPATH`) entries to add to binaries linked in the build tree (for platforms that support it). By default, CMake sets the runtime path of binaries in the build tree to contain search paths it knows are needed to find the shared libraries they link. Projects may set `BUILD_RPATH` to specify additional search paths.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/BUILD_RPATH.html)
+---@property BUILD_RPATH
+
+--- Whether to use relative paths for the build `RPATH`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/BUILD_RPATH_USE_ORIGIN.html)
+---@property BUILD_RPATH_USE_ORIGIN
+
+--- `BUILD_WITH_INSTALL_NAME_DIR` is a boolean specifying whether the macOS `install_name` of a target in the build tree uses the directory given by `INSTALL_NAME_DIR`. This setting only applies to targets on macOS.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/BUILD_WITH_INSTALL_NAME_DIR.html)
+---@property BUILD_WITH_INSTALL_NAME_DIR
+
+--- `BUILD_WITH_INSTALL_RPATH` is a boolean specifying whether to link the target in the build tree with the `INSTALL_RPATH`. This takes precedence over `SKIP_BUILD_RPATH` and avoids the need for relinking before installation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/BUILD_WITH_INSTALL_RPATH.html)
+---@property BUILD_WITH_INSTALL_RPATH
+
+--- This target is a `CFBundle` on the macOS.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/BUNDLE.html)
+---@property BUNDLE
+
+--- The file extension used to name a `BUNDLE`, a `FRAMEWORK`, or a `MACOSX_BUNDLE` target on the macOS and iOS.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/BUNDLE_EXTENSION.html)
+---@property BUNDLE_EXTENSION
+
+--- By setting this target property, the target is configured to build with `C++/CLI` support.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMMON_LANGUAGE_RUNTIME.html)
+---@property COMMON_LANGUAGE_RUNTIME
+
+--- Properties which must be compatible with their link interface
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPATIBLE_INTERFACE_BOOL.html)
+---@property COMPATIBLE_INTERFACE_BOOL
+
+--- Properties whose maximum value from the link interface will be used.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPATIBLE_INTERFACE_NUMBER_MAX.html)
+---@property COMPATIBLE_INTERFACE_NUMBER_MAX
+
+--- Properties whose minimum value from the link interface will be used.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPATIBLE_INTERFACE_NUMBER_MIN.html)
+---@property COMPATIBLE_INTERFACE_NUMBER_MIN
+
+--- Properties which must be string-compatible with their link interface
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPATIBLE_INTERFACE_STRING.html)
+---@property COMPATIBLE_INTERFACE_STRING
+
+--- Preprocessor definitions for compiling a target's sources.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPILE_DEFINITIONS.html)
+---@property COMPILE_DEFINITIONS
+
+--- Ignored. See CMake Policy `CMP0043`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPILE_DEFINITIONS_CONFIG.html)
+---@property COMPILE_DEFINITIONS_<CONFIG>
+
+--- Compiler features enabled for this target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPILE_FEATURES.html)
+---@property COMPILE_FEATURES
+
+--- Additional flags to use when compiling this target's sources.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPILE_FLAGS.html)
+---@property COMPILE_FLAGS
+
+--- List of options to pass to the compiler.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPILE_OPTIONS.html)
+---@property COMPILE_OPTIONS
+
+--- Output name for the MS debug symbol `.pdb` file generated by the compiler while building source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPILE_PDB_NAME.html)
+---@property COMPILE_PDB_NAME
+
+--- Per-configuration output name for the MS debug symbol `.pdb` file generated by the compiler while building source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPILE_PDB_NAME_CONFIG.html)
+---@property COMPILE_PDB_NAME_<CONFIG>
+
+--- Output directory for the MS debug symbol `.pdb` file generated by the compiler while building source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPILE_PDB_OUTPUT_DIRECTORY.html)
+---@property COMPILE_PDB_OUTPUT_DIRECTORY
+
+--- Per-configuration output directory for the MS debug symbol `.pdb` file generated by the compiler while building source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPILE_PDB_OUTPUT_DIRECTORY_CONFIG.html)
+---@property COMPILE_PDB_OUTPUT_DIRECTORY_<CONFIG>
+
+--- Specify whether to treat warnings on compile as errors. If enabled, adds a flag to treat warnings on compile as errors. If the `cmake --compile-no-warning-as-error` option is given on the `cmake(1)` command line, this property is ignored.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPILE_WARNING_AS_ERROR.html)
+---@property COMPILE_WARNING_AS_ERROR
+
+--- List of wrapper names to be prepended to the compile commands for a target's sources.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/COMPILE_WRAPPERS.html)
+---@property COMPILE_WRAPPERS
+
+--- Old per-configuration target file base name. Use `OUTPUT_NAME_<CONFIG>` instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CONFIG_OUTPUT_NAME.html)
+---@property <CONFIG>_OUTPUT_NAME
+
+--- Postfix to append to the target file name for configuration `<CONFIG>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CONFIG_POSTFIX.html)
+---@property <CONFIG>_POSTFIX
+
+--- Use the given emulator to run executables created when crosscompiling. This command will be added as a prefix to `add_test`, `add_custom_command`, and `add_custom_target` commands for built target system executables.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CROSSCOMPILING_EMULATOR.html)
+---@property CROSSCOMPILING_EMULATOR
+
+--- List of architectures to generate device code for.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CUDA_ARCHITECTURES.html)
+---@property CUDA_ARCHITECTURES
+
+--- Compile CUDA sources to `.cubin` files instead of `.obj` files within `Object Libraries`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CUDA_CUBIN_COMPILATION.html)
+---@property CUDA_CUBIN_COMPILATION
+
+--- Boolean specifying whether compiler specific extensions are requested.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CUDA_EXTENSIONS.html)
+---@property CUDA_EXTENSIONS
+
+--- Compile CUDA sources to `.fatbin` files instead of `.obj` files within `Object Libraries`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CUDA_FATBIN_COMPILATION.html)
+---@property CUDA_FATBIN_COMPILATION
+
+--- Compile CUDA sources to `.optixir` files instead of `.obj` files within `Object Libraries`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CUDA_OPTIX_COMPILATION.html)
+---@property CUDA_OPTIX_COMPILATION
+
+--- Compile CUDA sources to `.ptx` files instead of `.obj` files within `Object Libraries`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CUDA_PTX_COMPILATION.html)
+---@property CUDA_PTX_COMPILATION
+
+--- CUDA only: Enables device linking for the specific library target where required.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CUDA_RESOLVE_DEVICE_SYMBOLS.html)
+---@property CUDA_RESOLVE_DEVICE_SYMBOLS
+
+--- Select the CUDA runtime library for use by compilers targeting the CUDA language.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CUDA_RUNTIME_LIBRARY.html)
+---@property CUDA_RUNTIME_LIBRARY
+
+--- CUDA only: Enables separate compilation of device code
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CUDA_SEPARABLE_COMPILATION.html)
+---@property CUDA_SEPARABLE_COMPILATION
+
+--- The CUDA/C++ standard whose features are requested to build this target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CUDA_STANDARD.html)
+---@property CUDA_STANDARD
+
+--- Boolean describing whether the value of `CUDA_STANDARD` is a requirement.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CUDA_STANDARD_REQUIRED.html)
+---@property CUDA_STANDARD_REQUIRED
+
+--- Boolean specifying whether compiler specific extensions are requested.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CXX_EXTENSIONS.html)
+---@property CXX_EXTENSIONS
+
+--- Semicolon-separated list of base directories of the target's default C++ module set (i.e. the file set with name and type `CXX_MODULES`). The property supports `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CXX_MODULE_DIRS.html)
+---@property CXX_MODULE_DIRS
+
+--- Semicolon-separated list of base directories of the target's `<NAME>` C++ module set, which has the set type `CXX_MODULES`. The property supports `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CXX_MODULE_DIRS_NAME.html)
+---@property CXX_MODULE_DIRS_<NAME>
+
+--- Semicolon-separated list of files in the target's default C++ module set, (i.e. the file set with name and type `CXX_MODULES`). If any of the paths are relative, they are computed relative to the target's source directory. The property supports `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CXX_MODULE_SET.html)
+---@property CXX_MODULE_SET
+
+--- Read-only list of the target's `PRIVATE` and `PUBLIC` C++ module sets (i.e. all file sets with the type `CXX_MODULES`). Files listed in these file sets are treated as source files for the purpose of IDE integration.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CXX_MODULE_SETS.html)
+---@property CXX_MODULE_SETS
+
+--- Semicolon-separated list of files in the target's `<NAME>` C++ module set, which has the set type `CXX_MODULES`. If any of the paths are relative, they are computed relative to the target's source directory. The property supports `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CXX_MODULE_SET_NAME.html)
+---@property CXX_MODULE_SET_<NAME>
+
+--- `CXX_SCAN_FOR_MODULES` is a boolean specifying whether CMake will scan C++ sources in the target for module dependencies. See also the `CXX_SCAN_FOR_MODULES` for per-source settings and `CXX_SCAN_FOR_MODULES` for file set settings. If either is set, it overrides the target-wide settings.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CXX_SCAN_FOR_MODULES.html)
+---@property CXX_SCAN_FOR_MODULES
+
+--- The C++ standard whose features are requested to build this target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CXX_STANDARD.html)
+---@property CXX_STANDARD
+
+--- Boolean describing whether the value of `CXX_STANDARD` is a requirement.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/CXX_STANDARD_REQUIRED.html)
+---@property CXX_STANDARD_REQUIRED
+
+--- Boolean specifying whether compiler specific extensions are requested.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/C_EXTENSIONS.html)
+---@property C_EXTENSIONS
+
+--- The C standard whose features are requested to build this target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/C_STANDARD.html)
+---@property C_STANDARD
+
+--- Boolean describing whether the value of `C_STANDARD` is a requirement.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/C_STANDARD_REQUIRED.html)
+---@property C_STANDARD_REQUIRED
+
+--- Sets the local debugger working directory for targets, specifically the process launched by the debugger.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/DEBUGGER_WORKING_DIRECTORY.html)
+---@property DEBUGGER_WORKING_DIRECTORY
+
+--- See target property `<CONFIG>_POSTFIX`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/DEBUG_POSTFIX.html)
+---@property DEBUG_POSTFIX
+
+--- Define a preprocessor symbol when compiling this target's sources.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/DEFINE_SYMBOL.html)
+---@property DEFINE_SYMBOL
+
+--- Set the WinCE project `AdditionalFiles` in `DeploymentTool` in `.vcproj` files generated by the `Visual Studio Generators`. This is useful when you want to debug on remote WinCE device. Specify additional files that will be copied to the device. For example:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/DEPLOYMENT_ADDITIONAL_FILES.html)
+---@property DEPLOYMENT_ADDITIONAL_FILES
+
+--- Set the WinCE project `RemoteDirectory` in `DeploymentTool` and `RemoteExecutable` in `DebuggerTool` in `.vcproj` files generated by the `Visual Studio Generators`. This is useful when you want to debug on remote WinCE device. For example:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/DEPLOYMENT_REMOTE_DIRECTORY.html)
+---@property DEPLOYMENT_REMOTE_DIRECTORY
+
+--- Deprecation message from imported target's developer.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/DEPRECATION.html)
+---@property DEPRECATION
+
+--- Disables the precompilation of header files specified by `PRECOMPILE_HEADERS` property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/DISABLE_PRECOMPILE_HEADERS.html)
+---@property DISABLE_PRECOMPILE_HEADERS
+
+--- This property controls whether the `SOVERSION` target property is added to the filename of generated DLL filenames for the Windows platform, which is selected when the `WIN32` variable is set.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/DLL_NAME_WITH_SOVERSION.html)
+---@property DLL_NAME_WITH_SOVERSION
+
+--- Specify the .NET SDK for C# projects. For example: `Microsoft.NET.Sdk`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/DOTNET_SDK.html)
+---@property DOTNET_SDK
+
+--- Specify the .NET target framework.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/DOTNET_TARGET_FRAMEWORK.html)
+---@property DOTNET_TARGET_FRAMEWORK
+
+--- Specify the .NET target framework version.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/DOTNET_TARGET_FRAMEWORK_VERSION.html)
+---@property DOTNET_TARGET_FRAMEWORK_VERSION
+
+--- Specify whether an executable or a shared library exports symbols.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ENABLE_EXPORTS.html)
+---@property ENABLE_EXPORTS
+
+--- Set this target property to a true (or false) value to exclude (or include) the target from the "all" target of the containing directory and its ancestors. If excluded, running e.g. `make` in the containing directory or its ancestors will not build the target by default.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/EXCLUDE_FROM_ALL.html)
+---@property EXCLUDE_FROM_ALL
+
+--- Exclude a target from the solution build configuration.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/EXCLUDE_FROM_DEFAULT_BUILD.html)
+---@property EXCLUDE_FROM_DEFAULT_BUILD
+
+--- Per-configuration version of target exclusion from `Build Solution`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/EXCLUDE_FROM_DEFAULT_BUILD_CONFIG.html)
+---@property EXCLUDE_FROM_DEFAULT_BUILD_<CONFIG>
+
+--- Enable/Disable output of a build database for a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/EXPORT_BUILD_DATABASE.html)
+---@property EXPORT_BUILD_DATABASE
+
+--- Enable/Disable output of compile commands during generation for a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/EXPORT_COMPILE_COMMANDS.html)
+---@property EXPORT_COMPILE_COMMANDS
+
+--- Experimental. Gated by `CMAKE_EXPERIMENTAL_EXPORT_PACKAGE_DEPENDENCIES`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/EXPORT_FIND_PACKAGE_NAME.html)
+---@property EXPORT_FIND_PACKAGE_NAME
+
+--- Exported name for target files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/EXPORT_NAME.html)
+---@property EXPORT_NAME
+
+--- This property affects the behavior of the `install(EXPORT)` and `export` commands when they install or export the target respectively. When `EXPORT_NO_SYSTEM` is set to true, those commands generate an imported target with `SYSTEM` property set to false.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/EXPORT_NO_SYSTEM.html)
+---@property EXPORT_NO_SYSTEM
+
+--- List additional properties to export for a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/EXPORT_PROPERTIES.html)
+---@property EXPORT_PROPERTIES
+
+--- A message to be displayed when the target is built.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/EchoString.html)
+---@property EchoString
+
+--- A target property that controls whether caching is enabled for the given target in the generated `fbuild.bff`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/FASTBUILD_CACHING.html)
+---@property FASTBUILD_CACHING
+
+--- A target property that controls whether distribution is enabled for the given target in the generated `fbuild.bff`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/FASTBUILD_DISTRIBUTION.html)
+---@property FASTBUILD_DISTRIBUTION
+
+--- Read-only list of the target's `PRIVATE` and `PUBLIC` file sets of type `<TYPE>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/FILE_SETS_TYPE.html)
+---@property FILE_SETS_<TYPE>
+
+--- Read-only list of the target's file set types.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/FILE_SET_TYPES.html)
+---@property FILE_SET_TYPES
+
+--- For IDEs that present targets using a folder hierarchy, this property specifies the name of the folder to place the target under. To nest folders, use `FOLDER` values such as `GUI/Dialogs` with `/` characters separating folder levels. Targets with no `FOLDER` property will appear as top level entities. Targets with the same `FOLDER` property value will appear in the same folder as siblings.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/FOLDER.html)
+---@property FOLDER
+
+--- Build `SHARED` or `STATIC` library as Framework Bundle on the macOS and iOS.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/FRAMEWORK.html)
+---@property FRAMEWORK
+
+--- Postfix to append to the framework file name for configuration `<CONFIG>`, when using a multi-config generator (like `Xcode` and `Ninja Multi-Config`).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/FRAMEWORK_MULTI_CONFIG_POSTFIX_CONFIG.html)
+---@property FRAMEWORK_MULTI_CONFIG_POSTFIX_<CONFIG>
+
+--- Version of a framework created using the `FRAMEWORK` target property (e.g. `A`).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/FRAMEWORK_VERSION.html)
+---@property FRAMEWORK_VERSION
+
+--- Please use the `Fortran_BUILDING_INTRINSIC_MODULES` instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/Fortran_BUILDING_INSTRINSIC_MODULES.html)
+---@property Fortran_BUILDING_INSTRINSIC_MODULES
+
+--- Instructs the CMake Fortran preprocessor that the target is building Fortran intrinsics for building a Fortran compiler.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/Fortran_BUILDING_INTRINSIC_MODULES.html)
+---@property Fortran_BUILDING_INTRINSIC_MODULES
+
+--- Set to `FIXED` or `FREE` to indicate the Fortran source layout.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/Fortran_FORMAT.html)
+---@property Fortran_FORMAT
+
+--- Specify output directory for Fortran modules provided by the target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/Fortran_MODULE_DIRECTORY.html)
+---@property Fortran_MODULE_DIRECTORY
+
+--- Control whether the Fortran source file should be unconditionally preprocessed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/Fortran_PREPROCESS.html)
+---@property Fortran_PREPROCESS
+
+--- Generator's file for this target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/GENERATOR_FILE_NAME.html)
+---@property GENERATOR_FILE_NAME
+
+--- `ON` / `OFF` boolean to determine if an executable target should be treated as an `Integrity Application`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/GHS_INTEGRITY_APP.html)
+---@property GHS_INTEGRITY_APP
+
+--- `ON` / `OFF` boolean to control if the project file for a target should be one single file or multiple files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/GHS_NO_SOURCE_GROUP_FILE.html)
+---@property GHS_NO_SOURCE_GROUP_FILE
+
+--- Convert GNU import library (`.dll.a`) to MS format (`.lib`).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/GNUtoMS.html)
+---@property GNUtoMS
+
+--- Link the target using the C++ linker tool (obsolete).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/HAS_CXX.html)
+---@property HAS_CXX
+
+--- Semicolon-separated list of base directories of the target's default header set (i.e. the file set with name and type `HEADERS`). The property supports `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/HEADER_DIRS.html)
+---@property HEADER_DIRS
+
+--- Semicolon-separated list of base directories of the target's `<NAME>` header set, which has the set type `HEADERS`. The property supports `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/HEADER_DIRS_NAME.html)
+---@property HEADER_DIRS_<NAME>
+
+--- Semicolon-separated list of files in the target's default header set, (i.e. the file set with name and type `HEADERS`). If any of the paths are relative, they are computed relative to the target's source directory. The property supports `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/HEADER_SET.html)
+---@property HEADER_SET
+
+--- Read-only list of the target's `PRIVATE` and `PUBLIC` header sets (i.e. all file sets with the type `HEADERS`). Files listed in these file sets are treated as source files for the purpose of IDE integration. The files also have their `HEADER_FILE_ONLY` property set to `TRUE`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/HEADER_SETS.html)
+---@property HEADER_SETS
+
+--- Semicolon-separated list of files in the target's `<NAME>` header set, which has the set type `HEADERS`. If any of the paths are relative, they are computed relative to the target's source directory. The property supports `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/HEADER_SET_NAME.html)
+---@property HEADER_SET_<NAME>
+
+--- List of GPU architectures to for which to generate device code. Architecture names are interpreted based on `CMAKE_HIP_PLATFORM`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/HIP_ARCHITECTURES.html)
+---@property HIP_ARCHITECTURES
+
+--- Boolean specifying whether compiler specific extensions are requested.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/HIP_EXTENSIONS.html)
+---@property HIP_EXTENSIONS
+
+--- The HIP/C++ standard requested to build this target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/HIP_STANDARD.html)
+---@property HIP_STANDARD
+
+--- Boolean describing whether the value of `HIP_STANDARD` is a requirement.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/HIP_STANDARD_REQUIRED.html)
+---@property HIP_STANDARD_REQUIRED
+
+--- Specify `#include` line transforms for dependencies in a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPLICIT_DEPENDS_INCLUDE_TRANSFORM.html)
+---@property IMPLICIT_DEPENDS_INCLUDE_TRANSFORM
+
+--- Read-only indication of whether a target is `IMPORTED`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED.html)
+---@property IMPORTED
+
+--- Property to define if the target uses `C++/CLI`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_COMMON_LANGUAGE_RUNTIME.html)
+---@property IMPORTED_COMMON_LANGUAGE_RUNTIME
+
+--- Configurations provided for an `imported target <Imported targets>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_CONFIGURATIONS.html)
+---@property IMPORTED_CONFIGURATIONS
+
+--- Preprocessor definitions for compiling an `IMPORTED` target's C++ module sources.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_CXX_MODULES_COMPILE_DEFINITIONS.html)
+---@property IMPORTED_CXX_MODULES_COMPILE_DEFINITIONS
+
+--- Compiler features enabled for this `IMPORTED` target's C++ modules.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_CXX_MODULES_COMPILE_FEATURES.html)
+---@property IMPORTED_CXX_MODULES_COMPILE_FEATURES
+
+--- List of options to pass to the compiler for this `IMPORTED` target's C++ modules.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_CXX_MODULES_COMPILE_OPTIONS.html)
+---@property IMPORTED_CXX_MODULES_COMPILE_OPTIONS
+
+--- A list of C++ module specifications available with the target for configuration `<CONFIG>`. Each item in the list is of the form `<NAME>=<INTERFACE>[,<BMI>]*` where `<NAME>` is the name of the module, `<INTERFACE>` is its module interface unit, and any number of available `<BMI>` files are provided.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_CXX_MODULES_CONFIG.html)
+---@property IMPORTED_CXX_MODULES_<CONFIG>
+
+--- List of preprocessor include file search directories when compiling C++ modules for `IMPORTED` targets.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_CXX_MODULES_INCLUDE_DIRECTORIES.html)
+---@property IMPORTED_CXX_MODULES_INCLUDE_DIRECTORIES
+
+--- List of direct dependencies to use for usage requirements for C++ modules in the target's C++ modules.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_CXX_MODULES_LINK_LIBRARIES.html)
+---@property IMPORTED_CXX_MODULES_LINK_LIBRARIES
+
+--- Indication of whether an `IMPORTED target <Imported Targets>` is globally visible.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_GLOBAL.html)
+---@property IMPORTED_GLOBAL
+
+--- Full path to the import library for an `IMPORTED <Imported Targets>` target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_IMPLIB.html)
+---@property IMPORTED_IMPLIB
+
+--- Full path to the `<CONFIG>`-specific import library for an `IMPORTED <Imported Targets>` target. This is the `<CONFIG>`-specific version of the `IMPORTED_IMPLIB` property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_IMPLIB_CONFIG.html)
+---@property IMPORTED_IMPLIB_<CONFIG>
+
+--- Specify the link library name for an `imported <Imported Targets>` `Interface Library <Interface Libraries>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_LIBNAME.html)
+---@property IMPORTED_LIBNAME
+
+--- Configuration names correspond to those provided by the project from which the target is imported.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_LIBNAME_CONFIG.html)
+---@property IMPORTED_LIBNAME_<CONFIG>
+
+--- Dependent shared libraries of an imported shared library.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_LINK_DEPENDENT_LIBRARIES.html)
+---@property IMPORTED_LINK_DEPENDENT_LIBRARIES
+
+--- Configuration names correspond to those provided by the project from which the target is imported. If set, this property completely overrides the generic property for the named configuration.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_LINK_DEPENDENT_LIBRARIES_CONFIG.html)
+---@property IMPORTED_LINK_DEPENDENT_LIBRARIES_<CONFIG>
+
+--- Languages compiled into an `IMPORTED` static library.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_LINK_INTERFACE_LANGUAGES.html)
+---@property IMPORTED_LINK_INTERFACE_LANGUAGES
+
+--- Configuration names correspond to those provided by the project from which the target is imported. If set, this property completely overrides the generic property for the named configuration.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_LINK_INTERFACE_LANGUAGES_CONFIG.html)
+---@property IMPORTED_LINK_INTERFACE_LANGUAGES_<CONFIG>
+
+--- Transitive link interface of an `IMPORTED` target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_LINK_INTERFACE_LIBRARIES.html)
+---@property IMPORTED_LINK_INTERFACE_LIBRARIES
+
+--- Configuration names correspond to those provided by the project from which the target is imported. If set, this property completely overrides the generic property for the named configuration.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_LINK_INTERFACE_LIBRARIES_CONFIG.html)
+---@property IMPORTED_LINK_INTERFACE_LIBRARIES_<CONFIG>
+
+--- Repetition count for cycles of `IMPORTED` static libraries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_LINK_INTERFACE_MULTIPLICITY.html)
+---@property IMPORTED_LINK_INTERFACE_MULTIPLICITY
+
+--- If set, this property completely overrides the generic property for the named configuration.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_LINK_INTERFACE_MULTIPLICITY_CONFIG.html)
+---@property IMPORTED_LINK_INTERFACE_MULTIPLICITY_<CONFIG>
+
+--- Full path to the main file on disk for an `IMPORTED <Imported Targets>` target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_LOCATION.html)
+---@property IMPORTED_LOCATION
+
+--- Full path to the `<CONFIG>`-specific main file on disk for an `IMPORTED <Imported Targets>` target. This is the `<CONFIG>`-specific version of the `IMPORTED_LOCATION` property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_LOCATION_CONFIG.html)
+---@property IMPORTED_LOCATION_<CONFIG>
+
+--- Specifies that an `IMPORTED` shared library target has no `soname`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_NO_SONAME.html)
+---@property IMPORTED_NO_SONAME
+
+--- Configuration names correspond to those provided by the project from which the target is imported.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_NO_SONAME_CONFIG.html)
+---@property IMPORTED_NO_SONAME_<CONFIG>
+
+--- `IMPORTED_NO_SYSTEM` is deprecated. Please use the following alternatives instead:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_NO_SYSTEM.html)
+---@property IMPORTED_NO_SYSTEM
+
+--- A `semicolon-separated list <CMake Language Lists>` of absolute paths to the object files on disk for an `imported <Imported targets>` `object library <object libraries>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_OBJECTS.html)
+---@property IMPORTED_OBJECTS
+
+--- `<CONFIG>`-specific version of `IMPORTED_OBJECTS` property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_OBJECTS_CONFIG.html)
+---@property IMPORTED_OBJECTS_<CONFIG>
+
+--- The `soname` of an `IMPORTED` target of shared library type.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_SONAME.html)
+---@property IMPORTED_SONAME
+
+--- Configuration names correspond to those provided by the project from which the target is imported.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORTED_SONAME_CONFIG.html)
+---@property IMPORTED_SONAME_<CONFIG>
+
+--- What comes before the import library name.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORT_PREFIX.html)
+---@property IMPORT_PREFIX
+
+--- What comes after the import library name.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IMPORT_SUFFIX.html)
+---@property IMPORT_SUFFIX
+
+--- List of preprocessor include file search directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INCLUDE_DIRECTORIES.html)
+---@property INCLUDE_DIRECTORIES
+
+--- Directory name for installed targets on Apple platforms.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INSTALL_NAME_DIR.html)
+---@property INSTALL_NAME_DIR
+
+--- `INSTALL_OBJECT_NAME_STRATEGY` is a string target property variable specifying the strategy to use when naming installed object files. The supported values are:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INSTALL_OBJECT_NAME_STRATEGY.html)
+---@property INSTALL_OBJECT_NAME_STRATEGY
+
+--- Controls whether the `install(DESTINATION)` for object libraries is used as-is or supplemented with conflict-avoiding subdirectories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INSTALL_OBJECT_ONLY_USE_DESTINATION.html)
+---@property INSTALL_OBJECT_ONLY_USE_DESTINATION
+
+--- Controls whether toolchain-defined rpaths should be removed during installation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INSTALL_REMOVE_ENVIRONMENT_RPATH.html)
+---@property INSTALL_REMOVE_ENVIRONMENT_RPATH
+
+--- The rpath to use for installed targets.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INSTALL_RPATH.html)
+---@property INSTALL_RPATH
+
+--- Add paths to linker search and installed rpath.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INSTALL_RPATH_USE_LINK_PATH.html)
+---@property INSTALL_RPATH_USE_LINK_PATH
+
+--- A `semicolon-separated list <CMake Language Lists>` of macro names for `AUTOMOC` to be propagated to consumers.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_AUTOMOC_MACRO_NAMES.html)
+---@property INTERFACE_AUTOMOC_MACRO_NAMES
+
+--- List of interface options to pass to uic.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_AUTOUIC_OPTIONS.html)
+---@property INTERFACE_AUTOUIC_OPTIONS
+
+--- List of public compile definitions requirements for a library.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_COMPILE_DEFINITIONS.html)
+---@property INTERFACE_COMPILE_DEFINITIONS
+
+--- List of public compile features requirements for a library.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_COMPILE_FEATURES.html)
+---@property INTERFACE_COMPILE_FEATURES
+
+--- List of public compile options requirements for a library.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_COMPILE_OPTIONS.html)
+---@property INTERFACE_COMPILE_OPTIONS
+
+--- List of public compile wrappers requirements for a library.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_COMPILE_WRAPPERS.html)
+---@property INTERFACE_COMPILE_WRAPPERS
+
+--- Read-only list of the target's `PUBLIC` C++ module sets (i.e. all file sets with the type `CXX_MODULES`). Files listed in these C++ module sets can be installed with `install(TARGETS)` and exported with `install(EXPORT)` and `export`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_CXX_MODULE_SETS.html)
+---@property INTERFACE_CXX_MODULE_SETS
+
+--- Read-only list of the target's `INTERFACE` and `PUBLIC` file sets of type `<TYPE>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_FILE_SETS_TYPE.html)
+---@property INTERFACE_FILE_SETS_<TYPE>
+
+--- Read-only list of the target's `INTERFACE` and `PUBLIC` header sets (i.e. all file sets with the type `HEADERS`). Files listed in these header sets can be installed with `install(TARGETS)` and exported with `install(EXPORT)` and `export`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_HEADER_SETS.html)
+---@property INTERFACE_HEADER_SETS
+
+--- Used to specify which `PUBLIC` and `INTERFACE` header sets of a target should be verified as interface headers.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_HEADER_SETS_TO_VERIFY.html)
+---@property INTERFACE_HEADER_SETS_TO_VERIFY
+
+--- List of public include directories requirements for a library.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_INCLUDE_DIRECTORIES.html)
+---@property INTERFACE_INCLUDE_DIRECTORIES
+
+--- Additional public interface files on which a target binary depends for linking.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_LINK_DEPENDS.html)
+---@property INTERFACE_LINK_DEPENDS
+
+--- List of public link directories requirements for a library.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_LINK_DIRECTORIES.html)
+---@property INTERFACE_LINK_DIRECTORIES
+
+--- List public interface libraries for a library.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_LINK_LIBRARIES.html)
+---@property INTERFACE_LINK_LIBRARIES
+
+--- List of libraries that consumers of this library should treat as direct link dependencies.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_LINK_LIBRARIES_DIRECT.html)
+---@property INTERFACE_LINK_LIBRARIES_DIRECT
+
+--- List of libraries that consumers of this library should *not* treat as direct link dependencies.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_LINK_LIBRARIES_DIRECT_EXCLUDE.html)
+---@property INTERFACE_LINK_LIBRARIES_DIRECT_EXCLUDE
+
+--- List of public link options requirements for a library.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_LINK_OPTIONS.html)
+---@property INTERFACE_LINK_OPTIONS
+
+--- List of public link wrappers requirements for a library.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_LINK_WRAPPERS.html)
+---@property INTERFACE_LINK_WRAPPERS
+
+--- Whether consumers need to create a position-independent target
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_POSITION_INDEPENDENT_CODE.html)
+---@property INTERFACE_POSITION_INDEPENDENT_CODE
+
+--- List of interface header files to precompile into consuming targets.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_PRECOMPILE_HEADERS.html)
+---@property INTERFACE_PRECOMPILE_HEADERS
+
+--- List of interface sources to compile into consuming targets.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_SOURCES.html)
+---@property INTERFACE_SOURCES
+
+--- Read-only list of the target's `INTERFACE` and `PUBLIC` source sets (i.e. all file sets with the type `SOURCES`). Files listed in these source sets can be installed with `install(TARGETS)` and exported with `install(EXPORT)` and `export`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_SOURCE_SETS.html)
+---@property INTERFACE_SOURCE_SETS
+
+--- List of public system include directories for a library.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_SYSTEM_INCLUDE_DIRECTORIES.html)
+---@property INTERFACE_SYSTEM_INCLUDE_DIRECTORIES
+
+--- Enable interprocedural optimization for a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERPROCEDURAL_OPTIMIZATION.html)
+---@property INTERPROCEDURAL_OPTIMIZATION
+
+--- Per-configuration interprocedural optimization for a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/INTERPROCEDURAL_OPTIMIZATION_CONFIG.html)
+---@property INTERPROCEDURAL_OPTIMIZATION_<CONFIG>
+
+--- `IOS_INSTALL_COMBINED` was designed to make universal binaries containing iOS/arm* device code paired with iOS Simulator/x86_64 code (or similar for other Apple embedded platforms). Universal binaries can only differentiate code based on CPU type, so this only made sense before the days of arm64 macOS machines (i.e. iOS Simulator/arm64). Apple now recommends xcframeworks, which contain multiple binaries for different platforms, for this use case.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/IOS_INSTALL_COMBINED.html)
+---@property IOS_INSTALL_COMBINED
+
+--- Specify relative output directory for ISPC headers provided by the target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ISPC_HEADER_DIRECTORY.html)
+---@property ISPC_HEADER_DIRECTORY
+
+--- Specify output suffix to be used for ISPC generated headers provided by the target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ISPC_HEADER_SUFFIX.html)
+---@property ISPC_HEADER_SUFFIX
+
+--- List of instruction set architectures to generate code for.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/ISPC_INSTRUCTION_SETS.html)
+---@property ISPC_INSTRUCTION_SETS
+
+--- Ninja only: Pool used for compiling.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/JOB_POOL_COMPILE.html)
+---@property JOB_POOL_COMPILE
+
+--- Ninja only: Pool used for linking.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/JOB_POOL_LINK.html)
+---@property JOB_POOL_LINK
+
+--- Ninja only: Pool used for generating pre-compiled headers.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/JOB_POOL_PRECOMPILE_HEADER.html)
+---@property JOB_POOL_PRECOMPILE_HEADER
+
+--- Specify a list of text labels associated with a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LABELS.html)
+---@property LABELS
+
+--- This property is implemented only when `<LANG>` is `C`, `CXX`, `OBJC` or `OBJCXX`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LANG_CLANG_TIDY.html)
+---@property <LANG>_CLANG_TIDY
+
+--- This property is implemented only when `<LANG>` is `C`, `CXX`, `OBJC` or `OBJCXX`, and only has an effect when `<LANG>_CLANG_TIDY` is set.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LANG_CLANG_TIDY_EXPORT_FIXES_DIR.html)
+---@property <LANG>_CLANG_TIDY_EXPORT_FIXES_DIR
+
+--- This property is implemented only when `<LANG>` is `C`, `CXX`, `Fortran`, `HIP`, `ISPC`, `OBJC`, `OBJCXX`, `CUDA`, or `SYCL`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LANG_COMPILER_LAUNCHER.html)
+---@property <LANG>_COMPILER_LAUNCHER
+
+--- This property is supported only when `<LANG>` is `C` or `CXX`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LANG_CPPCHECK.html)
+---@property <LANG>_CPPCHECK
+
+--- This property is supported only when `<LANG>` is `C` or `CXX`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LANG_CPPLINT.html)
+---@property <LANG>_CPPLINT
+
+--- The variations are:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LANG_EXTENSIONS.html)
+---@property <LANG>_EXTENSIONS
+
+--- This property is supported only when `<LANG>` is `C` or `CXX`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LANG_ICSTAT.html)
+---@property <LANG>_ICSTAT
+
+--- This property is implemented only when `<LANG>` is `C` or `CXX`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LANG_INCLUDE_WHAT_YOU_USE.html)
+---@property <LANG>_INCLUDE_WHAT_YOU_USE
+
+--- This property is implemented only when `<LANG>` is one of:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LANG_LINKER_LAUNCHER.html)
+---@property <LANG>_LINKER_LAUNCHER
+
+--- This property is implemented only when `<LANG>` is `C` or `CXX`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LANG_PVS_STUDIO.html)
+---@property <LANG>_PVS_STUDIO
+
+--- The variations are:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LANG_STANDARD.html)
+---@property <LANG>_STANDARD
+
+--- The variations are:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LANG_STANDARD_REQUIRED.html)
+---@property <LANG>_STANDARD_REQUIRED
+
+--- Value for symbol visibility compile flags
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LANG_VISIBILITY_PRESET.html)
+---@property <LANG>_VISIBILITY_PRESET
+
+--- Output directory in which to build `LIBRARY <Library Output Artifacts>` target files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LIBRARY_OUTPUT_DIRECTORY.html)
+---@property LIBRARY_OUTPUT_DIRECTORY
+
+--- Per-configuration output directory for `LIBRARY <Library Output Artifacts>` target files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LIBRARY_OUTPUT_DIRECTORY_CONFIG.html)
+---@property LIBRARY_OUTPUT_DIRECTORY_<CONFIG>
+
+--- Output name for `LIBRARY <Library Output Artifacts>` target files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LIBRARY_OUTPUT_NAME.html)
+---@property LIBRARY_OUTPUT_NAME
+
+--- Per-configuration output name for `LIBRARY <Library Output Artifacts>` target files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LIBRARY_OUTPUT_NAME_CONFIG.html)
+---@property LIBRARY_OUTPUT_NAME_<CONFIG>
+
+--- Specifies language whose compiler will invoke the linker.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINKER_LANGUAGE.html)
+---@property LINKER_LANGUAGE
+
+--- Specify which linker will be used for the link step. The property value may use `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINKER_TYPE.html)
+---@property LINKER_TYPE
+
+--- Additional files on which a target binary depends for linking.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_DEPENDS.html)
+---@property LINK_DEPENDS
+
+--- Do not depend on linked shared library files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_DEPENDS_NO_SHARED.html)
+---@property LINK_DEPENDS_NO_SHARED
+
+--- List of directories to use for the link step of shared library, module and executable targets.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_DIRECTORIES.html)
+---@property LINK_DIRECTORIES
+
+--- Additional flags to use when linking this target if it is a shared library, module library, or an executable. Static libraries need to use `STATIC_LIBRARY_OPTIONS` or `STATIC_LIBRARY_FLAGS` properties.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_FLAGS.html)
+---@property LINK_FLAGS
+
+--- Per-configuration linker flags for a `SHARED` library, `MODULE` or `EXECUTABLE` target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_FLAGS_CONFIG.html)
+---@property LINK_FLAGS_<CONFIG>
+
+--- List public interface libraries for a shared library or executable.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_INTERFACE_LIBRARIES.html)
+---@property LINK_INTERFACE_LIBRARIES
+
+--- Per-configuration list of public interface libraries for a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_INTERFACE_LIBRARIES_CONFIG.html)
+---@property LINK_INTERFACE_LIBRARIES_<CONFIG>
+
+--- Repetition count for `STATIC` libraries with cyclic dependencies.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_INTERFACE_MULTIPLICITY.html)
+---@property LINK_INTERFACE_MULTIPLICITY
+
+--- Per-configuration repetition count for cycles of `STATIC` libraries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_INTERFACE_MULTIPLICITY_CONFIG.html)
+---@property LINK_INTERFACE_MULTIPLICITY_<CONFIG>
+
+--- List of direct link dependencies.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_LIBRARIES.html)
+---@property LINK_LIBRARIES
+
+--- Enforce that link items that can be target names are actually existing targets.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_LIBRARIES_ONLY_TARGETS.html)
+---@property LINK_LIBRARIES_ONLY_TARGETS
+
+--- Specify a strategy for ordering a target's direct link dependencies on linker command lines. This property is initialized by the value of the `CMAKE_LINK_LIBRARIES_STRATEGY` variable if it is set when a target is created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_LIBRARIES_STRATEGY.html)
+---@property LINK_LIBRARIES_STRATEGY
+
+--- Override the library features associated with libraries from `LINK_LIBRARY` generator expressions. This can be used to resolve incompatible library features that result from specifying different features for the same library in different `LINK_LIBRARY` generator expressions.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_LIBRARY_OVERRIDE.html)
+---@property LINK_LIBRARY_OVERRIDE
+
+--- Override the library feature associated with `<LIBRARY>` from `LINK_LIBRARY` generator expressions. This can be used to resolve incompatible library features that result from specifying different features for `<LIBRARY>` in different `LINK_LIBRARY` generator expressions.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_LIBRARY_OVERRIDE_LIBRARY.html)
+---@property LINK_LIBRARY_OVERRIDE_<LIBRARY>
+
+--- List of options to use for the link step of shared library, module and executable targets as well as the device link step. Targets that are static libraries need to use the `STATIC_LIBRARY_OPTIONS` target property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_OPTIONS.html)
+---@property LINK_OPTIONS
+
+--- End a link line such that static system libraries are used.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_SEARCH_END_STATIC.html)
+---@property LINK_SEARCH_END_STATIC
+
+--- Assume the linker looks for static libraries by default.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_SEARCH_START_STATIC.html)
+---@property LINK_SEARCH_START_STATIC
+
+--- Specify whether to treat warnings on link as errors. If enabled, adds a flag to treat warnings on link as errors. If the `cmake --link-no-warning-as-error` option is given on the `cmake(1)` command line, this property is ignored.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_WARNING_AS_ERROR.html)
+---@property LINK_WARNING_AS_ERROR
+
+--- This is a boolean option that, when set to `TRUE`, adds a link-time check to print a list of shared libraries that are being linked but provide no symbols used by the target. This is intended as a lint.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_WHAT_YOU_USE.html)
+---@property LINK_WHAT_YOU_USE
+
+--- List of wrapper names to be prepended to the link commands for a target's output artifact.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LINK_WRAPPERS.html)
+---@property LINK_WRAPPERS
+
+--- Read-only location of a target on disk.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LOCATION.html)
+---@property LOCATION
+
+--- Read-only property providing a target location on disk.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/LOCATION_CONFIG.html)
+---@property LOCATION_<CONFIG>
+
+--- What compatibility version number is this target for Mach-O binaries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/MACHO_COMPATIBILITY_VERSION.html)
+---@property MACHO_COMPATIBILITY_VERSION
+
+--- What current version number is this target for Mach-O binaries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/MACHO_CURRENT_VERSION.html)
+---@property MACHO_CURRENT_VERSION
+
+--- Build an executable as an Application Bundle on macOS or iOS.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/MACOSX_BUNDLE.html)
+---@property MACOSX_BUNDLE
+
+--- Specify a custom `Info.plist` template for a macOS and iOS Application Bundle.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/MACOSX_BUNDLE_INFO_PLIST.html)
+---@property MACOSX_BUNDLE_INFO_PLIST
+
+--- Specify a custom `Info.plist` template for a macOS and iOS Framework.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/MACOSX_FRAMEWORK_INFO_PLIST.html)
+---@property MACOSX_FRAMEWORK_INFO_PLIST
+
+--- Whether this target on macOS or iOS is located at runtime using rpaths.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/MACOSX_RPATH.html)
+---@property MACOSX_RPATH
+
+--- Get manually added dependencies to other top-level targets.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/MANUALLY_ADDED_DEPENDENCIES.html)
+---@property MANUALLY_ADDED_DEPENDENCIES
+
+--- Map from project configuration to `imported target <IMPORTED targets>`'s configuration.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/MAP_IMPORTED_CONFIG_CONFIG.html)
+---@property MAP_IMPORTED_CONFIG_<CONFIG>
+
+--- Select debug information format when targeting the MSVC ABI.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/MSVC_DEBUG_INFORMATION_FORMAT.html)
+---@property MSVC_DEBUG_INFORMATION_FORMAT
+
+--- Select the list of enabled runtime checks when targeting the MSVC ABI.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/MSVC_RUNTIME_CHECKS.html)
+---@property MSVC_RUNTIME_CHECKS
+
+--- Select the MSVC runtime library for use by compilers targeting the MSVC ABI.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/MSVC_RUNTIME_LIBRARY.html)
+---@property MSVC_RUNTIME_LIBRARY
+
+--- Logical name for the target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/NAME.html)
+---@property NAME
+
+--- Whether to set `soname` when linking a shared library.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/NO_SONAME.html)
+---@property NO_SONAME
+
+--- Do not treat include directories from the interfaces of consumed `imported targets` as system directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/NO_SYSTEM_FROM_IMPORTED.html)
+---@property NO_SYSTEM_FROM_IMPORTED
+
+--- Boolean specifying whether compiler specific extensions are requested.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/OBJCXX_EXTENSIONS.html)
+---@property OBJCXX_EXTENSIONS
+
+--- The ObjC++ standard whose features are requested to build this target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/OBJCXX_STANDARD.html)
+---@property OBJCXX_STANDARD
+
+--- Boolean describing whether the value of `OBJCXX_STANDARD` is a requirement.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/OBJCXX_STANDARD_REQUIRED.html)
+---@property OBJCXX_STANDARD_REQUIRED
+
+--- Boolean specifying whether compiler specific extensions are requested.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/OBJC_EXTENSIONS.html)
+---@property OBJC_EXTENSIONS
+
+--- The OBJC standard whose features are requested to build this target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/OBJC_STANDARD.html)
+---@property OBJC_STANDARD
+
+--- Boolean describing whether the value of `OBJC_STANDARD` is a requirement.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/OBJC_STANDARD_REQUIRED.html)
+---@property OBJC_STANDARD_REQUIRED
+
+--- Activates dependency optimization of static and object libraries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/OPTIMIZE_DEPENDENCIES.html)
+---@property OPTIMIZE_DEPENDENCIES
+
+--- Target specific architectures for macOS.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/OSX_ARCHITECTURES.html)
+---@property OSX_ARCHITECTURES
+
+--- Per-configuration macOS and iOS binary architectures for a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/OSX_ARCHITECTURES_CONFIG.html)
+---@property OSX_ARCHITECTURES_<CONFIG>
+
+--- Output name for target files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/OUTPUT_NAME.html)
+---@property OUTPUT_NAME
+
+--- Per-configuration target file base name.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/OUTPUT_NAME_CONFIG.html)
+---@property OUTPUT_NAME_<CONFIG>
+
+--- When this property is set to true, the precompiled header compiler options will contain a flag to instantiate templates during the generation of the PCH if supported. This can significantly improve compile times. Supported in Clang since version 11.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/PCH_INSTANTIATE_TEMPLATES.html)
+---@property PCH_INSTANTIATE_TEMPLATES
+
+--- When this property is set to true, the precompile header compiler options will contain a compiler flag which should warn about invalid precompiled headers e.g. `-Winvalid-pch` for GNU compiler.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/PCH_WARN_INVALID.html)
+---@property PCH_WARN_INVALID
+
+--- Output name for the MS debug symbol `.pdb` file generated by the linker for an executable or shared library target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/PDB_NAME.html)
+---@property PDB_NAME
+
+--- Per-configuration output name for the MS debug symbol `.pdb` file generated by the linker for an executable or shared library target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/PDB_NAME_CONFIG.html)
+---@property PDB_NAME_<CONFIG>
+
+--- Output directory for the MS debug symbols `.pdb` file generated by the linker for an executable or shared library target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/PDB_OUTPUT_DIRECTORY.html)
+---@property PDB_OUTPUT_DIRECTORY
+
+--- Per-configuration output directory for the MS debug symbol `.pdb` file generated by the linker for an executable or shared library target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/PDB_OUTPUT_DIRECTORY_CONFIG.html)
+---@property PDB_OUTPUT_DIRECTORY_<CONFIG>
+
+--- A target property that specifies whether to create a target that has position-independent code enabled.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/POSITION_INDEPENDENT_CODE.html)
+---@property POSITION_INDEPENDENT_CODE
+
+--- Deprecated install support.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/POST_INSTALL_SCRIPT.html)
+---@property POST_INSTALL_SCRIPT
+
+--- List of header files to precompile.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/PRECOMPILE_HEADERS.html)
+---@property PRECOMPILE_HEADERS
+
+--- Target from which to reuse the precompiled headers build artifact.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/PRECOMPILE_HEADERS_REUSE_FROM.html)
+---@property PRECOMPILE_HEADERS_REUSE_FROM
+
+--- What comes before the library name.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/PREFIX.html)
+---@property PREFIX
+
+--- Deprecated install support.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/PRE_INSTALL_SCRIPT.html)
+---@property PRE_INSTALL_SCRIPT
+
+--- Specify private header files in a `FRAMEWORK` shared library target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/PRIVATE_HEADER.html)
+---@property PRIVATE_HEADER
+
+--- Used to specify which `PUBLIC` and `PRIVATE` header sets of a target should be verified as private headers.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/PRIVATE_HEADER_SETS_TO_VERIFY.html)
+---@property PRIVATE_HEADER_SETS_TO_VERIFY
+
+--- Change the name of a target in an IDE.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/PROJECT_LABEL.html)
+---@property PROJECT_LABEL
+
+--- Specify public header files in a `FRAMEWORK` shared library target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/PUBLIC_HEADER.html)
+---@property PUBLIC_HEADER
+
+--- Specify resource files in a `FRAMEWORK` or `BUNDLE`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/RESOURCE.html)
+---@property RESOURCE
+
+--- Specify a launcher for compile rules.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/RULE_LAUNCH_COMPILE.html)
+---@property RULE_LAUNCH_COMPILE
+
+--- Specify a launcher for custom rules.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/RULE_LAUNCH_CUSTOM.html)
+---@property RULE_LAUNCH_CUSTOM
+
+--- Specify a launcher for link rules.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/RULE_LAUNCH_LINK.html)
+---@property RULE_LAUNCH_LINK
+
+--- Output directory in which to build `RUNTIME <Runtime Output Artifacts>` target files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/RUNTIME_OUTPUT_DIRECTORY.html)
+---@property RUNTIME_OUTPUT_DIRECTORY
+
+--- Per-configuration output directory for `RUNTIME <Runtime Output Artifacts>` target files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/RUNTIME_OUTPUT_DIRECTORY_CONFIG.html)
+---@property RUNTIME_OUTPUT_DIRECTORY_<CONFIG>
+
+--- Output name for `RUNTIME <Runtime Output Artifacts>` target files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/RUNTIME_OUTPUT_NAME.html)
+---@property RUNTIME_OUTPUT_NAME
+
+--- Per-configuration output name for `RUNTIME <Runtime Output Artifacts>` target files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/RUNTIME_OUTPUT_NAME_CONFIG.html)
+---@property RUNTIME_OUTPUT_NAME_<CONFIG>
+
+--- The Rust edition required to build this target. It is initialized from the `CMAKE_Rust_EDITION` variable if defined. Setting this property results in adding a flag such as `--edition=2018` to the compile line.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/Rust_EDITION.html)
+---@property Rust_EDITION
+
+--- Should rpaths be used for the build tree.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SKIP_BUILD_RPATH.html)
+---@property SKIP_BUILD_RPATH
+
+--- Exclude all sources of a target from running configured linting tools.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SKIP_LINTING.html)
+---@property SKIP_LINTING
+
+--- This specifies the list of paths to source files for the target. The following commands all set or add to the `SOURCES` target property and are the usual way to manipulate it:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SOURCES.html)
+---@property SOURCES
+
+--- This read-only property reports the value of the `CMAKE_CURRENT_SOURCE_DIR` variable in the directory in which the target was defined.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SOURCE_DIR.html)
+---@property SOURCE_DIR
+
+--- Semicolon-separated list of base directories of the target's default source set (i.e. the file set with name and type `SOURCES`). The property supports `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SOURCE_DIRS.html)
+---@property SOURCE_DIRS
+
+--- Semicolon-separated list of base directories of the target's `<NAME>` source set, which has the set type `SOURCES`. The property supports `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SOURCE_DIRS_NAME.html)
+---@property SOURCE_DIRS_<NAME>
+
+--- Semicolon-separated list of files in the target's default source set, (i.e. the file set with name and type `SOURCES`). If any of the paths are relative, they are computed relative to the target's source directory. The property supports `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SOURCE_SET.html)
+---@property SOURCE_SET
+
+--- Read-only list of the target's `PRIVATE` and `PUBLIC` source sets (i.e. all file sets with the type `SOURCES`). Files listed in these file sets are treated as source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SOURCE_SETS.html)
+---@property SOURCE_SETS
+
+--- Semicolon-separated list of files in the target's `<NAME>` source set, which has the set type `SOURCES`. If any of the paths are relative, they are computed relative to the target's source directory. The property supports `generator expressions <cmake-generator-expressions(7)>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SOURCE_SET_NAME.html)
+---@property SOURCE_SET_<NAME>
+
+--- ABI version number of a shared library target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SOVERSION.html)
+---@property SOVERSION
+
+--- Specify the license(s) of a target using a System Package Data Exchange_ (SPDX) `License Expression`. See the SPDX `License List` for a list of commonly used licenses and their identifiers.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SPDX_LICENSE.html)
+---@property SPDX_LICENSE
+
+--- Archiver (or MSVC librarian) flags for a static library target. Targets that are shared libraries, modules, or executables need to use the `LINK_OPTIONS` or `LINK_FLAGS` target properties.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/STATIC_LIBRARY_FLAGS.html)
+---@property STATIC_LIBRARY_FLAGS
+
+--- Per-configuration archiver (or MSVC librarian) flags for a static library target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/STATIC_LIBRARY_FLAGS_CONFIG.html)
+---@property STATIC_LIBRARY_FLAGS_<CONFIG>
+
+--- Archiver (or MSVC librarian) flags for a static library target. Targets that are shared libraries, modules, or executables need to use the `LINK_OPTIONS` target property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/STATIC_LIBRARY_OPTIONS.html)
+---@property STATIC_LIBRARY_OPTIONS
+
+--- What comes after the target name.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SUFFIX.html)
+---@property SUFFIX
+
+--- The C++ standard whose features are requested for SYCL compilations of this target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SYCL_CXX_STANDARD.html)
+---@property SYCL_CXX_STANDARD
+
+--- Boolean describing whether the value of `SYCL_CXX_STANDARD` is a requirement.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SYCL_CXX_STANDARD_REQUIRED.html)
+---@property SYCL_CXX_STANDARD_REQUIRED
+
+--- List of device targets to generate code for. Names are interpreted by the SYCL compiler:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SYCL_DEVICE_TARGETS.html)
+---@property SYCL_DEVICE_TARGETS
+
+--- Boolean specifying whether compiler specific extensions are requested.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SYCL_EXTENSIONS.html)
+---@property SYCL_EXTENSIONS
+
+--- Controls whether C++ language flags and compile-feature requirements are combined with their SYCL counterparts for SYCL compilation and linking.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SYCL_EXTENSION_MODE.html)
+---@property SYCL_EXTENSION_MODE
+
+--- SYCL only: Enables device linking for the specific library target where required.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SYCL_RESOLVE_DEVICE_SYMBOLS.html)
+---@property SYCL_RESOLVE_DEVICE_SYMBOLS
+
+--- SYCL only: Enables separate compilation of device code
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SYCL_SEPARABLE_COMPILATION.html)
+---@property SYCL_SEPARABLE_COMPILATION
+
+--- Read-only indication of whether a target is `SYMBOLIC`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SYMBOLIC.html)
+---@property SYMBOLIC
+
+--- Specifies that a target is a system target. This has the following effects:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/SYSTEM.html)
+---@property SYSTEM
+
+--- Specify how Swift compiles a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/Swift_COMPILATION_MODE.html)
+---@property Swift_COMPILATION_MODE
+
+--- This property sets the path for the Swift dependency file (swiftdep) for the target. If one is not specified, it will default to `<TARGET>.swiftdeps`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/Swift_DEPENDENCIES_FILE.html)
+---@property Swift_DEPENDENCIES_FILE
+
+--- This property sets the language version for the Swift sources in the target. If one is not specified, it will default to `CMAKE_Swift_LANGUAGE_VERSION` if specified, otherwise it is the latest version supported by the compiler.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/Swift_LANGUAGE_VERSION.html)
+---@property Swift_LANGUAGE_VERSION
+
+--- Specify output directory for Swift modules provided by the target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/Swift_MODULE_DIRECTORY.html)
+---@property Swift_MODULE_DIRECTORY
+
+--- This property specifies the name of the Swift module. It is defaulted to the name of the target, with hyphens replaced by underscores (hyphens are not valid in Swift module identifiers).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/Swift_MODULE_NAME.html)
+---@property Swift_MODULE_NAME
+
+--- Specify the Swift package name for a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/Swift_PACKAGE_NAME.html)
+---@property Swift_PACKAGE_NAME
+
+--- Emit Swift modules separately from compilation in the `Ninja Generators`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/Swift_SEPARATE_MODULE_EMISSION.html)
+---@property Swift_SEPARATE_MODULE_EMISSION
+
+--- Use the given launcher to run executables. This command will be added as a prefix to `add_test` commands for build target system executables and is meant to be run on the host machine.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/TEST_LAUNCHER.html)
+---@property TEST_LAUNCHER
+
+--- Properties that the `TARGET_PROPERTY` generator expression, on the target and its dependents, evaluates as the union of values collected from the transitive closure of link dependencies, excluding entries guarded by `LINK_ONLY`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/TRANSITIVE_COMPILE_PROPERTIES.html)
+---@property TRANSITIVE_COMPILE_PROPERTIES
+
+--- Properties that the `TARGET_PROPERTY` generator expression, on the target and its dependents, evaluates as the union of values collected from the transitive closure of link dependencies, including entries guarded by `LINK_ONLY`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/TRANSITIVE_LINK_PROPERTIES.html)
+---@property TRANSITIVE_LINK_PROPERTIES
+
+--- The type of the target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/TYPE.html)
+---@property TYPE
+
+--- When this property is set to true, the target source files will be combined into batches for faster compilation. This is done by creating a (set of) unity sources which `#include` the original sources, then compiling these unity sources instead of the originals. This is known as a *Unity* or *Jumbo* build.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/UNITY_BUILD.html)
+---@property UNITY_BUILD
+
+--- Specifies the maximum number of source files that can be combined into any one unity source file when unity builds are enabled by the `UNITY_BUILD` target property. The original source files will be distributed across as many unity source files as necessary to honor this limit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/UNITY_BUILD_BATCH_SIZE.html)
+---@property UNITY_BUILD_BATCH_SIZE
+
+--- Code snippet which is included verbatim by the `UNITY_BUILD` feature just after every `#include` statement in the generated unity source files. For example:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/UNITY_BUILD_CODE_AFTER_INCLUDE.html)
+---@property UNITY_BUILD_CODE_AFTER_INCLUDE
+
+--- Code snippet which is included verbatim by the `UNITY_BUILD` feature just before every `#include` statement in the generated unity source files. For example:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/UNITY_BUILD_CODE_BEFORE_INCLUDE.html)
+---@property UNITY_BUILD_CODE_BEFORE_INCLUDE
+
+--- By default, the unity file generated when `UNITY_BUILD` is enabled is of the form `unity_<index>_<suffix>`, where `<suffix>` is language-specific.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/UNITY_BUILD_FILENAME_PREFIX.html)
+---@property UNITY_BUILD_FILENAME_PREFIX
+
+--- CMake provides different algorithms for selecting which sources are grouped together into a *bucket*. Selection is decided by this property, which has the following acceptable values:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/UNITY_BUILD_MODE.html)
+---@property UNITY_BUILD_MODE
+
+--- By default, the unity file generated when `UNITY_BUILD` is enabled uses absolute paths to reference the original source files. This causes the unity file to result in a different output depending on the location of the source files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/UNITY_BUILD_RELOCATABLE.html)
+---@property UNITY_BUILD_RELOCATABLE
+
+--- The name of a valid C-identifier which is set to a unique per-file value during unity builds.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/UNITY_BUILD_UNIQUE_ID.html)
+---@property UNITY_BUILD_UNIQUE_ID
+
+--- Used to verify that all headers in a target's `PUBLIC` and `INTERFACE` header sets can be included on their own.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VERIFY_INTERFACE_HEADER_SETS.html)
+---@property VERIFY_INTERFACE_HEADER_SETS
+
+--- Used to verify that all headers in a target's `PUBLIC` and `PRIVATE` header sets can be included on their own.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VERIFY_PRIVATE_HEADER_SETS.html)
+---@property VERIFY_PRIVATE_HEADER_SETS
+
+--- Version number of a shared library target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VERSION.html)
+---@property VERSION
+
+--- Whether to add a compile flag to hide symbols of inline functions
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VISIBILITY_INLINES_HIDDEN.html)
+---@property VISIBILITY_INLINES_HIDDEN
+
+--- Visual Studio project configuration type.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_CONFIGURATION_TYPE.html)
+---@property VS_CONFIGURATION_TYPE
+
+--- Sets the local debugger command for Visual Studio C++ targets. The property value may use `generator expressions <cmake-generator-expressions(7)>`. This is defined in `<LocalDebuggerCommand>` in the Visual Studio project file. This property is initialized by the value of the variable `CMAKE_VS_DEBUGGER_COMMAND` if it is set when a target is created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_DEBUGGER_COMMAND.html)
+---@property VS_DEBUGGER_COMMAND
+
+--- Sets the local debugger command line arguments for Visual Studio C++ targets. The property value may use `generator expressions <cmake-generator-expressions(7)>`. This is defined in `<LocalDebuggerCommandArguments>` in the Visual Studio project file. This property is initialized by the value of the variable `CMAKE_VS_DEBUGGER_COMMAND_ARGUMENTS` if it is set when a target is created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_DEBUGGER_COMMAND_ARGUMENTS.html)
+---@property VS_DEBUGGER_COMMAND_ARGUMENTS
+
+--- Sets the local debugger environment for Visual Studio C++ targets. The property value may use `generator expressions <cmake-generator-expressions(7)>`. This is defined in `<LocalDebuggerEnvironment>` in the Visual Studio project file. This property is initialized by the value of the variable `CMAKE_VS_DEBUGGER_ENVIRONMENT` if it is set when a target is created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_DEBUGGER_ENVIRONMENT.html)
+---@property VS_DEBUGGER_ENVIRONMENT
+
+--- Sets the local debugger working directory for Visual Studio targets, specifically the process launched by the debugger.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_DEBUGGER_WORKING_DIRECTORY.html)
+---@property VS_DEBUGGER_WORKING_DIRECTORY
+
+--- Visual Studio Windows 10 Desktop Extensions Version
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_DESKTOP_EXTENSIONS_VERSION.html)
+---@property VS_DESKTOP_EXTENSIONS_VERSION
+
+--- Visual Studio managed project .NET documentation output
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_DOTNET_DOCUMENTATION_FILE.html)
+---@property VS_DOTNET_DOCUMENTATION_FILE
+
+--- Defines an XML property `<tagname>` for a .NET reference `<refname>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_DOTNET_REFERENCEPROP_refname_TAG_tagname.html)
+---@property VS_DOTNET_REFERENCEPROP_<refname>_TAG_<tagname>
+
+--- Visual Studio managed project .NET references
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_DOTNET_REFERENCES.html)
+---@property VS_DOTNET_REFERENCES
+
+--- Sets the **Copy Local** property for all .NET hint references in the target
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_DOTNET_REFERENCES_COPY_LOCAL.html)
+---@property VS_DOTNET_REFERENCES_COPY_LOCAL
+
+--- Visual Studio managed project .NET reference with name `<refname>` and hint path.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_DOTNET_REFERENCE_refname.html)
+---@property VS_DOTNET_REFERENCE_<refname>
+
+--- Sets the startup object property in Visual Studio .NET targets. The property value defines a full qualified class name (including package name), for example: `MyCompany.Package.MyStarterClass`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_DOTNET_STARTUP_OBJECT.html)
+---@property VS_DOTNET_STARTUP_OBJECT
+
+--- Specify the .NET target framework version.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_DOTNET_TARGET_FRAMEWORK_VERSION.html)
+---@property VS_DOTNET_TARGET_FRAMEWORK_VERSION
+
+--- Set the Manifest Tool -> Input and Output -> DPI Awareness in the Visual Studio target project properties.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_DPI_AWARE.html)
+---@property VS_DPI_AWARE
+
+--- Sets the filter props file to be included in the visual studio C++ project filter file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_FILTER_PROPS.html)
+---@property VS_FILTER_PROPS
+
+--- Visual Studio framework references. Specify a `semicolon-separated list <CMake Language Lists>` of framework references to be added to a generated Visual Studio project. For example:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_FRAMEWORK_REFERENCES.html)
+---@property VS_FRAMEWORK_REFERENCES
+
+--- Visual Studio project keyword.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_GLOBAL_KEYWORD.html)
+---@property VS_GLOBAL_KEYWORD
+
+--- Visual Studio project type(s).
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_GLOBAL_PROJECT_TYPES.html)
+---@property VS_GLOBAL_PROJECT_TYPES
+
+--- Visual Studio project root namespace.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_GLOBAL_ROOTNAMESPACE.html)
+---@property VS_GLOBAL_ROOTNAMESPACE
+
+--- Visual Studio project-specific global variable.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_GLOBAL_variable.html)
+---@property VS_GLOBAL_<variable>
+
+--- Visual Studio Windows 10 IoT Extensions Version
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_IOT_EXTENSIONS_VERSION.html)
+---@property VS_IOT_EXTENSIONS_VERSION
+
+--- Visual Studio Windows 10 IoT Continuous Background Task
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_IOT_STARTUP_TASK.html)
+---@property VS_IOT_STARTUP_TASK
+
+--- Enable Just My Code with Visual Studio debugger.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_JUST_MY_CODE_DEBUGGING.html)
+---@property VS_JUST_MY_CODE_DEBUGGING
+
+--- Removed. This once specified the Visual Studio project keyword for the `Visual Studio 9 2008` generator, and older, but all of those generators have been removed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_KEYWORD.html)
+---@property VS_KEYWORD
+
+--- Visual Studio Windows 10 Mobile Extensions Version
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_MOBILE_EXTENSIONS_VERSION.html)
+---@property VS_MOBILE_EXTENSIONS_VERSION
+
+--- Turn off compile batching for the target. Usually MSBuild calls the compiler with multiple c/cpp files and compiler starts subprocesses for each file to make the build parallel. If you want compiler to be invoked with one file at a time set `VS_NO_COMPILE_BATCHING` to ON. If this flag is set MSBuild will call compiler with one c/cpp file at a time. Useful when you want to use tool that replaces the compiler, for example some build caching tool.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_NO_COMPILE_BATCHING.html)
+---@property VS_NO_COMPILE_BATCHING
+
+--- Specify that the target should not be marked for deployment to a Windows CE or Windows Phone device in the generated Visual Studio solution.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_NO_SOLUTION_DEPLOY.html)
+---@property VS_NO_SOLUTION_DEPLOY
+
+--- Visual Studio package references for nuget.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_PACKAGE_REFERENCES.html)
+---@property VS_PACKAGE_REFERENCES
+
+--- Overrides the platform toolset used to build a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_PLATFORM_TOOLSET.html)
+---@property VS_PLATFORM_TOOLSET
+
+--- Visual Studio managed project imports
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_PROJECT_IMPORT.html)
+---@property VS_PROJECT_IMPORT
+
+--- Visual Studio Source Code Control Aux Path.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_SCC_AUXPATH.html)
+---@property VS_SCC_AUXPATH
+
+--- Visual Studio Source Code Control Local Path.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_SCC_LOCALPATH.html)
+---@property VS_SCC_LOCALPATH
+
+--- Visual Studio Source Code Control Project.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_SCC_PROJECTNAME.html)
+---@property VS_SCC_PROJECTNAME
+
+--- Visual Studio Source Code Control Provider.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_SCC_PROVIDER.html)
+---@property VS_SCC_PROVIDER
+
+--- Visual Studio project SDK references. Specify a `semicolon-separated list <CMake Language Lists>` of SDK references to be added to a generated Visual Studio project, e.g. `Microsoft.AdMediatorWindows81, Version=1.0`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_SDK_REFERENCES.html)
+---@property VS_SDK_REFERENCES
+
+--- Specify that the target should be marked for deployment when not targeting Windows CE, Windows Phone or a Windows Store application.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_SOLUTION_DEPLOY.html)
+---@property VS_SOLUTION_DEPLOY
+
+--- Set any item metadata on all non-built files that use <tool>.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_SOURCE_SETTINGS_tool.html)
+---@property VS_SOURCE_SETTINGS_<tool>
+
+--- Sets the user props file to be included in the visual studio C++ project file. The standard path is `$(UserRootDir)\\Microsoft.Cpp.$(Platform).user.props`, which is in most cases the same as `%LOCALAPPDATA%\\Microsoft\\MSBuild\\v4.0\\Microsoft.Cpp.Win32.user.props` or `%LOCALAPPDATA%\\Microsoft\\MSBuild\\v4.0\\Microsoft.Cpp.x64.user.props`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_USER_PROPS.html)
+---@property VS_USER_PROPS
+
+--- Indicate to `Visual Studio Generators` what configurations are considered debug configurations. This controls the `UseDebugLibraries` setting in each configuration of a `.vcxproj` file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_USE_DEBUG_LIBRARIES.html)
+---@property VS_USE_DEBUG_LIBRARIES
+
+--- Visual Studio Windows Target Platform Minimum Version
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_WINDOWS_TARGET_PLATFORM_MIN_VERSION.html)
+---@property VS_WINDOWS_TARGET_PLATFORM_MIN_VERSION
+
+--- Mark a target as a Windows Runtime component for the `Visual Studio Generators`. Compile the target with `C++/CX` language extensions for Windows Runtime. For `SHARED` and `MODULE` libraries, this also defines the `WINRT_DLL` preprocessor macro.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_WINRT_COMPONENT.html)
+---@property VS_WINRT_COMPONENT
+
+--- Deprecated. Use `VS_WINRT_COMPONENT` instead. This property was an experimental partial implementation of that one.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_WINRT_EXTENSIONS.html)
+---@property VS_WINRT_EXTENSIONS
+
+--- Visual Studio project Windows Runtime Metadata references
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/VS_WINRT_REFERENCES.html)
+---@property VS_WINRT_REFERENCES
+
+--- Select the Watcom runtime library for use by compilers targeting the Watcom ABI.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/WATCOM_RUNTIME_LIBRARY.html)
+---@property WATCOM_RUNTIME_LIBRARY
+
+--- Build an executable with a WinMain entry point on windows.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/WIN32_EXECUTABLE.html)
+---@property WIN32_EXECUTABLE
+
+--- This property is implemented only for MS-compatible tools on Windows.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/WINDOWS_EXPORT_ALL_SYMBOLS.html)
+---@property WINDOWS_EXPORT_ALL_SYMBOLS
+
+--- Set Xcode target attributes directly.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_ATTRIBUTE_an-attribute.html)
+---@property XCODE_ATTRIBUTE_<an-attribute>
+
+--- Tell the `Xcode` generator to perform code signing for all the frameworks and libraries that are embedded using the `XCODE_EMBED_FRAMEWORKS <XCODE_EMBED_<type>>` property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_EMBED_FRAMEWORKS_CODE_SIGN_ON_COPY.html)
+---@property XCODE_EMBED_FRAMEWORKS_CODE_SIGN_ON_COPY
+
+--- Tell the `Xcode` generator to remove headers from all the frameworks that are embedded using the `XCODE_EMBED_FRAMEWORKS <XCODE_EMBED_<type>>` property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_EMBED_FRAMEWORKS_REMOVE_HEADERS_ON_COPY.html)
+---@property XCODE_EMBED_FRAMEWORKS_REMOVE_HEADERS_ON_COPY
+
+--- Tell the `Xcode` generator to embed the specified list of items into the target bundle. `<type>` specifies the embed build phase to use. See the Xcode documentation for the base location of each `<type>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_EMBED_type.html)
+---@property XCODE_EMBED_<type>
+
+--- Boolean property used only by the `Xcode` generator. It specifies whether to perform code signing for the items that are embedded using the `XCODE_EMBED_<type>` property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_EMBED_type_CODE_SIGN_ON_COPY.html)
+---@property XCODE_EMBED_<type>_CODE_SIGN_ON_COPY
+
+--- This property is used only by the `Xcode` generator. When defined, it specifies the relative path to use when embedding the items specified by `XCODE_EMBED_<type>`. The path is relative to the base location of the `Embed XXX` build phase associated with `<type>`. See the Xcode documentation for the base location of each `<type>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_EMBED_type_PATH.html)
+---@property XCODE_EMBED_<type>_PATH
+
+--- Boolean property used only by the `Xcode` generator. It specifies whether to remove headers from all the frameworks that are embedded using the `XCODE_EMBED_<type>` property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_EMBED_type_REMOVE_HEADERS_ON_COPY.html)
+---@property XCODE_EMBED_<type>_REMOVE_HEADERS_ON_COPY
+
+--- Set the Xcode `explicitFileType` attribute on its reference to a target. CMake computes a default based on target type but can be told explicitly with this property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_EXPLICIT_FILE_TYPE.html)
+---@property XCODE_EXPLICIT_FILE_TYPE
+
+--- If enabled, the `Xcode` generator will generate schema files. These are useful to invoke analyze, archive, build-for-testing and test actions from the command line.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_GENERATE_SCHEME.html)
+---@property XCODE_GENERATE_SCHEME
+
+--- When using the `Xcode` generator, libraries to be linked will be specified in the Xcode project file using either the "Link Binary With Libraries" build phase or directly as linker flags. The former allows Xcode to manage build paths, which may be necessary when creating Xcode archives because it may use different build paths to a regular build.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_LINK_BUILD_PHASE_MODE.html)
+---@property XCODE_LINK_BUILD_PHASE_MODE
+
+--- Set the Xcode `productType` attribute on its reference to a target. CMake computes a default based on target type but can be told explicitly with this property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_PRODUCT_TYPE.html)
+---@property XCODE_PRODUCT_TYPE
+
+--- Whether to enable `Address Sanitizer` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_ADDRESS_SANITIZER.html)
+---@property XCODE_SCHEME_ADDRESS_SANITIZER
+
+--- Whether to enable `Detect use of stack after return` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_ADDRESS_SANITIZER_USE_AFTER_RETURN.html)
+---@property XCODE_SCHEME_ADDRESS_SANITIZER_USE_AFTER_RETURN
+
+--- Specify command line arguments that should be added to the Arguments section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_ARGUMENTS.html)
+---@property XCODE_SCHEME_ARGUMENTS
+
+--- Whether to debug the target as 'root'.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_DEBUG_AS_ROOT.html)
+---@property XCODE_SCHEME_DEBUG_AS_ROOT
+
+--- Whether to enable `Allow debugging when using document Versions Browser` in the Options section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_DEBUG_DOCUMENT_VERSIONING.html)
+---@property XCODE_SCHEME_DEBUG_DOCUMENT_VERSIONING
+
+--- Whether to disable the `Main Thread Checker` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_DISABLE_MAIN_THREAD_CHECKER.html)
+---@property XCODE_SCHEME_DISABLE_MAIN_THREAD_CHECKER
+
+--- Whether to enable `Dynamic Library Loads` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_DYNAMIC_LIBRARY_LOADS.html)
+---@property XCODE_SCHEME_DYNAMIC_LIBRARY_LOADS
+
+--- Whether to enable `Dynamic Linker API usage` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_DYNAMIC_LINKER_API_USAGE.html)
+---@property XCODE_SCHEME_DYNAMIC_LINKER_API_USAGE
+
+--- Property value for `Metal: API Validation` in the Options section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_ENABLE_GPU_API_VALIDATION.html)
+---@property XCODE_SCHEME_ENABLE_GPU_API_VALIDATION
+
+--- Property value for `GPU Frame Capture` in the Options section of the generated Xcode scheme. Example values are `Metal` and `Disabled`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_ENABLE_GPU_FRAME_CAPTURE_MODE.html)
+---@property XCODE_SCHEME_ENABLE_GPU_FRAME_CAPTURE_MODE
+
+--- Property value for `Metal: Shader Validation` in the Options section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_ENABLE_GPU_SHADER_VALIDATION.html)
+---@property XCODE_SCHEME_ENABLE_GPU_SHADER_VALIDATION
+
+--- Specify environment variables that should be added to the Arguments section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_ENVIRONMENT.html)
+---@property XCODE_SCHEME_ENVIRONMENT
+
+--- Specify path to executable in the Info section of the generated Xcode scheme. If not set the schema generator will select the current target if it is actually executable.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_EXECUTABLE.html)
+---@property XCODE_SCHEME_EXECUTABLE
+
+--- Whether to enable `Guard Malloc` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_GUARD_MALLOC.html)
+---@property XCODE_SCHEME_GUARD_MALLOC
+
+--- Set the build configuration to run the target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_LAUNCH_CONFIGURATION.html)
+---@property XCODE_SCHEME_LAUNCH_CONFIGURATION
+
+--- Property value for `Launch` in the Info section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_LAUNCH_MODE.html)
+---@property XCODE_SCHEME_LAUNCH_MODE
+
+--- Property value for `LLDB Init File` in the Info section of the generated Xcode scheme. In case the value contains generator expressions those are evaluated.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_LLDB_INIT_FILE.html)
+---@property XCODE_SCHEME_LLDB_INIT_FILE
+
+--- Whether to enable the `Main Thread Checker` option `Pause on issues` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_MAIN_THREAD_CHECKER_STOP.html)
+---@property XCODE_SCHEME_MAIN_THREAD_CHECKER_STOP
+
+--- Whether to enable `Malloc Guard Edges` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_MALLOC_GUARD_EDGES.html)
+---@property XCODE_SCHEME_MALLOC_GUARD_EDGES
+
+--- Whether to enable `Malloc Scribble` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_MALLOC_SCRIBBLE.html)
+---@property XCODE_SCHEME_MALLOC_SCRIBBLE
+
+--- Whether to enable `Malloc Stack` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_MALLOC_STACK.html)
+---@property XCODE_SCHEME_MALLOC_STACK
+
+--- Set the build configuration to test the target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_TEST_CONFIGURATION.html)
+---@property XCODE_SCHEME_TEST_CONFIGURATION
+
+--- Whether to enable `Thread Sanitizer` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_THREAD_SANITIZER.html)
+---@property XCODE_SCHEME_THREAD_SANITIZER
+
+--- Whether to enable `Thread Sanitizer - Pause on issues` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_THREAD_SANITIZER_STOP.html)
+---@property XCODE_SCHEME_THREAD_SANITIZER_STOP
+
+--- Whether to enable `Undefined Behavior Sanitizer` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_UNDEFINED_BEHAVIOUR_SANITIZER.html)
+---@property XCODE_SCHEME_UNDEFINED_BEHAVIOUR_SANITIZER
+
+--- Whether to enable `Undefined Behavior Sanitizer` option `Pause on issues` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_UNDEFINED_BEHAVIOUR_SANITIZER_STOP.html)
+---@property XCODE_SCHEME_UNDEFINED_BEHAVIOUR_SANITIZER_STOP
+
+--- Specify the `Working Directory` of the *Run* and *Profile* actions in the generated Xcode scheme. In case the value contains generator expressions those are evaluated.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_WORKING_DIRECTORY.html)
+---@property XCODE_SCHEME_WORKING_DIRECTORY
+
+--- Whether to enable `Zombie Objects` in the Diagnostics section of the generated Xcode scheme.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_SCHEME_ZOMBIE_OBJECTS.html)
+---@property XCODE_SCHEME_ZOMBIE_OBJECTS
+
+--- If set, the `Xcode` generator will register the specified file as a target-level XCConfig file. For global XCConfig files see the `CMAKE_XCODE_XCCONFIG` variable.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCODE_XCCONFIG.html)
+---@property XCODE_XCCONFIG
+
+--- Boolean target property that indicates whether a target is an XCTest CFBundle (Core Foundation Bundle) on Apple systems.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_tgt/XCTEST.html)
+---@property XCTEST

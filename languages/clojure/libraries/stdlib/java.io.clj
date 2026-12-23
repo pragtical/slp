@@ -1,0 +1,13 @@
+;; This file defines polymorphic I/O utility functions for Clojure.
+(ns clojure.java.io)
+  (defn ^Reader reader "Attempts to coerce its argument into an open java.io.Reader. Default implementations always return a java.io.BufferedReader." [x & opts])
+  (defn ^Writer writer "Attempts to coerce its argument into an open java.io.Writer. Default implementations always return a java.io.BufferedWriter." [x & opts])
+  (defn ^InputStream input-stream "Attempts to coerce its argument into an open java.io.InputStream. Default implementations always return a java.io.BufferedInputStream." [x & opts])
+  (defn ^OutputStream output-stream "Attempts to coerce its argument into an open java.io.OutputStream. Default implementations always return a java.io.BufferedOutputStream." [x & opts])
+  (defn ^Object copy "Copies input to output. Returns nil or throws IOException. Input may be an InputStream, Reader, File, Path, byte[], char[], or String. Output may be an OutputStream, Writer, File, or Path." [input output & opts])
+  (defn ^String as-relative-path "Take an as-file-able thing and return a string if it is a relative path, else IllegalArgumentException." [x])
+  (defn ^Path path "Returns a java.nio.file.Path, passing each arg to as-path. Multiple-arg versions treat the first argument as parent and subsequent args as children relative to the parent." [arg])
+  (defn ^File file "Returns a java.io.File, passing each arg to as-file. Multiple-arg versions treat the first argument as parent and subsequent args as children relative to the parent." [arg])
+  (defn ^Object delete-file "Delete file f. If silently is nil or false, raise an exception on failure, else return the value of silently." [f & [silently]])
+  (defn ^Object make-parents "Given the same arg(s) as for file, creates all parent directories of the file they represent." [f & more])
+  (defn ^URL resource "Returns the URL for a named resource. Use the context class loader if no loader is specified." [n])

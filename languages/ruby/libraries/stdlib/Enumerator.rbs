@@ -1,0 +1,57 @@
+# A class which allows both internal and external iteration.
+class Enumerator < Enumerable,Object
+
+  # Creates an infinite enumerator from any block, just called over and over. The result of the previous iteration is passed to the next one. If `initial` is provided, it is passed to the first iteration, and becomes the first element of the enumerator; if it is not provided, the first iteration receives `nil`, and its result becomes the first element of the iterator.
+  def self.produce: () { (T? prev) -> T } -> Enumerator[T, bot]
+
+  # Creates an infinite enumerator from any block, just called over and over. The result of the previous iteration is passed to the next one. If `initial` is provided, it is passed to the first iteration, and becomes the first element of the enumerator; if it is not provided, the first iteration receives `nil`, and its result becomes the first element of the iterator.
+  def self.produce: (T initial) { (T prev) -> T } -> Enumerator[T, bot]
+
+  # Generates a new enumerator object that generates a Cartesian product of given enumerable objects. This is equivalent to Enumerator::Product.new.
+  def self.product: (*_EachEntry[Elem]) -> Product[Elem]
+
+  # Iterates over the block according to how this Enumerator was constructed. If no block and no arguments are given, returns self.
+  def each: () { (Elem arg0) -> untyped } -> Return
+
+  # Iterates over the block according to how this Enumerator was constructed. If no block and no arguments are given, returns self.
+  def each: () -> Enumerator
+
+  # Sets the value to be returned by the next yield inside `e`.
+  def feed: (Elem arg0) -> NilClass
+
+  # Creates a new Enumerator object, which can be used as an Enumerable.
+  def initialize: (?Integer arg0) { (Enumerator::Yielder arg0) -> Return } -> void
+
+  # Creates a printable version of *e*.
+  def inspect: () -> String
+
+  # Returns the next object in the enumerator, and move the internal position forward. When the position reached at the end, StopIteration is raised.
+  def next: () -> Elem
+
+  # Returns the next object as an array in the enumerator, and move the internal position forward. When the position reached at the end, StopIteration is raised.
+  def next_values: () -> ::Array[Elem]
+
+  # Returns the next object in the enumerator, but doesn't move the internal position forward. If the position is already at the end, StopIteration is raised.
+  def peek: () -> Elem
+
+  # Returns the next object as an array, similar to Enumerator#next_values, but doesn't move the internal position forward. If the position is already at the end, StopIteration is raised.
+  def peek_values: () -> ::Array[Elem]
+
+  # Rewinds the enumeration sequence to the beginning.
+  def rewind: () -> Enumerator
+
+  # Returns the size of the enumerator, or `nil` if it can't be calculated lazily.
+  def size: () -> (Integer | Float)?
+
+  # Iterates the given block for each element with an index, which starts from `offset`. If no block is given, returns a new Enumerator that includes the index, starting from `offset`
+  def with_index: (?Integer offset) { (Elem arg0, Integer arg1) -> untyped } -> Return
+
+  # Iterates the given block for each element with an index, which starts from `offset`. If no block is given, returns a new Enumerator that includes the index, starting from `offset`
+  def with_index: (?Integer offset) -> ::Enumerator[[ Elem, Integer ], Return]
+
+  # Iterates the given block for each element with an arbitrary object, `obj`, and returns `obj`
+  def with_object: (U obj) { (Elem, U obj) -> untyped } -> U
+
+  # Iterates the given block for each element with an arbitrary object, `obj`, and returns `obj`
+  def with_object: (U obj) -> ::Enumerator[[ Elem, U ], U]
+end

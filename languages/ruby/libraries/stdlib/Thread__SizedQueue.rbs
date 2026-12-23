@@ -1,0 +1,24 @@
+# This class represents queues of specified size capacity. The push operation may be blocked if the capacity is full.
+class Thread::SizedQueue < Thread::Queue
+
+  # Alias for `push`. Pushes `object` to the queue.
+  def enq: (Elem obj, ?::boolish non_block) -> void
+
+  # Alias for `push`. Pushes `object` to the queue.
+  def enq: (Elem obj, timeout: ::_ToF?) -> self?
+
+  # The queue can't be frozen, so this method raises an exception: Thread::Queue.new.freeze # Raises TypeError (cannot freeze #<Thread::Queue:0x...>)
+  def freeze: () -> bot
+
+  # Creates a fixed-length queue with a maximum size of `max`.
+  def initialize: (Integer max) -> void
+
+  # Returns the maximum size of the queue.
+  def max: () -> Integer
+
+  # Pushes `object` to the queue.
+  def push: (Elem obj, ?boolish non_block) -> void
+
+  # Pushes `object` to the queue.
+  def push: (Elem obj, timeout: _ToF?) -> self?
+end

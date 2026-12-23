@@ -1,0 +1,35 @@
+--- Use the January abbreviation without quotes, as in `month = jan`. The bibliography style supplies the displayed name.
+---@constant jan
+
+--- Use the February abbreviation without quotes, as in `month = feb`. The bibliography style supplies the displayed name.
+---@constant feb
+
+--- Use the March abbreviation without quotes, as in `month = mar`. The bibliography style supplies the displayed name.
+---@constant mar
+
+--- Use the April abbreviation without quotes, as in `month = apr`. The bibliography style supplies the displayed name.
+---@constant apr
+
+--- Use the May abbreviation without quotes, as in `month = may`. The bibliography style supplies the displayed name.
+---@constant may
+
+--- Use the June abbreviation without quotes, as in `month = jun`. The bibliography style supplies the displayed name.
+---@constant jun
+
+--- Use the July abbreviation without quotes, as in `month = jul`. The bibliography style supplies the displayed name.
+---@constant jul
+
+--- Use the August abbreviation without quotes, as in `month = aug`. The bibliography style supplies the displayed name.
+---@constant aug
+
+--- Use the September abbreviation without quotes, as in `month = sep`. The bibliography style supplies the displayed name.
+---@constant sep
+
+--- Use the October abbreviation without quotes, as in `month = oct`. The bibliography style supplies the displayed name.
+---@constant oct
+
+--- Use the November abbreviation without quotes, as in `month = nov`. The bibliography style supplies the displayed name.
+---@constant nov
+
+--- Use the December abbreviation without quotes, as in `month = dec`. The bibliography style supplies the displayed name.
+---@constant dec

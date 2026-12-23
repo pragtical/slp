@@ -1,0 +1,6 @@
+--- The time element represents its contents, along with a machine-readable form of those contents in the datetime attribute. The kind of content is limited to various kinds of dates, times, time-zone offsets, and durations, as described below.
+---@element time
+
+--- This attribute indicates the time and/or date of the element and must be in one of the formats described below.
+---@attribute datetime
+---@scope time

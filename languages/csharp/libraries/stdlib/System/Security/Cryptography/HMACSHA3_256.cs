@@ -1,0 +1,133 @@
+using System.Security.Cryptography;
+
+/// <summary>Computes a Hash-based Message Authentication Code (HMAC) by using the SHA-3-256 hash function.</summary>
+public class HMACSHA3_256 : HMAC {
+
+  /// <summary>The hash size produced by the HMAC SHA-3-256 algorithm, in bits.</summary>
+  public const int HashSizeInBits;
+
+  /// <summary>The hash size produced by the HMAC SHA-3-256 algorithm, in bytes.</summary>
+  public const int HashSizeInBytes;
+
+  /// <summary>Gets a value that indicates whether the algorithm is supported on the current platform.</summary>
+  /// <returns>`true` if the algorithm is supported; otherwise, `false`.</returns>
+  public static bool IsSupported { get; }
+
+  /// <summary>Gets or sets the key to use in the HMAC calculation.</summary>
+  /// <returns>The key to use in the HMAC calculation.</returns>
+  public byte[] Key { get; set; }
+
+  /// <summary>Initializes a new instance of the `System.Security.Cryptography.HMACSHA3_256` class with a randomly generated key.</summary>
+  public HMACSHA3_256();
+
+  /// <summary>Initializes a new instance of the `System.Security.Cryptography.HMACSHA3_256` class with the specified key data.</summary>
+  /// <param name="key">The secret key for `System.Security.Cryptography.HMACSHA3_256`. The key can be any length.</param>
+  /// <exception cref="T:System.ArgumentNullException">`key` is `null`.</exception>
+  public HMACSHA3_256(byte[] key);
+
+  /// <summary>Computes the HMAC of data using the SHA-3-256 algorithm.</summary>
+  /// <param name="key">The HMAC key.</param>
+  /// <param name="source">The data to HMAC.</param>
+  /// <exception cref="T:System.ArgumentNullException">`key` or `source` is `null`.</exception>
+  /// <returns>The HMAC of the data.</returns>
+  public static byte[] HashData(byte[] key, byte[] source);
+
+  /// <summary>Computes the HMAC of a stream using the SHA-3-256 algorithm.</summary>
+  /// <param name="key">The HMAC key.</param>
+  /// <param name="source">The stream to HMAC.</param>
+  /// <exception cref="T:System.ArgumentNullException">`key` or `source` is `null`.</exception>
+  /// <exception cref="T:System.ArgumentException">`source` does not support reading.</exception>
+  /// <returns>The HMAC of the data.</returns>
+  public static byte[] HashData(byte[] key, Stream source);
+
+  /// <summary>Computes the HMAC of a stream using the SHA-3-256 algorithm.</summary>
+  /// <param name="key">The HMAC key.</param>
+  /// <param name="source">The stream to HMAC.</param>
+  /// <exception cref="T:System.ArgumentNullException">`source` is `null`.</exception>
+  /// <exception cref="T:System.ArgumentException">`source` does not support reading.</exception>
+  /// <returns>The HMAC of the data.</returns>
+  public static byte[] HashData(ReadOnlySpan<byte> key, Stream source);
+
+  /// <summary>Computes the HMAC of a stream using the SHA-3-256 algorithm.</summary>
+  /// <param name="key">The HMAC key.</param>
+  /// <param name="source">The stream to HMAC.</param>
+  /// <param name="destination">The buffer to receive the HMAC value.</param>
+  /// <exception cref="T:System.ArgumentNullException">`source` is `null`.</exception>
+  /// <exception cref="T:System.ArgumentException">The buffer in `destination` is too small to hold the calculated HMAC size. The SHA-3-256 algorithm always produces a 256-bit HMAC, or 32 bytes. -or- `source` does not support reading.</exception>
+  /// <returns>The total number of bytes written to `destination`.</returns>
+  public static int HashData(ReadOnlySpan<byte> key, Stream source, Span<byte> destination);
+
+  /// <summary>Computes the HMAC of data using the SHA-3-256 algorithm.</summary>
+  /// <param name="key">The HMAC key.</param>
+  /// <param name="source">The data to HMAC.</param>
+  /// <returns>The HMAC of the data.</returns>
+  public static byte[] HashData(ReadOnlySpan<byte> key, ReadOnlySpan<byte> source);
+
+  /// <summary>Computes the HMAC of data using the SHA-3-256 algorithm.</summary>
+  /// <param name="key">The HMAC key.</param>
+  /// <param name="source">The data to HMAC.</param>
+  /// <param name="destination">The buffer to receive the HMAC value.</param>
+  /// <exception cref="T:System.ArgumentException">The buffer in `destination` is too small to hold the calculated hash size. The SHA-3-256 algorithm always produces a 256-bit HMAC, or 32 bytes.</exception>
+  /// <returns>The total number of bytes written to `destination`.</returns>
+  public static int HashData(ReadOnlySpan<byte> key, ReadOnlySpan<byte> source, Span<byte> destination);
+
+  /// <summary>Asynchronously computes the HMAC of a stream using the SHA-3-256 algorithm.</summary>
+  /// <param name="key">The HMAC key.</param>
+  /// <param name="source">The stream to HMAC.</param>
+  /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is `System.Threading.CancellationToken.None`.</param>
+  /// <exception cref="T:System.ArgumentNullException">`key` or `source` is `null`.</exception>
+  /// <exception cref="T:System.ArgumentException">`source` does not support reading.</exception>
+  /// <exception cref="T:System.OperationCanceledException">The cancellation token was canceled. This exception is stored into the returned task.</exception>
+  /// <returns>The HMAC of the data.</returns>
+  public static ValueTask<byte[]> HashDataAsync(byte[] key, Stream source, CancellationToken cancellationToken = default);
+
+  /// <summary>Asynchronously computes the HMAC of a stream using the SHA-3-256 algorithm.</summary>
+  /// <param name="key">The HMAC key.</param>
+  /// <param name="source">The stream to HMAC.</param>
+  /// <param name="destination">The buffer to receive the HMAC value.</param>
+  /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is `System.Threading.CancellationToken.None`.</param>
+  /// <exception cref="T:System.ArgumentNullException">`source` is `null`.</exception>
+  /// <exception cref="T:System.ArgumentException">The buffer in `destination` is too small to hold the calculated hash size. The SHA-3-256 algorithm always produces a 256-bit hash, or 32 bytes. -or- `source` does not support reading.</exception>
+  /// <exception cref="T:System.OperationCanceledException">The cancellation token was canceled. This exception is stored into the returned task.</exception>
+  /// <returns>The total number of bytes written to `destination`.</returns>
+  public static ValueTask<int> HashDataAsync(ReadOnlyMemory<byte> key, Stream source, Memory<byte> destination, CancellationToken cancellationToken = default);
+
+  /// <summary>Asynchronously computes the HMAC of a stream using the SHA-3-256 algorithm.</summary>
+  /// <param name="key">The HMAC key.</param>
+  /// <param name="source">The stream to HMAC.</param>
+  /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is `System.Threading.CancellationToken.None`.</param>
+  /// <exception cref="T:System.ArgumentNullException">`source` is `null`.</exception>
+  /// <exception cref="T:System.ArgumentException">`source` does not support reading.</exception>
+  /// <exception cref="T:System.OperationCanceledException">The cancellation token was canceled. This exception is stored into the returned task.</exception>
+  /// <returns>The HMAC of the data.</returns>
+  public static ValueTask<byte[]> HashDataAsync(ReadOnlyMemory<byte> key, Stream source, CancellationToken cancellationToken = default);
+
+  /// <summary>Initializes an instance of the default implementation of `System.Security.Cryptography.HMAC`.</summary>
+  public void Initialize();
+
+  /// <summary>Attempts to compute the HMAC of data using the SHA-3-256 algorithm.</summary>
+  /// <param name="key">The HMAC key.</param>
+  /// <param name="source">The data to HMAC.</param>
+  /// <param name="destination">The buffer to receive the HMAC value.</param>
+  /// <param name="bytesWritten">When this method returns, contains the total number of bytes written into `destination`.</param>
+  /// <returns>`false` if `destination` is too small to hold the calculated hash, `true` otherwise.</returns>
+  public static bool TryHashData(ReadOnlySpan<byte> key, ReadOnlySpan<byte> source, Span<byte> destination, out int bytesWritten);
+
+  /// <summary>Call `HMACSHA3_256.Verify(key, source, hash)` to obtain a `bool` value.</summary>
+  public static bool Verify(byte[] key, byte[] source, byte[] hash);
+
+  /// <summary>Call `HMACSHA3_256.Verify(key, source, hash)` to obtain a `bool` value.</summary>
+  public static bool Verify(byte[] key, Stream source, byte[] hash);
+
+  /// <summary>Call `HMACSHA3_256.Verify(key, source, hash)` to obtain a `bool` value.</summary>
+  public static bool Verify(ReadOnlySpan<byte> key, Stream source, ReadOnlySpan<byte> hash);
+
+  /// <summary>Call `HMACSHA3_256.Verify(key, source, hash)` to obtain a `bool` value.</summary>
+  public static bool Verify(ReadOnlySpan<byte> key, ReadOnlySpan<byte> source, ReadOnlySpan<byte> hash);
+
+  /// <summary>Call `HMACSHA3_256.VerifyAsync(key, source, hash, cancellationToken)` to obtain a `ValueTask&lt;bool&gt;` value.</summary>
+  public static ValueTask<bool> VerifyAsync(byte[] key, Stream source, byte[] hash, CancellationToken cancellationToken = default);
+
+  /// <summary>Call `HMACSHA3_256.VerifyAsync(key, source, hash, cancellationToken)` to obtain a `ValueTask&lt;bool&gt;` value.</summary>
+  public static ValueTask<bool> VerifyAsync(ReadOnlyMemory<byte> key, Stream source, ReadOnlyMemory<byte> hash, CancellationToken cancellationToken = default);
+}

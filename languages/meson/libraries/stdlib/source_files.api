@@ -1,0 +1,13 @@
+--- Sources and dependencies chosen by applying a source set to a specific configuration.
+---@class source_files
+---@container source_files
+
+--- Return selected source files to pass to a library or executable target.
+---@method sources()
+---@scope source_files
+---@return array[file]
+
+--- Return selected dependencies to pass through the target’s `dependencies:` keyword.
+---@method dependencies()
+---@scope source_files
+---@return array[dep]

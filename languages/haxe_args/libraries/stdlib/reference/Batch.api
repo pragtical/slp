@@ -1,0 +1,7 @@
+--- Separate several haxe compilations. Use `--next`.
+---@directive --next
+---@syntax --next
+
+--- Append preceding parameters to all Haxe compilations separated by --next. Use `--each`.
+---@directive --each
+---@syntax --each

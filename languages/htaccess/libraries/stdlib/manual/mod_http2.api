@@ -1,0 +1,24 @@
+--- Determine file handling in responses
+--- Module `mod_http2`.
+---@directive H2CopyFiles
+---@syntax H2CopyFiles on|off
+
+--- Add a response header to be picked up in 103 Early Hints
+--- Module `mod_http2`.
+---@directive H2EarlyHint
+---@syntax H2EarlyHint name value
+
+--- H2 Server Push Switch
+--- Module `mod_http2`.
+---@directive H2Push
+---@syntax H2Push on|off
+
+--- Declares resources for early pushing to the client
+--- Module `mod_http2`.
+---@directive H2PushResource
+---@syntax H2PushResource [add] path [critical]
+
+--- H2 Upgrade Protocol Switch
+--- Module `mod_http2`.
+---@directive H2Upgrade
+---@syntax H2Upgrade on|off

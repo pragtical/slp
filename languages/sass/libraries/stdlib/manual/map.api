@@ -1,0 +1,69 @@
+--- Load `@use "sass:map";` before accessing this module.
+---@module map
+---@container map
+---@requires sass:map @use "sass:map";
+
+--- Identical to map.merge(), except that nested map values are also recursively merged.
+---@function deep-merge($map1, $map2)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return map
+
+--- If $keys is empty, returns a copy of $map without a value associated with $key.
+---@function deep-remove($map, $key, $keys...)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return map
+
+--- If $keys is empty, returns the value in $map associated with $key.
+---@function get($map, $key, $keys...)
+---@scope map
+---@requires sass:map @use "sass:map";
+
+--- If $keys is empty, returns whether $map contains a value associated with $key.
+---@function has-key($map, $key, $keys...)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return boolean
+
+--- Returns a comma-separated list of all the keys in $map.
+---@function keys($map)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return list
+
+--- In practice, the actual arguments to map.merge($map1, $keys..., $map2) are passed as map.merge($map1, $args...). They are described here as $map1, $keys..., $map2 for explanation purposes only.
+---@function merge($map1, $map2)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return map
+
+--- In practice, the actual arguments to map.merge($map1, $keys..., $map2) are passed as map.merge($map1, $args...). They are described here as $map1, $keys..., $map2 for explanation purposes only.
+---@function merge($map1, $keys..., $map2)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return map
+
+--- Returns a copy of $map without any values associated with $keys.
+---@function remove($map, $keys...)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return map
+
+--- In practice, the actual arguments to map.set($map, $keys..., $key, $value) are passed as map.set($map, $args...). They are described here as $map, $keys..., $key, $value for explanation purposes only.
+---@function set($map, $key, $value)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return map
+
+--- In practice, the actual arguments to map.set($map, $keys..., $key, $value) are passed as map.set($map, $args...). They are described here as $map, $keys..., $key, $value for explanation purposes only.
+---@function set($map, $keys..., $key, $value)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return map
+
+--- Returns a comma-separated list of all the values in $map.
+---@function values($map)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return list

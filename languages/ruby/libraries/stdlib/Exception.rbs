@@ -1,0 +1,51 @@
+# Class `Exception` and its subclasses are used to indicate that an error or other problem has occurred, and may need to be handled. See [Exceptions](rdoc-ref:exceptions.md).
+class Exception
+
+  # Returns `true` if exception messages will be sent to a terminal device.
+  def self.to_tty?: () -> bool
+
+  # Returns an exception object of the same class as `self`; useful for creating a similar exception, but with a different message.
+  def self.exception: (?string | _ToS msg) -> Exception
+
+  # Returns the backtrace (the list of code locations that led to the exception), as an array of strings.
+  def backtrace: () -> Array[String]?
+
+  # Returns the backtrace (the list of code locations that led to the exception), as an array of Thread::Backtrace::Location instances.
+  def backtrace_locations: () -> Array[Thread::Backtrace::Location]?
+
+  # Returns the previous value of global variable `$!`, which may be `nil` (see [Global Variables](rdoc-ref:exceptions.md@Global+Variables)):
+  def cause: () -> Exception?
+
+  # Returns the message string with enhancements:
+  def detailed_message: (?highlight: bool?, **untyped ignored) -> String
+
+  # Returns an exception object of the same class as `self`; useful for creating a similar exception, but with a different message.
+  def exception: (?self) -> Exception
+
+  # Returns an exception object of the same class as `self`; useful for creating a similar exception, but with a different message.
+  def exception: (string | _ToS message) -> Exception
+
+  # Returns a new exception object.
+  def initialize: (?string | _ToS message) -> void
+
+  # Returns a string representation of `self`:
+  def inspect: () -> String
+
+  # See [Messages](rdoc-ref:exceptions.md@Messages).
+  def message: () -> String
+
+  # Sets the backtrace value for `self`; returns the given `value`.
+  def set_backtrace: (String | Array[String]) -> Array[String]
+
+  # Sets the backtrace value for `self`; returns the given `value`.
+  def set_backtrace: (Array[Thread::Backtrace::Location]) -> Array[Thread::Backtrace::Location]
+
+  # Sets the backtrace value for `self`; returns the given `value`.
+  def set_backtrace: (nil) -> nil
+
+  # Returns a string representation of `self`:
+  def to_s: () -> String
+
+  # Returns an enhanced message string:
+  def full_message: (?highlight: bool?, ?order: (:top | :bottom | string)?) -> String
+end

@@ -1,0 +1,205 @@
+<*
+  Use `import std::core::string::conv;` for conv support. The module provides `UnicodeBom`, `utf8_to_char32`, `detect_bom` and `utf16len_for_utf32`.
+*>
+module std::core::string::conv;
+  <*
+    UTF16 surrogate bits in `core/string/conv`, defined as `10`.
+  *>
+  const uint UTF16_SURROGATE_BITS;
+  <*
+    UTF16 surrogate codepoint mask in `core/string/conv`, defined as `0x03FF`.
+  *>
+  const uint UTF16_SURROGATE_CODEPOINT_MASK;
+  <*
+    UTF16 surrogate generic mask in `core/string/conv`, defined as `0xF800`.
+  *>
+  const uint UTF16_SURROGATE_GENERIC_MASK;
+  <*
+    UTF16 surrogate generic value in `core/string/conv`, defined as `0xD800`.
+  *>
+  const uint UTF16_SURROGATE_GENERIC_VALUE;
+  <*
+    UTF16 surrogate high value in `core/string/conv`, defined as `0xD800`.
+  *>
+  const uint UTF16_SURROGATE_HIGH_VALUE;
+  <*
+    UTF16 surrogate low value in `core/string/conv`, defined as `0xDC00`.
+  *>
+  const uint UTF16_SURROGATE_LOW_VALUE;
+  <*
+    UTF16 surrogate mask in `core/string/conv`, defined as `0xFC00`.
+  *>
+  const uint UTF16_SURROGATE_MASK;
+  <*
+    UTF16 surrogate offset in `core/string/conv`, defined as `0x10000`.
+  *>
+  const uint UTF16_SURROGATE_OFFSET;
+  <*
+    Represents unicode bom in `core/string/conv`. Returned by `std.core.string.conv.detect_bom()`.
+  *>
+  enum UnicodeBom;
+
+  <*
+    @param [in] ptr : `pointer to the first character to parse`
+    @param [inout] size : `Set to max characters to read, set to characters read`
+    @return `the parsed 32 bit codepoint`
+  *>
+  fn Char32? utf8_to_char32(char* ptr, sz* size);
+  <*
+    Inspect the initial bytes for a Unicode byte order mark. Use the detected encoding before decoding the following bytes.
+  *>
+  fn UnicodeBom detect_bom(char[] input);
+
+  <*
+    @param [in] utf32 : `the UTF32 array to check the length for`
+    @return `the required length of an UTF16 array to hold the UTF32 data.`
+  *>
+  fn sz utf16len_for_utf32(Char32[] utf32);
+
+  <*
+    Calculate the UTF16 length required to encode a UTF8 array.
+    @param utf8 : `the utf8 data to calculate from`
+    @return `the length of the resulting UTF16 array`
+  *>
+  fn sz utf16len_for_utf8(String utf8);
+
+  <*
+    @param utf8 : `An UTF-8 encoded slice of bytes`
+    @return `the number of encoded code points`
+  *>
+  fn sz utf8_codepoints(String utf8);
+
+  <*
+    Calculate the UTF8 length required to encode an UTF16 array.
+    @param [in] utf16 : `the utf16 data to calculate from`
+    @return `the length of the resulting UTF8 array`
+  *>
+  fn sz utf8len_for_utf16(Char16[] utf16);
+
+  <*
+    Calculate the UTF8 length required to encode an UTF16 array.
+    @param [in] utf16 : `the utf16 data to calculate from`
+    @require utf16.len % 2 == 0 : "Data must be an even 2 bytes"
+    @return `the length of the resulting UTF8 array`
+  *>
+  fn sz utf8len_for_utf16_bytes(char[] utf16, bool swap_endianness);
+
+  <*
+    Calculate the UTF8 length required to encode an UTF32 array.
+    @param [in] utf32 : `the utf32 data to calculate from`
+    @return `the length of the resulting UTF8 array`
+  *>
+  fn sz utf8len_for_utf32(Char32[] utf32);
+
+  <*
+    Calculate the UTF8 length required to encode an UTF32 array.
+    @param [in] utf32 : `the utf32 data to calculate from`
+    @require utf32.len % 4 == 0 : "Data must be an even 4 bytes"
+    @return `the length of the resulting UTF8 array`
+  *>
+  fn sz utf8len_for_utf32_bytes(char[] utf32, bool swap_endianness);
+
+  <*
+    @param c : `The utf32 codepoint to convert`
+    @param [out] output : `the resulting buffer`
+    @return? string::CONVERSION_FAILED
+  *>
+  fn sz? char32_to_utf8(Char32 c, char[] output);
+
+  <*
+    Convert an UTF32 array to an UTF8 array.
+
+    @param [in] utf32
+    @param [out] utf8_buffer
+    @require utf32.len % 4 == 0 : "Length must be a multiple of 4"
+    @return `the number of bytes written.`
+  *>
+  fn sz? utf32_bytes_to8(char[] utf32, char[] utf8_buffer, bool swap_endianess);
+
+  <*
+    Convert an UTF32 array to an UTF8 array.
+
+    @param [in] utf32
+    @param [out] utf8_buffer
+    @return `the number of bytes written.`
+  *>
+  fn sz? utf32to8(Char32[] utf32, char[] utf8_buffer);
+
+  <*
+    Convert an UTF8 array to an UTF32 array.
+
+    @param [in] utf8
+    @param [out] utf32_buffer
+    @return `the number of Char32s written.`
+  *>
+  fn sz? utf8to32(String utf8, Char32[] utf32_buffer);
+
+  <*
+    Convert a code pointer into 1-2 UTF16 characters.
+
+    @param c : `The character to convert.`
+    @param [inout] output : `the resulting UTF16 buffer to write to.`
+  *>
+  fn void char32_to_utf16_unsafe(Char32 c, Char16** output);
+
+  <*
+    Copy an array of UTF8 data into an UTF16 buffer without bounds
+    checking. This will assume the buffer is sufficiently large to hold
+    the converted data.
+
+    @param [in] utf8 : `The UTF8 buffer containing the data to convert.`
+    @param [out] utf16_buffer : `the (sufficiently large) buffer to hold the UTF8 data.`
+  *>
+  fn void? utf8to16_unsafe(String utf8, Char16* utf16_buffer);
+
+  <*
+    Copy an array of UTF8 data into an UTF32 buffer without bounds
+    checking. This will assume the buffer is sufficiently large to hold
+    the converted data.
+
+    @param [in] utf8 : `The UTF8 buffer containing the data to convert.`
+    @param [out] utf32_buffer : `the (sufficiently large) buffer to hold the UTF8 data.`
+  *>
+  fn void? utf8to32_unsafe(String utf8, Char32* utf32_buffer);
+  <*
+    Test whether the input is cont under the rules of `core/string/conv`. Returns `c & 0xC0 == 0x80`.
+  *>
+  macro bool is_cont(char c);
+
+  <*
+    Encode one Unicode scalar as UTF-8 into the caller’s buffer. Validate the code point and reserve space for up to four bytes before calling.
+    @param c : `The utf32 codepoint to convert`
+    @param [inout] output : `the resulting buffer`
+  *>
+  macro sz char32_to_utf8_unsafe(Char32 c, char** output);
+
+  <*
+    Copy an array of UTF32 code points into an UTF8 buffer without bounds
+    checking. This will assume the buffer is sufficiently large to hold
+    the converted data.
+
+    @param [in] utf32 : `The UTF32 buffer containing the data to convert.`
+    @param [out] utf8_buffer : `the (sufficiently large) buffer to hold the UTF8 data.`
+    @param $unaligned : `If data should be loaded unaligned`
+    @param $byteswap : `If the result should be byteswapped`
+  *>
+  macro void utf32to8_unsafe(Char32[] utf32, char* utf8_buffer, $unaligned, $byteswap);
+
+  <*
+    Convert 1-2 UTF16 data points into UTF8.
+
+    @param [in] ptr : `The UTF16 data to convert.`
+    @param [inout] available : `amount of UTF16 data available.`
+    @param [inout] output : `the resulting utf8 buffer to write to.`
+  *>
+  macro void? char16_to_utf8_unsafe(Char16 *ptr, sz *available, char** output, bool $unaligned, bool $byteswap);
+
+  <*
+    Copy an array of UTF16 data into an UTF8 buffer without bounds
+    checking. This will assume the buffer is sufficiently large to hold
+    the converted data.
+
+    @param [in] utf16 : `The UTF16 array containing the data to convert.`
+    @param [out] utf8_buffer : `the (sufficiently large) buffer to hold the UTF16 data.`
+  *>
+  macro void? utf16to8_unsafe(Char16[] utf16, char* utf8_buffer, $unaligned, $byteswap);

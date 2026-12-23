@@ -1,0 +1,46 @@
+--- Remove holes from a 2D shape. For example, `fill() difference() { circle(5); circle(2); }`.
+---@function fill()
+---@return shape
+
+--- Construct a roof above a 2D outline. Requires the experimental roof feature.
+--- For example, `roof() square([30, 20]);`.
+---@function roof(method = "voronoi")
+---@return solid
+
+--- Count the segments used to approximate a circle under the current
+--- resolution settings. Specify a radius or use `fragments(d=20)` for a diameter.
+---@function fragments(r)
+---@return number
+
+--- Supply a diameter instead of a radius when computing the number of circle segments.
+---@function fragments(d)
+---@return number
+
+--- Read a named dimension from a DXF layer. Use `origin` and `scale` to align
+--- the coordinate system with the imported geometry. Check for `undef` on failure.
+---@function dxf_dim(file, layer, origin, scale, name)
+---@return number
+
+--- Find the intersection of two lines on a DXF layer. A pair of parallel
+--- lines does not define an intersection. Check the result before placement.
+---@function dxf_cross(file, layer, origin, scale)
+---@return vector
+
+--- Combine the enclosed statements in a single group. Prefer braces for
+--- grouping and `union()` when a Boolean union is intended.
+---@function group()
+
+--- Bind local values for a child statement or expression. For example,
+--- `let(r = 5) circle(r);` keeps the name inside that statement.
+---@keyword let
+---@syntax let(name = value, ...)
+
+--- Repeat a child for each entry in a list or range. For example,
+--- `for (x = [0:5:20]) translate([x, 0]) circle(1);`.
+---@keyword for
+---@syntax for (name = values)
+
+--- Evaluate a child statement only when the condition holds.
+--- Use `else` for an alternative, for example `if (flat) square(5); else cube(5);`.
+---@keyword if
+---@syntax if (condition)

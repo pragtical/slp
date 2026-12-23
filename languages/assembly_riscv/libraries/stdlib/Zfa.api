@@ -1,0 +1,197 @@
+--- The `fcvtmod.w.d` instruction always rounds towards zero. Bits 31:0 are taken from the rounded, unbounded two's complement result, then sign-extended to XLEN bits and written to integer register `xd`. ±∞ and NaN are converted to zero.
+---@instruction fcvtmod.w.d
+---@syntax fcvtmod.w.d xd, fs1, rm
+---@provider RISC-V · Zfa
+---@example fcvtmod.w.d a0, fa1, rtz
+
+--- The `fleq.d` instruction is defined like the `fle.d` instruction, except that quiet NaN inputs do not cause the invalid operation exception flag to be set.
+---@instruction fleq.d
+---@syntax fleq.d xd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fleq.d a0, fa1, fa2
+
+--- Quiet floating-point less-than-or-equal comparison.
+---@instruction fleq.h
+---@syntax fleq.h xd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fleq.h a0, fa1, fa2
+
+--- The `fleq.q` performs the specified comparison between floating-point registers `fs1` and `fs2`, and writes 1 to integer register `xd` if the condition holds, and 0 otherwise.
+---@instruction fleq.q
+---@syntax fleq.q xd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fleq.q a0, fa1, fa2
+
+--- The `fleq.s` instruction is defined like the `fle.s` instruction, except that quiet NaN inputs do not cause the invalid operation exception flag to be set.
+---@instruction fleq.s
+---@syntax fleq.s xd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fleq.s a0, fa1, fa2
+
+--- The `fli.d` instruction instruction loads one of 32 double-precision floating-point constants, encoded in the `xs1` field, into floating-point register `fd`. `fli.d` is encoded like `fli.s`, but with `fmt` set to D.
+---@instruction fli.d
+---@syntax fli.d fd, constant
+---@provider RISC-V · Zfa
+---@example fli.d fa0, 1.0
+
+--- Floating-point Load Immediate Half-precision.
+---@instruction fli.h
+---@syntax fli.h fd, constant
+---@provider RISC-V · Zfa
+---@example fli.h fa0, 1.0
+
+--- The `fli.q` instruction loads one of 32 quad-precision floating-point constants, encoded in the `xs1` field, into floating-point register `fd`. `fli.q` is encoded like `fmv.w.x`, but with _fmt_ = Q.
+---@instruction fli.q
+---@syntax fli.q fd, constant
+---@provider RISC-V · Zfa
+---@example fli.q fa0, 1.0
+
+--- Load a floating-point constant from the instruction's immediate table.
+---@instruction fli.s
+---@syntax fli.s fd, constant
+---@provider RISC-V · Zfa
+---@example fli.s fa0, 1.0
+
+--- The `fltq.d` instruction is defined like the `flt.d` instruction, except that quiet NaN inputs do not cause the invalid operation exception flag to be set.
+---@instruction fltq.d
+---@syntax fltq.d xd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fltq.d a0, fa1, fa2
+
+--- Quiet floating-point less-than comparison.
+---@instruction fltq.h
+---@syntax fltq.h xd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fltq.h a0, fa1, fa2
+
+--- The `fltq.q` performs the specified comparison between floating-point registers `fs1` and `fs2`, and writes 1 to integer register `xd` if the condition holds, and 0 otherwise.
+---@instruction fltq.q
+---@syntax fltq.q xd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fltq.q a0, fa1, fa2
+
+--- The `fltq.s` is defined like the `flt.s` instruction, except that quiet NaN inputs do not cause the invalid operation exception flag to be set.
+---@instruction fltq.s
+---@syntax fltq.s xd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fltq.s a0, fa1, fa2
+
+--- The `fmaxm.d` instruction writes larger of `fs1` and `fs2` to `fd`. It is defined like `fmax.d` instruction, except that if either input is NaN, the result is the canonical NaN.
+---@instruction fmaxm.d
+---@syntax fmaxm.d fd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fmaxm.d fa0, fa1, fa2
+
+--- Select the greater value, propagating a canonical NaN for a NaN input.
+---@instruction fmaxm.h
+---@syntax fmaxm.h fd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fmaxm.h fa0, fa1, fa2
+
+--- The `fmaxm.q` instruction, defined like `fmax.q`, writes the larger/maximum of `fs1` and `fs2` to `fd`.
+---@instruction fmaxm.q
+---@syntax fmaxm.q fd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fmaxm.q fa0, fa1, fa2
+
+--- Select the greater value, propagating a canonical NaN for a NaN input.
+---@instruction fmaxm.s
+---@syntax fmaxm.s fd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fmaxm.s fa0, fa1, fa2
+
+--- The `fminm.d` instruction writes smaller of `fs1` and `fs2` to `fd`. It is defined like `fmin.d` instruction, except that if either input is NaN, the result is the canonical NaN.
+---@instruction fminm.d
+---@syntax fminm.d fd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fminm.d fa0, fa1, fa2
+
+--- Select the lesser value, propagating a canonical NaN for a NaN input.
+---@instruction fminm.h
+---@syntax fminm.h fd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fminm.h fa0, fa1, fa2
+
+--- The `fminm.q` instruction, defined like `fmin.q`, writes the smaller/minimum of `fs1` and `fs2` to `fd`.
+---@instruction fminm.q
+---@syntax fminm.q fd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fminm.q fa0, fa1, fa2
+
+--- Select the lesser value, propagating a canonical NaN for a NaN input.
+---@instruction fminm.s
+---@syntax fminm.s fd, fs1, fs2
+---@provider RISC-V · Zfa
+---@example fminm.s fa0, fa1, fa2
+
+--- The `fmvh.x.d` instruction moves bits 63:32 of floating-point register `fs1` into integer register `xd`. `fmvh.x.d` is used in conjunction with the existing `fmv.x.w` instruction to move a double-precision floating-point number to a pair of integer-registers.
+---@instruction fmvh.x.d
+---@syntax fmvh.x.d xd, fs1
+---@provider RISC-V · Zfa · RV32
+---@example fmvh.x.d a0, fa1
+
+--- The `fmvh.x.q` instruction moves bits `127:64` of floating-point register `fs1` into integer register `xd`. It is encoded in the OP-FP major opcode with _funct3_=0, _rs2_=1, and _funct7_=1110011.
+---@instruction fmvh.x.q
+---@syntax fmvh.x.q xd, fs1
+---@provider RISC-V · Zfa · RV64
+---@example fmvh.x.q a0, fa1
+
+--- The `fmvp.d.x` instruction moves a double-precision number from a pair of integer registers into a floating-point register. Integer registers `xs1` and `xs2` supply bits 31:0 and 63:32, respectively; the result is written to floating-point register `fd`.
+---@instruction fmvp.d.x
+---@syntax fmvp.d.x fd, xs1, xs2
+---@provider RISC-V · Zfa · RV32
+---@example fmvp.d.x fa0, a1, a2
+
+--- The `fmvp.q.x` instruction moves a quad-precision number from a pair of integer registers into a floating-point register.
+---@instruction fmvp.q.x
+---@syntax fmvp.q.x fd, xs1, xs2
+---@provider RISC-V · Zfa · RV64
+---@example fmvp.q.x fa0, a1, a2
+
+--- The `fround.d` instruction rounds the double-precision floating-point number in floating-point register `fs1` to an integer, according to the rounding mode specified in the instruction's `rm` field.
+---@instruction fround.d
+---@syntax fround.d fd, fs1, rm
+---@provider RISC-V · Zfa
+---@example fround.d fa0, fa1, rne
+
+--- Round to an integral floating-point value without setting inexact.
+---@instruction fround.h
+---@syntax fround.h fd, fs1, rm
+---@provider RISC-V · Zfa
+---@example fround.h fa0, fa1, rne
+
+--- The `fround.q` instruction rounds the quad-precision floating-point number in floating-point register `fs1` to an integer, according to the rounding mode specified in the instruction's `rm` field.
+---@instruction fround.q
+---@syntax fround.q fd, fs1, rm
+---@provider RISC-V · Zfa
+---@example fround.q fa0, fa1, rne
+
+--- Rounds the single-precision floating-point number in floating-point register _fs1_ to an integer, according to the rounding mode specified in the instruction’s _rm_ field.
+---@instruction fround.s
+---@syntax fround.s fd, fs1, rm
+---@provider RISC-V · Zfa
+---@example fround.s fa0, fa1, rne
+
+--- The `froundnx.d` instruction is defined in the same way as `fround.d`, but it also sets the inexact exception flag if the input differs from the rounded result and is not NaN. `froundnx.d` is encoded like `fcvt.d.s`, but with `xs2` set to 5.
+---@instruction froundnx.d
+---@syntax froundnx.d fd, fs1, rm
+---@provider RISC-V · Zfa
+---@example froundnx.d fa0, fa1, rne
+
+--- Round to an integral floating-point value and signal inexact when needed.
+---@instruction froundnx.h
+---@syntax froundnx.h fd, fs1, rm
+---@provider RISC-V · Zfa
+---@example froundnx.h fa0, fa1, rne
+
+--- The `froundnx.q` instruction is encoded like `fround.q` but with `rs2`=5 and it also sets the inexact exception flag if the input differs from the rounded result and is not _NaN_.
+---@instruction froundnx.q
+---@syntax froundnx.q fd, fs1, rm
+---@provider RISC-V · Zfa
+---@example froundnx.q fa0, fa1, rne
+
+--- Floating-point Round Single-precision to Integer with Inexact.
+---@instruction froundnx.s
+---@syntax froundnx.s fd, fs1, rm
+---@provider RISC-V · Zfa
+---@example froundnx.s fa0, fa1, rne

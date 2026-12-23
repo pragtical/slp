@@ -1,0 +1,63 @@
+<*
+  Use `import std::collections::priorityqueue;` for priorityqueue support. The module provides `PrivatePriorityQueue`, `PriorityQueue` and `PriorityQueueMax`.
+*>
+module std::collections::priorityqueue;
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn PrivatePriorityQueue* PrivatePriorityQueue.init(&self, Allocator allocator, sz initial_capacity = 16, );
+  <*
+    Initialize the receiver using temporary storage. Keep its lifetime within the temporary allocator’s scope.
+  *>
+  fn PrivatePriorityQueue* PrivatePriorityQueue.tinit(&self, sz initial_capacity = 16);
+
+  <*
+    @require index < self.len()
+  *>
+  fn Type PrivatePriorityQueue.get(&self, sz index);
+  <*
+    Access an endpoint of the sequence without removing the element. Check for an empty input first.
+  *>
+  fn Type? PrivatePriorityQueue.first(&self);
+
+  <*
+    @require self != null
+  *>
+  fn Type? PrivatePriorityQueue.pop(&self);
+  <*
+    Test whether the collection contains no entries. This is independent of allocated capacity.
+  *>
+  fn bool PrivatePriorityQueue.is_empty(&self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz PrivatePriorityQueue.len(&self);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? PrivatePriorityQueue.to_format(&self, Formatter* formatter);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void PrivatePriorityQueue.free(&self);
+  <*
+    Append an element at the end of the collection.
+  *>
+  fn void PrivatePriorityQueue.push(&self, Type element);
+
+  <*
+    @require index < self.len() : "Index out of range"
+  *>
+  fn void PrivatePriorityQueue.remove_at(&self, sz index);
+  <*
+    Represents private priority queue in `collections/priorityqueue`. Available operations include `init`, `tinit` and `get`.
+  *>
+  struct PrivatePriorityQueue;
+  <*
+    Represents priority queue in `collections/priorityqueue`. Refer to the type as `PriorityQueue` in declarations that use this module.
+  *>
+  typedef PriorityQueue;
+  <*
+    Represents priority queue maximum in `collections/priorityqueue`. Refer to the type as `PriorityQueueMax` in declarations that use this module.
+  *>
+  typedef PriorityQueueMax;

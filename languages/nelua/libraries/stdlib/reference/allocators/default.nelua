@@ -1,0 +1,9 @@
+require 'allocators.default'
+
+--- Shorthand for `default_allocator:new`.
+--- For details see also `Allocator:new`.
+global function new(what: auto, size: facultative(usize), flags: facultative(usize)): auto
+
+--- Shorthand for `default_allocator:delete`.
+--- For details see also `Allocator:delete`.
+global function delete(v: auto): void

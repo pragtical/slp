@@ -1,0 +1,9 @@
+--- Convert `chord` to a string tuning.
+--- Arguments `(ly:music?)`.
+---@function stringTuning(chord)
+---@syntax \stringTuning chord
+
+--- Define string tuning `symbol` by a list of `pitches`.
+--- Arguments `(symbol? list?)`.
+---@function makeDefaultStringTuning(symbol, pitches)
+---@syntax \makeDefaultStringTuning symbol pitches

@@ -1,0 +1,133 @@
+--- Evaluator functions available without an import. Use `builtins ? name` to test whether an optional function exists.
+---@module builtins
+---@container builtins
+
+--- Apply a function lazily to every list item. For example, `builtins.map (x: x + 1) [ 1 2 ]` yields `[ 2 3 ]`.
+---@function map(f, list)
+---@scope builtins
+---@return list
+
+--- Keep elements for which the predicate succeeds.
+---@function filter(pred, list)
+---@scope builtins
+---@return list
+
+--- Read the length of the sequence.
+---@function length(list)
+---@scope builtins
+---@return int
+
+--- Select the first list element. An empty list causes an evaluation error.
+---@function head(list)
+---@scope builtins
+---@return value
+
+--- Return all but the first element. This copies the tail, so repeated calls on a long list can be expensive.
+---@function tail(list)
+---@scope builtins
+---@return list
+
+--- Test list membership using Nix equality. For example, `builtins.elem system supportedSystems`.
+---@function elem(x, list)
+---@scope builtins
+---@return bool
+
+--- Select a list element using a zero-based index. Out-of-range indices fail evaluation.
+---@function elemAt(list, n)
+---@scope builtins
+---@return value
+
+--- Return the attribute names in lexicographic order. Pair with `attrValues` to traverse names and values consistently.
+---@function attrNames(set)
+---@scope builtins
+---@return list
+
+--- Collect values in the order of the sorted attribute names.
+---@function attrValues(set)
+---@scope builtins
+---@return list
+
+--- Check a dynamically supplied attribute name before reading it with `getAttr`.
+---@function hasAttr(name, set)
+---@scope builtins
+---@return bool
+
+--- Read a named attribute from a set. A missing name raises an evaluation error.
+---@function getAttr(name, set)
+---@scope builtins
+---@return value
+
+--- Transform every value with a curried function of its name and value. Attribute names are preserved.
+---@function mapAttrs(f, set)
+---@scope builtins
+---@return set
+
+--- Read a file's contents as a string. Combine with `fromJSON` to load a JSON document.
+---@function readFile(path)
+---@scope builtins
+---@return string
+
+--- Return a set mapping immediate entry names to file types such as `"regular"`, `"directory"` or `"symlink"`.
+---@function readDir(path)
+---@scope builtins
+---@return set
+
+--- Serialize a representable value to a JSON string. Functions have no JSON representation.
+---@function toJSON(value)
+---@scope builtins
+---@return string
+
+--- Parse JSON text into Nix values. For example, `builtins.fromJSON (builtins.readFile ./config.json)`.
+---@function fromJSON(text)
+---@scope builtins
+---@return value
+
+--- Join strings with the separator between consecutive items. Use an empty separator for plain concatenation.
+---@function concatStringsSep(separator, list)
+---@scope builtins
+---@return string
+
+--- Get a text representation of the value.
+---@function toString(value)
+---@scope builtins
+---@return string
+
+--- Return the evaluator's type name for a value, such as `"set"` or `"list"`.
+---@function typeOf(value)
+---@scope builtins
+---@return string
+
+--- Test whether a value is an attribute set before accessing its members.
+---@function isAttrs(value)
+---@scope builtins
+---@return bool
+
+--- Test for a list before applying list operations such as `map`.
+---@function isList(value)
+---@scope builtins
+---@return bool
+
+--- When evaluation reaches this expression, print the first argument to standard error and return the second.
+---@function trace(message, value)
+---@scope builtins
+---@return value
+
+--- Evaluate the Nix file at a path. A directory selects its `default.nix`. Pass arguments explicitly if the file returns a function.
+---@function import(path)
+---@return value
+
+--- Transform a list with a function. Elements are evaluated as needed, as with `builtins.map`.
+---@function map(f, list)
+---@return list
+
+--- Get a text representation of the value.
+---@function toString(value)
+---@return string
+
+--- Raise an evaluation error with a message. `builtins.tryEval` can catch a thrown error when it forces the expression.
+---@function throw(message)
+---@return error
+
+--- Stop evaluation with the supplied message. Use for unrecoverable failures.
+---@function abort(message)
+---@return error

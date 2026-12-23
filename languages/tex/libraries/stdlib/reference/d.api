@@ -1,0 +1,240 @@
+--- Icelandic letter eth: and . Not available with OT1 encoding, you need the fontenc package to select an alternate font encoding, such as T1.
+---@directive DH
+---@syntax \DH
+
+--- Crossed d and D, a.k.a. capital and small letter d with stroke. Not available with OT1 encoding, you need the fontenc package to select an alternate font encoding, such as T1.
+---@directive DJ
+---@syntax \DJ
+
+--- Declare the font encoding encoding. It also saves the value of encoding in \LastDeclaredEncoding (\LastDeclaredEncoding).
+---@directive DeclareFontEncoding
+---@syntax \DeclareFontEncoding{encoding}{text-settings}{math-settings}
+
+--- Declare the filename extensions to try. This allows you to specify the by giving the filename without the extension, as in \includegraphics{functionplot}.
+---@directive DeclareGraphicsExtensions
+---@syntax \DeclareGraphicsExtensions{comma-separated list of file extensions}
+
+--- Declare how to handle graphic files whose names end in extension.
+---@directive DeclareGraphicsRule
+---@syntax \DeclareGraphicsRule{extension}{type}{size-file extension}{command}
+
+--- Define an option a user can include in their \documentclass command. For example, a class smcmemo could have an option logo allowing users to put the institutional logo on the first page. The document would start with \documentclass[logo]{smcmemo}. To enable this, the class file must contain \DeclareOption{logo}{code} (and later, \ProcessOptions).
+---@directive DeclareOption
+---@syntax \DeclareOption{option}{code}
+---@example \DeclareOption*{code}
+
+--- \DeclareRobustCommand and its starred form are generally like \newcommand and \newcommand* (\newcommand & \renewcommand), with the addition that they define a so-called robust command, even if some code within the definition is fragile. (For a discussion of robust and fragile commands, \protect.)
+---@directive DeclareRobustCommand
+---@syntax \DeclareRobustCommand{cmd}[num][default]@/{definition}
+---@example \DeclareRobustCommand* (same parameters
+
+--- Define an accent, to be put on top of other glyphs, in the encoding encoding at the location slot.
+---@directive DeclareTextAccent
+---@syntax \DeclareTextAccent{cmd}{encoding}{slot}
+
+--- If there is an encoding-specific accent command \cmd but there is no associated \DeclareTextAccent for that encoding then this command will pick up the slack, by saying to use it as described for encoding.
+---@directive DeclareTextAccentDefault
+---@syntax \DeclareTextAccentDefault{\cmd}{encoding}
+
+--- Define the command \cmd, which will be specific to one encoding. The command name cmd must be preceded by a backslash, \. These commands can only appear in the preamble. Redefining \cmd does not cause an error. The defined command will be robust even if the code in defn is fragile (\protect).
+---@directive DeclareTextCommand
+---@syntax \DeclareTextCommand{\cmd}{encoding}{defn}
+---@example \DeclareTextCommand{\cmd}{encoding}[nargs]{defn}
+---@example \DeclareTextCommand{\cmd}{encoding}[nargs][optargdefault]{defn}
+
+--- Give a default definition for \cmd, for when that command is not defined in the encoding currently in force. This default should only use encodings known to be available.
+---@directive DeclareTextCommandDefault
+---@syntax \DeclareTextCommandDefault{\cmd}{defn}
+
+--- Access an accented glyph directly, that is, without having to put an accent over a separate character.
+---@directive DeclareTextComposite
+---@syntax \DeclareTextComposite{\cmd}{encoding}{simple_object}{slot}
+
+--- A more general version of \DeclareTextComposite that runs arbitrary code with \cmd.
+---@directive DeclareTextCompositeCommand
+---@syntax \DeclareTextCompositeCommand{\cmd}{encoding}{arg}{code}
+
+--- Define a symbol in the encoding encoding at the location slot. Symbols defined in this way are for use in text, not mathematics.
+---@directive DeclareTextSymbol
+---@syntax \DeclareTextSymbol{\cmd}{encoding}{slot}
+
+--- If there is an encoding-specific symbol command \cmd but there is no associated \DeclareTextSymbol for that encoding, then this command will pick up the slack, by saying to get the symbol as described for encoding.
+---@directive DeclareTextSymbolDefault
+---@syntax \DeclareTextSymbolDefault{\cmd}{encoding}
+
+--- LaTeX provides a package shellesc on top of the primitive \write18 command. Its primary purpose is to provide a command \ShellEscape which works identically on all TeX engines; LuaTeX intentionally did not retain \write18 as a way to invoke a shell command, so some engine-specific code is needed. The shellesc package also provides a command \DelayedShellEscape, executed at \output time, for the same reason.
+---@directive DelayedShellEscape
+---@syntax \DelayedShellEscape
+
+--- Greek uppercase delta, used for increment (ordinary).
+---@directive Delta
+---@syntax \Delta
+
+--- Large diamond operator (ordinary). NeedsAMSSymb
+---@directive Diamond
+---@syntax \Diamond
+
+--- The \DocumentMetadata command was added to LaTeX in 2022. It enables so-called ``tagging'' of the PDF output, aiding accessibility of the PDF. It is supported best with LuaLaTeX; pdfLaTeX and XeLaTeX are supported as well as possible (TeX engines).
+---@directive DocumentMetadata
+---@syntax \DocumentMetadata
+
+--- Double line down arrow (relation). Similar: \downarrow single line down arrow.
+---@directive Downarrow
+---@syntax \Downarrow
+
+--- o Dot accent underneath.
+---@directive d
+---@syntax \d
+
+--- The dagger symbol (in text).
+---@directive dag
+---@syntax \dag
+
+--- Dagger relation (binary).
+---@directive dagger
+---@syntax \dagger
+
+--- Create a dashed rectangle around text. This command fits with the picture environment, although you can use it outside of there, because lengths are numbers specifying the distance in terms of the \unitlength (picture).
+---@directive dashbox
+---@syntax \dashbox{dash-len}(rect-width,rect-height){text}
+---@example \dashbox{dash-len}(rect-width,rect-height)[position]{text}
+
+--- Dash with vertical, reversed turnstile (relation). Similar: turnstile \vdash.
+---@directive dashv
+---@syntax \dashv
+
+--- Optional. Declare text to be the document's date. The text doesn't need to be in a date format; it can be any text at all. If you omit \date then LaTeX uses the current date (\today). To have no date, instead use \date{}.
+---@directive date
+---@syntax \date
+
+--- LaTeX defines the counter \day for the day of the month (nominally with value between 1 and 31), \month for the month of the year (nominally with value between 1 and 12), and \year for the year. When TeX starts up, they are set from the current values on the system. The related command \today produces a string representing the current day (\today).
+---@directive day
+---@syntax \day
+
+--- twocolumn dblfloatpagefraction For a float page of two-column wide floats, this is the minimum fraction that must be occupied by floats, limiting the amount of blank space. LaTeX's default is 0.5. Change it with \renewcommand.
+---@directive dblfloatpagefraction
+---@syntax \dblfloatpagefraction
+
+--- twocolumn dblfloatsep On a float page of two-column wide floats, this length is the distance between floats, at both the top and bottom of the page. The default is 12pt plus2pt minus2pt for a document set at 10pt or 11pt, and 14pt plus2pt minus4pt for a document set at 12pt.
+---@directive dblfloatsep
+---@syntax \dblfloatsep
+
+--- twocolumn dbltextfloatsep This length is the distance between a multi-column float at the top or bottom of a page and the main text. The default is 20pt plus2pt minus4pt.
+---@directive dbltextfloatsep
+---@syntax \dbltextfloatsep
+
+--- The maximum fraction at the top of a two-column page that may be occupied by two-column wide floats. The default is 0.7, meaning that the height of a table* or figure* environment must not exceed 0.7\textheight. If the height of your starred float environment exceeds this then you can take one of the following actions to prevent it from floating all the way to the back of the document:
+---@directive dbltopfraction
+---@syntax \dbltopfraction
+
+--- twocolumn dbltopnumber On a float page of two-column wide floats, this counter gives the maximum number of floats allowed at the top of the page. The LaTeX default is 2.
+---@directive dbltopnumber
+---@syntax \dbltopnumber
+
+--- The double dagger symbol (in text).
+---@directive ddag
+---@syntax \ddag
+
+--- Double dagger relation (binary).
+---@directive ddagger
+---@syntax \ddagger
+
+--- Math dieresis accent
+---@directive ddot
+---@syntax \ddot
+
+--- Diagonal ellipsis, . See the above array example for a usage.
+---@directive ddots
+---@syntax \ddots
+
+--- Degrees \deg
+---@directive deg
+---@syntax \deg
+
+--- Greek lowercase delta (ordinary).
+---@directive delta
+---@syntax \delta
+
+--- In the width argument you can use the following lengths that refer to the dimension of the box that LaTeX gets on typesetting text: \width, \height, \depth, \totalheight (this is the box's height plus its depth). For example, to make a box with the text stretched to double the natural size you can say this.
+---@directive depth
+---@syntax \depth
+
+--- Determinant \det
+---@directive det
+---@syntax \det
+
+--- Icelandic letter eth: and . Not available with OT1 encoding, you need the fontenc package to select an alternate font encoding, such as T1.
+---@directive dh
+---@syntax \dh
+
+--- Diamond operator (binary). Similar: large diamond \Diamond, circle bullet \bullet.
+---@directive diamond
+---@syntax \diamond
+
+--- Diamond card suit (ordinary).
+---@directive diamondsuit
+---@syntax \diamondsuit
+
+--- Dimension \dim
+---@directive dim
+---@syntax \dim
+
+--- Any place where you may write an integer, or a TeX dimen, or TeX glue, or muglue, you can instead write an expression to compute that type of quantity.
+---@directive dimexpr
+---@syntax \dimexpr expression
+
+--- TeX determines a default math style but you can override it with a declaration of \displaystyle, or \textstyle, or \scriptstyle, or \scriptscriptstyle.
+---@directive displaystyle
+---@syntax \displaystyle
+
+--- Division sign (binary).
+---@directive div
+---@syntax \div
+
+--- Crossed d and D, a.k.a. capital and small letter d with stroke. Not available with OT1 encoding, you need the fontenc package to select an alternate font encoding, such as T1.
+---@directive dj
+---@syntax \dj
+
+--- The document's overall class is defined with the \documentclass command, which is normally the first command in a LaTeX source file.
+---@directive documentclass
+---@syntax \documentclass
+
+--- Math dot accent
+---@directive dot
+---@syntax \dot
+
+--- Approaches the limit (relation). Similar: geometrically equal to \Doteq.
+---@directive doteq
+---@syntax \doteq
+
+--- Produce an infinite horizontal rubber length (Lengths) that LaTeX fills with a rule (that is, a line) or with dots, instead of white space.
+---@directive dotfill
+---@syntax \dotfill
+
+--- Ellipsis on the baseline, . Used as: \( x_0,\ldots x_{n-1} \). Another example is the above array example. Synonyms are \mathellipsis and \dots. A synonym from the amsmath package is \hdots.
+---@directive dots
+---@syntax \dots
+
+--- In the first line LaTeX looks to the comma following \dots to determine that it should output an ellipsis on the baseline. The second line has a \cdot following \dots so LaTeX outputs an ellipsis that is on the math axis, vertically centered. However, the third usage has no follow-on character so you have to tell LaTeX what to do. You can use one of the commands: \dotsc if you need the ellipsis appropriate for a comma following, \dotsb if you need the ellipses that fits when the dots are followed by a binary operator \dotso for others.
+---@directive dotsb
+---@syntax \dotsb
+
+--- In the first line LaTeX looks to the comma following \dots to determine that it should output an ellipsis on the baseline. The second line has a \cdot following \dots so LaTeX outputs an ellipsis that is on the math axis, vertically centered. However, the third usage has no follow-on character so you have to tell LaTeX what to do. You can use one of the commands: \dotsc if you need the ellipsis appropriate for a comma following, \dotsb if you need the ellipses that fits when the dots are followed by a binary operator \dotso for others.
+---@directive dotsc
+---@syntax \dotsc
+
+--- In the first line LaTeX looks to the comma following \dots to determine that it should output an ellipsis on the baseline. The second line has a \cdot following \dots so LaTeX outputs an ellipsis that is on the math axis, vertically centered. However, the third usage has no follow-on character so you have to tell LaTeX what to do. You can use one of the commands: \dotsc if you need the ellipsis appropriate for a comma following, \dotsb if you need the ellipses that fits when the dots are followed by a binary operator \dotso for others.
+---@directive dotsi
+---@syntax \dotsi
+
+--- tabular doublerulesep A length that is the distance between the vertical rules produced by the || specifier. The default is 2pt.
+---@directive doublerulesep
+---@syntax \doublerulesep
+
+--- Down arrow, converges (relation). Similar: \Downarrow double line down arrow.
+---@directive downarrow
+---@syntax \downarrow
+
+--- For each option option in option-list, in order, this command executes the command \ds@option. If this command is not defined then that option is silently ignored.
+---@directive ds
+---@syntax \ds

@@ -1,0 +1,39 @@
+--- Specifies OTel data export parameters:
+--- Valid contexts: `http`.
+---@directive ngx_otel_module
+---@syntax otel_exporter { ... }
+
+--- Specifies OTel data export parameters:
+--- Valid contexts: `http`.
+---@directive otel_exporter
+---@syntax otel_exporter { ... }
+
+--- This directive appeared in version 0.1.2.
+--- Valid contexts: `http`.
+---@directive otel_resource_attr
+---@syntax otel_resource_attr name value;
+
+--- Sets the “service.name” attribute of the OTel resource.
+--- Valid contexts: `http`.
+---@directive otel_service_name
+---@syntax otel_service_name name;
+
+--- Adds a custom OTel span attribute. The value can contain variables.
+--- Valid contexts: `http, server, location`.
+---@directive otel_span_attr
+---@syntax otel_span_attr name value;
+
+--- Defines the name of the OTel span. By default, it is a name of the location for a request. The name can contain variables.
+--- Valid contexts: `http, server, location`.
+---@directive otel_span_name
+---@syntax otel_span_name name;
+
+--- Enables or disables OpenTelemetry tracing. The directive can also be enabled by specifying a variable:
+--- Valid contexts: `http, server, location`.
+---@directive otel_trace
+---@syntax otel_trace on | off | $variable;
+
+--- Specifies how to propagate traceparent/tracestate headers:
+--- Valid contexts: `http, server, location`.
+---@directive otel_trace_context
+---@syntax otel_trace_context extract | inject | propagate | ignore;

@@ -1,0 +1,7 @@
+import std/errors;
+
+/// Access `errors.ErrnoError` from `std/errors`.
+pub alias ErrnoError := c.ErrnoError;
+
+/// Access `errors.OutOfMemoryError` from `std/errors`.
+pub alias OutOfMemoryError := core.OutOfMemoryError;

@@ -1,0 +1,39 @@
+# Import `os/exec` and use `exec.` to access its exports.
+exec = import("os/exec")
+
+# Options returns the settings of a run, to change and pass to RunWith:
+#
+# o = exec.Options()
+# o.Input = "text on the standard input"
+# o.Stderr = true          # the error output is kept along with the output
+# o.Quiet = false          # true lets the program write to the terminal
+# o.Max = 1 << 24          # keep up to sixteen megabytes
+# o.Dir = "/tmp"           # run it there
+Options = fn() {}
+
+# RunWith runs argv with the given options and returns the result: Status is
+# the exit status, Stdout what the program wrote, and Truncated whether more
+# came out than Max allowed.
+RunWith = fn(argv, opts) {}
+
+# Run runs argv, keeps what it writes, and returns the result. Only a program
+# that could not be started at all is an error: one that ran and failed is a
+# Status other than zero.
+Run = fn(argv) {}
+
+# Output returns what argv wrote on its standard output, and an error when it
+# ended with a status other than zero.
+Output = fn(argv) {}
+
+# Status runs argv without keeping its output, which goes to the terminal, and
+# returns the exit status.
+Status = fn(argv) {}
+
+# Sh runs a command line through /bin/sh, pipes, redirections and all. The
+# command is a program, so keep anything that came from outside out of it, or
+# pass it in Options.Input.
+Sh = fn(cmd) {}
+
+# Look returns the path of the program name, searched for in PATH the way a
+# shell would, or an error when there is no such program.
+Look = fn(name) {}

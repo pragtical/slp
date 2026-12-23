@@ -1,0 +1,4 @@
+--- Activates a CGI script for a particular handler or content-type
+--- Module `mod_actions`. Requires `AllowOverride FileInfo`.
+---@directive Action
+---@syntax Action action-type cgi-script [virtual]

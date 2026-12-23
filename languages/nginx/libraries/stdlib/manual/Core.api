@@ -1,0 +1,154 @@
+--- If accept_mutex is enabled, worker processes will accept new connections by turn. Otherwise, all worker processes will be notified about new connections, and if volume of new connections is low, some of the worker processes may just waste system resources.
+--- Valid contexts: `events`.
+---@directive accept_mutex
+---@syntax accept_mutex on | off;
+
+--- If accept_mutex is enabled, specifies the maximum time during which a worker process will try to restart accepting new connections if another worker process is currently accepting new connections.
+--- Valid contexts: `events`.
+---@directive accept_mutex_delay
+---@syntax accept_mutex_delay time;
+
+--- Determines whether nginx should become a daemon. Mainly used during development.
+--- Valid contexts: `main`.
+---@directive daemon
+---@syntax daemon on | off;
+
+--- Enables debugging log for selected client connections. Other connections will use logging level set by the error_log directive. Debugged connections are specified by IPv4 or IPv6 (1.3.0, 1.2.1) address or network. A connection may also be specified using a hostname. For connections using UNIX-domain sockets (1.3.0, 1.2.1), debugging log is enabled by the “unix:” parameter.
+--- Valid contexts: `events`.
+---@directive debug_connection
+---@syntax debug_connection address | CIDR | unix:;
+
+--- This directive is used for debugging.
+--- Valid contexts: `main`.
+---@directive debug_points
+---@syntax debug_points abort | stop;
+
+--- By default, nginx removes all environment variables inherited from its parent process except the TZ variable. This directive allows preserving some of the inherited variables, changing their values, or creating new environment variables. These variables are then:
+--- Valid contexts: `main`.
+---@directive env
+---@syntax env variable[=value];
+
+--- Configures logging. Several logs can be specified on the same configuration level (1.5.2). If on the main configuration level writing a log to a file is not explicitly defined, the default file will be used.
+--- Valid contexts: `main, http, mail, stream, server, location`.
+---@directive error_log
+---@syntax error_log file [level] [json];
+
+--- Provides the configuration file context in which the directives that affect connection processing are specified.
+--- Valid contexts: `main`.
+---@directive events
+---@syntax events { ... }
+
+--- Includes another file, or files matching the specified mask, into configuration. Included files should consist of syntactically correct directives and blocks.
+--- Valid contexts: `any`.
+---@directive include
+---@syntax include file | mask;
+
+--- This directive appeared in version 1.9.11.
+--- Valid contexts: `main`.
+---@directive load_module
+---@syntax load_module file;
+
+--- nginx uses the locking mechanism to implement accept_mutex and serialize access to shared memory. On most systems the locks are implemented using atomic operations, and this directive is ignored. On other systems the “lock file” mechanism is used. This directive specifies a prefix for the names of lock files.
+--- Valid contexts: `main`.
+---@directive lock_file
+---@syntax lock_file file;
+
+--- Determines whether worker processes are started. This directive is intended for nginx developers.
+--- Valid contexts: `main`.
+---@directive master_process
+---@syntax master_process on | off;
+
+--- If multi_accept is disabled, a worker process will accept one new connection at a time. Otherwise, a worker process will accept all new connections at a time.
+--- Valid contexts: `events`.
+---@directive multi_accept
+---@syntax multi_accept on | off;
+
+--- This directive appeared in version 1.1.12.
+--- Valid contexts: `main`.
+---@directive pcre_jit
+---@syntax pcre_jit on | off;
+
+--- Defines a file that will store the process ID of the main process.
+--- Valid contexts: `main`.
+---@directive pid
+---@syntax pid file;
+
+--- Defines the name of the hardware SSL accelerator.
+--- Valid contexts: `main`.
+---@directive ssl_engine
+---@syntax ssl_engine device;
+
+--- This directive appeared in version 1.27.4.
+--- Valid contexts: `main`.
+---@directive ssl_object_cache_inheritable
+---@syntax ssl_object_cache_inheritable on | off;
+
+--- This directive appeared in version 1.29.0.
+--- Valid contexts: `events`.
+---@directive stall_threshold
+---@syntax stall_threshold time;
+
+--- This directive appeared in version 1.7.11.
+--- Valid contexts: `main`.
+---@directive thread_pool
+---@syntax thread_pool name threads=number [max_queue=number];
+
+--- Reduces timer resolution in worker processes, thus reducing the number of gettimeofday() system calls made. By default, gettimeofday() is called each time a kernel event is received. With reduced resolution, gettimeofday() is only called once per specified interval.
+--- Valid contexts: `main`.
+---@directive timer_resolution
+---@syntax timer_resolution interval;
+
+--- Specifies the connection processing method to use. There is normally no need to specify it explicitly, because nginx will by default use the most efficient method.
+--- Valid contexts: `events`.
+---@directive use
+---@syntax use method;
+
+--- Defines user and group credentials used by worker processes. If group is omitted, a group whose name equals that of user is used.
+--- Valid contexts: `main`.
+---@directive user
+---@syntax user user [group];
+
+--- This directive appeared in versions 1.1.4 and 1.0.7.
+--- Valid contexts: `events`.
+---@directive worker_aio_requests
+---@syntax worker_aio_requests number;
+
+--- Sets the maximum number of simultaneous connections that can be opened by a worker process.
+--- Valid contexts: `events`.
+---@directive worker_connections
+---@syntax worker_connections number;
+
+--- Binds worker processes to the sets of CPUs. Each CPU set is represented by a bitmask of allowed CPUs. There should be a separate set defined for each of the worker processes. By default, worker processes are not bound to any specific CPUs.
+--- Valid contexts: `main`.
+---@directive worker_cpu_affinity
+---@syntax worker_cpu_affinity cpumask ...;worker_cpu_affinity auto [cpumask];
+
+--- Defines the scheduling priority for worker processes like it is done by the nice command: a negative number means higher priority. Allowed range normally varies from -20 to 20.
+--- Valid contexts: `main`.
+---@directive worker_priority
+---@syntax worker_priority number;
+
+--- Defines the number of worker processes.
+--- Valid contexts: `main`.
+---@directive worker_processes
+---@syntax worker_processes number | auto;
+
+--- Changes the limit on the largest size of a core file (RLIMIT_CORE) for worker processes. Used to increase the limit without restarting the main process.
+--- Valid contexts: `main`.
+---@directive worker_rlimit_core
+---@syntax worker_rlimit_core size;
+
+--- Changes the limit on the maximum number of open files (RLIMIT_NOFILE) for worker processes. Used to increase the limit without restarting the main process.
+--- Valid contexts: `main`.
+---@directive worker_rlimit_nofile
+---@syntax worker_rlimit_nofile number;
+
+--- This directive appeared in version 1.11.11.
+--- Valid contexts: `main`.
+---@directive worker_shutdown_timeout
+---@syntax worker_shutdown_timeout time;
+
+--- Defines the current working directory for a worker process. It is primarily used when writing a core-file, in which case a worker process should have write permission for the specified directory.
+--- Valid contexts: `main`.
+---@directive working_directory
+---@syntax working_directory directory;

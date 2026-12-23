@@ -1,0 +1,105 @@
+# A [regular expression](https://en.wikipedia.org/wiki/Regular_expression) (also called a *regexp*) is a *match pattern* (also simply called a *pattern*).
+class Regexp
+
+  # Alias for `new`. Alias for Regexp.new
+  def self.compile: (::Regexp regexp, ?timeout: ::_ToF?) -> ::Regexp
+
+  # Alias for `new`. Alias for Regexp.new
+  def self.compile: (::string pattern, ?::int | ::string | bool | nil options, ?timeout: ::_ToF?) -> ::Regexp
+
+  # Returns a new string that escapes any characters that have special meaning in a regular expression:
+  def self.escape: (interned str) -> String
+
+  # With no argument, returns the value of `$~`, which is the result of the most recent pattern match (see [Regexp global variables](rdoc-ref:Regexp@Global+Variables)):
+  def self.last_match: () -> MatchData?
+
+  # With no argument, returns the value of `$~`, which is the result of the most recent pattern match (see [Regexp global variables](rdoc-ref:Regexp@Global+Variables)):
+  def self.last_match: (MatchData::capture capture) -> String?
+
+  # Returns `true` if matching against `re` can be done in linear time to the input string.
+  def self.linear_time?: (Regexp regex, ?nil, ?timeout: untyped) -> bool
+
+  # Returns `true` if matching against `re` can be done in linear time to the input string.
+  def self.linear_time?: (string regex, ?int | string | bool | nil options, ?timeout: untyped) -> bool
+
+  # Alias for `escape`. Returns a new string that escapes any characters that have special meaning in a regular expression:
+  def self.quote: (::interned str) -> ::String
+
+  # Otherwise if `object` responds to `:to_regexp`, calls `object.to_regexp` and returns the result.
+  def self.try_convert: (Regexp | _ToRegexp regexp_like) -> Regexp
+
+  # Otherwise if `object` responds to `:to_regexp`, calls `object.to_regexp` and returns the result.
+  def self.try_convert: (untyped other) -> Regexp?
+
+  # It returns the current default timeout interval for Regexp matching in second. `nil` means no default timeout configuration.
+  def self.timeout: () -> Float?
+
+  # Returns a new regexp that is the union of the given patterns:
+  def self.union: (*Regexp | _ToRegexp | string patterns) -> Regexp
+
+  # Returns a new regexp that is the union of the given patterns:
+  def self.union: (array[Regexp | _ToRegexp | string] patterns) -> Regexp
+
+  # Returns a new regexp that is the union of the given patterns:
+  def self.union: (Symbol | [ Symbol ] symbol_pattern) -> Regexp
+
+  # With argument `string` given, returns a new regexp with the given string and options:
+  def initialize: (Regexp regexp, ?timeout: _ToF?) -> void
+
+  # With argument `string` given, returns a new regexp with the given string and options:
+  def initialize: (string pattern, ?int | string | bool | nil options, ?timeout: _ToF?) -> void
+
+  # Initialize a copy from another instance of the same type. Called as part of duplication.
+  def initialize_copy: (self object) -> Regexp
+
+  # Returns `true` if the case-insensitivity flag in `self` is set, `false` otherwise:
+  def casefold?: () -> bool
+
+  # Returns the Encoding object that represents the encoding of obj.
+  def encoding: () -> Encoding
+
+  # Alias for `==`. Returns `true` if `object` is another Regexp whose pattern, flags, and encoding are the same as `self`, `false` otherwise:
+  def eql?: (untyped other) -> bool
+
+  # Returns `false` if `self` is applicable to a string with any ASCII-compatible encoding; otherwise returns `true`:
+  def fixed_encoding?: () -> bool
+
+  # Returns the integer hash value for `self`.
+  def hash: () -> Integer
+
+  # Returns a nicely-formatted string representation of `self`:
+  def inspect: () -> String
+
+  # With no block given, returns the MatchData object that describes the match, if any, or `nil` if none; the search begins at the given character `offset` in `string`:
+  def match: (interned? str, ?int offset) -> MatchData?
+
+  # With no block given, returns the MatchData object that describes the match, if any, or `nil` if none; the search begins at the given character `offset` in `string`:
+  def match: (interned? str, ?int offset) { (MatchData matchdata) -> T } -> T?
+
+  # With no block given, returns the MatchData object that describes the match, if any, or `nil` if none; the search begins at the given character `offset` in `string`:
+  def match: (nil, ?int offset) ?{ (MatchData matchdata) -> void } -> nil
+
+  # Returns `true` or `false` to indicate whether the regexp is matched or not without updating $~ and other related variables. If the second parameter is present, it specifies the position in the string to begin the search.
+  def match?: (interned str, ?int offset) -> bool
+
+  # Returns `true` or `false` to indicate whether the regexp is matched or not without updating $~ and other related variables. If the second parameter is present, it specifies the position in the string to begin the search.
+  def match?: (nil, ?int offset) -> false
+
+  # Returns a hash representing named captures of `self` (see [Named Captures](rdoc-ref:Regexp@Named+Captures)):
+  def named_captures: () -> Hash[String, Array[Integer]]
+
+  # Returns an array of names of captures (see [Named Captures](rdoc-ref:Regexp@Named+Captures)):
+  def names: () -> Array[String]
+
+  # Returns an integer whose bits show the options set in `self`.
+  def options: () -> Integer
+
+  # Returns the original string of `self`:
+  def source: () -> String
+
+  # Returns a string showing the options and string of `self`:
+  def to_s: () -> String
+
+  # It returns the timeout interval for Regexp matching in second. `nil` means no default timeout configuration.
+  def timeout: () -> Float?
+end

@@ -1,0 +1,87 @@
+# Class Struct provides a convenient way to create a simple class that can store and fetch values.
+class Struct < Enumerable
+
+  # `Struct.new` returns a new subclass of `Struct`. The new subclass:
+  def self.new: (string? classname, *interned fields, ?keyword_init: boolish?) ?{ (singleton(Struct)) [self: singleton(Struct)] -> void } -> untyped
+
+  # `Struct.new` returns a new subclass of `Struct`. The new subclass:
+  def self.new: (Symbol field1, *interned fields, ?keyword_init: boolish?) ?{ (singleton(Struct)) [self: singleton(Struct)] -> void } -> untyped
+
+  # Returns the member names of the Struct descendant as an array:
+  def self.members: () -> Array[Symbol]
+
+  # Returns `true` if the class was initialized with `keyword_init: true`. Otherwise returns `nil` or `false`.
+  def self.keyword_init?: () -> bool?
+
+  # Returns `true` if and only if the following are true; otherwise returns `false`:
+  def eql?: (untyped other) -> bool
+
+  # Returns the integer hash value for `self`.
+  def hash: () -> Integer
+
+  # Returns a string representation of `self`:
+  def inspect: () -> String
+
+  # Alias for `inspect`. Returns a string representation of `self`:
+  def to_s: () -> ::String
+
+  # Returns the values in `self` as an array:
+  def to_a: () -> Array[Elem]
+
+  # Returns a hash containing the name and value for each member:
+  def to_h: () -> Hash[Symbol, Elem]
+
+  # Returns a hash containing the name and value for each member:
+  def to_h: () { (Symbol key, Elem value) -> [ K, V ] } -> Hash[K, V]
+
+  # Alias for `to_a`. Returns the values in `self` as an array:
+  def values: () -> ::Array[Elem]
+
+  # Returns the number of members.
+  def size: () -> Integer
+
+  # Alias for `size`. Returns the number of members.
+  def length: () -> ::Integer
+
+  # Calls the given block with the value of each member; returns `self`:
+  def each: () -> Enumerator[Elem, self]
+
+  # Calls the given block with the value of each member; returns `self`:
+  def each: () { (Elem value) -> void } -> Struct
+
+  # Calls the given block with each member name/value pair; returns `self`:
+  def each_pair: () -> Enumerator[[ Symbol, Elem ], self]
+
+  # Calls the given block with each member name/value pair; returns `self`:
+  def each_pair: () { ([ Symbol, Elem ] key_value) -> void } -> Struct
+
+  # With a block given, returns an array of values from `self` for which the block returns a truthy value:
+  def select: () -> Enumerator[Elem, Array[Elem]]
+
+  # With a block given, returns an array of values from `self` for which the block returns a truthy value:
+  def select: () { (Elem value) -> boolish } -> Array[Elem]
+
+  # Alias for `select`. With a block given, returns an array of values from `self` for which the block returns a truthy value:
+  def filter: () -> ::Enumerator[Elem, ::Array[Elem]]
+
+  # Alias for `select`. With a block given, returns an array of values from `self` for which the block returns a truthy value:
+  def filter: () { (Elem value) -> ::boolish } -> ::Array[Elem]
+
+  # Returns an array of values from `self`.
+  def values_at: (*int | range[int?] positions) -> Array[Elem]
+
+  # Returns the member names from `self` as an array:
+  def members: () -> Array[Symbol]
+
+  # Finds and returns an object among nested objects. The nested objects may be instances of various classes. See [Dig Methods](rdoc-ref:dig_methods.rdoc).
+  def dig: (index name_or_position) -> Elem
+
+  # Finds and returns an object among nested objects. The nested objects may be instances of various classes. See [Dig Methods](rdoc-ref:dig_methods.rdoc).
+  def dig: (index name_or_position, untyped, *untyped) -> untyped
+
+  # Alias for `to_a`. Returns the values in `self` as an array:
+  def deconstruct: () -> ::Array[Elem]
+
+  # Returns a hash of the name/value pairs for the given member names.
+  def deconstruct_keys: (Array[index & Hash::_Key]? indices) -> Hash[index & Hash::_Key, Elem]
+end

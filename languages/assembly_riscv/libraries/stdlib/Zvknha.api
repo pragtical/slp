@@ -1,0 +1,17 @@
+--- Performs two rounds of SHA-2 compression (SHA-256 when SEW=32; SHA-512 when SEW=64, which requires Zvknhb).
+---@instruction vsha2ch.vv
+---@syntax vsha2ch.vv vd, vs2, vs1
+---@provider RISC-V · Zvknha
+---@example vsha2ch.vv v8, v24, v16
+
+--- Performs two rounds of SHA-2 compression (SHA-256 when SEW=32; SHA-512 when SEW=64, which requires Zvknhb).
+---@instruction vsha2cl.vv
+---@syntax vsha2cl.vv vd, vs2, vs1
+---@provider RISC-V · Zvknha
+---@example vsha2cl.vv v8, v24, v16
+
+--- Performs four rounds of SHA-2 message schedule expansion (SHA-256 when SEW=32; SHA-512 when SEW=64, which requires Zvknhb).
+---@instruction vsha2ms.vv
+---@syntax vsha2ms.vv vd, vs2, vs1
+---@provider RISC-V · Zvknha
+---@example vsha2ms.vv v8, v24, v16

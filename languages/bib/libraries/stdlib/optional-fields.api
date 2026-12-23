@@ -1,0 +1,44 @@
+--- Publisher or institution location. Give a city and enough regional information to disambiguate it.
+---@property address
+
+--- Annotation for styles that support annotated bibliographies. Standard styles omit it.
+---@property annote
+
+--- Chapter or part number. Use `type` to change the label and `pages` for the page range.
+---@property chapter
+
+--- Citation key of a parent entry. Place the parent after its children so missing fields can be inherited.
+---@property crossref
+
+--- Edition of a book or manual. Use an ordinal such as `edition = {Second}`.
+---@property edition
+
+--- Publication method when no conventional publisher is available, for example `howpublished = {Technical memorandum}`.
+---@property howpublished
+
+--- Organization that issued a technical report. Use `school` for theses.
+---@property institution
+
+--- Fallback for sorting or generating a label when the style lacks an author. The citation key still belongs immediately after the opening brace.
+---@property key
+
+--- Publication month. Use a standard unquoted abbreviation such as `month = jan` so the style can format it.
+---@property month
+
+--- Additional publication information. Required for an unpublished entry, for example `note = {Manuscript in preparation}`.
+---@property note
+
+--- Issue, report or series number. Keep a journal’s volume in the separate `volume` field.
+---@property number
+
+--- Organization sponsoring a conference or issuing a manual. Put the publisher in `publisher`.
+---@property organization
+
+--- Institution awarding the degree for a thesis, for example `school = {University of Example}`.
+---@property school
+
+--- Series title shared by related volumes. Put a specific volume identifier in `volume` or `number`.
+---@property series
+
+--- Override a style’s default designation for a chapter, thesis or report, for example `type = {Research Note}`.
+---@property type

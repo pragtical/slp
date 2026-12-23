@@ -1,0 +1,14 @@
+--- Name and attributes for the RFC2109 cookie storing the session
+--- Module `mod_session_cookie`.
+---@directive SessionCookieName
+---@syntax SessionCookieName name attributes
+
+--- Name and attributes for the RFC2965 cookie storing the session
+--- Module `mod_session_cookie`.
+---@directive SessionCookieName2
+---@syntax SessionCookieName2 name attributes
+
+--- Control for whether session cookies should be removed from incoming HTTP headers
+--- Module `mod_session_cookie`.
+---@directive SessionCookieRemove
+---@syntax SessionCookieRemove On|Off

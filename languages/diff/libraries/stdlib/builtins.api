@@ -1,0 +1,14 @@
+--- Begin a file comparison.
+---@directive diff
+
+--- Object names before and after the change.
+---@directive index
+
+--- Path of the original file.
+---@directive ---
+
+--- Path of the updated file.
+---@directive +++
+
+--- Hunk header with original and updated line ranges.
+---@directive @@

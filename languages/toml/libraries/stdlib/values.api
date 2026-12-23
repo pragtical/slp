@@ -1,0 +1,32 @@
+--- Positive infinity. The leading plus sign is optional.
+---@literal +inf
+
+--- Negative infinity. Keep the sign adjacent to the lowercase token.
+---@literal -inf
+
+--- Explicitly signed not-a-number value. The exact payload is implementation-dependent.
+---@literal +nan
+
+--- Negative spelling of a not-a-number value. Avoid relying on payload preservation.
+---@literal -nan
+
+--- Start an unsigned hexadecimal integer. Use underscores between digits for readability, as in `0xDEAD_BEEF`.
+---@literal 0x
+
+--- Start an unsigned octal integer. For example, `0o755` represents decimal 493.
+---@literal 0o
+
+--- Start an unsigned binary integer. Only zero and one are valid digits.
+---@literal 0b
+
+--- Begin a multiline basic string. Escape sequences are interpreted. The first newline immediately after the delimiter is trimmed.
+---@literal """
+
+--- Begin a multiline literal string. Backslashes are preserved, which is useful for paths and regular expressions.
+---@literal '''
+
+--- Append a table to an array of tables. Subsequent child keys apply to the most recently declared element.
+---@literal [[table]]
+
+--- Create a table. A dotted name defines a nested path, as in `[server.tls]`.
+---@literal [key]

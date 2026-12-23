@@ -1,0 +1,49 @@
+<*
+  Use `import std::crypto::ed25519;` for ed25519 support. The module provides `Ed25519PrivateKey`, `Ed25519PublicKey`, `Ed25519Signature` and `public_keygen`.
+*>
+module std::crypto::ed25519;
+
+  <*
+    Alias for `char[32]` in `std::crypto::ed25519`.
+  *>
+  alias Ed25519PrivateKey;
+
+  <*
+    Alias for `char[Ed25519PrivateKey::len]` in `std::crypto::ed25519`.
+  *>
+  alias Ed25519PublicKey;
+
+  <*
+    Alias for `char[2 * Ed25519PublicKey::len]` in `std::crypto::ed25519`.
+  *>
+  alias Ed25519Signature;
+
+  <*
+    Generate a public key from a private key.
+
+    @param [in] private_key : "32 bytes of cryptographically secure random data"
+    @require private_key.len == Ed25519PrivateKey::len
+  *>
+  fn Ed25519PublicKey public_keygen(char[] private_key);
+
+  <*
+    Sign a message.
+
+    @param [in] message
+    @param [in] private_key
+    @param [in] public_key
+    @require private_key.len == Ed25519PrivateKey::len
+    @require public_key.len == Ed25519PublicKey::len
+  *>
+  fn Ed25519Signature sign(char[] message, char[] private_key, char[] public_key);
+
+  <*
+    Verify the signature of a message.
+
+    @param [in] message
+    @param [in] signature
+    @param [in] public_key
+    @require signature.len == Ed25519Signature::len
+    @require public_key.len == Ed25519PublicKey::len
+  *>
+  fn bool verify(char[] message, char[] signature, char[] public_key);

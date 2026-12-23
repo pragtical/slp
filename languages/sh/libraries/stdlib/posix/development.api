@@ -1,0 +1,98 @@
+--- Update targets according to makefile dependencies. With no explicit target the first eligible target is built.
+---@function make
+---@syntax make [options] [macro=value ...] [target...]
+---@provider POSIX.1-2024
+---@return status
+---@option -f Read the named makefile.
+---@option -j Set a maximum number of parallel jobs.
+---@option -n Print recipes for inspection. Recursive make commands can still run.
+---@option -k Continue independent work after errors.
+---@option -s Suppress recipe echoing.
+---@option -B GNU Make option to treat targets as out of date.
+---@option --always-make GNU Make option to treat targets as out of date.
+---@option -C GNU Make option to change directory before reading makefiles.
+---@option --directory GNU Make option to change directory before reading makefiles.
+
+--- Compile and link C17 translation units in a POSIX C development environment. Use `c17 -c main.c` for an object file.
+---@function c17
+---@syntax c17 [options] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -c Compile without linking.
+---@option -o Name the output file.
+---@option -I Add an include search directory.
+---@option -L Add a library search directory.
+---@option -l Search for a named library.
+---@option -D Define a preprocessor macro.
+
+--- Create or update a library archive. Use `ar -t lib.a` to list member names.
+---@function ar
+---@syntax ar -r archive file...
+---@provider POSIX.1-2024
+---@return status
+---@option -r Insert or replace archive members.
+---@option -d Delete named members.
+---@option -t List archive members.
+---@option -x Extract members.
+---@option -v Report operations verbosely.
+
+--- Inspect symbols in object files and archives. Use `nm -u` to inspect unresolved names.
+---@function nm
+---@syntax nm [options] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -u Print undefined symbols.
+---@option -g Show external symbols.
+---@option -P Use a portable output format.
+
+--- Remove information from object files in place. Retain an unstripped copy for debugging.
+---@function strip
+---@syntax strip file...
+---@provider POSIX.1-2024
+---@return status
+
+--- Produce a C call graph on XSI development systems. Indirect calls can limit completeness.
+---@function cflow
+---@syntax cflow [-r] [-d depth] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -r Reverse the caller and callee relation.
+---@option -d Set the maximum display depth.
+
+--- Generate a cross-reference listing for C identifiers. Requires XSI development utilities.
+---@function cxref
+---@syntax cxref [options] file...
+---@provider POSIX.1-2024
+---@return status
+
+--- Create a source navigation tag file. Supported grammars depend on the implementation.
+---@function ctags
+---@syntax ctags [-a] [-f output] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -a Append to the existing tag file.
+---@option -f Choose the output path instead of `tags`.
+
+--- Generate a lexical scanner from patterns and actions. The default C output file is `lex.yy.c`.
+---@function lex
+---@syntax lex [-t] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -t Write generated code to standard output.
+
+--- Turn grammar rules into parser source. The default source output is `y.tab.c`.
+---@function yacc
+---@syntax yacc [-dltv] [file]
+---@provider POSIX.1-2024
+---@return status
+---@option -d Also emit a header containing token definitions.
+---@option -v Write a parser state report.
+---@option -t Enable parser debugging support.
+
+--- Expand macros from files or standard input. Quoting controls when a macro is expanded.
+---@function m4
+---@syntax m4 [-D name=value] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -D Define a macro before reading input.
+---@option -U Remove a predefined macro.

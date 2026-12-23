@@ -1,0 +1,9 @@
+--- Enables authorization based on the specified variables. The access is allowed only if all the variables are not empty and are not equal to “0”. Otherwise, the module returns 403 code, which can be overridden by the error parameter. Several auth_require directives can be used to return different error codes.
+--- Valid contexts: `http, server, location, limit_except`.
+---@directive auth_require
+---@syntax auth_require $value ... [error=4xx | 5xx] ;
+
+--- Enables authorization based on the specified variables. The access is allowed only if all the variables are not empty and are not equal to “0”. Otherwise, the module returns 403 code, which can be overridden by the error parameter. Several auth_require directives can be used to return different error codes.
+--- Valid contexts: `http, server, location, limit_except`.
+---@directive ngx_http_auth_require_module
+---@syntax auth_require $value ... [error=4xx | 5xx] ;

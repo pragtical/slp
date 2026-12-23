@@ -1,0 +1,15 @@
+/// Use `Stringable` from `core`.
+pub trait Stringable {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `Hashable` from `core`.
+pub trait Hashable {
+
+  /// Use `Hashable.hash(self)`. Returns `uint`.
+  pub func hash(self) -> uint;
+
+}

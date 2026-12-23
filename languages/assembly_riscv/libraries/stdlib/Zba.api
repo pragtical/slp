@@ -1,0 +1,47 @@
+--- Performs an XLEN-wide addition between xs2 and the zero-extended least-significant word of xs1.
+---@instruction add.uw
+---@syntax add.uw xd, xs1, xs2
+---@provider RISC-V · Zba · RV64
+---@example add.uw a0, a1, a2
+
+--- Shifts `xs1` to the left by 1 bit and adds it to `xs2`.
+---@instruction sh1add
+---@syntax sh1add xd, xs1, xs2
+---@provider RISC-V · Zba
+---@example sh1add a0, a1, a2
+
+--- Performs an XLEN-wide addition of two addends. The first addend is xs2. The second addend is the unsigned value formed by extracting the least-significant word of xs1 and shifting it left by 1 place.
+---@instruction sh1add.uw
+---@syntax sh1add.uw xd, xs1, xs2
+---@provider RISC-V · Zba · RV64
+---@example sh1add.uw a0, a1, a2
+
+--- Shifts `xs1` to the left by 2 places and adds it to `xs2`.
+---@instruction sh2add
+---@syntax sh2add xd, xs1, xs2
+---@provider RISC-V · Zba
+---@example sh2add a0, a1, a2
+
+--- Performs an XLEN-wide addition of two addends. The first addend is xs2. The second addend is the unsigned value formed by extracting the least-significant word of xs1 and shifting it left by 2 places.
+---@instruction sh2add.uw
+---@syntax sh2add.uw xd, xs1, xs2
+---@provider RISC-V · Zba · RV64
+---@example sh2add.uw a0, a1, a2
+
+--- Shifts `xs1` to the left by 3 places and adds it to `xs2`.
+---@instruction sh3add
+---@syntax sh3add xd, xs1, xs2
+---@provider RISC-V · Zba
+---@example sh3add a0, a1, a2
+
+--- Performs an XLEN-wide addition of two addends. The first addend is xs2. The second addend is the unsigned value formed by extracting the least-significant word of xs1 and shifting it left by 3 places.
+---@instruction sh3add.uw
+---@syntax sh3add.uw xd, xs1, xs2
+---@provider RISC-V · Zba · RV64
+---@example sh3add.uw a0, a1, a2
+
+--- Takes the least-significant word of xs1, zero-extends it, and shifts it left by the immediate.
+---@instruction slli.uw
+---@syntax slli.uw xd, xs1, shamt
+---@provider RISC-V · Zba · RV64
+---@example slli.uw a0, a1, 2

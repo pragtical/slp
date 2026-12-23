@@ -1,0 +1,9 @@
+--- Creates a variable for A/B testing, for example:
+--- Valid contexts: `http`.
+---@directive ngx_http_split_clients_module
+---@syntax split_clients string $variable { ... }
+
+--- Creates a variable for A/B testing, for example:
+--- Valid contexts: `http`.
+---@directive split_clients
+---@syntax split_clients string $variable { ... }

@@ -1,0 +1,47 @@
+--- Convert Unicode values or ranges to a string. For example, `chr(65,66)` yields `"AB"`.
+---@function chr(codepoints...)
+---@return string
+
+--- Return the Unicode value of the first character. Empty input gives `undef`.
+---@function ord(text)
+---@return number
+
+--- Interpolate a value from ordered key/value pairs. Outside the key range, use the nearest endpoint.
+---@function lookup(key, table)
+---@return value
+
+--- Search a string or vector for matching positions. Use zero as the third argument for all matches.
+---@function search(value, table, num_returns_per_match = 1, index_col_num = 0)
+---@return vector
+
+--- Return the running OpenSCAD version as a numeric vector.
+---@function version()
+---@return vector
+
+--- Get a comparable numeric version for guarding features in a model.
+---@function version_num()
+---@return number
+
+--- Check for the logical values `true` and `false`. Numeric zero is a number.
+---@function is_bool(value)
+---@return boolean
+
+--- Check whether an expression produced a function value suitable for calling.
+---@function is_function(value)
+---@return boolean
+
+--- Check for a list before indexing. A range is a distinct value.
+---@function is_list(value)
+---@return boolean
+
+--- Check that the value is a number before performing arithmetic.
+---@function is_num(value)
+---@return boolean
+
+--- Check for a string before decoding its characters with `ord`.
+---@function is_string(value)
+---@return boolean
+
+--- Test for a missing value. For example, `is_undef(width) ? 10 : width` supplies a default.
+---@function is_undef(value)
+---@return boolean

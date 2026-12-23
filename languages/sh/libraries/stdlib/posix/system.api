@@ -1,0 +1,183 @@
+--- Print the date and time. Use `date -u +%Y-%m-%d` for a UTC calendar date.
+---@function date
+---@syntax date [-u] [+format]
+---@provider POSIX.1-2024
+---@return status
+---@option -u Use UTC instead of the local timezone.
+
+--- Display a calendar on XSI systems. Use a four-digit year to avoid confusing early years with the current century.
+---@function cal
+---@syntax cal [[month] year]
+---@provider POSIX.1-2024
+---@return status
+
+--- Print system identification. The default is the operating system name.
+---@function uname
+---@syntax uname [-amnrsv]
+---@provider POSIX.1-2024
+---@return status
+---@option -a Include all standard information.
+---@option -m Print the machine hardware name.
+---@option -n Print the network node name.
+---@option -r Print the operating system release.
+---@option -s Print the operating system name.
+---@option -v Print the operating system version.
+
+--- Report user and group identities for the current process or a named user. Use `id -u` for the effective user ID.
+---@function id
+---@syntax id [options] [user]
+---@provider POSIX.1-2024
+---@return status
+---@option -u Print the user ID.
+---@option -g Print the group ID.
+---@option -G Print all group IDs.
+---@option -n Use names for the selected IDs.
+---@option -r Use the real identity where applicable.
+
+--- List recorded login sessions. Use `who -m` to request the session associated with standard input.
+---@function who
+---@syntax who [options]
+---@provider POSIX.1-2024
+---@return status
+---@option -m Restrict output to the current terminal session.
+
+--- Print the login name. This can fail without a login session and can differ from the effective username.
+---@function logname
+---@syntax logname
+---@provider POSIX.1-2024
+---@return status
+
+--- Start a shell with the selected group identity. Access depends on membership and local policy.
+---@function newgrp
+---@syntax newgrp [-l] [group]
+---@provider POSIX.1-2024
+---@return status
+---@option -l Initialize a login-style environment.
+
+--- Query a system configuration value. Use `getconf NAME_MAX .` for the current directory's filename limit.
+---@function getconf
+---@syntax getconf [-v specification] variable [path]
+---@provider POSIX.1-2024
+---@return status
+---@option -v Select a programming environment specification.
+
+--- Submit a message to the system log. Omit the message to read lines from standard input.
+---@function logger
+---@syntax logger [-i] [-t tag] [message...]
+---@provider POSIX.1-2024
+---@return status
+---@option -t Set the log tag.
+---@option -i Include the process ID.
+---@option -p Select the facility and severity.
+---@option -f Read messages from a named file.
+
+--- Print the terminal connected to standard input. A nonzero status indicates no terminal or an error.
+---@function tty
+---@syntax tty
+---@provider POSIX.1-2024
+---@return status
+---@option -s GNU option to suppress normal output for a status check. For portable scripts use `test -t 0`.
+---@option --silent GNU option to suppress normal output for a status check. For portable scripts use `test -t 0`.
+
+--- Inspect or change terminal attributes. Save the output of `stty -g` before changing input modes.
+---@function stty
+---@syntax stty [-a|-g]
+---@provider POSIX.1-2024
+---@return status
+---@option -a Display all terminal settings.
+---@option -g Print settings in a form suitable for restoring.
+
+--- Request a terminal capability such as `tput clear`. Check status before relying on the result.
+---@function tput
+---@syntax tput [-T type] operand...
+---@provider POSIX.1-2024
+---@return status
+---@option -T Specify the terminal type.
+
+--- Configure horizontal tab stops on a supported terminal. The terminal may lack programmable stops.
+---@function tabs
+---@syntax tabs [specification]
+---@provider POSIX.1-2024
+---@return status
+
+--- Query or change whether other users can write messages to this terminal.
+---@function mesg
+---@syntax mesg [y|n]
+---@provider POSIX.1-2024
+---@return status
+
+--- Send input lines to a logged-in user's terminal. Permission settings may reject the session.
+---@function write
+---@syntax write user [terminal]
+---@provider POSIX.1-2024
+---@return status
+
+--- Request an interactive conversation with another user on systems with the user portability utilities.
+---@function talk
+---@syntax talk address [terminal]
+---@provider POSIX.1-2024
+---@return status
+
+--- Read mail or send standard input to recipients. Sending depends on a configured mail transport.
+---@function mailx
+---@syntax mailx [-s subject] address...
+---@provider POSIX.1-2024
+---@return status
+---@option -s Set the subject for outgoing mail.
+
+--- Submit files or standard input to a print service. Save the returned request identifier to track the job.
+---@function lp
+---@syntax lp [-d destination] [-n copies] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -d Choose a print destination.
+---@option -n Set the number of copies.
+
+--- Open manual entries for the requested names. Available pages depend on installed documentation.
+---@function man
+---@syntax man [-k] name...
+---@provider POSIX.1-2024
+---@return status
+---@option -k Search the manual index by keyword.
+
+--- Display text a screen at a time. Use the space key for another page and `q` to leave.
+---@function more
+---@syntax more [options] [file...]
+---@provider POSIX.1-2024
+---@return status
+
+--- Edit a text buffer using line commands. Use `w` to save changes.
+---@function ed
+---@syntax ed [-s] [file]
+---@provider POSIX.1-2024
+---@return status
+---@option -s Suppress normal byte counts and prompts.
+
+--- Edit files using line-oriented commands. Use `:visual` to switch to screen editing where supported.
+---@function ex
+---@syntax ex [-R] [-c command] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -R Start in read-only mode.
+---@option -c Execute an initial editor command.
+
+--- Open files in a screen editor. Use `:wq` to write the current file and exit.
+---@function vi
+---@syntax vi [-R] [-c command] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -R Start with read-only protection.
+---@option -c Execute an initial editor command.
+
+--- Evaluate decimal arithmetic from files and standard input. Set `scale` to control fractional digits in division.
+---@function bc
+---@syntax bc [-l] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -l Load the math library and set the initial scale to 20.
+
+--- Evaluate integer or string expressions. Quote operators interpreted by the shell. Zero and empty results produce status 1.
+---@function expr
+---@syntax expr operand...
+---@provider POSIX.1-2024
+---@return status

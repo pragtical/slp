@@ -1,0 +1,95 @@
+--- Load 8 bits of data from the address in `xs1` into register `xd`, sign-extending the result to XLEN bits.
+---@instruction lb.aq
+---@syntax lb.aq xd, (xs1)
+---@provider RISC-V · Zalasr
+---@example lb.aq a0, (a1)
+
+--- Load 8 bits of data from the address in `xs1` into register `xd`, sign-extending the result to XLEN bits.
+---@instruction lb.aqrl
+---@syntax lb.aqrl xd, (xs1)
+---@provider RISC-V · Zalasr
+---@example lb.aqrl a0, (a1)
+
+--- Load 64 bits of data from the address in `xs1` into register `xd`, sign-extending the result to XLEN bits.
+---@instruction ld.aq
+---@syntax ld.aq xd, (xs1)
+---@provider RISC-V · Zalasr
+---@example ld.aq a0, (a1)
+
+--- Load 64 bits of data from the address in `xs1` into register `xd`, sign-extending the result to XLEN bits.
+---@instruction ld.aqrl
+---@syntax ld.aqrl xd, (xs1)
+---@provider RISC-V · Zalasr
+---@example ld.aqrl a0, (a1)
+
+--- Load 16 bits of data from the address in `xs1` into register `xd`, sign-extending the result to XLEN bits.
+---@instruction lh.aq
+---@syntax lh.aq xd, (xs1)
+---@provider RISC-V · Zalasr
+---@example lh.aq a0, (a1)
+
+--- Load 16 bits of data from the address in `xs1` into register `xd`, sign-extending the result to XLEN bits.
+---@instruction lh.aqrl
+---@syntax lh.aqrl xd, (xs1)
+---@provider RISC-V · Zalasr
+---@example lh.aqrl a0, (a1)
+
+--- Load 32 bits of data from the address in `xs1` into register `xd`, sign-extending the result to XLEN bits.
+---@instruction lw.aq
+---@syntax lw.aq xd, (xs1)
+---@provider RISC-V · Zalasr
+---@example lw.aq a0, (a1)
+
+--- Load 32 bits of data from the address in `xs1` into register `xd`, sign-extending the result to XLEN bits.
+---@instruction lw.aqrl
+---@syntax lw.aqrl xd, (xs1)
+---@provider RISC-V · Zalasr
+---@example lw.aqrl a0, (a1)
+
+--- Store the lowest 8 bits of register `xs2` to the address in `xs1`.
+---@instruction sb.aqrl
+---@syntax sb.aqrl xs2, (xs1)
+---@provider RISC-V · Zalasr
+---@example sb.aqrl a2, (a1)
+
+--- Store the lowest 8 bits of register `xs2` to the address in `xs1`.
+---@instruction sb.rl
+---@syntax sb.rl xs2, (xs1)
+---@provider RISC-V · Zalasr
+---@example sb.rl a2, (a1)
+
+--- Store the lowest 64 bits of register `xs2` to the address in `xs1`.
+---@instruction sd.aqrl
+---@syntax sd.aqrl xs2, (xs1)
+---@provider RISC-V · Zalasr
+---@example sd.aqrl a2, (a1)
+
+--- Store the lowest 64 bits of register `xs2` to the address in `xs1`.
+---@instruction sd.rl
+---@syntax sd.rl xs2, (xs1)
+---@provider RISC-V · Zalasr
+---@example sd.rl a2, (a1)
+
+--- Store the lowest 16 bits of register `xs2` to the address in `xs1`.
+---@instruction sh.aqrl
+---@syntax sh.aqrl xs2, (xs1)
+---@provider RISC-V · Zalasr
+---@example sh.aqrl a2, (a1)
+
+--- Store the lowest 16 bits of register `xs2` to the address in `xs1`.
+---@instruction sh.rl
+---@syntax sh.rl xs2, (xs1)
+---@provider RISC-V · Zalasr
+---@example sh.rl a2, (a1)
+
+--- Store the lowest 32 bits of register `xs2` to the address in `xs1`.
+---@instruction sw.aqrl
+---@syntax sw.aqrl xs2, (xs1)
+---@provider RISC-V · Zalasr
+---@example sw.aqrl a2, (a1)
+
+--- Store the lowest 32 bits of register `xs2` to the address in `xs1`.
+---@instruction sw.rl
+---@syntax sw.rl xs2, (xs1)
+---@provider RISC-V · Zalasr
+---@example sw.rl a2, (a1)

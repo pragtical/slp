@@ -1,0 +1,221 @@
+=pod
+
+Remove a trailing input record separator if present. Returns the number of characters removed.
+
+Returns: C<integer>
+
+=cut
+=head2 chomp(variable)
+
+=pod
+
+Remove and return the final character even when it is not a newline.
+
+Returns: C<string>
+
+=cut
+=head2 chop(variable)
+
+=pod
+
+Read the length of the sequence.
+
+Returns: C<integer>
+
+=cut
+=head2 length(expression)
+
+=pod
+
+Extract a substring by offset and length. A negative offset counts from the end.
+
+Returns: C<string>
+
+=cut
+=head2 substr(expression, offset, length, replacement)
+
+=pod
+
+Convert the text to upper or lower case without changing the original scalar.
+
+Returns: C<string>
+
+=cut
+=head2 uc(expression)
+
+=pod
+
+Convert the text to upper or lower case without changing the original scalar.
+
+Returns: C<string>
+
+=cut
+=head2 lc(expression)
+
+=pod
+
+Build a formatted string without writing it to a filehandle.
+
+Returns: C<string>
+
+=cut
+=head2 sprintf(format, list)
+
+=pod
+
+Combine the supplied elements using a separator.
+
+Returns: C<string>
+
+=cut
+=head2 join(expression, list)
+
+=pod
+
+Separate text into parts at matching delimiters.
+
+Returns: C<list>
+
+=cut
+=head2 split(pattern, expression, limit)
+
+=pod
+
+
+
+Returns: C<integer>
+
+=cut
+
+=pod
+
+Find a literal substring starting at an optional zero-based position. The result is `-1` when no match exists.
+
+=cut
+=head2 index(string, substring, position)
+
+=pod
+
+Add values to the end or beginning of the array and return its new length.
+
+Returns: C<integer>
+
+=cut
+=head2 push(array, list)
+
+=pod
+
+Remove and return the last or first array element. An empty array yields `undef`.
+
+Returns: C<scalar>
+
+=cut
+=head2 pop(array)
+
+=pod
+
+Remove and return the last or first array element. An empty array yields `undef`.
+
+Returns: C<scalar>
+
+=cut
+=head2 shift(array)
+
+=pod
+
+Add values to the end or beginning of the array and return its new length.
+
+Returns: C<integer>
+
+=cut
+=head2 unshift(array, list)
+
+=pod
+
+Return the keys or values of a hash. Do not rely on a fixed iteration order.
+
+Returns: C<list>
+
+=cut
+=head2 keys(hash)
+
+=pod
+
+Return the keys or values of a hash. Do not rely on a fixed iteration order.
+
+Returns: C<list>
+
+=cut
+=head2 values(hash)
+
+=pod
+
+
+
+Returns: C<boolean>
+
+=cut
+
+=pod
+
+Check whether the specified hash key or array element exists, including entries whose value is `undef`.
+
+=cut
+=head2 exists(expression)
+
+=pod
+
+Open a filehandle. Prefer the three-argument form with a separate mode and path.
+
+Returns: C<boolean>
+
+=cut
+=head2 open(filehandle, mode, expression)
+
+=pod
+
+Close the stream and check whether pending output was successfully flushed.
+
+Returns: C<boolean>
+
+=cut
+=head2 close(filehandle)
+
+=pod
+
+Distinguish `undef` from defined values such as zero or an empty string.
+
+Returns: C<boolean>
+
+=cut
+=head2 defined(expression)
+
+=pod
+
+
+
+Returns: C<string>
+
+=cut
+
+=pod
+
+Inspect the kind of a reference. Blessed references report their class name and nonreferences yield an empty string.
+
+=cut
+=head2 ref(expression)
+
+=pod
+
+
+
+Returns: C<reference>
+
+=cut
+
+=pod
+
+Associate a reference with a package and return it as an object. Constructors normally pass their class as the second argument.
+
+=cut
+=head2 bless(reference, class)

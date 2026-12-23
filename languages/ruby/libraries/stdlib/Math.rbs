@@ -1,0 +1,81 @@
+# Module Math provides methods for basic trigonometric, logarithmic, and transcendental functions, and for extracting roots.
+class Math
+
+  # Returns the [arc cosine](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) of `x`.
+  def self.acos: (double x) -> Float
+
+  # Returns the [inverse hyperbolic cosine](https://en.wikipedia.org/wiki/Inverse_hyperbolic_functions) of `x`.
+  def self.acosh: (double x) -> Float
+
+  # Returns the [arc sine](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) of `x`.
+  def self.asin: (double x) -> Float
+
+  # Returns the [inverse hyperbolic sine](https://en.wikipedia.org/wiki/Inverse_hyperbolic_functions) of `x`.
+  def self.asinh: (double x) -> Float
+
+  # Returns the [arc tangent](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) of `x`.
+  def self.atan: (double x) -> Float
+
+  # Returns the [arc tangent](https://en.wikipedia.org/wiki/Atan2) of `y` and `x` in [radians](https://en.wikipedia.org/wiki/Trigonometric_functions#Radians_versus _degrees).
+  def self.atan2: (double y, double x) -> Float
+
+  # Returns the [inverse hyperbolic tangent](https://en.wikipedia.org/wiki/Inverse_hyperbolic_functions) of `x`.
+  def self.atanh: (double x) -> Float
+
+  # Returns the [cube root](https://en.wikipedia.org/wiki/Cube_root) of `x`.
+  def self.cbrt: (double x) -> Float
+
+  # Returns the [cosine](https://en.wikipedia.org/wiki/Sine_and_cosine) of `x` in [radians](https://en.wikipedia.org/wiki/Trigonometric_functions#Radians_versus _degrees).
+  def self.cos: (double x) -> Float
+
+  # Returns the [hyperbolic cosine](https://en.wikipedia.org/wiki/Hyperbolic_functions) of `x` in [radians](https://en.wikipedia.org/wiki/Trigonometric_functions#Radians_versus _degrees).
+  def self.cosh: (double x) -> Float
+
+  # Returns the value of the [Gauss error function](https://en.wikipedia.org/wiki/Error_function) for `x`.
+  def self.erf: (double x) -> Float
+
+  # Returns the value of the [complementary error function](https://en.wikipedia.org/wiki/Error_function#Complementary_error_fun ction) for `x`.
+  def self.erfc: (double x) -> Float
+
+  # Returns `e` raised to the `x` power.
+  def self.exp: (double x) -> Float
+
+  # Returns a 2-element array containing the normalized signed float `fraction` and integer `exponent` of `x` such that:
+  def self.frexp: (double x) -> [ Float, Integer ]
+
+  # Returns the value of the [gamma function](https://en.wikipedia.org/wiki/Gamma_function) for `x`.
+  def self.gamma: (double x) -> Float
+
+  # Returns `sqrt(a**2 + b**2)`, which is the length of the longest side `c` (the hypotenuse) of the right triangle whose other sides have lengths `a` and `b`.
+  def self.hypot: (double x, double y) -> Float
+
+  # Returns the value of `fraction * 2**exponent`.
+  def self.ldexp: (double fraction, int exponent) -> Float
+
+  # Returns a 2-element array equivalent to:
+  def self.lgamma: (double x) -> [ Float, -1 | 1 ]
+
+  # Returns the base `base` [logarithm](https://en.wikipedia.org/wiki/Logarithm) of `x`.
+  def self.log: (double x, ?double base) -> Float
+
+  # Returns the base 10 [logarithm](https://en.wikipedia.org/wiki/Logarithm) of `x`.
+  def self.log10: (double x) -> Float
+
+  # Returns the base 2 [logarithm](https://en.wikipedia.org/wiki/Logarithm) of `x`.
+  def self.log2: (double x) -> Float
+
+  # Returns the [sine](https://en.wikipedia.org/wiki/Sine_and_cosine) of `x` in [radians](https://en.wikipedia.org/wiki/Trigonometric_functions#Radians_versus _degrees).
+  def self.sin: (double x) -> Float
+
+  # Returns the [hyperbolic sine](https://en.wikipedia.org/wiki/Hyperbolic_functions) of `x` in [radians](https://en.wikipedia.org/wiki/Trigonometric_functions#Radians_versus _degrees).
+  def self.sinh: (double x) -> Float
+
+  # Returns the principal (non-negative) [square root](https://en.wikipedia.org/wiki/Square_root) of `x`.
+  def self.sqrt: (double x) -> Float
+
+  # Returns the [tangent](https://en.wikipedia.org/wiki/Trigonometric_functions) of `x` in [radians](https://en.wikipedia.org/wiki/Trigonometric_functions#Radians_versus _degrees).
+  def self.tan: (double x) -> Float
+
+  # Returns the [hyperbolic tangent](https://en.wikipedia.org/wiki/Hyperbolic_functions) of `x` in [radians](https://en.wikipedia.org/wiki/Trigonometric_functions#Radians_versus _degrees).
+  def self.tanh: (double x) -> Float
+end

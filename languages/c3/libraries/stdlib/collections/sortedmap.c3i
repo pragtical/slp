@@ -1,0 +1,224 @@
+<*
+  Use `import std::collections::sortedmap;` for sortedmap support. The module provides `CmpFn`, `Entry`, `SkipNode` and `SortedMap`.
+*>
+module std::collections::sortedmap;
+
+  <*
+    Alias for `fn bool(Key, Key)` in `std::collections::sortedmap`.
+  *>
+  alias CmpFn;
+  <*
+    Onheap allocator in `collections/sortedmap`, defined as `(Allocator)&dummy`.
+  *>
+  const Allocator ONHEAP_ALLOCATOR;
+  <*
+    Onheap constant used by `collections/sortedmap`. Refer to the named constant so the value follows the selected target.
+  *>
+  const SortedMap ONHEAP;
+  <*
+    Max level in `collections/sortedmap`, defined as `32`.
+  *>
+  const int MAX_LEVEL;
+
+  <*
+    @require idx < self.map.count
+  *>
+  fn Entry SortedMapIterator.get(&self, sz idx);
+
+  <*
+    @require idx < self.count
+  *>
+  fn Entry SortedMapRangeIterator.get(&self, sz idx);
+
+  <*
+    Remove and return the first entry in iteration order.
+    @return "the first Entry, or NOT_FOUND if empty"
+    @return? NOT_FOUND
+  *>
+  fn Entry? SortedMap.pop_first(&self);
+
+  <*
+    Remove and return the last entry in iteration order.
+    @return "the last Entry, or NOT_FOUND if empty"
+    @return? NOT_FOUND
+  *>
+  fn Entry? SortedMap.pop_last(&self);
+
+  <*
+    @return "the least key >= key in cmp order, or NOT_FOUND"
+    @return? NOT_FOUND
+  *>
+  fn Key? SortedMap.ceiling_key(&self, Key key);
+
+  <*
+    @return "the first key in iteration order, or NOT_FOUND if empty"
+  *>
+  fn Key? SortedMap.first_key(&self);
+
+  <*
+    @return "the greatest key <= key in cmp order, or NOT_FOUND"
+    @return? NOT_FOUND
+  *>
+  fn Key? SortedMap.floor_key(&self, Key key);
+
+  <*
+    @return "the least key strictly after key in cmp order, or NOT_FOUND"
+    @return? NOT_FOUND
+  *>
+  fn Key? SortedMap.higher_key(&self, Key key);
+
+  <*
+    @return "the last key in iteration order, or NOT_FOUND if empty"
+  *>
+  fn Key? SortedMap.last_key(&self);
+
+  <*
+    @return "the greatest key strictly before key in cmp order, or NOT_FOUND"
+    @return? NOT_FOUND
+  *>
+  fn Key? SortedMap.lower_key(&self, Key key);
+
+  <*
+    Copy all entries of this map into a new map backed by allocator.
+    The clone inherits the custom comparator (if any).
+  *>
+  fn SortedMap SortedMap.clone(&self, Allocator allocator);
+  <*
+    Returns `self.clone(tmem) @inline`.
+  *>
+  fn SortedMap SortedMap.tclone(&self);
+
+  <*
+    @require !self.is_initialized() : "Map was already initialized"
+  *>
+  fn SortedMap* SortedMap.init(&self, Allocator allocator);
+
+  <*
+    Init with a custom comparator. The comparator replaces the built-in ordering.
+    @param cmp_fn : "Returns true if a should come before b in iteration order."
+    @require !self.is_initialized() : "Map was already initialized"
+  *>
+  fn SortedMap* SortedMap.init_with_cmp(&self, Allocator allocator, CmpFn cmp_fn);
+
+  <*
+    @require !self.is_initialized() : "Map was already initialized"
+  *>
+  fn SortedMap* SortedMap.tinit(&self);
+
+  <*
+    @require !self.is_initialized() : "Map was already initialized"
+  *>
+  fn SortedMap* SortedMap.tinit_with_cmp(&self, CmpFn cmp_fn);
+
+  <*
+    Returns an iterator that yields Entry values in sorted key order.
+    Use with: foreach (entry : m.iter()) { ... }
+  *>
+  fn SortedMapIterator SortedMap.iter(&self);
+
+  <*
+    Returns an iterator starting at the first key >= from_key in cmp order.
+    Use with: foreach (entry : m.iter_from(key)) { ... }
+  *>
+  fn SortedMapRangeIterator SortedMap.iter_from(&self, Key from_key);
+
+  <*
+    Returns an iterator over keys in [from_key, to_key) in cmp order.
+    Use with: foreach (entry : m.iter_range(from, to)) { ... }
+  *>
+  fn SortedMapRangeIterator SortedMap.iter_range(&self, Key from_key, Key to_key);
+
+  <*
+    @return "a pointer to the value for key, or NOT_FOUND if absent"
+  *>
+  fn Value*? SortedMap.get_ref(&self, Key key);
+
+  <*
+    @return "the value for key, or NOT_FOUND if absent"
+  *>
+  fn Value? SortedMap.get(&self, Key key);
+
+  <*
+    @return "true if key exists in the map"
+  *>
+  fn bool SortedMap.has_key(&self, Key key);
+  <*
+    Test whether the collection contains no entries. This is independent of allocated capacity.
+  *>
+  fn bool SortedMap.is_empty(&self);
+  <*
+    Test whether initialization has established the state required by subsequent operations.
+  *>
+  fn bool SortedMap.is_initialized(&self);
+
+  <*
+    @return "true if the key was found and removed"
+  *>
+  fn bool SortedMap.remove(&self, Key key);
+
+  <*
+    Insert or update the value associated with key.
+  *>
+  fn bool SortedMap.set(&self, Key key, Value value);
+  <*
+    Random level for `SortedMap`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/sortedmap.c3#L134)
+  *>
+  fn int SortedMap.random_level(&self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz SortedMap.len(&self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz SortedMapIterator.len(&self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz SortedMapRangeIterator.len(&self);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? SortedMap.to_format(&self, Formatter* f);
+  <*
+    Remove all current entries so the collection can be reused.
+  *>
+  fn void SortedMap.clear(&self);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void SortedMap.free(&self);
+
+  <*
+    Insert all entries from other into self, overwriting on key collision.
+  *>
+  fn void SortedMap.merge(&self, SortedMap* other);
+
+  <*
+    Returns the value for key; inserts and returns #default_value if key is absent.
+    #default_value is only evaluated if the key doesn't exist.
+
+    @require $defined(Value val = #default_value)
+  *>
+  macro Value SortedMap.@get_or_set(&self, Key key, Value #default_value);
+  <*
+    Represents entry in `collections/sortedmap`. Returned by `SortedMapIterator.get()` and `SortedMapRangeIterator.get()`.
+  *>
+  struct Entry;
+  <*
+    Represents skip node in `collections/sortedmap`. Refer to the type as `SkipNode` in declarations that use this module.
+  *>
+  struct SkipNode;
+
+  <*
+    @require types::@comparable_value((Key){}) : "The Key must support ordered comparison"
+  *>
+  struct SortedMap;
+  <*
+    Represents sorted map iterator in `collections/sortedmap`. Returned by `SortedMap.iter()`.
+  *>
+  struct SortedMapIterator;
+  <*
+    Represents sorted map range iterator in `collections/sortedmap`. Returned by `SortedMap.iter_from()` and `SortedMap.iter_range()`.
+  *>
+  struct SortedMapRangeIterator;

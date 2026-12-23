@@ -1,0 +1,14 @@
+--- Enables periodic health checks of the servers in a group referenced in the surrounding location.
+--- Valid contexts: `location`.
+---@directive health_check
+---@syntax health_check [parameters];
+
+--- Defines the named test set used to verify responses to health check requests.
+--- Valid contexts: `http`.
+---@directive match
+---@syntax match name { ... }
+
+--- Enables periodic health checks of the servers in a group referenced in the surrounding location.
+--- Valid contexts: `location`.
+---@directive ngx_http_upstream_hc_module
+---@syntax health_check [parameters];

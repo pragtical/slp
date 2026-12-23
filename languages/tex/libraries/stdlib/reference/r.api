@@ -1,0 +1,186 @@
+--- Real part, real numbers, cursive capital R (ordinary). Related: double-line, or blackboard bold, R \mathbb{R}; to access this, load the amsfonts package.
+---@directive Re
+---@syntax \Re
+
+--- Produces the number of the sectional unit, equation, footnote, figure, , of the corresponding \label command (\label). It does not produce any text, such as the word Section or Figure, just the bare number itself.
+---@directive Ref
+---@syntax \Ref{key}
+---@example \Ref*{key}
+
+--- Load a package, like the command \usepackage (Additional packages). An example:@* \RequirePackage[landscape,margin=1in]{geometry}
+---@directive RequirePackage
+---@syntax \RequirePackage[option-list]{pkgname}[release-date]
+
+--- Load a package, like the command \usepackage (Additional packages). An example:@* \RequirePackage[landscape,margin=1in]{geometry}
+---@directive RequirePackageWithOptions
+---@syntax \RequirePackageWithOptions{pkgname}[release-date]
+
+--- Implies, right-pointing double line arrow (relation). Similar: right single-line arrow \rightarrow.
+---@directive Rightarrow
+---@syntax \Rightarrow
+
+--- Print in uppercase roman numerals: I, II, If the counter's value is less than 1 then you get no warning or error but LaTeX does not print anything in the output.
+---@directive Roman
+---@syntax \Roman
+
+--- o Ring accent.
+---@directive r
+---@syntax \r
+
+--- Make all later pages the natural height of the material on that page; no rubber vertical lengths will be stretched. Thus, in a two-sided document the facing pages may be different heights. This command can go at any point in the document body. \flushbottom.
+---@directive raggedbottom
+---@syntax \raggedbottom
+
+--- A declaration which causes lines to be flush to the right margin and ragged left. It can be used inside an environment such as quote see flushright.
+---@directive raggedleft
+---@syntax \raggedleft
+
+--- A declaration which causes lines to be flush to the left margin and ragged right. It can be used inside an environment such as quote see flushleft.
+---@directive raggedright
+---@syntax \raggedright
+
+--- Raise or lower text. This command is fragile (\protect).
+---@directive raisebox
+---@syntax \raisebox{distance}{text}
+---@example \raisebox{distance}[height]{text}
+---@example \raisebox{distance}[height][depth]{text}
+
+--- Right angle, or sequence, bracket (closing). Similar: greater than >. Matches:\langle.
+---@directive rangle
+---@syntax \rangle
+
+--- Right curly brace (closing). Synonym: \}. Matches \lbrace.
+---@directive rbrace
+---@syntax \rbrace
+
+--- Right square bracket (closing). Synonym: ]. Matches \lbrack.
+---@directive rbrack
+---@syntax \rbrack
+
+--- Right ceiling bracket (closing). Matches \lceil.
+---@directive rceil
+---@syntax \rceil
+
+--- Make the command macro contain the next line of input from text stream number, as in \read5 to\data.
+---@directive read
+---@syntax \read number tomacro
+
+--- Produces the number of the sectional unit, equation, footnote, figure, , of the corresponding \label command (\label). It does not produce any text, such as the word Section or Figure, just the bare number itself.
+---@directive ref
+---@syntax \ref{key}
+---@example \ref*{key}
+
+--- Scale the material.
+---@directive reflectbox
+---@syntax \reflectbox{material}
+
+--- The bibliographic list is headed by a title such as Bibliography. To change it there are two cases. In the book and report classes, where the top level sectioning is \chapter and the default title is Bibliography, that title is in the macro \bibname. For article, where the class's top level sectioning is \section and the default is References, the title is in macro \refname. Change it by redefining the command, as with \renewcommand{\refname}{Cited references}, after \begin{document}.
+---@directive refname
+---@syntax \refname
+
+--- Globally increments the value of counter by one, as does \stepcounter (\stepcounter). The difference is that this command resets the value of any counter numbered within it. (For the definition of counters numbered within, \newcounter.)
+---@directive refstepcounter
+---@syntax \refstepcounter{counter}
+
+--- Replace an existing command. An undefined name is an error. Pass the number of arguments in square brackets and refer to them as `#1`, `#2` and so on in the replacement text.
+---@directive renewcommand
+---@syntax \renewcommand
+
+--- Define or redefine the environment env, that is, create the construct \begin{env} body \end{env}.
+---@directive renewenvironment
+---@syntax \renewenvironment{env}{begdef}{enddef}
+---@example \renewenvironment{env}[nargs]{begdef}{enddef}
+---@example \renewenvironment{env}[nargs][optargdefault]{begdef}{enddef}
+---@example \renewenvironment*{env}{begdef}{enddef}
+
+--- Related to this, the etoolbox package offers three commands and their starred forms: \newrobustcmd(*) \renewrobustcmd(*), and \providerobustcmd(*). They are similar to \newcommand, \renewcommand, and \providecommand and their own starred forms, but define a robust cmd. They have two possible advantages compared to \DeclareRobustCommand:
+---@directive renewrobustcmd
+---@syntax \renewrobustcmd
+
+--- Given a size, such as 3cm, transform material to make it that size. If either horizontal length or vertical length is an exclamation point ! then the other argument is used to determine a scale factor for both directions.
+---@directive resizebox
+---@syntax \resizebox{horizontal length}{vertical length}{material}
+---@example \resizebox*{horizontal length}{vertical length}{material}
+
+--- The \obeycr command makes a return in the input file (^^M, internally) the same as \\, followed by \relax. So each new line in the input will also be a new line in the output. The \restorecr command restores normal line-breaking behavior.
+---@directive restorecr
+---@syntax \restorecr
+
+--- , Restriction of a function (relation). Synonym: \upharpoonright. NeedsAMSSymb
+---@directive restriction
+---@syntax \restriction
+
+--- Customize the labels by redefining the commands \startlabels, \mlabel, and \returnaddress (and perhaps \name) in the preamble. The command \startlabels sets the width, height, number of columns, etc., of the page onto which the labels are printed. The command \mlabel{return address}{recipient address} produces two labels (or one, if you choose to ignore the return address) for each letter environment. The first argument, return address, is the value contained by the macro \returnaddress. The second argument, recipient address, is the value passed in the argument to the letter environment. By default \mlabel ignores the first argument, the return address, causing the default behavior described in the prior paragraph.
+---@directive returnaddress
+---@syntax \returnaddress
+
+--- , Reversed empty set symbol (ordinary). Related: \varnothing. NeedsSTIX
+---@directive revemptyset
+---@syntax \revemptyset
+
+--- If you declare \reversemarginpar then LaTeX will place subsequent marginal notes in the opposite margin to that given in the prior paragraph. Revert that to the default position with \normalmarginpar.
+---@directive reversemarginpar
+---@syntax \reversemarginpar
+
+--- Right floor bracket, a right square bracket with the top cut off (closing). Matches \lfloor.
+---@directive rfloor
+---@syntax \rfloor
+
+--- Arrowhead, that is, triangle, pointing right (binary). For the normal subgroup symbol you should instead load amssymb and use \vartriangleright (which is a relation and so gives better spacing).
+---@directive rhd
+---@syntax \rhd
+
+--- Lowercase Greek letter (ordinary). The variant form is \varrho .
+---@directive rho
+---@syntax \rho
+
+--- Make matching parentheses, braces, or other delimiters. LaTeX makes the delimiters tall enough to just cover the size of the formula that they enclose.
+---@directive right
+---@syntax \right
+
+--- Right-pointing single line arrow (relation). Synonym: \to. Similar: right double line arrow \Rightarrow.
+---@directive rightarrow
+---@syntax \rightarrow
+
+--- Right-pointing harpoon with barb below the line (relation).
+---@directive rightharpoondown
+---@syntax \rightharpoondown
+
+--- Right-pointing harpoon with barb above the line (relation).
+---@directive rightharpoonup
+---@syntax \rightharpoonup
+
+--- Right harpoon up above left harpoon down (relation).
+---@directive rightleftharpoons
+---@syntax \rightleftharpoons
+
+--- list rightmargin Horizontal space between the right margin of the list and the right margin of the enclosing environment. Its default value is 0pt. It must be non-negative.
+---@directive rightmargin
+---@syntax \rightmargin
+
+--- Roman.
+---@directive rm
+---@syntax \rm
+
+--- Roman.
+---@directive rmfamily
+---@syntax \rmfamily
+
+--- Print in lowercase roman numerals: i, ii, If the counter's value is less than 1 then you get no warning or error but LaTeX does not print anything in the output.
+---@directive roman
+---@syntax \roman
+
+--- Put material in a box and rotate it angle degrees counterclockwise.
+---@directive rotatebox
+---@syntax \rotatebox{angle}{material}
+---@example \rotatebox{angle}{material}
+---@example \rotatebox[key-value list]{angle}{material}
+
+--- ' Right (closing) quote.
+---@directive rq
+---@syntax \rq
+
+--- Produce a rule, a filled-in rectangle.
+---@directive rule
+---@syntax \rule{width}{thickness}
+---@example \rule[raise]{width}{thickness}

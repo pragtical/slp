@@ -1,0 +1,4 @@
+<*
+  Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+*>
+module std::hash;

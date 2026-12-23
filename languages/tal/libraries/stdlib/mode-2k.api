@@ -1,0 +1,223 @@
+--- Push the next two bytes onto the working stack, high byte first.
+--- Opcode `a0`.
+---@instruction LIT2
+---@syntax LIT2
+---@provider Uxn
+---@example LIT2 0123
+
+--- Increment the top value, wrapping at the selected width. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `a1`.
+---@instruction INC2k
+---@syntax INC2k
+---@provider Uxn
+---@example #0003 INC2k
+
+--- Remove the top value. In keep mode the stack is unchanged. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `a2`.
+---@instruction POP2k
+---@syntax POP2k
+---@provider Uxn
+---@example #0003 POP2k
+
+--- Drop the second value, leaving the top value. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `a3`.
+---@instruction NIP2k
+---@syntax NIP2k
+---@provider Uxn
+---@example #0003 #0002 NIP2k
+
+--- Exchange the two top values. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `a4`.
+---@instruction SWP2k
+---@syntax SWP2k
+---@provider Uxn
+---@example #0003 #0002 SWP2k
+
+--- Rotate the three top values from `a b c` to `b c a`. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `a5`.
+---@instruction ROT2k
+---@syntax ROT2k
+---@provider Uxn
+---@example #0003 #0002 #0001 ROT2k
+
+--- Duplicate the top value. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `a6`.
+---@instruction DUP2k
+---@syntax DUP2k
+---@provider Uxn
+---@example #0003 DUP2k
+
+--- Copy the second value to the top. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `a7`.
+---@instruction OVR2k
+---@syntax OVR2k
+---@provider Uxn
+---@example #0003 #0002 OVR2k
+
+--- Push a byte equal to one when both values are equal, otherwise zero. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `a8`.
+---@instruction EQU2k
+---@syntax EQU2k
+---@provider Uxn
+---@example #0003 #0002 EQU2k
+
+--- Push a byte equal to one when the values differ, otherwise zero. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `a9`.
+---@instruction NEQ2k
+---@syntax NEQ2k
+---@provider Uxn
+---@example #0003 #0002 NEQ2k
+
+--- Compare unsigned values, testing whether the lower item is greater than the top item. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `aa`.
+---@instruction GTH2k
+---@syntax GTH2k
+---@provider Uxn
+---@example #0003 #0002 GTH2k
+
+--- Compare unsigned values, testing whether the lower item is less than the top item. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `ab`.
+---@instruction LTH2k
+---@syntax LTH2k
+---@provider Uxn
+---@example #0003 #0002 LTH2k
+
+--- Transfer control to the supplied target. Use a 16-bit absolute address. Preserve the input operands.
+--- Opcode `ac`.
+---@instruction JMP2k
+---@syntax JMP2k
+---@provider Uxn
+---@example #0104 JMP2k
+
+--- Jump if the condition byte below the target is nonzero. Use a 16-bit absolute address. Preserve the input operands.
+--- Opcode `ad`.
+---@instruction JCN2k
+---@syntax JCN2k
+---@provider Uxn
+---@example #03 #0106 JCN2k
+
+--- Save the next address on the opposite stack and jump to a subroutine. Use a 16-bit absolute address. Preserve the input operands.
+--- Opcode `ae`.
+---@instruction JSR2k
+---@syntax JSR2k
+---@provider Uxn
+---@example #0104 JSR2k
+
+--- Transfer the top value to the other stack. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `af`.
+---@instruction STH2k
+---@syntax STH2k
+---@provider Uxn
+---@example #0003 STH2k
+
+--- Read a value from zero page using a one-byte address. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `b0`.
+---@instruction LDZ2k
+---@syntax LDZ2k
+---@provider Uxn
+---@example #03 LDZ2k
+
+--- Store a value in zero page at the one-byte address on top. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `b1`.
+---@instruction STZ2k
+---@syntax STZ2k
+---@provider Uxn
+---@example #0003 #02 STZ2k
+
+--- Read relative to the next instruction using a signed byte displacement. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `b2`.
+---@instruction LDR2k
+---@syntax LDR2k
+---@provider Uxn
+---@example #03 LDR2k
+
+--- Store relative to the next instruction using a signed byte displacement. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `b3`.
+---@instruction STR2k
+---@syntax STR2k
+---@provider Uxn
+---@example #0003 #02 STR2k
+
+--- Read memory at a 16-bit absolute address. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `b4`.
+---@instruction LDA2k
+---@syntax LDA2k
+---@provider Uxn
+---@example #0200 LDA2k
+
+--- Store the value below the 16-bit absolute address to memory. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `b5`.
+---@instruction STA2k
+---@syntax STA2k
+---@provider Uxn
+---@example #0003 #0200 STA2k
+
+--- Read a device port. The port address always occupies one byte. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `b6`.
+---@instruction DEI2k
+---@syntax DEI2k
+---@provider Uxn
+---@example #03 DEI2k
+
+--- Write the value below the port address to the device. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `b7`.
+---@instruction DEO2k
+---@syntax DEO2k
+---@provider Uxn
+---@example #0003 #02 DEO2k
+
+--- Add two values and keep the low bits of the sum. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `b8`.
+---@instruction ADD2k
+---@syntax ADD2k
+---@provider Uxn
+---@example #0003 #0002 ADD2k
+
+--- Subtract the top value from the preceding one. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `b9`.
+---@instruction SUB2k
+---@syntax SUB2k
+---@provider Uxn
+---@example #0003 #0002 SUB2k
+
+--- Multiply two values and keep the low bits of the product. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `ba`.
+---@instruction MUL2k
+---@syntax MUL2k
+---@provider Uxn
+---@example #0003 #0002 MUL2k
+
+--- Divide the lower unsigned value by the upper value. Use a nonzero divisor. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `bb`.
+---@instruction DIV2k
+---@syntax DIV2k
+---@provider Uxn
+---@example #0003 #0002 DIV2k
+
+--- Keep bits set in both operands. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `bc`.
+---@instruction AND2k
+---@syntax AND2k
+---@provider Uxn
+---@example #0003 #0002 AND2k
+
+--- Keep bits set in either operand. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `bd`.
+---@instruction ORA2k
+---@syntax ORA2k
+---@provider Uxn
+---@example #0003 #0002 ORA2k
+
+--- Keep bits set in exactly one operand. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `be`.
+---@instruction EOR2k
+---@syntax EOR2k
+---@provider Uxn
+---@example #0003 #0002 EOR2k
+
+--- Shift right by the low nibble of the control byte, then left by its high nibble. Operate on a 16-bit value. Preserve the input operands.
+--- Opcode `bf`.
+---@instruction SFT2k
+---@syntax SFT2k
+---@provider Uxn
+---@example #0003 #02 SFT2k

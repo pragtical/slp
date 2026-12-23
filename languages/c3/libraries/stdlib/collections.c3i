@@ -1,0 +1,4 @@
+<*
+  Use `import std::collections;` for collections support. Access its declarations through the module namespace.
+*>
+module std::collections;

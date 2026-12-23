@@ -1,0 +1,89 @@
+## A 2D polyline that can optionally be textured.
+class Line2D extends Node2D:
+
+  ## Adds a point with the specified `position` relative to the polyline's own position. If no `index` is provided, the new point will be added to the end of the points array.
+  func add_point(position: Vector2, index: int = -1) -> void: pass
+
+  ## Removes all points from the polyline, making it empty.
+  func clear_points() -> void: pass
+
+  ## Returns the number of points in the polyline.
+  func get_point_count() -> int: pass
+
+  ## Returns the position of the point at index `index`.
+  func get_point_position(index: int) -> Vector2: pass
+
+  ## Removes the point at index `index` from the polyline.
+  func remove_point(index: int) -> void: pass
+
+  ## Overwrites the position of the point at the given `index` with the supplied `position`.
+  func set_point_position(index: int, position: Vector2) -> void: pass
+
+  ## If `true`, the polyline's border will be anti-aliased.
+  var antialiased: bool
+
+  ## The style of the beginning of the polyline, if `closed` is `false`.
+  var begin_cap_mode: int
+
+  ## If `true` and the polyline has more than 2 points, the last point and the first one will be connected by a segment.
+  var closed: bool
+
+  ## The color of the polyline. Will not be used if a gradient is set.
+  var default_color: Color
+
+  ## The style of the end of the polyline, if `closed` is `false`.
+  var end_cap_mode: int
+
+  ## The gradient is drawn through the whole line from start to finish. The `default_color` will not be used if this property is set.
+  var gradient: Gradient
+
+  ## The style of the connections between segments of the polyline.
+  var joint_mode: int
+
+  ## The points of the polyline, interpreted in local 2D coordinates. Segments are drawn between the adjacent points in this array.
+  var points: PackedVector2Array
+
+  ## The smoothness used for rounded joints and caps. Higher values result in smoother corners, but are more demanding to render and update.
+  var round_precision: int
+
+  ## Determines the miter limit of the polyline. Normally, when `joint_mode` is set to `LINE_JOINT_SHARP`, sharp angles fall back to using the logic of `LINE_JOINT_BEVEL` joints to prevent very long miters. Higher values of this property mean that the fallback to a bevel joint will happen at sharper angles.
+  var sharp_limit: float
+
+  ## The texture used for the polyline. Uses `texture_mode` for drawing style.
+  var texture: Texture2D
+
+  ## The style to render the `texture` of the polyline.
+  var texture_mode: int
+
+  ## The polyline's width.
+  var width: float
+
+  ## The polyline's width curve. The width of the polyline over its length will be equivalent to the value of the width curve over its domain. The width curve should be a unit `Curve`.
+  var width_curve: Curve
+
+  ## Makes the polyline's joints pointy, connecting the sides of the two segments by extending them until they intersect. If the rotation of a joint is too big (based on `sharp_limit`), the joint falls back to `LINE_JOINT_BEVEL` to prevent very long miters.
+  const LINE_JOINT_SHARP = 0
+
+  ## Makes the polyline's joints bevelled/chamfered, connecting the sides of the two segments with a simple line.
+  const LINE_JOINT_BEVEL = 1
+
+  ## Makes the polyline's joints rounded, connecting the sides of the two segments with an arc. The detail of this arc depends on `round_precision`.
+  const LINE_JOINT_ROUND = 2
+
+  ## Draws no line cap.
+  const LINE_CAP_NONE = 0
+
+  ## Draws the line cap as a box, slightly extending the first/last segment.
+  const LINE_CAP_BOX = 1
+
+  ## Draws the line cap as a semicircle attached to the first/last segment.
+  const LINE_CAP_ROUND = 2
+
+  ## Takes the left pixels of the texture and renders them over the whole polyline.
+  const LINE_TEXTURE_NONE = 0
+
+  ## Tiles the texture over the polyline. `CanvasItem.texture_repeat` of the `Line2D` node must be `CanvasItem.TEXTURE_REPEAT_ENABLED` or `CanvasItem.TEXTURE_REPEAT_MIRROR` for it to work properly.
+  const LINE_TEXTURE_TILE = 1
+
+  ## Stretches the texture across the polyline. `CanvasItem.texture_repeat` of the `Line2D` node must be `CanvasItem.TEXTURE_REPEAT_DISABLED` for best results.
+  const LINE_TEXTURE_STRETCH = 2

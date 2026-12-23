@@ -1,0 +1,9 @@
+--- Sets a file name that keeps profiling information of nginx worker process. The ID of the worker process is always a part of the file name and is appended to the end of the file name, after a dot.
+--- Valid contexts: `main`.
+---@directive google_perftools_profiles
+---@syntax google_perftools_profiles file;
+
+--- Sets a file name that keeps profiling information of nginx worker process. The ID of the worker process is always a part of the file name and is appended to the end of the file name, after a dot.
+--- Valid contexts: `main`.
+---@directive ngx_google_perftools_module
+---@syntax google_perftools_profiles file;

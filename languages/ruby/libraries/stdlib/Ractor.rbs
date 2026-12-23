@@ -1,0 +1,66 @@
+# Ractor is an Actor-model abstraction for Ruby that provides thread-safe parallel execution.
+class Ractor
+
+  # internal method
+  def self._require: (String feature) -> bool
+
+  # Returns the number of Ractors currently running or blocking (waiting).
+  def self.count: () -> Integer
+
+  # Returns the currently executing Ractor.
+  def self.current: () -> untyped
+
+  # returns main ractor
+  def self.main: () -> Ractor
+
+  # return true if the current ractor is main ractor
+  def self.main?: () -> boolish
+
+  # Make `obj` shareable between ractors.
+  def self.make_shareable: (T obj, ?copy: boolish) -> T
+
+  # Create a new Ractor with args and a block.
+  def self.new: (*untyped args, ?name: string) { (?) -> untyped } -> Ractor
+
+  # Receive a message from the incoming port of the current ractor (which was sent there by #send from another ractor).
+  def self.receive: () -> untyped
+
+  # Receive only a specific message.
+  def self.receive_if: () { (untyped) -> boolish } -> untyped
+
+  # Alias for `receive`. Receive a message from the incoming port of the current ractor (which was sent there by #send from another ractor).
+  def self.recv: () -> untyped
+
+  # Wait for any ractor to have something in its outgoing port, read from this ractor, and then return that ractor and the object received.
+  def self.select: (*Ractor ractors, ?move: boolish, ?yield_value: untyped) -> [ Ractor | Symbol, untyped ]
+
+  # Checks if the object is shareable by ractors.
+  def self.shareable?: (untyped obj) -> bool
+
+  # If the correponding value is not set, yield a value with init_block and store the value in thread-safe manner. This method returns corresponding stored value.
+  def self.store_if_absent: (Symbol) { (nil) -> A } -> A
+
+  # Send a message to the current ractor's outgoing port to be accepted by #take.
+  def self.yield: (untyped obj, ?move: boolish) -> untyped
+
+  # Closes the incoming port and returns whether it was already closed. All further attempts to Ractor.receive in the ractor, and #send to the ractor will fail with Ractor::ClosedError.
+  def close_incoming: () -> bool
+
+  # Closes the outgoing port and returns whether it was already closed. All further attempts to Ractor.yield in the ractor, and #take from the ractor will fail with Ractor::ClosedError.
+  def close_outgoing: () -> bool
+
+  # Return a diagnostic string identifying the ractor and its state.
+  def inspect: () -> String
+
+  # The name set in Ractor.new, or `nil`.
+  def name: () -> String?
+
+  # Send a message to a Ractor's incoming queue to be accepted by Ractor.receive.
+  def send: (untyped obj, ?move: boolish) -> Ractor
+
+  # Get a message from the ractor's outgoing port, which was put there by Ractor.yield or at ractor's termination.
+  def take: () -> untyped
+
+  # Alias for `inspect`.
+  def to_s: () -> ::String
+end

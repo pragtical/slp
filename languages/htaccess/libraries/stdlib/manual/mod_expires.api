@@ -1,0 +1,14 @@
+--- Enables generation of Expires headers
+--- Module `mod_expires`. Requires `AllowOverride Indexes`.
+---@directive ExpiresActive
+---@syntax ExpiresActive On|Off
+
+--- Value of the Expires header configured by MIME type
+--- Module `mod_expires`. Requires `AllowOverride Indexes`.
+---@directive ExpiresByType
+---@syntax ExpiresByType MIME-type <code>seconds
+
+--- Default algorithm for calculating expiration time
+--- Module `mod_expires`. Requires `AllowOverride Indexes`.
+---@directive ExpiresDefault
+---@syntax ExpiresDefault <code>seconds

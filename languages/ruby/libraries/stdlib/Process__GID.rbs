@@ -1,0 +1,33 @@
+# The Process::GID module contains a collection of module functions which can be used to portably get, set, and switch the current process's real, effective, and saved group IDs.
+class Process::GID
+
+  # Change the current process's real and effective group ID to that specified by *group*. Returns the new group ID. Not available on all platforms.
+  def self.change_privilege: (Integer group) -> Integer
+
+  # Returns the effective group ID for the current process:
+  def self.eid: () -> Integer
+
+  # Get the group ID by the *name*. If the group is not found, `ArgumentError` will be raised.
+  def self.from_name: (String name) -> Integer
+
+  # Set the effective group ID, and if possible, the saved group ID of the process to the given *group*. Returns the new effective group ID. Not available on all platforms.
+  def self.grant_privilege: (Integer group) -> Integer
+
+  # Exchange real and effective group IDs and return the new effective group ID. Not available on all platforms.
+  def self.re_exchange: () -> Integer
+
+  # Returns `true` if the real and effective group IDs of a process may be exchanged on the current platform.
+  def self.re_exchangeable?: () -> bool
+
+  # Returns the (real) group ID for the current process:
+  def self.rid: () -> Integer
+
+  # Returns `true` if the current platform has saved group ID functionality.
+  def self.sid_available?: () -> bool
+
+  # Switch the effective and real group IDs of the current process. If a *block* is given, the group IDs will be switched back after the block is executed. Returns the new effective group ID if called without a block, and the return value of the block if one is given.
+  def self.switch: () -> Integer
+
+  # Switch the effective and real group IDs of the current process. If a *block* is given, the group IDs will be switched back after the block is executed. Returns the new effective group ID if called without a block, and the return value of the block if one is given.
+  def self.switch: () { () -> T } -> T
+end

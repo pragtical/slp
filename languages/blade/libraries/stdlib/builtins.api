@@ -1,0 +1,12 @@
+--- Write one or more values to the output.
+---@function echo(values...)
+---@return statement
+
+--- The current instance inside a method.
+---@keyword self
+
+--- Declare a function or class method.
+---@keyword def
+
+--- Bind a mutable variable.
+---@keyword var

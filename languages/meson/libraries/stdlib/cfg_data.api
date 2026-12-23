@@ -1,0 +1,58 @@
+--- This object encapsulates configuration values to be used for generating configuration files. A more in-depth description can be found in the the configuration wiki page.
+---@class cfg_data
+---@container cfg_data
+
+--- Returns the value of `varname`, if the value has not been set returns `default_value` if it is defined *(since 0.38.0)* and errors out if not
+---@method get
+---@scope cfg_data
+---@param varname: str = ...
+---@param default_value: str|int|bool = ...
+---@return str|int|bool
+
+--- Returns the value of `varname` but without surrounding double quotes (`"`). If the value has not been set returns `default_value` if it is defined and errors out if not.
+---@method get_unquoted
+---@scope cfg_data
+---@param varname: str = ...
+---@param default_value: str|int|bool = ...
+---@return str|int|bool
+
+--- returns `true` if the specified variable is set
+---@method has
+---@scope cfg_data
+---@param varname: str = ...
+---@return bool
+
+--- Returns an array of keys of the configuration data object.
+---@method keys()
+---@scope cfg_data
+---@return array[str]
+
+--- Takes as argument a different configuration data object and copies all entries from that object to the current.
+---@method merge_from
+---@scope cfg_data
+---@param other: cfg_data = ...
+---@return void
+
+--- Sets a variable to a given value
+---@method set
+---@scope cfg_data
+---@param varname: str = ...
+---@param value: str|int|bool = ...
+---@kwarg description: str = ...
+---@return void
+
+--- Is the same as `cfg_data.set` but the value is either `true` or `false` and will be written as 1 or 0, respectively
+---@method set10
+---@scope cfg_data
+---@param varname: str = ...
+---@param value: bool|int = ...
+---@kwarg description: str = ...
+---@return void
+
+--- Is same as `cfg_data.set` but quotes the value in double quotes (`"`)
+---@method set_quoted
+---@scope cfg_data
+---@param varname: str = ...
+---@param value: str|int|bool = ...
+---@kwarg description: str = ...
+---@return void

@@ -1,0 +1,14 @@
+--- Sets the URI to which an original request will be mirrored. Several mirrors can be specified on the same configuration level.
+--- Valid contexts: `http, server, location`.
+---@directive mirror
+---@syntax mirror uri | off;
+
+--- Indicates whether the client request body is mirrored. When enabled, the client request body will be read prior to creating mirror subrequests. In this case, unbuffered client request body proxying set by the proxy_request_buffering, fastcgi_request_buffering, scgi_request_buffering, and uwsgi_request_buffering directives will be disabled.
+--- Valid contexts: `http, server, location`.
+---@directive mirror_request_body
+---@syntax mirror_request_body on | off;
+
+--- Sets the URI to which an original request will be mirrored. Several mirrors can be specified on the same configuration level.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_mirror_module
+---@syntax mirror uri | off;

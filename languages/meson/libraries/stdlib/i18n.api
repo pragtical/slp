@@ -1,0 +1,28 @@
+--- Import helpers for translated resources and gettext message catalogs.
+---@module i18n
+---@container i18n
+---@requires i18n i18n = import('i18n')
+
+--- Generate targets for extracting and compiling translations for the selected domain.
+---@method gettext(package: str)
+---@scope i18n
+---@requires i18n i18n = import('i18n')
+---@kwarg languages: array[str]
+---@kwarg args: array[str]
+---@kwarg install: bool
+---@kwarg install_dir: str
+---@kwarg preset: str
+---@return array
+
+--- Merge translations into an input template such as a desktop entry.
+---@method merge_file()
+---@scope i18n
+---@requires i18n i18n = import('i18n')
+---@kwarg input: file
+---@kwarg output: str
+---@kwarg po_dir: str
+---@kwarg type: str
+---@kwarg install: bool
+---@kwarg install_dir: str
+---@kwarg args: array[str]
+---@return custom_tgt

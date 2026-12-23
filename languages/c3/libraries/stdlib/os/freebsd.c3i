@@ -1,0 +1,158 @@
+<*
+Use `import std::os::freebsd;` to access the target-specific declarations supported by your build.
+*>
+module std::os::freebsd;
+
+  <*
+    Use the named platform constant `freebsd::CTL_DEBUG`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CTL_DEBUG;
+
+  <*
+    Use the named platform constant `freebsd::CTL_HW`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CTL_HW;
+
+  <*
+    Use the named platform constant `freebsd::CTL_KERN`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CTL_KERN;
+
+  <*
+    Use the named platform constant `freebsd::CTL_MACHDEP`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CTL_MACHDEP;
+
+  <*
+    Use the named platform constant `freebsd::CTL_NET`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CTL_NET;
+
+  <*
+    Use the named platform constant `freebsd::CTL_P1003_1B`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CTL_P1003_1B;
+
+  <*
+    Use the named platform constant `freebsd::CTL_SYSCTL`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CTL_SYSCTL;
+
+  <*
+    Use the named platform constant `freebsd::CTL_USER`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CTL_USER;
+
+  <*
+    Use the named platform constant `freebsd::CTL_VFS`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CTL_VFS;
+
+  <*
+    Use the named platform constant `freebsd::CTL_VM`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const CTL_VM;
+
+  <*
+    Use the named platform constant `freebsd::HW_BYTEORDER`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const HW_BYTEORDER;
+
+  <*
+    Use the named platform constant `freebsd::HW_DISKNAMES`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const HW_DISKNAMES;
+
+  <*
+    Use the named platform constant `freebsd::HW_DISKSTATS`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const HW_DISKSTATS;
+
+  <*
+    Use the named platform constant `freebsd::HW_FLOATINGPT`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const HW_FLOATINGPT;
+
+  <*
+    Use the named platform constant `freebsd::HW_MACHINE`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const HW_MACHINE;
+
+  <*
+    Use the named platform constant `freebsd::HW_MACHINE_ARCH`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const HW_MACHINE_ARCH;
+
+  <*
+    Use the named platform constant `freebsd::HW_MODEL`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const HW_MODEL;
+
+  <*
+    Use the named platform constant `freebsd::HW_NCPU`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const HW_NCPU;
+
+  <*
+    Use the named platform constant `freebsd::HW_PAGESIZE`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const HW_PAGESIZE;
+
+  <*
+    Use the named platform constant `freebsd::HW_PHYSMEM`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const HW_PHYSMEM;
+
+  <*
+    Use the named platform constant `freebsd::HW_REALMEM`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const HW_REALMEM;
+
+  <*
+    Use the named platform constant `freebsd::HW_USERMEM`.
+
+    Availability: `@feat(FREEBSD)`.
+  *>
+  const HW_USERMEM;

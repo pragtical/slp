@@ -1,0 +1,199 @@
+--- The if function provides support for conditional expansion in a functional context (as opposed to the GNU make makefile conditionals such as ifeq (see Syntax of Conditionals)).
+---@function if(condition,then-part[,else-part])
+---@return text
+---@syntax $(if condition,then-part[,else-part])
+
+--- The or function provides a “short-circuiting” OR operation. Each argument is expanded, in order. If an argument expands to a non-empty string the processing stops and the result of the expansion is that string. If, after all arguments are expanded, all of them are false (empty), then the result of the expansion is the empty string.
+---@function or(condition1[,condition2[,condition3…]])
+---@return text
+---@syntax $(or condition1[,condition2[,condition3…]])
+
+--- The and function provides a “short-circuiting” AND operation. Each argument is expanded, in order. If an argument expands to an empty string the processing stops and the result of the expansion is the empty string. If all arguments expand to a non-empty string then the result of the expansion is the expansion of the last argument.
+---@function and(condition1[,condition2[,condition3…]])
+---@return text
+---@syntax $(and condition1[,condition2[,condition3…]])
+
+--- The intcmp function provides support for numerical comparison of integers. This function has no counterpart among the GNU make makefile conditionals.
+---@function intcmp(lhs,rhs[,lt-part[,eq-part[,gt-part]]])
+---@return text
+---@syntax $(intcmp lhs,rhs[,lt-part[,eq-part[,gt-part]]])
+
+--- Extracts the directory-part of each file name in names. The directory-part of the file name is everything up through (and including) the last slash in it. If the file name contains no slash, the directory part is the string ‘./’. For example,
+---@function dir(names…)
+---@return text
+---@syntax $(dir names…)
+
+--- Extracts all but the directory-part of each file name in names. If the file name contains no slash, it is left unchanged. Otherwise, everything through the last slash is removed from it.
+---@function notdir(names…)
+---@return text
+---@syntax $(notdir names…)
+
+--- Extracts the suffix of each file name in names. If the file name contains a period, the suffix is everything starting with the last period. Otherwise, the suffix is the empty string. This frequently means that the result will be empty when names is not, and if names contains multiple file names, the result may contain fewer file names.
+---@function suffix(names…)
+---@return text
+---@syntax $(suffix names…)
+
+--- Extracts all but the suffix of each file name in names. If the file name contains a period, the basename is everything starting up to (and not including) the last period. Periods in the directory part are ignored. If there is no period, the basename is the entire file name. For example,
+---@function basename(names…)
+---@return text
+---@syntax $(basename names…)
+
+--- The argument names is regarded as a series of names, separated by whitespace; suffix is used as a unit. The value of suffix is appended to the end of each individual name and the resulting larger names are concatenated with single spaces between them. For example,
+---@function addsuffix(suffix,names…)
+---@return text
+---@syntax $(addsuffix suffix,names…)
+
+--- The argument names is regarded as a series of names, separated by whitespace; prefix is used as a unit. The value of prefix is prepended to the front of each individual name and the resulting larger names are concatenated with single spaces between them. For example,
+---@function addprefix(prefix,names…)
+---@return text
+---@syntax $(addprefix prefix,names…)
+
+--- Concatenates the two arguments word by word: the two first words (one from each argument) concatenated form the first word of the result, the two second words form the second word of the result, and so on. So the nth word of the result comes from the nth word of each argument. If one argument has more words that the other, the extra words are copied unchanged into the result.
+---@function join(list1,list2)
+---@return text
+---@syntax $(join list1,list2)
+
+--- The argument pattern is a file name pattern, typically containing wildcard characters (as in shell file name patterns). The result of wildcard is a space-separated list of the names of existing files that match the pattern. See Using Wildcard Characters in File Names.
+---@function wildcard(pattern)
+---@return text
+---@syntax $(wildcard pattern)
+
+--- For each file name in names return the canonical absolute name. A canonical name does not contain any . or .. components, nor any repeated path separators (/) or symlinks. In case of a failure the empty string is returned. Consult the realpath(3) documentation for a list of possible failure causes.
+---@function realpath(names…)
+---@return text
+---@syntax $(realpath names…)
+
+--- For each file name in names return an absolute name that does not contain any . or .. components, nor any repeated path separators (/). Note that, in contrast to realpath function, abspath does not resolve symlinks and does not require the file names to refer to an existing file or directory. Use the wildcard function to test for existence.
+---@function abspath(names…)
+---@return text
+---@syntax $(abspath names…)
+
+--- Generates a fatal error where the message is text. Note that the error is generated whenever this function is evaluated. So, if you put it inside a recipe or on the right side of a recursive variable assignment, it won’t be evaluated until later. The text will be expanded before the error is generated.
+---@function error(text…)
+---@return text
+---@syntax $(error text…)
+
+--- This function works similarly to the error function, above, except that make doesn’t exit. Instead, text is expanded and the resulting message is displayed, but processing of the makefile continues.
+---@function warning(text…)
+---@return text
+---@syntax $(warning text…)
+
+--- This function does nothing more than print its (expanded) argument(s) to standard output. No makefile name or line number is added. The result of the expansion of this function is the empty string.
+---@function info(text…)
+---@return text
+---@syntax $(info text…)
+
+--- Replace from with to in text. See Functions for String Substitution and Analysis.
+---@function subst(from,to,text)
+---@return text
+---@syntax $(subst from,to,text)
+
+--- Replace words matching pattern with replacement in text. See Functions for String Substitution and Analysis.
+---@function patsubst(pattern,replacement,text)
+---@return text
+---@syntax $(patsubst pattern,replacement,text)
+
+--- Remove excess whitespace characters from string. See Functions for String Substitution and Analysis.
+---@function strip(string)
+---@return text
+---@syntax $(strip string)
+
+--- Locate find in text. See Functions for String Substitution and Analysis.
+---@function findstring(find,text)
+---@return text
+---@syntax $(findstring find,text)
+
+--- Select words in text that match one of the pattern words. See Functions for String Substitution and Analysis.
+---@function filter(pattern…,text)
+---@return text
+---@syntax $(filter pattern…,text)
+
+--- Select words in text that do not match any of the pattern words. See Functions for String Substitution and Analysis.
+---@function filter-out(pattern…,text)
+---@return text
+---@syntax $(filter-out pattern…,text)
+
+--- Sort the words in list lexicographically, removing duplicates. See Functions for String Substitution and Analysis.
+---@function sort(list)
+---@return text
+---@syntax $(sort list)
+
+--- Extract the nth word (one-origin) of text. See Functions for String Substitution and Analysis.
+---@function word(n,text)
+---@return text
+---@syntax $(word n,text)
+
+--- Count the number of words in text. See Functions for String Substitution and Analysis.
+---@function words(text)
+---@return text
+---@syntax $(words text)
+
+--- Returns the list of words in text from s to e. See Functions for String Substitution and Analysis.
+---@function wordlist(s,e,text)
+---@return text
+---@syntax $(wordlist s,e,text)
+
+--- Extract the first word of names. See Functions for String Substitution and Analysis.
+---@function firstword(names…)
+---@return text
+---@syntax $(firstword names…)
+
+--- Extract the last word of names. See Functions for String Substitution and Analysis.
+---@function lastword(names…)
+---@return text
+---@syntax $(lastword names…)
+
+--- Find file names matching a shell file name pattern (not a ‘%’ pattern). See The Function wildcard.
+---@function wildcard(pattern…)
+---@return text
+---@syntax $(wildcard pattern…)
+
+--- Execute a shell command and return its output. See The shell Function.
+---@function shell(command)
+---@return text
+---@syntax $(shell command)
+
+--- Return a string describing how the make variable variable was defined. See The origin Function.
+---@function origin(variable)
+---@return text
+---@syntax $(origin variable)
+
+--- Return a string describing the flavor of the make variable variable. See The flavor Function.
+---@function flavor(variable)
+---@return text
+---@syntax $(flavor variable)
+
+--- Evaluate text with the vars bound to the words in words. See The let Function.
+---@function let(var [var ...],words,text)
+---@return text
+---@syntax $(let var [var ...],words,text)
+
+--- Evaluate text with var bound to each word in words, and concatenate the results. See The foreach Function.
+---@function foreach(var,words,text)
+---@return text
+---@syntax $(foreach var,words,text)
+
+--- Evaluate the variable var replacing any references to $(1), $(2) with the first, second, etc. param values. See The call Function.
+---@function call(var,param,…)
+---@return text
+---@syntax $(call var,param,…)
+
+--- Evaluate text then read the results as makefile commands. Expands to the empty string. See The eval Function.
+---@function eval(text)
+---@return text
+---@syntax $(eval text)
+
+--- Expand the arguments, then open the file filename using mode op and write text to that file. See The file Function.
+---@function file(op filename,text)
+---@return text
+---@syntax $(file op filename,text)
+
+--- Evaluates to the contents of the variable var, with no expansion performed on it. See The value Function.
+---@function value(var)
+---@return text
+---@syntax $(value var)
+
+--- Searches in for an occurrence of find. If it occurs, the value is find; otherwise, the value is empty. You can use this function in a conditional to test for the presence of a specific substring in a given string. Thus, the two examples,
+---@function findstring(find,in)
+---@return text
+---@syntax $(findstring find,in)

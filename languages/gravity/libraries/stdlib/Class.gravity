@@ -1,0 +1,6 @@
+/// Runtime description of a Gravity class.
+class Class {
+  /// Get the class name for diagnostics or inspection.
+  /// @return String
+  func name() {}
+}

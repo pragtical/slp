@@ -1,0 +1,109 @@
+--- This directive was made obsolete in version 1.15.0 and was removed in version 1.25.1. The ssl parameter of the listen directive should be used instead.
+--- Valid contexts: `mail, server`.
+---@directive ngx_mail_ssl_module
+---@syntax ssl on | off;
+
+--- This directive was made obsolete in version 1.15.0 and was removed in version 1.25.1. The ssl parameter of the listen directive should be used instead.
+--- Valid contexts: `mail, server`.
+---@directive ssl
+---@syntax ssl on | off;
+
+--- Specifies a file with the certificate in the PEM format for the given server. If intermediate certificates should be specified in addition to a primary certificate, they should be specified in the same file in the following order: the primary certificate comes first, then the intermediate certificates. A secret key in the PEM format may be placed in the same file.
+--- Valid contexts: `mail, server`.
+---@directive ssl_certificate
+---@syntax ssl_certificate file;
+
+--- This directive appeared in version 1.29.1.
+--- Valid contexts: `mail, server`.
+---@directive ssl_certificate_compression
+---@syntax ssl_certificate_compression on | off;
+
+--- Specifies a file with the secret key in the PEM format for the given server.
+--- Valid contexts: `mail, server`.
+---@directive ssl_certificate_key
+---@syntax ssl_certificate_key file;
+
+--- Specifies the enabled ciphers. The ciphers are specified in the format understood by the OpenSSL library, for example:
+--- Valid contexts: `mail, server`.
+---@directive ssl_ciphers
+---@syntax ssl_ciphers ciphers;
+
+--- This directive appeared in version 1.7.11.
+--- Valid contexts: `mail, server`.
+---@directive ssl_client_certificate
+---@syntax ssl_client_certificate file;
+
+--- This directive appeared in version 1.19.4.
+--- Valid contexts: `mail, server`.
+---@directive ssl_conf_command
+---@syntax ssl_conf_command name value;
+
+--- This directive appeared in version 1.7.11.
+--- Valid contexts: `mail, server`.
+---@directive ssl_crl
+---@syntax ssl_crl file;
+
+--- This directive appeared in version 0.7.2.
+--- Valid contexts: `mail, server`.
+---@directive ssl_dhparam
+---@syntax ssl_dhparam file;
+
+--- This directive appeared in versions 1.1.0 and 1.0.6.
+--- Valid contexts: `mail, server`.
+---@directive ssl_ecdh_curve
+---@syntax ssl_ecdh_curve curve;
+
+--- This directive appeared in version 1.7.3.
+--- Valid contexts: `mail, server`.
+---@directive ssl_password_file
+---@syntax ssl_password_file file;
+
+--- Specifies that server ciphers should be preferred over client ciphers when the SSLv3 and TLS protocols are used.
+--- Valid contexts: `mail, server`.
+---@directive ssl_prefer_server_ciphers
+---@syntax ssl_prefer_server_ciphers on | off;
+
+--- Enables the specified protocols.
+--- Valid contexts: `mail, server`.
+---@directive ssl_protocols
+---@syntax ssl_protocols [SSLv2] [SSLv3] [TLSv1] [TLSv1.1] [TLSv1.2] [TLSv1.3];
+
+--- Sets the types and sizes of caches that store session parameters. A cache can be of any of the following types:
+--- Valid contexts: `mail, server`.
+---@directive ssl_session_cache
+---@syntax ssl_session_cache off | none | [builtin[:size]] [shared:name:size];
+
+--- This directive appeared in version 1.5.7.
+--- Valid contexts: `mail, server`.
+---@directive ssl_session_ticket_key
+---@syntax ssl_session_ticket_key file;
+
+--- This directive appeared in version 1.5.9.
+--- Valid contexts: `mail, server`.
+---@directive ssl_session_tickets
+---@syntax ssl_session_tickets on | off;
+
+--- Specifies a time during which a client may reuse the session parameters.
+--- Valid contexts: `mail, server`.
+---@directive ssl_session_timeout
+---@syntax ssl_session_timeout time;
+
+--- This directive appeared in version 1.7.11.
+--- Valid contexts: `mail, server`.
+---@directive ssl_trusted_certificate
+---@syntax ssl_trusted_certificate file;
+
+--- This directive appeared in version 1.7.11.
+--- Valid contexts: `mail, server`.
+---@directive ssl_verify_client
+---@syntax ssl_verify_client on | off | optional | optional_no_ca;
+
+--- This directive appeared in version 1.7.11.
+--- Valid contexts: `mail, server`.
+---@directive ssl_verify_depth
+---@syntax ssl_verify_depth number;
+
+--- &copy; 2002-2021 Igor Sysoev&copy; 2011-2026 Nginx, Inc.Licensed under the BSD License. https://nginx.org/en/docs/mail/ngx_mail_ssl_module.html
+--- Valid contexts: `mail, server`.
+---@directive starttls
+---@syntax starttls on | off | only;

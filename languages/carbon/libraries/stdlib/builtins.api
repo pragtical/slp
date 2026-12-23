@@ -1,0 +1,8 @@
+--- Declare a package and its API or implementation file.
+---@keyword package
+
+--- Declare a function with a parameter list and optional return type.
+---@keyword fn
+
+--- Receiver binding of an instance method.
+---@keyword self

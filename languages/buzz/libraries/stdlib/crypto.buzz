@@ -1,0 +1,52 @@
+/// Import `"buzz:crypto"` to access this namespace with `crypto\`.
+namespace crypto;
+
+/// Hash algorithms
+export enum HashAlgorithm {
+
+  /// Match `HashAlgorithm.Md5` when handling `crypto\HashAlgorithm`.
+  Md5,
+
+  /// Match `HashAlgorithm.Sha1` when handling `crypto\HashAlgorithm`.
+  Sha1,
+
+  /// Match `HashAlgorithm.Sha224` when handling `crypto\HashAlgorithm`.
+  Sha224,
+
+  /// Match `HashAlgorithm.Sha256` when handling `crypto\HashAlgorithm`.
+  Sha256,
+
+  /// Match `HashAlgorithm.Sha384` when handling `crypto\HashAlgorithm`.
+  Sha384,
+
+  /// Match `HashAlgorithm.Sha512` when handling `crypto\HashAlgorithm`.
+  Sha512,
+
+  /// Match `HashAlgorithm.Sha512_224` when handling `crypto\HashAlgorithm`.
+  Sha512_224,
+
+  /// Match `HashAlgorithm.Sha512_256` when handling `crypto\HashAlgorithm`.
+  Sha512_256,
+
+  /// Match `HashAlgorithm.Sha512T256` when handling `crypto\HashAlgorithm`.
+  Sha512T256,
+
+  /// Match `HashAlgorithm.Sha3224` when handling `crypto\HashAlgorithm`.
+  Sha3224,
+
+  /// Match `HashAlgorithm.Sha3256` when handling `crypto\HashAlgorithm`.
+  Sha3256,
+
+  /// Match `HashAlgorithm.Sha3384` when handling `crypto\HashAlgorithm`.
+  Sha3384,
+
+  /// Match `HashAlgorithm.Sha3512` when handling `crypto\HashAlgorithm`.
+  Sha3512,
+
+}
+
+/// Returns hash of data using given algorithm
+/// @param algo Hash algorithm to use
+/// @param data Data to hash
+/// @return Hash of data has hex string
+export fun hash(algo: HashAlgorithm, data: str) > str;

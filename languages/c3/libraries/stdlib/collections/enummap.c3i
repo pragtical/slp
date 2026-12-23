@@ -1,0 +1,35 @@
+<*
+  Use `import std::collections::enummap;` for enummap support. The module provides `EnumMap`.
+*>
+module std::collections::enummap;
+
+  <*
+    @return "Retrieve a value given the underlying enum, if there is no entry, then the zero value for the value is returned."
+  *>
+  fn ValueType EnumMap.get(&self, Enum key);
+  <*
+    Return a reference to the value at this key. Avoid keeping it across operations that can resize the map.
+  *>
+  fn ValueType* EnumMap.get_ref(&self, Enum key);
+
+  <*
+    @return "The total size of this map, which is the same as the number of enum values"
+    @pure
+  *>
+  fn sz EnumMap.len(&self);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? EnumMap.to_format(&self, Formatter* formatter);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void EnumMap.init(&self, ValueType init_value);
+  <*
+    Store a value under the supplied key, replacing the previous value if present.
+  *>
+  fn void EnumMap.set(&self, Enum key, ValueType value);
+  <*
+    Represents enum map in `collections/enummap`. Available operations include `get`, `get_ref` and `len`.
+  *>
+  struct EnumMap;

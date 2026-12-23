@@ -1,0 +1,23 @@
+--- Apply the AES encryption substitution step to a selected byte.
+---@instruction aes32esi
+---@syntax aes32esi xd, xs1, xs2, bs
+---@provider RISC-V · Zkne · RV32
+---@example aes32esi a0, a1, a2, 0
+
+--- Apply the AES middle-round transformation to a selected byte.
+---@instruction aes32esmi
+---@syntax aes32esmi xd, xs1, xs2, bs
+---@provider RISC-V · Zkne · RV32
+---@example aes32esmi a0, a1, a2, 0
+
+--- Uses the two 64-bit source registers to represent the entire AES state, and produces _half_ of the next round output, applying the ShiftRows and SubBytes steps.
+---@instruction aes64es
+---@syntax aes64es xd, xs1, xs2
+---@provider RISC-V · Zkne · RV64
+---@example aes64es a0, a1, a2
+
+--- Uses the two 64-bit source registers to represent the entire AES state, and produces _half_ of the next round output, applying the ShiftRows, SubBytes and MixColumns steps.
+---@instruction aes64esm
+---@syntax aes64esm xd, xs1, xs2
+---@provider RISC-V · Zkne · RV64
+---@example aes64esm a0, a1, a2

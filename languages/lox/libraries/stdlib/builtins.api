@@ -1,0 +1,12 @@
+--- Read elapsed time in seconds from the interpreter clock.
+---@function clock()
+---@return number
+
+--- The current instance inside a method.
+---@keyword this
+
+--- Select a method from the superclass.
+---@keyword super
+
+--- An instance initializer called during construction.
+---@keyword init

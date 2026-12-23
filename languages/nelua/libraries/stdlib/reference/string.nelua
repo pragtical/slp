@@ -1,0 +1,232 @@
+require 'string'
+
+--- The string record defined in the compiler sources.
+global string = @record{}
+
+--- Allocate a new string to be filled with length `size`.
+function string.create(size: usize): string
+
+--- Destroys a string freeing its memory.
+function string:destroy(): void
+
+--- Clone a string, allocating new space.
+function string.copy(s: string): string
+
+--- Returns the internal numeric codes of the character at position `i`.
+function string.byte(s: string, i: facultative(isize)): byte
+
+--- Returns the substring of `s` that starts at `i` and continues until `j` (both inclusive).
+--- Both `i` and `j` can be negative.
+--- If `j` is absent, then it is assumed to be equal to `-1` (which is the same as the string length).
+--- In particular, the call `string.sub(s,1,j)` returns a prefix of `s` with length `j`,
+--- and `string.sub(s, -i)` (for a positive `i`) returns a suffix of `s` with length `i`.
+function string.sub(s: string, i: isize, j: facultative(isize)): string
+
+--- Return a view for a sub string in a string.
+---
+--- The main difference between this and `string.sub` is that here we don't allocate a new string,
+--- instead it reuses its memory as an optimization.
+--- Use this only if you know what you are doing, to be safe use `string.sub` instead.
+function string.subview(s: string, i: isize, j: facultative(isize)): string
+
+--- Returns a string that is the concatenation of `n` copies of the string `s` separated by the string `sep`.
+--- The default value for `sep` is the empty string (that is, no separator).
+--- Returns the empty string if `n` is not positive.
+function string.rep(s: string, n: isize, sep: facultative(string)): string
+
+--- Returns a string that is the string `s` reversed.
+function string.reverse(s: string): string
+
+--- Receives a string and returns a copy of this string with all lowercase letters changed to uppercase.
+--- All other characters are left unchanged.
+--- The definition of what a lowercase letter is depends on the current locale
+--- only if pragma `useclocale` is set.
+function string.upper(s: string): string
+
+--- Receives a string and returns a copy of this string with all uppercase letters changed to lowercase.
+--- All other characters are left unchanged.
+--- The definition of what an uppercase letter is depends on the current locale
+--- only if pragma `useclocale` is set.
+function string.lower(s: string): string
+
+--- Receives zero or more integers and returns a string with length equal to the number of arguments,
+--- in which each character has the internal numeric code equal to its corresponding argument.
+--- Numeric codes are not necessarily portable across platforms.
+function string.char(...: varargs): string
+
+--- Returns a formatted version of its variable number of arguments following the description
+--- given in its first argument, which must be a string.
+--- The format string follows the same rules as the ISO C function `sprintf`.
+--- The only differences are that the conversion specifiers and modifiers `*, h, L, l` are not supported.
+function string.format(fmt: string, ...: varargs): string
+
+--- Receives a string and returns its length.
+--- The empty string "" has length 0. Embedded zeros are counted.
+function string.len(s: string): isize
+
+--- Fills a `cstring` buffer.
+--- This is mainly used to ensure the string is zero terminated.
+function string.fillcstring(s: string, buf: *[0]cchar, buflen: usize): boolean
+
+--- Converts a string to a span of bytes.
+function string.span(s: string): span(byte)
+
+--- Concatenates a span of a strings into a single string.
+function string.concat(list: span(string), sep: facultative(string)): string
+
+--- Effectively the same as `destroy`, called when a to-be-closed variable goes out of scope.
+function string:__close(): void
+
+--- Returns the reference of byte representing the character at index `i`.
+--- Argument `i` must be an integer between 1 and the string size.
+--- Used when indexing elements with square brackets (`[]`).
+function string.__atindex(s: string, i: usize): *byte
+
+--- Return length of a string. Used by the length operator (`#`).
+function string.__len(a: string): isize
+
+--- Concatenate two strings. Used by the concatenation operator (`..`).
+function string.__concat(a: auto, b: auto): string
+
+--- Compare two strings. Used by the equality operator (`==`).
+function string.__eq(a: string, b: string): boolean
+
+--- Compare if string `a` is less than string `b` in lexicographical order.
+--- Used by the less than operator (`<`).
+function string.__lt(a: string, b: string): boolean
+
+--- Compare if string `a` is less or equal than string `b` in lexicographical order.
+--- Used by the less or equal than operator (`<=`).
+function string.__le(a: string, b: string): boolean
+
+--- Converts input strings to numbers and returns the result of addition.
+--- Use by the add operator (`+`).
+function string.__add(a: scalar_coercion_concept, b: scalar_coercion_concept): number
+
+--- Converts input strings to numbers and returns the result of subtraction.
+--- Use by the subtract operator (`-`).
+function string.__sub(a: scalar_coercion_concept, b: scalar_coercion_concept): number
+
+--- Converts input strings to numbers and returns the result of multiplication.
+--- Use by the multiply operator (`*`).
+function string.__mul(a: scalar_coercion_concept, b: scalar_coercion_concept): number
+
+--- Converts input strings to numbers and returns the result of division.
+--- Use by the division operator (`/`).
+function string.__div(a: scalar_coercion_concept, b: scalar_coercion_concept): number
+
+--- Converts input strings to numbers and returns the result of floor division.
+--- Use by the integer division operator (`//`).
+function string.__idiv(a: scalar_coercion_concept, b: scalar_coercion_concept): number
+
+--- Converts input strings to numbers and returns the result of truncate division.
+--- Use by the truncate division operator (`///`).
+function string.__tdiv(a: scalar_coercion_concept, b: scalar_coercion_concept): number
+
+--- Converts input strings to numbers and returns the result of floor division remainder.
+--- Use by the modulo operator (`%`).
+function string.__mod(a: scalar_coercion_concept, b: scalar_coercion_concept): number
+
+--- Converts input strings to numbers and returns the result of truncate division remainder.
+--- Use by the truncate module operator (`%%%`).
+function string.__tmod(a: scalar_coercion_concept, b: scalar_coercion_concept): number
+
+--- Converts input strings to numbers and returns the result of exponentiation.
+--- Use by the pow operator (`^`).
+function string.__pow(a: scalar_coercion_concept, b: scalar_coercion_concept): number
+
+--- Converts the input string to a number and returns its negation.
+--- Use by the negation operator (`-`).
+function string.__unm(a: scalar_coercion_concept): number
+
+--- Converts input strings to integers and returns the result of bitwise AND.
+--- Use by the bitwise AND operator (`&`).
+function string.__band(a: scalar_coercion_concept, b: scalar_coercion_concept): integer
+
+--- Converts input strings to integers and returns the result of bitwise OR.
+--- Use by the bitwise OR operator (`|`).
+function string.__bor(a: scalar_coercion_concept, b: scalar_coercion_concept): integer
+
+--- Converts input strings to integers and returns the result of bitwise XOR.
+--- Use by the bitwise XOR operator (`~`).
+function string.__bxor(a: scalar_coercion_concept, b: scalar_coercion_concept): integer
+
+--- Converts input strings to integers and returns the result of bitwise logical left shift.
+--- Use by the bitwise logical left shift operator (`<<`).
+function string.__shl(a: scalar_coercion_concept, b: scalar_coercion_concept): integer
+
+--- Converts input strings to integers and returns the result of bitwise logical right shift.
+--- Use by the bitwise logical right shift operator (`>>`).
+function string.__shr(a: scalar_coercion_concept, b: scalar_coercion_concept): integer
+
+--- Converts input strings to integers and returns the result of bitwise arithmetic right shift.
+--- Use by the bitwise arithmetic right shift operator (`>>>`).
+function string.__asr(a: scalar_coercion_concept, b: scalar_coercion_concept): integer
+
+--- Converts the input string to an integer and returns its bitwise NOT.
+--- Use by the bitwise NOT operator (`~`).
+function string.__bnot(a: scalar_coercion_concept): integer
+
+--- Look for the first match of pattern in the string.
+---
+--- Returns the indices of where this occurrence starts and ends.
+function string.find(s: string, pattern: string, init: facultative(isize), plain: facultative(boolean)): (isize, isize)
+
+--- Returns an iterator function that, each time it is called, returns the whole match plus a span of captures.
+--- A third, optional argument specifies where to start the search, its default value is 1 and can be negative.
+function string.gmatch(s: string, pattern: string, init: facultative(isize)): (auto, auto, string)
+
+--- Like `string.gmatch` but uses sub string views (see also `string.subview`).
+function string.gmatchview(s: string, pattern: string, init: facultative(isize)): (auto, auto, string)
+
+--- Returns a copy of `s` in which all (or the first `n`, if given) occurrences of the pattern
+--- have been replaced by a replacement string specified by `repl`,
+--- which can be a string, a string hashmap, or a function.
+--- `gsub` also returns, as its second value, the total number of matches that occurred.
+---
+--- The name `gsub` comes from Global SUBstitution.
+function string.gsub(s: string, pattern: string, repl: auto, maxn: facultative(isize)): (string, isize)
+
+--- Look for the first match of pattern in the string.
+--- If it finds one, then returns true plus a sequence with the captured values,
+--- otherwise it returns false plus an empty sequence.
+--- If pattern specifies no captures, then the whole match is captured.
+--- A third, optional argument specifies where to start the search, its default value is 1 and can be negative.
+function string.match(s: string, pattern: string, init: facultative(isize)): (boolean, sequence(string))
+
+--- Like `string.match` but uses sub string views (see also `string.subview`).
+function string.matchview(s: string, pattern: string, init: facultative(isize)): (boolean, sequence(string))
+
+--- Returns a binary string containing the values in `...`,
+--- serialized in binary form (packed) according to the format string `fmt`.
+function string.pack(fmt: string, ...: varargs): string
+
+--- Returns the values packed in string `s` (see `string.pack`) according to the format string `fmt`.
+--- An optional `init` marks where to start reading in `s` (default is `1`).
+--- After the read values, this function also returns the index of the first unread byte in `s`.
+---
+--- For description of the format options,
+--- see [Lua's format strings for pack](https://www.lua.org/manual/5.4/manual.html#6.4.2).
+function string.unpack(fmt: string <comptime>, s: string, init: facultative(isize))
+
+--- Returns the size of a string resulting from string.pack with the given format.
+--- The format string cannot have the variable-length options 's' or 'z'.
+function string.packsize(fmt: string): isize
+
+--- Convert a value to a string.
+--- A new string will be always allocated.
+--- The `__tostring` metamethod may be called,
+--- in this case, it must always return a new allocated string.
+global function tostring(x: auto): string
+
+--- Convert a value to a string without performing new allocations.
+--- The `__tostringview` metamethod may be called,
+--- in this case, it must always return a non owned string reference
+--- that the caller won't attempt to destroy.
+global function tostringview(x: auto): string
+
+--- Convert a value to a number.
+global function tonumber(x: auto, base: facultative(integer)): auto
+
+--- Convert a value to an integer.
+global function tointeger(x: auto, base: facultative(integer)): integer

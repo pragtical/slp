@@ -1,0 +1,83 @@
+--- Return distance from zero. For a vector magnitude use `norm`.
+---@function abs(x)
+---@return number
+
+--- Inverse cosine in degrees. Inputs outside the interval from −1 through 1 produce an undefined numeric result.
+---@function acos(x)
+---@return number
+
+--- Inverse sine in degrees for values from −1 through 1. For example, `asin(0.5)` is 30.
+---@function asin(x)
+---@return number
+
+--- Return the arctangent in degrees. Use `atan2` when the signs of both coordinates matter.
+---@function atan(x)
+---@return number
+
+--- Return the direction of a 2D vector in degrees. The Y coordinate comes first, as in `atan2(1,0)`.
+---@function atan2(y, x)
+---@return number
+
+--- Return the tangent of an angle in degrees. Avoid angles at odd multiples of 90 degrees.
+---@function tan(degrees)
+---@return number
+
+--- Round up to the least integer greater than or equal to `x`.
+---@function ceil(x)
+---@return number
+
+--- Round down toward negative infinity, including for negative input.
+---@function floor(x)
+---@return number
+
+--- Round to the nearest integer. Scale before rounding to set a decimal precision.
+---@function round(x)
+---@return number
+
+--- Take the cross product of two 3D vectors. Two 2D vectors give the signed scalar Z component.
+---@function cross(a, b)
+---@return number or vector
+
+--- Return the Euclidean length of a vector. Test for zero before dividing by this value.
+---@function norm(v)
+---@return number
+
+--- Raise Euler's number to the given power. Use `ln` for the inverse.
+---@function exp(x)
+---@return number
+
+--- Return the natural logarithm of a positive number.
+---@function ln(x)
+---@return number
+
+--- Return the base-ten logarithm. For example, `log(100)` yields 2.
+---@function log(x)
+---@return number
+
+--- Return the logarithm of `x` in the supplied base. The base must be positive and different from 1.
+---@function log(base, x)
+---@return number
+
+--- Select the largest argument or the largest element of a single vector.
+---@function max(values...)
+---@return number
+
+--- Select the smallest argument or the smallest element of a single vector.
+---@function min(values...)
+---@return number
+
+--- Raise a number to a power. Fractional powers of negative numbers may have no real result.
+---@function pow(base, exponent)
+---@return number
+
+--- Generate a vector of random numbers. Pass a fixed fourth argument to reproduce a model.
+---@function rands(min, max, count, seed)
+---@return vector
+
+--- Return −1, 0 or 1 according to the sign of `x`.
+---@function sign(x)
+---@return number
+
+--- Return the nonnegative square root. Use a nonnegative argument.
+---@function sqrt(x)
+---@return number

@@ -1,0 +1,105 @@
+--- Use `fs = import('fs')` to query files and manipulate paths at configure time.
+---@module fs
+---@container fs
+---@requires fs fs = import('fs')
+
+--- Check whether a path exists relative to the current source directory or at an absolute location.
+---@method exists(path: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@return bool
+
+--- Test whether a path resolves to an existing directory. Symbolic links are followed.
+---@method is_dir(path: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@return bool
+
+--- Check whether a path resolves to a regular file. Use `is_symlink` to inspect the link itself.
+---@method is_file(path: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@return bool
+
+--- Test whether the entry itself is a symbolic link, including a dangling link.
+---@method is_symlink(path: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@return bool
+
+--- Inspect the path syntax without accessing the filesystem.
+---@method is_absolute(path: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@return bool
+
+--- Compare two existing locations, resolving symbolic links before checking identity.
+---@method is_samepath(first: str, second: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@return bool
+
+--- Calculate a file digest. For example, `fs.hash('data.bin', 'sha256')` returns a hexadecimal string.
+---@method hash(path: str, algorithm: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@return str
+
+--- Read the file length in bytes at configuration time.
+---@method size(path: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@return int
+
+--- Convert backslashes to forward slashes without accessing the path.
+---@method as_posix(path: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@return str
+
+--- Extract the final component. For example, `fs.name('src/main.c')` returns `'main.c'`.
+---@method name(path: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@return str
+
+--- Remove the last component without requiring that the path exist.
+---@method parent(path: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@return str
+
+--- Remove the directory and final suffix. For example, `fs.stem('src/main.c')` returns `'main'`.
+---@method stem(path: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@return str
+
+--- Replace the last file extension. Pass a leading dot, as in `fs.replace_suffix('a.c', '.o')`.
+---@method replace_suffix(path: str, suffix: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@return str
+
+--- Read a source file at configuration time. A change to the file triggers reconfiguration.
+---@method read(path: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@kwarg encoding: str
+---@return str
+
+--- Express a path relative to the base directory. Use the result with the same base when reconstructing the path.
+---@method relative_to(path: str, base: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@return str
+
+--- Create a build target that copies a file. Pass the resulting target to consumers to establish build order.
+---@method copyfile(source: str, destination?: str)
+---@scope fs
+---@requires fs fs = import('fs')
+---@kwarg install: bool
+---@kwarg install_dir: str
+---@kwarg install_tag: str
+---@kwarg install_mode: array
+---@return custom_tgt

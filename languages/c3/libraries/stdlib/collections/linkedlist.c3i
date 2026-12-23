@@ -1,0 +1,196 @@
+<*
+  Use `import std::collections::linkedlist;` for linkedlist support. The module provides `@new`, `@tnew`, `LinkedList` and `LinkedListArrayView`.
+*>
+module std::collections::linkedlist;
+  <*
+    Element is equatable in `collections/linkedlist`, defined as `types::is_equatable_type(Type)`.
+  *>
+  const ELEMENT_IS_EQUATABLE;
+
+  <*
+    @param [&inout] allocator : "The allocator to use"
+    @return "the initialized list"
+  *>
+  fn LinkedList* LinkedList.init(&self, Allocator allocator);
+  <*
+    Initialize the receiver using temporary storage. Keep its lifetime within the temporary allocator’s scope.
+  *>
+  fn LinkedList* LinkedList.tinit(&self);
+  <*
+    Expose a view of the current buffer without transferring ownership. Copy it before resizing or releasing the backing storage.
+  *>
+  fn LinkedListArrayView LinkedList.array_view(&self);
+
+  <*
+    @require index < self.size && index >= 0 : "Index out of bounds"
+  *>
+  fn Type LinkedList.get(&self, sz index);
+
+  <*
+    @require index < self.list.size && index >= 0 : "Index out of bounds"
+  *>
+  fn Type LinkedListArrayView.get(&self, sz index);
+
+  <*
+    @require index < self.size && index >= 0 : "Index out of bounds"
+  *>
+  fn Type* LinkedList.get_ref(&self, sz index);
+
+  <*
+    @require index < self.list.size && index >= 0 : "Index out of bounds"
+  *>
+  fn Type* LinkedListArrayView.get_ref(&self, sz index);
+  <*
+    Access an endpoint of the sequence without removing the element. Check for an empty input first.
+  *>
+  fn Type? LinkedList.first(&self);
+  <*
+    Access an endpoint of the sequence without removing the element. Check for an empty input first.
+  *>
+  fn Type? LinkedList.last(&self);
+  <*
+    Returns `self.first() @inline`.
+  *>
+  fn Type? LinkedList.peek(&self);
+  <*
+    Returns `self.last() @inline`.
+  *>
+  fn Type? LinkedList.peek_last(&self);
+  <*
+    Remove and return the last element. Check for an empty collection before consuming the result.
+  *>
+  fn Type? LinkedList.pop(&self);
+  <*
+    Remove and return the first element. Check for an empty collection before consuming the result.
+  *>
+  fn Type? LinkedList.pop_first(&self);
+  <*
+    Test whether the collection contains no entries. This is independent of allocated capacity.
+  *>
+  fn bool LinkedList.is_empty(&self);
+  <*
+    Test whether initialization has established the state required by subsequent operations.
+  *>
+  fn bool LinkedList.is_initialized(&self);
+  <*
+    Remove one equal element by searching from the indicated end, leaving other matches in place.
+  *>
+  fn bool LinkedList.remove_first_match(&self, Type t);
+  <*
+    Remove one equal element by searching from the indicated end, leaving other matches in place.
+  *>
+  fn bool LinkedList.remove_last_match(&self, Type t);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz LinkedList.len(&self);
+  <*
+    Remove the matching entry from the collection. References into the affected storage can become invalid.
+  *>
+  fn sz LinkedList.remove(&self, Type t);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz LinkedListArrayView.len(&self);
+  <*
+    Locate the matching item. `index_of` searches from the front and `rindex_of` from the back.
+  *>
+  fn sz? LinkedList.index_of(&self, Type t);
+  <*
+    Locate the matching item. `index_of` searches from the front and `rindex_of` from the back.
+  *>
+  fn sz? LinkedList.rindex_of(&self, Type t);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? LinkedList.to_format(&self, Formatter* f);
+  <*
+    Remove all current entries so the collection can be reused.
+  *>
+  fn void LinkedList.clear(&self);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void LinkedList.free(&self);
+
+  <*
+    @require index <= self.size && index >= 0 : "Index out of bounds"
+  *>
+  fn void LinkedList.insert_at(&self, sz index, Type element);
+
+  <*
+    Prepend the elements to the queue. { 2, 3 } -> prepend { 0, 1 } => { 0, 1, 2, 3 }
+    Also see: LinkedList.push_front_all.
+
+    @param [in] elements
+  *>
+  fn void LinkedList.prepend(&self, Type[] elements);
+  <*
+    Append an element at the end of the collection.
+  *>
+  fn void LinkedList.push(&self, Type value);
+  <*
+    Insert all supplied elements into the receiver. Reserve capacity first when the final size is known.
+  *>
+  fn void LinkedList.push_all(&self, Type[] value);
+  <*
+    Insert an element before the current first element.
+  *>
+  fn void LinkedList.push_front(&self, Type value);
+
+  <*
+    Push multiple elements to the front of the LinkedList, using push_front repeatedly.
+    This will reverse the ordering of the elements provided.
+    { 2, 3 } -> push_front_all { 0, 1 } => { 1, 0, 2, 3 }
+    Also see: LinkedList.prepend
+
+    @param [in] elements
+  *>
+  fn void LinkedList.push_front_all(&self, Type[] elements);
+
+  <*
+    @require index < self.size && index >= 0 : "Index out of bounds"
+  *>
+  fn void LinkedList.remove_at(&self, sz index);
+
+  <*
+    @require index < self.size && index >= 0 : "Index out of bounds"
+  *>
+  fn void LinkedList.set(&self, sz index, Type element);
+  <*
+    Remove the element at the indicated end and shift the remaining entries if necessary.
+  *>
+  fn void? LinkedList.remove_first(&self);
+  <*
+    Remove the element at the indicated end and shift the remaining entries if necessary.
+  *>
+  fn void? LinkedList.remove_last(&self);
+  <*
+    New for `collections/linkedlist`. The allocator determines the lifetime of the returned storage. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/linkedlist.c3#L34)
+  *>
+  macro LinkedList @new(Allocator allocator, Type[] #default_values = {});
+  <*
+    Tnew for `collections/linkedlist`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/linkedlist.c3#L42)
+  *>
+  macro LinkedList @tnew(Type[] #default_values = {});
+
+  <*
+    @require index < self.size && index >= 0 : "Index out of bounds"
+  *>
+  macro Node* LinkedList.node_at_index(&self, sz index);
+  <*
+    Compare the operands for equality. For sequences the length and order of the elements matter.
+  *>
+  macro bool LinkedList.eq(&self, LinkedList other);
+  <*
+    Represents linked list in `collections/linkedlist`. Returned by `std.collections.linkedlist.@new()` and `std.collections.linkedlist.@tnew()`.
+  *>
+  struct LinkedList;
+  <*
+    Represents linked list array view in `collections/linkedlist`. Returned by `LinkedList.array_view()`.
+  *>
+  struct LinkedListArrayView;
+  <*
+    Represents node in `collections/linkedlist`. Returned by `LinkedList.node_at_index()`.
+  *>
+  struct Node;

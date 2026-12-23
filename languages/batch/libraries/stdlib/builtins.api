@@ -1,0 +1,32 @@
+--- Begin a local scope for environment changes.
+---@keyword setlocal
+---@syntax setlocal [enableextensions | disableextensions] [enabledelayedexpansion | disabledelayedexpansion]
+
+--- Restore the previous environment.
+---@keyword endlocal
+
+--- Run a batch file or a labeled subroutine and return.
+---@keyword call
+---@syntax call [drive:][path]filename [arguments] or call :label [arguments]
+
+--- Continue at a label in this script.
+---@keyword goto
+---@syntax goto label
+
+--- Advance the numbered argument bindings.
+---@keyword shift
+---@syntax shift [/n]
+---@option /0 Shift arguments starting with the script name.
+---@option /1 Preserve the script name and shift the remaining arguments.
+---@option /2 Preserve the script name and first argument.
+---@option /3 Begin shifting at the third argument.
+---@option /4 Begin shifting at the fourth argument.
+---@option /5 Begin shifting at the fifth argument.
+---@option /6 Begin shifting at the sixth argument.
+---@option /7 Begin shifting at the seventh argument.
+---@option /8 Begin shifting at the eighth argument.
+
+--- Leave the current shell or use `/b` to return from the script.
+---@keyword exit
+---@syntax exit [/b] [exitcode]
+---@option /b Leave only the current batch script and optionally set ERRORLEVEL.

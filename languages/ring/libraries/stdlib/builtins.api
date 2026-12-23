@@ -1,0 +1,51 @@
+--- Count the items of a list or the length of a string. Use the count as the upper bound of a one-based list loop.
+---@function len(value)
+---@return number
+
+--- Convert the supplied text to uppercase for display or comparison.
+---@function upper(text)
+---@return string
+
+--- Convert the supplied text to lowercase and return the resulting string.
+---@function lower(text)
+---@return string
+
+--- Remove leading and trailing whitespace.
+---@function trim(text)
+---@return string
+
+--- Return the requested number of characters from the start of a string.
+---@function left(text, count)
+---@return string
+
+--- Extract the last characters of a string, for example to inspect a suffix.
+---@function right(text, count)
+---@return string
+
+--- Return a substring beginning at the specified one-based position with the requested length.
+---@function substr(text, start, count)
+---@return string
+
+--- Append the item to the end of the list. The list is modified in place.
+---@function add(list, item)
+---@return list
+
+--- Remove the item at the given one-based index. Later elements shift down by one.
+---@function del(list, index)
+---@return list
+
+--- Order elements using the supplied comparison or the default ordering.
+---@function sort(list)
+---@return list
+
+--- Reverse the order of the elements.
+---@function reverse(list)
+---@return list
+
+--- Test whether a value is a string before applying a string operation.
+---@function isstring(value)
+---@return number
+
+--- Check whether the value is numeric before using arithmetic operations.
+---@function isnumber(value)
+---@return number

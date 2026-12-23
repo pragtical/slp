@@ -1,0 +1,147 @@
+# Numeric is the class from which all higher-level numeric classes should inherit.
+class Numeric < Comparable
+
+  # Returns the absolute value of `self`.
+  def abs: () -> Numeric
+
+  # Returns the square of `self`.
+  def abs2: () -> Numeric
+
+  # Returns zero if `self` is positive, Math::PI otherwise.
+  def angle: () -> Numeric
+
+  # Alias for `angle`. Returns zero if `self` is positive, Math::PI otherwise.
+  def arg: () -> ::Numeric
+
+  # Returns the smallest float or integer that is greater than or equal to `self`, as specified by the given `ndigits`, which must be an [integer-convertible object](rdoc-ref:implicit_conversion.rdoc@Integer-Convertible+Objects).
+  def ceil: () -> Integer
+
+  # Returns the smallest float or integer that is greater than or equal to `self`, as specified by the given `ndigits`, which must be an [integer-convertible object](rdoc-ref:implicit_conversion.rdoc@Integer-Convertible+Objects).
+  def ceil: (Integer digits) -> (Integer | Numeric)
+
+  # Returns a 2-element array containing two numeric elements, formed from the two operands `self` and `other`, of a common compatible type.
+  def coerce: (Numeric) -> [ Numeric, Numeric ]
+
+  # Return the complex conjugate. The imaginary part changes sign and a real number remains unchanged.
+  def conj: () -> Numeric
+
+  # Returns `self`.
+  def conjugate: () -> Numeric
+
+  # Returns the denominator (always positive).
+  def denominator: () -> Integer
+
+  # Returns the quotient `self/other` as an integer (via `floor`), using method `/` in the derived class of `self`. (Numeric itself does not define method `/`.)
+  def div: (Numeric) -> Integer
+
+  # Returns a 2-element array `[q, r]`, where
+  def divmod: (Numeric) -> [ Numeric, Numeric ]
+
+  # Returns `true` if `self` and `other` are the same type and have equal values.
+  def eql?: (untyped) -> bool
+
+  # Returns the quotient `self/other` as a float, using method `/` in the derived class of `self`. (Numeric itself does not define method `/`.)
+  def fdiv: (Numeric) -> Numeric
+
+  # Returns `true` if `self` is a finite number, `false` otherwise.
+  def finite?: () -> bool
+
+  # Returns the largest float or integer that is less than or equal to `self`, as specified by the given `ndigits`, which must be an [integer-convertible object](rdoc-ref:implicit_conversion.rdoc@Integer-Convertible+Objects).
+  def floor: () -> Integer
+
+  # Returns the largest float or integer that is less than or equal to `self`, as specified by the given `ndigits`, which must be an [integer-convertible object](rdoc-ref:implicit_conversion.rdoc@Integer-Convertible+Objects).
+  def floor: (Integer digits) -> Numeric
+
+  # 2.i # => (0+2i) -2.i # => (0-2i) 2.0.i # => (0+2.0i) Rational(1, 2).i # => (0+(1/2)*i) Complex(3, 4).i # Raises NoMethodError.
+  def i: () -> Complex
+
+  # Return the imaginary component. A real numeric value has an imaginary part of zero.
+  def imag: () -> Numeric
+
+  # Returns zero.
+  def imaginary: () -> Numeric
+
+  # Returns `nil`, -1, or 1 depending on whether `self` is finite, `-Infinity`, or `+Infinity`.
+  def infinite?: () -> Integer?
+
+  # 1.0.integer? # => false 1.integer? # => true
+  def integer?: () -> bool
+
+  # Alias for `abs`. Returns the absolute value of `self`.
+  def magnitude: () -> ::Numeric
+
+  # Returns `self` modulo `other` as a real number.
+  def modulo: (Numeric) -> Numeric
+
+  # Returns `true` if `self` is less than 0, `false` otherwise.
+  def negative?: () -> bool
+
+  # Returns +self+ if +self+ is not a zero value, +nil+ otherwise; uses method <tt>zero?</tt> for the evaluation.
+  def nonzero?: () -> self?
+
+  # Returns the numerator.
+  def numerator: () -> Numeric
+
+  # Alias for `angle`. Returns zero if `self` is positive, Math::PI otherwise.
+  def phase: () -> ::Numeric
+
+  # Returns array `[self.abs, self.arg]`.
+  def polar: () -> [ Numeric, Numeric ]
+
+  # Returns `true` if `self` is greater than 0, `false` otherwise.
+  def positive?: () -> bool
+
+  # Returns the most exact division (rational for integers, float for floats).
+  def quo: (Numeric) -> Numeric
+
+  # Returns `self`.
+  def real: () -> Numeric
+
+  # Returns `true` if `self` is a real number (i.e. not Complex).
+  def real?: () -> bool
+
+  # Returns array `[self, 0]`.
+  def rect: () -> [ Numeric, Numeric ]
+
+  # Alias for `rect`. Returns array `[self, 0]`.
+  def rectangular: () -> [ ::Numeric, ::Numeric ]
+
+  # Returns the remainder after dividing `self` by `other`.
+  def remainder: (Numeric) -> Numeric
+
+  # Returns `self` rounded to the nearest value with a precision of `digits` decimal digits.
+  def round: () -> Integer
+
+  # Returns `self` rounded to the nearest value with a precision of `digits` decimal digits.
+  def round: (Integer digits) -> Numeric
+
+  # Generates a sequence of numbers; with a block given, traverses the sequence.
+  def step: (?Numeric limit, ?Numeric step) { (Numeric) -> void } -> Numeric
+
+  # Generates a sequence of numbers; with a block given, traverses the sequence.
+  def step: (?Numeric limit, ?Numeric step) -> Enumerator[Numeric, self]
+
+  # Generates a sequence of numbers; with a block given, traverses the sequence.
+  def step: (?by: Numeric, ?to: Numeric) { (Numeric) -> void } -> Numeric
+
+  # Generates a sequence of numbers; with a block given, traverses the sequence.
+  def step: (?by: Numeric, ?to: Numeric) -> Enumerator[Numeric, self]
+
+  # Returns `self` as a Complex object.
+  def to_c: () -> Complex
+
+  # Returns `self` as an integer; converts using method `to_i` in the derived class.
+  def to_int: () -> Integer
+
+  # Returns `self` truncated (toward zero) to a precision of `digits` decimal digits.
+  def truncate: () -> Integer
+
+  # Returns `self` truncated (toward zero) to a precision of `digits` decimal digits.
+  def truncate: (Integer ndigits) -> (Integer | Numeric)
+
+  # Returns `true` if `zero` has a zero value, `false` otherwise.
+  def zero?: () -> bool
+
+  # Raises an exception if the value for `freeze` is neither `true` nor `nil`.
+  def clone: (?freeze: true?) -> Numeric
+end

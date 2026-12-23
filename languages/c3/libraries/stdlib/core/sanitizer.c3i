@@ -1,0 +1,20 @@
+<*
+  Use `import std::core::sanitizer;` for sanitizer support. The module provides `set_death_callback`, `annotate_contiguous_container`, `annotate_double_ended_contiguous_container` and `print_stack_trace`.
+*>
+module std::core::sanitizer;
+  <*
+    Set death callback for `sanitizer`.
+  *>
+  fn void set_death_callback(VoidFn callback);
+  <*
+    Annotate contiguous container for `core/sanitizer`. Usage: `sanitizer::annotate_contiguous_container(beg, end, old_mid, new_mid)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/sanitizer/sanitizer.c3#L3)
+  *>
+  macro void annotate_contiguous_container(void* beg, void* end, void* old_mid, void* new_mid);
+  <*
+    Annotate double ended contiguous container for `core/sanitizer`. Usage: `sanitizer::annotate_double_ended_contiguous_container(storage_beg, storage_end, old_container_beg, old_container_end, new_container_beg, new_container_end)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/core/sanitizer/sanitizer.c3#L10)
+  *>
+  macro void annotate_double_ended_contiguous_container(void* storage_beg, void* storage_end, void* old_container_beg, void* old_container_end, void* new_container_beg, void* new_container_end);
+  <*
+    Print the current call stack to help identify the path to a failing operation.
+  *>
+  macro void print_stack_trace();

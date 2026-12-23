@@ -1,0 +1,85 @@
+--- Reset the values in RAM from 0x5f00..0x5f7f to their default values. This includes the palette, camera position, clipping, and fill pattern.
+---@function reset( )
+---@syntax reset( )
+
+--- Draws an empty rectangle shape.
+--- - x0: The x coordinate of the upper left corner.
+--- - y0: The y coordinate of the upper left corner.
+--- - x1: The x coordinate of the lower right corner.
+--- - y1: The y coordinate of the lower right corner.
+--- - col: The color of the rectangle border. If omitted, the color from the draw state is used.
+---@function rect( x0, y0, x1, y1, [col] )
+---@syntax rect( x0, y0, x1, y1, [col] )
+
+--- Draws an empty rectangle shape with rounded corners.
+--- - x: The x coordinate of the upper left corner.
+--- - y: The y coordinate of the upper left corner.
+--- - w: The width of the rounded rectangle, in pixels.
+--- - h: The height of the rounded rectangle, in pixels.
+--- - r: The size of the quarter-circle to be drawn at each corner. The maximum radius is min(width, height)/2. Default is 0.
+--- - col: The color of the rounded rectangle border. If omitted, the color from the draw state is used.
+---@function rrect( x, y, w, h, r, [col] )
+---@syntax rrect( x, y, w, h, r, [col] )
+
+--- Draws a filled-in rectangle shape.
+--- - x0: The x coordinate of the upper left corner.
+--- - y0: The y coordinate of the upper left corner.
+--- - x1: The x coordinate of the lower right corner.
+--- - y1: The y coordinate of the lower right corner.
+--- - col: The color of the rectangle and fill. If omitted, the color from the draw state is used.
+---@function rectfill( x0, y0, x1, y1, [col] )
+---@syntax rectfill( x0, y0, x1, y1, [col] )
+
+--- Draws a filled-in rectangle shape with rounded corners.
+--- - x: The x coordinate of the upper left corner.
+--- - y: The y coordinate of the upper left corner.
+--- - w: The width of the rounded rectangle, in pixels.
+--- - h: The height of the rounded rectangle, in pixels.
+--- - r: The size of the quarter-circle to be drawn at each corner. The maximum radius is min(width, height)/2. Default is 0.
+--- - col: The color of the rounded rectangle and fill. If omitted, the color from the draw state is used.
+---@function rrectfill( x, y, w, h, r, [col] )
+---@syntax rrectfill( x, y, w, h, r, [col] )
+
+--- Generates a random number between 0 and the given maximum exclusive, or returns a random element from a 1-based table sequence.
+---@function rnd( [max] )
+---@syntax rnd( [max] )
+
+--- Rotates the bits of a number to the left.
+--- Deprecated by PICO-8.
+---@function rotl( num, bits )
+---@syntax rotl( num, bits )
+
+--- Rotates the bits of a number to the right.
+--- Deprecated by PICO-8.
+---@function rotr( num, bits )
+---@syntax rotr( num, bits )
+
+--- Read a table member, bypassing metamethods
+--- - tbl: The table whose member to read.
+--- - member: The member to read.
+---@function rawget( tbl, member )
+---@syntax rawget( tbl, member )
+
+--- Loads a region of data from the cartridge, or from another cartridge, into memory.
+--- - destaddr: The address of the first byte of the destination in memory.
+--- - sourceaddr: The address of the first byte in the cartridge data.
+--- - len: The length of the memory region to copy, as a number of bytes.
+--- - filename: If specified, the filename of a cartridge from which to read data. The default is to read from the currently loaded cartridge.
+---@function reload( destaddr, sourceaddr, len, [filename] )
+---@syntax reload( destaddr, sourceaddr, len, [filename] )
+
+--- Get the length of a table, bypassing metamethods
+---@function rawlen( tbl )
+---@syntax rawlen( tbl )
+
+--- Write to a table member, bypassing metamethods
+--- - tbl: The table whose member to modify.
+--- - member: The member to modify.
+--- - value: The member's new value.
+---@function rawset( tbl, member, value )
+---@syntax rawset( tbl, member, value )
+
+--- Runs the current cartridge from the start of the program.
+--- - str: A "breadcrumb" string, as if passed by a calling cartridge.
+---@function run( [str] )
+---@syntax run( [str] )

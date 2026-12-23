@@ -1,0 +1,21 @@
+import std/sys;
+
+/// Use `Arch` from `std/sys`.
+pub enum Arch {
+
+  /// Use `Arch.X86` to select this variant.
+  X86,
+
+  /// Use `Arch.Amd64` to select this variant.
+  Amd64,
+
+  /// Use `Arch.from_string(arch: string)`. Returns `Arch`. Check for `none` before accessing the result.
+  pub func from_string(arch: string) -> ?Arch;
+
+  /// Convert the value to `string`.
+  pub func to_string(&self) -> string;
+
+}
+
+/// Returns the current architecture.
+pub func arch() -> Arch;

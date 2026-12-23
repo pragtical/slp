@@ -1,0 +1,36 @@
+require 'span'
+
+--- Span record defined when instantiating the generic `span` with type `T`.
+local spanT: type = @record{}
+
+--- Returns `true` if the span is empty, that is, its length is `0`.
+function spanT.empty(self: spanT): boolean
+
+--- Returns `true` if the span is not empty and has a valid data pointer.
+function spanT.valid(self: spanT): boolean
+
+--- Returns the sub span that starts at `i` (inclusive) and continues until `j` (exclusive).
+--- Both `i` and `j-1` must be in the span bounds and the expression `i <= j` must be true.
+function spanT.sub(self: spanT, i: usize, j: usize): spanT
+
+--- Returns the reference of element at index `i`.
+--- Argument `i` must be less than span size.
+--- Used when indexing elements with square brackets (`[]`).
+function spanT.__atindex(self: spanT, i: usize): *T
+
+--- Returns the number of elements in the span.
+function spanT.__len(self: spanT): isize
+
+--- Returns the size of the span in bytes.
+function spanT.sizebytes(self: spanT): usize
+
+--- Initializes a span from a pointer to contiguous containers.
+function spanT.__convert(values: spanT_convertible_concept): spanT
+
+--- Converts a span of T into a span of U.
+function spanT.as(self: spanT, U: type): auto
+
+--- Generic used to instantiate a span type in the form of `span(T)`.
+---
+--- Argument `T` is the value type that the span will store.
+global span: type

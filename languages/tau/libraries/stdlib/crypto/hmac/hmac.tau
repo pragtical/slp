@@ -1,0 +1,12 @@
+# Import `crypto/hmac` and use `hmac.` to access its exports.
+hmac = import("crypto/hmac")
+
+# Sum returns the 32 bytes signing msg with key.
+Sum = fn(key, msg) {}
+
+# Hex returns the signature of msg as hexadecimal digits.
+Hex = fn(key, msg) {}
+
+# Equal reports whether two signatures are the same, taking the same time
+# whether they differ in the first byte or in the last.
+Equal = fn(a, b) {}

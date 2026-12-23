@@ -1,0 +1,5 @@
+--- Set a default Go runtime compatibility setting for main packages. For example, `godebug default=go1.23` selects the defaults associated with that release. Requires Go 1.23 or later.
+---@directive godebug
+
+--- Skip a directory when matching packages with patterns such as `./...`. Write `ignore ./generated` for a path relative to the module root. Requires Go 1.25 or later.
+---@directive ignore

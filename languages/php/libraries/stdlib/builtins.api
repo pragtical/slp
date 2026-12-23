@@ -1,0 +1,97 @@
+--- Declare the namespace for the following code.
+---@keyword namespace
+
+--- Introduce an import alias or include a trait in a class.
+---@keyword use
+
+--- Access an implementation on the immediate base class.
+---@literal parent
+
+--- Refer to the class declaring the current method.
+---@literal self
+
+--- In a return type, preserve the class used to invoke the method.
+---@keyword static
+
+--- Define reusable members for classes.
+---@keyword trait
+
+--- Write one expression to the output. `print $message;` returns `1`, so
+--- it can also be used in an expression. Use `echo` for multiple arguments.
+---@keyword print
+
+--- Write one or more expressions with no separator or trailing newline.
+--- For example, `echo $name, "!", PHP_EOL;` writes a complete line.
+---@keyword echo
+
+--- Check that every argument exists and is different from `null`.
+--- `isset($row['id'])` is safe when the key is missing.
+---@keyword isset
+
+--- Test for a missing or false-like value. `empty($row['count'])` also
+--- returns true for `0` and the string `"0"`.
+---@keyword empty
+
+--- Remove a binding or array element. `unset($items[$key]);` leaves
+--- the remaining numeric keys unchanged.
+---@keyword unset
+
+--- Unpack array elements into variables. `list($key, $value) = $pair;`
+--- is equivalent to `[$key, $value] = $pair;`.
+---@keyword list
+
+--- In a trait adaptation block, choose which implementation resolves a
+--- conflict. Use `First::run insteadof Second;` inside the block.
+---@keyword insteadof
+
+--- Evaluate a string of PHP code in the current scope. Never pass
+--- untrusted input. The code string should omit the opening PHP tag.
+---@keyword eval
+
+--- Stop compiling the rest of this file. Read the appended data starting
+--- at `__COMPILER_HALT_OFFSET__`. Only valid in the outermost scope.
+---@keyword __halt_compiler
+
+--- Delegate to an iterable inside a generator. `yield from $rows;`
+--- preserves the keys produced by the iterable.
+---@keyword yield from
+
+--- Short-circuit logical conjunction. `and` binds less tightly than
+--- assignment. Use parentheses if the entire result should be assigned.
+---@keyword and
+
+--- Short-circuit logical disjunction. `or` has lower precedence than
+--- assignment, unlike `||`.
+---@keyword or
+
+--- Return true when exactly one operand is truthy. Use parentheses
+--- around the expression when assigning the result.
+---@keyword xor
+
+--- Name of the enclosing class including its namespace.
+---@constant __CLASS__
+
+--- Directory containing the current file. Use `__DIR__ . '/config.php'`
+--- to resolve a path relative to the source file.
+---@constant __DIR__
+
+--- Absolute path to the current file, with symbolic links resolved.
+---@constant __FILE__
+
+--- Name of the current function, including its namespace if present.
+---@constant __FUNCTION__
+
+--- One-based source line number at this location.
+---@constant __LINE__
+
+--- Enclosing class and method name, useful in diagnostic output.
+---@constant __METHOD__
+
+--- Name of the property inside a property hook, available since PHP 8.4.
+---@constant __PROPERTY__
+
+--- Current namespace name, or an empty string in the global namespace.
+---@constant __NAMESPACE__
+
+--- Qualified name of the trait containing this code.
+---@constant __TRAIT__

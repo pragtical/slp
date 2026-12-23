@@ -1,0 +1,47 @@
+--- The C.NTL.ALL instruction indicates that the immediately subsequent instruction does not exhibit temporal locality within the capacity of any level of cache in the memory hierarchy. C.NTL.ALL is encoded as C.ADD x0, x5.
+---@instruction c.ntl.all
+---@syntax c.ntl.all
+---@provider RISC-V · Zihintntl
+---@example c.ntl.all
+
+--- The C.NTL.P1 instruction indicates that the immediately subsequent instruction does not exhibit temporal locality within the capacity of the innermost level of private cache in the memory hierarchy. C.NTL.P1 is encoded as C.ADD x0, x2.
+---@instruction c.ntl.p1
+---@syntax c.ntl.p1
+---@provider RISC-V · Zihintntl
+---@example c.ntl.p1
+
+--- The C.NTL.PALL instruction indicates that the immediately subsequent instruction does not exhibit temporal locality within the capacity of any level of private cache in the memory hierarchy. C.NTL.PALL is encoded as C.ADD x0, x3.
+---@instruction c.ntl.pall
+---@syntax c.ntl.pall
+---@provider RISC-V · Zihintntl
+---@example c.ntl.pall
+
+--- The C.NTL.S1 instruction indicates that the immediately subsequent instruction does not exhibit temporal locality within the capacity of the innermost level of shared cache in the memory hierarchy. C.NTL.S1 is encoded as C.ADD x0, x4.
+---@instruction c.ntl.s1
+---@syntax c.ntl.s1
+---@provider RISC-V · Zihintntl
+---@example c.ntl.s1
+
+--- The NTL.ALL instruction indicates that the immediately subsequent instruction does not exhibit temporal locality within the capacity of any level of cache in the memory hierarchy. NTL.ALL is encoded as ADD x0, x0, x5.
+---@instruction ntl.all
+---@syntax ntl.all
+---@provider RISC-V · Zihintntl
+---@example ntl.all
+
+--- The NTL.P1 instruction indicates that the immediately subsequent instruction does not exhibit temporal locality within the capacity of the innermost level of private cache in the memory hierarchy. NTL.P1 is encoded as ADD x0, x0, x2.
+---@instruction ntl.p1
+---@syntax ntl.p1
+---@provider RISC-V · Zihintntl
+---@example ntl.p1
+
+--- The NTL.PALL instruction indicates that the immediately subsequent instruction does not exhibit temporal locality within the capacity of any level of private cache in the memory hierarchy. NTL.PALL is encoded as ADD x0, x0, x3.
+---@instruction ntl.pall
+---@syntax ntl.pall
+---@provider RISC-V · Zihintntl
+---@example ntl.pall
+
+--- The NTL.S1 instruction indicates that the immediately subsequent instruction does not exhibit temporal locality within the capacity of the innermost level of shared cache in the memory hierarchy. NTL.S1 is encoded as ADD x0, x0, x4.
+---@instruction ntl.s1
+---@syntax ntl.s1
+---@provider RISC-V · Zihintntl
+---@example ntl.s1

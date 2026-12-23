@@ -1,0 +1,12 @@
+# The module storing Ruby interpreter configurations on building.
+class RbConfig
+
+  # expands variable with given `val` value.
+  def self.expand: (String val, ?Hash[String, String] config) -> String
+
+  # updates `key+ in `mkconf` with `val`, and all values depending on the `key` in `mkconf`.
+  def self.fire_update!: (String key, String val, ?Hash[String, String] mkconf, ?Hash[String, String] conf) -> Array[String]?
+
+  # returns the absolute pathname of the ruby command.
+  def self.ruby: () -> String
+end

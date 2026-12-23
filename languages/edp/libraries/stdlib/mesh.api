@@ -1,0 +1,23 @@
+--- A triangular two-dimensional mesh. Declare `mesh Th = square(8, 8);` before defining a finite element space on it.
+---@class mesh
+---@container mesh
+
+--- Number of vertices. Valid vertex indices run from zero through `Th.nv - 1`.
+---@property nv
+---@scope mesh
+---@type int
+
+--- Number of triangles. Use it to bound a loop that visits each element once.
+---@property nt
+---@scope mesh
+---@type int
+
+--- Count of boundary edges, including edges of interior holes.
+---@property nbe
+---@scope mesh
+---@type int
+
+--- Total area covered by the triangles. Compare it with the integral of the constant one to check the mesh.
+---@property area
+---@scope mesh
+---@type real

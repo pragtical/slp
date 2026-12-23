@@ -1,0 +1,19 @@
+--- Adds the text returned as a result of processing a given subrequest after the response body. An empty string ("") as a parameter cancels addition inherited from the previous configuration level.
+--- Valid contexts: `http, server, location`.
+---@directive add_after_body
+---@syntax add_after_body uri;
+
+--- Adds the text returned as a result of processing a given subrequest before the response body. An empty string ("") as a parameter cancels addition inherited from the previous configuration level.
+--- Valid contexts: `http, server, location`.
+---@directive add_before_body
+---@syntax add_before_body uri;
+
+--- This directive appeared in version 0.7.9.
+--- Valid contexts: `http, server, location`.
+---@directive addition_types
+---@syntax addition_types mime-type ...;
+
+--- Adds the text returned as a result of processing a given subrequest before the response body. An empty string ("") as a parameter cancels addition inherited from the previous configuration level.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_addition_module
+---@syntax add_before_body uri;

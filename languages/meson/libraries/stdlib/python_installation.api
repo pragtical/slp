@@ -1,0 +1,63 @@
+--- A selected Python interpreter. Use it to query configuration and choose the corresponding installation paths.
+---@class python_installation
+---@container python_installation
+---@extends program
+
+--- Build a Python extension with the interpreter’s platform suffix. Pass `install: true` to install it.
+---@method extension_module(name: str, ...sources: file)
+---@scope python_installation
+---@kwarg dependencies: array[dep]
+---@kwarg install: bool
+---@kwarg subdir: str
+---@kwarg install_dir: str
+---@kwarg limited_api: str
+---@return lib
+
+--- Get compiler and linker flags for this interpreter. Use `embed: true` when linking an application that embeds Python.
+---@method dependency()
+---@scope python_installation
+---@kwarg embed: bool
+---@kwarg required: bool/feature
+---@kwarg version: str
+---@kwarg static: bool
+---@return dep
+
+--- Install pure Python source files into the selected interpreter’s package directory.
+---@method install_sources(...files: file)
+---@scope python_installation
+---@kwarg pure: bool
+---@kwarg subdir: str
+---@kwarg install_tag: str
+---@return void
+
+--- Get the destination for packages. Use `subdir` to install beneath the interpreter’s base directory.
+---@method get_install_dir()
+---@scope python_installation
+---@kwarg pure: bool
+---@kwarg subdir: str
+---@return str
+
+--- Read the interpreter’s major and minor version as a string, such as `'3.13'`.
+---@method language_version()
+---@scope python_installation
+---@return str
+
+--- Check that the named installation path exists in the selected interpreter’s configuration.
+---@method has_path(name: str)
+---@scope python_installation
+---@return bool
+
+--- Look up an installation path such as `'purelib'` through Python’s sysconfig.
+---@method get_path(name: str, fallback?: str)
+---@scope python_installation
+---@return str
+
+--- Look up a Python build configuration variable. Supply a fallback for variables absent on some platforms.
+---@method get_variable(name: str, fallback?: str)
+---@scope python_installation
+---@return str
+
+--- Check whether the interpreter defines a configuration variable before requesting it.
+---@method has_variable(name: str)
+---@scope python_installation
+---@return bool

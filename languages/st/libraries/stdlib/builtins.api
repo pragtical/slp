@@ -1,0 +1,39 @@
+--- Compute the absolute value of a number.
+---@function ABS(IN: ANY_NUM)
+---@return ANY_NUM
+
+--- Clamp a value to the inclusive interval from `MN` to `MX`. Put the input between the two limits.
+---@function LIMIT(MN: T, IN: T, MX: T)
+---@return T
+
+--- Select the smallest of the supplied values.
+---@function MIN(IN1: T, IN2: T)
+---@return T
+
+--- Select the largest of the supplied values.
+---@function MAX(IN1: T, IN2: T)
+---@return T
+
+--- Count characters in the string. An empty string gives zero.
+---@function LEN(IN: STRING)
+---@return INT
+
+--- Extract the first `L` characters of the input string.
+---@function LEFT(IN: STRING, L: INT)
+---@return STRING
+
+--- Extract the final `L` characters, for example a fixed-width suffix.
+---@function RIGHT(IN: STRING, L: INT)
+---@return STRING
+
+--- Extract `L` characters starting at one-based position `P`. Length comes before position.
+---@function MID(IN: STRING, L: INT, P: INT)
+---@return STRING
+
+--- Append the second string to the first. Check that the destination string can hold the result.
+---@function CONCAT(IN1: STRING, IN2: STRING)
+---@return STRING
+
+--- Choose `IN0` when `G` is false and `IN1` when it is true. Both inputs should have compatible types.
+---@function SEL(G: BOOL, IN0: T, IN1: T)
+---@return T

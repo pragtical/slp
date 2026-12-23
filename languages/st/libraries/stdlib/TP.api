@@ -1,0 +1,23 @@
+--- Pulse timer. A rising edge initiates a pulse of the preset duration, even if the input drops earlier.
+---@class TP
+---@container TP
+
+--- Trigger a new pulse with a rising edge when the timer is idle.
+---@property IN
+---@scope TP
+---@type BOOL
+
+--- Requested pulse width as a time literal, for example `T#100ms`.
+---@property PT
+---@scope TP
+---@type TIME
+
+--- True for the duration of the pulse. Further edges during an active pulse do not extend it.
+---@property Q
+---@scope TP
+---@type BOOL
+
+--- Time elapsed in the triggered pulse, bounded by the preset width.
+---@property ET
+---@scope TP
+---@type TIME

@@ -1,0 +1,305 @@
+<*
+  Use `import std::collections::list;` for list support. The module provides `ElementPredicate`, `ElementTest`, `type_is_overaligned` and `List`.
+*>
+module std::collections::list;
+
+  <*
+    Alias for `fn bool(Type *type)` in `std::collections::list`.
+  *>
+  alias ElementPredicate;
+
+  <*
+    Alias for `fn bool(Type *type, any context)` in `std::collections::list`.
+  *>
+  alias ElementTest;
+  <*
+    List heap allocator in `collections/list`, defined as `(Allocator)&dummy`.
+  *>
+  const Allocator LIST_HEAP_ALLOCATOR;
+  <*
+    Element is equatable in `collections/list`, defined as `types::is_equatable_type(Type)`.
+  *>
+  const ELEMENT_IS_EQUATABLE;
+  <*
+    Element is pointer in `collections/list`, defined as `Type::kind == POINTER`.
+  *>
+  const ELEMENT_IS_POINTER;
+  <*
+    Element size in `collections/list`, defined as `Type::size`.
+  *>
+  const ELEMENT_SIZE;
+  <*
+    Onheap constant used by `collections/list`. Refer to the named constant so the value follows the selected target.
+  *>
+  const List ONHEAP;
+
+  <*
+    Initialize with an allocator. Pair `values.init(mem)` with `defer values.free()`.
+
+    @param initial_capacity : "The initial capacity to reserve"
+    @param [&inout] allocator : "The allocator to use"
+  *>
+  fn List* List.init(&self, Allocator allocator, sz initial_capacity = 16);
+
+  <*
+    Initialize a new list with an array.
+
+    @param [in] values : `The values to initialize the list with.`
+    @require self.size == 0 : "The List must be empty"
+  *>
+  fn List* List.init_with_array(&self, Allocator allocator, Type[] values);
+
+  <*
+    Initialize the list using the temp allocator.
+
+    @param initial_capacity : "The initial capacity to reserve"
+  *>
+  fn List* List.tinit(&self, sz initial_capacity = 16);
+
+  <*
+    Initialize a temporary list with an array.
+
+    @param [in] values : `The values to initialize the list with.`
+    @require self.size == 0 : "The List must be empty"
+  *>
+  fn List* List.tinit_with_array(&self, Type[] values);
+
+  <*
+    @require index < self.size && index >= 0 : `Access out of bounds`
+  *>
+  fn Type List.get(&self, sz index);
+
+  <*
+    @require index < self.size && index >= 0 : `Access out of bounds`
+  *>
+  fn Type* List.get_ref(&self, sz index);
+  <*
+    Access an endpoint of the sequence without removing the element. Check for an empty input first.
+  *>
+  fn Type? List.first(&self);
+  <*
+    Access an endpoint of the sequence without removing the element. Check for an empty input first.
+  *>
+  fn Type? List.last(&self);
+  <*
+    Remove and return the last element. Check for an empty collection before consuming the result.
+  *>
+  fn Type? List.pop(&self);
+  <*
+    Remove and return the first element. Check for an empty collection before consuming the result.
+  *>
+  fn Type? List.pop_first(&self);
+  <*
+    Expose a view of the current buffer without transferring ownership. Copy it before resizing or releasing the backing storage.
+  *>
+  fn Type[] List.array_view(&self);
+
+  <*
+    IMPORTANT The returned array must be freed using free_aligned.
+  *>
+  fn Type[] List.to_aligned_array(&self, Allocator allocator);
+  <*
+    Convert the input to tarray. Returns `type_is_overaligned() ??? self.to_aligned_array(tmem) : self.to_array(tmem)`.
+  *>
+  fn Type[] List.to_tarray(&self);
+
+  <*
+    Check for presence of a value in a list.
+
+    @param [&in] self : "the list to find elements in"
+    @param value : "The value to search for"
+    @return "True if the value is found, false otherwise"
+  *>
+  fn bool List.contains(&self, Type value);
+  <*
+    Compare the operands for equality. For sequences the length and order of the elements matter.
+  *>
+  fn bool List.equals(&self, List other_list);
+  <*
+    Test whether the collection contains no entries. This is independent of allocated capacity.
+  *>
+  fn bool List.is_empty(&self);
+  <*
+    Test whether initialization has established the state required by subsequent operations.
+  *>
+  fn bool List.is_initialized(&self);
+
+  <*
+    @param [&inout] self : "The list to remove elements from"
+    @param value : "The value to remove"
+    @param unordered : "Do not preserve ordering"
+    @return "true if the value was found"
+  *>
+  fn bool List.remove_first_item(&self, Type value, bool unordered = false);
+
+  <*
+    @param [&inout] self : "The list to remove elements from"
+    @param value : "The value to remove"
+    @param unordered : "Do not preserve ordering"
+    @return "true if the value was found"
+  *>
+  fn bool List.remove_last_item(&self, Type value, bool unordered = false);
+  <*
+    Returns `ELEMENT_SIZE * self.size`.
+  *>
+  fn sz List.byte_size(&self);
+  <*
+    Reduce excess storage after removing elements. Pointers into the old storage may become invalid.
+  *>
+  fn sz List.compact(&self);
+
+  <*
+    @param [&in] self
+    @return "The number non-null values in the list"
+  *>
+  fn sz List.compact_count(&self);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn sz List.len(&self);
+
+  <*
+    @param filter : "The function to determine if it should be removed or not"
+    @return "the number of deleted elements"
+  *>
+  fn sz List.remove_if(&self, ElementPredicate filter);
+
+  <*
+    @param [&inout] self : "The list to remove elements from"
+    @param value : "The value to remove"
+    @return "the number of deleted elements."
+  *>
+  fn sz List.remove_item(&self, Type value);
+  <*
+    Remove entries selected by the predicate while preserving the order of retained entries.
+  *>
+  fn sz List.remove_using_test(&self, ElementTest filter, any context);
+
+  <*
+    @param selection : "The function to determine if it should be kept or not"
+    @return "the number of deleted elements"
+  *>
+  fn sz List.retain_if(&self, ElementPredicate selection);
+  <*
+    Retain only entries for which the supplied predicate succeeds.
+  *>
+  fn sz List.retain_using_test(&self, ElementTest filter, any context);
+  <*
+    Locate the matching item. `index_of` searches from the front and `rindex_of` from the back.
+  *>
+  fn sz? List.index_of(&self, Type type);
+  <*
+    Locate the matching item. `index_of` searches from the front and `rindex_of` from the back.
+  *>
+  fn sz? List.rindex_of(&self, Type type);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? List.to_format(&self, Formatter* formatter);
+  <*
+    Insert all supplied elements into the receiver. Reserve capacity first when the final size is known.
+  *>
+  fn void List.add_all(&self, List* other_list);
+  <*
+    Remove all current entries so the collection can be reused.
+  *>
+  fn void List.clear(&self);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void List.free(&self);
+
+  <*
+    @require !self.is_initialized() : "The List must not be allocated"
+  *>
+  fn void List.init_wrapping_array(&self, Allocator allocator, Type[] types);
+
+  <*
+    @require index <= self.size && index >= 0: `Insert was out of bounds`
+  *>
+  fn void List.insert_at(&self, sz index, Type type);
+
+  <*
+    Append one element. Growth may move the backing storage, so reacquire any pointers into the list afterwards.
+  *>
+  fn void List.push(&self, Type element);
+
+  <*
+    Add the values of an array to this list.
+
+    @param [in] array
+    @ensure self.size >= array.len
+  *>
+  fn void List.push_all(&self, Type[] array);
+  <*
+    Insert an element before the current first element.
+  *>
+  fn void List.push_front(&self, Type type);
+  <*
+    Remove each value supplied by the other collection. For sets the result counts the values actually removed.
+  *>
+  fn void List.remove_all_from(&self, List* other_list);
+
+  <*
+    @require index < self.size && index >= 0 : "Index out of bounds"
+  *>
+  fn void List.remove_at(&self, sz index);
+
+  <*
+    Removes an element at "index" by copying the last element to this slot and reducing
+    the length by 1.
+
+    @require index < self.size && index >= 0 : "Index out of bounds"
+  *>
+  fn void List.remove_unordered_at(&self, sz index);
+  <*
+    Ensure space for the requested number of entries without changing the logical size.
+  *>
+  fn void List.reserve(&self, sz added);
+
+  <*
+    Reverse the elements in a list.
+  *>
+  fn void List.reverse(&self);
+
+  <*
+    @require index < self.size && index >= 0 : `Access out of bounds`
+  *>
+  fn void List.set(&self, sz index, Type value);
+
+  <*
+    @require index < self.size && index >= 0 : "Index out of bounds"
+  *>
+  fn void List.set_at(&self, sz index, Type type);
+
+  <*
+    @require i < self.size && i >= 0 && j < self.size && j >= 0 : `Access out of bounds`
+  *>
+  fn void List.swap(&self, sz i, sz j);
+  <*
+    Remove the element at the indicated end and shift the remaining entries if necessary.
+  *>
+  fn void? List.remove_first(&self);
+  <*
+    Remove the element at the indicated end and shift the remaining entries if necessary.
+  *>
+  fn void? List.remove_last(&self);
+
+  <*
+    @require index < self.size && index >= 0 : `Access out of bounds`
+  *>
+  macro Type List.@item_at(&self, sz index);
+
+  <*
+    @require !type_is_overaligned() : "This function is not available on overaligned types"
+  *>
+  macro Type[] List.to_array(&self, Allocator allocator);
+  <*
+    Returns `Type::alignment > mem::DEFAULT_MEM_ALIGNMENT`.
+  *>
+  macro bool type_is_overaligned();
+
+  <*
+    A growable sequence. For example, declare `List{int} values`, call `values.tinit()` and append with `values.push(42)`.
+  *>
+  struct List;

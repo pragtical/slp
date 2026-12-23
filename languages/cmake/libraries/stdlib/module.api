@@ -1,0 +1,1075 @@
+--- Instead use the `set_property` command to append to the `OBJECT_DEPENDS` source file property directly:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/AddFileDependencies.html)
+---@module AddFileDependencies
+
+--- This module provides a command to create a test that pushes data needed for testing an Android device behavior onto a connected Android device.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/AndroidTestUtilities.html)
+---@module AndroidTestUtilities
+
+--- This module provides utility commands for assembling standalone, bundle-style applications with CMake, such as macOS `.app` bundles or similar directory-based application bundles on other operating systems.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/BundleUtilities.html)
+---@module BundleUtilities
+
+--- This module provides a command to add a Fortran project located in a subdirectory.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakeAddFortranSubdirectory.html)
+---@module CMakeAddFortranSubdirectory
+
+--- This module defines several backward compatibility cache variables for the `CXX` language to support early C++ (pre-C++98, ANSI C++).
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakeBackwardCompatibilityCXX.html)
+---@module CMakeBackwardCompatibilityCXX
+
+--- This module provides a command to define boolean options whose availability and default values depend on specified conditions or other options. This helps maintain a clean configuration interface by only displaying options that are relevant to the current settings.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakeDependentOption.html)
+---@module CMakeDependentOption
+
+--- This module is available only if policy `CMP0196` is not set to `NEW`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakeDetermineVSServicePack.html)
+---@module CMakeDetermineVSServicePack
+
+--- This module should no longer be used.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakeExpandImportedTargets.html)
+---@module CMakeExpandImportedTargets
+
+--- This module provides a command implemented as a macro that finds dependency for a package.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakeFindDependencyMacro.html)
+---@module CMakeFindDependencyMacro
+
+--- helper module to find OSX frameworks
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakeFindFrameworks.html)
+---@module CMakeFindFrameworks
+
+--- This module is executed by `cmake` when invoked with the `--find-package <Find-Package Tool Mode>` option to locate the requested package.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakeFindPackageMode.html)
+---@module CMakeFindPackageMode
+
+--- The commands provided by this module were once intended for use by cross-compiling toolchain files when CMake was not able to automatically detect the compiler identification. Since the introduction of this module, CMake's compiler identification capabilities have improved and can now be taught to recognize any compiler. Furthermore, the suite of information CMake detects from a compiler is now too extensive to be provided by toolchain files using these macros.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakeForceCompiler.html)
+---@module CMakeForceCompiler
+
+--- This module is not intended to be included in CMake projects directly. It once contained the information for using Graphviz in CMake. For Graphviz usage in CMake refer to the `cmake --graphviz`. #
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakeGraphVizOptions.html)
+---@module CMakeGraphVizOptions
+
+--- This module provides helper commands for creating `config files <Libraries providing Config-file packages>` that can be included by other projects to find and use a package.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakePackageConfigHelpers.html)
+---@module CMakePackageConfigHelpers
+
+--- This module once implemented the `cmake_parse_arguments` command that is now implemented natively by CMake. It is now an empty placeholder for compatibility with projects that include it to get the command from CMake 3.4 and lower. #
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakeParseArguments.html)
+---@module CMakeParseArguments
+
+--- This module provides convenience commands, primarily intended for debugging, to print the values of properties and variables.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakePrintHelpers.html)
+---@module CMakePrintHelpers
+
+--- This module can be used for diagnostics to print system information.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakePrintSystemInformation.html)
+---@module CMakePrintSystemInformation
+
+--- This module provides commands for managing the state of variables that influence how various CMake check commands (e.g., `check_symbol_exists`, etc.) are performed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakePushCheckState.html)
+---@module CMakePushCheckState
+
+--- This module is intended to be used in command-line mode using the `cmake -P <Script Processing Mode>` to verify that embedded manifests and side-by-side manifests for a project match.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CMakeVerifyManifest.html)
+---@module CMakeVerifyManifest
+
+--- This module configures generators for binary installers and source packages.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPack.html)
+---@module CPack
+
+--- The documentation for the CPack Archive generator has moved here: `CPack Archive Generator`
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPackArchive.html)
+---@module CPackArchive
+
+--- The documentation for the CPack Bundle generator has moved here: `CPack Bundle Generator`
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPackBundle.html)
+---@module CPackBundle
+
+--- This module provides commands to configure components for binary installers and source packages.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPackComponent.html)
+---@module CPackComponent
+
+--- The documentation for the CPack Cygwin generator has moved here: `CPack Cygwin Generator`
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPackCygwin.html)
+---@module CPackCygwin
+
+--- The documentation for the CPack DragNDrop generator has moved here: `CPack DragNDrop Generator`
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPackDMG.html)
+---@module CPackDMG
+
+--- The documentation for the CPack DEB generator has moved here: `CPack DEB Generator`
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPackDeb.html)
+---@module CPackDeb
+
+--- The documentation for the CPack FreeBSD generator has moved here: `CPack FreeBSD Generator`
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPackFreeBSD.html)
+---@module CPackFreeBSD
+
+--- This module looks for the location of the command-line utilities supplied with the `Qt Installer Framework <https://doc.qt.io/qtinstallerframework/index.html>` (QtIFW).
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPackIFW.html)
+---@module CPackIFW
+
+--- This module provides a command similar to `configure_file` for configuring file templates prepared in QtIFW/SDK/Creator style.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPackIFWConfigureFile.html)
+---@module CPackIFWConfigureFile
+
+--- The documentation for the CPack NSIS generator has moved here: `CPack NSIS Generator`
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPackNSIS.html)
+---@module CPackNSIS
+
+--- The documentation for the CPack NuGet generator has moved here: `CPack NuGet Generator`
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPackNuGet.html)
+---@module CPackNuGet
+
+--- The documentation for the CPack productbuild generator has moved here: `CPack productbuild Generator`
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPackProductBuild.html)
+---@module CPackProductBuild
+
+--- The documentation for the CPack RPM generator has moved here: `CPack RPM Generator`
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPackRPM.html)
+---@module CPackRPM
+
+--- The documentation for the CPack WIX generator has moved here: `CPack WIX Generator`
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CPackWIX.html)
+---@module CPackWIX
+
+--- This utility module is intended to simplify the configuration of CSharp/.NET targets and provides a collection of commands for managing CSharp targets with `Visual Studio Generators`, version 2010 and newer.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CSharpUtilities.html)
+---@module CSharpUtilities
+
+--- Configure a project for testing with CTest/CDash
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CTest.html)
+---@module CTest
+
+--- This module is intended for use in CTest dashboard scripts and provides a command to generate a tarball containing code coverage reports.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CTestCoverageCollectGCOV.html)
+---@module CTestCoverageCollectGCOV
+
+--- This module is not intended to be included or invoked directly by project code. It is internally used by CTest running in script mode (-S) to determine current system. For usage details refer to the `ctest -S`. #
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CTestScriptMode.html)
+---@module CTestScriptMode
+
+--- This module sets the `RULE_LAUNCH_*` global properties when the `CTEST_USE_LAUNCHERS` variable is set to a true-like value (e.g., `ON`):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CTestUseLaunchers.html)
+---@module CTestUseLaunchers
+
+--- This module provides a command to check whether the C compiler supports a given flag.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckCCompilerFlag.html)
+---@module CheckCCompilerFlag
+
+--- This module provides a command to check whether a C source can be built.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckCSourceCompiles.html)
+---@module CheckCSourceCompiles
+
+--- This module provides a command to check whether a C source can be built and run.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckCSourceRuns.html)
+---@module CheckCSourceRuns
+
+--- This module provides a command to check whether the C++ compiler supports a given flag.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckCXXCompilerFlag.html)
+---@module CheckCXXCompilerFlag
+
+--- This module provides a command to check whether a C++ source can be built.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckCXXSourceCompiles.html)
+---@module CheckCXXSourceCompiles
+
+--- This module provides a command to check whether a C++ source can be built and run.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckCXXSourceRuns.html)
+---@module CheckCXXSourceRuns
+
+--- This module provides a command to check whether a C++ symbol exists.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckCXXSymbolExists.html)
+---@module CheckCXXSymbolExists
+
+--- This module provides a command to check whether the compiler supports a given flag.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckCompilerFlag.html)
+---@module CheckCompilerFlag
+
+--- This module provides a command to check whether the Fortran compiler supports a given flag.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckFortranCompilerFlag.html)
+---@module CheckFortranCompilerFlag
+
+--- This module provides a command to check whether a Fortran function exists.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckFortranFunctionExists.html)
+---@module CheckFortranFunctionExists
+
+--- This module provides a command to check whether a Fortran source can be built.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckFortranSourceCompiles.html)
+---@module CheckFortranSourceCompiles
+
+--- This module provides a command to check whether a Fortran source can be built and run.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckFortranSourceRuns.html)
+---@module CheckFortranSourceRuns
+
+--- This module provides a command to check whether a C function exists.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckFunctionExists.html)
+---@module CheckFunctionExists
+
+--- This module provides a command to check whether the compiler supports interprocedural optimization (IPO/LTO).
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckIPOSupported.html)
+---@module CheckIPOSupported
+
+--- This module provides a command to check C header file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckIncludeFile.html)
+---@module CheckIncludeFile
+
+--- This module provides a command to check a C++ header file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckIncludeFileCXX.html)
+---@module CheckIncludeFileCXX
+
+--- This module provides a command to check one or more C/C++ header files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckIncludeFiles.html)
+---@module CheckIncludeFiles
+
+--- This module provides a command to check whether a language can be enabled using the `enable_language` or `project` commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckLanguage.html)
+---@module CheckLanguage
+
+--- This module provides a command to check whether a C library exists.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckLibraryExists.html)
+---@module CheckLibraryExists
+
+--- This module provides a command to check whether a given link flag is supported by the compiler.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckLinkerFlag.html)
+---@module CheckLinkerFlag
+
+--- This module provides a command to check whether the Objective-C compiler supports a given flag.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckOBJCCompilerFlag.html)
+---@module CheckOBJCCompilerFlag
+
+--- This module provides a command to check whether an Objective-C source can be built.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckOBJCSourceCompiles.html)
+---@module CheckOBJCSourceCompiles
+
+--- This module provides a command to check whether an Objective-C source can be built and run.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckOBJCSourceRuns.html)
+---@module CheckOBJCSourceRuns
+
+--- This module provides a command to check whether the Objective-C++ compiler supports a given flag.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckOBJCXXCompilerFlag.html)
+---@module CheckOBJCXXCompilerFlag
+
+--- This module provides a command to check whether an Objective-C++ source can be built.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckOBJCXXSourceCompiles.html)
+---@module CheckOBJCXXSourceCompiles
+
+--- This module provides a command to check whether an Objective-C++ source can be built and run.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckOBJCXXSourceRuns.html)
+---@module CheckOBJCXXSourceRuns
+
+--- This module provides a command to check whether the linker supports Position Independent Code (PIE) or No Position Independent Code (NO_PIE) for executables.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckPIESupported.html)
+---@module CheckPIESupported
+
+--- This module provides a command to check if a C function has the expected prototype.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckPrototypeDefinition.html)
+---@module CheckPrototypeDefinition
+
+--- This module provides a command that checks whether a source code can be built for a given language.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckSourceCompiles.html)
+---@module CheckSourceCompiles
+
+--- This module provides a command to check whether a source code can be built and run.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckSourceRuns.html)
+---@module CheckSourceRuns
+
+--- This module provides a command to check whether a struct or class has a specified member variable.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckStructHasMember.html)
+---@module CheckStructHasMember
+
+--- This module provides a command to check whether a C symbol exists.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckSymbolExists.html)
+---@module CheckSymbolExists
+
+--- This module provides a command to check the size of a C/C++ type or expression.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckTypeSize.html)
+---@module CheckTypeSize
+
+--- This module provides a command to check whether a C variable exists.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/CheckVariableExists.html)
+---@module CheckVariableExists
+
+--- Configure a project for testing with CTest or old Dart Tcl Client
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/Dart.html)
+---@module Dart
+
+--- This module is for Qt version 4. New code should follow the `cmake-qt(7)` instead of using this module.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/DeployQt4.html)
+---@module DeployQt4
+
+--- This module provides support for the VTK documentation framework. It relies on several tools (Doxygen, Perl, etc). #
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/Documentation.html)
+---@module Documentation
+
+--- This module provides commands to manage data files stored outside source tree.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/ExternalData.html)
+---@module ExternalData
+
+--- This module provides commands to download and build external projects as part of CMake build phase.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/ExternalProject.html)
+---@module ExternalProject
+
+--- This module provides commands for generating a summary of enabled/disabled features.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FeatureSummary.html)
+---@module FeatureSummary
+
+--- This module provides commands to populate content at configure time or as part of the calling script.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FetchContent.html)
+---@module FetchContent
+
+--- Finds the Advanced Linux Sound Architecture (ALSA) library (`asound`):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindALSA.html)
+---@module FindALSA
+
+--- Finds the GNU Aspell spell checker library:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindASPELL.html)
+---@module FindASPELL
+
+--- Finds `AVIFile <https://avifile.sourceforge.net/>` library and include paths:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindAVIFile.html)
+---@module FindAVIFile
+
+--- Finds the Armadillo C++ library:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindArmadillo.html)
+---@module FindArmadillo
+
+--- Finds the Bison command-line parser generator and provides a CMake command to generate custom build rules for using Bison:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindBISON.html)
+---@module FindBISON
+
+--- Finds the installed Basic Linear Algebra Subprograms (BLAS) Fortran library, which implements the `BLAS linear-algebra interface`:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindBLAS.html)
+---@module FindBLAS
+
+--- Finds the BZip2 data compression library (libbz2):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindBZip2.html)
+---@module FindBZip2
+
+--- Finds `backtrace(3) <https://man7.org/linux/man-pages/man3/backtrace.3.html>`, a library that provides functions for application self-debugging:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindBacktrace.html)
+---@module FindBacktrace
+
+--- Find Boost include dirs and libraries
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindBoost.html)
+---@module FindBoost
+
+--- Finds the Bullet physics engine:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindBullet.html)
+---@module FindBullet
+
+--- Finds the CABLE installation and determines its include paths and libraries:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindCABLE.html)
+---@module FindCABLE
+
+--- It is no longer necessary to use this module or call `find_package(CUDA)` for compiling CUDA code. Instead, list `CUDA` among the languages named in the top-level call to the `project` command, or call the `enable_language` command with `CUDA`. Then one can add CUDA (`.cu`) sources directly to targets similar to other languages.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindCUDA.html)
+---@module FindCUDA
+
+--- Finds the NVIDIA CUDA toolkit and the associated libraries, but does not require the `CUDA` language be enabled for a given project:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindCUDAToolkit.html)
+---@module FindCUDAToolkit
+
+--- Finds the native curl installation (include directories and libraries) for transferring data with URLS:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindCURL.html)
+---@module FindCURL
+
+--- Finds the Concurrent Versions System (CVS):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindCVS.html)
+---@module FindCVS
+
+--- Finds Coin3D (Open Inventor):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindCoin3D.html)
+---@module FindCoin3D
+
+--- Finds the Common UNIX Printing System (CUPS):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindCups.html)
+---@module FindCups
+
+--- Finds the curses or ncurses library:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindCurses.html)
+---@module FindCurses
+
+--- Finds `CxxTest`, a C++ unit testing framework suite, and provides a helper command to create test runners and integrate them with CTest:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindCxxTest.html)
+---@module FindCxxTest
+
+--- Finds Cygwin, a POSIX-compatible environment that runs natively on Microsoft Windows:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindCygwin.html)
+---@module FindCygwin
+
+--- Finds the DICOM ToolKit (DCMTK) libraries and applications:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindDCMTK.html)
+---@module FindDCMTK
+
+--- find_package(DART [...])
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindDart.html)
+---@module FindDart
+
+--- Finds the Developer's Image Library, `DevIL <https://openil.sourceforge.net/>`:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindDevIL.html)
+---@module FindDevIL
+
+--- Finds `Doxygen <https://www.doxygen.nl>`, a source code documentation generator, along with some optional supporting tools, and provides a command for integrating Doxygen-based documentation into CMake projects:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindDoxygen.html)
+---@module FindDoxygen
+
+--- Finds the native Expat headers and library:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindEXPAT.html)
+---@module FindEXPAT
+
+--- Finds an Environment Modules implementation and provides commands for use in CMake scripts:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindEnvModules.html)
+---@module FindEnvModules
+
+--- Finds the Fast Lexical Analyzer (Flex) command-line generator and its library, and provides CMake commands to create custom build rules for using Flex:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindFLEX.html)
+---@module FindFLEX
+
+--- Finds the Fast Light Toolkit (FLTK), a cross-platform toolkit for GUI development:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindFLTK.html)
+---@module FindFLTK
+
+--- This module is specifically for FLTK version 2.x. The 2.0 series was originally a development branch intended as the next major version of FLTK. However, it never reached stable release status, and active development has shifted back to the FLTK 1.x branch. For finding FLTK, including stable and modern versions, use the `FindFLTK` module instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindFLTK2.html)
+---@module FindFLTK2
+
+--- Finds Fontconfig, a library for font configuration and customization:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindFontconfig.html)
+---@module FindFontconfig
+
+--- Finds the FreeType font renderer library:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindFreetype.html)
+---@module FindFreetype
+
+--- Finds the GCC-XML front-end executable:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindGCCXML.html)
+---@module FindGCCXML
+
+--- Finds Geospatial Data Abstraction Library (GDAL):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindGDAL.html)
+---@module FindGDAL
+
+--- Finds the Graphics Interchange Format (GIF) library (`giflib`):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindGIF.html)
+---@module FindGIF
+
+--- Finds the OpenGL Extension Wrangler Library (GLEW):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindGLEW.html)
+---@module FindGLEW
+
+--- Finds the OpenGL Utility Toolkit (GLUT) library, which provides a simple API for creating windows, handling input, and managing events in OpenGL applications:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindGLUT.html)
+---@module FindGLUT
+
+--- Finds the native GNU Scientific Library (GSL) includes and libraries:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindGSL.html)
+---@module FindGSL
+
+--- This module works only on Unix-like systems and was intended for early GTK branch of 1.x, which is no longer maintained. Use the latest supported GTK version and `FindPkgConfig` module to find GTK in CMake instead of this module. For example:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindGTK.html)
+---@module FindGTK
+
+--- This module is intended specifically for GTK version 2.x, which is obsolete and no longer maintained. Use the latest supported GTK version and `FindPkgConfig` module to find GTK in CMake instead of this module. For example:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindGTK2.html)
+---@module FindGTK2
+
+--- Finds GoogleTest, the Google C++ testing and mocking framework:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindGTest.html)
+---@module FindGTest
+
+--- Finds the GNU gettext tools and provides commands for producing multi-lingual messages:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindGettext.html)
+---@module FindGettext
+
+--- Finds the Git distributed version control system:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindGit.html)
+---@module FindGit
+
+--- Finds the GNU Transport Layer Security library (GnuTLS):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindGnuTLS.html)
+---@module FindGnuTLS
+
+--- Finds the Gnuplot command-line graphing utility for generating two- and three-dimensional plots (`gnuplot`):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindGnuplot.html)
+---@module FindGnuplot
+
+--- Finds Hierarchical Data Format (HDF5), a library for reading and writing self-describing array data:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindHDF5.html)
+---@module FindHDF5
+
+--- Finds the Hebrew spell-checker and morphology engine (Hspell):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindHSPELL.html)
+---@module FindHSPELL
+
+--- Finds the Microsoft HTML Help Compiler and its API which is part of the HTML Help Workshop:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindHTMLHelp.html)
+---@module FindHTMLHelp
+
+--- Finds the Mercurial command-line client executable (`hg`) and provides a command for extracting information from a Mercurial working copy:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindHg.html)
+---@module FindHg
+
+--- Finds the International Components for Unicode (ICU) libraries and programs:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindICU.html)
+---@module FindICU
+
+--- This module no longer exists.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindITK.html)
+---@module FindITK
+
+--- Finds the Internet Communication Engine (Ice) programs, libraries and datafiles:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindIce.html)
+---@module FindIce
+
+--- Finds the `iconv()` POSIX.1 functions on the system:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindIconv.html)
+---@module FindIconv
+
+--- Finds `icotool`, command-line program for converting and creating Win32 icon and cursor files:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindIcotool.html)
+---@module FindIcotool
+
+--- Finds ImageMagick, a software suite for displaying, converting, and manipulating raster images:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindImageMagick.html)
+---@module FindImageMagick
+
+--- Finds internationalization support that includes message translation functions such as `gettext()`:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindIntl.html)
+---@module FindIntl
+
+--- Finds the Java Native Interface (JNI) include directories and libraries:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindJNI.html)
+---@module FindJNI
+
+--- Finds the Joint Photographic Experts Group (JPEG) library (`libjpeg`):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindJPEG.html)
+---@module FindJPEG
+
+--- Finds the JasPer Image Coding Toolkit for handling image data in a variety of formats, such as the JPEG-2000:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindJasper.html)
+---@module FindJasper
+
+--- Finds the Java installation and determines its runtime tools and development components:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindJava.html)
+---@module FindJava
+
+--- This module is specifically intended for KDE version 3, which is obsolete and no longer maintained. For modern application development using KDE technologies with CMake, use a newer version of KDE, and refer to the `KDE documentation <https://develop.kde.org/docs/getting-started/building/cmake-build/>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindKDE3.html)
+---@module FindKDE3
+
+--- This module is specifically intended for KDE version 4, which is obsolete and no longer maintained. For modern application development using KDE technologies with CMake, use a newer version of KDE, and refer to the `KDE documentation <https://develop.kde.org/docs/getting-started/building/cmake-build/>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindKDE4.html)
+---@module FindKDE4
+
+--- Finds the installed Linear Algebra PACKage (LAPACK) Fortran library that implements the `LAPACK linear-algebra interface`:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindLAPACK.html)
+---@module FindLAPACK
+
+--- Finds LaTeX compiler and Latex-related software like BibTeX:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindLATEX.html)
+---@module FindLATEX
+
+--- Finds the `LTTng <https://lttng.org/>` (Linux Trace Toolkit: next generation) user space tracing library (LTTng-UST):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindLTTngUST.html)
+---@module FindLTTngUST
+
+--- Finds the libarchive library and include directories:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindLibArchive.html)
+---@module FindLibArchive
+
+--- Finds the liblzma, a data compression library that implements the LZMA (Lempel-Ziv-Markov chain algorithm):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindLibLZMA.html)
+---@module FindLibLZMA
+
+--- Finds the XML processing library (libxml2):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindLibXml2.html)
+---@module FindLibXml2
+
+--- Finds the XSL Transformations, Extensible Stylesheet Language Transformations (XSLT) library (libxslt):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindLibXslt.html)
+---@module FindLibXslt
+
+--- Finds the libinput library which handles input devices in Wayland compositors and provides a generic X.Org input driver:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindLibinput.html)
+---@module FindLibinput
+
+--- Finds the Lua library:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindLua.html)
+---@module FindLua
+
+--- This module is intended specifically for Lua version branch 5.0, which is obsolete and not maintained anymore. In new code use the latest supported Lua version and the version-agnostic module `FindLua` instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindLua50.html)
+---@module FindLua50
+
+--- This module is intended specifically for Lua version branch 5.1, which is obsolete and not maintained anymore. In new code use the latest supported Lua version and the version-agnostic module `FindLua` instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindLua51.html)
+---@module FindLua51
+
+--- Finds the native Microsoft Foundation Class Library (MFC) for developing MFC applications on Windows:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindMFC.html)
+---@module FindMFC
+
+--- Finds the native MPEG library (libmpeg2):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindMPEG.html)
+---@module FindMPEG
+
+--- Finds the native MPEG2 library (libmpeg2):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindMPEG2.html)
+---@module FindMPEG2
+
+--- Finds a Message Passing Interface (MPI) implementation:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindMPI.html)
+---@module FindMPI
+
+--- Finds MATLAB or MATLAB Compiler Runtime (MCR) and provides its tools, libraries and compilers to CMake:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindMatlab.html)
+---@module FindMatlab
+
+--- Finds Motif (or LessTif) graphical user interface toolkit:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindMotif.html)
+---@module FindMotif
+
+--- Finds MSYS, a POSIX-compatible environment that runs natively on Microsoft Windows:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindMsys.html)
+---@module FindMsys
+
+--- Finds the Open Database Connectivity (ODBC) library, which implements a standard API for accessing database systems:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindODBC.html)
+---@module FindODBC
+
+--- Finds and detects the OpenACC support in a compiler:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindOpenACC.html)
+---@module FindOpenACC
+
+--- Finds the Open Audio Library (OpenAL):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindOpenAL.html)
+---@module FindOpenAL
+
+--- Finds Open Computing Language (OpenCL):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindOpenCL.html)
+---@module FindOpenCL
+
+--- Finds the OpenGL and OpenGL Utility Library (GLU), for using OpenGL in a CMake project:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindOpenGL.html)
+---@module FindOpenGL
+
+--- Finds Open Multi-Processing (OpenMP) support in a compiler:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindOpenMP.html)
+---@module FindOpenMP
+
+--- Finds the OpenSP library:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindOpenSP.html)
+---@module FindOpenSP
+
+--- Finds the installed OpenSSL encryption library and determines its version:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindOpenSSL.html)
+---@module FindOpenSSL
+
+--- Finds `OpenSceneGraph` (OSG), a 3D graphics application programming interface:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindOpenSceneGraph.html)
+---@module FindOpenSceneGraph
+
+--- Finds the OpenThreads C++ based threading library:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindOpenThreads.html)
+---@module FindOpenThreads
+
+--- Finds PHP version 4, a general-purpose scripting language:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPHP4.html)
+---@module FindPHP4
+
+--- Finds libpng, the official reference library for the PNG image format:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPNG.html)
+---@module FindPNG
+
+--- This module provides commands intended for use in `Find Modules` implementing `find_package(<PackageName>)` calls.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPackageHandleStandardArgs.html)
+---@module FindPackageHandleStandardArgs
+
+--- This module provides a command for printing find result messages and is intended for use in `Find Modules` implementing `find_package(<PackageName>)` calls.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPackageMessage.html)
+---@module FindPackageMessage
+
+--- Finds the `patch` command-line executable for applying diff patches to original files:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPatch.html)
+---@module FindPatch
+
+--- Finds a Perl interpreter:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPerl.html)
+---@module FindPerl
+
+--- Finds Perl libraries:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPerlLibs.html)
+---@module FindPerlLibs
+
+--- Finds the PhysicsFS library (PhysFS) for file I/O abstraction:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPhysFS.html)
+---@module FindPhysFS
+
+--- Finds the Pike compiler and interpreter:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPike.html)
+---@module FindPike
+
+--- A `pkg-config` module for CMake.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPkgConfig.html)
+---@module FindPkgConfig
+
+--- Finds the PostgreSQL installation - the client library (`libpq`) and optionally the server:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPostgreSQL.html)
+---@module FindPostgreSQL
+
+--- Producer (also known as *Open Producer*) library originated from the osgProducer utility library in early versions of the OpenSceneGraph toolkit and was later developed into a standalone library. The osgProducer was eventually replaced by the osgViewer library, and the standalone Producer library became obsolete and is no longer maintained. For details about OpenSceneGraph usage, refer to the `FindOpenSceneGraph` module.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindProducer.html)
+---@module FindProducer
+
+--- If the Protobuf library is built and installed using its CMake-based build system, it provides a `package configuration file <Config File Packages>` for use with the `find_package` command in *config mode*:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindProtobuf.html)
+---@module FindProtobuf
+
+--- Finds Python interpreter, compiler and development environment (include directories and libraries):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPython.html)
+---@module FindPython
+
+--- Finds Python 2 interpreter, compiler and development environment (include directories and libraries):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPython2.html)
+---@module FindPython2
+
+--- Finds Python 3 interpreter, compiler and development environment (include directories and libraries):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPython3.html)
+---@module FindPython3
+
+--- Use `FindPython3`, `FindPython2`, or `FindPython` instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPythonInterp.html)
+---@module FindPythonInterp
+
+--- Use `FindPython3`, `FindPython2`, or `FindPython` instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindPythonLibs.html)
+---@module FindPythonLibs
+
+--- This module is available only if policy `CMP0084` is not set to `NEW`. It supports only Qt3 and Qt4. For Qt5 or later versions see `cmake-qt(7)`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindQt.html)
+---@module FindQt
+
+--- Finds Qt3, a cross-platform application development framework for creating graphical user interfaces and applications:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindQt3.html)
+---@module FindQt3
+
+--- Finds Qt4, a cross-platform application development framework for creating graphical user interfaces and applications:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindQt4.html)
+---@module FindQt4
+
+--- Finds the QuickTime multimedia framework, which provides support for video, audio, and interactive media:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindQuickTime.html)
+---@module FindQuickTime
+
+--- Finds HLA RTI standard libraries and their include directories:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindRTI.html)
+---@module FindRTI
+
+--- Finds Ruby installation and the locations of its include files and libraries:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindRuby.html)
+---@module FindRuby
+
+--- Finds the SDL (Simple DirectMedia Layer) library:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindSDL.html)
+---@module FindSDL
+
+--- Finds the SDL_gfx library that provides graphics support in SDL (Simple DirectMedia Layer) applications:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindSDL_gfx.html)
+---@module FindSDL_gfx
+
+--- Finds the SDL_image library that loads images of various formats as SDL (Simple DirectMedia Layer) surfaces:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindSDL_image.html)
+---@module FindSDL_image
+
+--- Finds the SDL_mixer library that provides an audio mixer with support for various file formats in SDL (Simple DirectMedia Layer) applications:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindSDL_mixer.html)
+---@module FindSDL_mixer
+
+--- Finds the SDL_net library, a cross-platform network library for use with the SDL (Simple DirectMedia Layer) applications:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindSDL_net.html)
+---@module FindSDL_net
+
+--- Finds the SDL_sound library, an abstract soundfile decoder for use in SDL (Simple DirectMedia Layer) applications:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindSDL_sound.html)
+---@module FindSDL_sound
+
+--- Finds the SDL_ttf library that provides support for rendering text with TrueType fonts in SDL (Simple DirectMedia Layer) applications:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindSDL_ttf.html)
+---@module FindSDL_ttf
+
+--- Finds the SQLite 3 library:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindSQLite3.html)
+---@module FindSQLite3
+
+--- Finds the installed Simplified Wrapper and Interface Generator (SWIG_) executable and determines its version:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindSWIG.html)
+---@module FindSWIG
+
+--- Finds `UPX <https://upx.github.io/>`, the Ultimate Packer for eXecutables:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindSelfPackers.html)
+---@module FindSelfPackers
+
+--- Finds Squish, a cross-platform automated GUI testing framework for applications built on various GUI technologies:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindSquish.html)
+---@module FindSquish
+
+--- Finds a Subversion command-line client executable (`svn`) and provides commands for extracting information from a Subversion working copy:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindSubversion.html)
+---@module FindSubversion
+
+--- Finds the Tcl (Tool Command Language), dynamic programming language:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindTCL.html)
+---@module FindTCL
+
+--- Finds the `TIFF library <https://libtiff.gitlab.io/libtiff/>` (`libtiff`):
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindTIFF.html)
+---@module FindTIFF
+
+--- Finds the Tcl Stub Library, which is used for building version-independent Tcl extensions:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindTclStub.html)
+---@module FindTclStub
+
+--- Finds the Tcl shell command-line executable (`tclsh`), which includes the Tcl (Tool Command Language) interpreter:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindTclsh.html)
+---@module FindTclsh
+
+--- Finds and determines the thread library of the system for multithreading support:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindThreads.html)
+---@module FindThreads
+
+--- Use `${CMAKE_COMMAND} -E <cmake -E>` subcommands instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindUnixCommands.html)
+---@module FindUnixCommands
+
+--- This module no longer exists.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindVTK.html)
+---@module FindVTK
+
+--- Finds Vulkan, a low-overhead, cross-platform 3D graphics and computing API, along with related development tools typically provided by the Vulkan SDK:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindVulkan.html)
+---@module FindVulkan
+
+--- This module finds the `wget` command-line tool for retrieving content from web servers:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindWget.html)
+---@module FindWget
+
+--- Finds `wish`, a simple windowing shell command-line executable:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindWish.html)
+---@module FindWish
+
+--- Finds the X11 installation on Unix-like systems:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindX11.html)
+---@module FindX11
+
+--- Finds the XCTest framework for writing unit tests in Xcode projects:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindXCTest.html)
+---@module FindXCTest
+
+--- Finds the native XML-RPC library for C and C++:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindXMLRPC.html)
+---@module FindXMLRPC
+
+--- Finds the Apache Xalan-C++ XSL transform processor headers and libraries:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindXalanC.html)
+---@module FindXalanC
+
+--- Finds the Apache Xerces-C++ validating XML parser headers and libraries:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindXercesC.html)
+---@module FindXercesC
+
+--- Finds the native zlib data compression library:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindZLIB.html)
+---@module FindZLIB
+
+--- Finds the core OpenSceneGraph osg library (`libosg`).
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/Findosg.html)
+---@module Findosg
+
+--- Finds the osgAnimation library from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgAnimation.html)
+---@module FindosgAnimation
+
+--- Finds the osgDB library from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgDB.html)
+---@module FindosgDB
+
+--- Finds the osgFX NodeKit from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgFX.html)
+---@module FindosgFX
+
+--- Finds the osgGA library from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgGA.html)
+---@module FindosgGA
+
+--- Finds the osgIntrospection library from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgIntrospection.html)
+---@module FindosgIntrospection
+
+--- Finds the osgManipulator NodeKit from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgManipulator.html)
+---@module FindosgManipulator
+
+--- Finds the osgParticle NodeKit from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgParticle.html)
+---@module FindosgParticle
+
+--- Finds the osgPresentation NodeKit from the OpenSceneGraph toolkit, available since OpenSceneGraph version 3.0.0.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgPresentation.html)
+---@module FindosgPresentation
+
+--- Finds the osgProducer utility library from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgProducer.html)
+---@module FindosgProducer
+
+--- Finds the osgQt utility library from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgQt.html)
+---@module FindosgQt
+
+--- Finds the osgShadow NodeKit from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgShadow.html)
+---@module FindosgShadow
+
+--- Finds the osgSim NodeKit from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgSim.html)
+---@module FindosgSim
+
+--- Finds the osgTerrain NodeKit from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgTerrain.html)
+---@module FindosgTerrain
+
+--- Finds the osgText NodeKit from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgText.html)
+---@module FindosgText
+
+--- Finds the osgUtil library from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgUtil.html)
+---@module FindosgUtil
+
+--- Finds the osgViewer library from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgViewer.html)
+---@module FindosgViewer
+
+--- Finds the osgVolume NodeKit from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgVolume.html)
+---@module FindosgVolume
+
+--- Finds the osgWidget NodeKit from the OpenSceneGraph toolkit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindosgWidget.html)
+---@module FindosgWidget
+
+--- This module is not intended to be included or invoked directly by project code during typical use of `find_package` command. It is internally used by OpenSceneGraph (OSG) find modules to assist with searching for OSG libraries and NodeKits. For usage details refer to the `FindOpenSceneGraph` module. #
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/Findosg_functions.html)
+---@module Findosg_functions
+
+--- Finds a wxWidgets installation and provides usage requirements for usage in projects:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindwxWidgets.html)
+---@module FindwxWidgets
+
+--- Replaced by `FindwxWidgets`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FindwxWindows.html)
+---@module FindwxWindows
+
+--- This module provides variables and commands to detect Fortran/C Interface.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/FortranCInterface.html)
+---@module FortranCInterface
+
+--- This module defines the installation directory variables according to the `GNU Coding Standards` and provides a command to compute installation-related absolute paths.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/GNUInstallDirs.html)
+---@module GNUInstallDirs
+
+--- This module provides commands for generating a header file containing preprocessor macro definitions to control C/C++ symbol visibility.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/GenerateExportHeader.html)
+---@module GenerateExportHeader
+
+--- Use `file(GET_RUNTIME_DEPENDENCIES)` instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/GetPrerequisites.html)
+---@module GetPrerequisites
+
+--- This module provides commands to help use the Google Test infrastructure.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/GoogleTest.html)
+---@module GoogleTest
+
+--- This module searches for compiler-provided system runtime libraries and adds installation rules for them.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/InstallRequiredSystemLibraries.html)
+---@module InstallRequiredSystemLibraries
+
+--- Instead use the `set_property` command to append to the `OBJECT_DEPENDS` source file property directly:
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/MacroAddFileDependencies.html)
+---@module MacroAddFileDependencies
+
+--- This module provides a command to determine the number of processors/cores.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/ProcessorCount.html)
+---@module ProcessorCount
+
+--- This module provides a command to automatically set library variables when package is available with multiple `Build Configurations`. It is intended for use in `Find Modules` implementing `find_package(<PackageName>)` calls.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/SelectLibraryConfigurations.html)
+---@module SelectLibraryConfigurations
+
+--- This module is not intended to be included directly in a CMake project. It is an internal CMake test script used to launch GUI tests with Squish. For usage details, refer to the `squish_add_test` command documentation in the `FindSquish` module. #
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/SquishTestScript.html)
+---@module SquishTestScript
+
+--- Superseded by the `CMAKE_<LANG>_BYTE_ORDER` variable.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/TestBigEndian.html)
+---@module TestBigEndian
+
+--- This module should no longer be used. It has been superseded by the `CheckCXXCompilerFlag` module. As of CMake 3.19, the `CheckCompilerFlag` module is also available for checking flags across multiple languages.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/TestCXXAcceptsFlag.html)
+---@module TestCXXAcceptsFlag
+
+--- This module checks whether the `CXX` compiler restricts the scope of variables declared in a for-init-statement to the loop body.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/TestForANSIForScope.html)
+---@module TestForANSIForScope
+
+--- This module checks whether the `CXX` compiler supports standard library headers without the `.h` extension (e.g. `<iostream>`).
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/TestForANSIStreamHeaders.html)
+---@module TestForANSIStreamHeaders
+
+--- This module checks whether the C++ standard header `<sstream>` exists and functions correctly.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/TestForSSTREAM.html)
+---@module TestForSSTREAM
+
+--- This module checks whether the `CXX` compiler supports the `std` namespace for the C++ Standard Library.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/TestForSTDNamespace.html)
+---@module TestForSTDNamespace
+
+--- This module defines variables and provides commands required to build an eCos application.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/UseEcos.html)
+---@module UseEcos
+
+--- This file provides support for `Java`. It is assumed that `FindJava` has already been loaded. See `FindJava` for information on how to load Java into your CMake project.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/UseJava.html)
+---@module UseJava
+
+--- Internal UseJava helper that constructs the list of class files for a JAR. Use `include(UseJava)` from project code.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/UseJavaClassFilelist.html)
+---@module UseJavaClassFilelist
+
+--- Internal UseJava helper for JAR symlinks. Use `include(UseJava)` to access the public commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/UseJavaSymlinks.html)
+---@module UseJavaSymlinks
+
+--- This module should no longer be used. Instead, use the `FindPkgConfig` module or the `cmake_pkg_config` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/UsePkgConfig.html)
+---@module UsePkgConfig
+
+--- This module provides support for `SWIG`. It is assumed that `FindSWIG` module has already been loaded.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/UseSWIG.html)
+---@module UseSWIG
+
+--- This module should no longer be used. Use `find_package(wxWidgets) <FindwxWidgets>` instead.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/Use_wxWindows.html)
+---@module Use_wxWindows
+
+--- This module serves as a convenience wrapper for using the wxWidgets library (formerly known as wxWindows) and propagates its usage requirements, such as library directories, include directories, and compiler flags, into the current directory scope for use by targets.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/UsewxWidgets.html)
+---@module UsewxWidgets
+
+--- Use the identical command `write_basic_package_version_file()` from module `CMakePackageConfigHelpers`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/WriteBasicConfigVersionFile.html)
+---@module WriteBasicConfigVersionFile
+
+--- This module provides a command to generate header with preprocessor macros.
+--- [CMake reference](https://cmake.org/cmake/help/latest/module/WriteCompilerDetectionHeader.html)
+---@module WriteCompilerDetectionHeader

@@ -1,0 +1,138 @@
+--- Load `@use "sass:meta";` before accessing this module.
+---@module meta
+---@container meta
+---@requires sass:meta @use "sass:meta";
+
+--- Includes $mixin with $args. If this is passed a @content block, it’s forwarded to $mixin.
+---@function apply($mixin, $args...)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+
+--- Includes $module’s CSS as though it were written as the contents of this mixin. This will include the module’s CSS even if it was already included through another call to this function or a @use rule.
+---@function css($module)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+
+--- This mixin is a shorthand for meta.css(meta.load($url, $with)).
+---@function load-css($url, $with: null)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+
+--- Returns whether the given mixin value can accept a @content block.
+---@function accepts-content($mixin)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return boolean
+
+--- Returns the arguments for the given calculation.
+---@function calc-args($calc)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return list
+
+--- Returns the name of the given calculation.
+---@function calc-name($calc)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return quoted string
+
+--- In older versions of LibSass and Ruby Sass, the call() function took a string representing a function’s name. This was changed to take a function value instead in preparation for a new module system where functions are no longer global and so a given name may not always refer to the same function.
+---@function call($function, $args...)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+
+--- Returns whether the current mixin was passed a @content block.
+---@function content-exists()
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return boolean
+
+--- Returns whether the current Sass implementation supports $feature.
+---@function feature-exists($feature)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return boolean
+
+--- Returns whether a function named $name is defined, either as a built-in function or a user-defined function.
+---@function function-exists($name, $module: null)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return boolean
+
+--- Returns the function value named $name.
+---@function get-function($name, $css: false, $module: null)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return function
+
+--- Returns the mixin value named $name.
+---@function get-mixin($name, $module: null)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return mixin
+
+--- Returns the module value for $module. The $module parameter can be either a module value or a string that matches the namespace of a @use rule in the current file.
+---@function get-module($module)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return module
+
+--- Returns whether a global variable named $name (without the $) exists.
+---@function global-variable-exists($name, $module: null)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return boolean
+
+--- Returns a string representation of $value.
+---@function inspect($value)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return unquoted string
+
+--- Returns the keywords passed to a mixin or function that takes arbitrary arguments. The $args argument must be an argument list.
+---@function keywords($args)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return map
+
+--- Loads the module at $url as a module value. The $with parameter provides configuration for the module; if it’s passed, it must be a map from variable names (without $) to the values of those variables to use in the loaded module.
+---@function load($url, $with: null)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return module
+
+--- Returns whether a mixin named $name is defined.
+---@function mixin-exists($name, $module: null)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return boolean
+
+--- Only Dart Sass currently supports this function.
+---@function module-functions($module)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return map
+
+--- Returns all the mixins defined in $module, as a map from mixin names to mixin values.
+---@function module-mixins($module)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return map
+
+--- Only Dart Sass currently supports this function.
+---@function module-variables($module)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return map
+
+--- Returns the type of $value.
+---@function type-of($value)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return unquoted string
+
+--- Returns whether a variable named $name (without the $) exists in the current scope.
+---@function variable-exists($name)
+---@scope meta
+---@requires sass:meta @use "sass:meta";
+---@return boolean

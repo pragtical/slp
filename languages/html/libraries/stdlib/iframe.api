@@ -1,0 +1,58 @@
+--- The iframe element represents a nested browsing context.
+---@element iframe
+
+--- The URL of the page to embed. Use a value of `about:blank` to embed an empty page that conforms to the same-origin policy. Also note that programatically removing an `<iframe>`'s src attribute (e.g. via `Element.removeAttribute()`) causes `about:blank` to be loaded in the frame in Firefox (from version 65), Chromium-based browsers, and Safari/iOS.
+---@attribute src
+---@scope iframe
+
+--- Inline HTML to embed, overriding the `src` attribute. If a browser does not support the `srcdoc` attribute, it will fall back to the URL in the `src` attribute.
+---@attribute srcdoc
+---@scope iframe
+
+--- A targetable name for the embedded browsing context. This can be used in the `target` attribute of the `<a>`, `<form>`, or `<base>` elements; the `formtarget` attribute of the `<input>` or `<button>` elements; or the `windowName` parameter in the `window.open()` method.
+---@attribute name
+---@scope iframe
+
+--- Applies extra restrictions to the content in the frame. The value of the attribute can either be empty to apply all restrictions, or space-separated tokens to lift particular restrictions:
+---@attribute sandbox
+---@scope iframe
+---@value allow-forms
+---@value allow-modals
+---@value allow-pointer-lock
+---@value allow-popups
+---@value allow-popups-to-escape-sandbox
+---@value allow-same-origin
+---@value allow-scripts
+---@value allow-top-navigation
+
+--- Set to `true` if the `<iframe>` can activate fullscreen mode by calling the `requestFullscreen()` method.
+---@attribute allowfullscreen
+---@scope iframe
+
+--- The width of the frame in CSS pixels. Default is `300`.
+---@attribute width
+---@scope iframe
+
+--- The height of the frame in CSS pixels. Default is `150`.
+---@attribute height
+---@scope iframe
+
+--- Specifies a feature policy for the `<iframe>`.
+---@attribute allow
+---@scope iframe
+
+--- Set to `true` if a cross-origin `<iframe>` should be allowed to invoke the Payment Request API.
+---@attribute allowpaymentrequest
+---@scope iframe
+
+--- A Content Security Policy enforced for the embedded resource. See `HTMLIFrameElement.csp` for details.
+---@attribute csp
+---@scope iframe
+
+--- The download priority of the resource in the `<iframe>`'s `src` attribute. Allowed values:
+---@attribute importance
+---@scope iframe
+
+--- Indicates which referrer to send when fetching the frame's resource:
+---@attribute referrerpolicy
+---@scope iframe

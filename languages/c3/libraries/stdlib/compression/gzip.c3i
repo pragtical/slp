@@ -1,0 +1,142 @@
+<*
+Gzip compression and decompression module (DEFLATE).
+
+API:
+- fn char[]?   compress(Allocator allocator, char[] src, ..., int level = deflate::DEFAULT_LEVEL)
+- fn void?     compress_stream(OutStream writer, char[] src, ..., int level = deflate::DEFAULT_LEVEL)
+- fn Gzip?     uncompress(Allocator allocator, char[] src)
+- fn char[]?   uncompress_bytes(Allocator allocator, char[] src)
+- fn void?     uncompress_stream(OutStream writer, InStream src)
+- struct GzipWriter
+- struct GzipReader
+
+Initial implementation by Koni Marti.
+Streaming and concatenation support added by Manu Linares.
+*>
+module std::compression::gzip;
+  <*
+    Gzip cm deflate in `compression/gzip`, defined as `8`.
+  *>
+  const char GZIP_CM_DEFLATE;
+  <*
+    Gzip id1 in `compression/gzip`, defined as `0x1F`.
+  *>
+  const char GZIP_ID1;
+  <*
+    Gzip id2 in `compression/gzip`, defined as `0x8B`.
+  *>
+  const char GZIP_ID2;
+
+  <*
+    Failure indicating corrupt data. Match `CORRUPT_DATA` when handling an optional result from `std::compression::gzip`.
+  *>
+  excuse CORRUPT_DATA;
+
+  <*
+    Failure indicating corrupt header. Match `CORRUPT_HEADER` when handling an optional result from `std::compression::gzip`.
+  *>
+  excuse CORRUPT_HEADER;
+
+  <*
+    Failure indicating io error. Match `IO_ERROR` when handling an optional result from `std::compression::gzip`.
+  *>
+  excuse IO_ERROR;
+
+  <*
+    Failure indicating unsupported method. Match `UNSUPPORTED_METHOD` when handling an optional result from `std::compression::gzip`.
+  *>
+  excuse UNSUPPORTED_METHOD;
+  <*
+    Uncompress for `compression/gzip`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/gzip.c3#L87)
+  *>
+  fn Gzip? uncompress(Allocator allocator, char[] src);
+  <*
+    Read the next byte and advance the stream on success. Handle the end of input before consuming the value.
+  *>
+  fn char? GzipReader.read_byte(&self);
+
+  <*
+    @param level : `deflate::MIN_LEVEL (fastest) to deflate::MAX_LEVEL (smallest output).`
+    @require level >= deflate::MIN_LEVEL && level <= deflate::MAX_LEVEL
+  *>
+  fn char[]? compress(Allocator allocator, char[] src, bool hcrc = false, char[] extra = {}, String name = "", String comment = "", int level = deflate::DEFAULT_LEVEL);
+  <*
+    Uncompress bytes for `compression/gzip`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/gzip.c3#L110)
+  *>
+  fn char[]? uncompress_bytes(Allocator allocator, char[] src);
+  <*
+    Read into the destination buffer and return the amount consumed. Only the received portion of the buffer is valid.
+  *>
+  fn sz? GzipReader.read(&self, char[] bytes);
+  <*
+    Send data to the destination. Check for a short write or error before discarding the source.
+  *>
+  fn sz? GzipWriter.write(&self, char[] bytes);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void Gzip.free(&self);
+  <*
+    Free metadata for `GzipReader`. The allocator determines the lifetime of the returned storage. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/gzip.c3#L255)
+  *>
+  fn void GzipReader.free_metadata(&self, Allocator allocator);
+  <*
+    Finish using the resource and release the underlying handle. Check for deferred output errors when closing a writer. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? GzipReader.close(&self);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void? GzipReader.init(&self, InStream reader, Allocator allocator = tmem);
+  <*
+    Read header from the input. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? GzipReader.read_header(&self);
+  <*
+    Finish using the resource and release the underlying handle. Check for deferred output errors when closing a writer. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? GzipWriter.close(&self);
+
+  <*
+    @param level : `deflate::MIN_LEVEL (fastest) to deflate::MAX_LEVEL (smallest output).`
+    @require level >= deflate::MIN_LEVEL && level <= deflate::MAX_LEVEL
+  *>
+  fn void? GzipWriter.init(&self, Allocator allocator, OutStream writer, bool hcrc = false, char[] extra = {}, String name = "", String comment = "", int level = deflate::DEFAULT_LEVEL);
+  <*
+    Write one byte at the current output position. Check the result for a write failure.
+  *>
+  fn void? GzipWriter.write_byte(&self, char c);
+
+  <*
+    @param level : `deflate::MIN_LEVEL (fastest) to deflate::MAX_LEVEL (smallest output).`
+    @require level >= deflate::MIN_LEVEL && level <= deflate::MAX_LEVEL
+  *>
+  fn void? compress_stream(OutStream writer, char[] src, bool hcrc = false, char[] extra = {}, String name = "", String comment = "", int level = deflate::DEFAULT_LEVEL);
+  <*
+    Encode latin1 for `compression/gzip`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/gzip.c3#L430)
+  *>
+  fn void? encode_latin1(OutStream writer, String s);
+  <*
+    Uncompress stream for `compression/gzip`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/compression/gzip.c3#L119)
+  *>
+  fn void? uncompress_stream(OutStream writer, InStream src);
+  <*
+    Represents gzip in `compression/gzip`. Returned by `std.compression.gzip.uncompress()`.
+  *>
+  struct Gzip;
+  <*
+    Represents gzip header in `compression/gzip`. Refer to the type as `GzipHeader` in declarations that use this module.
+  *>
+  struct GzipHeader;
+  <*
+    Represents gzip metadata in `compression/gzip`. Refer to the type as `GzipMetadata` in declarations that use this module.
+  *>
+  struct GzipMetadata;
+  <*
+    Represents gzip reader in `compression/gzip`. Available operations include `read_byte`, `read` and `free_metadata`.
+  *>
+  struct GzipReader;
+  <*
+    Represents gzip writer in `compression/gzip`. Available operations include `write`, `close` and `write_byte`.
+  *>
+  struct GzipWriter;

@@ -1,0 +1,12 @@
+# ConditionVariable objects augment class Mutex. Using condition variables, it is possible to suspend while in the middle of a critical section until a resource becomes available.
+class Thread::ConditionVariable < Object
+
+  # Wakes up all threads waiting for this lock.
+  def broadcast: () -> Thread::ConditionVariable
+
+  # Wakes up the first thread in line waiting for this lock.
+  def signal: () -> Thread::ConditionVariable
+
+  # Releases the lock held in `mutex` and waits; reacquires the lock on wakeup.
+  def wait: (Thread::Mutex mutex, ?Time::_Timeout? timeout) -> Integer?
+end

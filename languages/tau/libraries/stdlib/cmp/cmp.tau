@@ -1,0 +1,16 @@
+# Import `cmp` and use `cmp.` to access its exports.
+cmp = import("cmp")
+
+# Equal reports whether a and b hold the same value, walking lists, maps,
+# objects and bytes.
+Equal = fn(a, b) {}
+
+# Compare returns -1 if a is less than b, 0 if they are equal, 1 otherwise.
+# Only values that the < operator accepts can be compared.
+Compare = fn(a, b) {}
+
+# Use `cmp.Min(a, b)` after importing `cmp`.
+Min = fn(a, b) {}
+
+# Use `cmp.Max(a, b)` after importing `cmp`.
+Max = fn(a, b) {}

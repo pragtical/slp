@@ -1,0 +1,69 @@
+--- This directive appeared in version 1.29.3.
+--- Valid contexts: `http, server, location`.
+---@directive memcached_allow_upstream
+---@syntax memcached_allow_upstream string ...;
+
+--- This directive appeared in version 0.8.22.
+--- Valid contexts: `http, server, location`.
+---@directive memcached_bind
+---@syntax memcached_bind address [transparent ] | off;
+
+--- This directive appeared in version 1.29.3.
+--- Valid contexts: `http, server, location`.
+---@directive memcached_bind_dynamic
+---@syntax memcached_bind_dynamic on | off;
+
+--- Sets the size of the buffer used for reading the response received from the memcached server. The response is passed to the client synchronously, as soon as it is received.
+--- Valid contexts: `http, server, location`.
+---@directive memcached_buffer_size
+---@syntax memcached_buffer_size size;
+
+--- Defines a timeout for establishing a connection with a memcached server. It should be noted that this timeout cannot usually exceed 75 seconds.
+--- Valid contexts: `http, server, location`.
+---@directive memcached_connect_timeout
+---@syntax memcached_connect_timeout time;
+
+--- This directive appeared in version 1.3.6.
+--- Valid contexts: `http, server, location`.
+---@directive memcached_gzip_flag
+---@syntax memcached_gzip_flag flag;
+
+--- Specifies in which cases a request should be passed to the next server:
+--- Valid contexts: `http, server, location`.
+---@directive memcached_next_upstream
+---@syntax memcached_next_upstream error | timeout | denied | invalid_response | not_found | off ...;
+
+--- This directive appeared in version 1.7.5.
+--- Valid contexts: `http, server, location`.
+---@directive memcached_next_upstream_timeout
+---@syntax memcached_next_upstream_timeout time;
+
+--- This directive appeared in version 1.7.5.
+--- Valid contexts: `http, server, location`.
+---@directive memcached_next_upstream_tries
+---@syntax memcached_next_upstream_tries number;
+
+--- Sets the memcached server address. The address can be specified as a domain name or IP address, and a port:
+--- Valid contexts: `location, if in location`.
+---@directive memcached_pass
+---@syntax memcached_pass address;
+
+--- Defines a timeout for reading a response from the memcached server. The timeout is set only between two successive read operations, not for the transmission of the whole response. If the memcached server does not transmit anything within this time, the connection is closed.
+--- Valid contexts: `http, server, location`.
+---@directive memcached_read_timeout
+---@syntax memcached_read_timeout time;
+
+--- Sets a timeout for transmitting a request to the memcached server. The timeout is set only between two successive write operations, not for the transmission of the whole request. If the memcached server does not receive anything within this time, the connection is closed.
+--- Valid contexts: `http, server, location`.
+---@directive memcached_send_timeout
+---@syntax memcached_send_timeout time;
+
+--- This directive appeared in version 1.15.6.
+--- Valid contexts: `http, server, location`.
+---@directive memcached_socket_keepalive
+---@syntax memcached_socket_keepalive on | off;
+
+--- This directive appeared in version 1.29.3.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_memcached_module
+---@syntax memcached_allow_upstream string ...;

@@ -1,0 +1,7 @@
+require 'arg'
+
+--- Sequence of command line arguments.
+---
+--- The value at index `0` is usually filled with the program executable name.
+--- The values starting from index `1` up to `#arg` contains each command line argument.
+global arg: sequence(string, GeneralAllocator)

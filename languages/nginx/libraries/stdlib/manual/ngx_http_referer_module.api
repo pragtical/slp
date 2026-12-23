@@ -1,0 +1,19 @@
+--- This directive appeared in version 1.0.5.
+--- Valid contexts: `server, location`.
+---@directive ngx_http_referer_module
+---@syntax referer_hash_bucket_size size;
+
+--- This directive appeared in version 1.0.5.
+--- Valid contexts: `server, location`.
+---@directive referer_hash_bucket_size
+---@syntax referer_hash_bucket_size size;
+
+--- This directive appeared in version 1.0.5.
+--- Valid contexts: `server, location`.
+---@directive referer_hash_max_size
+---@syntax referer_hash_max_size size;
+
+--- Specifies the “Referer” request header field values that will cause the embedded $invalid_referer variable to be set to an empty string. Otherwise, the variable will be set to “1”. Search for a match is case-insensitive.
+--- Valid contexts: `server, location`.
+---@directive valid_referers
+---@syntax valid_referers none | blocked | server_names | string ...;

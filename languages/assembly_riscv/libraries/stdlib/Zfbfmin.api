@@ -1,0 +1,11 @@
+--- Convert single precision to bfloat16.
+---@instruction fcvt.bf16.s
+---@syntax fcvt.bf16.s fd, fs1, rm
+---@provider RISC-V · Zfbfmin
+---@example fcvt.bf16.s fa0, fa1, rne
+
+--- Widen bfloat16 to single precision.
+---@instruction fcvt.s.bf16
+---@syntax fcvt.s.bf16 fd, fs1, rm
+---@provider RISC-V · Zfbfmin
+---@example fcvt.s.bf16 fa0, fa1, rne

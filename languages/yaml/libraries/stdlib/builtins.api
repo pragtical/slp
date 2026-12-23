@@ -1,0 +1,20 @@
+--- Explicit empty value.
+---@literal null
+
+--- Boolean true.
+---@literal true
+
+--- Boolean false.
+---@literal false
+
+--- Start a new YAML document.
+---@literal ---
+
+--- Explicitly end the current document.
+---@literal ...
+
+--- Literal block scalar that preserves newlines.
+---@literal |
+
+--- Fold most line breaks of a block scalar into spaces.
+---@literal >

@@ -1,0 +1,14 @@
+--- Default base for imagemap files
+--- Module `mod_imagemap`. Requires `AllowOverride Indexes`.
+---@directive ImapBase
+---@syntax ImapBase map|referer|URL
+
+--- Default action when an imagemap is called with coordinates that are not explicitly mapped
+--- Module `mod_imagemap`. Requires `AllowOverride Indexes`.
+---@directive ImapDefault
+---@syntax ImapDefault error|nocontent|map|referer|URL
+
+--- Action if no coordinates are given when calling an imagemap
+--- Module `mod_imagemap`. Requires `AllowOverride Indexes`.
+---@directive ImapMenu
+---@syntax ImapMenu none|formatted|semiformatted|unformatted

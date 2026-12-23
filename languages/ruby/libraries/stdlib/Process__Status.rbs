@@ -1,0 +1,38 @@
+# A Process::Status contains information about a system process.
+class Process::Status < Object
+
+  # Returns `true` if the process generated a coredump when it terminated, `false` if not.
+  def coredump?: () -> bool
+
+  # Returns `true` if the process exited normally (for example using an `exit()` call or finishing the program), `false` if not.
+  def exited?: () -> bool
+
+  # Returns the least significant eight bits of the return code of the process if it has exited; `nil` otherwise:
+  def exitstatus: () -> Integer?
+
+  # Returns a string representation of `self`:
+  def inspect: () -> String
+
+  # Returns the process ID of the process:
+  def pid: () -> Integer
+
+  # Returns `true` if the process terminated because of an uncaught signal, `false` otherwise.
+  def signaled?: () -> bool
+
+  # Returns `true` if this process is stopped, and if the corresponding #wait call had the Process::WUNTRACED flag set, `false` otherwise.
+  def stopped?: () -> bool
+
+  # Returns the number of the signal that caused the process to stop, or `nil` if the process is not stopped.
+  def stopsig: () -> Integer?
+  # Return true for a normal exit with status zero, false for a nonzero exit, or nil for an abnormal termination.
+  def success?: () -> bool
+
+  # Returns the number of the signal that caused the process to terminate or `nil` if the process was not terminated by an uncaught signal.
+  def termsig: () -> Integer?
+
+  # Returns the system-dependent integer status of `self`:
+  def to_i: () -> Integer
+
+  # Returns a string representation of `self`:
+  def to_s: () -> String
+end

@@ -1,0 +1,34 @@
+--- Turns on HLS streaming in the surrounding location.
+--- Valid contexts: `location`.
+---@directive hls
+---@syntax hls;
+
+--- Sets the maximum number and size of buffers that are used for reading and writing data frames.
+--- Valid contexts: `http, server, location`.
+---@directive hls_buffers
+---@syntax hls_buffers number size;
+
+--- This directive appeared in version 1.5.12.
+--- Valid contexts: `http, server, location`.
+---@directive hls_forward_args
+---@syntax hls_forward_args on | off;
+
+--- Defines the default fragment length for playlist URIs requested without the “len” argument.
+--- Valid contexts: `http, server, location`.
+---@directive hls_fragment
+---@syntax hls_fragment time;
+
+--- Sets the initial size of the buffer used for processing MP4 and MOV files.
+--- Valid contexts: `http, server, location`.
+---@directive hls_mp4_buffer_size
+---@syntax hls_mp4_buffer_size size;
+
+--- During metadata processing, a larger buffer may become necessary. Its size cannot exceed the specified size, or else nginx will return the server error 500 (Internal Server Error), and log the following message:
+--- Valid contexts: `http, server, location`.
+---@directive hls_mp4_max_buffer_size
+---@syntax hls_mp4_max_buffer_size size;
+
+--- Turns on HLS streaming in the surrounding location.
+--- Valid contexts: `location`.
+---@directive ngx_http_hls_module
+---@syntax hls;

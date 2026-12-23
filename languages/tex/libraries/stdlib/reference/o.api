@@ -1,0 +1,104 @@
+--- Insert Ø in text mode. Terminate the control word with `{}` before another letter.
+---@directive O
+---@syntax \O
+
+--- Insert Œ in text mode. Terminate the control word with `{}` before another letter.
+---@directive OE
+---@syntax \OE
+
+--- uppercase Greek letter (ordinary).
+---@directive Omega
+---@syntax \Omega
+
+--- Adds the current option to the list of unused options. Can only be used within the code argument of either \DeclareOption or \DeclareOption*.
+---@directive OptionNotUsed
+---@syntax \OptionNotUsed
+
+--- Insert ø in text mode. Terminate the control word with `{}` before another letter.
+---@directive o
+---@syntax \o
+
+--- The \obeycr command makes a return in the input file (^^M, internally) the same as \\, followed by \relax. So each new line in the input will also be a new line in the output. The \restorecr command restores normal line-breaking behavior.
+---@directive obeycr
+---@syntax \obeycr
+
+--- Selects one- or two-sided layout; default is oneside, except that in the book class the default is twoside.
+---@directive oddsidemargin
+---@syntax \oddsidemargin
+
+--- Dot inside a circle (binary). Similar: variable-sized operator \bigodot.
+---@directive odot
+---@syntax \odot
+
+--- Insert œ in text mode. Terminate the control word with `{}` before another letter.
+---@directive oe
+---@syntax \oe
+
+--- Contour integral, integral with circle in the middle (operator).
+---@directive oint
+---@syntax \oint
+
+--- Finally, the command \oldstylenums{numerals} will typeset so-called ``old-style'' numerals, which have differing heights and depths (and sometimes widths) from the standard ``lining'' numerals, which all have the same height as uppercase letters. LaTeX's default fonts support this, and will respect \textbf (but not other styles; there are no italic old-style numerals in Computer Modern). Many other fonts have old-style numerals also; sometimes package options are provided to make them the default. FAQ entry: https://www.texfaq.org/FAQ-osf.
+---@directive oldstylenums
+---@syntax \oldstylenums
+
+--- Lowercase Greek letter (ordinary).
+---@directive omega
+---@syntax \omega
+
+--- Minus sign, or dash, inside a circle (binary).
+---@directive ominus
+---@syntax \ominus
+
+--- Start a new page and produce single-column output. If the document is given the class option onecolumn then this is the default behavior (Document class options). This command is fragile (\protect).
+---@directive onecolumn
+---@syntax \onecolumn
+
+--- Open a file for reading material, or for writing it. In most engines, the number must be between 0 and 15, as in \openin3; in LuaLaTeX, number can be between 0 and 127.
+---@directive openin
+---@syntax \openin number=filename
+
+--- Required. Follows the \begin{letter}{...}. The argument salutation is mandatory. For instance:
+---@directive opening
+---@syntax \opening{salutation}
+
+--- Open a file for reading material, or for writing it. In most engines, the number must be between 0 and 15, as in \openin3; in LuaLaTeX, number can be between 0 and 127.
+---@directive openout
+---@syntax \openout number=filename
+
+--- Plus sign inside a circle (binary). Similar: variable-sized operator \bigoplus.
+---@directive oplus
+---@syntax \oplus
+
+--- Solidus, or slash, inside a circle (binary).
+---@directive oslash
+---@syntax \oslash
+
+--- Times sign, or cross, inside a circle (binary). Similar: variable-sized operator \bigotimes.
+---@directive otimes
+---@syntax \otimes
+
+--- Produce a rectangle with rounded corners, hereinafter referred to as an oval. The optional argument portion allows you to produce only half or a quarter of the oval. For half an oval take portion to be one of these.
+---@directive oval
+---@syntax \oval(width,height)
+---@example \oval(width,height)[portion]
+
+--- Put a brace over math. For example:@* \overbrace{x+x+\cdots+x}^{\mbox{\(k\) times}}. The result looks like:
+---@directive overbrace
+---@syntax \overbrace
+
+--- Put a left arrow over math. For example: \overleftarrow{a+b}. The result looks like: \overleftarrow{a+b}.
+---@directive overleftarrow
+---@syntax \overleftarrow
+
+--- Put a horizontal line over math. For example: \overline{x+y}. The result looks like: \overline{x+y}.
+---@directive overline
+---@syntax \overline
+
+--- Put a right arrow over math. For example: \overrightarrow{x+y}. The result looks like: \overrightarrow{x+y}.
+---@directive overrightarrow
+---@syntax \overrightarrow
+
+--- Reflected membership epsilon; has the member (relation). Synonym: \ni. Similar: is a member of \in.
+---@directive owns
+---@syntax \owns

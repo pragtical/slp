@@ -1,0 +1,443 @@
+"""
+Removed in Python 3.12. Import `distutils.cmd` for command support. Its public interface includes `Command`.
+"""
+
+class Command:
+  """
+  Abstract base class for defining command classes, the "worker bees" of the Distutils. A useful analogy for command classes is to think of them as subroutines with local variables called "options". The options are "declared" in 'initialize_options()' and "defined" (given their final values, aka "finalized") in 'finalize_options()', both of which must be defined by every command class.
+  """
+
+  dry_run: bool | Literal[0, 1]
+  """
+  Read `value.dry_run` on a `Command` instance. The annotated type is `bool | Literal[0, 1]`.
+  """
+
+  distribution: Distribution
+  """
+  Read `value.distribution` on a `Command` instance. The annotated type is `Distribution`.
+  """
+
+  sub_commands: ClassVar[list[tuple[str, Callable[[Any], bool] | None]]]
+  """
+  Read `value.sub_commands` on a `Command` instance. Handle `None` before using the value.
+  """
+
+  def initialize_options(self) -> None:
+    """
+    Set default values for all the options that this command supports. Note that these defaults may be overridden by other commands, by the setup script, by config files, or by the command-line. Thus, this is not the place to code dependencies between options; generally, 'initialize_options()' implementations are just a bunch of "self.foo = None" assignments.
+    """
+    ...
+
+  def finalize_options(self) -> None:
+    """
+    Set final values for all the options that this command supports. This is always called as late as possible, ie. after any option assignments from the command-line or from other commands have been done. Thus, this is the place to code option dependencies: if 'foo' depends on 'bar', then it is safe to set 'foo' from 'bar' as long as 'foo' still has the same value it was assigned in 'initialize_options()'.
+    """
+    ...
+
+  def run(self) -> None:
+    """
+    A command's raison d'etre: carry out the action it exists to perform, controlled by the options initialized in 'initialize_options()', customized by other commands, the setup script, the command-line, and config files, and finalized in 'finalize_options()'. All terminal output and filesystem interaction should be done by 'run()'.
+    """
+    ...
+
+  def announce(self, msg: str, level: int=1) -> None:
+    """
+    If the current verbosity level is of greater than or equal to 'level' print 'msg' to stdout.
+    """
+    ...
+
+  def debug_print(self, msg: str) -> None:
+    """
+    Print 'msg' to stdout if the global DEBUG (taken from the DISTUTILS_DEBUG environment variable) flag is true.
+    """
+    ...
+
+  def ensure_string(self, option: str, default: str | None=None) -> None:
+    """
+    Ensure that 'option' is a string; if not defined, set it to 'default'.
+    """
+    ...
+
+  def ensure_string_list(self, option: str) -> None:
+    """
+    Ensure that 'option' is a list of strings. If 'option' is currently a string, we split it either on /,\\s* / or /\\s+/, so "foo bar baz", "foo,bar,baz", and "foo, bar baz" all become ["foo", "bar", "baz"].
+    """
+    ...
+
+  def ensure_filename(self, option: str) -> None:
+    """
+    Ensure that 'option' is the name of an existing file.
+    """
+    ...
+
+  def ensure_dirname(self, option: str) -> None:
+    """
+    Delegates to `self._ensure_tested_string(option, os.path.isdir, 'directory name', "'%s' does not exist or is not a directory")`.
+    """
+    ...
+
+  def get_command_name(self) -> str:
+    """
+    Read command name from `Command`.
+    """
+    ...
+
+  def set_undefined_options(self, src_cmd: str, *option_pairs: tuple[str, str]) -> None:
+    """
+    Set the values of any "undefined" options from corresponding option values in some other command object. "Undefined" here means "is None", which is the convention used to indicate that an option has not been changed between 'initialize_options()' and 'finalize_options()'. Usually called from 'finalize_options()' for options that depend on some other command rather than another option of the same command.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['bdist'], create: bool | Literal[0, 1]=1) -> bdist:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['bdist_dumb'], create: bool | Literal[0, 1]=1) -> bdist_dumb:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['bdist_rpm'], create: bool | Literal[0, 1]=1) -> bdist_rpm:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['build'], create: bool | Literal[0, 1]=1) -> build:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['build_clib'], create: bool | Literal[0, 1]=1) -> build_clib:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['build_ext'], create: bool | Literal[0, 1]=1) -> build_ext:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['build_py'], create: bool | Literal[0, 1]=1) -> build_py:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['build_scripts'], create: bool | Literal[0, 1]=1) -> build_scripts:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['check'], create: bool | Literal[0, 1]=1) -> check:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['clean'], create: bool | Literal[0, 1]=1) -> clean:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['config'], create: bool | Literal[0, 1]=1) -> config:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['install'], create: bool | Literal[0, 1]=1) -> install:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['install_data'], create: bool | Literal[0, 1]=1) -> install_data:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['install_egg_info'], create: bool | Literal[0, 1]=1) -> install_egg_info:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['install_headers'], create: bool | Literal[0, 1]=1) -> install_headers:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['install_lib'], create: bool | Literal[0, 1]=1) -> install_lib:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['install_scripts'], create: bool | Literal[0, 1]=1) -> install_scripts:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['register'], create: bool | Literal[0, 1]=1) -> register:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['sdist'], create: bool | Literal[0, 1]=1) -> sdist:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: Literal['upload'], create: bool | Literal[0, 1]=1) -> upload:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def get_finalized_command(self, command: str, create: bool | Literal[0, 1]=1) -> Command:
+    """
+    Wrapper around Distribution's 'get_command_obj()' method: find (create if necessary and 'create' is true) the command object for 'command', call its 'ensure_finalized()' method, and return the finalized command object.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['bdist'], reinit_subcommands: bool | Literal[0, 1]=0) -> bdist:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['bdist_dumb'], reinit_subcommands: bool | Literal[0, 1]=0) -> bdist_dumb:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['bdist_rpm'], reinit_subcommands: bool | Literal[0, 1]=0) -> bdist_rpm:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['build'], reinit_subcommands: bool | Literal[0, 1]=0) -> build:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['build_clib'], reinit_subcommands: bool | Literal[0, 1]=0) -> build_clib:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['build_ext'], reinit_subcommands: bool | Literal[0, 1]=0) -> build_ext:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['build_py'], reinit_subcommands: bool | Literal[0, 1]=0) -> build_py:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['build_scripts'], reinit_subcommands: bool | Literal[0, 1]=0) -> build_scripts:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['check'], reinit_subcommands: bool | Literal[0, 1]=0) -> check:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['clean'], reinit_subcommands: bool | Literal[0, 1]=0) -> clean:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['config'], reinit_subcommands: bool | Literal[0, 1]=0) -> config:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['install'], reinit_subcommands: bool | Literal[0, 1]=0) -> install:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['install_data'], reinit_subcommands: bool | Literal[0, 1]=0) -> install_data:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['install_egg_info'], reinit_subcommands: bool | Literal[0, 1]=0) -> install_egg_info:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['install_headers'], reinit_subcommands: bool | Literal[0, 1]=0) -> install_headers:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['install_lib'], reinit_subcommands: bool | Literal[0, 1]=0) -> install_lib:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['install_scripts'], reinit_subcommands: bool | Literal[0, 1]=0) -> install_scripts:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['register'], reinit_subcommands: bool | Literal[0, 1]=0) -> register:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['sdist'], reinit_subcommands: bool | Literal[0, 1]=0) -> sdist:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: Literal['upload'], reinit_subcommands: bool | Literal[0, 1]=0) -> upload:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: str, reinit_subcommands: bool | Literal[0, 1]=0) -> Command:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def reinitialize_command(self, command: _CommandT, reinit_subcommands: bool | Literal[0, 1]=0) -> _CommandT:
+    """
+    Returns `self.distribution.reinitialize_command(command, reinit_subcommands)`.
+    """
+    ...
+
+  def run_command(self, command: str) -> None:
+    """
+    Run some other command: uses the 'run_command()' method of Distribution, which creates and finalizes the command object if necessary and then invokes its 'run()' method.
+    """
+    ...
+
+  def get_sub_commands(self) -> list[str]:
+    """
+    Determine the sub-commands that are relevant in the current distribution (ie., that need to be run). This is based on the 'sub_commands' class attribute: each tuple in that list may include a method that we call to determine if the subcommand needs to be run for the current distribution. Return a list of command names.
+    """
+    ...
+
+  def warn(self, msg: str) -> None:
+    """
+    Delegates to `log.warn('warning: %s: %s\\n', self.get_command_name(), msg)`.
+    """
+    ...
+
+  def execute(self, func: Callable[[Unpack[_Ts]], Unused], args: tuple[Unpack[_Ts]], msg: str | None=None, level: int=1) -> None:
+    """
+    Delegates to `util.execute(func, args, msg, dry_run=self.dry_run)`.
+    """
+    ...
+
+  def mkpath(self, name: str, mode: int=511) -> None:
+    """
+    Delegates to `dir_util.mkpath(name, mode, dry_run=self.dry_run)`.
+    """
+    ...
+
+  def copy_file(self, infile: StrPath, outfile: _StrPathT, preserve_mode: bool | Literal[0, 1]=1, preserve_times: bool | Literal[0, 1]=1, link: str | None=None, level: Unused=1) -> tuple[_StrPathT | str, bool]:
+    """
+    Copy a file respecting verbose, dry-run and force flags. (The former two default to whatever is in the Distribution object, and the latter defaults to false for commands that don't define it.)
+    """
+    ...
+
+  def copy_file(self, infile: BytesPath, outfile: _BytesPathT, preserve_mode: bool | Literal[0, 1]=1, preserve_times: bool | Literal[0, 1]=1, link: str | None=None, level: Unused=1) -> tuple[_BytesPathT | bytes, bool]:
+    """
+    Copy a file respecting verbose, dry-run and force flags. (The former two default to whatever is in the Distribution object, and the latter defaults to false for commands that don't define it.)
+    """
+    ...
+
+  def copy_tree(self, infile: StrPath, outfile: str, preserve_mode: bool | Literal[0, 1]=1, preserve_times: bool | Literal[0, 1]=1, preserve_symlinks: bool | Literal[0, 1]=0, level: Unused=1) -> list[str]:
+    """
+    Copy an entire directory tree respecting verbose, dry-run, and force flags.
+    """
+    ...
+
+  def move_file(self, src: StrPath, dst: _StrPathT, level: Unused=1) -> _StrPathT | str:
+    """
+    Move a file respecting dry-run flag.
+    """
+    ...
+
+  def move_file(self, src: BytesPath, dst: _BytesPathT, level: Unused=1) -> _BytesPathT | bytes:
+    """
+    Move a file respecting dry-run flag.
+    """
+    ...
+
+  def spawn(self, cmd: Iterable[str], search_path: bool | Literal[0, 1]=1, level: Unused=1) -> None:
+    """
+    Spawn an external command respecting dry-run flag.
+    """
+    ...
+
+  def make_archive(self, base_name: str, format: str, root_dir: StrOrBytesPath | None=None, base_dir: str | None=None, owner: str | None=None, group: str | None=None) -> str:
+    """
+    Returns `archive_util.make_archive(base_name, format, root_dir, base_dir, dry_run=self.dry_run, owner=owner, group=group)`.
+    """
+    ...
+
+  def make_archive(self, base_name: StrPath, format: str, root_dir: StrOrBytesPath, base_dir: str | None=None, owner: str | None=None, group: str | None=None) -> str:
+    """
+    Returns `archive_util.make_archive(base_name, format, root_dir, base_dir, dry_run=self.dry_run, owner=owner, group=group)`.
+    """
+    ...
+
+  def make_file(self, infiles: str | list[str] | tuple[str, ...], outfile: StrOrBytesPath, func: Callable[[Unpack[_Ts]], Unused], args: tuple[Unpack[_Ts]], exec_msg: str | None=None, skip_msg: str | None=None, level: Unused=1) -> None:
+    """
+    Special case of 'execute()' for operations that process one or more input files and generate one output file. Works just like 'execute()', except the operation is skipped and a different message printed if 'outfile' already exists and is newer than all files listed in 'infiles'. If the command defined 'self.force', and it is true, then the command is unconditionally run -- does no timestamp checks.
+    """
+    ...
+
+  def ensure_finalized(self) -> None:
+    """
+    Ensure finalized using `Command`. Use `cmd.Command.ensure_finalized` from `distutils.cmd`.
+    """
+    ...
+
+  def dump_options(self, header=None, indent: str='') -> None:
+    """
+    Serialize options for `Command`.
+    """
+    ...

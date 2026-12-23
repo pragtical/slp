@@ -1,0 +1,18 @@
+--- The embed element provides an integration point for an external (typically non-HTML) application or interactive content.
+---@element embed
+
+--- The URL of the resource being embedded.
+---@attribute src
+---@scope embed
+
+--- The MIME type to use to select the plug-in to instantiate.
+---@attribute type
+---@scope embed
+
+--- The displayed width of the resource, in CSS pixels. This must be an absolute value; percentages are _not_ allowed.
+---@attribute width
+---@scope embed
+
+--- The displayed height of the resource, in CSS pixels. This must be an absolute value; percentages are _not_ allowed.
+---@attribute height
+---@scope embed

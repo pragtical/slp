@@ -1,0 +1,24 @@
+--- Sets a Perl handler for the given location.
+--- Valid contexts: `location, limit_except`.
+---@directive ngx_http_perl_module
+---@syntax perl module::function|'sub { ... }';
+
+--- Sets a Perl handler for the given location.
+--- Valid contexts: `location, limit_except`.
+---@directive perl
+---@syntax perl module::function|'sub { ... }';
+
+--- Sets an additional path for Perl modules.
+--- Valid contexts: `http`.
+---@directive perl_modules
+---@syntax perl_modules path;
+
+--- Defines the name of a module that will be loaded during each reconfiguration. Several perl_require directives can be present.
+--- Valid contexts: `http`.
+---@directive perl_require
+---@syntax perl_require module;
+
+--- Installs a Perl handler for the specified variable.
+--- Valid contexts: `http`.
+---@directive perl_set
+---@syntax perl_set $variable module::function|'sub { ... }';

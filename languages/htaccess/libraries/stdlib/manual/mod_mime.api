@@ -1,0 +1,79 @@
+--- Maps the given filename extensions to the specified content charset
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive AddCharset
+---@syntax AddCharset charset extension [extension] ...
+
+--- Maps the given filename extensions to the specified encoding type
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive AddEncoding
+---@syntax AddEncoding encoding extension [extension] ...
+
+--- Maps the filename extensions to the specified handler
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive AddHandler
+---@syntax AddHandler handler-name extension [extension] ...
+
+--- Maps filename extensions to the filters that will process client requests
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive AddInputFilter
+---@syntax AddInputFilter filter[;filter...] extension [extension] ...
+
+--- Maps the given filename extension to the specified content language
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive AddLanguage
+---@syntax AddLanguage language-tag extension [extension] ...
+
+--- Maps filename extensions to the filters that will process responses from the server
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive AddOutputFilter
+---@syntax AddOutputFilter filter[;filter...] extension [extension] ...
+
+--- Maps the given filename extensions onto the specified content type
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive AddType
+---@syntax AddType media-type extension [extension] ...
+
+--- Defines a default language-tag to be sent in the Content-Language header field for all resources in the current context that have not been assigned a language-tag by some other means.
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive DefaultLanguage
+---@syntax DefaultLanguage language-tag
+
+--- The types of files that will be included when searching for a matching file with MultiViews
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive MultiviewsMatch
+---@syntax MultiviewsMatch Any|NegotiatedOnly|Filters|Handlers [Handlers|Filters]
+
+--- Removes any character set associations for a set of file extensions
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive RemoveCharset
+---@syntax RemoveCharset extension [extension] ...
+
+--- Removes any content encoding associations for a set of file extensions
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive RemoveEncoding
+---@syntax RemoveEncoding extension [extension] ...
+
+--- Removes any handler associations for a set of file extensions
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive RemoveHandler
+---@syntax RemoveHandler extension [extension] ...
+
+--- Removes any input filter associations for a set of file extensions
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive RemoveInputFilter
+---@syntax RemoveInputFilter extension [extension] ...
+
+--- Removes any language associations for a set of file extensions
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive RemoveLanguage
+---@syntax RemoveLanguage extension [extension] ...
+
+--- Removes any output filter associations for a set of file extensions
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive RemoveOutputFilter
+---@syntax RemoveOutputFilter extension [extension] ...
+
+--- Removes any content type associations for a set of file extensions
+--- Module `mod_mime`. Requires `AllowOverride FileInfo`.
+---@directive RemoveType
+---@syntax RemoveType extension [extension] ...

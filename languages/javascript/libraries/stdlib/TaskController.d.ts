@@ -1,0 +1,22 @@
+/**
+ * The **`TaskController`** interface of the Prioritized Task Scheduling API represents a controller object that can be used to both abort and change the priority of one or more prioritized tasks. If there is no need to change task priorities, then AbortController can be used instead.
+ */
+declare class TaskController extends AbortController {
+
+  /**
+   * The **`setPriority()`** method of the TaskController interface can be called to set a new priority for this controller's signal. If a prioritized task is configured to use the signal, this will also change the task priority.
+   */
+  setPriority(priority: TaskPriority): void;
+
+  /**
+   * Prototype shared by instances of `TaskController`. Use it to inspect the instance API.
+   */
+  static prototype: TaskController;
+
+  /**
+   * Construct an instance with `new TaskController(init)`.
+   *
+   * The **`TaskController`** interface of the Prioritized Task Scheduling API represents a controller object that can be used to both abort and change the priority of one or more prioritized tasks. If there is no need to change task priorities, then AbortController can be used instead.
+   */
+  constructor(init?: TaskControllerInit);
+}

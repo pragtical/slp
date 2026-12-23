@@ -1,0 +1,131 @@
+// Write `a1`, `a2`... to the console, or to the file `f`, or to a string, according to the `format` string. `printf` and `fprintf` return the number of bytes written, `sprintf` returns the resulting string.
+fn printf(format: str, a1: T1, a2: T2...): int
+
+// Write `a1`, `a2`... to the console, or to the file `f`, or to a string, according to the `format` string. `printf` and `fprintf` return the number of bytes written, `sprintf` returns the resulting string.
+fn fprintf(f: __file, format: str, a1: T1, a2: T2...): int
+
+// Write `a1`, `a2`... to the console, or to the file `f`, or to a string, according to the `format` string. `printf` and `fprintf` return the number of bytes written, `sprintf` returns the resulting string.
+fn sprintf(format: str, a1: T1, a2: T2...): str
+
+// Read `a1`, `a2`... from the console, or from the file `f`, or from the string `buf`, according to the `format` string. `T1`, `T2`... should be ordinal, or real, or string types. Return the number of values read.
+fn scanf(format: str, a1: ^T1, a2: ^T2...): int
+
+// Read `a1`, `a2`... from the console, or from the file `f`, or from the string `buf`, according to the `format` string. `T1`, `T2`... should be ordinal, or real, or string types. Return the number of values read.
+fn fscanf(f: __file, format: str, a1: ^T1, a2: ^T2...): int
+
+// Read `a1`, `a2`... from the console, or from the file `f`, or from the string `buf`, according to the `format` string. `T1`, `T2`... should be ordinal, or real, or string types. Return the number of values read.
+fn sscanf(buf, format: str, a1: ^T1, a2: ^T2...): int
+
+// Rounding to the nearest integer
+fn round(x: real): int
+
+// Rounding towards zero
+fn trunc(x: real): int
+
+// Rounding upwards
+fn ceil(x: real): int
+
+// Rounding downwards
+fn floor(x: real): int
+
+// Absolute value
+fn abs(x: int): int
+
+// Absolute value
+fn fabs(x: real): real
+
+// Square root
+fn sqrt(x: real): real
+
+// Sine
+fn sin(x: real): real
+
+// Cosine
+fn cos(x: real): real
+
+// Arctangent
+fn atan(x: real): real
+
+// Arctangent of y / x
+fn atan2(y, x: real): real
+
+// Exponent
+fn exp(x: real): real
+
+// Natural logarithm
+fn log(x: real): real
+
+// Allocates memory for a variable of type `T`, initializes it with zeros (or with the value `x` if specified) and returns a pointer to it.
+fn new(T [, x: T]): ^T
+
+// Constructs a dynamic array of `length` items of type `T` initialized with zeroes.
+fn make([]T, length: int): []T
+
+// Constructs an empty map with item type `T` indexed by keys of type `K`.
+fn make(map[K]T): map[K]T
+
+// Constructs a fiber and prepares it for calling the function `f`. The actual execution starts on the first call to `resume`.
+fn make(fiber, f: fn()): fiber
+
+// Constructs a copy of the string `a`.
+fn copy(a: str): str
+
+// Constructs a copy of the dynamic array `a`.
+fn copy(a: []T): []T
+
+// Constructs a copy of the map `m`.
+fn copy(m: map[K]T): map[K]T
+
+// Appends `x` to the dynamic array `a`. `x` must be of a type implicitly convertible to `T` and not equivalent to `[...]T` or `[]T`. If `len(a) + 1 <= cap(a)`, the dynamic array `a` is altered and returned. Otherwise, a new dynamic array is constructed and returned.
+fn append(a: []T, x: T): []T
+
+// Appends all items of `x` to the dynamic array `a`. If `len(a) + len(x) <= cap(a)`, the dynamic array `a` is altered and returned. Otherwise, a new dynamic array is constructed and returned.
+fn append(a: []T, x: ([...]T | []T)): []T
+
+// Inserts `x` into the dynamic array `a` at position `index`. `x` must be of a type implicitly convertible to `T`. If `len(a) + 1 <= cap(a)`, the dynamic array `a` is altered and returned. Otherwise, a new dynamic array is constructed and returned.
+fn insert(a: []T, index: int, x: T): []T
+
+// Deletes an item at position `index` from the dynamic array `a` and returns this dynamic array.
+fn delete(a: []T, index: int): []T
+
+// Deletes an item indexed by `key` from the map `m` and returns this map.
+fn delete(m: map[K]T, key: K): map[K]T
+
+// Constructs a copy of the part of the dynamic array or string `a` starting at `startIndex` and ending before `endIndex`. If `endIndex` is omitted, it is treated as equal to `len(a)`. If `endIndex` is negative, `len(a)` is implicitly added to it.
+fn slice(a: ([]T | str), startIndex [, endIndex]: int): ([]T | str)
+
+// Sorts the dynamic array `d` in ascending order as determined by the `compare` function. This function should return a negative number when `a^ < b^`, a positive number when `a^ > b^` and zero when `a^ == b^`.
+fn sort(d: []T, compare: fn (a, b: ^T): int)
+
+// Sorts the dynamic array `d` in ascending or descending order as determined by the `ascending` flag. The type `T` should be either a comparable type, or a structure type that has a field named `fieldName` of a comparable type. Generally performs faster than (1).
+fn sort(d: []T, ascending: bool [, fieldName])
+
+// Returns the length of `a`, where `a` can be an array, a dynamic array, a map or a string. For strings, the length does not include the terminating `'\0'` character.
+fn len(a: ([...]T | []T | map[K]T | str)): int
+
+// Returns the capacity of the dynamic array or string `a`, i.e., the number of items for which memory is allocated in `a`. For strings, the capacity includes the terminating `'\0'` character.
+fn cap(a: ([]T | str)): int
+
+// Returns the size of type `T ` in bytes.
+fn sizeof(T | a: T): int
+
+// Checks whether a dynamic array, map, interface, function variable or fiber has been initialized with some value.
+fn valid(a: ([]T | map[K]T | interface{...} | fn (...): T | fiber)): bool
+
+// Checks whether the map `m` has an item indexed by `key`.
+fn validkey(m: map[K]T, key: K): bool
+
+// Returns a dynamic array of the keys that index the items of the map `m`.
+fn keys(m: map[K]T): []K
+
+// Starts or resumes the execution of the fiber `fib`. If `fib` is omitted, the parent fiber of the current fiber is resumed. If the fiber to be resumed is dead or does not exist, the current fiber continues execution.
+fn resume([fib: fiber])
+
+// Collects the garbage immediately. The collector runs on its own as the heap grows, so an explicit call is only needed to reclaim memory at a specific moment or to get an up-to-date `memusage()` reading.
+fn gc()
+
+// Returns the size of the allocated heap memory in bytes. The garbage that has not been collected yet is still counted as allocated, so call `gc()` first to measure the live memory.
+fn memusage(): int
+
+// Terminates the program, exiting with exit code `code`, and an optional error message `msg`.
+fn exit(code: int, msg: str = "")

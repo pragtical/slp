@@ -1,0 +1,95 @@
+--- Immediately close a matching connection. Use `respond` or `error` when the client should receive a response.
+---@directive abort
+
+--- Serve an ACME endpoint for an internal certificate authority. Select the CA and restrict which names clients can request.
+---@directive acme_server
+
+--- Require HTTP Basic authentication. Supply usernames and password hashes and serve the site over HTTPS.
+---@directive basic_auth
+
+--- Restrict listeners to particular local interfaces, for example `bind 127.0.0.1`. Apply consistently across sites sharing a port.
+---@directive bind
+
+--- Raise a handler error and enter the site’s `handle_errors` routes. For example, `error /private/* 403` denies a path.
+---@directive error
+
+--- Check authorization with an upstream before serving a request. Configure `uri` and the identity headers to copy on success.
+---@directive forward_auth
+
+--- Select a registered filesystem for subsequent handlers. Pair it with `root` to specify the base path.
+---@directive fs
+
+--- Define an error route. Use `{err.status_code}` to select a response for the status that triggered it.
+---@directive handle_errors
+
+--- Strip the matching prefix before running nested handlers, for example `handle_path /assets/* { … }`.
+---@directive handle_path
+
+--- Expand a snippet or include a file before parsing. File paths are relative to the file containing this directive.
+---@directive import
+
+--- Inspect a handler’s response and replace matching responses with another handler chain.
+---@directive intercept
+
+--- Run a named route from the current handler chain. Define the route once to share it among sites.
+---@directive invoke
+
+--- Enable HTTP access logging for a site. Configure output and format in the directive block.
+---@directive log
+
+--- Attach a structured field to the access log, for example `log_append trace_id {http.request.uuid}`.
+---@directive log_append
+
+--- Override the severity of matching access log entries without changing the site’s other requests.
+---@directive log_level
+
+--- Select which named access logs receive matching requests.
+---@directive log_name
+
+--- Exclude matched requests from access logs. For example, `log_skip /health` suppresses a periodic probe.
+---@directive log_skip
+
+--- Map an input placeholder to one or more output placeholders. Include a default for inputs that do not match.
+---@directive map
+
+--- Change the request method before passing it downstream. Limit it with a matcher when only part of the site needs rewriting.
+---@directive method
+
+--- Expose a metrics endpoint. Restrict access to monitoring clients and enable metrics collection globally.
+---@directive metrics
+
+--- Forward PHP requests to a FastCGI server. Pair `php_fastcgi localhost:9000` with the site root and `file_server`.
+---@directive php_fastcgi
+
+--- Send resource hints to the client. Support for HTTP/2 server push depends on the browser and Caddy version.
+---@directive push
+
+--- Control how the incoming body is read. A `max_size` limit rejects oversized requests with status 413.
+---@directive request_body
+
+--- Modify request headers for downstream handlers. Prefix a field name with a minus sign to remove it.
+---@directive request_header
+
+--- Change the internal request URI without redirecting the client, for example `rewrite /old /new`.
+---@directive rewrite
+
+--- Group handlers in literal order. Use when the default directive order would run a handler too early.
+---@directive route
+
+--- Render supported response bodies as templates. Apply only to trusted template content.
+---@directive templates
+
+--- Set limits for reading requests, writing responses and keeping connections idle on the server.
+---@directive timeouts
+
+--- Create tracing spans for requests. Configure the tracing exporter before collecting data.
+---@directive tracing
+
+--- Rewrite to the first existing file under the site root. `try_files {path} /index.html` provides a fallback for client routing.
+---@directive try_files
+
+--- Transform the URI. For example, `uri strip_prefix /api` removes a path prefix before proxying.
+---@directive uri
+
+--- Set request-scoped data for later handlers and read it as `{vars.name}`.
+---@directive vars

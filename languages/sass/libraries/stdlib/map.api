@@ -1,0 +1,34 @@
+--- Import `sass:map` with `@use` to query or combine immutable key-value collections.
+---@module map
+---@container map
+---@requires sass:map @use "sass:map";
+
+--- Look up a key and return its value or `null`. Extra keys can traverse nested maps in Dart Sass.
+---@function get(map, key, keys...)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return value
+
+--- Collect all keys in map order. The result can be traversed with `@each`.
+---@function keys(map)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return list
+
+--- Return a list of values in the same order as the corresponding keys.
+---@function values(map)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return list
+
+--- Test for a key, including keys whose value is explicitly `null`.
+---@function has-key(map, key, keys...)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return bool
+
+--- Return a combined map. Values from the second map replace those with matching keys in the first.
+---@function merge(map1, map2)
+---@scope map
+---@requires sass:map @use "sass:map";
+---@return map

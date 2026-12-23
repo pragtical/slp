@@ -1,0 +1,3 @@
+--- Use `@assert` for a checked condition.
+---@function assert(condition: bool)
+---@return void

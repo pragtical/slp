@@ -1,0 +1,35 @@
+--- Reverses the order of the bits in every byte of a register.
+---@instruction brev8
+---@syntax brev8 xd, xs1
+---@provider RISC-V · Zbkb
+---@example brev8 a0, a1
+
+--- Combine the low halves of two source registers.
+---@instruction pack
+---@syntax pack xd, xs1, xs2
+---@provider RISC-V · Zbkb
+---@example pack a0, a1, a2
+
+--- Combine the low bytes and zero-extend the result.
+---@instruction packh
+---@syntax packh xd, xs1, xs2
+---@provider RISC-V · Zbkb
+---@example packh a0, a1, a2
+
+--- Combine the low halfwords and sign-extend the word.
+---@instruction packw
+---@syntax packw xd, xs1, xs2
+---@provider RISC-V · Zbkb · RV64
+---@example packw a0, a1, a2
+
+--- Gathers bits from the high and low halves of the source word into odd/even bit positions in the destination word. It is the inverse of the zip instruction. This instruction is available only on RV32.
+---@instruction unzip
+---@syntax unzip xd, xs1
+---@provider RISC-V · Zbkb · RV32
+---@example unzip a0, a1
+
+--- Scatters all of the odd and even bits of a source word into the high and low halves of a destination word. It is the inverse of the unzip instruction. This instruction is available only on RV32.
+---@instruction zip
+---@syntax zip xd, xs1
+---@provider RISC-V · Zbkb · RV32
+---@example zip a0, a1

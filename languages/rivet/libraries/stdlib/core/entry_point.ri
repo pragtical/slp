@@ -1,0 +1,2 @@
+/// Access `ARGS` from `core`.
+pub var ARGS: []string;

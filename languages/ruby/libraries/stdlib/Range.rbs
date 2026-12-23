@@ -1,0 +1,114 @@
+# A Range object represents a collection of values that are between given begin and end values.
+class Range < Enumerable,Object
+
+  # Returns the object that defines the beginning of `self`.
+  def begin: () -> Elem
+
+  # Returns an element from `self` selected by a binary search.
+  def bsearch: () -> ::Enumerator[Elem, Elem?]
+
+  # Returns an element from `self` selected by a binary search.
+  def bsearch: () { (Elem) -> (true | false) } -> Elem?
+
+  # Returns an element from `self` selected by a binary search.
+  def bsearch: () { (Elem) -> ::Integer } -> Elem?
+
+  # Returns `true` if the given argument is within `self`, `false` otherwise.
+  def cover?: (untyped obj) -> bool
+
+  # With a block given, passes each element of `self` to the block:
+  def each: () { (Elem arg0) -> untyped } -> Range
+
+  # With a block given, passes each element of `self` to the block:
+  def each: () -> ::Enumerator[Elem, self]
+
+  # Returns the object that defines the end of `self`.
+  def end: () -> Elem
+
+  # Returns `true` if `self` excludes its end value; `false` otherwise:
+  def exclude_end?: () -> bool
+
+  # With no argument, returns the first element of `self`, if it exists:
+  def first: () -> Elem
+
+  # With no argument, returns the first element of `self`, if it exists:
+  def first: (Integer n) -> ::Array[Elem]
+
+  # Returns the integer hash value for `self`. Two range objects `r0` and `r1` have the same hash value if and only if `r0.eql?(r1)`.
+  def hash: () -> Integer
+
+  # Returns `true` if `object` is an element of `self`, `false` otherwise:
+  def include?: (untyped obj) -> bool
+
+  # Returns a new range based on the given objects `begin` and `end`. Optional argument `exclude_end` determines whether object `end` is included as the last object in the range:
+  def initialize: (Elem from, Elem to, ?boolish exclude_end) -> void
+
+  # Returns a string representation of `self`, including `begin.inspect` and `end.inspect`:
+  def inspect: () -> String
+
+  # With no argument, returns the last element of `self`, if it exists:
+  def last: () -> Elem
+
+  # With no argument, returns the last element of `self`, if it exists:
+  def last: (Integer n) -> ::Array[Elem]
+
+  # Returns the maximum value in `self`, using method `#<=>` or a given block for comparison.
+  def max: () -> Elem
+
+  # Returns the maximum value in `self`, using method `#<=>` or a given block for comparison.
+  def max: () { (Elem a, Elem b) -> Integer } -> Elem
+
+  # Returns the maximum value in `self`, using method `#<=>` or a given block for comparison.
+  def max: (Integer n) -> ::Array[Elem]
+
+  # Returns the maximum value in `self`, using method `#<=>` or a given block for comparison.
+  def max: (Integer n) { (Elem a, Elem b) -> Integer } -> ::Array[Elem]
+
+  # Returns the minimum value in `self`, using method `#<=>` or a given block for comparison.
+  def min: () -> Elem
+
+  # Returns the minimum value in `self`, using method `#<=>` or a given block for comparison.
+  def min: () { (Elem a, Elem b) -> Integer } -> Elem
+
+  # Returns the minimum value in `self`, using method `#<=>` or a given block for comparison.
+  def min: (Integer n) -> ::Array[Elem]
+
+  # Returns the minimum value in `self`, using method `#<=>` or a given block for comparison.
+  def min: (Integer n) { (Elem a, Elem b) -> Integer } -> ::Array[Elem]
+
+  # Returns `true` if `range` overlaps with `self`, `false` otherwise:
+  def overlap?: (Range[untyped]) -> bool
+
+  # With a block given, passes each element of `self` to the block in reverse order:
+  def reverse_each: () { (Elem) -> void } -> Range
+
+  # With a block given, passes each element of `self` to the block in reverse order:
+  def reverse_each: () -> ::Enumerator[Elem, self]
+
+  # Returns the count of elements in `self` if both begin and end values are numeric; otherwise, returns `nil`:
+  def size: () -> Integer?
+
+  # Returns the count of elements in `self` if both begin and end values are numeric; otherwise, returns `nil`:
+  def size: () -> Float?
+
+  # Iterates over the elements of range in steps of `s`. The iteration is performed by `+` operator:
+  def step: (?Numeric | int) -> Enumerator[Elem, self]
+
+  # Iterates over the elements of range in steps of `s`. The iteration is performed by `+` operator:
+  def step: (?Numeric | int) { (Elem element) -> void } -> Range
+
+  # Iterates over the elements of range in steps of `s`. The iteration is performed by `+` operator:
+  def step: (untyped) -> Enumerator[Elem, self]
+
+  # Iterates over the elements of range in steps of `s`. The iteration is performed by `+` operator:
+  def step: (untyped) { (Elem element) -> void } -> Range
+
+  # Returns a string representation of `self`, including `begin.to_s` and `end.to_s`:
+  def to_s: () -> String
+
+  # Returns `true` if and only if:
+  def eql?: (untyped obj) -> bool
+
+  # Returns `true` if `object` is an element of `self`, `false` otherwise:
+  def member?: (untyped obj) -> bool
+end

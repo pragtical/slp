@@ -1,0 +1,27 @@
+# Many operating systems allow signals to be sent to running processes. Some signals have a defined effect on the process, while others may be trapped at the code level and acted upon. For example, your process may trap the USR1 signal and use it to toggle debugging, and may use TERM to initiate a controlled shutdown.
+class Signal
+
+  # Returns a list of signal names mapped to the corresponding underlying signal numbers.
+  def list: () -> Hash[String, Integer]
+
+  # Returns a list of signal names mapped to the corresponding underlying signal numbers.
+  def self.list: () -> Hash[String, Integer]
+
+  # Convert signal number to signal name. Returns `nil` if the signo is an invalid signal number.
+  def signame: (int signo) -> String?
+
+  # Convert signal number to signal name. Returns `nil` if the signo is an invalid signal number.
+  def self.signame: (int signo) -> String?
+
+  # Specifies the handling of signals.
+  def trap: (Integer | interned signal) { (Integer) -> void } -> trap_command
+
+  # Specifies the handling of signals.
+  def self.trap: (Integer | interned signal) { (Integer) -> void } -> trap_command
+
+  # Specifies the handling of signals.
+  def trap: (Integer | interned signal, trap_command command) -> trap_command
+
+  # Specifies the handling of signals.
+  def self.trap: (Integer | interned signal, trap_command command) -> trap_command
+end

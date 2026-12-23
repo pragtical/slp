@@ -1,0 +1,3 @@
+--- Opaque object that can be used in a loop and accessed via `[num]`.
+---@class range
+---@container range

@@ -1,0 +1,192 @@
+<*
+  Use `import std::encoding::pem;` for pem support. The module provides `PemHeader`, `create`, `decode` and `encode`.
+*>
+module std::encoding::pem;
+
+  <*
+    Alias for `String[2]` in `std::encoding::pem`.
+  *>
+  alias PemHeader;
+  <*
+    Default width in `encoding/pem`, defined as `64`.
+  *>
+  const DEFAULT_WIDTH;
+
+  <*
+    A safe, default tag to use per RFC 1421's rules.
+  *>
+  const String DEFAULT_TAG;
+
+  <*
+    Failure indicating body required. Match `BODY_REQUIRED` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse BODY_REQUIRED;
+
+  <*
+    Failure indicating headers required. Match `HEADERS_REQUIRED` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse HEADERS_REQUIRED;
+
+  <*
+    Failure indicating header key required. Match `HEADER_KEY_REQUIRED` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse HEADER_KEY_REQUIRED;
+
+  <*
+    Failure indicating header value required. Match `HEADER_VALUE_REQUIRED` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse HEADER_VALUE_REQUIRED;
+
+  <*
+    Failure indicating invalid body. Match `INVALID_BODY` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse INVALID_BODY;
+
+  <*
+    Failure indicating invalid format. Match `INVALID_FORMAT` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse INVALID_FORMAT;
+
+  <*
+    Failure indicating invalid header. Match `INVALID_HEADER` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse INVALID_HEADER;
+
+  <*
+    Failure indicating invalid header key. Match `INVALID_HEADER_KEY` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse INVALID_HEADER_KEY;
+
+  <*
+    Failure indicating invalid post eb. Match `INVALID_POST_EB` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse INVALID_POST_EB;
+
+  <*
+    Failure indicating invalid pre eb. Match `INVALID_PRE_EB` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse INVALID_PRE_EB;
+
+  <*
+    Failure indicating invalid tag. Match `INVALID_TAG` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse INVALID_TAG;
+
+  <*
+    Failure indicating mismatched tag. Match `MISMATCHED_TAG` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse MISMATCHED_TAG;
+
+  <*
+    Failure indicating missing body. Match `MISSING_BODY` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse MISSING_BODY;
+
+  <*
+    Failure indicating missing header key. Match `MISSING_HEADER_KEY` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse MISSING_HEADER_KEY;
+
+  <*
+    Failure indicating missing header value. Match `MISSING_HEADER_VALUE` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse MISSING_HEADER_VALUE;
+
+  <*
+    Failure indicating missing post eb. Match `MISSING_POST_EB` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse MISSING_POST_EB;
+
+  <*
+    Failure indicating missing tag. Match `MISSING_TAG` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse MISSING_TAG;
+
+  <*
+    Failure indicating tag required. Match `TAG_REQUIRED` when handling an optional result from `std::encoding::pem`.
+  *>
+  excuse TAG_REQUIRED;
+
+  <*
+    Duplicate a `Pem` container and allocate copies of its members using the given allocator.
+
+    @param [&inout] allocator : "The allocator to use when copying the `Pem` members."
+  *>
+  fn Pem Pem.copy(&self, Allocator allocator);
+
+  <*
+    Create a new PEM object from a few inputs. Each input (i.e., tag, data, and headers) is copied to a new memory location.
+    The PEM object itself is not allocated in-memory, but is a simple container that points to each value that _is_.
+
+    Key-Value pairs for headers are provided in sequence as variadic arguments: `"key", "value", "key2", "value2", ...`
+
+    Created PEMs that are not temporary should be destroyed with `Pem.free`.
+
+    @param [&inout] allocator : "The allocator to use when copying the provided PEM object's fields."
+    @param [in] data : "The body data of the PEM."
+    @param [in] tag : "The tag value to use within the PEM's Encapsulation Boundary."
+
+    @return "A new PEM object."
+  *>
+  fn Pem create(Allocator allocator, char[] data, String tag, PemHeader... args);
+
+  <*
+    Attempt to decode an input string into one or more `Pem` objects. If the input contains any non-PEM or otherwise
+    invalid data, then this will throw an error. Ideally, this function is used to decode PEM files explicitly, lest
+    the caller need to be sure they're only providing PEM data +/- some intermediate whitespace.
+
+    @param [&inout] allocator : "The allocator to use when creating the `Pem` outputs and members."
+    @param [in] input : "The string to parse one or more PEM blobs from."
+
+    @return "An array of decoded `Pem` objects, depending on how many were present in the input (separated optionally by whitespace)."
+  *>
+  fn Pem[]? decode(Allocator allocator, String input);
+
+  <*
+    Encodes a set of input data into a `String` containing the PEM-encoded data.
+
+    @param [&inout] allocator : "The allocator to use when creating the final output string."
+    @param [in] data : "The body data for the output PEM."
+    @param [in] tag : "The tag "
+  *>
+  fn String? encode(Allocator allocator, char[] data, String tag, PemHeader... headers, bool use_crlf = false);
+
+  <*
+    Encode many inputs to a single output string that represents chained/sequential PEM objects in the order they were provided.
+    The length of the `bodies` and `tags` array must be equal.
+    If headers are provided, they must be arrays of String objects, matching both the number of tags and the number of bodies.
+
+    @param [&inout] allocator : "The allocator to use when creating the final output string."
+    @param [in] bodies : "An ordered array of binary arrays, each representing the body of a single PEM."
+    @param [in] tags : "An ordered array of tag strings, each representing the tag of a single PEM."
+
+    @return "A new `String`, allocated with `allocator`, that contains all PEM objects in the order they were given."
+  *>
+  fn String? encode_many(Allocator allocator, char[][] bodies, String[] tags, PemHeader[]... pem_headers, bool use_crlf = false);
+
+  <*
+    Encodes a single `Pem` object into a new PEM-formatted string.
+
+    @param pem : "The pem object to encode"
+    @param [&inout] allocator : "The allocator to use for allocating the final encoded string."
+  *>
+  fn String? encode_pem(Pem pem, Allocator allocator, bool use_crlf = false);
+
+  <*
+    @param [in] key
+    @param [in] value
+
+    @require key.len > 0 : "Key was empty"
+    @require value.len > 0 : "Value was empty"
+  *>
+  fn void Pem.add_header(&self, String key, String value);
+
+  <*
+    Safely destroys a `Pem` and deallocate all of its members. This should always be explicitly called when not using `tmem`.
+  *>
+  fn void Pem.free(&self);
+
+  <*
+    Represents a PEM object in memory, with a reference to the body data, tag value, and optional headers.
+  *>
+  struct Pem;

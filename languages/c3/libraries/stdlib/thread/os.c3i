@@ -1,0 +1,552 @@
+<*
+Use `import std::thread::os;` to access the target-specific declarations supported by your build.
+*>
+module std::thread::os;
+
+  <*
+    Alias for `Pthread_cond_t` in `std::thread::os`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias NativeConditionVariable;
+
+  <*
+    Alias for `Pthread_once_t` in `std::thread::os`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias NativeOnceFlag;
+
+  <*
+    Alias for `NativeMutex` in `std::thread::os`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias NativeTimedMutex;
+
+  <*
+    Use the named platform constant `os::ANDROID_LINUX`. A target definition is `env::LINUX || env::ANDROID`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const ANDROID_LINUX;
+
+  <*
+    Call `native_thread_current` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)` or `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn NativeThread native_thread_current();
+
+  <*
+    Call `NativeMutex.is_initialized` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)` or `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn bool NativeMutex.is_initialized(&self);
+
+  <*
+    @require mtx.initialized : "Mutex was not initialized"
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn bool NativeMutex.try_lock(&mtx);
+
+  <*
+    Call `NativeMutex.try_lock` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  fn bool NativeMutex.try_lock(&mutex);
+
+  <*
+    @require self.is_initialized() : "Mutex was not initialized"
+
+    Availability: `@feat(POSIX)`.
+  *>
+  fn bool NativeMutex.try_lock(&self);
+
+  <*
+    Call `NativeThread.equals` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)` or `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn bool NativeThread.equals(thread, NativeThread other);
+
+  <*
+    Call `NativeThread.set_priority` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn bool NativeThread.set_priority(&self, ThreadPriority priority);
+
+  <*
+    @require mtx.initialized : "Mutex was not initialized"
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn bool NativeTimedMutex.try_lock(&mtx);
+
+  <*
+    @return "the exit value of the thread"
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn int NativeThread.join(thread);
+
+  <*
+    Call `NativeThread.join` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  fn int? NativeThread.join(self);
+
+  <*
+    @return "the return value of the thread"
+    @return? thread::THREAD_NOT_FOUND : "If the thread was not found"
+
+    Availability: `@feat(POSIX)`.
+  *>
+  fn int? NativeThread.join(thread);
+
+  <*
+    Call `NativeConditionVariable.broadcast` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void NativeConditionVariable.broadcast(&cond);
+
+  <*
+    Call `NativeConditionVariable.broadcast` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  fn void NativeConditionVariable.broadcast(&self);
+
+  <*
+    Call `NativeConditionVariable.destroy` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void NativeConditionVariable.destroy(&cond);
+
+  <*
+    Call `NativeConditionVariable.destroy` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  fn void NativeConditionVariable.destroy(&self);
+
+  <*
+    Call `NativeConditionVariable.signal` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void NativeConditionVariable.signal(&cond);
+
+  <*
+    Call `NativeConditionVariable.signal` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  fn void NativeConditionVariable.signal(&self);
+
+  <*
+    @require mtx.initialized : "Mutex was not initialized"
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void NativeConditionVariable.wait(&cond, NativeMutex* mtx);
+
+  <*
+    @require mtx.initialized : "Mutex was not initialized"
+    @require mtx.owner_thread != win32::getCurrentThreadId() : "Mutex was not unlocked before destroying it"
+    @ensure !mtx.initialized
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn void NativeMutex.destroy(&mtx);
+
+  <*
+    Call `NativeMutex.destroy` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  fn void NativeMutex.destroy(&mutex);
+
+  <*
+    @require self.is_initialized() : "Mutex was not initialized"
+    @ensure !self.is_initialized()
+
+    Availability: `@feat(POSIX)`.
+  *>
+  fn void NativeMutex.destroy(&self);
+
+  <*
+    @require mtx.initialized : "Mutex was not initialized"
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn void NativeMutex.lock(&mtx);
+
+  <*
+    Call `NativeMutex.lock` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  fn void NativeMutex.lock(&mutex);
+
+  <*
+    @require self.is_initialized() : "Mutex was not initialized"
+
+    Availability: `@feat(POSIX)`.
+  *>
+  fn void NativeMutex.lock(&self);
+
+  <*
+    @require mtx.initialized : "Mutex was not initialized"
+    @require mtx.owner_thread == win32::getCurrentThreadId() : "Mutex was not locked by the current thread"
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn void NativeMutex.unlock(&mtx);
+
+  <*
+    Call `NativeMutex.unlock` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  fn void NativeMutex.unlock(&mutex);
+
+  <*
+    @require self.is_initialized() : "Mutex was not initialized"
+
+    Availability: `@feat(POSIX)`.
+  *>
+  fn void NativeMutex.unlock(&self);
+
+  <*
+    Call `NativeOnceFlag.call_once` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)` or `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void NativeOnceFlag.call_once(&flag, OnceFn func);
+
+  <*
+    Call `NativeThread.detach` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void NativeThread.detach(thread);
+
+  <*
+    @require mtx.initialized : "Mutex was not initialized"
+    @require mtx.owner_thread != win32::getCurrentThreadId() : "Mutex was not unlocked before destroying it"
+    @ensure !mtx.initialized
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn void NativeTimedMutex.destroy(&mtx);
+
+  <*
+    @require mtx.initialized : "Mutex was not initialized"
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn void NativeTimedMutex.lock(&mtx);
+
+  <*
+    @require mtx.initialized : "Mutex was not initialized"
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn void NativeTimedMutex.unlock(&mtx);
+
+  <*
+    Call `native_thread_exit` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)` or `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void native_thread_exit(int result);
+
+  <*
+    Call `native_thread_yield` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void native_thread_yield();
+
+  <*
+    Call `NativeConditionVariable.init` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void? NativeConditionVariable.init(&cond);
+
+  <*
+    Call `NativeConditionVariable.init` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  fn void? NativeConditionVariable.init(&self);
+
+  <*
+    Call `NativeConditionVariable.wait` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  fn void? NativeConditionVariable.wait(&self, NativeMutex* mutex);
+
+  <*
+    @require mtx.is_initialized()
+    @return? thread::WAIT_TIMEOUT
+
+    Availability: `@feat(POSIX)`.
+  *>
+  fn void? NativeConditionVariable.wait_timeout(&cond, NativeMutex* mtx, long ms);
+
+  <*
+    @require mtx.initialized : "Mutex was not initialized"
+    @return? thread::WAIT_TIMEOUT
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn void? NativeConditionVariable.wait_timeout(&cond, NativeMutex* mtx, ulong ms);
+
+  <*
+    @require mtx.initialized : "Mutex was not initialized"
+    @return? thread::WAIT_TIMEOUT
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void? NativeConditionVariable.wait_timeout_duration(&cond, NativeMutex* mtx, Duration duration);
+
+  <*
+    @require mtx.initialized : "Mutex was not initialized"
+    @return? thread::WAIT_TIMEOUT
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void? NativeConditionVariable.wait_until(&cond, NativeMutex* mtx, Time time);
+
+  <*
+    Call `NativeConditionVariable.wait_until` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  fn void? NativeConditionVariable.wait_until(&self, NativeMutex* mutex, Time time);
+
+  <*
+    Call `NativeMutex.init` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)` or `@feat(WIN32)`.
+  *>
+  fn void? NativeMutex.init(&mtx, MutexType type);
+
+  <*
+    @require !self.is_initialized() : "Mutex is already initialized"
+    @ensure self.is_initialized()
+
+    Availability: `@feat(POSIX)`.
+  *>
+  fn void? NativeMutex.init(&self, MutexType type);
+
+  <*
+    @require self.is_initialized() : "Mutex was not initialized"
+
+    Availability: `@feat(POSIX)`.
+  *>
+  fn void? NativeMutex.lock_timeout(&self, long ms);
+
+  <*
+    Call `NativeThread.create` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  fn void? NativeThread.create(&self, ThreadFn thread_fn, void* arg, ThreadSettings settings);
+
+  <*
+    Call `NativeThread.create` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn void? NativeThread.create(&thread, ThreadFn func, void* args, ThreadSettings settings);
+
+  <*
+    @require settings.stack_size >= 0
+    @return? thread::INIT_FAILED, thread::INVALID_THREAD_SETTINGS
+
+    Availability: `@feat(POSIX)`.
+  *>
+  fn void? NativeThread.create(&thread, ThreadFn thread_fn, void* arg, ThreadSettings settings);
+
+  <*
+    @require type.timed
+    @require !mtx.initialized : "Mutex is already initialized"
+    @ensure mtx.initialized
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn void? NativeTimedMutex.init(&mtx, MutexType type);
+
+  <*
+    @require mtx.initialized : "Mutex was not initialized"
+    @return? thread::WAIT_TIMEOUT
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn void? NativeTimedMutex.lock_timeout(&mtx, long ms);
+
+  <*
+    Call `native_sleep_nano` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  fn void? native_sleep_nano(NanoDuration nano);
+
+  <*
+    Call `native_sleep_nano` from `std::thread::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn void? native_sleep_nano(NanoDuration ns);
+
+  <*
+    Platform type from `std::thread::os`. Use `os::NativeConditionVariable` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  struct NativeConditionVariable;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::NativeMutex` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  struct NativeMutex;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::NativeOnceFlag` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  struct NativeOnceFlag;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::NativeThread` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  struct NativeThread;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::NativeTimedMutex` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  struct NativeTimedMutex;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::NativeConditionVariable` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  typedef NativeConditionVariable;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::NativeMutex` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  typedef NativeMutex;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::NativeOnceFlag` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  typedef NativeOnceFlag;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::NativeThread` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(!POSIX & !WIN32)` or `@feat(WIN32)`.
+  *>
+  typedef NativeThread;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::NativeTimedMutex` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(!POSIX & !WIN32)`.
+  *>
+  typedef NativeTimedMutex;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::Pthread_attr_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(POSIX)`.
+  *>
+  typedef Pthread_attr_t;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::Pthread_cond_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(POSIX)`.
+  *>
+  typedef Pthread_cond_t;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::Pthread_condattr_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(POSIX)`.
+  *>
+  typedef Pthread_condattr_t;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::Pthread_key_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(POSIX)`.
+  *>
+  typedef Pthread_key_t;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::Pthread_mutex_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)` or `@feat(NETBSD) @feat(!X86_64)` or `@feat(NETBSD) @feat(X86_64)` or `@feat(POSIX)`.
+  *>
+  typedef Pthread_mutex_t;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::Pthread_mutexattr_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(POSIX)`.
+  *>
+  typedef Pthread_mutexattr_t;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::Pthread_once_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)` or `@feat(NETBSD) @feat(!X86_64)` or `@feat(NETBSD) @feat(X86_64)` or `@feat(POSIX)`.
+  *>
+  typedef Pthread_once_t;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::Pthread_rwlock_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(POSIX)`.
+  *>
+  typedef Pthread_rwlock_t;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::Pthread_rwlockattr_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(POSIX)`.
+  *>
+  typedef Pthread_rwlockattr_t;
+
+  <*
+    Platform type from `std::thread::os`. Use `os::Sem_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)` or `@feat(POSIX) @feat(ANDROID)`.
+  *>
+  union Sem_t;

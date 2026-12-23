@@ -1,0 +1,164 @@
+--- This directive appeared in version 1.21.4.
+--- Valid contexts: `stream, server`.
+---@directive ngx_stream_ssl_module
+---@syntax ssl_alpn protocol ...;
+
+--- This directive appeared in version 1.21.4.
+--- Valid contexts: `stream, server`.
+---@directive ssl_alpn
+---@syntax ssl_alpn protocol ...;
+
+--- Specifies a file with the certificate in the PEM format for the given virtual server. If intermediate certificates should be specified in addition to a primary certificate, they should be specified in the same file in the following order: the primary certificate comes first, then the intermediate certificates. A secret key in the PEM format may be placed in the same file.
+--- Valid contexts: `stream, server`.
+---@directive ssl_certificate
+---@syntax ssl_certificate file;
+
+--- This directive appeared in version 1.27.4.
+--- Valid contexts: `stream, server`.
+---@directive ssl_certificate_cache
+---@syntax ssl_certificate_cache off;ssl_certificate_cache max=N [inactive=time] [valid=time];
+
+--- This directive appeared in version 1.29.1.
+--- Valid contexts: `stream, server`.
+---@directive ssl_certificate_compression
+---@syntax ssl_certificate_compression on | off;
+
+--- Specifies a file with the secret key in the PEM format for the given virtual server.
+--- Valid contexts: `stream, server`.
+---@directive ssl_certificate_key
+---@syntax ssl_certificate_key file;
+
+--- Specifies the enabled ciphers. The ciphers are specified in the format understood by the OpenSSL library, for example:
+--- Valid contexts: `stream, server`.
+---@directive ssl_ciphers
+---@syntax ssl_ciphers ciphers;
+
+--- This directive appeared in version 1.11.8.
+--- Valid contexts: `stream, server`.
+---@directive ssl_client_certificate
+---@syntax ssl_client_certificate file;
+
+--- This directive appeared in version 1.19.4.
+--- Valid contexts: `stream, server`.
+---@directive ssl_conf_command
+---@syntax ssl_conf_command name value;
+
+--- This directive appeared in version 1.11.8.
+--- Valid contexts: `stream, server`.
+---@directive ssl_crl
+---@syntax ssl_crl file;
+
+--- Specifies a file with DH parameters for DHE ciphers.
+--- Valid contexts: `stream, server`.
+---@directive ssl_dhparam
+---@syntax ssl_dhparam file;
+
+--- Specifies a curve for ECDHE ciphers.
+--- Valid contexts: `stream, server`.
+---@directive ssl_ecdh_curve
+---@syntax ssl_ecdh_curve curve;
+
+--- This directive appeared in version 1.29.4.
+--- Valid contexts: `stream, server`.
+---@directive ssl_ech_file
+---@syntax ssl_ech_file file;
+
+--- Specifies a timeout for the SSL handshake to complete.
+--- Valid contexts: `stream, server`.
+---@directive ssl_handshake_timeout
+---@syntax ssl_handshake_timeout time;
+
+--- This directive appeared in version 1.27.2.
+--- Valid contexts: `stream, server`.
+---@directive ssl_key_log
+---@syntax ssl_key_log path;
+
+--- This directive appeared in version 1.27.2.
+--- Valid contexts: `stream, server`.
+---@directive ssl_ocsp
+---@syntax ssl_ocsp on | off | leaf;
+
+--- This directive appeared in version 1.27.2.
+--- Valid contexts: `stream, server`.
+---@directive ssl_ocsp_cache
+---@syntax ssl_ocsp_cache off | [shared:name:size];
+
+--- This directive appeared in version 1.27.2.
+--- Valid contexts: `stream, server`.
+---@directive ssl_ocsp_responder
+---@syntax ssl_ocsp_responder url;
+
+--- Specifies a file with passphrases for secret keys where each passphrase is specified on a separate line. Passphrases are tried in turn when loading the key.
+--- Valid contexts: `stream, server`.
+---@directive ssl_password_file
+---@syntax ssl_password_file file;
+
+--- Specifies that server ciphers should be preferred over client ciphers when the SSLv3 and TLS protocols are used.
+--- Valid contexts: `stream, server`.
+---@directive ssl_prefer_server_ciphers
+---@syntax ssl_prefer_server_ciphers on | off;
+
+--- Enables the specified protocols.
+--- Valid contexts: `stream, server`.
+---@directive ssl_protocols
+---@syntax ssl_protocols [SSLv2] [SSLv3] [TLSv1] [TLSv1.1] [TLSv1.2] [TLSv1.3];
+
+--- This directive appeared in version 1.25.5.
+--- Valid contexts: `stream, server`.
+---@directive ssl_reject_handshake
+---@syntax ssl_reject_handshake on | off;
+
+--- Sets the types and sizes of caches that store session parameters. A cache can be of any of the following types:
+--- Valid contexts: `stream, server`.
+---@directive ssl_session_cache
+---@syntax ssl_session_cache off | none | [builtin[:size]] [shared:name:size];
+
+--- Sets a file with the secret key used to encrypt and decrypt TLS session tickets. The directive is necessary if the same key has to be shared between multiple servers. By default, a randomly generated key is used.
+--- Valid contexts: `stream, server`.
+---@directive ssl_session_ticket_key
+---@syntax ssl_session_ticket_key file;
+
+--- Enables or disables session resumption through TLS session tickets.
+--- Valid contexts: `stream, server`.
+---@directive ssl_session_tickets
+---@syntax ssl_session_tickets on | off;
+
+--- Specifies a time during which a client may reuse the session parameters.
+--- Valid contexts: `stream, server`.
+---@directive ssl_session_timeout
+---@syntax ssl_session_timeout time;
+
+--- This directive appeared in version 1.27.2.
+--- Valid contexts: `stream, server`.
+---@directive ssl_stapling
+---@syntax ssl_stapling on | off;
+
+--- This directive appeared in version 1.27.2.
+--- Valid contexts: `stream, server`.
+---@directive ssl_stapling_file
+---@syntax ssl_stapling_file file;
+
+--- This directive appeared in version 1.27.2.
+--- Valid contexts: `stream, server`.
+---@directive ssl_stapling_responder
+---@syntax ssl_stapling_responder url;
+
+--- This directive appeared in version 1.27.2.
+--- Valid contexts: `stream, server`.
+---@directive ssl_stapling_verify
+---@syntax ssl_stapling_verify on | off;
+
+--- This directive appeared in version 1.11.8.
+--- Valid contexts: `stream, server`.
+---@directive ssl_trusted_certificate
+---@syntax ssl_trusted_certificate file;
+
+--- This directive appeared in version 1.11.8.
+--- Valid contexts: `stream, server`.
+---@directive ssl_verify_client
+---@syntax ssl_verify_client on | off | optional | optional_no_ca;
+
+--- This directive appeared in version 1.11.8.
+--- Valid contexts: `stream, server`.
+---@directive ssl_verify_depth
+---@syntax ssl_verify_depth number;

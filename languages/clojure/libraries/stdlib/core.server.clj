@@ -1,0 +1,12 @@
+;; Socket server support
+(ns clojure.core.server)
+  (defn ^Object start-server "Start a socket server given the specified opts: :address Host or address, string, defaults to loopback address :port Port, integer, required :name Name, required :accept Namespaced symbol of the accept function to invoke, required :args Vector of args to pass to accept function :bind-err Bind *err* to socket out stream?, defaults to true :server-daemon Is server thread a daemon?, defaults to true :client-daemon Are client threads daemons?, defaults to true Returns server socket." [opts])
+  (defn ^Object stop-server "Stop server with name or use the server-name from *session* if none supplied. Returns true if server stopped successfully, nil if not found, or throws if there is an error closing the socket." [])
+  (defn ^Object stop-servers "Stop all servers ignores all errors, and returns nil." [])
+  (defn ^Object start-servers "Start all servers specified in the system properties." [system-props])
+  (defn ^Object repl-init "Initialize repl in user namespace and make standard repl requires." [])
+  (defn ^Object repl-read "Enhanced :read hook for repl supporting :repl/quit." [request-prompt request-exit])
+  (defn ^Object repl "REPL with predefined hooks for attachable socket server." [])
+  (defn ^Object prepl "a REPL with structured output (for programs) reads forms to eval from in-reader (a LineNumberingPushbackReader) Closing the input or passing the form :repl/quit will cause it to return" [in-reader out-fn & {:keys [stdin]}])
+  (defn ^Object io-prepl "prepl bound to *in* and *out*, suitable for use with e.g. server/repl (socket-repl). :ret and :tap vals will be processed by valf, a fn of one argument or a symbol naming same (default pr-str)" [& {:keys [valf] :or {valf pr-str}}])
+  (defn ^Object remote-prepl "Implements a prepl on in-reader and out-fn by forwarding to a remote [io-]prepl over a socket. Messages will be read by readf, a fn of a LineNumberingPushbackReader and EOF value or a symbol naming same (default #(read %1 false %2)), :ret and :tap vals will be processed by valf, a fn of one argument or a symbol naming same (default read-string). If that function throws, :val will be unprocessed." [host port in-reader out-fn & {:keys [valf readf] :or {valf read-string, readf #(read %1 false %2)}}])

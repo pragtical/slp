@@ -1,0 +1,34 @@
+--- Enables a session for the current directory or location
+--- Module `mod_session`. Requires `AllowOverride AuthConfig`.
+---@directive Session
+---@syntax Session On|Off
+
+--- Control whether the contents of the session are written to the HTTP_SESSION environment variable
+--- Module `mod_session`. Requires `AllowOverride AuthConfig`.
+---@directive SessionEnv
+---@syntax SessionEnv On|Off
+
+--- Define URL prefixes for which a session is ignored
+--- Module `mod_session`. Requires `AllowOverride AuthConfig`.
+---@directive SessionExclude
+---@syntax SessionExclude path
+
+--- Define the number of seconds a session's expiry may change without the session being updated
+--- Module `mod_session`. Requires `AllowOverride AuthConfig`.
+---@directive SessionExpiryUpdateInterval
+---@syntax SessionExpiryUpdateInterval interval
+
+--- Import session updates from a given HTTP response header
+--- Module `mod_session`. Requires `AllowOverride AuthConfig`.
+---@directive SessionHeader
+---@syntax SessionHeader header
+
+--- Define URL prefixes for which a session is valid
+--- Module `mod_session`. Requires `AllowOverride AuthConfig`.
+---@directive SessionInclude
+---@syntax SessionInclude path
+
+--- Define a maximum age in seconds for a session
+--- Module `mod_session`. Requires `AllowOverride AuthConfig`.
+---@directive SessionMaxAge
+---@syntax SessionMaxAge maxage

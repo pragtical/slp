@@ -1,0 +1,79 @@
+--- Defines conditions under which access to the backend server is allowed or denied. If all string parameters are not empty and not equal to “0” then the access is allowed. The conditions are evaluated each time before a connection to a backend server is established. Parameter values can contain variables:
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_tunnel_module
+---@syntax tunnel_allow_upstream string ...;
+
+--- Defines conditions under which access to the backend server is allowed or denied. If all string parameters are not empty and not equal to “0” then the access is allowed. The conditions are evaluated each time before a connection to a backend server is established. Parameter values can contain variables:
+--- Valid contexts: `http, server, location`.
+---@directive tunnel_allow_upstream
+---@syntax tunnel_allow_upstream string ...;
+
+--- Makes outgoing connections to a backend server originate from the specified local IP address with an optional port. Parameter value can contain variables. The special value off cancels the effect of the tunnel_bind directive inherited from the previous configuration level, which allows the system to auto-assign the local IP address and port.
+--- Valid contexts: `http, server, location`.
+---@directive tunnel_bind
+---@syntax tunnel_bind address | off;
+
+--- When enabled, makes the tunnel_bind operation at each connection attempt:
+--- Valid contexts: `http, server, location`.
+---@directive tunnel_bind_dynamic
+---@syntax tunnel_bind_dynamic on | off;
+
+--- Sets the size of the buffer used for reading data from the backend server. Also sets the size of the buffer used for reading data from the client.
+--- Valid contexts: `http, server, location`.
+---@directive tunnel_buffer_size
+---@syntax tunnel_buffer_size size;
+
+--- Defines a timeout for establishing a connection with a backend server. It should be noted that this timeout cannot usually exceed 75 seconds.
+--- Valid contexts: `http, server, location`.
+---@directive tunnel_connect_timeout
+---@syntax tunnel_connect_timeout time;
+
+--- Specifies in which cases a request should be passed to the next server:
+--- Valid contexts: `http, server, location`.
+---@directive tunnel_next_upstream
+---@syntax tunnel_next_upstream error | timeout | denied | off ...;
+
+--- Limits the time during which a request can be passed to the next server. The 0 value turns off this limitation.
+--- Valid contexts: `http, server, location`.
+---@directive tunnel_next_upstream_timeout
+---@syntax tunnel_next_upstream_timeout time;
+
+--- Limits the number of possible tries for passing a request to the next server. The 0 value turns off this limitation.
+--- Valid contexts: `http, server, location`.
+---@directive tunnel_next_upstream_tries
+---@syntax tunnel_next_upstream_tries number;
+
+--- Enables handling of CONNECT requests and sets the address of a backend server. By default, the address is $host:$request_port and is taken from the client request. In most cases, tunnel_pass does not require configuring any arguments.
+--- Valid contexts: `server, location, if in location`.
+---@directive tunnel_pass
+---@syntax tunnel_pass [address];
+
+--- Sets the timeout between two successive read or write operations on client or backend server connections. If no data is transmitted within this time, the connection is closed.
+--- Valid contexts: `http, server, location`.
+---@directive tunnel_read_timeout
+---@syntax tunnel_read_timeout time;
+
+--- If the directive is set to a non-zero value, nginx will try to minimize the number of send operations on outgoing connections to a backend server by using either NOTE_LOWAT flag of the kqueue method, or the SO_SNDLOWAT socket option, with the specified size.
+--- Valid contexts: `http, server, location`.
+---@directive tunnel_send_lowat
+---@syntax tunnel_send_lowat size;
+
+--- Sets a timeout for transmitting a request to the backend server. The timeout is set only between two successive write operations, not for the transmission of the whole request. If the backend server does not receive anything within this time, the connection is closed.
+--- Valid contexts: `http, server, location`.
+---@directive tunnel_send_timeout
+---@syntax tunnel_send_timeout time;
+
+--- Configures the “TCP keepalive” behavior for outgoing connections to a backend server. By default, the operating system’s settings are in effect for the socket. If the directive is set to the value “on”, the SO_KEEPALIVE socket option is turned on for the socket.
+--- Valid contexts: `http, server, location`.
+---@directive tunnel_socket_keepalive
+---@syntax tunnel_socket_keepalive on | off;
+
+--- This directive appeared in version 1.31.3.
+--- Valid contexts: `http, server, location`.
+---@directive tunnel_socket_rcvbuf
+---@syntax tunnel_socket_rcvbuf size;
+
+--- This directive appeared in version 1.31.3.
+--- Valid contexts: `http, server, location`.
+---@directive tunnel_socket_sndbuf
+---@syntax tunnel_socket_sndbuf size;

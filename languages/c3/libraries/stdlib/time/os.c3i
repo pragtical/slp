@@ -1,0 +1,18 @@
+<*
+Use `import std::time::os;` to access the target-specific declarations supported by your build.
+*>
+module std::time::os;
+
+  <*
+    Call `native_clock` from `std::time::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(POSIX) @feat(!DARWIN)` or `@feat(WIN32)`.
+  *>
+  fn Clock native_clock();
+
+  <*
+    Call `native_timestamp` from `std::time::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(EMSCRIPTEN)` or `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn Time native_timestamp();

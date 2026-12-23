@@ -1,0 +1,4 @@
+--- Reflect an input header to the output headers
+--- Module `mod_reflector`. Requires `AllowOverride Options`.
+---@directive ReflectorHeader
+---@syntax ReflectorHeader inputheader [outputheader]

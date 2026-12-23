@@ -1,0 +1,3310 @@
+=pod
+
+chomp, chop, chr, crypt, fc, hex, index, lc, lcfirst, length, oct, ord, pack, q//, qq//, reverse, rindex, sprintf, substr, tr///, uc, ucfirst, y///
+
+=cut
+=head2 Functions(for SCALARs or strings)
+
+=pod
+
+m//, pos, qr//, quotemeta, s///, split, study
+
+=cut
+=head2 Regular(expressions and pattern matching)
+
+=pod
+
+abs, atan2, cos, exp, hex, int, log, oct, rand, sin, sqrt, srand
+
+=cut
+=head2 Numeric(functions)
+
+=pod
+
+each, keys, pop, push, shift, splice, unshift, values
+
+=cut
+=head2 Functions(for real @ARRAYs)
+
+=pod
+
+all, any, grep, join, map, qw//, reverse, sort, unpack
+
+=cut
+=head2 Functions(for list data)
+
+=pod
+
+delete, each, exists, keys, values
+
+=cut
+=head2 Functions(for real %HASHes)
+
+=pod
+
+binmode, close, closedir, dbmclose, dbmopen, die, eof, fileno, flock, format, getc, print, printf, read, readdir, readline, rewinddir, say, seek, seekdir, select, syscall, sysread, sysseek, syswrite, tell, telldir, truncate, warn, write
+
+=cut
+=head2 Input(and output functions)
+
+=pod
+
+pack, read, syscall, sysread, sysseek, syswrite, unpack, vec
+
+=cut
+=head2 Functions(for fixed-length data or records)
+
+=pod
+
+-X, chdir, chmod, chown, chroot, fcntl, glob, ioctl, link, lstat, mkdir, open, opendir, readlink, rename, rmdir, select, stat, symlink, sysopen, umask, unlink, utime
+
+=cut
+=head2 Functions(for filehandles, files, or directories)
+
+=pod
+
+break, caller, continue, die, do, dump, eval, evalbytes, exit, __FILE__, goto, last, __LINE__, method, next, __PACKAGE__, redo, return, sub, __SUB__, wantarray
+
+=cut
+=head2 Keywords(related to the control flow of your Perl program)
+
+=pod
+
+caller, class, field, import, local, my, our, package, state, use
+
+=cut
+=head2 Keywords(related to scoping)
+
+=pod
+
+defined, formline, lock, prototype, reset, scalar, undef
+
+=cut
+=head2 Miscellaneous(functions)
+
+=pod
+
+alarm, exec, fork, getpgrp, getppid, getpriority, kill, pipe, qx//, readpipe, setpgrp, setpriority, sleep, system, times, wait, waitpid
+
+=cut
+=head2 Functions(for processes and process groups)
+
+=pod
+
+do, import, no, package, require, use
+
+=cut
+=head2 Keywords(related to Perl modules)
+
+=pod
+
+bless, class, __CLASS__, dbmclose, dbmopen, field, method, package, ref, tie, tied, untie, use
+
+=cut
+=head2 Keywords(related to classes and object-orientation)
+
+=pod
+
+accept, bind, connect, getpeername, getsockname, getsockopt, listen, recv, send, setsockopt, shutdown, socket, socketpair
+
+=cut
+=head2 Low(-level socket functions)
+
+=pod
+
+msgctl, msgget, msgrcv, msgsnd, semctl, semget, semop, shmctl, shmget, shmread, shmwrite
+
+=cut
+=head2 System(V interprocess communication functions)
+
+=pod
+
+endgrent, endhostent, endnetent, endpwent, getgrent, getgrgid, getgrnam, getlogin, getpwent, getpwnam, getpwuid, setgrent, setpwent
+
+=cut
+=head2 Fetching(user and group info)
+
+=pod
+
+endprotoent, endservent, gethostbyaddr, gethostbyname, gethostent, getnetbyaddr, getnetbyname, getnetent, getprotobyname, getprotobynumber, getprotoent, getservbyname, getservbyport, getservent, sethostent, setnetent, setprotoent, setservent
+
+=cut
+=head2 Fetching(network info)
+
+=pod
+
+gmtime, localtime, time, times
+
+=cut
+=head2 Time(-related functions)
+
+=pod
+
+ADJUST, and, AUTOLOAD, BEGIN, catch, CHECK, cmp, CORE, __DATA__, default, defer, DESTROY, else, elseif, elsif, END, __END__, eq, finally, for, foreach, ge, given, gt, if, INIT, isa, le, lt, ne, not, or, try, UNITCHECK, unless, until, when, while, x, xor
+
+=cut
+=head2 Non(-function keywords)
+
+=pod
+
+Returns the absolute value of its argument. If VALUE is omitted, uses $_.
+
+=cut
+=head2 abs(VALUE)
+
+=pod
+
+Returns the absolute value of its argument. If VALUE is omitted, uses $_.
+
+=cut
+=head2 abs()
+
+=pod
+
+Accepts an incoming socket connect, just as accept(2) does. Returns the packed address if it succeeded, false otherwise. See the example in "Sockets: Client/Server Communication" in perlipc.
+
+=cut
+=head2 accept(NEWSOCKET,GENERICSOCKET)
+
+=pod
+
+Arranges to have a SIGALRM delivered to this process after the specified number of wallclock seconds has elapsed. If SECONDS is not specified, the value stored in $_ is used. (On some machines, unfortunately, the elapsed time may be up to one second less or more than you specified because of how seconds are counted, and process scheduling may delay the delivery of the signal even further.)
+
+=cut
+=head2 alarm(SECONDS)
+
+=pod
+
+Arranges to have a SIGALRM delivered to this process after the specified number of wallclock seconds has elapsed. If SECONDS is not specified, the value stored in $_ is used. (On some machines, unfortunately, the elapsed time may be up to one second less or more than you specified because of how seconds are counted, and process scheduling may delay the delivery of the signal even further.)
+
+=cut
+=head2 alarm()
+
+=pod
+
+Evaluates the BLOCK for each element of the LIST (locally setting $_ to each element) and checks the truth of the result of that block. Returns true if every element makes the block yield true, or returns false if at least one element makes the block false.
+
+=cut
+=head2 all(BLOCK LIST)
+
+=pod
+
+Evaluates the BLOCK for each element of the LIST (locally setting $_ to each element) and checks the truth of the result of that block. Returns true if at least one element makes the block yield true, or returns false if no element is found to make it true.
+
+=cut
+=head2 any(BLOCK LIST)
+
+=pod
+
+Returns the arctangent of Y/X in the range -PI to PI.
+
+=cut
+=head2 atan2(Y,X)
+
+=pod
+
+Binds a network address to a socket, just as bind(2) does. Returns true if it succeeded, false otherwise. NAME should be a packed address of the appropriate type for the socket. See the examples in "Sockets: Client/Server Communication" in perlipc.
+
+=cut
+=head2 bind(SOCKET,NAME)
+
+=pod
+
+Arranges for FILEHANDLE to be read or written in "binary" or "text" mode on systems where the run-time libraries distinguish between binary and text files. If FILEHANDLE is an expression, the value is taken as the name of the filehandle. Returns true on success, otherwise it returns undef and sets $! (errno).
+
+=cut
+=head2 binmode(FILEHANDLE, LAYER)
+
+=pod
+
+Arranges for FILEHANDLE to be read or written in "binary" or "text" mode on systems where the run-time libraries distinguish between binary and text files. If FILEHANDLE is an expression, the value is taken as the name of the filehandle. Returns true on success, otherwise it returns undef and sets $! (errno).
+
+=cut
+=head2 binmode(FILEHANDLE)
+
+=pod
+
+bless tells Perl to mark the item referred to by REF as an object in a package. The two-argument version of bless is always preferable unless there is a specific reason to not use it.
+
+=cut
+=head2 bless(REF,CLASSNAME)
+
+=pod
+
+bless tells Perl to mark the item referred to by REF as an object in a package. The two-argument version of bless is always preferable unless there is a specific reason to not use it.
+
+=cut
+=head2 bless(REF)
+
+=pod
+
+Break out of a given block.
+
+=cut
+=head2 break()
+
+=pod
+
+Returns the context of the current pure perl subroutine call. In scalar context, returns the caller's package name if there is a caller (that is, if we're in a subroutine or eval or require) and the undefined value otherwise. caller never returns XS subs and they are skipped. The next pure perl sub will appear instead of the XS sub in caller's return values. In list context, caller returns
+
+=cut
+=head2 caller(EXPR)
+
+=pod
+
+Returns the context of the current pure perl subroutine call. In scalar context, returns the caller's package name if there is a caller (that is, if we're in a subroutine or eval or require) and the undefined value otherwise. caller never returns XS subs and they are skipped. The next pure perl sub will appear instead of the XS sub in caller's return values. In list context, caller returns
+
+=cut
+=head2 caller()
+
+=pod
+
+Changes the working directory to EXPR, if possible. If EXPR is omitted, changes to the directory specified by $ENV{HOME}, if set; if not, changes to the directory specified by $ENV{LOGDIR}. (Under VMS, the variable $ENV{'SYS$LOGIN'} is also checked, and used if it is set.) If neither is set, chdir does nothing and fails. It returns true on success, false otherwise. See the example under die.
+
+=cut
+=head2 chdir(EXPR)
+
+=pod
+
+Changes the working directory to EXPR, if possible. If EXPR is omitted, changes to the directory specified by $ENV{HOME}, if set; if not, changes to the directory specified by $ENV{LOGDIR}. (Under VMS, the variable $ENV{'SYS$LOGIN'} is also checked, and used if it is set.) If neither is set, chdir does nothing and fails. It returns true on success, false otherwise. See the example under die.
+
+=cut
+=head2 chdir(FILEHANDLE)
+
+=pod
+
+Changes the working directory to EXPR, if possible. If EXPR is omitted, changes to the directory specified by $ENV{HOME}, if set; if not, changes to the directory specified by $ENV{LOGDIR}. (Under VMS, the variable $ENV{'SYS$LOGIN'} is also checked, and used if it is set.) If neither is set, chdir does nothing and fails. It returns true on success, false otherwise. See the example under die.
+
+=cut
+=head2 chdir(DIRHANDLE)
+
+=pod
+
+Changes the working directory to EXPR, if possible. If EXPR is omitted, changes to the directory specified by $ENV{HOME}, if set; if not, changes to the directory specified by $ENV{LOGDIR}. (Under VMS, the variable $ENV{'SYS$LOGIN'} is also checked, and used if it is set.) If neither is set, chdir does nothing and fails. It returns true on success, false otherwise. See the example under die.
+
+=cut
+=head2 chdir()
+
+=pod
+
+Changes the permissions of a list of files. The first element of the list must be the numeric mode, which should probably be an octal number, and which definitely should not be a string of octal digits: 0644 is okay, but "0644" is not. Returns the number of files successfully changed. See also oct if all you have is a string.
+
+=cut
+=head2 chmod(LIST)
+
+=pod
+
+This safer version of chop removes any trailing string that corresponds to the current value of $/ (also known as $INPUT_RECORD_SEPARATOR in the English module). 
+
+=cut
+=head2 chomp(VARIABLE)
+
+=pod
+
+This safer version of chop removes any trailing string that corresponds to the current value of $/ (also known as $INPUT_RECORD_SEPARATOR in the English module). 
+
+=cut
+=head2 chomp(( LIST ))
+
+=pod
+
+This safer version of chop removes any trailing string that corresponds to the current value of $/ (also known as $INPUT_RECORD_SEPARATOR in the English module). 
+
+=cut
+=head2 chomp()
+
+=pod
+
+Chops off the last character of a string and returns the character chopped. It is much more efficient than s/.$//s because it neither scans nor copies the string. If VARIABLE is omitted, chops $_. If VARIABLE is a hash, it chops the hash's values, but not its keys, resetting the each iterator in the process.
+
+=cut
+=head2 chop(VARIABLE)
+
+=pod
+
+Chops off the last character of a string and returns the character chopped. It is much more efficient than s/.$//s because it neither scans nor copies the string. If VARIABLE is omitted, chops $_. If VARIABLE is a hash, it chops the hash's values, but not its keys, resetting the each iterator in the process.
+
+=cut
+=head2 chop(( LIST ))
+
+=pod
+
+Chops off the last character of a string and returns the character chopped. It is much more efficient than s/.$//s because it neither scans nor copies the string. If VARIABLE is omitted, chops $_. If VARIABLE is a hash, it chops the hash's values, but not its keys, resetting the each iterator in the process.
+
+=cut
+=head2 chop()
+
+=pod
+
+Changes the owner (and group) of a list of files. The first two elements of the list must be the numeric uid and gid, in that order. A value of -1 in either position is interpreted by most systems to leave that value unchanged. Returns the number of files successfully changed.
+
+=cut
+=head2 chown(LIST)
+
+=pod
+
+Returns the character represented by that NUMBER in the character set. For example, chr(65) is "A" in either ASCII or Unicode, and chr(0x263a) is a Unicode smiley face.
+
+=cut
+=head2 chr(NUMBER)
+
+=pod
+
+Returns the character represented by that NUMBER in the character set. For example, chr(65) is "A" in either ASCII or Unicode, and chr(0x263a) is a Unicode smiley face.
+
+=cut
+=head2 chr()
+
+=pod
+
+This function works like the system call by the same name: it makes the named directory the new root directory for all further pathnames that begin with a / by your process and all its children. (It doesn't change your current working directory, which is unaffected.) For security reasons, this call is restricted to the superuser. If FILENAME is omitted, does a chroot to $_.
+
+=cut
+=head2 chroot(FILENAME)
+
+=pod
+
+This function works like the system call by the same name: it makes the named directory the new root directory for all further pathnames that begin with a / by your process and all its children. (It doesn't change your current working directory, which is unaffected.) For security reasons, this call is restricted to the superuser. If FILENAME is omitted, does a chroot to $_.
+
+=cut
+=head2 chroot()
+
+=pod
+
+Declares the BLOCK or the rest of the compilation unit as being in the given namespace, which implements an object class (see perlclass). This behaves similarly to package, except that the newly-created package behaves as a class.
+
+=cut
+=head2 class(NAMESPACE)
+
+=pod
+
+Declares the BLOCK or the rest of the compilation unit as being in the given namespace, which implements an object class (see perlclass). This behaves similarly to package, except that the newly-created package behaves as a class.
+
+=cut
+=head2 class(NAMESPACE VERSION)
+
+=pod
+
+Declares the BLOCK or the rest of the compilation unit as being in the given namespace, which implements an object class (see perlclass). This behaves similarly to package, except that the newly-created package behaves as a class.
+
+=cut
+=head2 class(NAMESPACE BLOCK)
+
+=pod
+
+Declares the BLOCK or the rest of the compilation unit as being in the given namespace, which implements an object class (see perlclass). This behaves similarly to package, except that the newly-created package behaves as a class.
+
+=cut
+=head2 class(NAMESPACE VERSION BLOCK)
+
+=pod
+
+Closes the file or pipe associated with the filehandle, flushes the IO buffers, and closes the system file descriptor. Returns true if those operations succeed, and if no error was reported by any PerlIO layer, and there was no existing error on the filehandle.
+
+=cut
+=head2 close(FILEHANDLE)
+
+=pod
+
+Closes the file or pipe associated with the filehandle, flushes the IO buffers, and closes the system file descriptor. Returns true if those operations succeed, and if no error was reported by any PerlIO layer, and there was no existing error on the filehandle.
+
+=cut
+=head2 close()
+
+=pod
+
+Closes a directory opened by opendir and returns the success of that system call.
+
+=cut
+=head2 closedir(DIRHANDLE)
+
+=pod
+
+Attempts to connect to a remote socket, just like connect(2). Returns true if it succeeded, false otherwise. NAME should be a packed address of the appropriate type for the socket. See the examples in "Sockets: Client/Server Communication" in perlipc.
+
+=cut
+=head2 connect(SOCKET,NAME)
+
+=pod
+
+When followed by a BLOCK, continue is actually a flow control statement rather than a function. If there is a continue BLOCK attached to a BLOCK (typically in a while or foreach), it is always executed just before the conditional is about to be evaluated again, just like the third part of a for loop in C. Thus it can be used to increment a loop variable, even when the loop has been continued via the next statement (which is similar to the C continue statement).
+
+=cut
+=head2 continue(BLOCK)
+
+=pod
+
+When followed by a BLOCK, continue is actually a flow control statement rather than a function. If there is a continue BLOCK attached to a BLOCK (typically in a while or foreach), it is always executed just before the conditional is about to be evaluated again, just like the third part of a for loop in C. Thus it can be used to increment a loop variable, even when the loop has been continued via the next statement (which is similar to the C continue statement).
+
+=cut
+=head2 continue()
+
+=pod
+
+Returns the cosine of EXPR (expressed in radians). If EXPR is omitted, takes the cosine of $_.
+
+=cut
+=head2 cos(EXPR)
+
+=pod
+
+Returns the cosine of EXPR (expressed in radians). If EXPR is omitted, takes the cosine of $_.
+
+=cut
+=head2 cos()
+
+=pod
+
+Creates a digest string exactly like the crypt(3) function in the C library (assuming that you actually have a version there that has not been extirpated as a potential munition).
+
+=cut
+=head2 crypt(PLAINTEXT,SALT)
+
+=pod
+
+[This function has been largely superseded by the untie function.]
+
+=cut
+=head2 dbmclose(HASH)
+
+=pod
+
+[This function has been largely superseded by the tie function.]
+
+=cut
+=head2 dbmopen(HASH,DBNAME,MASK)
+
+=pod
+
+Returns a Boolean value telling whether EXPR has a value other than the undefined value undef. If EXPR is not present, $_ is checked.
+
+=cut
+=head2 defined(EXPR)
+
+=pod
+
+Returns a Boolean value telling whether EXPR has a value other than the undefined value undef. If EXPR is not present, $_ is checked.
+
+=cut
+=head2 defined()
+
+=pod
+
+Given an expression that specifies an element or slice of a hash, delete deletes the specified elements from that hash so that exists on that element no longer returns true. Setting a hash element to the undefined value does not remove its key, but deleting it does; see exists.
+
+=cut
+=head2 delete(EXPR)
+
+=pod
+
+die raises an exception. Inside an eval the exception is stuffed into $@ and the eval is terminated with the undefined value. If the exception is outside of all enclosing evals, then the uncaught exception is printed to STDERR and perl exits with an exit code indicating failure. If you need to exit the process with a specific exit code, see exit.
+
+=cut
+=head2 die(LIST)
+
+=pod
+
+Not really a function. Returns the value of the last command in the sequence of commands indicated by BLOCK. When modified by the while or until loop modifier, executes the BLOCK once before testing the loop condition. (On other statements the loop modifiers test the conditional first.)
+
+=cut
+=head2 do(BLOCK)
+
+=pod
+
+Uses the value of EXPR as a filename and executes the contents of the file as a Perl script:
+
+=cut
+=head2 do(EXPR)
+
+=pod
+
+This function causes an immediate core dump. 
+
+=cut
+=head2 dump(LABEL)
+
+=pod
+
+This function causes an immediate core dump. 
+
+=cut
+=head2 dump(EXPR)
+
+=pod
+
+This function causes an immediate core dump. 
+
+=cut
+=head2 dump()
+
+=pod
+
+When called on a hash in list context, returns a 2-element list consisting of the key and value for the next element of a hash. When called in scalar context, returns only the key (not the value).
+
+=cut
+=head2 each(HASH)
+
+=pod
+
+When called on a hash in list context, returns a 2-element list consisting of the key and value for the next element of a hash. When called in scalar context, returns only the key (not the value).
+
+=cut
+=head2 each(ARRAY)
+
+=pod
+
+Returns 1 if the next read on FILEHANDLE will return end of file or if FILEHANDLE is not open. FILEHANDLE may be an expression whose value gives the real filehandle. (Note that this function actually reads a character and then ungetcs it, so isn't useful in an interactive context.) Do not read from a terminal file (or call eof(FILEHANDLE) on it) after end-of-file is reached. File types such as terminals may lose the end-of-file condition if you do.
+
+=cut
+=head2 eof(FILEHANDLE)
+
+=pod
+
+Returns 1 if the next read on FILEHANDLE will return end of file or if FILEHANDLE is not open. FILEHANDLE may be an expression whose value gives the real filehandle. (Note that this function actually reads a character and then ungetcs it, so isn't useful in an interactive context.) Do not read from a terminal file (or call eof(FILEHANDLE) on it) after end-of-file is reached. File types such as terminals may lose the end-of-file condition if you do.
+
+=cut
+=head2 eof(())
+
+=pod
+
+Returns 1 if the next read on FILEHANDLE will return end of file or if FILEHANDLE is not open. FILEHANDLE may be an expression whose value gives the real filehandle. (Note that this function actually reads a character and then ungetcs it, so isn't useful in an interactive context.) Do not read from a terminal file (or call eof(FILEHANDLE) on it) after end-of-file is reached. File types such as terminals may lose the end-of-file condition if you do.
+
+=cut
+=head2 eof()
+
+=pod
+
+eval in all its forms is used to execute a little Perl program, trapping any errors encountered so they don't crash the calling program.
+
+=cut
+=head2 eval(EXPR)
+
+=pod
+
+eval in all its forms is used to execute a little Perl program, trapping any errors encountered so they don't crash the calling program.
+
+=cut
+=head2 eval(BLOCK)
+
+=pod
+
+eval in all its forms is used to execute a little Perl program, trapping any errors encountered so they don't crash the calling program.
+
+=cut
+=head2 eval()
+
+=pod
+
+In this case, the behavior is problematic and is not so easily described. Here are two bugs that cannot easily be fixed without breaking existing programs:
+
+=cut
+=head2 Outside(the "unicode_eval" feature)
+
+=pod
+
+If the code to be executed doesn't vary, you may use the eval-BLOCK form to trap run-time errors without incurring the penalty of recompiling each time. The error, if any, is still returned in $@. Examples:
+
+=cut
+=head2 Block(eval)
+
+=pod
+
+This function is similar to a string eval, except it always parses its argument (or $_ if EXPR is omitted) as a byte string. If the string contains any code points above 255, then it cannot be a byte string, and the evalbytes will fail with the error stored in $@.
+
+=cut
+=head2 evalbytes(EXPR)
+
+=pod
+
+This function is similar to a string eval, except it always parses its argument (or $_ if EXPR is omitted) as a byte string. If the string contains any code points above 255, then it cannot be a byte string, and the evalbytes will fail with the error stored in $@.
+
+=cut
+=head2 evalbytes()
+
+=pod
+
+The exec function executes a system command and never returns; use system instead of exec if you want it to return. It fails and returns false only if the command does not exist and it is executed directly instead of via your system's command shell (see below).
+
+=cut
+=head2 exec(LIST)
+
+=pod
+
+The exec function executes a system command and never returns; use system instead of exec if you want it to return. It fails and returns false only if the command does not exist and it is executed directly instead of via your system's command shell (see below).
+
+=cut
+=head2 exec(PROGRAM LIST)
+
+=pod
+
+Given an expression that specifies an element of a hash, returns true if the specified element in the hash has ever been initialized, even if the corresponding value is undefined.
+
+=cut
+=head2 exists(EXPR)
+
+=pod
+
+Evaluates EXPR and exits immediately with that value. Example:
+
+=cut
+=head2 exit(EXPR)
+
+=pod
+
+Evaluates EXPR and exits immediately with that value. Example:
+
+=cut
+=head2 exit()
+
+=pod
+
+Returns e (the natural logarithm base) to the power of EXPR. If EXPR is omitted, gives exp($_).
+
+=cut
+=head2 exp(EXPR)
+
+=pod
+
+Returns e (the natural logarithm base) to the power of EXPR. If EXPR is omitted, gives exp($_).
+
+=cut
+=head2 exp()
+
+=pod
+
+Returns the casefolded version of EXPR. This is the internal function implementing the \F escape in double-quoted strings.
+
+=cut
+=head2 fc(EXPR)
+
+=pod
+
+Returns the casefolded version of EXPR. This is the internal function implementing the \F escape in double-quoted strings.
+
+=cut
+=head2 fc()
+
+=pod
+
+Implements the fcntl(2) function. You'll probably have to say
+
+=cut
+=head2 fcntl(FILEHANDLE,FUNCTION,SCALAR)
+
+=pod
+
+A special token that returns the name of the file in which it occurs. It can be altered by the mechanism described at "Plain Old Comments (Not!)" in perlsyn.
+
+=cut
+=head2 __FILE__()
+
+=pod
+
+Declares a new field variable within the current class. Methods and ADJUST blocks of the class will have access to this variable as if it was a lexical in scope at that point.
+
+=cut
+=head2 field(VARNAME)
+
+=pod
+
+Returns the file descriptor for a filehandle or directory handle, or undefined if the filehandle is not open. If there is no real file descriptor at the OS level, as can happen with filehandles connected to memory objects via open with a reference for the third argument, -1 is returned.
+
+=cut
+=head2 fileno(FILEHANDLE)
+
+=pod
+
+Returns the file descriptor for a filehandle or directory handle, or undefined if the filehandle is not open. If there is no real file descriptor at the OS level, as can happen with filehandles connected to memory objects via open with a reference for the third argument, -1 is returned.
+
+=cut
+=head2 fileno(DIRHANDLE)
+
+=pod
+
+Calls flock(2), or an emulation of it, on FILEHANDLE. Returns true for success, false on failure. Produces a fatal error if used on a machine that doesn't implement flock(2), fcntl(2) locking, or lockf(3). flock is Perl's portable file-locking interface, although it locks entire files only, not records.
+
+=cut
+=head2 flock(FILEHANDLE,OPERATION)
+
+=pod
+
+Does a fork(2) system call to create a new process running the same program at the same point. It returns the child pid to the parent process, 0 to the child process, or undef if the fork is unsuccessful. File descriptors (and sometimes locks on those descriptors) are shared, while everything else is copied. On most systems supporting fork(2), great care has gone into making it extremely efficient (for example, using copy-on-write technology on data pages), making it the dominant paradigm for multitasking over the last few decades.
+
+=cut
+=head2 fork()
+
+=pod
+
+Declare a picture format for use by the write function. For example:
+
+=cut
+=head2 format()
+
+=pod
+
+This is an internal function used by formats, though you may call it, too. 
+
+=cut
+=head2 formline(PICTURE,LIST)
+
+=pod
+
+Returns the next character from the input file attached to FILEHANDLE, or the undefined value at end of file or if there was an error (in the latter case $! is set). If FILEHANDLE is omitted, reads from STDIN. This is not particularly efficient. However, it cannot be used by itself to fetch single characters without waiting for the user to hit enter. For that, try something more like:
+
+=cut
+=head2 getc(FILEHANDLE)
+
+=pod
+
+Returns the next character from the input file attached to FILEHANDLE, or the undefined value at end of file or if there was an error (in the latter case $! is set). If FILEHANDLE is omitted, reads from STDIN. This is not particularly efficient. However, it cannot be used by itself to fetch single characters without waiting for the user to hit enter. For that, try something more like:
+
+=cut
+=head2 getc()
+
+=pod
+
+This implements the C library function of the same name, which on most systems returns the current login from /etc/utmp, if any. If it returns the empty string, use getpwuid.
+
+=cut
+=head2 getlogin()
+
+=pod
+
+Returns the packed sockaddr address of the other end of the SOCKET connection.
+
+=cut
+=head2 getpeername(SOCKET)
+
+=pod
+
+Returns the current process group for the specified PID. Use a PID of 0 to get the current process group for the current process. Will raise an exception if used on a machine that doesn't implement getpgrp(2). If PID is omitted, returns the process group of the current process.
+
+=cut
+=head2 getpgrp(PID)
+
+=pod
+
+Returns the process id of the parent process.
+
+=cut
+=head2 getppid()
+
+=pod
+
+Returns the current priority for a process, a process group, or a user. (See getpriority(2).) Will raise a fatal exception if used on a machine that doesn't implement getpriority(2).
+
+=cut
+=head2 getpriority(WHICH,WHO)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getpwnam(NAME)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getgrnam(NAME)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 gethostbyname(NAME)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getnetbyname(NAME)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getprotobyname(NAME)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getpwuid(UID)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getgrgid(GID)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getservbyname(NAME,PROTO)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 gethostbyaddr(ADDR,ADDRTYPE)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getnetbyaddr(ADDR,ADDRTYPE)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getprotobynumber(NUMBER)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getservbyport(PORT,PROTO)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getpwent()
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getgrent()
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 gethostent()
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getnetent()
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getprotoent()
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 getservent()
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 setpwent()
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 setgrent()
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 sethostent(STAYOPEN)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 setnetent(STAYOPEN)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 setprotoent(STAYOPEN)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 setservent(STAYOPEN)
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 endpwent()
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 endgrent()
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 endhostent()
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 endnetent()
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 endprotoent()
+
+=pod
+
+These routines are the same as their counterparts in the system C library. (This means that platform-specific quirks may be encountered, please refer to perlport for examples.)
+
+=cut
+=head2 endservent()
+
+=pod
+
+Returns the packed sockaddr address of this end of the SOCKET connection, in case you don't know the address because you have several different IPs that the connection might have come in on.
+
+=cut
+=head2 getsockname(SOCKET)
+
+=pod
+
+Queries the option named OPTNAME associated with SOCKET at a given LEVEL. Options may exist at multiple protocol levels depending on the socket type, but at least the uppermost socket level SOL_SOCKET (defined in the Socket module) will exist. To query options at another level the protocol number of the appropriate protocol controlling the option should be supplied. For example, to indicate that an option is to be interpreted by the TCP protocol, LEVEL should be set to the protocol number of TCP, which you can get using getprotobyname.
+
+=cut
+=head2 getsockopt(SOCKET,LEVEL,OPTNAME)
+
+=pod
+
+In list context, returns a (possibly empty) list of filename expansions on the value of EXPR such as the Unix shell Bash would do. In scalar context, glob iterates through such filename expansions, returning undef when the list is exhausted. If EXPR is omitted, $_ is used.
+
+=cut
+=head2 glob(EXPR)
+
+=pod
+
+In list context, returns a (possibly empty) list of filename expansions on the value of EXPR such as the Unix shell Bash would do. In scalar context, glob iterates through such filename expansions, returning undef when the list is exhausted. If EXPR is omitted, $_ is used.
+
+=cut
+=head2 glob()
+
+=pod
+
+Works just like localtime, but the returned values are localized for the standard Greenwich time zone.
+
+=cut
+=head2 gmtime(EXPR)
+
+=pod
+
+Works just like localtime, but the returned values are localized for the standard Greenwich time zone.
+
+=cut
+=head2 gmtime()
+
+=pod
+
+goto transfers execution to a specified point in the program. Unlike a function call, execution does not return to goto.
+
+=cut
+=head2 goto(LABEL)
+
+=pod
+
+goto transfers execution to a specified point in the program. Unlike a function call, execution does not return to goto.
+
+=cut
+=head2 goto(EXPR)
+
+=pod
+
+goto transfers execution to a specified point in the program. Unlike a function call, execution does not return to goto.
+
+=cut
+=head2 goto(&NAME)
+
+=pod
+
+This is similar in spirit to, but not the same as, grep(1) and its relatives. In particular, it is not limited to using regular expressions.
+
+=cut
+=head2 grep(BLOCK LIST)
+
+=pod
+
+This is similar in spirit to, but not the same as, grep(1) and its relatives. In particular, it is not limited to using regular expressions.
+
+=cut
+=head2 grep(EXPR,LIST)
+
+=pod
+
+Interprets EXPR as a hex string and returns the corresponding numeric value. If EXPR is omitted, uses $_.
+
+=cut
+=head2 hex(EXPR)
+
+=pod
+
+Interprets EXPR as a hex string and returns the corresponding numeric value. If EXPR is omitted, uses $_.
+
+=cut
+=head2 hex()
+
+=pod
+
+There is no builtin import function. It is just an ordinary method (subroutine) defined (or inherited) by modules that wish to export names to another module. The use function calls the import method for the package used. See also use, perlmod, and Exporter.
+
+=cut
+=head2 import(LIST)
+
+=pod
+
+The index function searches for one string within another, but without the wildcard-like behavior of a full regular-expression pattern match. It returns the position of the first occurrence of SUBSTR in STR at or after POSITION. If POSITION is omitted, starts searching from the beginning of the string. POSITION before the beginning of the string or after its end is treated as if it were the beginning or the end, respectively. POSITION and the return value are based at zero. If the substring is not found, index returns -1.
+
+=cut
+=head2 index(STR,SUBSTR,POSITION)
+
+=pod
+
+The index function searches for one string within another, but without the wildcard-like behavior of a full regular-expression pattern match. It returns the position of the first occurrence of SUBSTR in STR at or after POSITION. If POSITION is omitted, starts searching from the beginning of the string. POSITION before the beginning of the string or after its end is treated as if it were the beginning or the end, respectively. POSITION and the return value are based at zero. If the substring is not found, index returns -1.
+
+=cut
+=head2 index(STR,SUBSTR)
+
+=pod
+
+Returns the integer portion of EXPR. 
+
+=cut
+=head2 int(EXPR)
+
+=pod
+
+Returns the integer portion of EXPR. 
+
+=cut
+=head2 int()
+
+=pod
+
+Implements the ioctl(2) function. You'll probably first have to say
+
+=cut
+=head2 ioctl(FILEHANDLE,FUNCTION,SCALAR)
+
+=pod
+
+Joins the separate strings of LIST into a single string with fields separated by the value of EXPR, and returns that new string. Example:
+
+=cut
+=head2 join(EXPR,LIST)
+
+=pod
+
+Called in list context, returns a list consisting of all the keys of the named hash, or in Perl 5.12 or later, the indices of an array. Perl releases prior to 5.12 will produce a syntax error if you try to use an array argument. In scalar context, returns the number of keys or indices.
+
+=cut
+=head2 keys(HASH)
+
+=pod
+
+Called in list context, returns a list consisting of all the keys of the named hash, or in Perl 5.12 or later, the indices of an array. Perl releases prior to 5.12 will produce a syntax error if you try to use an array argument. In scalar context, returns the number of keys or indices.
+
+=cut
+=head2 keys(ARRAY)
+
+=pod
+
+Sends a signal to a list of processes. Returns the number of arguments that were successfully used to signal (which is not necessarily the same as the number of processes actually killed, e.g. where a process group is killed).
+
+=cut
+=head2 kill(SIGNAL, LIST)
+
+=pod
+
+Sends a signal to a list of processes. Returns the number of arguments that were successfully used to signal (which is not necessarily the same as the number of processes actually killed, e.g. where a process group is killed).
+
+=cut
+=head2 kill(SIGNAL)
+
+=pod
+
+The last command is like the break statement in C (as used in loops); it immediately exits the loop in question. If the LABEL is omitted, the command refers to the innermost enclosing loop. The last EXPR form, available starting in Perl 5.18.0, allows a label name to be computed at run time, and is otherwise identical to last LABEL. The continue block, if any, is not executed:
+
+=cut
+=head2 last(LABEL)
+
+=pod
+
+The last command is like the break statement in C (as used in loops); it immediately exits the loop in question. If the LABEL is omitted, the command refers to the innermost enclosing loop. The last EXPR form, available starting in Perl 5.18.0, allows a label name to be computed at run time, and is otherwise identical to last LABEL. The continue block, if any, is not executed:
+
+=cut
+=head2 last(EXPR)
+
+=pod
+
+The last command is like the break statement in C (as used in loops); it immediately exits the loop in question. If the LABEL is omitted, the command refers to the innermost enclosing loop. The last EXPR form, available starting in Perl 5.18.0, allows a label name to be computed at run time, and is otherwise identical to last LABEL. The continue block, if any, is not executed:
+
+=cut
+=head2 last()
+
+=pod
+
+Returns a lowercased version of EXPR. If EXPR is omitted, uses $_.
+
+=cut
+=head2 lc(EXPR)
+
+=pod
+
+Returns a lowercased version of EXPR. If EXPR is omitted, uses $_.
+
+=cut
+=head2 lc()
+
+=pod
+
+Respects current LC_CTYPE locale for code points < 256; and uses Unicode rules for the remaining code points (this last can only happen if the UTF8 flag is also set). See perllocale.
+
+=cut
+=head2 Otherwise(, if use locale for LC_CTYPE is in effect:)
+
+=pod
+
+Unicode rules are used for the case change.
+
+=cut
+=head2 Otherwise(, If EXPR has the UTF8 flag set:)
+
+=pod
+
+Unicode rules are used for the case change.
+
+=cut
+=head2 Otherwise(, if use feature 'unicode_strings' or use locale ':not_characters' is in effect:)
+
+=pod
+
+ASCII rules are used for the case change. The lowercase of any character outside the ASCII range is the character itself.
+
+=cut
+=head2 Otherwise(:)
+
+=pod
+
+Returns the value of EXPR with the first character lowercased. This is the internal function implementing the \l escape in double-quoted strings.
+
+=cut
+=head2 lcfirst(EXPR)
+
+=pod
+
+Returns the value of EXPR with the first character lowercased. This is the internal function implementing the \l escape in double-quoted strings.
+
+=cut
+=head2 lcfirst()
+
+=pod
+
+Returns the length in characters of the value of EXPR. If EXPR is omitted, returns the length of $_. If EXPR is undefined, returns undef.
+
+=cut
+=head2 length(EXPR)
+
+=pod
+
+Returns the length in characters of the value of EXPR. If EXPR is omitted, returns the length of $_. If EXPR is undefined, returns undef.
+
+=cut
+=head2 length()
+
+=pod
+
+A special token that compiles to the current line number. It can be altered by the mechanism described at "Plain Old Comments (Not!)" in perlsyn.
+
+=cut
+=head2 __LINE__()
+
+=pod
+
+Creates a new filename linked to the old filename. Returns true for success, false otherwise.
+
+=cut
+=head2 link(OLDFILE,NEWFILE)
+
+=pod
+
+Does the same thing that the listen(2) system call does. Returns true if it succeeded, false otherwise. See the example in "Sockets: Client/Server Communication" in perlipc.
+
+=cut
+=head2 listen(SOCKET,QUEUESIZE)
+
+=pod
+
+You really probably want to be using my instead, because local isn't what most people think of as "local". See "Private Variables via my()" in perlsub for details.
+
+=cut
+=head2 local(EXPR)
+
+=pod
+
+Converts a time as returned by the time function to a 9-element list with the time analyzed for the local time zone. If EXPR is omitted, localtime uses the current time (as returned by time).
+
+=cut
+=head2 localtime(EXPR)
+
+=pod
+
+Converts a time as returned by the time function to a 9-element list with the time analyzed for the local time zone. If EXPR is omitted, localtime uses the current time (as returned by time).
+
+=cut
+=head2 localtime()
+
+=pod
+
+This function places an advisory lock on a shared variable or referenced object contained in THING until the lock goes out of scope.
+
+=cut
+=head2 lock(THING)
+
+=pod
+
+Returns the natural logarithm (base e) of EXPR. If EXPR is omitted, returns the log of $_. To get the log of another base, use basic algebra: The base-N log of a number is equal to the natural log of that number divided by the natural log of N. For example:
+
+=cut
+=head2 log(EXPR)
+
+=pod
+
+Returns the natural logarithm (base e) of EXPR. If EXPR is omitted, returns the log of $_. To get the log of another base, use basic algebra: The base-N log of a number is equal to the natural log of that number divided by the natural log of N. For example:
+
+=cut
+=head2 log()
+
+=pod
+
+Does the same thing as the stat function (including setting the special _ filehandle) but stats a symbolic link instead of the file the symbolic link points to. If symbolic links are unimplemented on your system, a normal stat is done. For much more detailed information, please see the documentation for stat.
+
+=cut
+=head2 lstat(FILEHANDLE)
+
+=pod
+
+Does the same thing as the stat function (including setting the special _ filehandle) but stats a symbolic link instead of the file the symbolic link points to. If symbolic links are unimplemented on your system, a normal stat is done. For much more detailed information, please see the documentation for stat.
+
+=cut
+=head2 lstat(EXPR)
+
+=pod
+
+Does the same thing as the stat function (including setting the special _ filehandle) but stats a symbolic link instead of the file the symbolic link points to. If symbolic links are unimplemented on your system, a normal stat is done. For much more detailed information, please see the documentation for stat.
+
+=cut
+=head2 lstat(DIRHANDLE)
+
+=pod
+
+Does the same thing as the stat function (including setting the special _ filehandle) but stats a symbolic link instead of the file the symbolic link points to. If symbolic links are unimplemented on your system, a normal stat is done. For much more detailed information, please see the documentation for stat.
+
+=cut
+=head2 lstat()
+
+=pod
+
+The match operator. See "Regexp Quote-Like Operators" in perlop.
+
+=cut
+=head2 m(//)
+
+=pod
+
+Evaluates the BLOCK or EXPR for each element of LIST (locally setting $_ to each element) and composes a list of the results of each such evaluation. Each element of LIST may produce zero, one, or more elements in the generated list, so the number of elements in the generated list may differ from that in LIST. In scalar context, returns the total number of elements so generated. In list context, returns the generated list.
+
+=cut
+=head2 map(BLOCK LIST)
+
+=pod
+
+Evaluates the BLOCK or EXPR for each element of LIST (locally setting $_ to each element) and composes a list of the results of each such evaluation. Each element of LIST may produce zero, one, or more elements in the generated list, so the number of elements in the generated list may differ from that in LIST. In scalar context, returns the total number of elements so generated. In list context, returns the generated list.
+
+=cut
+=head2 map(EXPR,LIST)
+
+=pod
+
+Creates a new named method in the scope of the class that it appears within. This is only valid inside a class declaration.
+
+=cut
+=head2 method(NAME BLOCK)
+
+=pod
+
+Creates a new named method in the scope of the class that it appears within. This is only valid inside a class declaration.
+
+=cut
+=head2 method(NAME : ATTRS BLOCK)
+
+=pod
+
+Creates the directory specified by FILENAME, with permissions specified by MODE (as modified by umask). If it succeeds it returns true; otherwise it returns false and sets $! (errno). MODE defaults to 0777 if omitted, and FILENAME defaults to $_ if omitted.
+
+=cut
+=head2 mkdir(FILENAME,MODE)
+
+=pod
+
+Creates the directory specified by FILENAME, with permissions specified by MODE (as modified by umask). If it succeeds it returns true; otherwise it returns false and sets $! (errno). MODE defaults to 0777 if omitted, and FILENAME defaults to $_ if omitted.
+
+=cut
+=head2 mkdir(FILENAME)
+
+=pod
+
+Creates the directory specified by FILENAME, with permissions specified by MODE (as modified by umask). If it succeeds it returns true; otherwise it returns false and sets $! (errno). MODE defaults to 0777 if omitted, and FILENAME defaults to $_ if omitted.
+
+=cut
+=head2 mkdir()
+
+=pod
+
+Calls the System V IPC function msgctl(2). You'll probably have to say
+
+=cut
+=head2 msgctl(ID,CMD,ARG)
+
+=pod
+
+Calls the System V IPC function msgget(2). Returns the message queue id, or undef on error. See also "SysV IPC" in perlipc and the documentation for IPC::SysV and IPC::Msg.
+
+=cut
+=head2 msgget(KEY,FLAGS)
+
+=pod
+
+Calls the System V IPC function msgrcv to receive a message from message queue ID into variable VAR with a maximum message size of SIZE. Note that when a message is received, the message type as a native long integer will be the first thing in VAR, followed by the actual message. This packing may be opened with unpack("l! a*"). Taints the variable. Returns true if successful, false on error. See also "SysV IPC" in perlipc and the documentation for IPC::SysV and IPC::Msg.
+
+=cut
+=head2 msgrcv(ID,VAR,SIZE,TYPE,FLAGS)
+
+=pod
+
+Calls the System V IPC function msgsnd to send the message MSG to the message queue ID. MSG must begin with the native long integer message type, followed by the message itself. This kind of packing can be achieved with pack("l! a*", $type, $message). Returns true if successful, false on error. See also "SysV IPC" in perlipc and the documentation for IPC::SysV and IPC::Msg.
+
+=cut
+=head2 msgsnd(ID,MSG,FLAGS)
+
+=pod
+
+A my declares the listed variables to be local (lexically) to the enclosing block, file, or eval. If more than one variable is listed, the list must be placed in parentheses.
+
+=cut
+=head2 my(VARLIST)
+
+=pod
+
+A my declares the listed variables to be local (lexically) to the enclosing block, file, or eval. If more than one variable is listed, the list must be placed in parentheses.
+
+=cut
+=head2 my(TYPE VARLIST)
+
+=pod
+
+A my declares the listed variables to be local (lexically) to the enclosing block, file, or eval. If more than one variable is listed, the list must be placed in parentheses.
+
+=cut
+=head2 my(VARLIST : ATTRS)
+
+=pod
+
+A my declares the listed variables to be local (lexically) to the enclosing block, file, or eval. If more than one variable is listed, the list must be placed in parentheses.
+
+=cut
+=head2 my(TYPE VARLIST : ATTRS)
+
+=pod
+
+The next command is like the continue statement in C; it starts the next iteration of the loop:
+
+=cut
+=head2 next(LABEL)
+
+=pod
+
+The next command is like the continue statement in C; it starts the next iteration of the loop:
+
+=cut
+=head2 next(EXPR)
+
+=pod
+
+The next command is like the continue statement in C; it starts the next iteration of the loop:
+
+=cut
+=head2 next()
+
+=pod
+
+See the use function, of which no is the opposite.
+
+=cut
+=head2 no(MODULE VERSION LIST)
+
+=pod
+
+See the use function, of which no is the opposite.
+
+=cut
+=head2 no(MODULE VERSION)
+
+=pod
+
+See the use function, of which no is the opposite.
+
+=cut
+=head2 no(MODULE LIST)
+
+=pod
+
+See the use function, of which no is the opposite.
+
+=cut
+=head2 no(MODULE)
+
+=pod
+
+See the use function, of which no is the opposite.
+
+=cut
+=head2 no(VERSION)
+
+=pod
+
+Interprets EXPR as an octal string and returns the corresponding value. An octal string consists of octal digits and, as of Perl 5.33.5, an optional 0o or o prefix. Each octal digit may be preceded by a single underscore, which will be ignored. (If EXPR happens to start off with 0x or x, interprets it as a hex string. If EXPR starts off with 0b or b, it is interpreted as a binary string. Leading whitespace is ignored in all three cases.) The following will handle decimal, binary, octal, and hex in standard Perl notation:
+
+=cut
+=head2 oct(EXPR)
+
+=pod
+
+Interprets EXPR as an octal string and returns the corresponding value. An octal string consists of octal digits and, as of Perl 5.33.5, an optional 0o or o prefix. Each octal digit may be preceded by a single underscore, which will be ignored. (If EXPR happens to start off with 0x or x, interprets it as a hex string. If EXPR starts off with 0b or b, it is interpreted as a binary string. Leading whitespace is ignored in all three cases.) The following will handle decimal, binary, octal, and hex in standard Perl notation:
+
+=cut
+=head2 oct()
+
+=pod
+
+Associates an internal FILEHANDLE with the external file specified by EXPR. That filehandle will subsequently allow you to perform I/O operations on that file, such as reading from it or writing to it.
+
+=cut
+=head2 open(FILEHANDLE,MODE,EXPR)
+
+=pod
+
+Associates an internal FILEHANDLE with the external file specified by EXPR. That filehandle will subsequently allow you to perform I/O operations on that file, such as reading from it or writing to it.
+
+=cut
+=head2 open(FILEHANDLE,MODE,EXPR,LIST)
+
+=pod
+
+Associates an internal FILEHANDLE with the external file specified by EXPR. That filehandle will subsequently allow you to perform I/O operations on that file, such as reading from it or writing to it.
+
+=cut
+=head2 open(FILEHANDLE,MODE,REFERENCE)
+
+=pod
+
+Associates an internal FILEHANDLE with the external file specified by EXPR. That filehandle will subsequently allow you to perform I/O operations on that file, such as reading from it or writing to it.
+
+=cut
+=head2 open(FILEHANDLE,EXPR)
+
+=pod
+
+Associates an internal FILEHANDLE with the external file specified by EXPR. That filehandle will subsequently allow you to perform I/O operations on that file, such as reading from it or writing to it.
+
+=cut
+=head2 open(FILEHANDLE)
+
+=pod
+
+The first argument to open, labeled FILEHANDLE in this reference, is usually a scalar variable. (Exceptions exist, described in "Other considerations", below.) If the call to open succeeds, then the expression provided as FILEHANDLE will get assigned an open filehandle. That filehandle provides an internal reference to the specified external file, conveniently stored in a Perl variable, and ready for I/O operations such as reading and writing.
+
+=cut
+=head2 About(filehandles)
+
+=pod
+
+When calling open with three or more arguments, the second argument -- labeled MODE here -- defines the open mode. MODE is usually a literal string comprising special characters that define the intended I/O role of the filehandle being created: whether it's read-only, or read-and-write, and so on.
+
+=cut
+=head2 About(modes)
+
+=pod
+
+Open returns nonzero on success, the undefined value otherwise. If the open involved a pipe, the return value happens to be the pid of the subprocess.
+
+=cut
+=head2 Checking(the return value)
+
+=pod
+
+You can use the three-argument form of open to specify I/O layers (sometimes referred to as "disciplines") to apply to the new filehandle. These affect how the input and output are processed (see open and PerlIO for more details). For example:
+
+=cut
+=head2 Specifying(I/O layers in MODE)
+
+=pod
+
+As a special case the three-argument form with a read/write mode and the third argument being undef:
+
+=cut
+=head2 Using(undef for temporary files)
+
+=pod
+
+You can open filehandles directly to Perl scalars instead of a file or other resource external to the program. To do so, provide a reference to that scalar as the third argument to open, like so:
+
+=cut
+=head2 Opening(a filehandle into an in-memory scalar)
+
+=pod
+
+If MODE is |-, then the filename is interpreted as a command to which output is to be piped, and if MODE is -|, the filename is interpreted as a command that pipes output to us. In the two-argument (and one-argument) form, one should replace dash (-) with the command. See "Using open() for IPC" in perlipc for more examples of this. (You are not allowed to open to a command that pipes both in and out, but see IPC::Open2, IPC::Open3, and "Bidirectional Communication with Another Process" in perlipc for alternatives.)
+
+=cut
+=head2 Opening(a filehandle into a command)
+
+=pod
+
+You may also, in the Bourne shell tradition, specify an EXPR beginning with >&, in which case the rest of the string is interpreted as the name of a filehandle (or file descriptor, if numeric) to be duped (as in dup(2)) and opened. 
+
+=cut
+=head2 Duping(filehandles)
+
+=pod
+
+This section describes ways to call open outside of best practices; you may encounter these uses in older code. Perl does not consider their use deprecated, exactly, but neither is it recommended in new code, for the sake of clarity and readability.
+
+=cut
+=head2 Legacy(usage)
+
+=pod
+
+An older style is to use a bareword as the filehandle, as
+
+=cut
+=head2 Assigning(a filehandle to a bareword)
+
+=pod
+
+As a shortcut, a one-argument call takes the filename from the global scalar variable of the same name as the bareword filehandle:
+
+=cut
+=head2 Calling(open with one argument via global variables)
+
+=pod
+
+The filehandle will be closed when its reference count reaches zero. If it is a lexically scoped variable declared with my, that usually means the end of the enclosing scope. However, this automatic close does not check for errors, so it is better to explicitly close filehandles, especially those used for writing:
+
+=cut
+=head2 Other(considerations)
+
+=pod
+
+Perl will attempt to flush all files opened for output before any operation that may do a fork, but this may not be supported on some platforms (see perlport). To be safe, you may need to set $| ($AUTOFLUSH in English) or call the autoflush method of IO::Handle on any open handles.
+
+=cut
+=head2 Automatic(pipe flushing)
+
+=pod
+
+If FILEHANDLE -- the first argument in a call to open -- is an undefined scalar variable (or array or hash element), a new filehandle is autovivified, meaning that the variable is assigned a reference to a newly allocated anonymous filehandle. Otherwise if FILEHANDLE is an expression, its value is the real filehandle. (This is considered a symbolic reference, so use strict "refs" should not be in effect.)
+
+=cut
+=head2 Direct(versus by-reference assignment of filehandles)
+
+=pod
+
+The filename passed to the one- and two-argument forms of open will have leading and trailing whitespace deleted and normal redirection characters honored. This property, known as "magic open", can often be used to good effect. A user could specify a filename of "rsh cat file |", or you could change certain filenames as needed:
+
+=cut
+=head2 Whitespace(and special characters in the filename argument)
+
+=pod
+
+If you want a "real" C open(2), then you should use the sysopen function, which involves no such magic (but uses different filemodes than Perl open, which corresponds to C fopen(3)). This is another way to protect your filenames from interpretation. For example:
+
+=cut
+=head2 Invoking(C-style open)
+
+=pod
+
+See "open" in perlport.
+
+=cut
+=head2 Portability(issues)
+
+=pod
+
+Opens a directory named EXPR for processing by readdir, telldir, seekdir, rewinddir, and closedir. Returns true if successful. DIRHANDLE may be an expression whose value can be used as an indirect dirhandle, usually the real dirhandle name. If DIRHANDLE is an undefined scalar variable (or array or hash element), the variable is assigned a reference to a new anonymous dirhandle; that is, it's autovivified. Dirhandles are the same objects as filehandles; an I/O object can only be open as one of these handle types at once.
+
+=cut
+=head2 opendir(DIRHANDLE,EXPR)
+
+=pod
+
+Returns the code point of the first character of EXPR. If EXPR is an empty string, returns 0. If EXPR is omitted, uses $_. (Note character, not byte.)
+
+=cut
+=head2 ord(EXPR)
+
+=pod
+
+Returns the code point of the first character of EXPR. If EXPR is an empty string, returns 0. If EXPR is omitted, uses $_. (Note character, not byte.)
+
+=cut
+=head2 ord()
+
+=pod
+
+our makes a lexical alias to a package (i.e. global) variable of the same name in the current package for use within the current lexical scope.
+
+=cut
+=head2 our(VARLIST)
+
+=pod
+
+our makes a lexical alias to a package (i.e. global) variable of the same name in the current package for use within the current lexical scope.
+
+=cut
+=head2 our(TYPE VARLIST)
+
+=pod
+
+our makes a lexical alias to a package (i.e. global) variable of the same name in the current package for use within the current lexical scope.
+
+=cut
+=head2 our(VARLIST : ATTRS)
+
+=pod
+
+our makes a lexical alias to a package (i.e. global) variable of the same name in the current package for use within the current lexical scope.
+
+=cut
+=head2 our(TYPE VARLIST : ATTRS)
+
+=pod
+
+Takes a LIST of values and converts it into a string using the rules given by the TEMPLATE. The resulting string is the concatenation of the converted values. Typically, each converted value looks like its machine-level representation. For example, on 32-bit machines an integer may be represented by a sequence of 4 bytes, which will in Perl be presented as a string that's 4 characters long.
+
+=cut
+=head2 pack(TEMPLATE,LIST)
+
+=pod
+
+Declares the BLOCK or the rest of the compilation unit as being in the given namespace. 
+
+=cut
+=head2 package(NAMESPACE)
+
+=pod
+
+Declares the BLOCK or the rest of the compilation unit as being in the given namespace. 
+
+=cut
+=head2 package(NAMESPACE VERSION)
+
+=pod
+
+Declares the BLOCK or the rest of the compilation unit as being in the given namespace. 
+
+=cut
+=head2 package(NAMESPACE BLOCK)
+
+=pod
+
+Declares the BLOCK or the rest of the compilation unit as being in the given namespace. 
+
+=cut
+=head2 package(NAMESPACE VERSION BLOCK)
+
+=pod
+
+A special token that returns the name of the package in which it occurs.
+
+=cut
+=head2 __PACKAGE__()
+
+=pod
+
+Invoked within a method, or similar location, such as a field initializer expression, this token returns the name of the class of the invoking instance. Essentially it is equivalent to ref($self) except that it can additionally be used in a field initializer to gain access to class methods, before the instance is fully constructed.
+
+=cut
+=head2 __CLASS__()
+
+=pod
+
+Opens a pair of connected pipes like the corresponding system call. Note that if you set up a loop of piped processes, deadlock can occur unless you are very careful. In addition, note that Perl's pipes use IO buffering, so you may need to set $| to flush your WRITEHANDLE after each command, depending on the application.
+
+=cut
+=head2 pipe(READHANDLE,WRITEHANDLE)
+
+=pod
+
+Removes and returns the last element of the array, shortening the array by one element.
+
+=cut
+=head2 pop(ARRAY)
+
+=pod
+
+Removes and returns the last element of the array, shortening the array by one element.
+
+=cut
+=head2 pop()
+
+=pod
+
+Returns the offset of where the last m//g search left off for the variable in question ($_ is used when the variable is not specified). This offset is in characters unless the (no-longer-recommended) use bytes pragma is in effect, in which case the offset is in bytes. Note that 0 is a valid match offset. undef indicates that the search position is reset (usually due to match failure, but can also be because no match has yet been run on the scalar).
+
+=cut
+=head2 pos(SCALAR)
+
+=pod
+
+Returns the offset of where the last m//g search left off for the variable in question ($_ is used when the variable is not specified). This offset is in characters unless the (no-longer-recommended) use bytes pragma is in effect, in which case the offset is in bytes. Note that 0 is a valid match offset. undef indicates that the search position is reset (usually due to match failure, but can also be because no match has yet been run on the scalar).
+
+=cut
+=head2 pos()
+
+=pod
+
+Prints a string or a list of strings. 
+
+=cut
+=head2 print(FILEHANDLE LIST)
+
+=pod
+
+Prints a string or a list of strings. 
+
+=cut
+=head2 print(FILEHANDLE)
+
+=pod
+
+Prints a string or a list of strings. 
+
+=cut
+=head2 print(LIST)
+
+=pod
+
+Prints a string or a list of strings. 
+
+=cut
+=head2 print()
+
+=pod
+
+Equivalent to print FILEHANDLE sprintf(FORMAT, LIST), except that $\ (the output record separator) is not appended. 
+
+=cut
+=head2 printf(FILEHANDLE FORMAT, LIST)
+
+=pod
+
+Equivalent to print FILEHANDLE sprintf(FORMAT, LIST), except that $\ (the output record separator) is not appended. 
+
+=cut
+=head2 printf(FILEHANDLE)
+
+=pod
+
+Equivalent to print FILEHANDLE sprintf(FORMAT, LIST), except that $\ (the output record separator) is not appended. 
+
+=cut
+=head2 printf(FORMAT, LIST)
+
+=pod
+
+Equivalent to print FILEHANDLE sprintf(FORMAT, LIST), except that $\ (the output record separator) is not appended. 
+
+=cut
+=head2 printf()
+
+=pod
+
+Returns the prototype of a function as a string (or undef if the function has no prototype). FUNCTION is a reference to, or the name of, the function whose prototype you want to retrieve. If FUNCTION is omitted, $_ is used.
+
+=cut
+=head2 prototype(FUNCTION)
+
+=pod
+
+Returns the prototype of a function as a string (or undef if the function has no prototype). FUNCTION is a reference to, or the name of, the function whose prototype you want to retrieve. If FUNCTION is omitted, $_ is used.
+
+=cut
+=head2 prototype()
+
+=pod
+
+Adds one or more items to the end of an array.
+
+=cut
+=head2 push(ARRAY,LIST)
+
+=pod
+
+Generalized quotes. See "Quote-Like Operators" in perlop.
+
+=cut
+=head2 q(/STRING/)
+
+=pod
+
+Generalized quotes. See "Quote-Like Operators" in perlop.
+
+=cut
+=head2 qq(/STRING/)
+
+=pod
+
+Generalized quotes. See "Quote-Like Operators" in perlop.
+
+=cut
+=head2 qw(/STRING/)
+
+=pod
+
+Generalized quotes. See "Quote-Like Operators" in perlop.
+
+=cut
+=head2 qx(/STRING/)
+
+=pod
+
+Regexp-like quote. See "Regexp Quote-Like Operators" in perlop.
+
+=cut
+=head2 qr(/STRING/)
+
+=pod
+
+Returns the value of EXPR with all the ASCII non-"word" characters backslashed. (That is, all ASCII characters not matching /[A-Za-z_0-9]/ will be preceded by a backslash in the returned string, regardless of any locale settings.) This is the internal function implementing the \Q escape in double-quoted strings. (See below for the behavior on non-ASCII code points.)
+
+=cut
+=head2 quotemeta(EXPR)
+
+=pod
+
+Returns the value of EXPR with all the ASCII non-"word" characters backslashed. (That is, all ASCII characters not matching /[A-Za-z_0-9]/ will be preceded by a backslash in the returned string, regardless of any locale settings.) This is the internal function implementing the \Q escape in double-quoted strings. (See below for the behavior on non-ASCII code points.)
+
+=cut
+=head2 quotemeta()
+
+=pod
+
+Returns a random fractional number greater than or equal to 0 and less than the value of EXPR. (EXPR should be positive.) If EXPR is omitted, the value 1 is used.
+
+=cut
+=head2 rand(EXPR)
+
+=pod
+
+Returns a random fractional number greater than or equal to 0 and less than the value of EXPR. (EXPR should be positive.) If EXPR is omitted, the value 1 is used.
+
+=cut
+=head2 rand()
+
+=pod
+
+Attempts to read LENGTH characters of data into variable SCALAR from the specified FILEHANDLE. Returns the number of characters actually read, 0 at end of file, or undef if there was an error (in the latter case $! is also set). SCALAR will be grown or shrunk so that the last character actually read is the last character of the scalar after the read.
+
+=cut
+=head2 read(FILEHANDLE,SCALAR,LENGTH,OFFSET)
+
+=pod
+
+Attempts to read LENGTH characters of data into variable SCALAR from the specified FILEHANDLE. Returns the number of characters actually read, 0 at end of file, or undef if there was an error (in the latter case $! is also set). SCALAR will be grown or shrunk so that the last character actually read is the last character of the scalar after the read.
+
+=cut
+=head2 read(FILEHANDLE,SCALAR,LENGTH)
+
+=pod
+
+Returns the next directory entry for a directory opened by opendir. If used in list context, returns all the rest of the entries in the directory. If there are no more entries, returns the undefined value in scalar context and the empty list in list context.
+
+=cut
+=head2 readdir(DIRHANDLE)
+
+=pod
+
+Reads from the filehandle whose typeglob is contained in EXPR (or from *ARGV if EXPR is not provided). In scalar context, each call reads and returns the next line until end-of-file is reached, whereupon the subsequent call returns undef. In list context, reads until end-of-file is reached and returns a list of lines. Note that the notion of "line" used here is whatever you may have defined with $/ (or $INPUT_RECORD_SEPARATOR in English). See "$/" in perlvar.
+
+=cut
+=head2 readline(EXPR)
+
+=pod
+
+Reads from the filehandle whose typeglob is contained in EXPR (or from *ARGV if EXPR is not provided). In scalar context, each call reads and returns the next line until end-of-file is reached, whereupon the subsequent call returns undef. In list context, reads until end-of-file is reached and returns a list of lines. Note that the notion of "line" used here is whatever you may have defined with $/ (or $INPUT_RECORD_SEPARATOR in English). See "$/" in perlvar.
+
+=cut
+=head2 readline()
+
+=pod
+
+Returns the value of a symbolic link, if symbolic links are implemented. If not, raises an exception. If there is a system error, returns the undefined value and sets $! (errno). If EXPR is omitted, uses $_.
+
+=cut
+=head2 readlink(EXPR)
+
+=pod
+
+Returns the value of a symbolic link, if symbolic links are implemented. If not, raises an exception. If there is a system error, returns the undefined value and sets $! (errno). If EXPR is omitted, uses $_.
+
+=cut
+=head2 readlink()
+
+=pod
+
+EXPR is executed as a system command. The collected standard output of the command is returned. In scalar context, it comes back as a single (potentially multi-line) string. In list context, returns a list of lines (however you've defined lines with $/ (or $INPUT_RECORD_SEPARATOR in English)). This is the internal function implementing the qx/EXPR/ operator, but you can use it directly. The qx/EXPR/ operator is discussed in more detail in "qx/STRING/" in perlop. If EXPR is omitted, uses $_.
+
+=cut
+=head2 readpipe(EXPR)
+
+=pod
+
+EXPR is executed as a system command. The collected standard output of the command is returned. In scalar context, it comes back as a single (potentially multi-line) string. In list context, returns a list of lines (however you've defined lines with $/ (or $INPUT_RECORD_SEPARATOR in English)). This is the internal function implementing the qx/EXPR/ operator, but you can use it directly. The qx/EXPR/ operator is discussed in more detail in "qx/STRING/" in perlop. If EXPR is omitted, uses $_.
+
+=cut
+=head2 readpipe()
+
+=pod
+
+Receives a message on a socket. Attempts to receive LENGTH characters of data into variable SCALAR from the specified SOCKET filehandle. SCALAR will be grown or shrunk to the length actually read. Takes the same flags as the system call of the same name. Returns the address of the sender if SOCKET's protocol supports this; returns an empty string otherwise. If there's an error, returns the undefined value. This call is actually implemented in terms of the recvfrom(2) system call. See "UDP: Message Passing" in perlipc for examples.
+
+=cut
+=head2 recv(SOCKET,SCALAR,LENGTH,FLAGS)
+
+=pod
+
+The redo command restarts the loop block without evaluating the conditional again. The continue block, if any, is not executed. If the LABEL is omitted, the command refers to the innermost enclosing loop. The redo EXPR form, available starting in Perl 5.18.0, allows a label name to be computed at run time, and is otherwise identical to redo LABEL. Programs that want to lie to themselves about what was just input normally use this command:
+
+=cut
+=head2 redo(LABEL)
+
+=pod
+
+The redo command restarts the loop block without evaluating the conditional again. The continue block, if any, is not executed. If the LABEL is omitted, the command refers to the innermost enclosing loop. The redo EXPR form, available starting in Perl 5.18.0, allows a label name to be computed at run time, and is otherwise identical to redo LABEL. Programs that want to lie to themselves about what was just input normally use this command:
+
+=cut
+=head2 redo(EXPR)
+
+=pod
+
+The redo command restarts the loop block without evaluating the conditional again. The continue block, if any, is not executed. If the LABEL is omitted, the command refers to the innermost enclosing loop. The redo EXPR form, available starting in Perl 5.18.0, allows a label name to be computed at run time, and is otherwise identical to redo LABEL. Programs that want to lie to themselves about what was just input normally use this command:
+
+=cut
+=head2 redo()
+
+=pod
+
+Examines the value of EXPR, expecting it to be a reference, and returns a string giving information about the reference and the type of referent. If EXPR is not specified, $_ will be used.
+
+=cut
+=head2 ref(EXPR)
+
+=pod
+
+Examines the value of EXPR, expecting it to be a reference, and returns a string giving information about the reference and the type of referent. If EXPR is not specified, $_ will be used.
+
+=cut
+=head2 ref()
+
+=pod
+
+Changes the name of a file; an existing file NEWNAME will be clobbered. Returns true for success; on failure returns false and sets $!.
+
+=cut
+=head2 rename(OLDNAME,NEWNAME)
+
+=pod
+
+Demands a version of Perl specified by VERSION, or demands some semantics specified by EXPR or by $_ if EXPR is not supplied.
+
+=cut
+=head2 require(VERSION)
+
+=pod
+
+Demands a version of Perl specified by VERSION, or demands some semantics specified by EXPR or by $_ if EXPR is not supplied.
+
+=cut
+=head2 require(EXPR)
+
+=pod
+
+Demands a version of Perl specified by VERSION, or demands some semantics specified by EXPR or by $_ if EXPR is not supplied.
+
+=cut
+=head2 require()
+
+=pod
+
+Generally used in a continue block at the end of a loop to clear variables and reset m?pattern? searches so that they work again. The expression is interpreted as a list of single characters (hyphens allowed for ranges). All variables (scalars, arrays, and hashes) in the current package beginning with one of those letters are reset to their pristine state. If the expression is omitted, one-match searches (m?pattern?) are reset to match again. Only resets variables or searches in the current package. Always returns 1. Examples:
+
+=cut
+=head2 reset(EXPR)
+
+=pod
+
+Generally used in a continue block at the end of a loop to clear variables and reset m?pattern? searches so that they work again. The expression is interpreted as a list of single characters (hyphens allowed for ranges). All variables (scalars, arrays, and hashes) in the current package beginning with one of those letters are reset to their pristine state. If the expression is omitted, one-match searches (m?pattern?) are reset to match again. Only resets variables or searches in the current package. Always returns 1. Examples:
+
+=cut
+=head2 reset()
+
+=pod
+
+Returns from a subroutine, eval, do FILE, sort block or regex eval block (but not a grep, map, or do BLOCK block) with the value given in EXPR. Evaluation of EXPR may be in list, scalar, or void context, depending on how the return value will be used, and the context may vary from one execution to the next (see wantarray). If no EXPR is given, returns an empty list in list context, the undefined value in scalar context, and (of course) nothing at all in void context.
+
+=cut
+=head2 return(EXPR)
+
+=pod
+
+Returns from a subroutine, eval, do FILE, sort block or regex eval block (but not a grep, map, or do BLOCK block) with the value given in EXPR. Evaluation of EXPR may be in list, scalar, or void context, depending on how the return value will be used, and the context may vary from one execution to the next (see wantarray). If no EXPR is given, returns an empty list in list context, the undefined value in scalar context, and (of course) nothing at all in void context.
+
+=cut
+=head2 return()
+
+=pod
+
+In list context, returns a list value consisting of the elements of LIST in the opposite order. In scalar context, concatenates the elements of LIST and returns a string value with all characters in the opposite order.
+
+=cut
+=head2 reverse(LIST)
+
+=pod
+
+Sets the current position to the beginning of the directory for the readdir routine on DIRHANDLE.
+
+=cut
+=head2 rewinddir(DIRHANDLE)
+
+=pod
+
+Works just like index except that it returns the position of the last occurrence of SUBSTR in STR. If POSITION is specified, returns the last occurrence beginning at or before that position.
+
+=cut
+=head2 rindex(STR,SUBSTR,POSITION)
+
+=pod
+
+Works just like index except that it returns the position of the last occurrence of SUBSTR in STR. If POSITION is specified, returns the last occurrence beginning at or before that position.
+
+=cut
+=head2 rindex(STR,SUBSTR)
+
+=pod
+
+Deletes the directory specified by FILENAME if that directory is empty. If it succeeds it returns true; otherwise it returns false and sets $! (errno). If FILENAME is omitted, uses $_.
+
+=cut
+=head2 rmdir(FILENAME)
+
+=pod
+
+Deletes the directory specified by FILENAME if that directory is empty. If it succeeds it returns true; otherwise it returns false and sets $! (errno). If FILENAME is omitted, uses $_.
+
+=cut
+=head2 rmdir()
+
+=pod
+
+The substitution operator. See "Regexp Quote-Like Operators" in perlop.
+
+=cut
+=head2 s(///)
+
+=pod
+
+Just like print, but implicitly appends a newline at the end of the LIST instead of any value $\ might have. To use FILEHANDLE without a LIST to print the contents of $_ to it, you must use a bareword filehandle like FH, not an indirect one like $fh.
+
+=cut
+=head2 say(FILEHANDLE LIST)
+
+=pod
+
+Just like print, but implicitly appends a newline at the end of the LIST instead of any value $\ might have. To use FILEHANDLE without a LIST to print the contents of $_ to it, you must use a bareword filehandle like FH, not an indirect one like $fh.
+
+=cut
+=head2 say(FILEHANDLE)
+
+=pod
+
+Just like print, but implicitly appends a newline at the end of the LIST instead of any value $\ might have. To use FILEHANDLE without a LIST to print the contents of $_ to it, you must use a bareword filehandle like FH, not an indirect one like $fh.
+
+=cut
+=head2 say(LIST)
+
+=pod
+
+Just like print, but implicitly appends a newline at the end of the LIST instead of any value $\ might have. To use FILEHANDLE without a LIST to print the contents of $_ to it, you must use a bareword filehandle like FH, not an indirect one like $fh.
+
+=cut
+=head2 say()
+
+=pod
+
+Forces EXPR to be interpreted in scalar context and returns the value of EXPR.
+
+=cut
+=head2 scalar(EXPR)
+
+=pod
+
+Sets FILEHANDLE's position, just like the fseek(3) call of C stdio. FILEHANDLE may be an expression whose value gives the name of the filehandle. The values for WHENCE are 0 to set the new position in bytes to POSITION; 1 to set it to the current position plus POSITION; and 2 to set it to EOF plus POSITION, typically negative. For WHENCE you may use the constants SEEK_SET, SEEK_CUR, and SEEK_END (start of the file, current position, end of the file) from the Fcntl module. Returns 1 on success, false otherwise.
+
+=cut
+=head2 seek(FILEHANDLE,POSITION,WHENCE)
+
+=pod
+
+Sets the current position for the readdir routine on DIRHANDLE. POS must be a value returned by telldir. seekdir also has the same caveats about possible directory compaction as the corresponding system library routine.
+
+=cut
+=head2 seekdir(DIRHANDLE,POS)
+
+=pod
+
+Returns the currently selected filehandle. If FILEHANDLE is supplied, sets the new current default filehandle for output. This has two effects: first, a write, print, or say without a filehandle will default to this FILEHANDLE. Second, references to variables related to output will refer to this output channel.
+
+=cut
+=head2 select(FILEHANDLE)
+
+=pod
+
+Returns the currently selected filehandle. If FILEHANDLE is supplied, sets the new current default filehandle for output. This has two effects: first, a write, print, or say without a filehandle will default to this FILEHANDLE. Second, references to variables related to output will refer to this output channel.
+
+=cut
+=head2 select()
+
+=pod
+
+This calls the select(2) syscall with the bit masks specified, which can be constructed using fileno and vec, along these lines:
+
+=cut
+=head2 select(RBITS,WBITS,EBITS,TIMEOUT)
+
+=pod
+
+Calls the System V IPC function semctl(2). You'll probably have to say
+
+=cut
+=head2 semctl(ID,SEMNUM,CMD,ARG)
+
+=pod
+
+Calls the System V IPC function semget(2). Returns the semaphore id, or the undefined value on error. See also "SysV IPC" in perlipc and the documentation for IPC::SysV and IPC::Semaphore.
+
+=cut
+=head2 semget(KEY,NSEMS,FLAGS)
+
+=pod
+
+Calls the System V IPC function semop(2) for semaphore operations such as signalling and waiting. OPSTRING must be a packed array of semop structures. Each semop structure can be generated with pack("s!3", $semnum, $semop, $semflag). The length of OPSTRING implies the number of semaphore operations. Returns true if successful, false on error. As an example, the following code waits on semaphore $semnum of semaphore id $semid:
+
+=cut
+=head2 semop(KEY,OPSTRING)
+
+=pod
+
+Sends a message on a socket. Attempts to send the scalar MSG to the SOCKET filehandle. Takes the same flags as the system call of the same name. On unconnected sockets, you must specify a destination to send to, in which case it does a sendto(2) syscall. Returns the number of characters sent, or the undefined value on error. The sendmsg(2) syscall is currently unimplemented. See "UDP: Message Passing" in perlipc for examples.
+
+=cut
+=head2 send(SOCKET,MSG,FLAGS,TO)
+
+=pod
+
+Sends a message on a socket. Attempts to send the scalar MSG to the SOCKET filehandle. Takes the same flags as the system call of the same name. On unconnected sockets, you must specify a destination to send to, in which case it does a sendto(2) syscall. Returns the number of characters sent, or the undefined value on error. The sendmsg(2) syscall is currently unimplemented. See "UDP: Message Passing" in perlipc for examples.
+
+=cut
+=head2 send(SOCKET,MSG,FLAGS)
+
+=pod
+
+Sets the current process group for the specified PID, 0 for the current process. Raises an exception when used on a machine that doesn't implement POSIX setpgid(2) or BSD setpgrp(2). If the arguments are omitted, it defaults to 0,0. Note that the BSD 4.2 version of setpgrp does not accept any arguments, so only setpgrp(0,0) is portable. See also POSIX::setsid().
+
+=cut
+=head2 setpgrp(PID,PGRP)
+
+=pod
+
+Sets the current priority for a process, a process group, or a user. (See setpriority(2).) Raises an exception when used on a machine that doesn't implement setpriority(2).
+
+=cut
+=head2 setpriority(WHICH,WHO,PRIORITY)
+
+=pod
+
+Sets the socket option requested. Returns undef on error. Use integer constants provided by the Socket module for LEVEL and OPNAME. Values for LEVEL can also be obtained from getprotobyname. OPTVAL might either be a packed string or an integer. An integer OPTVAL is shorthand for pack("i", OPTVAL).
+
+=cut
+=head2 setsockopt(SOCKET,LEVEL,OPTNAME,OPTVAL)
+
+=pod
+
+Removes and returns the first element of an array. This shortens the array by one and moves everything down.
+
+=cut
+=head2 shift(ARRAY)
+
+=pod
+
+Removes and returns the first element of an array. This shortens the array by one and moves everything down.
+
+=cut
+=head2 shift()
+
+=pod
+
+Calls the System V IPC function shmctl. You'll probably have to say
+
+=cut
+=head2 shmctl(ID,CMD,ARG)
+
+=pod
+
+Calls the System V IPC function shmget. Returns the shared memory segment id, or undef on error. See also "SysV IPC" in perlipc and the documentation for IPC::SysV.
+
+=cut
+=head2 shmget(KEY,SIZE,FLAGS)
+
+=pod
+
+Reads or writes the System V shared memory segment ID starting at position POS for size SIZE by attaching to it, copying in/out, and detaching from it. When reading, VAR must be a variable that will hold the data read. When writing, if STRING is too long, only SIZE bytes are used; if STRING is too short, nulls are written to fill out SIZE bytes. Return true if successful, false on error. shmread taints the variable. See also "SysV IPC" in perlipc and the documentation for IPC::SysV and the IPC::Shareable module from CPAN.
+
+=cut
+=head2 shmread(ID,VAR,POS,SIZE)
+
+=pod
+
+Reads or writes the System V shared memory segment ID starting at position POS for size SIZE by attaching to it, copying in/out, and detaching from it. When reading, VAR must be a variable that will hold the data read. When writing, if STRING is too long, only SIZE bytes are used; if STRING is too short, nulls are written to fill out SIZE bytes. Return true if successful, false on error. shmread taints the variable. See also "SysV IPC" in perlipc and the documentation for IPC::SysV and the IPC::Shareable module from CPAN.
+
+=cut
+=head2 shmwrite(ID,STRING,POS,SIZE)
+
+=pod
+
+Shuts down a socket connection in the manner indicated by HOW, which has the same interpretation as in the syscall of the same name.
+
+=cut
+=head2 shutdown(SOCKET,HOW)
+
+=pod
+
+Returns the sine of EXPR (expressed in radians). If EXPR is omitted, returns sine of $_.
+
+=cut
+=head2 sin(EXPR)
+
+=pod
+
+Returns the sine of EXPR (expressed in radians). If EXPR is omitted, returns sine of $_.
+
+=cut
+=head2 sin()
+
+=pod
+
+Causes the script to sleep for (integer) EXPR seconds, or forever if no argument is given. Returns the integer number of seconds actually slept.
+
+=cut
+=head2 sleep(EXPR)
+
+=pod
+
+Causes the script to sleep for (integer) EXPR seconds, or forever if no argument is given. Returns the integer number of seconds actually slept.
+
+=cut
+=head2 sleep()
+
+=pod
+
+Opens a socket of the specified kind and attaches it to filehandle SOCKET. DOMAIN, TYPE, and PROTOCOL are specified the same as for the syscall of the same name. You should use Socket first to get the proper definitions imported. See the examples in "Sockets: Client/Server Communication" in perlipc.
+
+=cut
+=head2 socket(SOCKET,DOMAIN,TYPE,PROTOCOL)
+
+=pod
+
+Creates an unnamed pair of sockets in the specified domain, of the specified type. DOMAIN, TYPE, and PROTOCOL are specified the same as for the syscall of the same name. If unimplemented, raises an exception. Returns true if successful.
+
+=cut
+=head2 socketpair(SOCKET1,SOCKET2,DOMAIN,TYPE,PROTOCOL)
+
+=pod
+
+In list context, this sorts the LIST and returns the sorted list value. In scalar context, the behaviour of sort is undefined.
+
+=cut
+=head2 sort(SUBNAME LIST)
+
+=pod
+
+In list context, this sorts the LIST and returns the sorted list value. In scalar context, the behaviour of sort is undefined.
+
+=cut
+=head2 sort(BLOCK LIST)
+
+=pod
+
+In list context, this sorts the LIST and returns the sorted list value. In scalar context, the behaviour of sort is undefined.
+
+=cut
+=head2 sort(LIST)
+
+=pod
+
+Removes the elements designated by OFFSET and LENGTH from an array, and replaces them with the elements of LIST, if any. 
+
+=cut
+=head2 splice(ARRAY,OFFSET,LENGTH,LIST)
+
+=pod
+
+Removes the elements designated by OFFSET and LENGTH from an array, and replaces them with the elements of LIST, if any. 
+
+=cut
+=head2 splice(ARRAY,OFFSET,LENGTH)
+
+=pod
+
+Removes the elements designated by OFFSET and LENGTH from an array, and replaces them with the elements of LIST, if any. 
+
+=cut
+=head2 splice(ARRAY,OFFSET)
+
+=pod
+
+Removes the elements designated by OFFSET and LENGTH from an array, and replaces them with the elements of LIST, if any. 
+
+=cut
+=head2 splice(ARRAY)
+
+=pod
+
+Splits the string EXPR into a list of strings and returns the list in list context, or the size of the list in scalar context. (Prior to Perl 5.11, it also overwrote @_ with the list in void and scalar context. If you target old perls, beware.)
+
+=cut
+=head2 split(/PATTERN/,EXPR,LIMIT)
+
+=pod
+
+Splits the string EXPR into a list of strings and returns the list in list context, or the size of the list in scalar context. (Prior to Perl 5.11, it also overwrote @_ with the list in void and scalar context. If you target old perls, beware.)
+
+=cut
+=head2 split(/PATTERN/,EXPR)
+
+=pod
+
+Splits the string EXPR into a list of strings and returns the list in list context, or the size of the list in scalar context. (Prior to Perl 5.11, it also overwrote @_ with the list in void and scalar context. If you target old perls, beware.)
+
+=cut
+=head2 split(/PATTERN/)
+
+=pod
+
+Splits the string EXPR into a list of strings and returns the list in list context, or the size of the list in scalar context. (Prior to Perl 5.11, it also overwrote @_ with the list in void and scalar context. If you target old perls, beware.)
+
+=cut
+=head2 split()
+
+=pod
+
+Returns a string formatted by the usual printf conventions of the C library function sprintf. See below for more details and see sprintf(3) or printf(3) on your system for an explanation of the general principles.
+
+=cut
+=head2 sprintf(FORMAT, LIST)
+
+=pod
+
+one or more of:
+
+=cut
+=head2 flags()
+
+=pod
+
+This flag tells Perl to interpret the supplied string as a vector of integers, one for each character in the string. Perl applies the format to each integer in turn, then joins the resulting strings with a separator (a dot . by default). This can be useful for displaying ordinal values of characters in arbitrary strings:
+
+=cut
+=head2 vector(flag)
+
+=pod
+
+You can specify a precision (for numeric conversions) or a maximum width (for string conversions) by specifying a . followed by a number. For floating-point formats except g and G, this specifies how many places right of the decimal point to show (the default being 6). For example:
+
+=cut
+=head2 precision(, or maximum width)
+
+=pod
+
+For numeric conversions, you can specify the size to interpret the number as using l, h, V, q, L, or ll. For integer conversions (d u o x X b i D U O), numbers are usually assumed to be whatever the default integer size is on your platform (usually 32 or 64 bits), but you can override this to use instead one of the standard C types, as supported by the compiler used to build Perl:
+
+=cut
+=head2 size()
+
+=pod
+
+Normally, sprintf takes the next unused argument as the value to format for each format specification. If the format specification uses * to require additional arguments, these are consumed from the argument list in the order they appear in the format specification before the value to format. Where an argument is specified by an explicit index, this does not affect the normal order for the arguments, even when the explicitly specified index would have been the next argument.
+
+=cut
+=head2 order(of arguments)
+
+=pod
+
+Return the positive square root of EXPR. If EXPR is omitted, uses $_. Works only for non-negative operands unless you've loaded the Math::Complex module.
+
+=cut
+=head2 sqrt(EXPR)
+
+=pod
+
+Return the positive square root of EXPR. If EXPR is omitted, uses $_. Works only for non-negative operands unless you've loaded the Math::Complex module.
+
+=cut
+=head2 sqrt()
+
+=pod
+
+Sets and returns the random number seed for the rand operator.
+
+=cut
+=head2 srand(EXPR)
+
+=pod
+
+Sets and returns the random number seed for the rand operator.
+
+=cut
+=head2 srand()
+
+=pod
+
+Returns a 13-element list giving the status info for a file, either the file opened via FILEHANDLE or DIRHANDLE, or named by EXPR. If EXPR is omitted, it stats $_ (not _!). Returns the empty list if stat fails. Typically used as follows:
+
+=cut
+=head2 stat(FILEHANDLE)
+
+=pod
+
+Returns a 13-element list giving the status info for a file, either the file opened via FILEHANDLE or DIRHANDLE, or named by EXPR. If EXPR is omitted, it stats $_ (not _!). Returns the empty list if stat fails. Typically used as follows:
+
+=cut
+=head2 stat(EXPR)
+
+=pod
+
+Returns a 13-element list giving the status info for a file, either the file opened via FILEHANDLE or DIRHANDLE, or named by EXPR. If EXPR is omitted, it stats $_ (not _!). Returns the empty list if stat fails. Typically used as follows:
+
+=cut
+=head2 stat(DIRHANDLE)
+
+=pod
+
+Returns a 13-element list giving the status info for a file, either the file opened via FILEHANDLE or DIRHANDLE, or named by EXPR. If EXPR is omitted, it stats $_ (not _!). Returns the empty list if stat fails. Typically used as follows:
+
+=cut
+=head2 stat()
+
+=pod
+
+state declares a lexically scoped variable, just like my. However, those variables will never be reinitialized, contrary to lexical variables that are reinitialized each time their enclosing block is entered. See "Persistent Private Variables" in perlsub for details.
+
+=cut
+=head2 state(VARLIST)
+
+=pod
+
+state declares a lexically scoped variable, just like my. However, those variables will never be reinitialized, contrary to lexical variables that are reinitialized each time their enclosing block is entered. See "Persistent Private Variables" in perlsub for details.
+
+=cut
+=head2 state(TYPE VARLIST)
+
+=pod
+
+state declares a lexically scoped variable, just like my. However, those variables will never be reinitialized, contrary to lexical variables that are reinitialized each time their enclosing block is entered. See "Persistent Private Variables" in perlsub for details.
+
+=cut
+=head2 state(VARLIST : ATTRS)
+
+=pod
+
+state declares a lexically scoped variable, just like my. However, those variables will never be reinitialized, contrary to lexical variables that are reinitialized each time their enclosing block is entered. See "Persistent Private Variables" in perlsub for details.
+
+=cut
+=head2 state(TYPE VARLIST : ATTRS)
+
+=pod
+
+At this time, study does nothing. This may change in the future.
+
+=cut
+=head2 study(SCALAR)
+
+=pod
+
+At this time, study does nothing. This may change in the future.
+
+=cut
+=head2 study()
+
+=pod
+
+This is subroutine definition, not a real function per se. Without a BLOCK it's just a forward declaration. Without a NAME, it's an anonymous function declaration, so does return a value: the CODE ref of the closure just created.
+
+=cut
+=head2 sub(NAME BLOCK)
+
+=pod
+
+This is subroutine definition, not a real function per se. Without a BLOCK it's just a forward declaration. Without a NAME, it's an anonymous function declaration, so does return a value: the CODE ref of the closure just created.
+
+=cut
+=head2 sub(NAME (PROTO) BLOCK)
+
+=pod
+
+This is subroutine definition, not a real function per se. Without a BLOCK it's just a forward declaration. Without a NAME, it's an anonymous function declaration, so does return a value: the CODE ref of the closure just created.
+
+=cut
+=head2 sub(NAME : ATTRS BLOCK)
+
+=pod
+
+This is subroutine definition, not a real function per se. Without a BLOCK it's just a forward declaration. Without a NAME, it's an anonymous function declaration, so does return a value: the CODE ref of the closure just created.
+
+=cut
+=head2 sub(NAME (PROTO) : ATTRS BLOCK)
+
+=pod
+
+A special token that returns a reference to the current subroutine, or undef outside of a subroutine.
+
+=cut
+=head2 __SUB__()
+
+=pod
+
+Extracts a substring out of EXPR and returns it. First character is at offset zero. If OFFSET is negative, starts that far back from the end of the string. If LENGTH is omitted, returns everything through the end of the string. If LENGTH is negative, leaves that many characters off the end of the string.
+
+=cut
+=head2 substr(EXPR,OFFSET,LENGTH,REPLACEMENT)
+
+=pod
+
+Extracts a substring out of EXPR and returns it. First character is at offset zero. If OFFSET is negative, starts that far back from the end of the string. If LENGTH is omitted, returns everything through the end of the string. If LENGTH is negative, leaves that many characters off the end of the string.
+
+=cut
+=head2 substr(EXPR,OFFSET,LENGTH)
+
+=pod
+
+Extracts a substring out of EXPR and returns it. First character is at offset zero. If OFFSET is negative, starts that far back from the end of the string. If LENGTH is omitted, returns everything through the end of the string. If LENGTH is negative, leaves that many characters off the end of the string.
+
+=cut
+=head2 substr(EXPR,OFFSET)
+
+=pod
+
+Creates a new filename symbolically linked to the old filename. Returns 1 for success, 0 otherwise. On systems that don't support symbolic links, raises an exception. To check for that, use eval:
+
+=cut
+=head2 symlink(OLDFILE,NEWFILE)
+
+=pod
+
+Calls the system call specified as the first element of the list, passing the remaining elements as arguments to the system call. 
+
+=cut
+=head2 syscall(NUMBER, LIST)
+
+=pod
+
+Opens the file whose filename is given by FILENAME, and associates it with FILEHANDLE. If FILEHANDLE is an expression, its value is used as the real filehandle wanted; an undefined scalar will be suitably autovivified. This function calls the underlying operating system's open(2) function with the parameters FILENAME, MODE, and PERMS.
+
+=cut
+=head2 sysopen(FILEHANDLE,FILENAME,MODE)
+
+=pod
+
+Opens the file whose filename is given by FILENAME, and associates it with FILEHANDLE. If FILEHANDLE is an expression, its value is used as the real filehandle wanted; an undefined scalar will be suitably autovivified. This function calls the underlying operating system's open(2) function with the parameters FILENAME, MODE, and PERMS.
+
+=cut
+=head2 sysopen(FILEHANDLE,FILENAME,MODE,PERMS)
+
+=pod
+
+Attempts to read LENGTH bytes of data into variable SCALAR from the specified FILEHANDLE, using read(2). 
+
+=cut
+=head2 sysread(FILEHANDLE,SCALAR,LENGTH,OFFSET)
+
+=pod
+
+Attempts to read LENGTH bytes of data into variable SCALAR from the specified FILEHANDLE, using read(2). 
+
+=cut
+=head2 sysread(FILEHANDLE,SCALAR,LENGTH)
+
+=pod
+
+Sets FILEHANDLE's system position in bytes using lseek(2). FILEHANDLE may be an expression whose value gives the name of the filehandle. The values for WHENCE are 0 to set the new position to POSITION; 1 to set it to the current position plus POSITION; and 2 to set it to EOF plus POSITION, typically negative.
+
+=cut
+=head2 sysseek(FILEHANDLE,POSITION,WHENCE)
+
+=pod
+
+Does exactly the same thing as exec, except that a fork is done first and the parent process waits for the child process to exit. 
+
+=cut
+=head2 system(LIST)
+
+=pod
+
+Does exactly the same thing as exec, except that a fork is done first and the parent process waits for the child process to exit. 
+
+=cut
+=head2 system(PROGRAM LIST)
+
+=pod
+
+Attempts to write LENGTH bytes of data from variable SCALAR to the specified FILEHANDLE, using write(2). 
+
+=cut
+=head2 syswrite(FILEHANDLE,SCALAR,LENGTH,OFFSET)
+
+=pod
+
+Attempts to write LENGTH bytes of data from variable SCALAR to the specified FILEHANDLE, using write(2). 
+
+=cut
+=head2 syswrite(FILEHANDLE,SCALAR,LENGTH)
+
+=pod
+
+Attempts to write LENGTH bytes of data from variable SCALAR to the specified FILEHANDLE, using write(2). 
+
+=cut
+=head2 syswrite(FILEHANDLE,SCALAR)
+
+=pod
+
+Returns the current position in bytes for FILEHANDLE, or -1 on error. FILEHANDLE may be an expression whose value gives the name of the actual filehandle. If FILEHANDLE is omitted, assumes the file last read.
+
+=cut
+=head2 tell(FILEHANDLE)
+
+=pod
+
+Returns the current position in bytes for FILEHANDLE, or -1 on error. FILEHANDLE may be an expression whose value gives the name of the actual filehandle. If FILEHANDLE is omitted, assumes the file last read.
+
+=cut
+=head2 tell()
+
+=pod
+
+Returns the current position of the readdir routines on DIRHANDLE. Value may be given to seekdir to access a particular location in a directory. telldir has the same caveats about possible directory compaction as the corresponding system library routine.
+
+=cut
+=head2 telldir(DIRHANDLE)
+
+=pod
+
+This function binds a variable to a package class that will provide the implementation for the variable. 
+
+=cut
+=head2 tie(VARIABLE,CLASSNAME,LIST)
+
+=pod
+
+Returns a reference to the object underlying VARIABLE (the same value that was originally returned by the tie call that bound the variable to a package.) Returns the undefined value if VARIABLE isn't tied to a package.
+
+=cut
+=head2 tied(VARIABLE)
+
+=pod
+
+Returns the number of non-leap seconds since whatever time the system considers to be the epoch, suitable for feeding to gmtime and localtime. On most systems the epoch is 00:00:00 UTC, January 1, 1970; a prominent exception being Mac OS Classic which uses 00:00:00, January 1, 1904 in the current local time zone for its epoch.
+
+=cut
+=head2 time()
+
+=pod
+
+Returns a four-element list giving the user and system times in seconds for this process and any exited children of this process.
+
+=cut
+=head2 times()
+
+=pod
+
+The transliteration operator. Same as y///. See "Quote-Like Operators" in perlop.
+
+=cut
+=head2 tr(///)
+
+=pod
+
+Truncates the file opened on FILEHANDLE, or named by EXPR, to the specified length. Raises an exception if truncate isn't implemented on your system. Returns true if successful, undef on error.
+
+=cut
+=head2 truncate(FILEHANDLE,LENGTH)
+
+=pod
+
+Truncates the file opened on FILEHANDLE, or named by EXPR, to the specified length. Raises an exception if truncate isn't implemented on your system. Returns true if successful, undef on error.
+
+=cut
+=head2 truncate(EXPR,LENGTH)
+
+=pod
+
+Returns an uppercased version of EXPR. If EXPR is omitted, uses $_.
+
+=cut
+=head2 uc(EXPR)
+
+=pod
+
+Returns an uppercased version of EXPR. If EXPR is omitted, uses $_.
+
+=cut
+=head2 uc()
+
+=pod
+
+Returns the value of EXPR with the first character in uppercase (Unicode calls this titlecase). If EXPR is omitted, ucfirst uses $_.
+
+=cut
+=head2 ucfirst(EXPR)
+
+=pod
+
+Returns the value of EXPR with the first character in uppercase (Unicode calls this titlecase). If EXPR is omitted, ucfirst uses $_.
+
+=cut
+=head2 ucfirst()
+
+=pod
+
+Sets the umask for the process to EXPR and returns the previous value. If EXPR is omitted, merely returns the current umask.
+
+=cut
+=head2 umask(EXPR)
+
+=pod
+
+Sets the umask for the process to EXPR and returns the previous value. If EXPR is omitted, merely returns the current umask.
+
+=cut
+=head2 umask()
+
+=pod
+
+Undefines the value of EXPR, which must be an lvalue. Use only on a scalar value, an array (using @), a hash (using %), a subroutine (using &), or a typeglob (using *). Saying undef $hash{$key} will probably not do what you expect on most predefined variables or DBM list values, so don't do that; see delete. Always returns the undefined value. You can omit the EXPR, in which case nothing is undefined, but you still get an undefined value that you could, for instance, return from a subroutine, assign to a variable, or pass as a parameter. Examples:
+
+=cut
+=head2 undef(EXPR)
+
+=pod
+
+Undefines the value of EXPR, which must be an lvalue. Use only on a scalar value, an array (using @), a hash (using %), a subroutine (using &), or a typeglob (using *). Saying undef $hash{$key} will probably not do what you expect on most predefined variables or DBM list values, so don't do that; see delete. Always returns the undefined value. You can omit the EXPR, in which case nothing is undefined, but you still get an undefined value that you could, for instance, return from a subroutine, assign to a variable, or pass as a parameter. Examples:
+
+=cut
+=head2 undef()
+
+=pod
+
+Deletes a list of files. On success, it returns the number of files it successfully deleted. On failure, it returns false and sets $! (errno):
+
+=cut
+=head2 unlink(LIST)
+
+=pod
+
+Deletes a list of files. On success, it returns the number of files it successfully deleted. On failure, it returns false and sets $! (errno):
+
+=cut
+=head2 unlink()
+
+=pod
+
+unpack does the reverse of pack: it takes a string and expands it out into a list of values. (In scalar context, it returns merely the first value produced.)
+
+=cut
+=head2 unpack(TEMPLATE,EXPR)
+
+=pod
+
+unpack does the reverse of pack: it takes a string and expands it out into a list of values. (In scalar context, it returns merely the first value produced.)
+
+=cut
+=head2 unpack(TEMPLATE)
+
+=pod
+
+Add one or more elements to the beginning of an array. This is the opposite of a shift.
+
+=cut
+=head2 unshift(ARRAY,LIST)
+
+=pod
+
+Breaks the binding between a variable and a package. (See tie.) Has no effect if the variable is not tied.
+
+=cut
+=head2 untie(VARIABLE)
+
+=pod
+
+Imports some semantics into the current package from the named module, generally by aliasing certain subroutine or variable names into your package. It is exactly equivalent to
+
+=cut
+=head2 use(Module VERSION LIST)
+
+=pod
+
+Imports some semantics into the current package from the named module, generally by aliasing certain subroutine or variable names into your package. It is exactly equivalent to
+
+=cut
+=head2 use(Module VERSION)
+
+=pod
+
+Imports some semantics into the current package from the named module, generally by aliasing certain subroutine or variable names into your package. It is exactly equivalent to
+
+=cut
+=head2 use(Module LIST)
+
+=pod
+
+Imports some semantics into the current package from the named module, generally by aliasing certain subroutine or variable names into your package. It is exactly equivalent to
+
+=cut
+=head2 use(Module)
+
+=pod
+
+Lexically enables all features available in the requested version as defined by the feature pragma, disabling any features not in the requested version's feature bundle. See feature.
+
+=cut
+=head2 use(VERSION)
+
+=pod
+
+Changes the access and modification times on each file of a list of files. The first two elements of the list must be the NUMERIC access and modification times, in that order. Returns the number of files successfully changed. The inode change time of each file is set to the current time. For example, this code has the same effect as the Unix touch(1) command when the files already exist and belong to the user running the program:
+
+=cut
+=head2 utime(LIST)
+
+=pod
+
+Called in list context, returns a list consisting of all the value of the named hash, or in Perl 5.12 or later, the values of an array. Perl releases prior to 5.12 will produce a syntax error if you try to use an array argument. In scalar context, returns the number of keys or indices.
+
+=cut
+=head2 values(HASH)
+
+=pod
+
+Called in list context, returns a list consisting of all the value of the named hash, or in Perl 5.12 or later, the values of an array. Perl releases prior to 5.12 will produce a syntax error if you try to use an array argument. In scalar context, returns the number of keys or indices.
+
+=cut
+=head2 values(ARRAY)
+
+=pod
+
+Treats the string in EXPR as a bit vector made up of elements of width BITS and returns the value of the element specified by OFFSET as an unsigned integer. BITS therefore specifies the number of bits that are reserved for each element in the bit vector. This must be a power of two from 1 to 32 (or 64, if your platform supports that).
+
+=cut
+=head2 vec(EXPR,OFFSET,BITS)
+
+=pod
+
+Behaves like wait(2) on your system: it waits for a child process to terminate and returns the pid of the deceased process, or -1 if there are no child processes. The status is returned in $? and ${^CHILD_ERROR_NATIVE}. Note that a return value of -1 could mean that child processes are being automatically reaped, as described in perlipc.
+
+=cut
+=head2 wait()
+
+=pod
+
+Waits for a particular child process to terminate and returns the pid of the deceased process, or -1 if there is no such child process. A non-blocking wait (with WNOHANG in FLAGS) can return 0 if there are child processes matching PID but none have terminated yet. The status is returned in $? and ${^CHILD_ERROR_NATIVE}.
+
+=cut
+=head2 waitpid(PID,FLAGS)
+
+=pod
+
+Returns true if the context of the currently executing subroutine or eval is looking for a list value. Returns false if the context is looking for a scalar. Returns the undefined value if the context is looking for no value (void context).
+
+=cut
+=head2 wantarray()
+
+=pod
+
+Emits a warning, usually by printing it to STDERR. warn interprets its operand LIST in the same way as die, but is slightly different in what it defaults to when LIST is empty or makes an empty string. If it is empty and $@ already contains an exception value then that value is used after appending "\t...caught". If it is empty and $@ is also empty then the string "Warning: Something's wrong" is used.
+
+=cut
+=head2 warn(LIST)
+
+=pod
+
+Writes a formatted record (possibly multi-line) to the specified FILEHANDLE, using the format associated with that file. By default the format for a file is the one having the same name as the filehandle, but the format for the current output channel (see the select function) may be set explicitly by assigning the name of the format to the $~ variable.
+
+=cut
+=head2 write(FILEHANDLE)
+
+=pod
+
+Writes a formatted record (possibly multi-line) to the specified FILEHANDLE, using the format associated with that file. By default the format for a file is the one having the same name as the filehandle, but the format for the current output channel (see the select function) may be set explicitly by assigning the name of the format to the $~ variable.
+
+=cut
+=head2 write(EXPR)
+
+=pod
+
+Writes a formatted record (possibly multi-line) to the specified FILEHANDLE, using the format associated with that file. By default the format for a file is the one having the same name as the filehandle, but the format for the current output channel (see the select function) may be set explicitly by assigning the name of the format to the $~ variable.
+
+=cut
+=head2 write()
+
+=pod
+
+The transliteration operator. Same as tr///. See "Quote-Like Operators" in perlop.
+
+=cut
+=head2 y(///)
+
+=pod
+
+These keywords are documented in "Special Literals" in perldata.
+
+=cut
+=head2 __DATA__()
+
+=pod
+
+These keywords are documented in "Special Literals" in perldata.
+
+=cut
+=head2 __END__()
+
+=pod
+
+These compile phase keywords are documented in "BEGIN, UNITCHECK, CHECK, INIT and END" in perlmod.
+
+=cut
+=head2 BEGIN()
+
+=pod
+
+These compile phase keywords are documented in "BEGIN, UNITCHECK, CHECK, INIT and END" in perlmod.
+
+=cut
+=head2 CHECK()
+
+=pod
+
+These compile phase keywords are documented in "BEGIN, UNITCHECK, CHECK, INIT and END" in perlmod.
+
+=cut
+=head2 END()
+
+=pod
+
+These compile phase keywords are documented in "BEGIN, UNITCHECK, CHECK, INIT and END" in perlmod.
+
+=cut
+=head2 INIT()
+
+=pod
+
+These compile phase keywords are documented in "BEGIN, UNITCHECK, CHECK, INIT and END" in perlmod.
+
+=cut
+=head2 UNITCHECK()
+
+=pod
+
+This method keyword is documented in "Destructors" in perlobj.
+
+=cut
+=head2 DESTROY()
+
+=pod
+
+These operators are documented in perlop.
+
+=cut
+=head2 and()
+
+=pod
+
+These operators are documented in perlop.
+
+=cut
+=head2 cmp()
+
+=pod
+
+These operators are documented in perlop.
+
+=cut
+=head2 eq()
+
+=pod
+
+These operators are documented in perlop.
+
+=cut
+=head2 ge()
+
+=pod
+
+These operators are documented in perlop.
+
+=cut
+=head2 gt()
+
+=pod
+
+These operators are documented in perlop.
+
+=cut
+=head2 isa()
+
+=pod
+
+These operators are documented in perlop.
+
+=cut
+=head2 le()
+
+=pod
+
+These operators are documented in perlop.
+
+=cut
+=head2 lt()
+
+=pod
+
+These operators are documented in perlop.
+
+=cut
+=head2 ne()
+
+=pod
+
+These operators are documented in perlop.
+
+=cut
+=head2 not()
+
+=pod
+
+These operators are documented in perlop.
+
+=cut
+=head2 or()
+
+=pod
+
+These operators are documented in perlop.
+
+=cut
+=head2 x()
+
+=pod
+
+These operators are documented in perlop.
+
+=cut
+=head2 xor()
+
+=pod
+
+This keyword is documented in "Autoloading" in perlsub.
+
+=cut
+=head2 AUTOLOAD()
+
+=pod
+
+These flow-control keywords are documented in "Compound Statements" in perlsyn.
+
+=cut
+=head2 else()
+
+=pod
+
+These flow-control keywords are documented in "Compound Statements" in perlsyn.
+
+=cut
+=head2 elsif()
+
+=pod
+
+These flow-control keywords are documented in "Compound Statements" in perlsyn.
+
+=cut
+=head2 for()
+
+=pod
+
+These flow-control keywords are documented in "Compound Statements" in perlsyn.
+
+=cut
+=head2 foreach()
+
+=pod
+
+These flow-control keywords are documented in "Compound Statements" in perlsyn.
+
+=cut
+=head2 if()
+
+=pod
+
+These flow-control keywords are documented in "Compound Statements" in perlsyn.
+
+=cut
+=head2 unless()
+
+=pod
+
+These flow-control keywords are documented in "Compound Statements" in perlsyn.
+
+=cut
+=head2 until()
+
+=pod
+
+These flow-control keywords are documented in "Compound Statements" in perlsyn.
+
+=cut
+=head2 while()
+
+=pod
+
+The "else if" keyword is spelled elsif in Perl. There's no elif or else if either. It does parse elseif, but only to warn you about not using it.
+
+=cut
+=head2 elseif()
+
+=pod
+
+These flow-control keywords related to the experimental switch feature are documented in "Switch Statements" in perlsyn.
+
+=cut
+=head2 default()
+
+=pod
+
+These flow-control keywords related to the experimental switch feature are documented in "Switch Statements" in perlsyn.
+
+=cut
+=head2 given()
+
+=pod
+
+These flow-control keywords related to the experimental switch feature are documented in "Switch Statements" in perlsyn.
+
+=cut
+=head2 when()
+
+=pod
+
+These flow-control keywords related to the try feature are documented in "Try Catch Exception Handling" in perlsyn. finally is still deemed to be experimental; try and catch are considered non-experimental as of perl-5.40.
+
+=cut
+=head2 try()
+
+=pod
+
+These flow-control keywords related to the try feature are documented in "Try Catch Exception Handling" in perlsyn. finally is still deemed to be experimental; try and catch are considered non-experimental as of perl-5.40.
+
+=cut
+=head2 catch()
+
+=pod
+
+These flow-control keywords related to the try feature are documented in "Try Catch Exception Handling" in perlsyn. finally is still deemed to be experimental; try and catch are considered non-experimental as of perl-5.40.
+
+=cut
+=head2 finally()
+
+=pod
+
+This flow-control keyword related to the experimental defer feature is documented in "defer blocks" in perlsyn.
+
+=cut
+=head2 defer()
+
+=pod
+
+This class-related phaser block is documented in perlclass.
+
+=cut
+=head2 ADJUST()

@@ -1,0 +1,36 @@
+// Compiler instance used by a metaprogram. Create one with
+// `create_compiler_instance()` before loading the program's files.
+struct Compiler {
+  // True when compiling a metaprogram.
+  var is_metaprogram: bool;
+
+  // Number of errors reported so far during compilation.
+  var errors_reported: int64;
+
+  // Output executable name used by the default link step.
+  var executable_name: string;
+}
+
+// Obtain an instance for a new compilation. Pass the same pointer to
+// each subsequent stage and stop if a stage returns false.
+func @c_function create_compiler_instance() -> *Compiler;
+
+// Load a source file into the compiler before type checking it.
+// Check the result before continuing, for example with `if !compiler_load_file(c, "main.jyu")`.
+func @c_function compiler_load_file(compiler: *Compiler, filename: string) -> bool;
+
+// Check declarations and expressions in the loaded program. A false
+// result indicates that code generation should be skipped.
+func @c_function compiler_typecheck_program(compiler: *Compiler) -> bool;
+
+// Build the LLVM representation of a successfully type-checked program.
+// Continue to object emission only when the result is true.
+func @c_function compiler_generate_llvm_module(compiler: *Compiler) -> bool;
+
+// Emit an object file from the generated LLVM module. Check the return
+// value before trying to link the resulting file.
+func @c_function compiler_emit_object_file(compiler: *Compiler) -> bool;
+
+// Link the object file into the requested executable using the default
+// link command. Returns false if linking fails.
+func @c_function compiler_run_default_link_command(compiler: *Compiler) -> bool;

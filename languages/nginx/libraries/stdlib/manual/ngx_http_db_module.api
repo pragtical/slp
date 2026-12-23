@@ -1,0 +1,164 @@
+--- Specifies the password string used to authenticate connections to a database server. An empty value disables authentication. Authentication with a separate username and password arguments is not supported.
+--- Valid contexts: `location, if in location`.
+---@directive db_auth
+---@syntax db_auth string;
+
+--- Makes outgoing connections to a database server originate from the specified local IP address with an optional port. Parameter value can contain variables. The special value off cancels the effect of the db_bind directive inherited from the previous configuration level, which allows the system to auto-assign the local IP address and port. Example:
+--- Valid contexts: `http, server, location`.
+---@directive db_bind
+---@syntax db_bind address [transparent] | off;
+
+--- Sets the size of the buffer used for reading the database response. By default, the buffer size is equal to one memory page. This is either 4K or 8K, depending on a platform. It can be made smaller, however.
+--- Valid contexts: `http, server, location`.
+---@directive db_buffer_size
+---@syntax db_buffer_size size;
+
+--- Enables caching of database lookup results in a shared memory zone defined by the keyval_zone directive. The cache key is the value of the db_get directive, evaluated for the current request. If a cached result is found, it is returned without connecting to the database server.
+--- Valid contexts: `location, if in location`.
+---@directive db_cache
+---@syntax db_cache zone [timeout=time] [max_size=size] [not_found=on|off|time] ;
+
+--- Defines a timeout for establishing a connection with a database server. It should be noted that this timeout cannot usually exceed 75 seconds.
+--- Valid contexts: `http, server, location`.
+---@directive db_connect_timeout
+---@syntax db_connect_timeout time;
+
+--- Specifies the key to retrieve from the database. The key can contain text, variables, and their combination. An empty key is not allowed.
+--- Valid contexts: `location, if in location`.
+---@directive db_get
+---@syntax db_get key;
+
+--- Sets the database to use for lookup requests.
+--- Valid contexts: `location, if in location`.
+---@directive db_name
+---@syntax db_name string;
+
+--- Specifies the conditions under which a request can be passed to the next database server:
+--- Valid contexts: `http, server, location`.
+---@directive db_next_upstream
+---@syntax db_next_upstream error | timeout | invalid_response | not_found off ...;db_next_upstream off;
+
+--- Limits the time during which a request can be passed to the next server. The 0 value turns off this limitation.
+--- Valid contexts: `http, server, location`.
+---@directive db_next_upstream_timeout
+---@syntax db_next_upstream_timeout time;
+
+--- Limits the number of possible tries for passing a request to the next server. The limit includes the initial attempt. The 0 value turns off this limitation.
+--- Valid contexts: `http, server, location`.
+---@directive db_next_upstream_tries
+---@syntax db_next_upstream_tries number;
+
+--- Specifies the upstream group used for database lookups:
+--- Valid contexts: `location, if in location`.
+---@directive db_pass
+---@syntax db_pass name;
+
+--- Defines a timeout for reading data from a database server. The timeout is set only between two successive read operations, not for the transmission of the whole response. If the database server does not transmit anything within this time, the connection is closed.
+--- Valid contexts: `http, server, location`.
+---@directive db_read_timeout
+---@syntax db_read_timeout time;
+
+--- Defines a timeout for sending data to a database server.
+--- Valid contexts: `http, server, location`.
+---@directive db_send_timeout
+---@syntax db_send_timeout time;
+
+--- Configures the “TCP keepalive” behavior for outgoing connections to a database server. If enabled, the SO_KEEPALIVE socket option is turned on.
+--- Valid contexts: `http, server, location`.
+---@directive db_socket_keepalive
+---@syntax db_socket_keepalive on | off;
+
+--- Enables TLS for connections to database servers.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl
+---@syntax db_ssl on | off;
+
+--- Specifies a file with the certificate in the PEM format used for authentication to a database server. The corresponding db_ssl_certificate_key must also be configured.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_certificate
+---@syntax db_ssl_certificate file;
+
+--- Defines a cache that stores SSL certificates and secret keys specified with variables.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_certificate_cache
+---@syntax db_ssl_certificate_cache off;db_ssl_certificate_cache max=number [inactive=time] [valid=time] ;
+
+--- Specifies a file with the secret key in the PEM format for the certificate configured by the db_ssl_certificate directive.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_certificate_key
+---@syntax db_ssl_certificate_key file;
+
+--- Specifies the enabled ciphers for connections to database servers. The ciphers are specified in the format understood by the OpenSSL library.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_ciphers
+---@syntax db_ssl_ciphers ciphers;
+
+--- Sets arbitrary OpenSSL configuration commands when establishing a connection with the database server.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_conf_command
+---@syntax db_ssl_conf_command name value;
+
+--- Specifies a file with revoked certificates (CRL) in the PEM format used to verify the certificate of the database server. When using intermediate certificates, their CRLs should be specified in the same file.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_crl
+---@syntax db_ssl_crl file;
+
+--- Enables logging of database server connection SSL keys and specifies the path to the key log file. Keys are logged in the SSLKEYLOGFILE format compatible with Wireshark.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_key_log
+---@syntax db_ssl_key_log file;
+
+--- Allows overriding the server name used to verify the database server certificate and to be passed through SNI when establishing a connection with the database server.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_name
+---@syntax db_ssl_name name;
+
+--- Specifies a file with passphrases for secret keys where each passphrase is specified on a separate line. Passphrases are tried in turn when loading the key.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_password_file
+---@syntax db_ssl_password_file file;
+
+--- Enables the specified protocols for connections to database servers.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_protocols
+---@syntax db_ssl_protocols [SSLv2] [SSLv3] [TLSv1] [TLSv1.1] [TLSv1.2] [TLSv1.3];
+
+--- Enables or disables passing of the server name through TLS Server Name Indication extension (SNI, RFC 6066) when establishing a connection with the database server.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_server_name
+---@syntax db_ssl_server_name on | off;
+
+--- Determines whether SSL sessions can be reused when working with the database server. If the errors “digest check failed” appear in the logs, try disabling session reuse.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_session_reuse
+---@syntax db_ssl_session_reuse on | off;
+
+--- Specifies a file with trusted CA certificates in the PEM format used to verify the certificate of the database server.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_trusted_certificate
+---@syntax db_ssl_trusted_certificate file;
+
+--- Enables or disables verification of the database server certificate. The db_ssl_trusted_certificate directive must also be configured. The directive is required when db_ssl_verify is enabled.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_verify
+---@syntax db_ssl_verify on | off;
+
+--- Sets the verification depth in the database server certificate chain. The directive is required when db_ssl_verify is enabled.
+--- Valid contexts: `http, server, location`.
+---@directive db_ssl_verify_depth
+---@syntax db_ssl_verify_depth number;
+
+--- Sets the database protocol used by the upstream group. Currently, only redis is supported:
+--- Valid contexts: `upstream`.
+---@directive db_type
+---@syntax db_type type;
+
+--- Creates a variable whose value is obtained from the response body of a subrequest. The location parameter sets the subrequest URI. The query parameter sets its query string. An empty query string can be specified explicitly:
+--- Valid contexts: `server, location, if in location`.
+---@directive db_var
+---@syntax db_var $variable location=URI query=string [default=string];
+
+--- Specifies the password string used to authenticate connections to a database server. An empty value disables authentication. Authentication with a separate username and password arguments is not supported.
+--- Valid contexts: `location, if in location`.
+---@directive ngx_http_db_module
+---@syntax db_auth string;

@@ -1,0 +1,52 @@
+import std/console/styles;
+
+/// Use `styles.black(msg: string)`. Returns `string`.
+pub func black(msg: string) -> string;
+
+/// Use `styles.bright_black(msg: string)`. Returns `string`.
+pub func bright_black(msg: string) -> string;
+
+/// Use `styles.blue(msg: string)`. Returns `string`.
+pub func blue(msg: string) -> string;
+
+/// Use `styles.bright_blue(msg: string)`. Returns `string`.
+pub func bright_blue(msg: string) -> string;
+
+/// Use `styles.cyan(msg: string)`. Returns `string`.
+pub func cyan(msg: string) -> string;
+
+/// Use `styles.bright_cyan(msg: string)`. Returns `string`.
+pub func bright_cyan(msg: string) -> string;
+
+/// Use `styles.green(msg: string)`. Returns `string`.
+pub func green(msg: string) -> string;
+
+/// Use `styles.bright_green(msg: string)`. Returns `string`.
+pub func bright_green(msg: string) -> string;
+
+/// Use `styles.gray(msg: string)`. Returns `string`.
+pub func gray(msg: string) -> string;
+
+/// Use `styles.magenta(msg: string)`. Returns `string`.
+pub func magenta(msg: string) -> string;
+
+/// Use `styles.bright_magenta(msg: string)`. Returns `string`.
+pub func bright_magenta(msg: string) -> string;
+
+/// Use `styles.red(msg: string)`. Returns `string`.
+pub func red(msg: string) -> string;
+
+/// Use `styles.bright_red(msg: string)`. Returns `string`.
+pub func bright_red(msg: string) -> string;
+
+/// Use `styles.white(msg: string)`. Returns `string`.
+pub func white(msg: string) -> string;
+
+/// Use `styles.bright_white(msg: string)`. Returns `string`.
+pub func bright_white(msg: string) -> string;
+
+/// Use `styles.yellow(msg: string)`. Returns `string`.
+pub func yellow(msg: string) -> string;
+
+/// Use `styles.bright_yellow(msg: string)`. Returns `string`.
+pub func bright_yellow(msg: string) -> string;

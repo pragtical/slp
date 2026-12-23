@@ -1,0 +1,4401 @@
+--- ASCII Adjust After Addition.
+---@instruction aaa
+---@syntax aaa
+---@provider NASM · 8086 + NOLONG
+---@example aaa
+
+--- ASCII Adjust AX Before Division.
+---
+--- Other operand forms
+---
+--- - `imm8 · 8086 + NOLONG`
+---@instruction aad
+---@syntax aad
+---@provider NASM · 8086 + NOLONG
+---@example aad
+
+--- Atomically add the register to memory without changing flags or returning the previous value.
+---
+--- Other operand forms
+---
+--- - `m32, r32 · APX + LONG + RAOINT + X86_64`
+--- - `m64, r64 · APX + LONG + RAOINT + X86_64`
+--- - `m64, r64 · LONG + RAOINT + X86_64`
+---@instruction aadd
+---@syntax aadd m32, r32
+---@provider NASM · LONG + RAOINT + X86_64
+---@example aadd dword [rax], ecx
+
+--- ASCII Adjust AX After Multiply.
+---
+--- Other operand forms
+---
+--- - `imm8 · 8086 + NOLONG`
+---@instruction aam
+---@syntax aam
+---@provider NASM · 8086 + NOLONG
+---@example aam
+
+--- Atomically AND the register into memory without changing flags.
+---
+--- Other operand forms
+---
+--- - `m32, r32 · APX + LONG + RAOINT + X86_64`
+--- - `m64, r64 · APX + LONG + RAOINT + X86_64`
+--- - `m64, r64 · LONG + RAOINT + X86_64`
+---@instruction aand
+---@syntax aand m32, r32
+---@provider NASM · LONG + RAOINT + X86_64
+---@example aand dword [rax], ecx
+
+--- ASCII Adjust AL After Subtraction.
+---@instruction aas
+---@syntax aas
+---@provider NASM · 8086 + NOLONG
+---@example aas
+
+--- Add both operands and the carry flag. Use after a lower-word addition.
+---
+--- Other operand forms
+---
+--- - `al, imm8 · 8086`
+--- - `ax, imm16 · 8086`
+--- - `eax, imm32 · 386`
+--- - `r/m16, imm16 · 8086`
+--- - `r/m16, imm8 · 8086`
+--- - `r/m16, r16 · 8086`
+--- - `r/m32, imm32 · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m64, imm32 · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, r64 · LONG + X86_64`
+--- - `r/m8, imm8 · 8086`
+--- - `r/m8, r8 · 8086`
+--- - `r16, r/m16 · 8086`
+--- - `r16, r/m16, imm16 · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, r16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · 386`
+--- - `r32, r/m32, imm32 · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, r32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r/m64, imm32 · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, r64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+--- - `r8, r/m8 · 8086`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, r8 · APX + LONG + X86_64`
+--- - `r8, r8, r/m8 · APX + LONG + X86_64`
+--- - `rax, imm32 · LONG + X86_64`
+---@instruction adc
+---@syntax adc r/m32, r32
+---@provider NASM · 386
+---@example adc eax, ecx
+
+--- Add the source to the destination and update arithmetic flags, including carry and signed overflow.
+---
+--- Other operand forms
+---
+--- - `al, imm8 · 8086`
+--- - `ax, imm16 · 8086`
+--- - `eax, imm32 · 386`
+--- - `k, k, k · AVX512BW`
+--- - `k, k, k · AVX512DQ`
+--- - `r/m16, imm16 · 8086`
+--- - `r/m16, imm8 · 8086`
+--- - `r/m16, r16 · 8086`
+--- - `r/m32, imm32 · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m64, imm32 · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, r64 · LONG + X86_64`
+--- - `r/m8, imm8 · 8086`
+--- - `r/m8, r8 · 8086`
+--- - `r16, r/m16 · 8086`
+--- - `r16, r/m16, imm16 · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, r16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · 386`
+--- - `r32, r/m32, imm32 · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, r32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r/m64, imm32 · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, r64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+--- - `r8, r/m8 · 8086`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, r8 · APX + LONG + X86_64`
+--- - `r8, r8, r/m8 · APX + LONG + X86_64`
+--- - `rax, imm32 · LONG + X86_64`
+---@instruction add
+---@syntax add r/m32, r32
+---@provider NASM · 386
+---@example add eax, ecx
+
+--- Decrypt one block with a 128-bit AES Key Locker handle.
+---@instruction aesdec128kl
+---@syntax aesdec128kl xmm, m
+---@provider NASM · AESKLE
+---@example aesdec128kl xmm0, [rax]
+
+--- Decrypt one block with a 256-bit AES Key Locker handle.
+---@instruction aesdec256kl
+---@syntax aesdec256kl xmm, m512
+---@provider NASM · AESKLE
+---@example aesdec256kl xmm0, zword [rax]
+
+--- Decrypt eight blocks with a 128-bit AES Key Locker handle.
+---@instruction aesdecwide128kl
+---@syntax aesdecwide128kl m
+---@provider NASM · AESKLEWIDE_KL
+---@example aesdecwide128kl [rax]
+
+--- Decrypt eight blocks with a 256-bit AES Key Locker handle.
+---@instruction aesdecwide256kl
+---@syntax aesdecwide256kl m512
+---@provider NASM · AESKLEWIDE_KL
+---@example aesdecwide256kl zword [rax]
+
+--- Encrypt one block with a 128-bit AES Key Locker handle.
+---@instruction aesenc128kl
+---@syntax aesenc128kl xmm, m
+---@provider NASM · AESKLE
+---@example aesenc128kl xmm0, [rax]
+
+--- Encrypt one block with a 256-bit AES Key Locker handle.
+---@instruction aesenc256kl
+---@syntax aesenc256kl xmm, m512
+---@provider NASM · AESKLE
+---@example aesenc256kl xmm0, zword [rax]
+
+--- Encrypt eight blocks with a 128-bit AES Key Locker handle.
+---@instruction aesencwide128kl
+---@syntax aesencwide128kl m
+---@provider NASM · AESKLEWIDE_KL
+---@example aesencwide128kl [rax]
+
+--- Encrypt eight blocks with a 256-bit AES Key Locker handle.
+---@instruction aesencwide256kl
+---@syntax aesencwide256kl m512
+---@provider NASM · AESKLEWIDE_KL
+---@example aesencwide256kl zword [rax]
+
+--- Keep bits set in both operands.
+---
+--- Other operand forms
+---
+--- - `al, imm8 · 8086`
+--- - `ax, imm16 · 8086`
+--- - `eax, imm32 · 386`
+--- - `k, k, k · AVX512BW`
+--- - `k, k, k · AVX512DQ`
+--- - `k, k, k · AVX512F`
+--- - `r/m16, imm16 · 8086`
+--- - `r/m16, imm8 · 8086`
+--- - `r/m16, r16 · 8086`
+--- - `r/m32, imm32 · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m64, imm32 · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, r64 · LONG + X86_64`
+--- - `r/m8, imm8 · 8086`
+--- - `r/m8, r8 · 8086`
+--- - `r16, r/m16 · 8086`
+--- - `r16, r/m16, imm16 · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, r16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · 386`
+--- - `r32, r/m32, imm32 · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, r32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r/m64, imm32 · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, r64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+--- - `r8, r/m8 · 8086`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, r8 · APX + LONG + X86_64`
+--- - `r8, r8, r/m8 · APX + LONG + X86_64`
+--- - `rax, imm32 · LONG + X86_64`
+---@instruction and
+---@syntax and r/m32, r32
+---@provider NASM · 386
+---@example and eax, ecx
+
+--- Atomically OR the register into memory without changing flags.
+---
+--- Other operand forms
+---
+--- - `m32, r32 · APX + LONG + RAOINT + X86_64`
+--- - `m64, r64 · APX + LONG + RAOINT + X86_64`
+--- - `m64, r64 · LONG + RAOINT + X86_64`
+---@instruction aor
+---@syntax aor m32, r32
+---@provider NASM · LONG + RAOINT + X86_64
+---@example aor dword [rax], ecx
+
+--- Adjust a selector's requested privilege level and report any change in ZF.
+---
+--- Other operand forms
+---
+--- - `r/m16, r32 · 386 + NOLONG`
+---@instruction arpl
+---@syntax arpl r/m16, r16
+---@provider NASM · 286 + NOLONG
+---@example arpl ax, cx
+
+--- Atomically XOR the register into memory without changing flags.
+---
+--- Other operand forms
+---
+--- - `m32, r32 · APX + LONG + RAOINT + X86_64`
+--- - `m64, r64 · APX + LONG + RAOINT + X86_64`
+--- - `m64, r64 · LONG + RAOINT + X86_64`
+---@instruction axor
+---@syntax axor m32, r32
+---@provider NASM · LONG + RAOINT + X86_64
+---@example axor dword [rax], ecx
+
+--- Reset the first legacy branch buffer.
+---@instruction bb0_reset
+---@syntax bb0_reset
+---@provider NASM · CYRIX + NOLONG + OBSOLETE + PENT
+---@example bb0_reset
+
+--- Reset the second legacy branch buffer.
+---@instruction bb1_reset
+---@syntax bb1_reset
+---@provider NASM · CYRIX + NOLONG + OBSOLETE + PENT
+---@example bb1_reset
+
+--- Fill From Lowest Clear Bit.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · AMD + OBSOLETE + TBM`
+---@instruction blcfill
+---@syntax blcfill r64, r/m64
+---@provider NASM · AMD + LONG + OBSOLETE + TBM + X86_64
+---@example blcfill rax, rcx
+
+--- Isolate Lowest Clear Bit.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · AMD + OBSOLETE + TBM`
+---@instruction blci
+---@syntax blci r64, r/m64
+---@provider NASM · AMD + LONG + OBSOLETE + TBM + X86_64
+---@example blci rax, rcx
+
+--- Isolate Lowest Set Bit and Complement.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · AMD + OBSOLETE + TBM`
+---@instruction blcic
+---@syntax blcic r64, r/m64
+---@provider NASM · AMD + LONG + OBSOLETE + TBM + X86_64
+---@example blcic rax, rcx
+
+--- Mask From Lowest Clear Bit.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · AMD + OBSOLETE + TBM`
+---@instruction blcmsk
+---@syntax blcmsk r64, r/m64
+---@provider NASM · AMD + LONG + OBSOLETE + TBM + X86_64
+---@example blcmsk rax, rcx
+
+--- Set the lowest clear bit of the source while preserving the other bits.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · AMD + OBSOLETE + TBM`
+---@instruction blcs
+---@syntax blcs r64, r/m64
+---@provider NASM · AMD + LONG + OBSOLETE + TBM + X86_64
+---@example blcs rax, rcx
+
+--- Fill From Lowest Set Bit.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · AMD + OBSOLETE + TBM`
+---@instruction blsfill
+---@syntax blsfill r64, r/m64
+---@provider NASM · AMD + LONG + OBSOLETE + TBM + X86_64
+---@example blsfill rax, rcx
+
+--- Isolate Lowest Set Bit and Complement.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · AMD + OBSOLETE + TBM`
+---@instruction blsic
+---@syntax blsic r64, r/m64
+---@provider NASM · AMD + LONG + OBSOLETE + TBM + X86_64
+---@example blsic rax, rcx
+
+--- Check an address against the lower bound in a bounds register.
+---
+--- Other operand forms
+---
+--- - `bnd, m · MPX`
+--- - `bnd, r32 · MPX + NOLONG`
+---@instruction bndcl
+---@syntax bndcl bnd, r64
+---@provider NASM · LONG + MPX + X86_64
+---@example bndcl bnd0, rcx
+
+--- Check the complemented upper bound of a bounds register.
+---
+--- Other operand forms
+---
+--- - `bnd, m · MPX`
+--- - `bnd, r32 · MPX + NOLONG`
+---@instruction bndcn
+---@syntax bndcn bnd, r64
+---@provider NASM · LONG + MPX + X86_64
+---@example bndcn bnd0, rcx
+
+--- Check an address against an upper bound.
+---
+--- Other operand forms
+---
+--- - `bnd, m · MPX`
+--- - `bnd, r32 · MPX + NOLONG`
+---@instruction bndcu
+---@syntax bndcu bnd, r64
+---@provider NASM · LONG + MPX + X86_64
+---@example bndcu bnd0, rcx
+
+--- Load the bounds associated with a pointer.
+---
+--- Other operand forms
+---
+--- - `bnd, m · MPX`
+--- - `bnd, m, r32 · MPX + NOLONG`
+---@instruction bndldx
+---@syntax bndldx bnd, m, r64
+---@provider NASM · LONG + MPX + X86_64
+---@example bndldx bnd0, [rax], rdx
+
+--- Form lower and upper address bounds.
+---@instruction bndmk
+---@syntax bndmk bnd, m
+---@provider NASM · MPX
+---@example bndmk bnd0, [rax]
+
+--- Copy a pair of address bounds.
+---
+--- Other operand forms
+---
+--- - `bnd, m · MPX`
+--- - `m, bnd · MPX`
+---@instruction bndmov
+---@syntax bndmov bnd, bnd
+---@provider NASM · MPX
+---@example bndmov bnd0, bnd1
+
+--- Save bounds associated with a pointer.
+---
+--- Other operand forms
+---
+--- - `m, bnd · MPX`
+--- - `m, bnd, r32 · MPX + NOLONG`
+--- - `m, bnd, r64 · LONG + MPX + X86_64`
+--- - `m, r32, bnd · MPX + NOLONG`
+---@instruction bndstx
+---@syntax bndstx m, r64, bnd
+---@provider NASM · LONG + MPX + X86_64
+---@example bndstx [rax], rcx, bnd0
+
+--- Trap if the signed index lies outside the pair of bounds in memory.
+---
+--- Other operand forms
+---
+--- - `r16, m · 186 + NOLONG`
+---@instruction bound
+---@syntax bound r32, m
+---@provider NASM · 386 + NOLONG
+---@example bound eax, [eax]
+
+--- Enter the breakpoint handler.
+---@instruction brkpt
+---@syntax brkpt
+---@provider NASM · 8086
+---@example brkpt
+
+--- Return the index of the least significant set bit. A zero source sets ZF and leaves the result undefined.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · 386`
+--- - `r64, r/m64 · LONG + X86_64`
+---@instruction bsf
+---@syntax bsf r32, r/m32
+---@provider NASM · 386
+---@example bsf eax, ecx
+
+--- Return the index of the most significant set bit. A zero source sets ZF and leaves the result undefined.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · 386`
+--- - `r64, r/m64 · LONG + X86_64`
+---@instruction bsr
+---@syntax bsr r32, r/m32
+---@provider NASM · 386
+---@example bsr eax, ecx
+
+--- Reverse the byte order in a 32-bit or 64-bit register.
+---
+--- Other operand forms
+---
+--- - `ax · 8086`
+--- - `bx · 8086`
+--- - `cx · 8086`
+--- - `dx · 8086`
+--- - `r64 · LONG + X86_64`
+---@instruction bswap
+---@syntax bswap r32
+---@provider NASM · 486
+---@example bswap eax
+
+--- Copy the selected bit of the first operand to the carry flag.
+---
+--- Other operand forms
+---
+--- - `r/m16, imm8 · 386`
+--- - `r/m16, r16 · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, r64 · LONG + X86_64`
+---@instruction bt
+---@syntax bt r/m32, r32
+---@provider NASM · 386
+---@example bt eax, ecx
+
+--- Bit Test and Complement.
+---
+--- Other operand forms
+---
+--- - `r/m16, imm8 · 386`
+--- - `r/m16, r16 · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, r64 · LONG + X86_64`
+---@instruction btc
+---@syntax btc r/m32, r32
+---@provider NASM · 386
+---@example btc eax, ecx
+
+--- Copy the selected bit to carry and clear the bit in the destination.
+---
+--- Other operand forms
+---
+--- - `r/m16, imm8 · 386`
+--- - `r/m16, r16 · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, r64 · LONG + X86_64`
+---@instruction btr
+---@syntax btr r/m32, r32
+---@provider NASM · 386
+---@example btr eax, ecx
+
+--- Copy the selected bit to carry and set the bit in the destination.
+---
+--- Other operand forms
+---
+--- - `r/m16, imm8 · 386`
+--- - `r/m16, r16 · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, r64 · LONG + X86_64`
+---@instruction bts
+---@syntax bts r/m32, r32
+---@provider NASM · 386
+---@example bts eax, ecx
+
+--- Push the return address and transfer control to a procedure.
+---
+--- Other operand forms
+---
+--- - `imm16 · 8086 + NOLONG`
+--- - `imm16:imm16 · 8086 + NOLONG`
+--- - `imm16:imm32 · 386 + NOLONG`
+--- - `imm32 · 386 + NOLONG`
+--- - `imm32 · 8086 + NOLONG`
+--- - `imm32 · LONG + X86_64`
+--- - `imm32:imm32 · 386 + NOLONG`
+--- - `imm64 · LONG + X86_64`
+--- - `m16 · 8086 + NOLONG`
+--- - `m32 · 386`
+--- - `m64 · 386 + LONG + X86_64`
+--- - `r/m16 · 8086 + NOLONG`
+--- - `r/m32 · 386 + NOLONG`
+---@instruction call
+---@syntax call r/m64
+---@provider NASM · LONG + X86_64
+---@example call rax
+
+--- Sign-extend the byte in AL to fill AX.
+---@instruction cbw
+---@syntax cbw
+---@provider NASM · 8086
+---@example cbw
+
+--- Convert Doubleword to Quadword.
+---@instruction cdq
+---@syntax cdq
+---@provider NASM · 386
+---@example cdq
+
+--- Convert Doubleword to Quadword.
+---@instruction cdqe
+---@syntax cdqe
+---@provider NASM · LONG + X86_64
+---@example cdqe
+
+--- Clear the carry flag before an arithmetic operation.
+---@instruction clc
+---@syntax clc
+---@provider NASM · 8086
+---@example clc
+
+--- Clear the direction flag so string operations increment their indices.
+---@instruction cld
+---@syntax cld
+---@provider NASM · 8086
+---@example cld
+
+--- Hint that the addressed cache line may move to a more distant cache level.
+---@instruction cldemote
+---@syntax cldemote m
+---@provider NASM · CLDEMOTE
+---@example cldemote [rax]
+
+--- Flush Cache Line Optimized.
+---@instruction clflushopt
+---@syntax clflushopt m
+---@provider NASM · CLFLUSHOPT
+---@example clflushopt [rax]
+
+--- Clear the interrupt-enable flag where the privilege level permits.
+---@instruction cli
+---@syntax cli
+---@provider NASM · 8086
+---@example cli
+
+--- Clear the busy bit on a supervisor shadow stack token.
+---@instruction clrssbsy
+---@syntax clrssbsy m64
+---@provider NASM · CET
+---@example clrssbsy qword [rax]
+
+--- Clear the user-interrupt flag.
+---@instruction clui
+---@syntax clui
+---@provider NASM · LONG + UINTR + X86_64
+---@example clui
+
+--- Write a modified cache line back to memory. The processor may retain a clean copy.
+---@instruction clwb
+---@syntax clwb m
+---@provider NASM · CLWB
+---@example clwb [rax]
+
+--- Zero-out 64-bit Cache Line.
+---
+--- Other operand forms
+---
+--- - `ax · AMD + CLZERO + NOLONG`
+--- - `eax · AMD + CLZERO`
+--- - `no operands · AMD + CLZERO`
+---@instruction clzero
+---@syntax clzero rax
+---@provider NASM · AMD + CLZERO + LONG + X86_64
+---@example clzero rax
+
+--- Invert the carry flag without changing the other arithmetic flags.
+---@instruction cmc
+---@syntax cmc
+---@provider NASM · 8086
+---@example cmc
+
+--- Set arithmetic flags as for subtraction, leaving both operands unchanged.
+---
+--- Other operand forms
+---
+--- - `al, imm8 · 8086`
+--- - `ax, imm16 · 8086`
+--- - `eax, imm32 · 386`
+--- - `r/m16, imm16 · 8086`
+--- - `r/m16, imm8 · 8086`
+--- - `r/m16, r16 · 8086`
+--- - `r/m32, imm32 · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m64, imm32 · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, r64 · LONG + X86_64`
+--- - `r/m8, imm8 · 8086`
+--- - `r/m8, r8 · 8086`
+--- - `r16, r/m16 · 8086`
+--- - `r32, r/m32 · 386`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r8, r/m8 · 8086`
+--- - `rax, imm32 · LONG + X86_64`
+---@instruction cmp
+---@syntax cmp r/m32, r32
+---@provider NASM · 386
+---@example cmp eax, ecx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: above or equal.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpaexadd
+---@syntax cmpaexadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpaexadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: above.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpaxadd
+---@syntax cmpaxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpaxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: below or equal.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpbexadd
+---@syntax cmpbexadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpbexadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: below.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpbxadd
+---@syntax cmpbxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpbxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: carry.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpcxadd
+---@syntax cmpcxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpcxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: equal.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpexadd
+---@syntax cmpexadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpexadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: greater or equal.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpgexadd
+---@syntax cmpgexadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpgexadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: greater.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpgxadd
+---@syntax cmpgxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpgxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: less or equal.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmplexadd
+---@syntax cmplexadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmplexadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: less.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmplxadd
+---@syntax cmplxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmplxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: not above or equal.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpnaexadd
+---@syntax cmpnaexadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpnaexadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: not above.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpnaxadd
+---@syntax cmpnaxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpnaxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: not below or equal.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpnbexadd
+---@syntax cmpnbexadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpnbexadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: not below.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpnbxadd
+---@syntax cmpnbxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpnbxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: no carry.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpncxadd
+---@syntax cmpncxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpncxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: not equal.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpnexadd
+---@syntax cmpnexadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpnexadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: not greater or equal.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpngexadd
+---@syntax cmpngexadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpngexadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: not greater.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpngxadd
+---@syntax cmpngxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpngxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: not less or equal.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpnlexadd
+---@syntax cmpnlexadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpnlexadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: not less.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpnlxadd
+---@syntax cmpnlxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpnlxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: no overflow.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpnoxadd
+---@syntax cmpnoxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpnoxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: odd parity.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpnpxadd
+---@syntax cmpnpxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpnpxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: nonnegative.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpnsxadd
+---@syntax cmpnsxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpnsxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: nonzero.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpnzxadd
+---@syntax cmpnzxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpnzxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: overflow.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpoxadd
+---@syntax cmpoxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpoxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: even parity.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmppexadd
+---@syntax cmppexadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmppexadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: odd parity.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmppoxadd
+---@syntax cmppoxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmppoxadd dword [rax], ecx, edx
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: even parity.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmppxadd
+---@syntax cmppxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmppxadd dword [rax], ecx, edx
+
+--- Compare source and destination strings, set flags and advance both indices (bytes).
+---@instruction cmpsb
+---@syntax cmpsb
+---@provider NASM · 8086
+---@example cmpsb
+
+--- Compare two scalar double-precision values using the immediate predicate. Without operands, compare doublewords at the string indices and advance both indices.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m64, imm8 · SSE2 + WILLAMETTE`
+---@instruction cmpsd
+---@syntax cmpsd
+---@provider NASM · 386
+---@example cmpsd
+
+--- Compare source and destination strings, set flags and advance both indices (quadwords).
+---@instruction cmpsq
+---@syntax cmpsq
+---@provider NASM · 386 + LONG + X86_64
+---@example cmpsq
+
+--- Compare source and destination strings, set flags and advance both indices (words).
+---@instruction cmpsw
+---@syntax cmpsw
+---@provider NASM · 8086
+---@example cmpsw
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: negative.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpsxadd
+---@syntax cmpsxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpsxadd dword [rax], ecx, edx
+
+--- Compare the accumulator with the destination. If equal, store the source and set ZF. Otherwise load the destination into the accumulator.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · PENT`
+--- - `r/m64, r64 · LONG + X86_64`
+--- - `r/m8, r8 · PENT`
+---@instruction cmpxchg
+---@syntax cmpxchg r/m32, r32
+---@provider NASM · PENT
+---@example cmpxchg eax, ecx
+
+--- Compare and Exchange 16 Bytes.
+---@instruction cmpxchg16b
+---@syntax cmpxchg16b m128
+---@provider NASM · LONG + X86_64
+---@example cmpxchg16b oword [rax]
+
+--- Compare and exchange using the early 486 encoding.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · 486 + NOLONG + OBSOLETE + UNDOC`
+--- - `r/m8, r8 · 486 + NOLONG + OBSOLETE + UNDOC`
+---@instruction cmpxchg486
+---@syntax cmpxchg486 r/m32, r32
+---@provider NASM · 486 + NOLONG + OBSOLETE + UNDOC
+---@example cmpxchg486 eax, ecx
+
+--- Compare and Exchange 8 Bytes.
+---@instruction cmpxchg8b
+---@syntax cmpxchg8b m64
+---@provider NASM · PENT
+---@example cmpxchg8b qword [rax]
+
+--- Compare, then conditionally add to memory as one atomic operation. Condition: zero.
+---
+--- Other operand forms
+---
+--- - `m32, r32, r32 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · APX + CMPCCXADD + LONG + X86_64`
+--- - `m64, r64, r64 · CMPCCXADD + LONG + X86_64`
+---@instruction cmpzxadd
+---@syntax cmpzxadd m32, r32, r32
+---@provider NASM · CMPCCXADD + LONG + X86_64
+---@example cmpzxadd dword [rax], ecx, edx
+
+--- Read an implementation-specific processor register.
+---@instruction cpu_read
+---@syntax cpu_read
+---@provider NASM · CYRIX + NOLONG + OBSOLETE + PENT
+---@example cpu_read
+
+--- Write an implementation-specific processor register.
+---@instruction cpu_write
+---@syntax cpu_write
+---@provider NASM · CYRIX + NOLONG + OBSOLETE + PENT
+---@example cpu_write
+
+--- Query processor features using a leaf in EAX and, when applicable, a subleaf in ECX. Results overwrite EAX, EBX, ECX and EDX.
+---@instruction cpuid
+---@syntax cpuid
+---@provider NASM · PENT
+---@example cpuid
+
+--- Convert Quadword to Octaword.
+---@instruction cqo
+---@syntax cqo
+---@provider NASM · LONG + X86_64
+---@example cqo
+
+--- Convert Word to Doubleword.
+---@instruction cwd
+---@syntax cwd
+---@provider NASM · 8086
+---@example cwd
+
+--- Convert Word to Doubleword.
+---@instruction cwde
+---@syntax cwde
+---@provider NASM · 386
+---@example cwde
+
+--- Decimal Adjust AL after Addition.
+---@instruction daa
+---@syntax daa
+---@provider NASM · 8086 + NOLONG
+---@example daa
+
+--- Decimal Adjust AL after Subtraction.
+---@instruction das
+---@syntax das
+---@provider NASM · 8086 + NOLONG
+---@example das
+
+--- Subtract one, preserving the carry flag.
+---
+--- Other operand forms
+---
+--- - `r/m16 · 8086`
+--- - `r/m64 · LONG + X86_64`
+--- - `r/m8 · 8086`
+--- - `r16 · 8086 + NOLONG`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r32 · 386 + NOLONG`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r8, r/m8 · APX + LONG + X86_64`
+---@instruction dec
+---@syntax dec r/m32
+---@provider NASM · 386
+---@example dec eax
+
+--- Divide the unsigned double-width accumulator by the operand. With a 32-bit divisor, EDX:EAX supplies the dividend and EAX and EDX receive the quotient and remainder. Zero or quotient overflow raises a divide error.
+---
+--- Other operand forms
+---
+--- - `r/m16 · 8086`
+--- - `r/m16 · APX + LONG + X86_64`
+--- - `r/m32 · APX + LONG + X86_64`
+--- - `r/m64 · APX + LONG + X86_64`
+--- - `r/m64 · LONG + X86_64`
+--- - `r/m8 · 8086`
+--- - `r/m8 · APX + LONG + X86_64`
+---@instruction div
+---@syntax div r/m32
+---@provider NASM · 386
+---@example div eax
+
+--- Request a debug-mode interrupt.
+---@instruction dmint
+---@syntax dmint
+---@provider NASM · CYRIX + NOLONG + OBSOLETE + P6
+---@example dmint
+
+--- Invoke a privileged enclave-management operation selected by EAX.
+---@instruction encls
+---@syntax encls
+---@provider NASM · SGX
+---@example encls
+
+--- Invoke a user-mode enclave operation selected by EAX.
+---@instruction enclu
+---@syntax enclu
+---@provider NASM · SGX
+---@example enclu
+
+--- Invoke a virtualization operation for enclaves.
+---@instruction enclv
+---@syntax enclv
+---@provider NASM · SGX
+---@example enclv
+
+--- Encode a 128-bit AES key into a Key Locker handle.
+---@instruction encodekey128
+---@syntax encodekey128 r32, r32
+---@provider NASM · AESKLE
+---@example encodekey128 eax, ecx
+
+--- Encode a 256-bit AES key into a Key Locker handle.
+---@instruction encodekey256
+---@syntax encodekey256 r32, r32
+---@provider NASM · AESKLE
+---@example encodekey256 eax, ecx
+
+--- Mark a valid indirect branch target for 32-bit control-flow enforcement.
+---@instruction endbr32
+---@syntax endbr32
+---@provider NASM · CET
+---@example endbr32
+
+--- Mark a valid indirect branch target for 64-bit control-flow enforcement.
+---@instruction endbr64
+---@syntax endbr64
+---@provider NASM · CET
+---@example endbr64
+
+--- Submit a work descriptor to a shared device queue. Check ZF for retry.
+---
+--- Other operand forms
+---
+--- - `r16, m512 · ENQCMD + NOLONG`
+--- - `r32, m512 · ENQCMD`
+--- - `r32, m512 · ENQCMD + NOLONG`
+--- - `r64, m512 · APX + ENQCMD + LONG + PRIV + X86_64`
+---@instruction enqcmd
+---@syntax enqcmd r64, m512
+---@provider NASM · ENQCMD + LONG + X86_64
+---@example enqcmd rax, zword [rax]
+
+--- Allocate a stack frame with the specified local size and nesting level.
+---
+--- Other operand forms
+---
+--- - `imm16 · 186`
+---@instruction enter
+---@syntax enter imm16, imm8
+---@provider NASM · 186
+---@example enter 1, 1
+
+--- Allocate a stack frame with the specified local size and nesting level (doublewords).
+---
+--- Other operand forms
+---
+--- - `imm16 · 386`
+---@instruction enterd
+---@syntax enterd imm16, imm8
+---@provider NASM · 386
+---@example enterd 1, 1
+
+--- Allocate a stack frame with the specified local size and nesting level (quadwords).
+---
+--- Other operand forms
+---
+--- - `imm16 · 386 + LONG + X86_64`
+---@instruction enterq
+---@syntax enterq imm16, imm8
+---@provider NASM · 386 + LONG + X86_64
+---@example enterq 1, 1
+
+--- Allocate a stack frame with the specified local size and nesting level (words).
+---
+--- Other operand forms
+---
+--- - `imm16 · 186`
+---@instruction enterw
+---@syntax enterw imm16, imm8
+---@provider NASM · 186
+---@example enterw 1, 1
+
+--- Execute the trusted-execution function selected by EAX.
+---@instruction getsec
+---@syntax getsec
+---@provider NASM · KATMAI
+---@example getsec
+
+--- Insert a bit string into the destination using the legacy encoding.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · 386 + NOLONG + OBSOLETE + UNDOC`
+---@instruction ibts
+---@syntax ibts r/m32, r32
+---@provider NASM · 386 + NOLONG + OBSOLETE + UNDOC
+---@example ibts eax, ecx
+
+--- Generate a debug exception using the single-byte F1 encoding.
+---@instruction icebp
+---@syntax icebp
+---@provider NASM · 386
+---@example icebp
+
+--- Divide the signed double-width accumulator by the operand and truncate toward zero. For a signed value in EAX, use `cdq` first to extend into EDX:EAX. Zero or quotient overflow raises a divide error.
+---
+--- Other operand forms
+---
+--- - `r/m16 · 8086`
+--- - `r/m16 · APX + LONG + X86_64`
+--- - `r/m32 · APX + LONG + X86_64`
+--- - `r/m64 · APX + LONG + X86_64`
+--- - `r/m64 · LONG + X86_64`
+--- - `r/m8 · 8086`
+--- - `r/m8 · APX + LONG + X86_64`
+---@instruction idiv
+---@syntax idiv r/m32
+---@provider NASM · 386
+---@example idiv eax
+
+--- Multiply signed integers. One explicit operand gives a double-width product in the accumulator pair. Two or three operands keep the low half.
+---
+--- Other operand forms
+---
+--- - `r/m16 · 8086`
+--- - `r/m16 · APX + LONG + X86_64`
+--- - `r/m32 · APX + LONG + X86_64`
+--- - `r/m64 · APX + LONG + X86_64`
+--- - `r/m64 · LONG + X86_64`
+--- - `r/m8 · 8086`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r16, r/m16 · 386`
+--- - `r16, r/m16, imm16 · 186`
+--- - `r16, r/m16, imm16 · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · 186`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · 386`
+--- - `r32, r/m32, imm32 · 386`
+--- - `r32, r/m32, imm32 · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · 386`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r/m64, imm32 · APX + LONG + X86_64`
+--- - `r64, r/m64, imm32 · LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+---@instruction imul
+---@syntax imul r/m32
+---@provider NASM · 386
+---@example imul eax
+
+--- Read from an I/O port into the accumulator.
+---
+--- Other operand forms
+---
+--- - `al, imm8 · 8086`
+--- - `ax, dx · 8086`
+--- - `ax, imm8 · 8086`
+--- - `eax, dx · 386`
+--- - `eax, imm8 · 386`
+---@instruction in
+---@syntax in al, dx
+---@provider NASM · 8086
+---@example in al, dx
+
+--- Add one, preserving the carry flag.
+---
+--- Other operand forms
+---
+--- - `r/m16 · 8086`
+--- - `r/m64 · LONG + X86_64`
+--- - `r/m8 · 8086`
+--- - `r16 · 8086 + NOLONG`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r32 · 386 + NOLONG`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r8, r/m8 · APX + LONG + X86_64`
+---@instruction inc
+---@syntax inc r/m32
+---@provider NASM · 386
+---@example inc eax
+
+--- Advance the shadow stack pointer by the count in the low byte (doublewords).
+---@instruction incsspd
+---@syntax incsspd r32
+---@provider NASM · CET
+---@example incsspd eax
+
+--- Advance the shadow stack pointer by the count in the low byte (quadwords).
+---@instruction incsspq
+---@syntax incsspq r64
+---@provider NASM · CET + LONG + X86_64
+---@example incsspq rax
+
+--- Read a port into memory at the destination index and advance that index (bytes).
+---@instruction insb
+---@syntax insb
+---@provider NASM · 186
+---@example insb
+
+--- Read a port into memory at the destination index and advance that index (doublewords).
+---@instruction insd
+---@syntax insd
+---@provider NASM · 386
+---@example insd
+
+--- Read a port into memory at the destination index and advance that index (words).
+---@instruction insw
+---@syntax insw
+---@provider NASM · 186
+---@example insw
+
+--- Call to Interrupt Procedure.
+---@instruction int
+---@syntax int imm8
+---@provider NASM · 8086
+---@example int 1
+
+--- Raise a debug exception.
+---@instruction int01
+---@syntax int01
+---@provider NASM · 386
+---@example int01
+
+--- Raise a breakpoint exception.
+---@instruction int03
+---@syntax int03
+---@provider NASM · 8086
+---@example int03
+
+--- Raise a debug exception.
+---@instruction int1
+---@syntax int1
+---@provider NASM · 386
+---@example int1
+
+--- Interrupt 3 (debug trap).
+---@instruction int3
+---@syntax int3
+---@provider NASM · 8086
+---@example int3
+
+--- Interrupt 4 If Overflow Flag is Set.
+---@instruction into
+---@syntax into
+---@provider NASM · 8086 + NOLONG
+---@example into
+
+--- Invalidate an AMD translation for a specified virtual address and ASID.
+---
+--- Other operand forms
+---
+--- - `ax, ecx · AMD + NOLONG + X86_64`
+--- - `eax, ecx · AMD + X86_64`
+--- - `rax, ecx · AMD + LONG + X86_64`
+---@instruction invlpga
+---@syntax invlpga
+---@provider NASM · AMD + X86_64
+---@example invlpga
+
+--- Return from an interrupt, restoring instruction pointer, code segment and flags.
+---@instruction iret
+---@syntax iret
+---@provider NASM · 8086
+---@example iret
+
+--- Return from an interrupt, restoring instruction pointer, code segment and flags (doublewords).
+---@instruction iretd
+---@syntax iretd
+---@provider NASM · 386
+---@example iretd
+
+--- Return from an interrupt, restoring instruction pointer, code segment and flags (quadwords).
+---@instruction iretq
+---@syntax iretq
+---@provider NASM · 386 + LONG + X86_64
+---@example iretq
+
+--- Return from an interrupt, restoring instruction pointer, code segment and flags (words).
+---@instruction iretw
+---@syntax iretw
+---@provider NASM · 8086
+---@example iretw
+
+--- Copy SF, ZF, AF, PF and CF into their corresponding bits of AH.
+---@instruction lahf
+---@syntax lahf
+---@provider NASM · 8086
+---@example lahf
+
+--- Load access rights for a visible segment selector.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · 286`
+--- - `r64, r/m16 · LONG + X86_64`
+---@instruction lar
+---@syntax lar r32, r/m16
+---@provider NASM · 386
+---@example lar eax, cx
+
+--- Load a far pointer and set DS.
+---
+--- Other operand forms
+---
+--- - `r16, m16 · 8086 + NOLONG`
+---@instruction lds
+---@syntax lds r32, m32
+---@provider NASM · 386 + NOLONG
+---@example lds eax, dword [eax]
+
+--- Compute the address described by the memory operand without reading that location.
+---
+--- Other operand forms
+---
+--- - `r16, imm16 · 8086`
+--- - `r16, m · 8086`
+--- - `r32, imm32 · 386`
+--- - `r64, imm32 · LONG + X86_64`
+--- - `r64, m · LONG + X86_64`
+---@instruction lea
+---@syntax lea r32, m
+---@provider NASM · 386
+---@example lea eax, [rcx + rdx * 4]
+
+--- Release the local stack frame and restore the previous frame pointer.
+---@instruction leave
+---@syntax leave
+---@provider NASM · 186
+---@example leave
+
+--- Release the local stack frame and restore the previous frame pointer (doublewords).
+---@instruction leaved
+---@syntax leaved
+---@provider NASM · 386
+---@example leaved
+
+--- Release the local stack frame and restore the previous frame pointer (quadwords).
+---@instruction leaveq
+---@syntax leaveq
+---@provider NASM · 386 + LONG + X86_64
+---@example leaveq
+
+--- Release the local stack frame and restore the previous frame pointer (words).
+---@instruction leavew
+---@syntax leavew
+---@provider NASM · 186
+---@example leavew
+
+--- Load a far pointer and set ES.
+---
+--- Other operand forms
+---
+--- - `r16, m16 · 8086 + NOLONG`
+---@instruction les
+---@syntax les r32, m32
+---@provider NASM · 386 + NOLONG
+---@example les eax, dword [eax]
+
+--- Order prior loads before later loads and block later instructions until the fence completes.
+---
+--- Other operand forms
+---
+--- - `no operands · SSE2 + WILLAMETTE`
+---@instruction lfence
+---@syntax lfence
+---@provider NASM · AMD + LONG + X86_64
+---@example lfence
+
+--- Load a far pointer and set FS.
+---
+--- Other operand forms
+---
+--- - `r16, m16 · 386`
+--- - `r64, m64 · LONG + X86_64`
+---@instruction lfs
+---@syntax lfs r32, m32
+---@provider NASM · 386
+---@example lfs eax, dword [rax]
+
+--- Load a far pointer and set GS.
+---
+--- Other operand forms
+---
+--- - `r16, m16 · 386`
+--- - `r64, m64 · LONG + X86_64`
+---@instruction lgs
+---@syntax lgs r32, m32
+---@provider NASM · 386
+---@example lgs eax, dword [rax]
+
+--- Load an AMD lightweight profiling control block.
+---
+--- Other operand forms
+---
+--- - `r64 · AMD + LONG + X86_64`
+---@instruction llwpcb
+---@syntax llwpcb r32
+---@provider NASM · 386 + AMD
+---@example llwpcb eax
+
+--- Restore processor state using the legacy LOADALL format.
+---@instruction loadall
+---@syntax loadall
+---@provider NASM · 386 + OBSOLETE + UNDOC
+---@example loadall
+
+--- Restore processor state using the 80286 LOADALL format.
+---@instruction loadall286
+---@syntax loadall286
+---@provider NASM · 286 + OBSOLETE + UNDOC
+---@example loadall286
+
+--- Load the internal wrapping key for Key Locker.
+---@instruction loadiwkey
+---@syntax loadiwkey xmm, xmm
+---@provider NASM · AESKLE
+---@example loadiwkey xmm0, xmm1
+
+--- Read from the source index into the accumulator and adjust the source index (bytes).
+---@instruction lodsb
+---@syntax lodsb
+---@provider NASM · 8086
+---@example lodsb
+
+--- Read from the source index into the accumulator and adjust the source index (doublewords).
+---@instruction lodsd
+---@syntax lodsd
+---@provider NASM · 386
+---@example lodsd
+
+--- Read from the source index into the accumulator and adjust the source index (quadwords).
+---@instruction lodsq
+---@syntax lodsq
+---@provider NASM · 386 + LONG + X86_64
+---@example lodsq
+
+--- Read from the source index into the accumulator and adjust the source index (words).
+---@instruction lodsw
+---@syntax lodsw
+---@provider NASM · 8086
+---@example lodsw
+
+--- Decrement the count register and branch if it remains nonzero.
+---
+--- Other operand forms
+---
+--- - `imm16, cx · 8086 + NOLONG`
+--- - `imm16, ecx · 386 + NOLONG`
+--- - `imm32, cx · 8086 + NOLONG`
+--- - `imm32, ecx · 386 + NOLONG`
+--- - `imm64, ecx · LONG + X86_64`
+--- - `imm64, rcx · LONG + X86_64`
+--- - `short label · 8086 + NOLONG`
+---@instruction loop
+---@syntax loop short label
+---@provider NASM · LONG + X86_64
+---@example loop target
+
+--- Decrement the count register and branch if it remains nonzero (doublewords).
+---
+--- Other operand forms
+---
+--- - `short label · 386 + NOLONG`
+---@instruction loopd
+---@syntax loopd short label
+---@provider NASM · LONG + X86_64
+---@example loopd target
+
+--- Decrement the count and branch when nonzero and ZF is set.
+---
+--- Other operand forms
+---
+--- - `imm16, cx · 8086 + NOLONG`
+--- - `imm16, ecx · 386 + NOLONG`
+--- - `imm32, cx · 8086 + NOLONG`
+--- - `imm32, ecx · 386 + NOLONG`
+--- - `imm64, ecx · LONG + X86_64`
+--- - `imm64, rcx · LONG + X86_64`
+--- - `short label · 8086 + NOLONG`
+---@instruction loope
+---@syntax loope short label
+---@provider NASM · LONG + X86_64
+---@example loope target
+
+--- Decrement the count and branch when nonzero and ZF is set (doublewords).
+---
+--- Other operand forms
+---
+--- - `short label · 386 + NOLONG`
+---@instruction looped
+---@syntax looped short label
+---@provider NASM · LONG + X86_64
+---@example looped target
+
+--- Decrement the count and branch when nonzero and ZF is set (quadwords).
+---@instruction loopeq
+---@syntax loopeq short label
+---@provider NASM · LONG + X86_64
+---@example loopeq target
+
+--- Decrement the count and branch when nonzero and ZF is set (words).
+---@instruction loopew
+---@syntax loopew short label
+---@provider NASM · 8086 + NOLONG
+---@example loopew target
+
+--- Decrement the count and branch when nonzero and ZF is clear.
+---
+--- Other operand forms
+---
+--- - `imm16, cx · 8086 + NOLONG`
+--- - `imm16, ecx · 386 + NOLONG`
+--- - `imm32, cx · 8086 + NOLONG`
+--- - `imm32, ecx · 386 + NOLONG`
+--- - `imm64, ecx · LONG + X86_64`
+--- - `imm64, rcx · LONG + X86_64`
+--- - `short label · 8086 + NOLONG`
+---@instruction loopne
+---@syntax loopne short label
+---@provider NASM · LONG + X86_64
+---@example loopne target
+
+--- Decrement the count and branch when nonzero and ZF is clear (doublewords).
+---
+--- Other operand forms
+---
+--- - `short label · 386 + NOLONG`
+---@instruction loopned
+---@syntax loopned short label
+---@provider NASM · LONG + X86_64
+---@example loopned target
+
+--- Decrement the count and branch when nonzero and ZF is clear (quadwords).
+---@instruction loopneq
+---@syntax loopneq short label
+---@provider NASM · LONG + X86_64
+---@example loopneq target
+
+--- Decrement the count and branch when nonzero and ZF is clear (words).
+---@instruction loopnew
+---@syntax loopnew short label
+---@provider NASM · 8086 + NOLONG
+---@example loopnew target
+
+--- Decrement the count and branch when nonzero and ZF is clear.
+---
+--- Other operand forms
+---
+--- - `imm16, cx · 8086 + NOLONG`
+--- - `imm16, ecx · 386 + NOLONG`
+--- - `imm32, cx · 8086 + NOLONG`
+--- - `imm32, ecx · 386 + NOLONG`
+--- - `imm64, ecx · LONG + X86_64`
+--- - `imm64, rcx · LONG + X86_64`
+--- - `short label · 8086 + NOLONG`
+---@instruction loopnz
+---@syntax loopnz short label
+---@provider NASM · LONG + X86_64
+---@example loopnz target
+
+--- Decrement the count and branch when nonzero and ZF is clear (doublewords).
+---
+--- Other operand forms
+---
+--- - `short label · 386 + NOLONG`
+---@instruction loopnzd
+---@syntax loopnzd short label
+---@provider NASM · LONG + X86_64
+---@example loopnzd target
+
+--- Decrement the count and branch when nonzero and ZF is clear (quadwords).
+---@instruction loopnzq
+---@syntax loopnzq short label
+---@provider NASM · LONG + X86_64
+---@example loopnzq target
+
+--- Decrement the count and branch when nonzero and ZF is clear (words).
+---@instruction loopnzw
+---@syntax loopnzw short label
+---@provider NASM · 8086 + NOLONG
+---@example loopnzw target
+
+--- Decrement the count register and branch if it remains nonzero (quadwords).
+---@instruction loopq
+---@syntax loopq short label
+---@provider NASM · LONG + X86_64
+---@example loopq target
+
+--- Decrement the count register and branch if it remains nonzero (words).
+---@instruction loopw
+---@syntax loopw short label
+---@provider NASM · 8086 + NOLONG
+---@example loopw target
+
+--- Decrement the count and branch when nonzero and ZF is set.
+---
+--- Other operand forms
+---
+--- - `imm16, cx · 8086 + NOLONG`
+--- - `imm16, ecx · 386 + NOLONG`
+--- - `imm32, cx · 8086 + NOLONG`
+--- - `imm32, ecx · 386 + NOLONG`
+--- - `imm64, ecx · LONG + X86_64`
+--- - `imm64, rcx · LONG + X86_64`
+--- - `short label · 8086 + NOLONG`
+---@instruction loopz
+---@syntax loopz short label
+---@provider NASM · LONG + X86_64
+---@example loopz target
+
+--- Decrement the count and branch when nonzero and ZF is set (doublewords).
+---
+--- Other operand forms
+---
+--- - `short label · 386 + NOLONG`
+---@instruction loopzd
+---@syntax loopzd short label
+---@provider NASM · LONG + X86_64
+---@example loopzd target
+
+--- Decrement the count and branch when nonzero and ZF is set (quadwords).
+---@instruction loopzq
+---@syntax loopzq short label
+---@provider NASM · LONG + X86_64
+---@example loopzq target
+
+--- Decrement the count and branch when nonzero and ZF is set (words).
+---@instruction loopzw
+---@syntax loopzw short label
+---@provider NASM · 8086 + NOLONG
+---@example loopzw target
+
+--- Load the limit of a visible segment descriptor.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · 286`
+--- - `r64, r/m16 · LONG + X86_64`
+---@instruction lsl
+---@syntax lsl r32, r/m16
+---@provider NASM · 386
+---@example lsl eax, cx
+
+--- Load a far pointer and set SS.
+---
+--- Other operand forms
+---
+--- - `r16, m16 · 386`
+--- - `r64, m64 · LONG + X86_64`
+---@instruction lss
+---@syntax lss r32, m32
+---@provider NASM · 386
+---@example lss eax, dword [rax]
+
+--- Insert an event into an AMD lightweight profiling stream.
+---
+--- Other operand forms
+---
+--- - `r64, r/m32, imm32 · AMD + LONG + X86_64`
+---@instruction lwpins
+---@syntax lwpins r32, r/m32, imm32
+---@provider NASM · 386 + AMD
+---@example lwpins eax, ecx, 1
+
+--- Record a value for AMD lightweight profiling.
+---
+--- Other operand forms
+---
+--- - `r64, r/m32, imm32 · AMD + LONG + X86_64`
+---@instruction lwpval
+---@syntax lwpval r32, r/m32, imm32
+---@provider NASM · 386 + AMD
+---@example lwpval eax, ecx, 1
+
+--- Order prior loads and stores before subsequent loads and stores.
+---
+--- Other operand forms
+---
+--- - `no operands · SSE2 + WILLAMETTE`
+---@instruction mfence
+---@syntax mfence
+---@provider NASM · AMD + LONG + X86_64
+---@example mfence
+
+--- Monitor a Linear Address Range.
+---
+--- Other operand forms
+---
+--- - `ax, ecx, edx · MONITOR + NOLONG + PRESCOTT`
+--- - `eax, ecx, edx · MONITOR + PRESCOTT`
+--- - `rax, ecx, edx · LONG + MONITOR + X86_64`
+---@instruction monitor
+---@syntax monitor
+---@provider NASM · MONITOR + PRESCOTT
+---@example monitor
+
+--- Monitor a Linear Address Range (doublewords).
+---@instruction monitord
+---@syntax monitord
+---@provider NASM · MONITOR + PRESCOTT
+---@example monitord
+
+--- Monitor a Linear Address Range (quadwords).
+---@instruction monitorq
+---@syntax monitorq
+---@provider NASM · LONG + MONITOR + PRESCOTT + X86_64
+---@example monitorq
+
+--- Monitor a Linear Address Range (words).
+---@instruction monitorw
+---@syntax monitorw
+---@provider NASM · MONITOR + NOLONG + PRESCOTT
+---@example monitorw
+
+--- Monitor a Linear Address Range with Timeout.
+---
+--- Other operand forms
+---
+--- - `ax, ecx, edx · AMD + MONITORX + NOLONG`
+--- - `eax, ecx, edx · AMD + MONITORX`
+--- - `no operands · AMD + LONG + MONITORX + X86_64`
+--- - `no operands · AMD + MONITORX`
+--- - `no operands · AMD + MONITORX + NOLONG`
+---@instruction monitorx
+---@syntax monitorx rax, ecx, edx
+---@provider NASM · AMD + LONG + MONITORX + X86_64
+---@example monitorx rax, ecx, edx
+
+--- Invoke the VIA Montgomery multiplication operation.
+---@instruction montmul
+---@syntax montmul
+---@provider NASM · CYRIX + PENT
+---@example montmul
+
+--- Copy the source into the destination without changing arithmetic flags. At most one operand may refer to memory.
+---
+--- Other operand forms
+---
+--- - `al, moffs · 8086`
+--- - `ax, moffs · 8086`
+--- - `cr, r32 · 386 + NOLONG + PRIV`
+--- - `cr, r64 · LONG + PRIV + X86_64`
+--- - `dr, r32 · 386 + NOLONG + PRIV`
+--- - `dr, r64 · LONG + PRIV + X86_64`
+--- - `eax, moffs · 386`
+--- - `k, k/m16 · AVX512F`
+--- - `k, k/m32 · AVX512BW`
+--- - `k, k/m64 · AVX512BW`
+--- - `k, k/m8 · AVX512DQ`
+--- - `k, r16 · AVX512F`
+--- - `k, r32 · AVX512BW`
+--- - `k, r32 · AVX512DQ`
+--- - `k, r32 · AVX512F`
+--- - `k, r64 · AVX512BW + LONG + X86_64`
+--- - `k, r8 · AVX512DQ`
+--- - `m16, k · AVX512DQ`
+--- - `m16, sreg · 8086`
+--- - `m32, k · AVX512BW`
+--- - `m64, k · AVX512BW`
+--- - `m8, k · AVX512DQ`
+--- - `moffs, al · 8086`
+--- - `moffs, ax · 8086`
+--- - `moffs, eax · 386`
+--- - `moffs, rax · LONG + X86_64`
+--- - `r/m16, imm16 · 8086`
+--- - `r/m16, r16 · 8086`
+--- - `r/m32, imm32 · 386`
+--- - `r/m64, imm32 · LONG + X86_64`
+--- - `r/m64, r64 · LONG + X86_64`
+--- - `r/m8, imm8 · 8086`
+--- - `r/m8, r8 · 8086`
+--- - `r16, imm16 · 8086`
+--- - `r16, r/m16 · 8086`
+--- - `r16, sreg · 8086`
+--- - `r32, cr · 386 + NOLONG + PRIV`
+--- - `r32, dr · 386 + NOLONG + PRIV`
+--- - `r32, imm32 · 386`
+--- - `r32, k · AVX512BW`
+--- - `r32, k · AVX512DQ`
+--- - `r32, k · AVX512F`
+--- - `r32, r/m32 · 386`
+--- - `r32, sreg · 386`
+--- - `r32, tr · 386 + NOLONG + OBSOLETE`
+--- - `r64, cr · LONG + PRIV + X86_64`
+--- - `r64, dr · LONG + PRIV + X86_64`
+--- - `r64, imm32 · LONG + X86_64`
+--- - `r64, imm64 · LONG + X86_64`
+--- - `r64, k · AVX512BW + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, sreg · 386 + LONG + X86_64`
+--- - `r8, imm8 · 8086`
+--- - `r8, r/m8 · 8086`
+--- - `rax, moffs · LONG + X86_64`
+--- - `sreg, m16 · 8086`
+--- - `sreg, r16 · 8086`
+--- - `sreg, r32 · 386`
+--- - `sreg, r64 · 386 + LONG + X86_64`
+--- - `tr, r32 · 386 + NOLONG + OBSOLETE`
+---@instruction mov
+---@syntax mov r/m32, r32
+---@provider NASM · 386
+---@example mov eax, ecx
+
+--- Move a value using the absolute address or full-width immediate form.
+---
+--- Other operand forms
+---
+--- - `al, moffs · 8086`
+--- - `ax, moffs · 8086`
+--- - `eax, moffs · 386`
+--- - `moffs, al · 8086`
+--- - `moffs, ax · 8086`
+--- - `moffs, eax · 386`
+--- - `moffs, rax · LONG + X86_64`
+--- - `r16, imm16 · 8086`
+--- - `r64, imm64 · LONG + X86_64`
+--- - `r8, imm8 · 8086`
+--- - `rax, moffs · LONG + X86_64`
+---@instruction movabs
+---@syntax movabs r32, imm32
+---@provider NASM · 386
+---@example movabs eax, 1
+
+--- Move Data After Swapping Bytes.
+---
+--- Other operand forms
+---
+--- - `m16, r16 · APX + LONG + MOVBE + NEHALEM + X86_64`
+--- - `m16, r16 · MOVBE + NEHALEM`
+--- - `m32, r32 · APX + LONG + MOVBE + NEHALEM + X86_64`
+--- - `m32, r32 · MOVBE + NEHALEM`
+--- - `m64, r64 · APX + LONG + MOVBE + NEHALEM + X86_64`
+--- - `m64, r64 · LONG + MOVBE + NEHALEM + X86_64`
+--- - `r16, m16 · APX + LONG + MOVBE + NEHALEM + X86_64`
+--- - `r16, m16 · MOVBE + NEHALEM`
+--- - `r32, m32 · APX + LONG + MOVBE + NEHALEM + X86_64`
+--- - `r64, m64 · APX + LONG + MOVBE + NEHALEM + X86_64`
+--- - `r64, m64 · LONG + MOVBE + NEHALEM + X86_64`
+---@instruction movbe
+---@syntax movbe r32, m32
+---@provider NASM · MOVBE + NEHALEM
+---@example movbe eax, dword [rax]
+
+--- MOVe to DIRect store 64 Bytes.
+---
+--- Other operand forms
+---
+--- - `r16, m512 · MOVDIR64B + NOLONG`
+--- - `r32, m512 · MOVDIR64B`
+--- - `r64, m512 · APX + LONG + MOVDIR64B + X86_64`
+---@instruction movdir64b
+---@syntax movdir64b r64, m512
+---@provider NASM · LONG + MOVDIR64B + X86_64
+---@example movdir64b rax, zword [rax]
+
+--- Store Doubleword Using Non-Temporal Hint.
+---
+--- Other operand forms
+---
+--- - `m, r64 · LONG + X86_64`
+---@instruction movnti
+---@syntax movnti m, r32
+---@provider NASM · WILLAMETTE
+---@example movnti [rax], ecx
+
+--- Load data with a read-shared hint.
+---
+--- Other operand forms
+---
+--- - `r16, m16`
+--- - `r64, m64 · LONG + X86_64`
+--- - `r8, m8`
+---@instruction movrs
+---@syntax movrs r32, m32
+---@provider NASM
+---@example movrs eax, dword [rax]
+
+--- Copy from the source index to the destination index and advance both (bytes).
+---@instruction movsb
+---@syntax movsb
+---@provider NASM · 8086
+---@example movsb
+
+--- Move a scalar double-precision value. Without operands, copy one doubleword between the string indices and advance both.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m64 · SSE2 + WILLAMETTE`
+--- - `xmm/m64, xmm · SSE2 + WILLAMETTE`
+---@instruction movsd
+---@syntax movsd
+---@provider NASM · 386
+---@example movsd
+
+--- Copy from the source index to the destination index and advance both (quadwords).
+---@instruction movsq
+---@syntax movsq
+---@provider NASM · 386 + LONG + X86_64
+---@example movsq
+
+--- Copy from the source index to the destination index and advance both (words).
+---@instruction movsw
+---@syntax movsw
+---@provider NASM · 8086
+---@example movsw
+
+--- Move with Sign-Extension.
+---
+--- Other operand forms
+---
+--- - `ax, al · 8086`
+--- - `eax, ax · 386`
+--- - `r16, r/m16 · 386`
+--- - `r16, r/m32 · LONG + X86_64`
+--- - `r16, r/m8 · 386`
+--- - `r32, r/m16 · 386`
+--- - `r32, r/m32 · LONG + X86_64`
+--- - `r64, r/m16 · LONG + X86_64`
+--- - `r64, r/m32 · LONG + X86_64`
+--- - `r64, r/m8 · LONG + X86_64`
+--- - `rax, eax · LONG + X86_64`
+---@instruction movsx
+---@syntax movsx r32, r/m8
+---@provider NASM · 386
+---@example movsx eax, cl
+
+--- Move with Sign-Extension (bytes).
+---
+--- Other operand forms
+---
+--- - `ax, al · 8086`
+--- - `r16, r/m8 · 386`
+--- - `r64, r/m8 · LONG + X86_64`
+---@instruction movsxb
+---@syntax movsxb r32, r/m8
+---@provider NASM · 386
+---@example movsxb eax, cl
+
+--- Move Doubleword to Quadword with Sign-Extension.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · LONG + X86_64`
+--- - `r64, r/m32 · LONG + X86_64`
+--- - `rax, eax · LONG + X86_64`
+---@instruction movsxd
+---@syntax movsxd r16, r/m32
+---@provider NASM · LONG + X86_64
+---@example movsxd ax, ecx
+
+--- Move with Sign-Extension (words).
+---
+--- Other operand forms
+---
+--- - `eax, ax · 386`
+--- - `r16, r/m16 · 386`
+--- - `r64, r/m16 · LONG + X86_64`
+---@instruction movsxw
+---@syntax movsxw r32, r/m16
+---@provider NASM · 386
+---@example movsxw eax, cx
+
+--- Copy the smaller source and fill the remaining high destination bits with zeros.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · 386`
+--- - `r16, r/m32 · 8086`
+--- - `r16, r/m8 · 386`
+--- - `r32, r/m16 · 386`
+--- - `r32, r/m32 · 386`
+--- - `r64, r/m16 · LONG + X86_64`
+--- - `r64, r/m32 · LONG + X86_64`
+--- - `r64, r/m8 · LONG + X86_64`
+---@instruction movzx
+---@syntax movzx r32, r/m8
+---@provider NASM · 386
+---@example movzx eax, cl
+
+--- Copy the smaller source and fill the remaining high destination bits with zeros (bytes).
+---
+--- Other operand forms
+---
+--- - `r16, r/m8 · 386`
+--- - `r64, r/m8 · LONG + X86_64`
+---@instruction movzxb
+---@syntax movzxb r32, r/m8
+---@provider NASM · 386
+---@example movzxb eax, cl
+
+--- Copy the smaller source and fill the remaining high destination bits with zeros (doublewords).
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · 386`
+--- - `r64, r/m32 · LONG + X86_64`
+---@instruction movzxd
+---@syntax movzxd r16, r/m32
+---@provider NASM · 8086
+---@example movzxd ax, ecx
+
+--- Copy the smaller source and fill the remaining high destination bits with zeros (words).
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · 386`
+--- - `r64, r/m16 · LONG + X86_64`
+---@instruction movzxw
+---@syntax movzxw r32, r/m16
+---@provider NASM · 386
+---@example movzxw eax, cx
+
+--- Multiply the unsigned accumulator by the source. With a 32-bit source the full product is returned in EDX:EAX.
+---
+--- Other operand forms
+---
+--- - `r/m16 · 8086`
+--- - `r/m16 · APX + LONG + X86_64`
+--- - `r/m32 · APX + LONG + X86_64`
+--- - `r/m64 · APX + LONG + X86_64`
+--- - `r/m64 · LONG + X86_64`
+--- - `r/m8 · 8086`
+--- - `r/m8 · APX + LONG + X86_64`
+--- - `r16, r/m16 · 386`
+--- - `r16, r/m16, imm16 · 186`
+--- - `r16, r/m16, imm16 · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · 186`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · 386`
+--- - `r32, r/m32, imm32 · 386`
+--- - `r32, r/m32, imm32 · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · 386`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · BMI2`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r/m64, imm32 · APX + LONG + X86_64`
+--- - `r64, r/m64, imm32 · LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · BMI2 + LONG + X86_64`
+---@instruction mul
+---@syntax mul r/m32
+---@provider NASM · 386
+---@example mul eax
+
+--- Unsigned Multiply Without Affecting Flags.
+---
+--- Other operand forms
+---
+--- - `r32, r32, r/m32 · BMI2`
+---@instruction mulx
+---@syntax mulx r64, r64, r/m64
+---@provider NASM · BMI2 + LONG + X86_64
+---@example mulx rax, rcx, rdx
+
+--- Wait for an event on a location previously armed with `monitor`. Other events can also end the wait.
+---
+--- Other operand forms
+---
+--- - `eax, ecx · MONITOR + PRESCOTT`
+---@instruction mwait
+---@syntax mwait
+---@provider NASM · MONITOR + PRESCOTT
+---@example mwait
+
+--- Monitor Wait with Timeout.
+---
+--- Other operand forms
+---
+--- - `eax, ecx · AMD + MONITORX`
+---@instruction mwaitx
+---@syntax mwaitx
+---@provider NASM · AMD + MONITORX
+---@example mwaitx
+
+--- Two's Complement Negation.
+---
+--- Other operand forms
+---
+--- - `r/m16 · 8086`
+--- - `r/m64 · LONG + X86_64`
+--- - `r/m8 · 8086`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r8, r/m8 · APX + LONG + X86_64`
+---@instruction neg
+---@syntax neg r/m32
+---@provider NASM · 386
+---@example neg eax
+
+--- Leave the processor state unchanged apart from advancing the instruction pointer.
+---
+--- Other operand forms
+---
+--- - `imm, r16, r/m16 · P6 + UNDOC`
+--- - `imm, r32, r/m32 · P6 + UNDOC`
+--- - `imm, r64, r/m64 · LONG + UNDOC + X86_64`
+--- - `r/m16 · P6`
+--- - `r/m32 · P6`
+--- - `r/m64 · LONG + X86_64`
+---@instruction nop
+---@syntax nop
+---@provider NASM · 8086
+---@example nop
+
+--- Emit a two-byte no-operation.
+---@instruction nop2
+---@syntax nop2
+---@provider NASM · 386
+---@example nop2
+
+--- Complement every bit without changing flags.
+---
+--- Other operand forms
+---
+--- - `k, k · AVX512BW`
+--- - `k, k · AVX512DQ`
+--- - `k, k · AVX512F`
+--- - `r/m16 · 8086`
+--- - `r/m64 · LONG + X86_64`
+--- - `r/m8 · 8086`
+--- - `r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · APX + LONG + X86_64`
+--- - `r8, r/m8 · APX + LONG + X86_64`
+---@instruction not
+---@syntax not r/m32
+---@provider NASM · 386
+---@example not eax
+
+--- Set bits that occur in either operand.
+---
+--- Other operand forms
+---
+--- - `al, imm8 · 8086`
+--- - `ax, imm16 · 8086`
+--- - `eax, imm32 · 386`
+--- - `k, k, k · AVX512BW`
+--- - `k, k, k · AVX512DQ`
+--- - `k, k, k · AVX512F`
+--- - `r/m16, imm16 · 8086`
+--- - `r/m16, imm8 · 8086`
+--- - `r/m16, r16 · 8086`
+--- - `r/m32, imm32 · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m64, imm32 · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, r64 · LONG + X86_64`
+--- - `r/m8, imm8 · 8086`
+--- - `r/m8, r8 · 8086`
+--- - `r16, r/m16 · 8086`
+--- - `r16, r/m16, imm16 · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, r16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · 386`
+--- - `r32, r/m32, imm32 · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, r32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r/m64, imm32 · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, r64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+--- - `r8, r/m8 · 8086`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, r8 · APX + LONG + X86_64`
+--- - `r8, r8, r/m8 · APX + LONG + X86_64`
+--- - `rax, imm32 · LONG + X86_64`
+---@instruction or
+---@syntax or r/m32, r32
+---@provider NASM · 386
+---@example or eax, ecx
+
+--- Write the accumulator to an I/O port.
+---
+--- Other operand forms
+---
+--- - `dx, ax · 8086`
+--- - `dx, eax · 386`
+--- - `imm8, al · 8086`
+--- - `imm8, ax · 8086`
+--- - `imm8, eax · 386`
+---@instruction out
+---@syntax out dx, al
+---@provider NASM · 8086
+---@example out dx, al
+
+--- Send data from the source index to a port and advance the source index (bytes).
+---@instruction outsb
+---@syntax outsb
+---@provider NASM · 186
+---@example outsb
+
+--- Send data from the source index to a port and advance the source index (doublewords).
+---@instruction outsd
+---@syntax outsd
+---@provider NASM · 386
+---@example outsd
+
+--- Send data from the source index to a port and advance the source index (words).
+---@instruction outsw
+---@syntax outsw
+---@provider NASM · 186
+---@example outsw
+
+--- Hint that the processor is in a spin-wait loop. Recheck the condition after the pause.
+---@instruction pause
+---@syntax pause
+---@provider NASM · 8086
+---@example pause
+
+--- Bind a key using the platform key-management operation.
+---@instruction pbndkb
+---@syntax pbndkb
+---@provider NASM · PBNDKB
+---@example pbndkb
+
+--- Request persistence of earlier stores using the withdrawn encoding.
+---@instruction pcommit
+---@syntax pcommit
+---@provider NASM · OBSOLETE
+---@example pcommit
+
+--- Execute a platform configuration operation selected by EAX.
+---
+--- Other operand forms
+---
+--- - `no operands · PCONFIG + PRIV`
+---@instruction pconfig
+---@syntax pconfig
+---@provider NASM · PCONFIG
+---@example pconfig
+
+--- Scatter consecutive low source bits into positions marked by ones in the mask.
+---
+--- Other operand forms
+---
+--- - `r32, r32, r/m32 · BMI2`
+---@instruction pdep
+---@syntax pdep r64, r64, r/m64
+---@provider NASM · BMI2 + LONG + X86_64
+---@example pdep rax, rcx, rdx
+
+--- Gather source bits selected by the mask into consecutive low bits of the destination.
+---
+--- Other operand forms
+---
+--- - `r32, r32, r/m32 · BMI2`
+---@instruction pext
+---@syntax pext r64, r64, r/m64
+---@provider NASM · BMI2 + LONG + X86_64
+---@example pext rax, rcx, rdx
+
+--- Read the top of the stack into the destination and advance the stack pointer.
+---
+--- Other operand forms
+---
+--- - `cs · 8086 + NOLONG + OBSOLETE + UNDOC`
+--- - `ds · 8086 + NOLONG`
+--- - `es · 8086 + NOLONG`
+--- - `fs · 386`
+--- - `gs · 386`
+--- - `r/m16 · 8086`
+--- - `r/m32 · 386`
+--- - `r/m64 · LONG + X86_64`
+--- - `r16 · 8086`
+--- - `r32 · 386`
+--- - `r64, r64 · APX + LONG + X86_64`
+--- - `r64:r64 · APX + LONG + X86_64`
+--- - `ss · 8086 + NOLONG`
+---@instruction pop
+---@syntax pop r64
+---@provider NASM · LONG + X86_64
+---@example pop rax
+
+--- Restore the general-purpose registers, skipping the saved stack pointer.
+---@instruction popa
+---@syntax popa
+---@provider NASM · 186 + NOLONG
+---@example popa
+
+--- Restore the general-purpose registers, skipping the saved stack pointer (doublewords).
+---@instruction popad
+---@syntax popad
+---@provider NASM · 386 + NOLONG
+---@example popad
+
+--- Restore the general-purpose registers, skipping the saved stack pointer (words).
+---@instruction popaw
+---@syntax popaw
+---@provider NASM · 186 + NOLONG
+---@example popaw
+
+--- Count of Number of Bits Set to 1.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · APX + LONG + NEHALEM + X86_64`
+--- - `r16, r/m16 · NEHALEM`
+--- - `r32, r/m32 · APX + LONG + NEHALEM + X86_64`
+--- - `r64, r/m64 · APX + LONG + NEHALEM + X86_64`
+--- - `r64, r/m64 · LONG + NEHALEM + X86_64`
+---@instruction popcnt
+---@syntax popcnt r32, r/m32
+---@provider NASM · NEHALEM
+---@example popcnt eax, ecx
+
+--- Restore writable flag bits from the stack.
+---@instruction popf
+---@syntax popf
+---@provider NASM · 8086
+---@example popf
+
+--- Restore writable flag bits from the stack (doublewords).
+---@instruction popfd
+---@syntax popfd
+---@provider NASM · 386
+---@example popfd
+
+--- Restore writable flag bits from the stack (quadwords).
+---@instruction popfq
+---@syntax popfq
+---@provider NASM · 386 + LONG + X86_64
+---@example popfq
+
+--- Restore writable flag bits from the stack (words).
+---@instruction popfw
+---@syntax popfw
+---@provider NASM · 8086
+---@example popfw
+
+--- Prefetch Code Into Instruction Caches using IT0 Hint.
+---@instruction prefetchit0
+---@syntax prefetchit0 m8
+---@provider NASM · PREFETCHI
+---@example prefetchit0 byte [rax]
+
+--- Prefetch Code Into Instruction Caches using IT1 Hint.
+---@instruction prefetchit1
+---@syntax prefetchit1 m8
+---@provider NASM · PREFETCHI
+---@example prefetchit1 byte [rax]
+
+--- Prefetch Data Into Caches using NTA Hint.
+---@instruction prefetchnta
+---@syntax prefetchnta m8
+---@provider NASM · KATMAI
+---@example prefetchnta byte [rax]
+
+--- Prefetch a cache line with a read-shared hint.
+---@instruction prefetchrst2
+---@syntax prefetchrst2 m8
+---@provider NASM · MOVRS
+---@example prefetchrst2 byte [rax]
+
+--- Prefetch Data Into Caches using T0 Hint.
+---@instruction prefetcht0
+---@syntax prefetcht0 m8
+---@provider NASM · KATMAI
+---@example prefetcht0 byte [rax]
+
+--- Prefetch Data Into Caches using T1 Hint.
+---@instruction prefetcht1
+---@syntax prefetcht1 m8
+---@provider NASM · KATMAI
+---@example prefetcht1 byte [rax]
+
+--- Prefetch Data Into Caches using T2 Hint.
+---@instruction prefetcht2
+---@syntax prefetcht2 m8
+---@provider NASM · KATMAI
+---@example prefetcht2 byte [rax]
+
+--- Prefetch Vector Data Into Caches with Intent to Write and T1 Hint.
+---@instruction prefetchwt1
+---@syntax prefetchwt1 m8
+---@provider NASM · PREFETCHWT1
+---@example prefetchwt1 byte [rax]
+
+--- Emit an operand value into the processor trace stream.
+---
+--- Other operand forms
+---
+--- - `r/m32 · PTWRITE`
+---@instruction ptwrite
+---@syntax ptwrite r/m64
+---@provider NASM · LONG + PTWRITE + X86_64
+---@example ptwrite rax
+
+--- Decrement the stack pointer and store the operand on the stack.
+---
+--- Other operand forms
+---
+--- - `cs · 8086 + NOLONG`
+--- - `ds · 8086 + NOLONG`
+--- - `es · 8086 + NOLONG`
+--- - `fs · 386`
+--- - `gs · 386`
+--- - `imm16 · 186`
+--- - `imm32 · 386 + LONG + X86_64`
+--- - `imm32 · 386 + NOLONG`
+--- - `imm8 · 186`
+--- - `imm8 · 386`
+--- - `imm8 · 386 + LONG + X86_64`
+--- - `r/m16 · 8086`
+--- - `r/m32 · 386`
+--- - `r/m64 · LONG + X86_64`
+--- - `r16 · 8086`
+--- - `r32 · 386`
+--- - `r64, r64 · APX + LONG + X86_64`
+--- - `r64:r64 · APX + LONG + X86_64`
+--- - `ss · 8086 + NOLONG`
+---@instruction push
+---@syntax push r64
+---@provider NASM · LONG + X86_64
+---@example push rax
+
+--- Push the general-purpose registers including the original stack pointer.
+---@instruction pusha
+---@syntax pusha
+---@provider NASM · 186 + NOLONG
+---@example pusha
+
+--- Push the general-purpose registers including the original stack pointer (doublewords).
+---@instruction pushad
+---@syntax pushad
+---@provider NASM · 386 + NOLONG
+---@example pushad
+
+--- Push the general-purpose registers including the original stack pointer (words).
+---@instruction pushaw
+---@syntax pushaw
+---@provider NASM · 186 + NOLONG
+---@example pushaw
+
+--- Push a copy of the flags register.
+---@instruction pushf
+---@syntax pushf
+---@provider NASM · 8086
+---@example pushf
+
+--- Push a copy of the flags register (doublewords).
+---@instruction pushfd
+---@syntax pushfd
+---@provider NASM · 386
+---@example pushfd
+
+--- Push a copy of the flags register (quadwords).
+---@instruction pushfq
+---@syntax pushfq
+---@provider NASM · 386 + LONG + X86_64
+---@example pushfq
+
+--- Push a copy of the flags register (words).
+---@instruction pushfw
+---@syntax pushfw
+---@provider NASM · 8086
+---@example pushfw
+
+--- Rotate Left through Carry Flag.
+---
+--- Other operand forms
+---
+--- - `r/m16, 1 · 8086`
+--- - `r/m16, cl · 8086`
+--- - `r/m16, cx · 8086`
+--- - `r/m16, ecx · 8086`
+--- - `r/m16, imm8 · 186`
+--- - `r/m16, rcx · 8086`
+--- - `r/m32, cl · 386`
+--- - `r/m32, cx · 386`
+--- - `r/m32, ecx · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m32, rcx · 386`
+--- - `r/m64, 1 · LONG + X86_64`
+--- - `r/m64, cl · LONG + X86_64`
+--- - `r/m64, cx · LONG + X86_64`
+--- - `r/m64, ecx · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, rcx · LONG + X86_64`
+--- - `r/m8, 1 · 8086`
+--- - `r/m8, cl · 8086`
+--- - `r/m8, cx · 8086`
+--- - `r/m8, ecx · 8086`
+--- - `r/m8, imm8 · 186`
+--- - `r/m8, rcx · 8086`
+--- - `r16, r/m16, 1 · APX + LONG + X86_64`
+--- - `r16, r/m16, cl · APX + LONG + X86_64`
+--- - `r16, r/m16, cx · APX + LONG + X86_64`
+--- - `r16, r/m16, ecx · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, rcx · APX + LONG + X86_64`
+--- - `r32, r/m32, 1 · APX + LONG + X86_64`
+--- - `r32, r/m32, cl · APX + LONG + X86_64`
+--- - `r32, r/m32, cx · APX + LONG + X86_64`
+--- - `r32, r/m32, ecx · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, rcx · APX + LONG + X86_64`
+--- - `r64, r/m64, 1 · APX + LONG + X86_64`
+--- - `r64, r/m64, cl · APX + LONG + X86_64`
+--- - `r64, r/m64, cx · APX + LONG + X86_64`
+--- - `r64, r/m64, ecx · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, rcx · APX + LONG + X86_64`
+--- - `r8, r/m8, 1 · APX + LONG + X86_64`
+--- - `r8, r/m8, cl · APX + LONG + X86_64`
+--- - `r8, r/m8, cx · APX + LONG + X86_64`
+--- - `r8, r/m8, ecx · APX + LONG + X86_64`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, rcx · APX + LONG + X86_64`
+---@instruction rcl
+---@syntax rcl r/m32, 1
+---@provider NASM · 386
+---@example rcl eax, 1
+
+--- Rotate Right through Carry Flag.
+---
+--- Other operand forms
+---
+--- - `r/m16, 1 · 8086`
+--- - `r/m16, cl · 8086`
+--- - `r/m16, cx · 8086`
+--- - `r/m16, ecx · 8086`
+--- - `r/m16, imm8 · 186`
+--- - `r/m16, rcx · 8086`
+--- - `r/m32, cl · 386`
+--- - `r/m32, cx · 386`
+--- - `r/m32, ecx · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m32, rcx · 386`
+--- - `r/m64, 1 · LONG + X86_64`
+--- - `r/m64, cl · LONG + X86_64`
+--- - `r/m64, cx · LONG + X86_64`
+--- - `r/m64, ecx · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, rcx · LONG + X86_64`
+--- - `r/m8, 1 · 8086`
+--- - `r/m8, cl · 8086`
+--- - `r/m8, cx · 8086`
+--- - `r/m8, ecx · 8086`
+--- - `r/m8, imm8 · 186`
+--- - `r/m8, rcx · 8086`
+--- - `r16, r/m16, 1 · APX + LONG + X86_64`
+--- - `r16, r/m16, cl · APX + LONG + X86_64`
+--- - `r16, r/m16, cx · APX + LONG + X86_64`
+--- - `r16, r/m16, ecx · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, rcx · APX + LONG + X86_64`
+--- - `r32, r/m32, 1 · APX + LONG + X86_64`
+--- - `r32, r/m32, cl · APX + LONG + X86_64`
+--- - `r32, r/m32, cx · APX + LONG + X86_64`
+--- - `r32, r/m32, ecx · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, rcx · APX + LONG + X86_64`
+--- - `r64, r/m64, 1 · APX + LONG + X86_64`
+--- - `r64, r/m64, cl · APX + LONG + X86_64`
+--- - `r64, r/m64, cx · APX + LONG + X86_64`
+--- - `r64, r/m64, ecx · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, rcx · APX + LONG + X86_64`
+--- - `r8, r/m8, 1 · APX + LONG + X86_64`
+--- - `r8, r/m8, cl · APX + LONG + X86_64`
+--- - `r8, r/m8, cx · APX + LONG + X86_64`
+--- - `r8, r/m8, ecx · APX + LONG + X86_64`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, rcx · APX + LONG + X86_64`
+---@instruction rcr
+---@syntax rcr r/m32, 1
+---@provider NASM · 386
+---@example rcr eax, 1
+
+--- Read the FS segment base into a general-purpose register when FSGSBASE is enabled.
+---
+--- Other operand forms
+---
+--- - `r64 · LONG + X86_64`
+---@instruction rdfsbase
+---@syntax rdfsbase r32
+---@provider NASM · LONG + X86_64
+---@example rdfsbase eax
+
+--- Read the GS segment base into a general-purpose register when FSGSBASE is enabled.
+---
+--- Other operand forms
+---
+--- - `r64 · LONG + X86_64`
+---@instruction rdgsbase
+---@syntax rdgsbase r32
+---@provider NASM · LONG + X86_64
+---@example rdgsbase eax
+
+--- Read the legacy debug-mode register.
+---@instruction rdm
+---@syntax rdm
+---@provider NASM · CYRIX + NOLONG + OBSOLETE + P6
+---@example rdm
+
+--- Read the processor identifier stored in IA32_TSC_AUX without reading the timestamp counter.
+---
+--- Other operand forms
+---
+--- - `r32 · RDPID`
+---@instruction rdpid
+---@syntax rdpid r64
+---@provider NASM · LONG + RDPID + X86_64
+---@example rdpid rax
+
+--- Read the protection-key rights register into EAX.
+---@instruction rdpkru
+---@syntax rdpkru
+---@provider NASM · LONG + PKU + X86_64
+---@example rdpkru
+
+--- Read Performance-Monitoring Counter.
+---@instruction rdpmc
+---@syntax rdpmc
+---@provider NASM · P6
+---@example rdpmc
+
+--- Request a hardware-generated random value. Check carry before consuming the result.
+---
+--- Other operand forms
+---
+--- - `r16 · RDRAND`
+--- - `r32 · RDRAND`
+---@instruction rdrand
+---@syntax rdrand r64
+---@provider NASM · LONG + RDRAND + X86_64
+---@example rdrand rax
+
+--- Request a hardware-generated seed value. A clear carry flag means no value was available.
+---
+--- Other operand forms
+---
+--- - `r16 · RDSEED`
+--- - `r32 · RDSEED`
+---@instruction rdseed
+---@syntax rdseed r64
+---@provider NASM · LONG + RDSEED + X86_64
+---@example rdseed rax
+
+--- Read a legacy shadow register.
+---@instruction rdshr
+---@syntax rdshr r/m32
+---@provider NASM · CYRIX + NOLONG + OBSOLETE + P6 + SMM
+---@example rdshr eax
+
+--- Read the current shadow stack pointer (doublewords).
+---@instruction rdsspd
+---@syntax rdsspd r32
+---@provider NASM · CET
+---@example rdsspd eax
+
+--- Read the current shadow stack pointer (quadwords).
+---@instruction rdsspq
+---@syntax rdsspq r64
+---@provider NASM · CET + LONG + X86_64
+---@example rdsspq rax
+
+--- Read Time-Stamp Counter.
+---@instruction rdtsc
+---@syntax rdtsc
+---@provider NASM · PENT
+---@example rdtsc
+
+--- Read Time-Stamp Counter and Processor ID.
+---@instruction rdtscp
+---@syntax rdtscp
+---@provider NASM · X86_64
+---@example rdtscp
+
+--- Pop a return address and resume the caller. An immediate also releases that many stack bytes.
+---
+--- Other operand forms
+---
+--- - `imm16 · 8086`
+---@instruction ret
+---@syntax ret
+---@provider NASM · 8086
+---@example ret
+
+--- Pop a return address and resume the caller. An immediate also releases that many stack bytes (doublewords).
+---
+--- Other operand forms
+---
+--- - `imm16 · 386 + NOLONG`
+---@instruction retd
+---@syntax retd
+---@provider NASM · 386 + NOLONG
+---@example retd
+
+--- Return to a far caller by popping the instruction pointer and code segment.
+---
+--- Other operand forms
+---
+--- - `imm16 · 8086`
+---@instruction retf
+---@syntax retf
+---@provider NASM · 8086
+---@example retf
+
+--- Return to a far caller by popping the instruction pointer and code segment (doublewords).
+---
+--- Other operand forms
+---
+--- - `imm16 · 386`
+---@instruction retfd
+---@syntax retfd
+---@provider NASM · 386
+---@example retfd
+
+--- Return to a far caller by popping the instruction pointer and code segment (quadwords).
+---
+--- Other operand forms
+---
+--- - `imm16 · 386 + LONG + X86_64`
+---@instruction retfq
+---@syntax retfq
+---@provider NASM · 386 + LONG + X86_64
+---@example retfq
+
+--- Return to a far caller by popping the instruction pointer and code segment (words).
+---
+--- Other operand forms
+---
+--- - `imm16 · 8086`
+---@instruction retfw
+---@syntax retfw
+---@provider NASM · 8086
+---@example retfw
+
+--- Pop the return address of a near procedure.
+---
+--- Other operand forms
+---
+--- - `imm16 · 8086`
+---@instruction retn
+---@syntax retn
+---@provider NASM · 8086
+---@example retn
+
+--- Pop the return address of a near procedure (doublewords).
+---
+--- Other operand forms
+---
+--- - `imm16 · 386 + NOLONG`
+---@instruction retnd
+---@syntax retnd
+---@provider NASM · 386 + NOLONG
+---@example retnd
+
+--- Pop the return address of a near procedure (quadwords).
+---
+--- Other operand forms
+---
+--- - `imm16 · 386 + LONG + X86_64`
+---@instruction retnq
+---@syntax retnq
+---@provider NASM · 386 + LONG + X86_64
+---@example retnq
+
+--- Pop the return address of a near procedure (words).
+---
+--- Other operand forms
+---
+--- - `imm16 · 8086`
+---@instruction retnw
+---@syntax retnw
+---@provider NASM · 8086
+---@example retnw
+
+--- Pop a return address and resume the caller. An immediate also releases that many stack bytes (quadwords).
+---
+--- Other operand forms
+---
+--- - `imm16 · 386 + LONG + X86_64`
+---@instruction retq
+---@syntax retq
+---@provider NASM · 386 + LONG + X86_64
+---@example retq
+
+--- Pop a return address and resume the caller. An immediate also releases that many stack bytes (words).
+---
+--- Other operand forms
+---
+--- - `imm16 · 8086`
+---@instruction retw
+---@syntax retw
+---@provider NASM · 8086
+---@example retw
+
+--- Rotate bits left, wrapping the high bit into the low position and the carry flag.
+---
+--- Other operand forms
+---
+--- - `r/m16, 1 · 8086`
+--- - `r/m16, cl · 8086`
+--- - `r/m16, cx · 8086`
+--- - `r/m16, ecx · 8086`
+--- - `r/m16, imm8 · 186`
+--- - `r/m16, rcx · 8086`
+--- - `r/m32, cl · 386`
+--- - `r/m32, cx · 386`
+--- - `r/m32, ecx · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m32, rcx · 386`
+--- - `r/m64, 1 · LONG + X86_64`
+--- - `r/m64, cl · LONG + X86_64`
+--- - `r/m64, cx · LONG + X86_64`
+--- - `r/m64, ecx · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, rcx · LONG + X86_64`
+--- - `r/m8, 1 · 8086`
+--- - `r/m8, cl · 8086`
+--- - `r/m8, cx · 8086`
+--- - `r/m8, ecx · 8086`
+--- - `r/m8, imm8 · 186`
+--- - `r/m8, rcx · 8086`
+--- - `r16, r/m16, 1 · APX + LONG + X86_64`
+--- - `r16, r/m16, cl · APX + LONG + X86_64`
+--- - `r16, r/m16, cx · APX + LONG + X86_64`
+--- - `r16, r/m16, ecx · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, rcx · APX + LONG + X86_64`
+--- - `r32, r/m32, 1 · APX + LONG + X86_64`
+--- - `r32, r/m32, cl · APX + LONG + X86_64`
+--- - `r32, r/m32, cx · APX + LONG + X86_64`
+--- - `r32, r/m32, ecx · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · BMI2`
+--- - `r32, r/m32, rcx · APX + LONG + X86_64`
+--- - `r64, r/m64, 1 · APX + LONG + X86_64`
+--- - `r64, r/m64, cl · APX + LONG + X86_64`
+--- - `r64, r/m64, cx · APX + LONG + X86_64`
+--- - `r64, r/m64, ecx · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · BMI2`
+--- - `r64, r/m64, rcx · APX + LONG + X86_64`
+--- - `r8, r/m8, 1 · APX + LONG + X86_64`
+--- - `r8, r/m8, cl · APX + LONG + X86_64`
+--- - `r8, r/m8, cx · APX + LONG + X86_64`
+--- - `r8, r/m8, ecx · APX + LONG + X86_64`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, rcx · APX + LONG + X86_64`
+---@instruction rol
+---@syntax rol r/m32, 1
+---@provider NASM · 386
+---@example rol eax, 1
+
+--- Rotate bits right, wrapping the low bit into the high position and the carry flag.
+---
+--- Other operand forms
+---
+--- - `r/m16, 1 · 8086`
+--- - `r/m16, cl · 8086`
+--- - `r/m16, cx · 8086`
+--- - `r/m16, ecx · 8086`
+--- - `r/m16, imm8 · 186`
+--- - `r/m16, rcx · 8086`
+--- - `r/m32, cl · 386`
+--- - `r/m32, cx · 386`
+--- - `r/m32, ecx · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m32, rcx · 386`
+--- - `r/m64, 1 · LONG + X86_64`
+--- - `r/m64, cl · LONG + X86_64`
+--- - `r/m64, cx · LONG + X86_64`
+--- - `r/m64, ecx · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, rcx · LONG + X86_64`
+--- - `r/m8, 1 · 8086`
+--- - `r/m8, cl · 8086`
+--- - `r/m8, cx · 8086`
+--- - `r/m8, ecx · 8086`
+--- - `r/m8, imm8 · 186`
+--- - `r/m8, rcx · 8086`
+--- - `r16, r/m16, 1 · APX + LONG + X86_64`
+--- - `r16, r/m16, cl · APX + LONG + X86_64`
+--- - `r16, r/m16, cx · APX + LONG + X86_64`
+--- - `r16, r/m16, ecx · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, rcx · APX + LONG + X86_64`
+--- - `r32, r/m32, 1 · APX + LONG + X86_64`
+--- - `r32, r/m32, cl · APX + LONG + X86_64`
+--- - `r32, r/m32, cx · APX + LONG + X86_64`
+--- - `r32, r/m32, ecx · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · BMI2`
+--- - `r32, r/m32, rcx · APX + LONG + X86_64`
+--- - `r64, r/m64, 1 · APX + LONG + X86_64`
+--- - `r64, r/m64, cl · APX + LONG + X86_64`
+--- - `r64, r/m64, cx · APX + LONG + X86_64`
+--- - `r64, r/m64, ecx · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · BMI2`
+--- - `r64, r/m64, rcx · APX + LONG + X86_64`
+--- - `r8, r/m8, 1 · APX + LONG + X86_64`
+--- - `r8, r/m8, cl · APX + LONG + X86_64`
+--- - `r8, r/m8, cx · APX + LONG + X86_64`
+--- - `r8, r/m8, ecx · APX + LONG + X86_64`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, rcx · APX + LONG + X86_64`
+---@instruction ror
+---@syntax ror r/m32, 1
+---@provider NASM · 386
+---@example ror eax, 1
+
+--- Restore a cached segment descriptor.
+---@instruction rsdc
+---@syntax rsdc sreg, m80
+---@provider NASM · 486 + CYRIX + NOLONG + OBSOLETE + SMM
+---@example rsdc ds, tword [eax]
+
+--- Restore the cached local descriptor table.
+---@instruction rsldt
+---@syntax rsldt m80
+---@provider NASM · 486 + CYRIX + NOLONG + OBSOLETE + SMM
+---@example rsldt tword [eax]
+
+--- Resume execution after system management mode.
+---@instruction rsm
+---@syntax rsm
+---@provider NASM · PENT + SMM
+---@example rsm
+
+--- Restore a shadow stack pointer from a token.
+---@instruction rstorssp
+---@syntax rstorssp m64
+---@provider NASM · CET
+---@example rstorssp qword [rax]
+
+--- Restore the saved task state.
+---@instruction rsts
+---@syntax rsts m80
+---@provider NASM · 486 + CYRIX + NOLONG + OBSOLETE + SMM
+---@example rsts tword [eax]
+
+--- Restore SF, ZF, AF, PF and CF from the corresponding bits in AH.
+---@instruction sahf
+---@syntax sahf
+---@provider NASM · 8086
+---@example sahf
+
+--- Arithmetic left shift, equivalent to `shl`. Vacated low bits become zero.
+---
+--- Other operand forms
+---
+--- - `r/m16, 1 · 8086`
+--- - `r/m16, cl · 8086`
+--- - `r/m16, cx · 8086`
+--- - `r/m16, ecx · 8086`
+--- - `r/m16, imm8 · 186`
+--- - `r/m16, rcx · 8086`
+--- - `r/m32, cl · 386`
+--- - `r/m32, cx · 386`
+--- - `r/m32, ecx · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m32, rcx · 386`
+--- - `r/m64, 1 · LONG + X86_64`
+--- - `r/m64, cl · LONG + X86_64`
+--- - `r/m64, cx · LONG + X86_64`
+--- - `r/m64, ecx · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, rcx · LONG + X86_64`
+--- - `r/m8, 1 · 8086`
+--- - `r/m8, cl · 8086`
+--- - `r/m8, cx · 8086`
+--- - `r/m8, ecx · 8086`
+--- - `r/m8, imm8 · 186`
+--- - `r/m8, rcx · 8086`
+--- - `r16, r/m16, 1 · APX + LONG + X86_64`
+--- - `r16, r/m16, cl · APX + LONG + X86_64`
+--- - `r16, r/m16, cx · APX + LONG + X86_64`
+--- - `r16, r/m16, ecx · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, rcx · APX + LONG + X86_64`
+--- - `r32, r/m32, 1 · APX + LONG + X86_64`
+--- - `r32, r/m32, cl · APX + LONG + X86_64`
+--- - `r32, r/m32, cx · APX + LONG + X86_64`
+--- - `r32, r/m32, ecx · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r16 · BMI2`
+--- - `r32, r/m32, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r32 · BMI2`
+--- - `r32, r/m32, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r64 · BMI2`
+--- - `r32, r/m32, r8 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r8 · BMI2`
+--- - `r32, r/m32, rcx · APX + LONG + X86_64`
+--- - `r64, r/m64, 1 · APX + LONG + X86_64`
+--- - `r64, r/m64, cl · APX + LONG + X86_64`
+--- - `r64, r/m64, cx · APX + LONG + X86_64`
+--- - `r64, r/m64, ecx · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r16 · BMI2`
+--- - `r64, r/m64, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r32 · BMI2`
+--- - `r64, r/m64, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r64 · BMI2`
+--- - `r64, r/m64, r8 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r8 · BMI2`
+--- - `r64, r/m64, rcx · APX + LONG + X86_64`
+--- - `r8, r/m8, 1 · APX + LONG + X86_64`
+--- - `r8, r/m8, cl · APX + LONG + X86_64`
+--- - `r8, r/m8, cx · APX + LONG + X86_64`
+--- - `r8, r/m8, ecx · APX + LONG + X86_64`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, rcx · APX + LONG + X86_64`
+---@instruction sal
+---@syntax sal r/m32, 1
+---@provider NASM · 386
+---@example sal eax, 1
+
+--- Set AL to all ones if carry is set, otherwise clear it.
+---@instruction salc
+---@syntax salc
+---@provider NASM · 8086 + NOLONG + UNDOC
+---@example salc
+
+--- Shift right arithmetically, filling the high bits with copies of the sign bit.
+---
+--- Other operand forms
+---
+--- - `r/m16, 1 · 8086`
+--- - `r/m16, cl · 8086`
+--- - `r/m16, cx · 8086`
+--- - `r/m16, ecx · 8086`
+--- - `r/m16, imm8 · 186`
+--- - `r/m16, rcx · 8086`
+--- - `r/m32, cl · 386`
+--- - `r/m32, cx · 386`
+--- - `r/m32, ecx · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m32, rcx · 386`
+--- - `r/m64, 1 · LONG + X86_64`
+--- - `r/m64, cl · LONG + X86_64`
+--- - `r/m64, cx · LONG + X86_64`
+--- - `r/m64, ecx · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, rcx · LONG + X86_64`
+--- - `r/m8, 1 · 8086`
+--- - `r/m8, cl · 8086`
+--- - `r/m8, cx · 8086`
+--- - `r/m8, ecx · 8086`
+--- - `r/m8, imm8 · 186`
+--- - `r/m8, rcx · 8086`
+--- - `r16, r/m16, 1 · APX + LONG + X86_64`
+--- - `r16, r/m16, cl · APX + LONG + X86_64`
+--- - `r16, r/m16, cx · APX + LONG + X86_64`
+--- - `r16, r/m16, ecx · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, rcx · APX + LONG + X86_64`
+--- - `r32, r/m32, 1 · APX + LONG + X86_64`
+--- - `r32, r/m32, cl · APX + LONG + X86_64`
+--- - `r32, r/m32, cx · APX + LONG + X86_64`
+--- - `r32, r/m32, ecx · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r16 · BMI2`
+--- - `r32, r/m32, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r32 · BMI2`
+--- - `r32, r/m32, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r64 · BMI2`
+--- - `r32, r/m32, r8 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r8 · BMI2`
+--- - `r32, r/m32, rcx · APX + LONG + X86_64`
+--- - `r64, r/m64, 1 · APX + LONG + X86_64`
+--- - `r64, r/m64, cl · APX + LONG + X86_64`
+--- - `r64, r/m64, cx · APX + LONG + X86_64`
+--- - `r64, r/m64, ecx · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r16 · BMI2`
+--- - `r64, r/m64, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r32 · BMI2`
+--- - `r64, r/m64, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r64 · BMI2`
+--- - `r64, r/m64, r8 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r8 · BMI2`
+--- - `r64, r/m64, rcx · APX + LONG + X86_64`
+--- - `r8, r/m8, 1 · APX + LONG + X86_64`
+--- - `r8, r/m8, cl · APX + LONG + X86_64`
+--- - `r8, r/m8, cx · APX + LONG + X86_64`
+--- - `r8, r/m8, ecx · APX + LONG + X86_64`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, rcx · APX + LONG + X86_64`
+---@instruction sar
+---@syntax sar r/m32, 1
+---@provider NASM · 386
+---@example sar eax, 1
+
+--- Save a restore token for the previous shadow stack pointer.
+---@instruction saveprevssp
+---@syntax saveprevssp
+---@provider NASM · CET
+---@example saveprevssp
+
+--- Subtract the source and the carry flag. Use after a lower-word subtraction.
+---
+--- Other operand forms
+---
+--- - `al, imm8 · 8086`
+--- - `ax, imm16 · 8086`
+--- - `eax, imm32 · 386`
+--- - `r/m16, imm16 · 8086`
+--- - `r/m16, imm8 · 8086`
+--- - `r/m16, r16 · 8086`
+--- - `r/m32, imm32 · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m64, imm32 · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, r64 · LONG + X86_64`
+--- - `r/m8, imm8 · 8086`
+--- - `r/m8, r8 · 8086`
+--- - `r16, r/m16 · 8086`
+--- - `r16, r/m16, imm16 · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, r16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · 386`
+--- - `r32, r/m32, imm32 · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, r32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r/m64, imm32 · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, r64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+--- - `r8, r/m8 · 8086`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, r8 · APX + LONG + X86_64`
+--- - `r8, r8, r/m8 · APX + LONG + X86_64`
+--- - `rax, imm32 · LONG + X86_64`
+---@instruction sbb
+---@syntax sbb r/m32, r32
+---@provider NASM · 386
+---@example sbb eax, ecx
+
+--- Compare the accumulator to memory and adjust the destination index (bytes).
+---@instruction scasb
+---@syntax scasb
+---@provider NASM · 8086
+---@example scasb
+
+--- Compare the accumulator to memory and adjust the destination index (doublewords).
+---@instruction scasd
+---@syntax scasd
+---@provider NASM · 386
+---@example scasd
+
+--- Compare the accumulator to memory and adjust the destination index (quadwords).
+---@instruction scasq
+---@syntax scasq
+---@provider NASM · 386 + LONG + X86_64
+---@example scasq
+
+--- Compare the accumulator to memory and adjust the destination index (words).
+---@instruction scasw
+---@syntax scasw
+---@provider NASM · 8086
+---@example scasw
+
+--- Send a user interrupt using an entry in the target table.
+---@instruction senduipi
+---@syntax senduipi r64
+---@provider NASM · LONG + UINTR + X86_64
+---@example senduipi rax
+
+--- Serialize Instruction Execution.
+---@instruction serialize
+---@syntax serialize
+---@provider NASM · SERIALIZE
+---@example serialize
+
+--- Order previous stores before later stores become globally visible.
+---
+--- Other operand forms
+---
+--- - `no operands · KATMAI`
+---@instruction sfence
+---@syntax sfence
+---@provider NASM · AMD + LONG + X86_64
+---@example sfence
+
+--- Store the global descriptor table register.
+---
+--- Other operand forms
+---
+--- - `m · 286`
+--- - `m · 386 + LONG + X86_64`
+---@instruction sgdt
+---@syntax sgdt m
+---@provider NASM · 386
+---@example sgdt [rax]
+
+--- Perform an Intermediate Calculation for the Next Four SHA1 Message Doublewords.
+---@instruction sha1msg1
+---@syntax sha1msg1 xmm, xmm/m128
+---@provider NASM · SHA
+---@example sha1msg1 xmm0, xmm1
+
+--- Perform a Final Calculation for the Next Four SHA1 Message Doublewords.
+---@instruction sha1msg2
+---@syntax sha1msg2 xmm, xmm/m128
+---@provider NASM · SHA
+---@example sha1msg2 xmm0, xmm1
+
+--- Calculate SHA1 State Variable E after Four Rounds.
+---@instruction sha1nexte
+---@syntax sha1nexte xmm, xmm/m128
+---@provider NASM · SHA
+---@example sha1nexte xmm0, xmm1
+
+--- Perform Four Rounds of SHA1 Operation.
+---@instruction sha1rnds4
+---@syntax sha1rnds4 xmm, xmm/m128, imm8
+---@provider NASM · SHA
+---@example sha1rnds4 xmm0, xmm1, 1
+
+--- Perform an Intermediate Calculation for the Next Four SHA256 Message Doublewords.
+---@instruction sha256msg1
+---@syntax sha256msg1 xmm, xmm/m128
+---@provider NASM · SHA
+---@example sha256msg1 xmm0, xmm1
+
+--- Perform a Final Calculation for the Next Four SHA256 Message Doublewords.
+---@instruction sha256msg2
+---@syntax sha256msg2 xmm, xmm/m128
+---@provider NASM · SHA
+---@example sha256msg2 xmm0, xmm1
+
+--- Perform Two Rounds of SHA256 Operation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SHA`
+---@instruction sha256rnds2
+---@syntax sha256rnds2 xmm, xmm/m128, xmm0
+---@provider NASM · SHA
+---@example sha256rnds2 xmm0, xmm1, xmm0
+
+--- Shift left and fill the low bits with zeros. The last shifted-out bit enters the carry flag.
+---
+--- Other operand forms
+---
+--- - `k, k, imm8 · AVX512BW`
+--- - `k, k, imm8 · AVX512DQ`
+--- - `k, k, imm8 · AVX512F`
+--- - `r/m16, 1 · 8086`
+--- - `r/m16, cl · 8086`
+--- - `r/m16, cx · 8086`
+--- - `r/m16, ecx · 8086`
+--- - `r/m16, imm8 · 186`
+--- - `r/m16, rcx · 8086`
+--- - `r/m32, cl · 386`
+--- - `r/m32, cx · 386`
+--- - `r/m32, ecx · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m32, rcx · 386`
+--- - `r/m64, 1 · LONG + X86_64`
+--- - `r/m64, cl · LONG + X86_64`
+--- - `r/m64, cx · LONG + X86_64`
+--- - `r/m64, ecx · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, rcx · LONG + X86_64`
+--- - `r/m8, 1 · 8086`
+--- - `r/m8, cl · 8086`
+--- - `r/m8, cx · 8086`
+--- - `r/m8, ecx · 8086`
+--- - `r/m8, imm8 · 186`
+--- - `r/m8, rcx · 8086`
+--- - `r16, r/m16, 1 · APX + LONG + X86_64`
+--- - `r16, r/m16, cl · APX + LONG + X86_64`
+--- - `r16, r/m16, cx · APX + LONG + X86_64`
+--- - `r16, r/m16, ecx · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, rcx · APX + LONG + X86_64`
+--- - `r32, r/m32, 1 · APX + LONG + X86_64`
+--- - `r32, r/m32, cl · APX + LONG + X86_64`
+--- - `r32, r/m32, cx · APX + LONG + X86_64`
+--- - `r32, r/m32, ecx · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r16 · BMI2`
+--- - `r32, r/m32, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r32 · BMI2`
+--- - `r32, r/m32, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r64 · BMI2`
+--- - `r32, r/m32, r8 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r8 · BMI2`
+--- - `r32, r/m32, rcx · APX + LONG + X86_64`
+--- - `r64, r/m64, 1 · APX + LONG + X86_64`
+--- - `r64, r/m64, cl · APX + LONG + X86_64`
+--- - `r64, r/m64, cx · APX + LONG + X86_64`
+--- - `r64, r/m64, ecx · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r16 · BMI2`
+--- - `r64, r/m64, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r32 · BMI2`
+--- - `r64, r/m64, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r64 · BMI2`
+--- - `r64, r/m64, r8 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r8 · BMI2`
+--- - `r64, r/m64, rcx · APX + LONG + X86_64`
+--- - `r8, r/m8, 1 · APX + LONG + X86_64`
+--- - `r8, r/m8, cl · APX + LONG + X86_64`
+--- - `r8, r/m8, cx · APX + LONG + X86_64`
+--- - `r8, r/m8, ecx · APX + LONG + X86_64`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, rcx · APX + LONG + X86_64`
+---@instruction shl
+---@syntax shl r/m32, 1
+---@provider NASM · 386
+---@example shl eax, 1
+
+--- Integer Double Precision Shift Left.
+---
+--- Other operand forms
+---
+--- - `k, k, imm8 · AVX512BW`
+--- - `r/m16, r16, cl · 386`
+--- - `r/m16, r16, imm8 · 386`
+--- - `r/m32, r32, imm8 · 386`
+--- - `r/m64, r64, cl · LONG + X86_64`
+--- - `r/m64, r64, imm8 · LONG + X86_64`
+--- - `r16, r/m16, r16, cl · APX + LONG + X86_64`
+--- - `r16, r/m16, r16, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, r32, cl · APX + LONG + X86_64`
+--- - `r32, r/m32, r32, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, r64, cl · APX + LONG + X86_64`
+--- - `r64, r/m64, r64, imm8 · APX + LONG + X86_64`
+---@instruction shld
+---@syntax shld r/m32, r32, cl
+---@provider NASM · 386
+---@example shld eax, ecx, cl
+
+--- Shift right logically, filling the high bits with zeros.
+---
+--- Other operand forms
+---
+--- - `k, k, imm8 · AVX512BW`
+--- - `k, k, imm8 · AVX512DQ`
+--- - `k, k, imm8 · AVX512F`
+--- - `r/m16, 1 · 8086`
+--- - `r/m16, cl · 8086`
+--- - `r/m16, cx · 8086`
+--- - `r/m16, ecx · 8086`
+--- - `r/m16, imm8 · 186`
+--- - `r/m16, rcx · 8086`
+--- - `r/m32, cl · 386`
+--- - `r/m32, cx · 386`
+--- - `r/m32, ecx · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m32, rcx · 386`
+--- - `r/m64, 1 · LONG + X86_64`
+--- - `r/m64, cl · LONG + X86_64`
+--- - `r/m64, cx · LONG + X86_64`
+--- - `r/m64, ecx · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, rcx · LONG + X86_64`
+--- - `r/m8, 1 · 8086`
+--- - `r/m8, cl · 8086`
+--- - `r/m8, cx · 8086`
+--- - `r/m8, ecx · 8086`
+--- - `r/m8, imm8 · 186`
+--- - `r/m8, rcx · 8086`
+--- - `r16, r/m16, 1 · APX + LONG + X86_64`
+--- - `r16, r/m16, cl · APX + LONG + X86_64`
+--- - `r16, r/m16, cx · APX + LONG + X86_64`
+--- - `r16, r/m16, ecx · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, rcx · APX + LONG + X86_64`
+--- - `r32, r/m32, 1 · APX + LONG + X86_64`
+--- - `r32, r/m32, cl · APX + LONG + X86_64`
+--- - `r32, r/m32, cx · APX + LONG + X86_64`
+--- - `r32, r/m32, ecx · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r16 · BMI2`
+--- - `r32, r/m32, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r32 · BMI2`
+--- - `r32, r/m32, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r64 · BMI2`
+--- - `r32, r/m32, r8 · APX + BMI2 + LONG + X86_64`
+--- - `r32, r/m32, r8 · BMI2`
+--- - `r32, r/m32, rcx · APX + LONG + X86_64`
+--- - `r64, r/m64, 1 · APX + LONG + X86_64`
+--- - `r64, r/m64, cl · APX + LONG + X86_64`
+--- - `r64, r/m64, cx · APX + LONG + X86_64`
+--- - `r64, r/m64, ecx · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, r16 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r16 · BMI2`
+--- - `r64, r/m64, r32 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r32 · BMI2`
+--- - `r64, r/m64, r64 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r64 · BMI2`
+--- - `r64, r/m64, r8 · APX + BMI2 + LONG + X86_64`
+--- - `r64, r/m64, r8 · BMI2`
+--- - `r64, r/m64, rcx · APX + LONG + X86_64`
+--- - `r8, r/m8, 1 · APX + LONG + X86_64`
+--- - `r8, r/m8, cl · APX + LONG + X86_64`
+--- - `r8, r/m8, cx · APX + LONG + X86_64`
+--- - `r8, r/m8, ecx · APX + LONG + X86_64`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, rcx · APX + LONG + X86_64`
+---@instruction shr
+---@syntax shr r/m32, 1
+---@provider NASM · 386
+---@example shr eax, 1
+
+--- Integer Double Precision Shift Right.
+---
+--- Other operand forms
+---
+--- - `k, k, imm8 · AVX512BW`
+--- - `r/m16, r16, cl · 386`
+--- - `r/m16, r16, imm8 · 386`
+--- - `r/m32, r32, imm8 · 386`
+--- - `r/m64, r64, cl · LONG + X86_64`
+--- - `r/m64, r64, imm8 · LONG + X86_64`
+--- - `r16, r/m16, r16, cl · APX + LONG + X86_64`
+--- - `r16, r/m16, r16, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, r32, cl · APX + LONG + X86_64`
+--- - `r32, r/m32, r32, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, r64, cl · APX + LONG + X86_64`
+--- - `r64, r/m64, r64, imm8 · APX + LONG + X86_64`
+---@instruction shrd
+---@syntax shrd r/m32, r32, cl
+---@provider NASM · 386
+---@example shrd eax, ecx, cl
+
+--- Store the interrupt descriptor table register.
+---
+--- Other operand forms
+---
+--- - `m · 286`
+--- - `m · 386 + LONG + X86_64`
+---@instruction sidt
+---@syntax sidt m
+---@provider NASM · 386
+---@example sidt [rax]
+
+--- Initiate an AMD secure loader.
+---@instruction skinit
+---@syntax skinit
+---@provider NASM · LONG + X86_64
+---@example skinit
+
+--- Store the local descriptor table selector.
+---
+--- Other operand forms
+---
+--- - `m16 · 286`
+--- - `r16 · 286`
+--- - `r64 · 386 + LONG + X86_64`
+---@instruction sldt
+---@syntax sldt r32
+---@provider NASM · 386
+---@example sldt eax
+
+--- Save the AMD lightweight profiling control block.
+---
+--- Other operand forms
+---
+--- - `r64 · AMD + LONG + X86_64`
+---@instruction slwpcb
+---@syntax slwpcb r32
+---@provider NASM · 386 + AMD
+---@example slwpcb eax
+
+--- Request a system management interrupt.
+---@instruction smint
+---@syntax smint
+---@provider NASM · CYRIX + NOLONG + OBSOLETE + P6
+---@example smint
+
+--- Request a system management interrupt using the older encoding.
+---@instruction smintold
+---@syntax smintold
+---@provider NASM · 486 + CYRIX + NOLONG + OBSOLETE
+---@example smintold
+
+--- Read the machine status word.
+---
+--- Other operand forms
+---
+--- - `r/m16 · 286`
+--- - `r16 · 286`
+--- - `r64 · LONG + X86_64`
+---@instruction smsw
+---@syntax smsw r32
+---@provider NASM · 386
+---@example smsw eax
+
+--- Set the carry flag, for example before adding with carry.
+---@instruction stc
+---@syntax stc
+---@provider NASM · 8086
+---@example stc
+
+--- Set the direction flag so string operations decrement their indices. Use `cld` to restore forward traversal.
+---@instruction std
+---@syntax std
+---@provider NASM · 8086
+---@example std
+
+--- Enable maskable interrupts after the next instruction.
+---@instruction sti
+---@syntax sti
+---@provider NASM · 8086
+---@example sti
+
+--- Store the accumulator to the destination string and adjust the index (bytes).
+---@instruction stosb
+---@syntax stosb
+---@provider NASM · 8086
+---@example stosb
+
+--- Store the accumulator to the destination string and adjust the index (doublewords).
+---@instruction stosd
+---@syntax stosd
+---@provider NASM · 386
+---@example stosd
+
+--- Store the accumulator to the destination string and adjust the index (quadwords).
+---@instruction stosq
+---@syntax stosq
+---@provider NASM · 386 + LONG + X86_64
+---@example stosq
+
+--- Store the accumulator to the destination string and adjust the index (words).
+---@instruction stosw
+---@syntax stosw
+---@provider NASM · 8086
+---@example stosw
+
+--- Store the task register selector.
+---
+--- Other operand forms
+---
+--- - `m16 · 286`
+--- - `r16 · 286`
+--- - `r64 · 386 + LONG + X86_64`
+---@instruction str
+---@syntax str r32
+---@provider NASM · 386
+---@example str eax
+
+--- Set the user interrupt flag.
+---@instruction stui
+---@syntax stui
+---@provider NASM · LONG + UINTR + X86_64
+---@example stui
+
+--- Subtract the source from the destination and update arithmetic flags.
+---
+--- Other operand forms
+---
+--- - `al, imm8 · 8086`
+--- - `ax, imm16 · 8086`
+--- - `eax, imm32 · 386`
+--- - `r/m16, imm16 · 8086`
+--- - `r/m16, imm8 · 8086`
+--- - `r/m16, r16 · 8086`
+--- - `r/m32, imm32 · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m64, imm32 · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, r64 · LONG + X86_64`
+--- - `r/m8, imm8 · 8086`
+--- - `r/m8, r8 · 8086`
+--- - `r16, r/m16 · 8086`
+--- - `r16, r/m16, imm16 · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, r16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · 386`
+--- - `r32, r/m32, imm32 · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, r32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r/m64, imm32 · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, r64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+--- - `r8, r/m8 · 8086`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, r8 · APX + LONG + X86_64`
+--- - `r8, r8, r/m8 · APX + LONG + X86_64`
+--- - `rax, imm32 · LONG + X86_64`
+---@instruction sub
+---@syntax sub r/m32, r32
+---@provider NASM · 386
+---@example sub eax, ecx
+
+--- Save a cached segment descriptor.
+---@instruction svdc
+---@syntax svdc m80, sreg
+---@provider NASM · 486 + CYRIX + NOLONG + OBSOLETE + SMM
+---@example svdc tword [eax], ds
+
+--- Save the cached local descriptor table.
+---@instruction svldt
+---@syntax svldt m80
+---@provider NASM · 486 + CYRIX + NOLONG + OBSOLETE + SMM
+---@example svldt tword [eax]
+
+--- Save the current task state.
+---@instruction svts
+---@syntax svts m80
+---@provider NASM · 486 + CYRIX + NOLONG + OBSOLETE + SMM
+---@example svts tword [eax]
+
+--- Exchange the active and kernel GS bases.
+---@instruction swapgs
+---@syntax swapgs
+---@provider NASM · LONG + X86_64
+---@example swapgs
+
+--- Enter the system call handler. In 64-bit mode this overwrites RCX and R11.
+---@instruction syscall
+---@syntax syscall
+---@provider NASM · AMD + P6
+---@example syscall
+
+--- Enter a kernel procedure through the fast system call mechanism.
+---@instruction sysenter
+---@syntax sysenter
+---@provider NASM · P6
+---@example sysenter
+
+--- Inverse Mask From Trailing Ones.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · AMD + OBSOLETE + TBM`
+---@instruction t1mskc
+---@syntax t1mskc r64, r/m64
+---@provider NASM · AMD + LONG + OBSOLETE + TBM + X86_64
+---@example t1mskc rax, rcx
+
+--- Set flags from a bitwise AND without saving the result.
+---
+--- Other operand forms
+---
+--- - `al, imm8 · 8086`
+--- - `ax, imm16 · 8086`
+--- - `eax, imm32 · 386`
+--- - `k, k · AVX512BW`
+--- - `k, k · AVX512DQ`
+--- - `r/m16, imm16 · 8086`
+--- - `r/m16, r16 · 8086`
+--- - `r/m32, imm32 · 386`
+--- - `r/m64, imm32 · LONG + X86_64`
+--- - `r/m64, r64 · LONG + X86_64`
+--- - `r/m8, imm8 · 8086`
+--- - `r/m8, r8 · 8086`
+--- - `r16, m16 · 8086`
+--- - `r32, m32 · 386`
+--- - `r64, m64 · LONG + X86_64`
+--- - `r8, m8 · 8086`
+--- - `rax, imm32 · LONG + X86_64`
+---@instruction test
+---@syntax test r/m32, r32
+---@provider NASM · 386
+---@example test eax, ecx
+
+--- Report the current user interrupt flag in CF.
+---@instruction testui
+---@syntax testui
+---@provider NASM · LONG + UINTR + X86_64
+---@example testui
+
+--- Request an optimized wait state until the timestamp counter reaches the deadline in EDX:EAX or an earlier wake event occurs.
+---
+--- Other operand forms
+---
+--- - `r32, edx, eax · WAITPKG`
+---@instruction tpause
+---@syntax tpause r32
+---@provider NASM · WAITPKG
+---@example tpause eax
+
+--- Mask From Trailing Zeros.
+---
+--- Other operand forms
+---
+--- - `r32, r/m32 · AMD + OBSOLETE + TBM`
+---@instruction tzmsk
+---@syntax tzmsk r64, r/m64
+---@provider NASM · AMD + LONG + OBSOLETE + TBM + X86_64
+---@example tzmsk rax, rcx
+
+--- Raise an invalid-opcode exception using the UD0 encoding.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · 186`
+--- - `r32, r/m32 · 386`
+--- - `r64, r/m64 · LONG + X86_64`
+---@instruction ud0
+---@syntax ud0
+---@provider NASM · 186
+---@example ud0
+
+--- Raise an invalid-opcode exception using the UD1 encoding.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · 186`
+--- - `r32, r/m32 · 386`
+--- - `r64, r/m64 · LONG + X86_64`
+---@instruction ud1
+---@syntax ud1
+---@provider NASM · 186
+---@example ud1
+
+--- Raise an invalid-opcode exception deliberately, for example at an unreachable code path.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · 186`
+--- - `r32, r/m32 · 386`
+--- - `r64, r/m64 · LONG + X86_64`
+---@instruction ud2
+---@syntax ud2
+---@provider NASM · 186
+---@example ud2
+
+--- Raise an invalid-opcode exception using the UD2 encoding.
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · 186`
+--- - `r32, r/m32 · 386`
+--- - `r64, r/m64 · LONG + X86_64`
+---@instruction ud2a
+---@syntax ud2a
+---@provider NASM · 186
+---@example ud2a
+
+--- Raise an invalid-opcode exception deliberately, for example at an unreachable code path (bytes).
+---
+--- Other operand forms
+---
+--- - `r16, r/m16 · 186`
+--- - `r32, r/m32 · 386`
+--- - `r64, r/m64 · LONG + X86_64`
+---@instruction ud2b
+---@syntax ud2b
+---@provider NASM · 186
+---@example ud2b
+
+--- Emit an undefined byte encoding.
+---@instruction udb
+---@syntax udb
+---@provider NASM · LONG + X86_64
+---@example udb
+
+--- Emit an undefined word encoding.
+---@instruction udw
+---@syntax udw
+---@provider NASM · 186 + UNDOC
+---@example udw
+
+--- Restore user-mode execution after a user interrupt.
+---@instruction uiret
+---@syntax uiret
+---@provider NASM · LONG + UINTR + X86_64
+---@example uiret
+
+--- User mode Monitor a Linear Address Range.
+---
+--- Other operand forms
+---
+--- - `r16 · NOLONG + WAITPKG`
+--- - `r32 · WAITPKG`
+---@instruction umonitor
+---@syntax umonitor r64
+---@provider NASM · LONG + WAITPKG + X86_64
+---@example umonitor rax
+
+--- Transfer data with the legacy user-mode move encoding.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · 386 + NOLONG + OBSOLETE + UNDOC`
+--- - `r/m8, r8 · 386 + NOLONG + OBSOLETE + UNDOC`
+--- - `r16, r/m16 · 386 + NOLONG + OBSOLETE + UNDOC`
+--- - `r32, r/m32 · 386 + NOLONG + OBSOLETE + UNDOC`
+--- - `r8, r/m8 · 386 + NOLONG + OBSOLETE + UNDOC`
+---@instruction umov
+---@syntax umov r/m32, r32
+---@provider NASM · 386 + NOLONG + OBSOLETE + UNDOC
+---@example umov eax, ecx
+
+--- User mode Monitor Wait.
+---
+--- Other operand forms
+---
+--- - `r32, edx, eax · WAITPKG`
+---@instruction umwait
+---@syntax umwait r32
+---@provider NASM · WAITPKG
+---@example umwait eax
+
+--- Read a model-specific register enabled for user mode.
+---
+--- Other operand forms
+---
+--- - `r64, imm32`
+--- - `r64, r64 · APX + LONG + X86_64`
+---@instruction urdmsr
+---@syntax urdmsr r64, r64
+---@provider NASM
+---@example urdmsr rax, rcx
+
+--- Write a model-specific register enabled for user mode.
+---
+--- Other operand forms
+---
+--- - `imm32, r64`
+--- - `r64, r64 · APX + LONG + X86_64`
+---@instruction uwrmsr
+---@syntax uwrmsr r64, r64
+---@provider NASM
+---@example uwrmsr rax, rcx
+
+--- Convert Half-Precision FP Values to Single-Precision FP Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m64 · F16C`
+--- - `xmm{k}{z}, xmm/m64 · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, xmm/m128 · AVX512 + AVX512VL`
+--- - `zmm{k}{z}, ymm/m256{sae} · AVX512`
+---@instruction vcvtph2ps
+---@syntax vcvtph2ps ymm, xmm/m128
+---@provider NASM · F16C
+---@example vcvtph2ps ymm0, xmm1
+
+--- Convert Single-Precision FP value to Half-Precision FP value.
+---
+--- Other operand forms
+---
+--- - `m128{k}, ymm, imm8 · AVX512 + AVX512VL`
+--- - `m256{k}, zmm{sae}, imm8 · AVX512`
+--- - `m64{k}, xmm, imm8 · AVX512 + AVX512VL`
+--- - `xmm/m64, xmm, imm8 · F16C`
+--- - `xmm{k}{z}, xmm, imm8 · AVX512 + AVX512VL`
+--- - `xmm{k}{z}, ymm, imm8 · AVX512 + AVX512VL`
+--- - `ymm{k}{z}, zmm{sae}, imm8 · AVX512`
+---@instruction vcvtps2ph
+---@syntax vcvtps2ph xmm/m128, ymm, imm8
+---@provider NASM · F16C
+---@example vcvtps2ph xmm0, ymm1, 1
+
+--- Set ZF if the segment selected by the operand is readable.
+---@instruction verr
+---@syntax verr r/m16
+---@provider NASM · 286
+---@example verr ax
+
+--- Set ZF if the segment selected by the operand is writable.
+---@instruction verw
+---@syntax verw r/m16
+---@provider NASM · 286
+---@example verw ax
+
+--- Replace the FS segment base with a general-purpose register when FSGSBASE is enabled.
+---
+--- Other operand forms
+---
+--- - `r64 · LONG + X86_64`
+---@instruction wrfsbase
+---@syntax wrfsbase r32
+---@provider NASM · LONG + X86_64
+---@example wrfsbase eax
+
+--- Replace the GS segment base with a general-purpose register when FSGSBASE is enabled.
+---
+--- Other operand forms
+---
+--- - `r64 · LONG + X86_64`
+---@instruction wrgsbase
+---@syntax wrgsbase r32
+---@provider NASM · LONG + X86_64
+---@example wrgsbase eax
+
+--- Replace the protection-key rights register with EAX.
+---@instruction wrpkru
+---@syntax wrpkru
+---@provider NASM · LONG + PKU + X86_64
+---@example wrpkru
+
+--- Write a legacy shadow register.
+---@instruction wrshr
+---@syntax wrshr r/m32
+---@provider NASM · CYRIX + NOLONG + OBSOLETE + P6 + SMM
+---@example wrshr eax
+
+--- Write to a shadow stack (quadwords).
+---
+--- Other operand forms
+---
+--- - `m64, r64 · APX + CET + LONG + X86_64`
+---@instruction wrssq
+---@syntax wrssq m64, r64
+---@provider NASM · CET + LONG + X86_64
+---@example wrssq qword [rax], rcx
+
+--- Write to a user shadow stack from supervisor mode (quadwords).
+---
+--- Other operand forms
+---
+--- - `m64, r64 · APX + CET + LONG + X86_64`
+---@instruction wrussq
+---@syntax wrussq m64, r64
+---@provider NASM · CET + LONG + X86_64
+---@example wrussq qword [rax], rcx
+
+--- Abort a hardware transaction with an eight-bit status value.
+---@instruction xabort
+---@syntax xabort imm8
+---@provider NASM · RTM
+---@example xabort 1
+
+--- Add the source to the destination and return the original destination in the source.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · 486`
+--- - `r/m64, r64 · LONG + X86_64`
+--- - `r/m8, r8 · 486`
+---@instruction xadd
+---@syntax xadd r/m32, r32
+---@provider NASM · 486
+---@example xadd eax, ecx
+
+--- Start a hardware transaction and specify the fallback address.
+---
+--- Other operand forms
+---
+--- - `imm16 · NOLONG + RTM`
+--- - `imm32 · NOLONG + RTM`
+--- - `imm64 · LONG + RTM + X86_64`
+---@instruction xbegin
+---@syntax xbegin imm32
+---@provider NASM · LONG + RTM + X86_64
+---@example xbegin 1
+
+--- Extract a bit string using the legacy encoding.
+---
+--- Other operand forms
+---
+--- - `r/m16, r16 · 386 + NOLONG + OBSOLETE + UNDOC`
+---@instruction xbts
+---@syntax xbts r/m32, r32
+---@provider NASM · 386 + NOLONG + OBSOLETE + UNDOC
+---@example xbts eax, ecx
+
+--- Swap the two operands. A memory operand makes the exchange atomic.
+---
+--- Other operand forms
+---
+--- - `ax, r16 · 8086`
+--- - `eax, eax · 386 + NOLONG`
+--- - `r/m16, r16 · 8086`
+--- - `r/m32, r32 · 386`
+--- - `r/m64, r64 · LONG + X86_64`
+--- - `r/m8, r8 · 8086`
+--- - `r16, ax · 8086`
+--- - `r16, r/m16 · 8086`
+--- - `r32, eax · 386`
+--- - `r32, r/m32 · 386`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, rax · LONG + X86_64`
+--- - `r8, r/m8 · 8086`
+--- - `rax, r64 · LONG + X86_64`
+---@instruction xchg
+---@syntax xchg eax, r32
+---@provider NASM · 386
+---@example xchg eax, ecx
+
+--- Process data with the VIA cipher engine in CBC mode.
+---@instruction xcryptcbc
+---@syntax xcryptcbc
+---@provider NASM · CYRIX + PENT
+---@example xcryptcbc
+
+--- Process data with the VIA cipher engine in CFB mode.
+---@instruction xcryptcfb
+---@syntax xcryptcfb
+---@provider NASM · CYRIX + PENT
+---@example xcryptcfb
+
+--- Process data with the VIA cipher engine in CTR mode.
+---@instruction xcryptctr
+---@syntax xcryptctr
+---@provider NASM · CYRIX + PENT
+---@example xcryptctr
+
+--- Process data with the VIA cipher engine in ECB mode.
+---@instruction xcryptecb
+---@syntax xcryptecb
+---@provider NASM · CYRIX + PENT
+---@example xcryptecb
+
+--- Process data with the VIA cipher engine in OFB mode.
+---@instruction xcryptofb
+---@syntax xcryptofb
+---@provider NASM · CYRIX + PENT
+---@example xcryptofb
+
+--- Commit a hardware transaction.
+---@instruction xend
+---@syntax xend
+---@provider NASM · RTM
+---@example xend
+
+--- Get Value of Extended Control Register.
+---@instruction xgetbv
+---@syntax xgetbv
+---@provider NASM · NEHALEM
+---@example xgetbv
+
+--- Replace AL with the byte at the table base plus the unsigned AL index.
+---@instruction xlat
+---@syntax xlat
+---@provider NASM · 8086
+---@example xlat
+
+--- Table Look-up Translation.
+---@instruction xlatb
+---@syntax xlatb
+---@provider NASM · 8086
+---@example xlatb
+
+--- Set bits that differ. Using the same register twice clears it.
+---
+--- Other operand forms
+---
+--- - `al, imm8 · 8086`
+--- - `ax, imm16 · 8086`
+--- - `eax, imm32 · 386`
+--- - `k, k, k · AVX512BW`
+--- - `k, k, k · AVX512DQ`
+--- - `k, k, k · AVX512F`
+--- - `r/m16, imm16 · 8086`
+--- - `r/m16, imm8 · 8086`
+--- - `r/m16, r16 · 8086`
+--- - `r/m32, imm32 · 386`
+--- - `r/m32, imm8 · 386`
+--- - `r/m64, imm32 · LONG + X86_64`
+--- - `r/m64, imm8 · LONG + X86_64`
+--- - `r/m64, r64 · LONG + X86_64`
+--- - `r/m8, imm8 · 8086`
+--- - `r/m8, r8 · 8086`
+--- - `r16, r/m16 · 8086`
+--- - `r16, r/m16, imm16 · APX + LONG + X86_64`
+--- - `r16, r/m16, imm8 · APX + LONG + X86_64`
+--- - `r16, r/m16, r16 · APX + LONG + X86_64`
+--- - `r16, r16, r/m16 · APX + LONG + X86_64`
+--- - `r32, r/m32 · 386`
+--- - `r32, r/m32, imm32 · APX + LONG + X86_64`
+--- - `r32, r/m32, imm8 · APX + LONG + X86_64`
+--- - `r32, r/m32, r32 · APX + LONG + X86_64`
+--- - `r32, r32, r/m32 · APX + LONG + X86_64`
+--- - `r64, r/m64 · LONG + X86_64`
+--- - `r64, r/m64, imm32 · APX + LONG + X86_64`
+--- - `r64, r/m64, imm8 · APX + LONG + X86_64`
+--- - `r64, r/m64, r64 · APX + LONG + X86_64`
+--- - `r64, r64, r/m64 · APX + LONG + X86_64`
+--- - `r8, r/m8 · 8086`
+--- - `r8, r/m8, imm8 · APX + LONG + X86_64`
+--- - `r8, r/m8, r8 · APX + LONG + X86_64`
+--- - `r8, r8, r/m8 · APX + LONG + X86_64`
+--- - `rax, imm32 · LONG + X86_64`
+---@instruction xor
+---@syntax xor r/m32, r32
+---@provider NASM · 386
+---@example xor eax, eax
+
+--- Resume tracking loads inside a hardware transaction.
+---@instruction xresldtrk
+---@syntax xresldtrk
+---@provider NASM · TSXLDTRK
+---@example xresldtrk
+
+--- Restore selected extended processor state components from aligned memory.
+---@instruction xrstor
+---@syntax xrstor m
+---@provider NASM · NEHALEM
+---@example xrstor [rax]
+
+--- Restore selected extended processor state components from aligned memory using the 64-bit format.
+---@instruction xrstor64
+---@syntax xrstor64 m
+---@provider NASM · LONG + NEHALEM + X86_64
+---@example xrstor64 [rax]
+
+--- Restore selected supervisor and user state from a compacted image.
+---@instruction xrstors
+---@syntax xrstors m
+---@provider NASM
+---@example xrstors [rax]
+
+--- Restore selected supervisor and user state from a compacted image using the 64-bit format.
+---@instruction xrstors64
+---@syntax xrstors64 m
+---@provider NASM · LONG + X86_64
+---@example xrstors64 [rax]
+
+--- Save the extended state components selected by EDX:EAX.
+---@instruction xsave
+---@syntax xsave m
+---@provider NASM · NEHALEM
+---@example xsave [rax]
+
+--- Save the extended state components selected by EDX:EAX using the 64-bit format.
+---@instruction xsave64
+---@syntax xsave64 m
+---@provider NASM · LONG + NEHALEM + X86_64
+---@example xsave64 [rax]
+
+--- Save extended processor state in compacted format.
+---@instruction xsavec
+---@syntax xsavec m
+---@provider NASM
+---@example xsavec [rax]
+
+--- Save extended processor state in compacted format using the 64-bit format.
+---@instruction xsavec64
+---@syntax xsavec64 m
+---@provider NASM · LONG + X86_64
+---@example xsavec64 [rax]
+
+--- Save extended state with optimizations for unmodified components.
+---@instruction xsaveopt
+---@syntax xsaveopt m
+---@provider NASM
+---@example xsaveopt [rax]
+
+--- Save extended state with optimizations for unmodified components using the 64-bit format.
+---@instruction xsaveopt64
+---@syntax xsaveopt64 m
+---@provider NASM · LONG + X86_64
+---@example xsaveopt64 [rax]
+
+--- Save selected user and supervisor state in compacted format.
+---@instruction xsaves
+---@syntax xsaves m
+---@provider NASM
+---@example xsaves [rax]
+
+--- Save selected user and supervisor state in compacted format using the 64-bit format.
+---@instruction xsaves64
+---@syntax xsaves64 m
+---@provider NASM · LONG + X86_64
+---@example xsaves64 [rax]
+
+--- Update the SHA-1 state using the VIA hashing unit.
+---@instruction xsha1
+---@syntax xsha1
+---@provider NASM · CYRIX + PENT
+---@example xsha1
+
+--- Update the SHA-256 state using the VIA hashing unit.
+---@instruction xsha256
+---@syntax xsha256
+---@provider NASM · CYRIX + PENT
+---@example xsha256
+
+--- Store random bytes supplied by the VIA hardware generator.
+---@instruction xstore
+---@syntax xstore
+---@provider NASM · CYRIX + PENT
+---@example xstore
+
+--- Suspend tracking loads inside a hardware transaction.
+---@instruction xsusldtrk
+---@syntax xsusldtrk
+---@provider NASM · TSXLDTRK
+---@example xsusldtrk
+
+--- Set ZF to report whether execution is outside a hardware transaction.
+---@instruction xtest
+---@syntax xtest
+---@provider NASM · RTM
+---@example xtest

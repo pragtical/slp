@@ -1,0 +1,42 @@
+--- Calculates the bitwise-and of two numbers.
+--- - first: The first number.
+--- - second: The second number.
+--- - return-value: The bitwise-and of first and second.
+--- Deprecated by PICO-8.
+---@function band( first, second )
+---@syntax band( first, second )
+
+--- Calculates the bitwise not of a number.
+--- Deprecated by PICO-8.
+---@function bnot( num )
+---@syntax bnot( num )
+
+--- Tests if a button is being pressed at this moment.
+--- - i: The button number.
+--- - p: The player number.
+--- - return-value: If a button is specified, then true or false, otherwise a bitfield for multiple players.
+---@function btn( [i,] [p] )
+---@syntax btn( [i,] [p] )
+
+--- Calculates the bitwise-or of two numbers.
+--- - first: The first number.
+--- - second: The second number.
+--- - return-value: The bitwise-or of first and second.
+--- Deprecated by PICO-8.
+---@function bor( first, second )
+---@syntax bor( first, second )
+
+--- Tests if a button has just been pressed, with keyboard-style repeating.
+--- - i: The button number.
+--- - p: The player number.
+--- - return-value: If a button is specified, then true or false, otherwise a bitfield for multiple players.
+---@function btnp( [i,] [p] )
+---@syntax btnp( [i,] [p] )
+
+--- Calculates the bitwise-xor (exclusive or) of two numbers.
+--- - first: The first number.
+--- - second: The second number.
+--- - return-value: The bitwise-xor of first and second.
+--- Deprecated by PICO-8.
+---@function bxor( first, second )
+---@syntax bxor( first, second )

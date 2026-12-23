@@ -1,0 +1,492 @@
+/// Import `"buzz:errors"` to access this namespace with `errors\`.
+namespace errors;
+
+/// Errors raised by filesystem operations.
+export enum FileSystemError {
+
+  /// Match `FileSystemError.AccessDenied` when handling `errors\FileSystemError`.
+  AccessDenied,
+
+  /// Match `FileSystemError.AntivirusInterference` when handling `errors\FileSystemError`.
+  AntivirusInterference,
+
+  /// Match `FileSystemError.BadPathName` when handling `errors\FileSystemError`.
+  BadPathName,
+
+  /// Match `FileSystemError.Canceled` when handling `errors\FileSystemError`.
+  Canceled,
+
+  /// Match `FileSystemError.CrossDevice` when handling `errors\FileSystemError`.
+  CrossDevice,
+
+  /// Match `FileSystemError.ConcurrencyUnavailable` when handling `errors\FileSystemError`.
+  ConcurrencyUnavailable,
+
+  /// Match `FileSystemError.DeviceBusy` when handling `errors\FileSystemError`.
+  DeviceBusy,
+
+  /// Match `FileSystemError.DirNotEmpty` when handling `errors\FileSystemError`.
+  DirNotEmpty,
+
+  /// Match `FileSystemError.DiskQuota` when handling `errors\FileSystemError`.
+  DiskQuota,
+
+  /// Match `FileSystemError.FastOpenAlreadyInProgress` when handling `errors\FileSystemError`.
+  FastOpenAlreadyInProgress,
+
+  /// Match `FileSystemError.FileBusy` when handling `errors\FileSystemError`.
+  FileBusy,
+
+  /// Match `FileSystemError.FileDescriptorNotASocket` when handling `errors\FileSystemError`.
+  FileDescriptorNotASocket,
+
+  /// Match `FileSystemError.FileLocksUnsupported` when handling `errors\FileSystemError`.
+  FileLocksUnsupported,
+
+  /// Match `FileSystemError.FileNotFound` when handling `errors\FileSystemError`.
+  FileNotFound,
+
+  /// Match `FileSystemError.FileSystem` when handling `errors\FileSystemError`.
+  FileSystem,
+
+  /// Match `FileSystemError.FileTooBig` when handling `errors\FileSystemError`.
+  FileTooBig,
+
+  /// Match `FileSystemError.HardwareFailure` when handling `errors\FileSystemError`.
+  HardwareFailure,
+
+  /// Match `FileSystemError.InputOutput` when handling `errors\FileSystemError`.
+  InputOutput,
+
+  /// Match `FileSystemError.InvalidBatchScriptArg` when handling `errors\FileSystemError`.
+  InvalidBatchScriptArg,
+
+  /// Match `FileSystemError.InvalidHandle` when handling `errors\FileSystemError`.
+  InvalidHandle,
+
+  /// Match `FileSystemError.InvalidUtf8` when handling `errors\FileSystemError`.
+  InvalidUtf8,
+
+  /// Match `FileSystemError.InvalidWtf8` when handling `errors\FileSystemError`.
+  InvalidWtf8,
+
+  /// Match `FileSystemError.IsDir` when handling `errors\FileSystemError`.
+  IsDir,
+
+  /// Match `FileSystemError.LinkQuotaExceeded` when handling `errors\FileSystemError`.
+  LinkQuotaExceeded,
+
+  /// Match `FileSystemError.NameTooLong` when handling `errors\FileSystemError`.
+  NameTooLong,
+
+  /// Match `FileSystemError.PathExceedsLimit` when handling `errors\FileSystemError`.
+  PathExceedsLimit,
+
+  /// Match `FileSystemError.NetworkSubsystemFailed` when handling `errors\FileSystemError`.
+  NetworkSubsystemFailed,
+
+  /// Match `FileSystemError.NetworkNotFound` when handling `errors\FileSystemError`.
+  NetworkNotFound,
+
+  /// Match `FileSystemError.NoDevice` when handling `errors\FileSystemError`.
+  NoDevice,
+
+  /// Match `FileSystemError.NoSpaceLeft` when handling `errors\FileSystemError`.
+  NoSpaceLeft,
+
+  /// Match `FileSystemError.NonCanonical` when handling `errors\FileSystemError`.
+  NonCanonical,
+
+  /// Match `FileSystemError.NotDir` when handling `errors\FileSystemError`.
+  NotDir,
+
+  /// Match `FileSystemError.Unsupported` when handling `errors\FileSystemError`.
+  Unsupported,
+
+  /// Match `FileSystemError.OperationUnsupported` when handling `errors\FileSystemError`.
+  OperationUnsupported,
+
+  /// Match `FileSystemError.PathAlreadyExists` when handling `errors\FileSystemError`.
+  PathAlreadyExists,
+
+  /// Match `FileSystemError.PermissionDenied` when handling `errors\FileSystemError`.
+  PermissionDenied,
+
+  /// Match `FileSystemError.PipeBusy` when handling `errors\FileSystemError`.
+  PipeBusy,
+
+  /// Match `FileSystemError.ProcessFdQuotaExceeded` when handling `errors\FileSystemError`.
+  ProcessFdQuotaExceeded,
+
+  /// Match `FileSystemError.ReadOnlyFileSystem` when handling `errors\FileSystemError`.
+  ReadOnlyFileSystem,
+
+  /// Match `FileSystemError.RenameAcrossMountPoints` when handling `errors\FileSystemError`.
+  RenameAcrossMountPoints,
+
+  /// Match `FileSystemError.SharingViolation` when handling `errors\FileSystemError`.
+  SharingViolation,
+
+  /// Match `FileSystemError.SocketNotConnected` when handling `errors\FileSystemError`.
+  SocketNotConnected,
+
+  /// Match `FileSystemError.SymLinkLoop` when handling `errors\FileSystemError`.
+  SymLinkLoop,
+
+  /// Match `FileSystemError.SystemFdQuotaExceeded` when handling `errors\FileSystemError`.
+  SystemFdQuotaExceeded,
+
+  /// Match `FileSystemError.SystemResources` when handling `errors\FileSystemError`.
+  SystemResources,
+
+  /// Match `FileSystemError.UnrecognizedVolume` when handling `errors\FileSystemError`.
+  UnrecognizedVolume,
+
+  /// Match `FileSystemError.WouldBlock` when handling `errors\FileSystemError`.
+  WouldBlock,
+
+}
+
+/// Errors raised while spawning or waiting for child processes.
+export enum ExecError {
+
+  /// Match `ExecError.AccessDenied` when handling `errors\ExecError`.
+  AccessDenied,
+
+  /// Match `ExecError.ChildExecFailed` when handling `errors\ExecError`.
+  ChildExecFailed,
+
+  /// Match `ExecError.CurrentWorkingDirectoryUnlinked` when handling `errors\ExecError`.
+  CurrentWorkingDirectoryUnlinked,
+
+  /// Match `ExecError.Canceled` when handling `errors\ExecError`.
+  Canceled,
+
+  /// Match `ExecError.InvalidExe` when handling `errors\ExecError`.
+  InvalidExe,
+
+  /// Match `ExecError.InvalidBatchScriptArg` when handling `errors\ExecError`.
+  InvalidBatchScriptArg,
+
+  /// Match `ExecError.InvalidFileDescriptor` when handling `errors\ExecError`.
+  InvalidFileDescriptor,
+
+  /// Match `ExecError.InvalidName` when handling `errors\ExecError`.
+  InvalidName,
+
+  /// Match `ExecError.InvalidProcessGroupId` when handling `errors\ExecError`.
+  InvalidProcessGroupId,
+
+  /// Match `ExecError.InvalidUserId` when handling `errors\ExecError`.
+  InvalidUserId,
+
+  /// Match `ExecError.InvalidWtf8` when handling `errors\ExecError`.
+  InvalidWtf8,
+
+  /// Match `ExecError.OperationUnsupported` when handling `errors\ExecError`.
+  OperationUnsupported,
+
+  /// Match `ExecError.PermissionDenied` when handling `errors\ExecError`.
+  PermissionDenied,
+
+  /// Match `ExecError.ProcessAlreadyExec` when handling `errors\ExecError`.
+  ProcessAlreadyExec,
+
+  /// Match `ExecError.ProcessNotFound` when handling `errors\ExecError`.
+  ProcessNotFound,
+
+  /// Match `ExecError.ResourceLimitReached` when handling `errors\ExecError`.
+  ResourceLimitReached,
+
+  /// Match `ExecError.TooBig` when handling `errors\ExecError`.
+  TooBig,
+
+  /// Match `ExecError.WaitAbandoned` when handling `errors\ExecError`.
+  WaitAbandoned,
+
+  /// Match `ExecError.WaitTimeOut` when handling `errors\ExecError`.
+  WaitTimeOut,
+
+}
+
+/// Errors raised by socket and networking operations.
+export enum SocketError {
+
+  /// Match `SocketError.AccessDenied` when handling `errors\SocketError`.
+  AccessDenied,
+
+  /// Match `SocketError.AddressFamilyUnsupported` when handling `errors\SocketError`.
+  AddressFamilyUnsupported,
+
+  /// Match `SocketError.AddressInUse` when handling `errors\SocketError`.
+  AddressInUse,
+
+  /// Match `SocketError.AddressUnavailable` when handling `errors\SocketError`.
+  AddressUnavailable,
+
+  /// Match `SocketError.AddressNotResolved` when handling `errors\SocketError`.
+  AddressNotResolved,
+
+  /// Match `SocketError.AlreadyBound` when handling `errors\SocketError`.
+  AlreadyBound,
+
+  /// Match `SocketError.AlreadyConnected` when handling `errors\SocketError`.
+  AlreadyConnected,
+
+  /// Match `SocketError.BlockedByFirewall` when handling `errors\SocketError`.
+  BlockedByFirewall,
+
+  /// Match `SocketError.Canceled` when handling `errors\SocketError`.
+  Canceled,
+
+  /// Match `SocketError.ConnectionAborted` when handling `errors\SocketError`.
+  ConnectionAborted,
+
+  /// Match `SocketError.ConnectionPending` when handling `errors\SocketError`.
+  ConnectionPending,
+
+  /// Match `SocketError.ConnectionRefused` when handling `errors\SocketError`.
+  ConnectionRefused,
+
+  /// Match `SocketError.ConnectionResetByPeer` when handling `errors\SocketError`.
+  ConnectionResetByPeer,
+
+  /// Match `SocketError.ConnectionTimedOut` when handling `errors\SocketError`.
+  ConnectionTimedOut,
+
+  /// Match `SocketError.DetectingNetworkConfigurationFailed` when handling `errors\SocketError`.
+  DetectingNetworkConfigurationFailed,
+
+  /// Match `SocketError.FileDescriptorNotASocket` when handling `errors\SocketError`.
+  FileDescriptorNotASocket,
+
+  /// Match `SocketError.FileNotFound` when handling `errors\SocketError`.
+  FileNotFound,
+
+  /// Match `SocketError.HostLacksNetworkAddresses` when handling `errors\SocketError`.
+  HostLacksNetworkAddresses,
+
+  /// Match `SocketError.HostUnreachable` when handling `errors\SocketError`.
+  HostUnreachable,
+
+  /// Match `SocketError.Incomplete` when handling `errors\SocketError`.
+  Incomplete,
+
+  /// Match `SocketError.InterfaceNotFound` when handling `errors\SocketError`.
+  InterfaceNotFound,
+
+  /// Match `SocketError.InvalidDnsAAAARecord` when handling `errors\SocketError`.
+  InvalidDnsAAAARecord,
+
+  /// Match `SocketError.InvalidDnsARecord` when handling `errors\SocketError`.
+  InvalidDnsARecord,
+
+  /// Match `SocketError.InvalidDnsCnameRecord` when handling `errors\SocketError`.
+  InvalidDnsCnameRecord,
+
+  /// Match `SocketError.InvalidCharacter` when handling `errors\SocketError`.
+  InvalidCharacter,
+
+  /// Match `SocketError.InvalidEnd` when handling `errors\SocketError`.
+  InvalidEnd,
+
+  /// Match `SocketError.InvalidIPAddressFormat` when handling `errors\SocketError`.
+  InvalidIPAddressFormat,
+
+  /// Match `SocketError.InvalidIpv4Mapping` when handling `errors\SocketError`.
+  InvalidIpv4Mapping,
+
+  /// Match `SocketError.InvalidProtocolOption` when handling `errors\SocketError`.
+  InvalidProtocolOption,
+
+  /// Match `SocketError.MessageTooBig` when handling `errors\SocketError`.
+  MessageTooBig,
+
+  /// Match `SocketError.NameServerFailure` when handling `errors\SocketError`.
+  NameServerFailure,
+
+  /// Match `SocketError.NetworkSubsystemFailed` when handling `errors\SocketError`.
+  NetworkSubsystemFailed,
+
+  /// Match `SocketError.NetworkUnreachable` when handling `errors\SocketError`.
+  NetworkUnreachable,
+
+  /// Match `SocketError.NetworkDown` when handling `errors\SocketError`.
+  NetworkDown,
+
+  /// Match `SocketError.NoAddressReturned` when handling `errors\SocketError`.
+  NoAddressReturned,
+
+  /// Match `SocketError.NotDir` when handling `errors\SocketError`.
+  NotDir,
+
+  /// Match `SocketError.OperationUnsupported` when handling `errors\SocketError`.
+  OperationUnsupported,
+
+  /// Match `SocketError.OptionUnsupported` when handling `errors\SocketError`.
+  OptionUnsupported,
+
+  /// Match `SocketError.PermissionDenied` when handling `errors\SocketError`.
+  PermissionDenied,
+
+  /// Match `SocketError.ProcessFdQuotaExceeded` when handling `errors\SocketError`.
+  ProcessFdQuotaExceeded,
+
+  /// Match `SocketError.ProtocolFailure` when handling `errors\SocketError`.
+  ProtocolFailure,
+
+  /// Match `SocketError.ProtocolFamilyNotAvailable` when handling `errors\SocketError`.
+  ProtocolFamilyNotAvailable,
+
+  /// Match `SocketError.ProtocolUnsupported` when handling `errors\SocketError`.
+  ProtocolUnsupported,
+
+  /// Match `SocketError.ProtocolUnsupportedByAddressFamily` when handling `errors\SocketError`.
+  ProtocolUnsupportedByAddressFamily,
+
+  /// Match `SocketError.ProtocolUnsupportedBySystem` when handling `errors\SocketError`.
+  ProtocolUnsupportedBySystem,
+
+  /// Match `SocketError.ReadOnlyFileSystem` when handling `errors\SocketError`.
+  ReadOnlyFileSystem,
+
+  /// Match `SocketError.ResolvConfParseFailed` when handling `errors\SocketError`.
+  ResolvConfParseFailed,
+
+  /// Match `SocketError.ResolveConfParseFailed` when handling `errors\SocketError`.
+  ResolveConfParseFailed,
+
+  /// Match `SocketError.ServiceUnavailable` when handling `errors\SocketError`.
+  ServiceUnavailable,
+
+  /// Match `SocketError.SocketModeUnsupported` when handling `errors\SocketError`.
+  SocketModeUnsupported,
+
+  /// Match `SocketError.SocketNotBound` when handling `errors\SocketError`.
+  SocketNotBound,
+
+  /// Match `SocketError.SocketNotListening` when handling `errors\SocketError`.
+  SocketNotListening,
+
+  /// Match `SocketError.SocketTypeUnsupported` when handling `errors\SocketError`.
+  SocketTypeUnsupported,
+
+  /// Match `SocketError.SymLinkLoop` when handling `errors\SocketError`.
+  SymLinkLoop,
+
+  /// Match `SocketError.SystemFdQuotaExceeded` when handling `errors\SocketError`.
+  SystemFdQuotaExceeded,
+
+  /// Match `SocketError.SystemResources` when handling `errors\SocketError`.
+  SystemResources,
+
+  /// Match `SocketError.TemporaryNameServerFailure` when handling `errors\SocketError`.
+  TemporaryNameServerFailure,
+
+  /// Match `SocketError.Timeout` when handling `errors\SocketError`.
+  Timeout,
+
+  /// Match `SocketError.TimeoutTooBig` when handling `errors\SocketError`.
+  TimeoutTooBig,
+
+  /// Match `SocketError.UnknownHostName` when handling `errors\SocketError`.
+  UnknownHostName,
+
+  /// Match `SocketError.WouldBlock` when handling `errors\SocketError`.
+  WouldBlock,
+
+}
+
+/// Errors raised while reading from or writing to streams.
+export enum ReadWriteError {
+
+  /// Match `ReadWriteError.BrokenPipe` when handling `errors\ReadWriteError`.
+  BrokenPipe,
+
+  /// Match `ReadWriteError.ConnectionResetByPeer` when handling `errors\ReadWriteError`.
+  ConnectionResetByPeer,
+
+  /// Match `ReadWriteError.ConnectionTimedOut` when handling `errors\ReadWriteError`.
+  ConnectionTimedOut,
+
+  /// Match `ReadWriteError.LockViolation` when handling `errors\ReadWriteError`.
+  LockViolation,
+
+  /// Match `ReadWriteError.NetNameDeleted` when handling `errors\ReadWriteError`.
+  NetNameDeleted,
+
+  /// Match `ReadWriteError.NotOpenForReading` when handling `errors\ReadWriteError`.
+  NotOpenForReading,
+
+  /// Match `ReadWriteError.NotOpenForWriting` when handling `errors\ReadWriteError`.
+  NotOpenForWriting,
+
+  /// Match `ReadWriteError.OperationAborted` when handling `errors\ReadWriteError`.
+  OperationAborted,
+
+  /// Match `ReadWriteError.ReadFailed` when handling `errors\ReadWriteError`.
+  ReadFailed,
+
+  /// Match `ReadWriteError.StreamTooLong` when handling `errors\ReadWriteError`.
+  StreamTooLong,
+
+  /// Match `ReadWriteError.WriteFailed` when handling `errors\ReadWriteError`.
+  WriteFailed,
+
+}
+
+/// Error raised when Buzz source cannot be compiled.
+export object CompileError {
+
+  /// Read `message` on a `CompileError` instance.
+  message: str,
+
+}
+
+/// Error raised when Buzz bytecode cannot be interpreted.
+export object InterpretError {
+
+  /// Read `message` on a `InterpretError` instance.
+  message: str,
+
+}
+
+/// Error raised when an argument is invalid for an operation.
+export object InvalidArgumentError {
+
+  /// Read `message` on a `InvalidArgumentError` instance.
+  message: str,
+
+}
+
+/// Error raised for functionality that is not implemented yet.
+export object NotYetImplementedError {
+
+  /// Read `message` on a `NotYetImplementedError` instance.
+  message: str,
+
+}
+
+/// Error raised when an operation overflows.
+export object OverflowError {
+
+  /// Read `message` on a `OverflowError` instance.
+  message: str,
+
+}
+
+/// Error raised when an operation underflows.
+export object UnderflowError {
+
+  /// Read `message` on a `UnderflowError` instance.
+  message: str,
+
+}
+
+/// Error raised when an unexpected failure occurs.
+export object UnexpectedError {
+
+  /// Read `message` on a `UnexpectedError` instance.
+  message: str,
+
+}

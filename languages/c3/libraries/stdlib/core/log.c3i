@@ -1,0 +1,292 @@
+<*
+  Use `import std::core::log;` for log support. The module provides `LogPriority`, `register_dynamic_category`, `get_priority_for_category` and `create_tag`.
+*>
+module std::core::log;
+
+  <*
+    Whether log calls capture the file/function/line of the call site.
+  *>
+  const FULL_LOG;
+
+  <*
+    Whether log calls report the full source path on the build machine instead of the file name. Implies `FULL_LOG`.
+  *>
+  const LOG_FULL_PATH;
+
+  <*
+    Built-in log categories, numbered 0-14. Categories 15-99 are reserved for
+    `register_dynamic_category`; see `CATEGORY_CUSTOM_START` for the range applications may use
+    directly.
+  *>
+  const LogCategory CATEGORY_APPLICATION;
+  <*
+    Log category for assert messages. Use it to filter events independently of the message severity.
+  *>
+  const LogCategory CATEGORY_ASSERT;
+  <*
+    Log category for audio messages. Use it to filter events independently of the message severity.
+  *>
+  const LogCategory CATEGORY_AUDIO;
+  <*
+    Log category for crash messages. Use it to filter events independently of the message severity.
+  *>
+  const LogCategory CATEGORY_CRASH;
+
+  <*
+    All categories from 100 and upwards are available for applications
+  *>
+  const LogCategory CATEGORY_CUSTOM_START;
+
+  <*
+    The first category id handed out by `register_dynamic_category`.
+  *>
+  const LogCategory CATEGORY_DYNAMIC_START;
+  <*
+    Log category for error messages. Use it to filter events independently of the message severity.
+  *>
+  const LogCategory CATEGORY_ERROR;
+  <*
+    Log category for input messages. Use it to filter events independently of the message severity.
+  *>
+  const LogCategory CATEGORY_INPUT;
+  <*
+    Log category for kernel messages. Use it to filter events independently of the message severity.
+  *>
+  const LogCategory CATEGORY_KERNEL;
+  <*
+    Log category for network messages. Use it to filter events independently of the message severity.
+  *>
+  const LogCategory CATEGORY_NETWORK;
+  <*
+    Log category for render messages. Use it to filter events independently of the message severity.
+  *>
+  const LogCategory CATEGORY_RENDER;
+  <*
+    Log category for security messages. Use it to filter events independently of the message severity.
+  *>
+  const LogCategory CATEGORY_SECURITY;
+  <*
+    Log category for socket messages. Use it to filter events independently of the message severity.
+  *>
+  const LogCategory CATEGORY_SOCKET;
+  <*
+    Log category for stats messages. Use it to filter events independently of the message severity.
+  *>
+  const LogCategory CATEGORY_STATS;
+  <*
+    Log category for system messages. Use it to filter events independently of the message severity.
+  *>
+  const LogCategory CATEGORY_SYSTEM;
+  <*
+    Log category for test messages. Use it to filter events independently of the message severity.
+  *>
+  const LogCategory CATEGORY_TEST;
+  <*
+    Log category for video messages. Use it to filter events independently of the message severity.
+  *>
+  const LogCategory CATEGORY_VIDEO;
+
+  <*
+    The severity of a log message, from least to most severe.
+  *>
+  enum LogPriority;
+
+  <*
+    Failure indicating no more dynamic categories. Match `NO_MORE_DYNAMIC_CATEGORIES` when handling an optional result from `std::core::log`.
+  *>
+  excuse NO_MORE_DYNAMIC_CATEGORIES;
+
+  <*
+    Registers a dynamic category, not thread safe.
+
+    @param category_name : "The name of the new category"
+    @param priority : "The initial minimum priority for the new category"
+    @return "The newly allocated category id"
+    @return? NO_MORE_DYNAMIC_CATEGORIES : "if no more category slots are available"
+
+    @require [category_name] category_name != "" : "The name cannot be empty"
+  *>
+  fn LogCategory? register_dynamic_category(String category_name, LogPriority priority);
+
+  <*
+    Get the minimum priority a message must have to be logged for `category`.
+
+    @param category : "The category to query"
+    @return "The category's current minimum priority"
+  *>
+  fn LogPriority get_priority_for_category(LogCategory category);
+
+  <*
+    Create a tag consisting of `tag_prefix` followed by an underscore, padded with random
+    lowercase letters to fill the tag; if `tag_prefix` is empty, the whole tag is random.
+
+    @param tag_prefix : "The (at most 3 byte) prefix to start the tag with"
+    @return "The newly created tag"
+    @require [tag_prefix] tag_prefix.len <= 3 : "The prefix may not exceed 3 bytes"
+  *>
+  fn LogTag create_tag(String tag_prefix);
+
+  <*
+    Get the active logger.
+
+    @return "The currently active logger"
+  *>
+  fn Logger get_logger(Logger logger);
+
+  <*
+    Get the name of a category, as set by `register_dynamic_category` or `set_category_name`.
+
+    @param category : "The category to query"
+    @return "The category's name"
+    @return? NOT_FOUND : "if the category has no name set"
+  *>
+  fn String? get_category_name(LogCategory category);
+  <*
+    Emit a log message to the configured log sink using the supplied category and format arguments.
+  *>
+  fn void MultiLogger.log(&self, LogPriority priority, LogCategory category, LogTag tag, String file, String function, int line, String fmt, any[] args);
+  <*
+    Emit a log message to the configured log sink using the supplied category and format arguments.
+  *>
+  fn void NullLogger.log(&self, LogPriority priority, LogCategory category, LogTag tag, String file, String function, int line, String fmt, any[] args);
+
+  <*
+    Filter a log call against `category`'s configured priority and, if it passes, dispatch it to
+    the active logger.
+
+    @param prio : "The severity of the message"
+    @param category : "The category to log under"
+    @param file : "The source file of the log call site"
+    @param func : "The function of the log call site"
+    @param line : "The line of the log call site"
+    @param fmt : "The format string"
+    @param args : "The arguments referenced by `fmt`"
+  *>
+  fn void call_log_internal(LogPriority prio, LogCategory category, String file, String func, int line, String fmt, any[] args);
+
+  <*
+    Set the name of a category.
+
+    @param category : "The category to name"
+    @param name : "The new name"
+    @require [name] name != "" : "The name must be non-empty"
+  *>
+  fn void set_category_name(LogCategory category, String name);
+
+  <*
+    Set the active logger. All subsequent log calls (that pass the category's priority filter)
+    are dispatched to `logger`.
+
+    @param logger : "The new active logger"
+  *>
+  fn void set_logger(Logger logger);
+
+  <*
+    Set the minimum priority a message must have to be logged, for every category at once.
+
+    @param new_priority : "The new minimum priority for all categories"
+  *>
+  fn void set_priority_all(LogPriority new_priority);
+
+  <*
+    Set the minimum priority a message must have to be logged for `category`.
+
+    @param category : "The category to configure"
+    @param new_priority : "The new minimum priority"
+  *>
+  fn void set_priority_for_category(LogCategory category, LogPriority new_priority);
+
+  <*
+    Implement this to receive log output via `set_logger`.
+  *>
+  interface Logger;
+
+  <*
+    Run `@body` with `default_category` temporarily set to `new_category`, restored on exit.
+
+    @param new_category : "The category to use as default for the duration of the body"
+  *>
+  macro void @category_scope(LogCategory new_category; @body);
+
+  <*
+    Run `@body` with `current_tag` temporarily set to a tag derived from `tag_prefix`, restored
+    on exit.
+
+    @param tag_prefix : "The (at most 3 byte) prefix for the temporary tag, see `create_tag`"
+    @require [tag_prefix] tag_prefix.len <= 3 : "The prefix may not exceed 3 bytes"
+  *>
+  macro void @tag_scope(String tag_prefix = ""; @body);
+
+  <*
+    Entry point used by `verbose`/`debug`/`info`/.../`critical` to forward a log call, capturing
+    the call site location when `FULL_LOG` is enabled.
+
+    @param prio : "The severity of the message"
+    @param category : "The category to log under"
+    @param fmt : "The format string"
+    @param args : "The arguments referenced by `fmt`"
+  *>
+  macro void call_log(LogPriority prio, LogCategory category, String fmt, args...);
+  <*
+    Emit a critical message to the configured log sink using the supplied category and format arguments.
+  *>
+  macro void critical(String fmt, ..., LogCategory category = default_category);
+  <*
+    Emit a debug message to the configured log sink using the supplied category and format arguments.
+  *>
+  macro void debug(String fmt, ..., LogCategory category = default_category);
+  <*
+    Emit a error message to the configured log sink using the supplied category and format arguments.
+  *>
+  macro void error(String fmt, ..., LogCategory category = default_category);
+  <*
+    Emit a info message to the configured log sink using the supplied category and format arguments.
+  *>
+  macro void info(String fmt, ..., LogCategory category = default_category);
+
+  <*
+    Lazily initialize the logging subsystem's mutex. Safe to call repeatedly and concurrently.
+  *>
+  macro void init();
+
+  <*
+    Set `current_tag` to a tag derived from `tag_prefix`. Unlike `@tag_scope`, this change is
+    not automatically reverted.
+
+    @param tag_prefix : "The (at most 3 byte) prefix for the new tag, see `create_tag`"
+    @require [tag_prefix] tag_prefix.len <= 3 : "The prefix may not exceed 3 bytes"
+  *>
+  macro void push_tag(String tag_prefix = "");
+
+  <*
+    Log a message at VERBOSE/DEBUG/INFO/WARN/ERROR/CRITICAL priority (one macro per level), using
+    `default_category` unless `category` is given explicitly.
+
+    @param fmt : "The format string"
+    @param category : "The category to log under, defaults to the current `default_category`"
+  *>
+  macro void verbose(String fmt, ..., LogCategory category = default_category);
+  <*
+    Emit a warn message to the configured log sink using the supplied category and format arguments.
+  *>
+  macro void warn(String fmt, ..., LogCategory category = default_category);
+
+  <*
+    A `Logger` that forwards every message to each of `loggers` in turn.
+  *>
+  struct MultiLogger;
+
+  <*
+    A `Logger` that discards every message. Used when no other logger is available.
+  *>
+  struct NullLogger;
+
+  <*
+    An identifier for a log category, used to filter and label log output. Backed by a `char`, so valid values range 0-255.
+  *>
+  typedef LogCategory;
+
+  <*
+    A short tag attached to log output for correlation, e.g. via `@tag_scope`.
+  *>
+  typedef LogTag;

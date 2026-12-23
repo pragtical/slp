@@ -1,0 +1,19 @@
+--- Enables the use of the specified session log. The special value off cancels the effect of the session_log directives inherited from the previous configuration level.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_session_log_module
+---@syntax session_log name | off;
+
+--- Enables the use of the specified session log. The special value off cancels the effect of the session_log directives inherited from the previous configuration level.
+--- Valid contexts: `http, server, location`.
+---@directive session_log
+---@syntax session_log name | off;
+
+--- Specifies the output format of a log. The value of the $body_bytes_sent variable is aggregated across all requests in a session. The values of all other variables available for logging correspond to the first request in a session.
+--- Valid contexts: `http`.
+---@directive session_log_format
+---@syntax session_log_format name string ...;
+
+--- Sets the path to a log file and configures the shared memory zone that is used to store currently active sessions.
+--- Valid contexts: `http`.
+---@directive session_log_zone
+---@syntax session_log_zone path zone=name:size [format=format] [timeout=time] [id=id] [md5=md5] ;

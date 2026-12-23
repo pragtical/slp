@@ -1,0 +1,6 @@
+--- The thead element represents the block of rows that consist of the column labels (headers) for the parent table element, if the thead element has a parent and it is a table.
+---@element thead
+
+--- This enumerated attribute specifies how horizontal alignment of each cell content will be handled.
+---@attribute align
+---@scope thead

@@ -1,0 +1,11 @@
+--- Read an address from the Jump Vector Table and jump to it, linking to `ra`.
+---@instruction cm.jalt
+---@syntax cm.jalt index
+---@provider RISC-V · Zcmt
+---@example cm.jalt 32
+
+--- Read an address from the Jump Vector Table and jump to it.
+---@instruction cm.jt
+---@syntax cm.jt index
+---@provider RISC-V · Zcmt
+---@example cm.jt 1

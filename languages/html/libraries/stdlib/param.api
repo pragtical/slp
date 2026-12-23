@@ -1,0 +1,18 @@
+--- The param element defines parameters for plugins invoked by object elements. It does not represent anything on its own.
+---@element param
+
+--- Name of the parameter.
+---@attribute name
+---@scope param
+
+--- Specifies the value of the parameter.
+---@attribute value
+---@scope param
+
+--- Only used if the `valuetype` is set to "ref". Specifies the MIME type of values found at the URI specified by value.
+---@attribute type
+---@scope param
+
+--- Specifies the type of the `value` attribute.
+---@attribute valuetype
+---@scope param

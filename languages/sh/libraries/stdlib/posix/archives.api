@@ -1,0 +1,63 @@
+--- List, read, write or copy archives. Use `pax -w src >src.pax` to archive a tree.
+---@function pax
+---@syntax pax [options] [path...]
+---@provider POSIX.1-2024
+---@return status
+---@option -r Read files from an archive.
+---@option -w Write files to an archive. Combine with `-r` for a directory copy.
+---@option -f Specify an archive file.
+---@option -v List processed paths.
+
+--- Compress input in the XSI compress format. Named files normally become files with a `.Z` suffix.
+---@function compress
+---@syntax compress [-cfv] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -c Write compressed data to standard output.
+---@option -f Force replacement when permitted.
+
+--- Restore files in compress format. Use `-c` to leave named inputs intact.
+---@function uncompress
+---@syntax uncompress [-cfv] [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -c Send decompressed bytes to standard output.
+
+--- Write decompressed data to standard output. The portable format is compress. Support for gzip depends on the system.
+---@function zcat
+---@syntax zcat [file...]
+---@provider POSIX.1-2024
+---@return status
+
+--- Encode binary data as text and record the intended output path. Use a safe relative filename.
+---@function uuencode
+---@syntax uuencode [-m] [file] decode_path
+---@provider POSIX.1-2024
+---@return status
+---@option -m Use Base64 encoding.
+
+--- Decode a text-encoded file. Specify a safe output path for an untrusted header.
+---@function uudecode
+---@syntax uudecode [-o output] [file]
+---@provider POSIX.1-2024
+---@return status
+---@option -o Choose the output path explicitly.
+
+--- Queue a file transfer on systems with the UUCP utilities. A successful queue request does not imply delivery.
+---@function uucp
+---@syntax uucp [options] source... target
+---@provider POSIX.1-2024
+---@return status
+
+--- Inspect queued UUCP work and remote system status. Requires the UUCP utilities.
+---@function uustat
+---@syntax uustat [-q]
+---@provider POSIX.1-2024
+---@return status
+---@option -q Display the queue summary.
+
+--- Queue a command for a UUCP system. Execution depends on remote permissions and scheduling.
+---@function uux
+---@syntax uux [options] command
+---@provider POSIX.1-2024
+---@return status

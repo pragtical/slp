@@ -1,0 +1,79 @@
+--- Agrees to the terms of service under which the ACME server will be used. Some servers require accepting the terms of service before account registration. The terms are usually available on the ACME server's website, and the URL will be printed to the error log if necessary.
+--- Valid contexts: `acme_issuer`.
+---@directive accept_terms_of_service
+---@syntax accept_terms_of_service;
+
+--- The account's private key used for request authentication.
+--- Valid contexts: `acme_issuer`.
+---@directive account_key
+---@syntax account_key alg[:size] | file;
+
+--- Defines a certificate with the list of identifiers requested from issuer issuer.
+--- Valid contexts: `server`.
+---@directive acme_certificate
+---@syntax acme_certificate issuer [identifier ...] [key=alg[:size]];
+
+--- Defines an ACME certificate issuer object.
+--- Valid contexts: `http`.
+---@directive acme_issuer
+---@syntax acme_issuer name { ... }
+
+--- Allows increasing the size of in-memory storage of the module. The shared memory zone will be used to store the issued certificates, keys and challenge data for all the configured certificate issuers.
+--- Valid contexts: `http`.
+---@directive acme_shared_zone
+---@syntax acme_shared_zone zone=name:size;
+
+--- This directive appeared in version 0.2.0.
+--- Valid contexts: `acme_issuer`.
+---@directive challenge
+---@syntax challenge type;
+
+--- This directive appeared in version 0.4.0.
+--- Valid contexts: `acme_issuer`.
+---@directive common_name_in_csr
+---@syntax common_name_in_csr on | off;
+
+--- Sets an array of URLs that the ACME server can use to contact the client regarding account issues. The mailto: scheme will be used unless specified explicitly.
+--- Valid contexts: `acme_issuer`.
+---@directive contact
+---@syntax contact URL;
+
+--- This directive appeared in version 0.2.0.
+--- Valid contexts: `acme_issuer`.
+---@directive external_account_key
+---@syntax external_account_key kid file;
+
+--- Defines an ACME certificate issuer object.
+--- Valid contexts: `http`.
+---@directive ngx_http_acme_module
+---@syntax acme_issuer name { ... }
+
+--- This directive appeared in version 0.3.0.
+--- Valid contexts: `acme_issuer`.
+---@directive preferred_chain
+---@syntax preferred_chain name;
+
+--- This directive appeared in version 0.3.0.
+--- Valid contexts: `acme_issuer`.
+---@directive profile
+---@syntax profile name [require];
+
+--- Specifies a file with trusted CA certificates in the PEM format used to verify the certificate of the ACME server.
+--- Valid contexts: `acme_issuer`.
+---@directive ssl_trusted_certificate
+---@syntax ssl_trusted_certificate file;
+
+--- Enables or disables verification of the ACME server certificate.
+--- Valid contexts: `acme_issuer`.
+---@directive ssl_verify
+---@syntax ssl_verify on | off;
+
+--- Defines a directory for storing the module data that can be persisted across restarts. This can improve the load time by skipping some requests on startup, and avoid hitting request rate limits on the ACME server.
+--- Valid contexts: `acme_issuer`.
+---@directive state_path
+---@syntax state_path path | off;
+
+--- The directory URL of the ACME server. This directive is mandatory.
+--- Valid contexts: `acme_issuer`.
+---@directive uri
+---@syntax uri uri;

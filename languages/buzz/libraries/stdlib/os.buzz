@@ -1,0 +1,100 @@
+/// Import `"buzz:os"` to access this namespace with `os\`.
+namespace os;
+
+/// Sleep for the given amount of ms
+export fun sleep(ms: double) > void;
+
+/// Call `os\time`.
+/// @return epoch time in ms
+export fun time() > double;
+
+/// Returns environment variable under `key`
+/// @param key environment variable name
+export fun env(key: str) > str?;
+
+/// Call `os\tmpDir`.
+/// @return path to system temp directory
+export fun tmpDir() > str;
+
+/// Call `os\tmpFilename`.
+/// @param prefix prefix to the temp file name
+/// @return a temporary file name in system tmp dir
+export fun tmpFilename(prefix: str?) > str;
+
+/// Execute command and return its exit code
+/// @param command command to execute
+/// @return exit code of the command
+/// May raise `errors\FileSystemError, errors\ExecError, errors\UnexpectedError`.
+export fun execute(command: [str]) > int;
+
+/// Protocols supported over a socket
+export enum SocketProtocol {
+
+  /// Match `SocketProtocol.tcp` when handling `os\SocketProtocol`.
+  tcp,
+
+  /// Match `SocketProtocol.udp` when handling `os\SocketProtocol`.
+  udp,
+
+  /// Match `SocketProtocol.ipc` when handling `os\SocketProtocol`.
+  ipc,
+
+}
+
+/// A socket
+export object Socket {
+
+  /// Opens a socket
+  /// @param address A string containing either a IPv4, IPv6 or path to a socket file (IPC)
+  /// @param port Port to which to connect
+  /// @param protocol Protocol to use
+  /// @return A new `Socket` opened and ready to use
+  /// May raise `errors\InvalidArgumentError, errors\SocketError, errors\FileSystemError, errors\NotYetImplementedError, errors\UnexpectedError => Socket`.
+  static fun connect(address: str, port: int = 0, netProtocol: SocketProtocol);
+
+  /// Close the socket
+  fun close() > void;
+
+  /// Receive at most `n` bytes from the socket
+  /// @param n How many bytes we're prepare to receive
+  /// @return The bytes received or null if nothing to read
+  /// May raise `errors\InvalidArgumentError, errors\ReadWriteError => SocketRead(`.
+  fun receive(n: int);
+
+  /// Receive from socket until it's closed or a linefeed is received
+  /// @return The bytes received or null if nothing to read
+  /// May raise `errors\ReadWriteError => SocketReadLine(`.
+  fun receiveLine(maxSize: int?);
+
+  /// Receive from socket until it's closed
+  /// @return The bytes received or null if nothing to read
+  /// May raise `errors\ReadWriteError => SocketReadAll(`.
+  fun receiveAll(maxSize: int?);
+
+  /// Send bytes on the socket
+  /// @param bytes Bytes to send
+  /// May raise `errors\ReadWriteError`.
+  fun send(bytes: str) > void;
+
+}
+
+/// A TCP Server
+export object TcpServer {
+
+  /// Starts a TCP server
+  /// @param address Address to listen on
+  /// @param port Port to listen on
+  /// @param reuseAddr Wether we want to accept multiple connections
+  /// @return New `TcpServer` bound to `<address>:<port>`
+  /// May raise `errors\SocketError, errors\UnexpectedError, errors\InvalidArgumentError => TcpServer`.
+  static fun init(address: str, port: int, reuseAddr: bool);
+
+  /// Accept a new connection
+  /// @return Socket opened with the client
+  /// May raise `errors\SocketError, errors\UnexpectedError => Socket`.
+  fun accept();
+
+  /// Close server
+  fun close() > void;
+
+}

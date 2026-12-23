@@ -1,0 +1,8 @@
+<*
+  Use `import std::crypto;` for crypto support. The module provides `safe_compare`.
+*>
+module std::crypto;
+  <*
+    Safe compare for `crypto`. Usage: `crypto::safe_compare(data1, data2, len)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/crypto/crypto.c3#L3)
+  *>
+  fn bool safe_compare(void* data1, void* data2, sz len);

@@ -1,0 +1,89 @@
+<*
+  Use `import std::crypto::chacha20;` for chacha20 support. The module provides `decrypt`, `decrypt_mut`, `encrypt` and `encrypt_mut`.
+*>
+module std::crypto::chacha20;
+
+  <*
+    Alias for `crypt_clone` in `std::crypto::chacha20`.
+  *>
+  alias decrypt;
+
+  <*
+    Alias for `crypt` in `std::crypto::chacha20`.
+  *>
+  alias decrypt_mut;
+
+  <*
+    Alias for `crypt_clone` in `std::crypto::chacha20`.
+  *>
+  alias encrypt;
+
+  <*
+    Alias for `crypt` in `std::crypto::chacha20`.
+  *>
+  alias encrypt_mut;
+
+  <*
+    Alias for `tcrypt_clone` in `std::crypto::chacha20`.
+  *>
+  alias tdecrypt;
+
+  <*
+    Alias for `tcrypt_clone` in `std::crypto::chacha20`.
+  *>
+  alias tencrypt;
+
+  <*
+    The typical cipher block size in bytes.
+  *>
+  const BLOCK_SIZE;
+
+  <*
+    Once a single ChaCha20 context has processed this many bytes, a new nonce MUST be used,
+    unless the static `permit_overflow` runtime module variable is set to true.
+  *>
+  const CHACHA20_NONCE_REUSE_LIMIT;
+
+  <*
+    Required key size in bytes.
+  *>
+  const KEY_SIZE;
+
+  <*
+    ChaCha20 "nonce" (initialization vector) size.
+  *>
+  const NONCE_SIZE;
+
+  <*
+    A required ChaCha20 "magic" value used for state initialization.
+  *>
+  const char[] MAGIC;
+
+  <*
+    Destroy the current context structure by zeroing all fields.
+  *>
+  fn void ChaCha20.destroy(&self);
+
+  <*
+    Initialize a ChaCha20 transformation context.
+
+    @param key : `The secret key used for the transformation operation.`
+    @param nonce : `The one-time nonce to use for the transformation operation.`
+    @param counter : `An optional counter value to adjust the stream's position.`
+
+    @require key.len == KEY_SIZE : `Input key slice is not the correct length (32 bytes).`
+    @require nonce.len ==  NONCE_SIZE : `Input nonce slice is not the correct length (12 bytes).`
+  *>
+  fn void ChaCha20.init(&self, char[KEY_SIZE] key, char[NONCE_SIZE] nonce, uint counter = 0);
+
+  <*
+    Transform some input data using the current context structure.
+
+    @param [inout] data : `The data to transform (encrypt or decrypt).`
+  *>
+  fn void ChaCha20.transform(&self, char[] data);
+
+  <*
+    A context structure used to track an ongoing ChaCha20 transformation.
+  *>
+  struct ChaCha20;

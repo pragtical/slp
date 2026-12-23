@@ -1,0 +1,125 @@
+<*
+  Use `import std::core::cinterop;` for cinterop support. The module provides `CChar`, `CInt`, `CLong` and `CLongLong`.
+*>
+module std::core::cinterop;
+
+  <*
+    The C `char` type on this platform: signed or unsigned depending on the target ABI.
+  *>
+  alias CChar;
+
+  <*
+    The C `int` type on this platform.
+  *>
+  alias CInt;
+
+  <*
+    The C `long` type on this platform.
+  *>
+  alias CLong;
+
+  <*
+    The C `long long` type on this platform.
+  *>
+  alias CLongLong;
+
+  <*
+    The C `signed char` type.
+  *>
+  alias CSChar;
+
+  <*
+    The C `short` type on this platform.
+  *>
+  alias CShort;
+
+  <*
+    The C `unsigned char` type.
+  *>
+  alias CUChar;
+
+  <*
+    The C `unsigned int` type on this platform.
+  *>
+  alias CUInt;
+
+  <*
+    The C `unsigned long` type on this platform.
+  *>
+  alias CULong;
+
+  <*
+    The C `unsigned long long` type on this platform.
+  *>
+  alias CULongLong;
+
+  <*
+    The C `unsigned short` type on this platform.
+  *>
+  alias CUShort;
+
+  <*
+    The size in bits of the C `int` type on this platform.
+  *>
+  const C_INT_SIZE;
+
+  <*
+    The size in bits of the C `long long` type on this platform.
+  *>
+  const C_LONG_LONG_SIZE;
+
+  <*
+    The size in bits of the C `long` type on this platform.
+  *>
+  const C_LONG_SIZE;
+
+  <*
+    The size in bits of the C `short` type on this platform.
+  *>
+  const C_SHORT_SIZE;
+
+  <*
+    A C-ABI compatible boolean, stored as a single byte.
+  *>
+  enum CBool;
+
+  <*
+    Fetch the next variadic argument of the given type and advance the list past it.
+
+    @param [&inout] self : "The va_list to read from and advance"
+    @param $Type : "The type of the next argument"
+    @return "The next argument, read from the va_list"
+
+    Availability: `@feat(ARCH_32_BIT, WIN32, DARWIN & AARCH64)`.
+  *>
+  macro CVaList.next(&self, $Type);
+
+  <*
+    Fetch the next variadic argument of the given type and advance the list past it, following
+    the SysV AMD64 ABI's register-save-area / stack-overflow-area rules.
+
+    @param [&inout] self : "The va_list to read from and advance"
+    @param $Type : "The type of the next argument"
+    @return "The next argument, read from the register save area or the stack overflow area"
+
+    Availability: `@feat(X86_64)`.
+  *>
+  macro CVaList.next(self, $Type);
+
+  <*
+    The SysV AMD64 ABI's `va_list` layout: tracks how much of the register save area (both the
+    general-purpose and floating-point/SSE register areas) has already been consumed by prior
+    `next` calls, plus a pointer into the stack-based overflow area for arguments that don't fit
+    in registers.
+
+    Availability: `@feat(X86_64)`.
+  *>
+  struct CVaListData;
+
+  <*
+    A C `va_list`, for platforms where variadic arguments are read from a simple, linearly
+    advancing, pointer-aligned buffer (32-bit architectures, Windows, and Darwin/AArch64).
+
+    Availability: `@feat(ARCH_32_BIT, WIN32, DARWIN & AARCH64)` or `@feat(X86_64)`.
+  *>
+  typedef CVaList;

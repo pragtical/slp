@@ -1,0 +1,51 @@
+# Encoding conversion class.
+class Encoding::Converter < Object
+
+  # Returns the corresponding ASCII compatible encoding.
+  def self.asciicompat_encoding: (encoding enc) -> Encoding?
+
+  # Returns a conversion path.
+  def self.search_convpath: (encoding source, encoding destination, ?newline: :universal | :crlf | :cr, ?universal_newline: bool, ?crlf_newline: bool, ?cr_newline: bool, ?xml: :text | :attr) -> conversion_path
+
+  # Convert source_string and return destination_string.
+  def convert: (String source) -> String
+
+  # Returns the conversion path of ec.
+  def convpath: () -> conversion_path
+
+  # Returns the destination encoding as an Encoding object.
+  def destination_encoding: () -> Encoding
+
+  # Finishes the converter. It returns the last part of the converted string.
+  def finish: () -> String
+
+  # Inserts string into the encoding converter. The string will be converted to the destination encoding and output on later conversions.
+  def insert_output: (String) -> nil
+
+  # Returns a printable version of *ec*
+  def inspect: () -> String
+
+  # Returns an exception object for the last conversion. Returns nil if the last conversion did not produce an error.
+  def last_error: () -> Encoding::InvalidByteSequenceError?
+
+  # Returns an exception object for the last conversion. Returns nil if the last conversion did not produce an error.
+  def last_error: () -> Encoding::UndefinedConversionError?
+
+  # possible opt elements: hash form: :partial_input => true # source buffer may be part of larger source :after_output => true # stop conversion after output before input integer form: Encoding::Converter::PARTIAL_INPUT Encoding::Converter::AFTER_OUTPUT
+  def primitive_convert: (String? source, String destination, ?Integer? destination_byteoffset, ?Integer? destination_bytesize, ?partial_input: bool, ?after_output: bool) -> convert_result
+
+  # possible opt elements: hash form: :partial_input => true # source buffer may be part of larger source :after_output => true # stop conversion after output before input integer form: Encoding::Converter::PARTIAL_INPUT Encoding::Converter::AFTER_OUTPUT
+  def primitive_convert: (String? source, String destination, ?Integer? destination_byteoffset, ?Integer? destination_bytesize, ?Integer opt) -> convert_result
+
+  # primitive_errinfo returns important information regarding the last error as a 5-element array:
+  def primitive_errinfo: () -> [ convert_result, String?, String?, String?, String? ]
+
+  # Put back the bytes which will be converted.
+  def putback: (?Integer max_numbytes) -> String
+
+  # Returns the replacement string.
+  def replacement: () -> String
+
+  # Returns the source encoding as an Encoding object.
+  def source_encoding: () -> Encoding
+end

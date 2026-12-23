@@ -1,0 +1,3142 @@
+--- Add Packed Double-Precision Floating-Point Values.
+---@instruction addpd
+---@syntax addpd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example addpd xmm0, xmm1
+
+--- Add Packed Single-Precision Floating-Point Values.
+---@instruction addps
+---@syntax addps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example addps xmm0, xmm1
+
+--- Add Scalar Double-Precision Floating-Point Values.
+---@instruction addsd
+---@syntax addsd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example addsd xmm0, xmm1
+
+--- Add Scalar Single-Precision Floating-Point Values.
+---@instruction addss
+---@syntax addss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example addss xmm0, xmm1
+
+--- Packed Double-FP Add/Subtract.
+---@instruction addsubpd
+---@syntax addsubpd xmm, xmm/m128
+---@provider NASM · PRESCOTT + SSE3
+---@example addsubpd xmm0, xmm1
+
+--- Packed Single-FP Add/Subtract.
+---@instruction addsubps
+---@syntax addsubps xmm, xmm/m128
+---@provider NASM · PRESCOTT + SSE3
+---@example addsubps xmm0, xmm1
+
+--- Perform One Round of an AES Decryption Flow.
+---@instruction aesdec
+---@syntax aesdec xmm, xmm/m128
+---@provider NASM · SSE + WESTMERE
+---@example aesdec xmm0, xmm1
+
+--- Perform Last Round of an AES Decryption Flow.
+---@instruction aesdeclast
+---@syntax aesdeclast xmm, xmm/m128
+---@provider NASM · SSE + WESTMERE
+---@example aesdeclast xmm0, xmm1
+
+--- Perform One Round of an AES Encryption Flow.
+---@instruction aesenc
+---@syntax aesenc xmm, xmm/m128
+---@provider NASM · SSE + WESTMERE
+---@example aesenc xmm0, xmm1
+
+--- Perform Last Round of an AES Encryption Flow.
+---@instruction aesenclast
+---@syntax aesenclast xmm, xmm/m128
+---@provider NASM · SSE + WESTMERE
+---@example aesenclast xmm0, xmm1
+
+--- Perform the AES InvMixColumn Transformation.
+---@instruction aesimc
+---@syntax aesimc xmm, xmm/m128
+---@provider NASM · SSE + WESTMERE
+---@example aesimc xmm0, xmm1
+
+--- AES Round Key Generation Assist.
+---@instruction aeskeygenassist
+---@syntax aeskeygenassist xmm, xmm/m128, imm8
+---@provider NASM · SSE + WESTMERE
+---@example aeskeygenassist xmm0, xmm1, 1
+
+--- Bitwise Logical AND NOT of Packed Double-Precision Floating-Point Values.
+---@instruction andnpd
+---@syntax andnpd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example andnpd xmm0, xmm1
+
+--- Bitwise Logical AND NOT of Packed Single-Precision Floating-Point Values.
+---@instruction andnps
+---@syntax andnps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example andnps xmm0, xmm1
+
+--- Bitwise Logical AND of Packed Double-Precision Floating-Point Values.
+---@instruction andpd
+---@syntax andpd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example andpd xmm0, xmm1
+
+--- Bitwise Logical AND of Packed Single-Precision Floating-Point Values.
+---@instruction andps
+---@syntax andps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example andps xmm0, xmm1
+
+--- Blend Packed Double Precision Floating-Point Values.
+---@instruction blendpd
+---@syntax blendpd xmm, xmm/m128, imm8
+---@provider NASM · SSE41
+---@example blendpd xmm0, xmm1, 1
+
+---  Blend Packed Single Precision Floating-Point Values.
+---@instruction blendps
+---@syntax blendps xmm, xmm/m128, imm8
+---@provider NASM · SSE41
+---@example blendps xmm0, xmm1, 1
+
+---  Variable Blend Packed Double Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSE41`
+---@instruction blendvpd
+---@syntax blendvpd xmm, xmm/m128, xmm0
+---@provider NASM · SSE41
+---@example blendvpd xmm0, xmm1, xmm0
+
+---  Variable Blend Packed Single Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSE41`
+---@instruction blendvps
+---@syntax blendvps xmm, xmm/m128, xmm0
+---@provider NASM · SSE41
+---@example blendvps xmm0, xmm1, xmm0
+
+--- Write back a dirty cache line, then invalidate the line containing the given address.
+---@instruction clflush
+---@syntax clflush m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example clflush [rax]
+
+--- Compare packed doubles for equal.
+---@instruction cmpeqpd
+---@syntax cmpeqpd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmpeqpd xmm0, xmm1
+
+--- Compare packed singles for equal.
+---@instruction cmpeqps
+---@syntax cmpeqps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example cmpeqps xmm0, xmm1
+
+--- Compare scalar doubles for equal.
+---@instruction cmpeqsd
+---@syntax cmpeqsd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmpeqsd xmm0, xmm1
+
+--- Compare scalar singles for equal.
+---@instruction cmpeqss
+---@syntax cmpeqss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example cmpeqss xmm0, xmm1
+
+--- Compare packed doubles for less or equal.
+---@instruction cmplepd
+---@syntax cmplepd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmplepd xmm0, xmm1
+
+--- Compare packed singles for less or equal.
+---@instruction cmpleps
+---@syntax cmpleps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example cmpleps xmm0, xmm1
+
+--- Compare scalar doubles for less or equal.
+---@instruction cmplesd
+---@syntax cmplesd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmplesd xmm0, xmm1
+
+--- Compare scalar singles for less or equal.
+---@instruction cmpless
+---@syntax cmpless xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example cmpless xmm0, xmm1
+
+--- Compare packed doubles for less.
+---@instruction cmpltpd
+---@syntax cmpltpd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmpltpd xmm0, xmm1
+
+--- Compare packed singles for less.
+---@instruction cmpltps
+---@syntax cmpltps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example cmpltps xmm0, xmm1
+
+--- Compare scalar doubles for less.
+---@instruction cmpltsd
+---@syntax cmpltsd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmpltsd xmm0, xmm1
+
+--- Compare scalar singles for less.
+---@instruction cmpltss
+---@syntax cmpltss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example cmpltss xmm0, xmm1
+
+--- Compare packed doubles for not equal.
+---@instruction cmpneqpd
+---@syntax cmpneqpd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmpneqpd xmm0, xmm1
+
+--- Compare packed singles for not equal.
+---@instruction cmpneqps
+---@syntax cmpneqps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example cmpneqps xmm0, xmm1
+
+--- Compare scalar doubles for not equal.
+---@instruction cmpneqsd
+---@syntax cmpneqsd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmpneqsd xmm0, xmm1
+
+--- Compare scalar singles for not equal.
+---@instruction cmpneqss
+---@syntax cmpneqss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example cmpneqss xmm0, xmm1
+
+--- Compare packed doubles for not less or equal.
+---@instruction cmpnlepd
+---@syntax cmpnlepd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmpnlepd xmm0, xmm1
+
+--- Compare packed singles for not less or equal.
+---@instruction cmpnleps
+---@syntax cmpnleps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example cmpnleps xmm0, xmm1
+
+--- Compare scalar doubles for not less or equal.
+---@instruction cmpnlesd
+---@syntax cmpnlesd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmpnlesd xmm0, xmm1
+
+--- Compare scalar singles for not less or equal.
+---@instruction cmpnless
+---@syntax cmpnless xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example cmpnless xmm0, xmm1
+
+--- Compare packed doubles for not less.
+---@instruction cmpnltpd
+---@syntax cmpnltpd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmpnltpd xmm0, xmm1
+
+--- Compare packed singles for not less.
+---@instruction cmpnltps
+---@syntax cmpnltps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example cmpnltps xmm0, xmm1
+
+--- Compare scalar doubles for not less.
+---@instruction cmpnltsd
+---@syntax cmpnltsd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmpnltsd xmm0, xmm1
+
+--- Compare scalar singles for not less.
+---@instruction cmpnltss
+---@syntax cmpnltss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example cmpnltss xmm0, xmm1
+
+--- Compare packed doubles for ordered.
+---@instruction cmpordpd
+---@syntax cmpordpd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmpordpd xmm0, xmm1
+
+--- Compare packed singles for ordered.
+---@instruction cmpordps
+---@syntax cmpordps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example cmpordps xmm0, xmm1
+
+--- Compare scalar doubles for ordered.
+---@instruction cmpordsd
+---@syntax cmpordsd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmpordsd xmm0, xmm1
+
+--- Compare scalar singles for ordered.
+---@instruction cmpordss
+---@syntax cmpordss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example cmpordss xmm0, xmm1
+
+--- Compare Packed Double-Precision Floating-Point Values.
+---@instruction cmppd
+---@syntax cmppd xmm, xmm/m128, imm8
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmppd xmm0, xmm1, 1
+
+--- Compare Packed Single-Precision Floating-Point Values.
+---@instruction cmpps
+---@syntax cmpps xmm, xmm/m128, imm8
+---@provider NASM · KATMAI + SSE
+---@example cmpps xmm0, xmm1, 1
+
+--- Compare Scalar Single-Precision Floating-Point Values.
+---@instruction cmpss
+---@syntax cmpss xmm, xmm/m32, imm8
+---@provider NASM · KATMAI + SSE
+---@example cmpss xmm0, xmm1, 1
+
+--- Compare packed doubles for unordered.
+---@instruction cmpunordpd
+---@syntax cmpunordpd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmpunordpd xmm0, xmm1
+
+--- Compare packed singles for unordered.
+---@instruction cmpunordps
+---@syntax cmpunordps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example cmpunordps xmm0, xmm1
+
+--- Compare scalar doubles for unordered.
+---@instruction cmpunordsd
+---@syntax cmpunordsd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cmpunordsd xmm0, xmm1
+
+--- Compare scalar singles for unordered.
+---@instruction cmpunordss
+---@syntax cmpunordss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example cmpunordss xmm0, xmm1
+
+--- Compare Scalar Ordered Double-Precision Floating-Point Values and Set EFLAGS.
+---@instruction comisd
+---@syntax comisd xmm, xmm/m64
+---@provider NASM · SSE2 + WILLAMETTE
+---@example comisd xmm0, xmm1
+
+--- Compare Scalar Ordered Single-Precision Floating-Point Values and Set EFLAGS.
+---@instruction comiss
+---@syntax comiss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example comiss xmm0, xmm1
+
+--- Accumulate CRC32 Value.
+---
+--- Other operand forms
+---
+--- - `r32, r/m16 · APX + LONG + SSE42 + X86_64`
+--- - `r32, r/m16 · SSE42`
+--- - `r32, r/m32 · APX + LONG + SSE42 + X86_64`
+--- - `r32, r/m32 · SSE42`
+--- - `r32, r/m64 · APX + LONG + SSE42 + X86_64`
+--- - `r32, r/m8 · APX + LONG + SSE42 + X86_64`
+--- - `r32, r/m8 · SSE42`
+--- - `r64, r/m16 · APX + LONG + SSE42 + X86_64`
+--- - `r64, r/m16 · LONG + SSE42 + X86_64`
+--- - `r64, r/m32 · APX + LONG + SSE42 + X86_64`
+--- - `r64, r/m32 · LONG + SSE42 + X86_64`
+--- - `r64, r/m64 · APX + LONG + SSE42 + X86_64`
+--- - `r64, r/m64 · LONG + SSE42 + X86_64`
+--- - `r64, r/m8 · APX + LONG + SSE42 + X86_64`
+--- - `r64, r/m8 · LONG + SSE42 + X86_64`
+---@instruction crc32
+---@syntax crc32 r32, r/m64
+---@provider NASM · LONG + SSE42 + X86_64
+---@example crc32 eax, rcx
+
+--- Convert Packed Dword Integers to Packed Double-Precision FP Values.
+---@instruction cvtdq2pd
+---@syntax cvtdq2pd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvtdq2pd xmm0, xmm1
+
+--- Convert Packed Dword Integers to Packed Single-Precision FP Values.
+---@instruction cvtdq2ps
+---@syntax cvtdq2ps xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvtdq2ps xmm0, xmm1
+
+--- Convert Packed Double-Precision FP Values to Packed Dword Integers.
+---@instruction cvtpd2dq
+---@syntax cvtpd2dq xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvtpd2dq xmm0, xmm1
+
+--- Convert Packed Double-Precision FP Values to Packed Dword Integers.
+---@instruction cvtpd2pi
+---@syntax cvtpd2pi mm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvtpd2pi mm0, xmm1
+
+--- Convert Packed Double-Precision FP Values to Packed Single-Precision FP Values.
+---@instruction cvtpd2ps
+---@syntax cvtpd2ps xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvtpd2ps xmm0, xmm1
+
+--- Convert Packed Dword Integers to Packed Double-Precision FP Values.
+---@instruction cvtpi2pd
+---@syntax cvtpi2pd xmm, mm/m64
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvtpi2pd xmm0, mm1
+
+--- Convert Packed Dword Integers to Packed Single-Precision FP Values.
+---@instruction cvtpi2ps
+---@syntax cvtpi2ps xmm, mm/m64
+---@provider NASM · KATMAI + MMX + SSE
+---@example cvtpi2ps xmm0, mm1
+
+--- Convert Packed Single-Precision FP Values to Packed Dword Integers.
+---@instruction cvtps2dq
+---@syntax cvtps2dq xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvtps2dq xmm0, xmm1
+
+--- Convert Packed Single-Precision FP Values to Packed Double-Precision FP Values.
+---@instruction cvtps2pd
+---@syntax cvtps2pd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvtps2pd xmm0, xmm1
+
+--- Convert Packed Single-Precision FP Values to Packed Dword Integers.
+---@instruction cvtps2pi
+---@syntax cvtps2pi mm, xmm/m64
+---@provider NASM · KATMAI + MMX + SSE
+---@example cvtps2pi mm0, xmm1
+
+--- Convert Scalar Double-Precision FP Value to Integer.
+---
+--- Other operand forms
+---
+--- - `r64, xmm/m64 · LONG + SSE2 + X86_64`
+---@instruction cvtsd2si
+---@syntax cvtsd2si r32, xmm/m64
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvtsd2si eax, xmm1
+
+--- Convert Scalar Double-Precision FP Value to Scalar Single-Precision FP Value.
+---@instruction cvtsd2ss
+---@syntax cvtsd2ss xmm, xmm/m64
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvtsd2ss xmm0, xmm1
+
+--- Convert Dword Integer to Scalar Double-Precision FP Value.
+---
+--- Other operand forms
+---
+--- - `xmm, r/m64 · LONG + SSE2 + X86_64`
+---@instruction cvtsi2sd
+---@syntax cvtsi2sd xmm, r/m32
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvtsi2sd xmm0, ecx
+
+--- Convert Dword Integer to Scalar Single-Precision FP Value.
+---
+--- Other operand forms
+---
+--- - `xmm, r/m64 · LONG + SSE + X86_64`
+---@instruction cvtsi2ss
+---@syntax cvtsi2ss xmm, r/m32
+---@provider NASM · KATMAI + SSE
+---@example cvtsi2ss xmm0, ecx
+
+--- Convert Scalar Single-Precision FP Value to Scalar Double-Precision FP Value.
+---@instruction cvtss2sd
+---@syntax cvtss2sd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvtss2sd xmm0, xmm1
+
+--- Convert Scalar Single-Precision FP Value to Dword Integer.
+---
+--- Other operand forms
+---
+--- - `r64, xmm/m32 · LONG + SSE + X86_64`
+---@instruction cvtss2si
+---@syntax cvtss2si r32, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example cvtss2si eax, xmm1
+
+--- Convert with Truncation Packed Double-Precision FP Values to Packed Dword Integers.
+---@instruction cvttpd2dq
+---@syntax cvttpd2dq xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvttpd2dq xmm0, xmm1
+
+--- Convert with Truncation Packed Double-Precision FP Values to Packed Dword Integers.
+---@instruction cvttpd2pi
+---@syntax cvttpd2pi mm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvttpd2pi mm0, xmm1
+
+--- Convert with Truncation Packed Single-Precision FP Values to Packed Dword Integers.
+---@instruction cvttps2dq
+---@syntax cvttps2dq xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvttps2dq xmm0, xmm1
+
+--- Convert with Truncation Packed Single-Precision FP Values to Packed Dword Integers.
+---@instruction cvttps2pi
+---@syntax cvttps2pi mm, xmm/m64
+---@provider NASM · KATMAI + MMX + SSE
+---@example cvttps2pi mm0, xmm1
+
+--- Convert with Truncation Scalar Double-Precision FP Value to Signed Integer.
+---
+--- Other operand forms
+---
+--- - `r64, xmm/m64 · LONG + SSE2 + X86_64`
+---@instruction cvttsd2si
+---@syntax cvttsd2si r32, xmm/m64
+---@provider NASM · SSE2 + WILLAMETTE
+---@example cvttsd2si eax, xmm1
+
+--- Convert with Truncation Scalar Single-Precision FP Value to Dword Integer.
+---
+--- Other operand forms
+---
+--- - `r64, xmm/m32 · LONG + SSE + X86_64`
+---@instruction cvttss2si
+---@syntax cvttss2si r32, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example cvttss2si eax, xmm1
+
+--- Divide Packed Double-Precision Floating-Point Values.
+---@instruction divpd
+---@syntax divpd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example divpd xmm0, xmm1
+
+--- Divide Packed Single-Precision Floating-Point Values.
+---@instruction divps
+---@syntax divps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example divps xmm0, xmm1
+
+--- Divide Scalar Double-Precision Floating-Point Values.
+---@instruction divsd
+---@syntax divsd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example divsd xmm0, xmm1
+
+--- Divide Scalar Single-Precision Floating-Point Values.
+---@instruction divss
+---@syntax divss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example divss xmm0, xmm1
+
+--- Dot Product of Packed Double Precision Floating-Point Values.
+---@instruction dppd
+---@syntax dppd xmm, xmm/m128, imm8
+---@provider NASM · SSE41
+---@example dppd xmm0, xmm1, 1
+
+--- Dot Product of Packed Single Precision Floating-Point Values.
+---@instruction dpps
+---@syntax dpps xmm, xmm/m128, imm8
+---@provider NASM · SSE41
+---@example dpps xmm0, xmm1, 1
+
+--- Mark all x87 stack slots empty after MMX operations so x87 instructions can resume.
+---@instruction emms
+---@syntax emms
+---@provider NASM · MMX + PENT
+---@example emms
+
+--- Extract Packed Single Precision Floating-Point Value.
+---
+--- Other operand forms
+---
+--- - `r/m32, xmm, imm8 · SSE41`
+---@instruction extractps
+---@syntax extractps r64, xmm, imm8
+---@provider NASM · LONG + SSE41 + X86_64
+---@example extractps rax, xmm1, 1
+
+--- Extract a bit field from the low quadword and place it at the least significant end.
+---
+--- Other operand forms
+---
+--- - `xmm, imm, imm · AMD + SSE4A`
+---@instruction extrq
+---@syntax extrq xmm, xmm
+---@provider NASM · AMD + SSE4A
+---@example extrq xmm0, xmm1
+
+--- Galois Field (2^8) Affine Inverse Transformation.
+---@instruction gf2p8affineinvqb
+---@syntax gf2p8affineinvqb xmm, xmm/m128, imm8
+---@provider NASM · GFNI + SSE
+---@example gf2p8affineinvqb xmm0, xmm1, 1
+
+--- Galois Field (2^8) Affine Transformation.
+---@instruction gf2p8affineqb
+---@syntax gf2p8affineqb xmm, xmm/m128, imm8
+---@provider NASM · GFNI + SSE
+---@example gf2p8affineqb xmm0, xmm1, 1
+
+--- Galois Field Multiply Bytes.
+---@instruction gf2p8mulb
+---@syntax gf2p8mulb xmm, xmm/m128
+---@provider NASM · GFNI + SSE
+---@example gf2p8mulb xmm0, xmm1
+
+--- Packed Double-FP Horizontal Add.
+---@instruction haddpd
+---@syntax haddpd xmm, xmm/m128
+---@provider NASM · PRESCOTT + SSE3
+---@example haddpd xmm0, xmm1
+
+--- Packed Single-FP Horizontal Add.
+---@instruction haddps
+---@syntax haddps xmm, xmm/m128
+---@provider NASM · PRESCOTT + SSE3
+---@example haddps xmm0, xmm1
+
+--- Packed Double-FP Horizontal Subtract.
+---@instruction hsubpd
+---@syntax hsubpd xmm, xmm/m128
+---@provider NASM · PRESCOTT + SSE3
+---@example hsubpd xmm0, xmm1
+
+--- Packed Single-FP Horizontal Subtract.
+---@instruction hsubps
+---@syntax hsubps xmm, xmm/m128
+---@provider NASM · PRESCOTT + SSE3
+---@example hsubps xmm0, xmm1
+
+--- Insert Packed Single Precision Floating-Point Value.
+---@instruction insertps
+---@syntax insertps xmm, xmm/m32, imm8
+---@provider NASM · SSE41
+---@example insertps xmm0, xmm1, 1
+
+--- Insert low source bits into a field of the destination quadword selected by a length and index.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, imm, imm · AMD + SSE4A`
+---@instruction insertq
+---@syntax insertq xmm, xmm
+---@provider NASM · AMD + SSE4A
+---@example insertq xmm0, xmm1
+
+--- Load Unaligned Integer 128 Bits.
+---@instruction lddqu
+---@syntax lddqu xmm, m128
+---@provider NASM · PRESCOTT + SSE3
+---@example lddqu xmm0, oword [rax]
+
+--- Load SIMD floating-point status, exception masks and rounding controls from the specified doubleword.
+---@instruction ldmxcsr
+---@syntax ldmxcsr m32
+---@provider NASM · KATMAI + SSE
+---@example ldmxcsr dword [rax]
+
+--- Store Selected Bytes of Double Quadword.
+---@instruction maskmovdqu
+---@syntax maskmovdqu xmm, xmm
+---@provider NASM · SSE2 + WILLAMETTE
+---@example maskmovdqu xmm0, xmm1
+
+--- Store Selected Bytes of Quadword.
+---@instruction maskmovq
+---@syntax maskmovq mm, mm
+---@provider NASM · KATMAI + MMX
+---@example maskmovq mm0, mm1
+
+--- Return Maximum Packed Double-Precision Floating-Point Values.
+---@instruction maxpd
+---@syntax maxpd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example maxpd xmm0, xmm1
+
+--- Return Maximum Packed Single-Precision Floating-Point Values.
+---@instruction maxps
+---@syntax maxps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example maxps xmm0, xmm1
+
+--- Return Maximum Scalar Double-Precision Floating-Point Value.
+---@instruction maxsd
+---@syntax maxsd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example maxsd xmm0, xmm1
+
+--- Return Maximum Scalar Single-Precision Floating-Point Value.
+---@instruction maxss
+---@syntax maxss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example maxss xmm0, xmm1
+
+--- Return Minimum Packed Double-Precision Floating-Point Values.
+---@instruction minpd
+---@syntax minpd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example minpd xmm0, xmm1
+
+--- Return Minimum Packed Single-Precision Floating-Point Values.
+---@instruction minps
+---@syntax minps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example minps xmm0, xmm1
+
+--- Return Minimum Scalar Double-Precision Floating-Point Value.
+---@instruction minsd
+---@syntax minsd xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example minsd xmm0, xmm1
+
+--- Return Minimum Scalar Single-Precision Floating-Point Value.
+---@instruction minss
+---@syntax minss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example minss xmm0, xmm1
+
+--- Move Aligned Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm/m128, xmm · SSE2 + WILLAMETTE`
+---@instruction movapd
+---@syntax movapd xmm, xmm/m128
+---@provider NASM · SSE2 + WILLAMETTE
+---@example movapd xmm0, xmm1
+
+--- Move Aligned Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm/m128, xmm · KATMAI + SSE`
+---@instruction movaps
+---@syntax movaps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example movaps xmm0, xmm1
+
+--- Transfer 32 bits between a SIMD register and memory or a general-purpose register.
+---
+--- Other operand forms
+---
+--- - `k, k/m32 · AVX512BW`
+--- - `k, r32 · AVX512BW`
+--- - `m, xmm · SSE2 + WILLAMETTE`
+--- - `m32, k · AVX512BW`
+--- - `mm, r/m64 · LONG + MMX + X86_64`
+--- - `r/m32, mm · MMX + PENT`
+--- - `r/m32, xmm · SSE2 + WILLAMETTE`
+--- - `r/m64, mm · LONG + MMX + X86_64`
+--- - `r32, k · AVX512BW`
+--- - `xmm, m · SSE2 + WILLAMETTE`
+--- - `xmm, r/m32 · SSE2 + WILLAMETTE`
+---@instruction movd
+---@syntax movd mm, r/m32
+---@provider NASM · MMX + PENT
+---@example movd mm0, ecx
+
+--- Move One Double-FP and Duplicate.
+---@instruction movddup
+---@syntax movddup xmm, xmm/m64
+---@provider NASM · PRESCOTT + SSE3
+---@example movddup xmm0, xmm1
+
+--- Move Quadword from XMM to MMX Technology Register.
+---@instruction movdq2q
+---@syntax movdq2q mm, xmm
+---@provider NASM · SSE2 + WILLAMETTE
+---@example movdq2q mm0, xmm1
+
+--- Move Aligned Double Quadword.
+---
+--- Other operand forms
+---
+--- - `xmm/m128, xmm · SSE2 + WILLAMETTE`
+---@instruction movdqa
+---@syntax movdqa xmm, xmm/m128
+---@provider NASM · SSE2 + WILLAMETTE
+---@example movdqa xmm0, xmm1
+
+--- Move Unaligned Double Quadword.
+---
+--- Other operand forms
+---
+--- - `xmm/m128, xmm · SSE2 + WILLAMETTE`
+---@instruction movdqu
+---@syntax movdqu xmm, xmm/m128
+---@provider NASM · SSE2 + WILLAMETTE
+---@example movdqu xmm0, xmm1
+
+--- Move Packed Single-Precision Floating-Point Values High to Low.
+---@instruction movhlps
+---@syntax movhlps xmm, xmm
+---@provider NASM · KATMAI + SSE
+---@example movhlps xmm0, xmm1
+
+--- Move High Packed Double-Precision Floating-Point Value.
+---
+--- Other operand forms
+---
+--- - `xmm, m64 · SSE2 + WILLAMETTE`
+---@instruction movhpd
+---@syntax movhpd m64, xmm
+---@provider NASM · SSE2 + WILLAMETTE
+---@example movhpd qword [rax], xmm1
+
+--- Move High Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `m64, xmm · KATMAI + SSE`
+---@instruction movhps
+---@syntax movhps xmm, m64
+---@provider NASM · KATMAI + SSE
+---@example movhps xmm0, qword [rax]
+
+--- Move Packed Single-Precision Floating-Point Values Low to High.
+---@instruction movlhps
+---@syntax movlhps xmm, xmm
+---@provider NASM · KATMAI + SSE
+---@example movlhps xmm0, xmm1
+
+--- Move Low Packed Double-Precision Floating-Point Value.
+---
+--- Other operand forms
+---
+--- - `xmm, m64 · SSE2 + WILLAMETTE`
+---@instruction movlpd
+---@syntax movlpd m64, xmm
+---@provider NASM · SSE2 + WILLAMETTE
+---@example movlpd qword [rax], xmm1
+
+--- Move Low Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `m64, xmm · KATMAI + SSE`
+---@instruction movlps
+---@syntax movlps xmm, m64
+---@provider NASM · KATMAI + SSE
+---@example movlps xmm0, qword [rax]
+
+--- Extract Packed Double-Precision Floating-Point Sign Mask.
+---
+--- Other operand forms
+---
+--- - `r64, xmm · LONG + SSE2 + X86_64`
+---@instruction movmskpd
+---@syntax movmskpd r32, xmm
+---@provider NASM · SSE2 + WILLAMETTE
+---@example movmskpd eax, xmm1
+
+--- Extract Packed Single-Precision Floating-Point Sign Mask.
+---
+--- Other operand forms
+---
+--- - `r64, xmm · LONG + SSE + X86_64`
+---@instruction movmskps
+---@syntax movmskps r32, xmm
+---@provider NASM · KATMAI + SSE
+---@example movmskps eax, xmm1
+
+--- Store Double Quadword Using Non-Temporal Hint.
+---@instruction movntdq
+---@syntax movntdq m, xmm
+---@provider NASM · SSE2 + WILLAMETTE
+---@example movntdq [rax], xmm1
+
+--- Load Double Quadword Non-Temporal Aligned Hint.
+---@instruction movntdqa
+---@syntax movntdqa xmm, m128
+---@provider NASM · SSE41
+---@example movntdqa xmm0, oword [rax]
+
+--- Store Packed Double-Precision Floating-Point Values Using Non-Temporal Hint.
+---@instruction movntpd
+---@syntax movntpd m, xmm
+---@provider NASM · SSE2 + WILLAMETTE
+---@example movntpd [rax], xmm1
+
+--- Store Packed Single-Precision Floating-Point Values Using Non-Temporal Hint.
+---@instruction movntps
+---@syntax movntps m128, xmm
+---@provider NASM · KATMAI + SSE
+---@example movntps oword [rax], xmm1
+
+--- Store of Quadword Using Non-Temporal Hint.
+---@instruction movntq
+---@syntax movntq m, mm
+---@provider NASM · KATMAI + MMX
+---@example movntq [rax], mm1
+
+--- Store Scalar Double-Precision Floating-Point Values Using Non-Temporal Hint.
+---@instruction movntsd
+---@syntax movntsd m64, xmm
+---@provider NASM · AMD + SSE4A
+---@example movntsd qword [rax], xmm1
+
+--- Store Scalar Single-Precision Floating-Point Values Using Non-Temporal Hint.
+---@instruction movntss
+---@syntax movntss m32, xmm
+---@provider NASM · AMD + SSE4A
+---@example movntss dword [rax], xmm1
+
+--- Copy a quadword between MMX or XMM registers or between a register and memory.
+---
+--- Other operand forms
+---
+--- - `k, k/m64 · AVX512BW`
+--- - `k, r64 · AVX512BW + LONG + X86_64`
+--- - `m, xmm · SSE2 + WILLAMETTE`
+--- - `m64, k · AVX512BW`
+--- - `mm, r/m64 · LONG + MMX + X86_64`
+--- - `mm/m64, mm · MMX + PENT`
+--- - `r/m64, mm · LONG + MMX + X86_64`
+--- - `r/m64, xmm · LONG + SSE2 + X86_64`
+--- - `r64, k · AVX512BW + LONG + X86_64`
+--- - `xmm, m · SSE2 + WILLAMETTE`
+--- - `xmm, r/m64 · LONG + SSE2 + X86_64`
+--- - `xmm, xmm · SSE2 + WILLAMETTE`
+---@instruction movq
+---@syntax movq mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example movq mm0, mm1
+
+--- Move Quadword from MMX Technology to XMM Register.
+---@instruction movq2dq
+---@syntax movq2dq xmm, mm
+---@provider NASM · SSE2 + WILLAMETTE
+---@example movq2dq xmm0, mm1
+
+--- Move Packed Single-FP High and Duplicate.
+---@instruction movshdup
+---@syntax movshdup xmm, xmm/m128
+---@provider NASM · PRESCOTT + SSE3
+---@example movshdup xmm0, xmm1
+
+--- Move Packed Single-FP Low and Duplicate.
+---@instruction movsldup
+---@syntax movsldup xmm, xmm/m128
+---@provider NASM · PRESCOTT + SSE3
+---@example movsldup xmm0, xmm1
+
+--- Move Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm/m32, xmm · KATMAI + SSE`
+---@instruction movss
+---@syntax movss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example movss xmm0, xmm1
+
+--- Move Unaligned Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm/m128, xmm · SSE2 + WILLAMETTE`
+---@instruction movupd
+---@syntax movupd xmm, xmm/m128
+---@provider NASM · SSE2 + WILLAMETTE
+---@example movupd xmm0, xmm1
+
+--- Move Unaligned Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm/m128, xmm · KATMAI + SSE`
+---@instruction movups
+---@syntax movups xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example movups xmm0, xmm1
+
+--- Compute Multiple Packed Sums of Absolute Difference.
+---@instruction mpsadbw
+---@syntax mpsadbw xmm, xmm/m128, imm8
+---@provider NASM · SSE41
+---@example mpsadbw xmm0, xmm1, 1
+
+--- Multiply Packed Double-Precision Floating-Point Values.
+---@instruction mulpd
+---@syntax mulpd xmm, xmm/m128
+---@provider NASM · SSE2 + WILLAMETTE
+---@example mulpd xmm0, xmm1
+
+--- Multiply Packed Single-Precision Floating-Point Values.
+---@instruction mulps
+---@syntax mulps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example mulps xmm0, xmm1
+
+--- Multiply Scalar Double-Precision Floating-Point Values.
+---@instruction mulsd
+---@syntax mulsd xmm, xmm/m64
+---@provider NASM · SSE2 + WILLAMETTE
+---@example mulsd xmm0, xmm1
+
+--- Multiply Scalar Single-Precision Floating-Point Values.
+---@instruction mulss
+---@syntax mulss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example mulss xmm0, xmm1
+
+--- Bitwise Logical OR of Double-Precision Floating-Point Values.
+---@instruction orpd
+---@syntax orpd xmm, xmm/m128
+---@provider NASM · SSE2 + WILLAMETTE
+---@example orpd xmm0, xmm1
+
+--- Bitwise Logical OR of Single-Precision Floating-Point Values.
+---@instruction orps
+---@syntax orps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example orps xmm0, xmm1
+
+--- Packed Absolute Value of Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction pabsb
+---@syntax pabsb mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example pabsb mm0, mm1
+
+--- Packed Absolute Value of Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction pabsd
+---@syntax pabsd mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example pabsd mm0, mm1
+
+--- Packed Absolute Value of Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction pabsw
+---@syntax pabsw mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example pabsw mm0, mm1
+
+--- Pack Doublewords into Words with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction packssdw
+---@syntax packssdw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example packssdw mm0, mm1
+
+--- Pack Words into Bytes with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction packsswb
+---@syntax packsswb mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example packsswb mm0, mm1
+
+--- Pack Doublewords into Words with Unsigned Saturation.
+---@instruction packusdw
+---@syntax packusdw xmm, xmm/m128
+---@provider NASM · SSE41
+---@example packusdw xmm0, xmm1
+
+--- Pack Words into Bytes with Unsigned Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction packuswb
+---@syntax packuswb mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example packuswb mm0, mm1
+
+--- Add Packed Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction paddb
+---@syntax paddb mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example paddb mm0, mm1
+
+--- Add Packed Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction paddd
+---@syntax paddd mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example paddd mm0, mm1
+
+--- Add Packed Quadword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction paddq
+---@syntax paddq mm, mm/m64
+---@provider NASM · MMX + WILLAMETTE
+---@example paddq mm0, mm1
+
+--- Add Packed Signed Byte Integers with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction paddsb
+---@syntax paddsb mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example paddsb mm0, mm1
+
+--- Add packed 16-bit integers with saturation.
+---@instruction paddsiw
+---@syntax paddsiw mm, mm/m64
+---@provider NASM · CYRIX + MMX + PENT
+---@example paddsiw mm0, mm1
+
+--- Add Packed Signed Word Integers with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction paddsw
+---@syntax paddsw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example paddsw mm0, mm1
+
+--- Add Packed Unsigned Byte Integers with Unsigned Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction paddusb
+---@syntax paddusb mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example paddusb mm0, mm1
+
+--- Add Packed Unsigned Word Integers with Unsigned Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction paddusw
+---@syntax paddusw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example paddusw mm0, mm1
+
+--- Add Packed Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction paddw
+---@syntax paddw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example paddw mm0, mm1
+
+--- Join the destination and source, shift right by the immediate byte count and retain the low part.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m, imm · SSSE3`
+---@instruction palignr
+---@syntax palignr mm, mm/m64, imm
+---@provider NASM · MMX + SSSE3
+---@example palignr mm0, mm1, 1
+
+--- Packed Bitwise Logical AND.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pand
+---@syntax pand mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example pand mm0, mm1
+
+--- Packed Bitwise Logical AND NOT.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pandn
+---@syntax pandn mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example pandn mm0, mm1
+
+--- Average packed unsigned bytes.
+---@instruction paveb
+---@syntax paveb mm, mm/m64
+---@provider NASM · CYRIX + MMX + PENT
+---@example paveb mm0, mm1
+
+--- Average Packed Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pavgb
+---@syntax pavgb mm, mm/m64
+---@provider NASM · KATMAI + MMX
+---@example pavgb mm0, mm1
+
+--- Average Packed Byte Integers.
+---@instruction pavgusb
+---@syntax pavgusb mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pavgusb mm0, mm1
+
+--- Average Packed Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pavgw
+---@syntax pavgw mm, mm/m64
+---@provider NASM · KATMAI + MMX
+---@example pavgw mm0, mm1
+
+--- Variable Blend Packed Bytes.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSE41`
+---@instruction pblendvb
+---@syntax pblendvb xmm, xmm/m, xmm0
+---@provider NASM · SSE41
+---@example pblendvb xmm0, xmm1, xmm0
+
+--- Copy each word selected by a set immediate bit from the source, retaining the other destination words.
+---@instruction pblendw
+---@syntax pblendw xmm, xmm/m128, imm8
+---@provider NASM · SSE41
+---@example pblendw xmm0, xmm1, 1
+
+--- Carry-less multiply of the high and high 64-bit halves.
+---@instruction pclmulhqhqdq
+---@syntax pclmulhqhqdq xmm, xmm/m128
+---@provider NASM · SSE + WESTMERE
+---@example pclmulhqhqdq xmm0, xmm1
+
+--- Carry-less multiply of the low and high 64-bit halves.
+---@instruction pclmulhqlqdq
+---@syntax pclmulhqlqdq xmm, xmm/m128
+---@provider NASM · SSE + WESTMERE
+---@example pclmulhqlqdq xmm0, xmm1
+
+--- Carry-less multiply of the high and low 64-bit halves.
+---@instruction pclmullqhqdq
+---@syntax pclmullqhqdq xmm, xmm/m128
+---@provider NASM · SSE + WESTMERE
+---@example pclmullqhqdq xmm0, xmm1
+
+--- Carry-less multiply of the low and low 64-bit halves.
+---@instruction pclmullqlqdq
+---@syntax pclmullqlqdq xmm, xmm/m128
+---@provider NASM · SSE + WESTMERE
+---@example pclmullqlqdq xmm0, xmm1
+
+--- Carry-Less Quadword Multiplication.
+---@instruction pclmulqdq
+---@syntax pclmulqdq xmm, xmm/m128, imm8
+---@provider NASM · SSE + WESTMERE
+---@example pclmulqdq xmm0, xmm1, 1
+
+--- Compare Packed Byte Data for Equality.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pcmpeqb
+---@syntax pcmpeqb mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example pcmpeqb mm0, mm1
+
+--- Compare Packed Doubleword Data for Equality.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pcmpeqd
+---@syntax pcmpeqd mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example pcmpeqd mm0, mm1
+
+--- Compare Packed Quadword Data for Equality.
+---@instruction pcmpeqq
+---@syntax pcmpeqq xmm, xmm/m128
+---@provider NASM · SSE41
+---@example pcmpeqq xmm0, xmm1
+
+--- Compare Packed Word Data for Equality.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pcmpeqw
+---@syntax pcmpeqw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example pcmpeqw mm0, mm1
+
+--- Packed Compare Explicit Length Strings, Return Index.
+---@instruction pcmpestri
+---@syntax pcmpestri xmm, xmm/m128, imm8
+---@provider NASM · SSE42
+---@example pcmpestri xmm0, xmm1, 1
+
+--- Packed Compare Explicit Length Strings, Return Mask.
+---@instruction pcmpestrm
+---@syntax pcmpestrm xmm, xmm/m128, imm8
+---@provider NASM · SSE42
+---@example pcmpestrm xmm0, xmm1, 1
+
+--- Compare Packed Signed Byte Integers for Greater Than.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pcmpgtb
+---@syntax pcmpgtb mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example pcmpgtb mm0, mm1
+
+--- Compare Packed Signed Doubleword Integers for Greater Than.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pcmpgtd
+---@syntax pcmpgtd mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example pcmpgtd mm0, mm1
+
+--- Compare Packed Data for Greater Than.
+---@instruction pcmpgtq
+---@syntax pcmpgtq xmm, xmm/m128
+---@provider NASM · SSE42
+---@example pcmpgtq xmm0, xmm1
+
+--- Compare Packed Signed Word Integers for Greater Than.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pcmpgtw
+---@syntax pcmpgtw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example pcmpgtw mm0, mm1
+
+--- Packed Compare Implicit Length Strings, Return Index.
+---@instruction pcmpistri
+---@syntax pcmpistri xmm, xmm/m128, imm8
+---@provider NASM · SSE42
+---@example pcmpistri xmm0, xmm1, 1
+
+--- Packed Compare Implicit Length Strings, Return Mask.
+---@instruction pcmpistrm
+---@syntax pcmpistrm xmm, xmm/m128, imm8
+---@provider NASM · SSE42
+---@example pcmpistrm xmm0, xmm1, 1
+
+--- Accumulate differences between packed unsigned bytes.
+---@instruction pdistib
+---@syntax pdistib mm, m
+---@provider NASM · CYRIX + MMX + PENT
+---@example pdistib mm0, [rax]
+
+--- Extract one of the packed bytes using the lane index in the immediate.
+---
+--- Other operand forms
+---
+--- - `m8, xmm, imm8 · SSE41`
+--- - `r32, xmm, imm8 · SSE41`
+---@instruction pextrb
+---@syntax pextrb r64, xmm, imm8
+---@provider NASM · LONG + SSE41 + X86_64
+---@example pextrb rax, xmm1, 1
+
+--- Extract one of the packed doublewords using the lane index in the immediate.
+---@instruction pextrd
+---@syntax pextrd r/m32, xmm, imm8
+---@provider NASM · SSE41
+---@example pextrd eax, xmm1, 1
+
+--- Extract one of the packed quadwords using the lane index in the immediate.
+---@instruction pextrq
+---@syntax pextrq r/m64, xmm, imm8
+---@provider NASM · LONG + SSE41 + X86_64
+---@example pextrq rax, xmm1, 1
+
+--- Extract one of the packed words using the lane index in the immediate.
+---
+--- Other operand forms
+---
+--- - `m16, xmm, imm8 · SSE41`
+--- - `r32, xmm, imm · SSE2 + WILLAMETTE`
+--- - `r32, xmm, imm8 · SSE41`
+--- - `r64, xmm, imm · LONG + SSE2 + X86_64`
+--- - `r64, xmm, imm8 · LONG + SSE41 + X86_64`
+---@instruction pextrw
+---@syntax pextrw r32, mm, imm
+---@provider NASM · KATMAI + MMX
+---@example pextrw eax, mm1, 1
+
+--- Packed Floating-Point to Integer Doubleword Converson.
+---@instruction pf2id
+---@syntax pf2id mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pf2id mm0, mm1
+
+--- Packed Floating-Point to Integer Word Conversion.
+---@instruction pf2iw
+---@syntax pf2iw mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pf2iw mm0, mm1
+
+--- Packed Floating-Point Accumulate.
+---@instruction pfacc
+---@syntax pfacc mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfacc mm0, mm1
+
+--- Packed Floating-Point Add.
+---@instruction pfadd
+---@syntax pfadd mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfadd mm0, mm1
+
+--- Packed Floating-Point Compare for Equal.
+---@instruction pfcmpeq
+---@syntax pfcmpeq mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfcmpeq mm0, mm1
+
+--- Packed Floating-Point Compare for Greater or Equal.
+---@instruction pfcmpge
+---@syntax pfcmpge mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfcmpge mm0, mm1
+
+--- Packed Floating-Point Compare for Greater Than.
+---@instruction pfcmpgt
+---@syntax pfcmpgt mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfcmpgt mm0, mm1
+
+--- Packed Floating-Point Maximum.
+---@instruction pfmax
+---@syntax pfmax mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfmax mm0, mm1
+
+--- Packed Floating-Point Minimum.
+---@instruction pfmin
+---@syntax pfmin mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfmin mm0, mm1
+
+--- Packed Floating-Point Multiply.
+---@instruction pfmul
+---@syntax pfmul mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfmul mm0, mm1
+
+--- Packed Floating-Point Negative Accumulate.
+---@instruction pfnacc
+---@syntax pfnacc mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfnacc mm0, mm1
+
+--- Packed Floating-Point Positive-Negative Accumulate.
+---@instruction pfpnacc
+---@syntax pfpnacc mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfpnacc mm0, mm1
+
+--- Packed Floating-Point Reciprocal Approximation.
+---@instruction pfrcp
+---@syntax pfrcp mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfrcp mm0, mm1
+
+--- Packed Floating-Point Reciprocal Iteration 1.
+---@instruction pfrcpit1
+---@syntax pfrcpit1 mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfrcpit1 mm0, mm1
+
+--- Packed Floating-Point Reciprocal Iteration 2.
+---@instruction pfrcpit2
+---@syntax pfrcpit2 mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfrcpit2 mm0, mm1
+
+--- Packed Floating-Point Reciprocal Approximation Vector.
+---@instruction pfrcpv
+---@syntax pfrcpv mm, mm/m64
+---@provider NASM · 3DNOW + CYRIX + PENT
+---@example pfrcpv mm0, mm1
+
+--- Packed Floating-Point Reciprocal Square Root Iteration 1.
+---@instruction pfrsqit1
+---@syntax pfrsqit1 mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfrsqit1 mm0, mm1
+
+--- Packed Floating-Point Reciprocal Square Root Approximation.
+---@instruction pfrsqrt
+---@syntax pfrsqrt mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfrsqrt mm0, mm1
+
+--- Packed Floating-Point Reciprocal Square Root Approximation Vector.
+---@instruction pfrsqrtv
+---@syntax pfrsqrtv mm, mm/m64
+---@provider NASM · 3DNOW + CYRIX + PENT
+---@example pfrsqrtv mm0, mm1
+
+--- Packed Floating-Point Subtract.
+---@instruction pfsub
+---@syntax pfsub mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfsub mm0, mm1
+
+--- Packed Floating-Point Subtract Reverse.
+---@instruction pfsubr
+---@syntax pfsubr mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pfsubr mm0, mm1
+
+--- Packed Horizontal Add Doubleword Integer.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction phaddd
+---@syntax phaddd mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example phaddd mm0, mm1
+
+--- Packed Horizontal Add Signed Word Integers with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction phaddsw
+---@syntax phaddsw mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example phaddsw mm0, mm1
+
+--- Packed Horizontal Add Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction phaddw
+---@syntax phaddw mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example phaddw mm0, mm1
+
+--- Packed Horizontal Minimum of Unsigned Word Integers.
+---@instruction phminposuw
+---@syntax phminposuw xmm, xmm/m128
+---@provider NASM · SSE41
+---@example phminposuw xmm0, xmm1
+
+--- Packed Horizontal Subtract Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction phsubd
+---@syntax phsubd mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example phsubd mm0, mm1
+
+--- Packed Horizontal Subtract Signed Word Integers with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction phsubsw
+---@syntax phsubsw mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example phsubsw mm0, mm1
+
+--- Packed Horizontal Subtract Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction phsubw
+---@syntax phsubw mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example phsubw mm0, mm1
+
+--- Packed Integer to Floating-Point Doubleword Conversion.
+---@instruction pi2fd
+---@syntax pi2fd mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pi2fd mm0, mm1
+
+--- Packed Integer to Floating-Point Word Conversion.
+---@instruction pi2fw
+---@syntax pi2fw mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pi2fw mm0, mm1
+
+--- Insert a byte into the destination lane selected by the immediate.
+---
+--- Other operand forms
+---
+--- - `xmm, m, imm8 · SSE41`
+--- - `xmm, r/m8, imm8 · SSE41`
+---@instruction pinsrb
+---@syntax pinsrb xmm, r32, imm8
+---@provider NASM · SSE41
+---@example pinsrb xmm0, ecx, 1
+
+--- Replace one of the packed doublewords at the lane selected by the immediate.
+---@instruction pinsrd
+---@syntax pinsrd xmm, r/m32, imm8
+---@provider NASM · SSE41
+---@example pinsrd xmm0, ecx, 1
+
+--- Replace one of the packed quadwords at the lane selected by the immediate.
+---@instruction pinsrq
+---@syntax pinsrq xmm, r/m64, imm8
+---@provider NASM · LONG + SSE41 + X86_64
+---@example pinsrq xmm0, rcx, 1
+
+--- Insert a word into the destination lane selected by the immediate.
+---
+--- Other operand forms
+---
+--- - `mm, m, imm · KATMAI + MMX`
+--- - `mm, r/m16, imm · KATMAI + MMX`
+--- - `xmm, m, imm · SSE2 + WILLAMETTE`
+--- - `xmm, m16, imm · SSE2 + WILLAMETTE`
+--- - `xmm, r16, imm · SSE2 + WILLAMETTE`
+--- - `xmm, r32, imm · SSE2 + WILLAMETTE`
+--- - `xmm, r64, imm · LONG + SSE2 + X86_64`
+---@instruction pinsrw
+---@syntax pinsrw mm, r32, imm
+---@provider NASM · KATMAI + MMX
+---@example pinsrw mm0, ecx, 1
+
+--- Multiply packed integers, round their high halves and accumulate.
+---@instruction pmachriw
+---@syntax pmachriw mm, m
+---@provider NASM · CYRIX + MMX + PENT
+---@example pmachriw mm0, [rax]
+
+--- Multiply and Add Packed Signed and Unsigned Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction pmaddubsw
+---@syntax pmaddubsw mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example pmaddubsw mm0, mm1
+
+--- Multiply and Add Packed Signed Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pmaddwd
+---@syntax pmaddwd mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example pmaddwd mm0, mm1
+
+--- Compare packed words by magnitude.
+---@instruction pmagw
+---@syntax pmagw mm, mm/m64
+---@provider NASM · CYRIX + MMX + PENT
+---@example pmagw mm0, mm1
+
+--- Maximum of Packed Signed Byte Integers.
+---@instruction pmaxsb
+---@syntax pmaxsb xmm, xmm/m128
+---@provider NASM · SSE41
+---@example pmaxsb xmm0, xmm1
+
+--- Maximum of Packed Signed Doubleword Integers.
+---@instruction pmaxsd
+---@syntax pmaxsd xmm, xmm/m128
+---@provider NASM · SSE41
+---@example pmaxsd xmm0, xmm1
+
+--- Maximum of Packed Signed Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pmaxsw
+---@syntax pmaxsw mm, mm/m64
+---@provider NASM · KATMAI + MMX
+---@example pmaxsw mm0, mm1
+
+--- Maximum of Packed Unsigned Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pmaxub
+---@syntax pmaxub mm, mm/m64
+---@provider NASM · KATMAI + MMX
+---@example pmaxub mm0, mm1
+
+--- Maximum of Packed Unsigned Doubleword Integers.
+---@instruction pmaxud
+---@syntax pmaxud xmm, xmm/m128
+---@provider NASM · SSE41
+---@example pmaxud xmm0, xmm1
+
+--- Maximum of Packed Unsigned Word Integers.
+---@instruction pmaxuw
+---@syntax pmaxuw xmm, xmm/m128
+---@provider NASM · SSE41
+---@example pmaxuw xmm0, xmm1
+
+--- Minimum of Packed Signed Byte Integers.
+---@instruction pminsb
+---@syntax pminsb xmm, xmm/m128
+---@provider NASM · SSE41
+---@example pminsb xmm0, xmm1
+
+--- Minimum of Packed Signed Doubleword Integers.
+---@instruction pminsd
+---@syntax pminsd xmm, xmm/m128
+---@provider NASM · SSE41
+---@example pminsd xmm0, xmm1
+
+--- Minimum of Packed Signed Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pminsw
+---@syntax pminsw mm, mm/m64
+---@provider NASM · KATMAI + MMX
+---@example pminsw mm0, mm1
+
+--- Minimum of Packed Unsigned Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pminub
+---@syntax pminub mm, mm/m64
+---@provider NASM · KATMAI + MMX
+---@example pminub mm0, mm1
+
+--- Minimum of Packed Unsigned Doubleword Integers.
+---@instruction pminud
+---@syntax pminud xmm, xmm/m128
+---@provider NASM · SSE41
+---@example pminud xmm0, xmm1
+
+--- Minimum of Packed Unsigned Word Integers.
+---@instruction pminuw
+---@syntax pminuw xmm, xmm/m128
+---@provider NASM · SSE41
+---@example pminuw xmm0, xmm1
+
+--- Pack each source byte's most significant bit into a general-purpose register.
+---
+--- Other operand forms
+---
+--- - `r32, xmm · SSE2 + WILLAMETTE`
+---@instruction pmovmskb
+---@syntax pmovmskb r32, mm
+---@provider NASM · KATMAI + MMX
+---@example pmovmskb eax, mm1
+
+--- Move Packed Byte Integers to Doubleword Integers with Sign Extension.
+---@instruction pmovsxbd
+---@syntax pmovsxbd xmm, xmm/m32
+---@provider NASM · SSE41
+---@example pmovsxbd xmm0, xmm1
+
+--- Move Packed Byte Integers to Quadword Integers with Sign Extension.
+---@instruction pmovsxbq
+---@syntax pmovsxbq xmm, xmm/m16
+---@provider NASM · SSE41
+---@example pmovsxbq xmm0, xmm1
+
+--- Move Packed Byte Integers to Word Integers with Sign Extension.
+---@instruction pmovsxbw
+---@syntax pmovsxbw xmm, xmm/m64
+---@provider NASM · SSE41
+---@example pmovsxbw xmm0, xmm1
+
+--- Move Packed Doubleword Integers to Quadword Integers with Sign Extension.
+---@instruction pmovsxdq
+---@syntax pmovsxdq xmm, xmm/m64
+---@provider NASM · SSE41
+---@example pmovsxdq xmm0, xmm1
+
+--- Move Packed Word Integers to Doubleword Integers with Sign Extension.
+---@instruction pmovsxwd
+---@syntax pmovsxwd xmm, xmm/m64
+---@provider NASM · SSE41
+---@example pmovsxwd xmm0, xmm1
+
+--- Move Packed Word Integers to Quadword Integers with Sign Extension.
+---@instruction pmovsxwq
+---@syntax pmovsxwq xmm, xmm/m32
+---@provider NASM · SSE41
+---@example pmovsxwq xmm0, xmm1
+
+--- Move Packed Byte Integers to Doubleword Integers with Zero Extension.
+---@instruction pmovzxbd
+---@syntax pmovzxbd xmm, xmm/m32
+---@provider NASM · SSE41
+---@example pmovzxbd xmm0, xmm1
+
+--- Move Packed Byte Integers to Quadword Integers with Zero Extension.
+---@instruction pmovzxbq
+---@syntax pmovzxbq xmm, xmm/m16
+---@provider NASM · SSE41
+---@example pmovzxbq xmm0, xmm1
+
+--- Move Packed Byte Integers to Word Integers with Zero Extension.
+---@instruction pmovzxbw
+---@syntax pmovzxbw xmm, xmm/m64
+---@provider NASM · SSE41
+---@example pmovzxbw xmm0, xmm1
+
+--- Move Packed Doubleword Integers to Quadword Integers with Zero Extension.
+---@instruction pmovzxdq
+---@syntax pmovzxdq xmm, xmm/m64
+---@provider NASM · SSE41
+---@example pmovzxdq xmm0, xmm1
+
+--- Move Packed Word Integers to Doubleword Integers with Zero Extension.
+---@instruction pmovzxwd
+---@syntax pmovzxwd xmm, xmm/m64
+---@provider NASM · SSE41
+---@example pmovzxwd xmm0, xmm1
+
+--- Move Packed Word Integers to Quadword Integers with Zero Extension.
+---@instruction pmovzxwq
+---@syntax pmovzxwq xmm, xmm/m32
+---@provider NASM · SSE41
+---@example pmovzxwq xmm0, xmm1
+
+--- Multiply Packed Signed Doubleword Integers and Store Quadword Result.
+---@instruction pmuldq
+---@syntax pmuldq xmm, xmm/m128
+---@provider NASM · SSE41
+---@example pmuldq xmm0, xmm1
+
+--- Multiply packed integers and round the high halves.
+---@instruction pmulhriw
+---@syntax pmulhriw mm, mm/m64
+---@provider NASM · CYRIX + MMX + PENT
+---@example pmulhriw mm0, mm1
+
+--- Packed Multiply Signed Word Integers and Store High Result with Round and Scale.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction pmulhrsw
+---@syntax pmulhrsw mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example pmulhrsw mm0, mm1
+
+--- Multiply packed words and keep rounded high halves using the AMD encoding.
+---@instruction pmulhrwa
+---@syntax pmulhrwa mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pmulhrwa mm0, mm1
+
+--- Multiply packed words and keep rounded high halves using the Cyrix encoding.
+---@instruction pmulhrwc
+---@syntax pmulhrwc mm, mm/m64
+---@provider NASM · CYRIX + MMX + PENT
+---@example pmulhrwc mm0, mm1
+
+--- Multiply Packed Unsigned Word Integers and Store High Result.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pmulhuw
+---@syntax pmulhuw mm, mm/m64
+---@provider NASM · KATMAI + MMX
+---@example pmulhuw mm0, mm1
+
+--- Multiply Packed Signed Word Integers and Store High Result.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pmulhw
+---@syntax pmulhw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example pmulhw mm0, mm1
+
+--- Multiply Packed Signed Doubleword Integers and Store Low Result.
+---@instruction pmulld
+---@syntax pmulld xmm, xmm/m128
+---@provider NASM · SSE41
+---@example pmulld xmm0, xmm1
+
+--- Multiply Packed Signed Word Integers and Store Low Result.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pmullw
+---@syntax pmullw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example pmullw mm0, mm1
+
+--- Multiply Packed Unsigned Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pmuludq
+---@syntax pmuludq mm, mm/m64
+---@provider NASM · SSE2 + WILLAMETTE
+---@example pmuludq mm0, mm1
+
+--- Move bytes selected by a nonnegative mask.
+---@instruction pmvgezb
+---@syntax pmvgezb mm, m
+---@provider NASM · CYRIX + MMX + PENT
+---@example pmvgezb mm0, [rax]
+
+--- Move bytes selected by a negative mask.
+---@instruction pmvlzb
+---@syntax pmvlzb mm, m
+---@provider NASM · CYRIX + MMX + PENT
+---@example pmvlzb mm0, [rax]
+
+--- Move bytes selected by a nonzero mask.
+---@instruction pmvnzb
+---@syntax pmvnzb mm, m
+---@provider NASM · CYRIX + MMX + PENT
+---@example pmvnzb mm0, [rax]
+
+--- Move bytes selected by a zero mask.
+---@instruction pmvzb
+---@syntax pmvzb mm, m
+---@provider NASM · CYRIX + MMX + PENT
+---@example pmvzb mm0, [rax]
+
+--- Packed Bitwise Logical OR.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction por
+---@syntax por mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example por mm0, mm1
+
+--- Prefetch Data into Caches.
+---@instruction prefetch
+---@syntax prefetch m
+---@provider NASM · 3DNOW + PENT
+---@example prefetch [rax]
+
+--- Prefetch Data into Caches in Anticipation of a Write.
+---@instruction prefetchw
+---@syntax prefetchw m
+---@provider NASM · 3DNOW + PENT
+---@example prefetchw [rax]
+
+--- Compute Sum of Absolute Differences.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psadbw
+---@syntax psadbw mm, mm/m64
+---@provider NASM · KATMAI + MMX
+---@example psadbw mm0, mm1
+
+--- Reorder bytes in a lane using source indices. An index with its top bit set clears that output byte.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction pshufb
+---@syntax pshufb mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example pshufb mm0, mm1
+
+--- Shuffle Packed Doublewords.
+---
+--- Other operand forms
+---
+--- - `xmm, m, imm · SSE2 + WILLAMETTE`
+---@instruction pshufd
+---@syntax pshufd xmm, xmm, imm
+---@provider NASM · SSE2 + WILLAMETTE
+---@example pshufd xmm0, xmm1, 1
+
+--- Shuffle Packed High Words.
+---
+--- Other operand forms
+---
+--- - `xmm, m, imm · SSE2 + WILLAMETTE`
+---@instruction pshufhw
+---@syntax pshufhw xmm, xmm, imm
+---@provider NASM · SSE2 + WILLAMETTE
+---@example pshufhw xmm0, xmm1, 1
+
+--- Shuffle Packed Low Words.
+---
+--- Other operand forms
+---
+--- - `xmm, m, imm · SSE2 + WILLAMETTE`
+---@instruction pshuflw
+---@syntax pshuflw xmm, xmm, imm
+---@provider NASM · SSE2 + WILLAMETTE
+---@example pshuflw xmm0, xmm1, 1
+
+--- Reorder four words using four two-bit selectors encoded in the immediate.
+---@instruction pshufw
+---@syntax pshufw mm, mm/m64, imm
+---@provider NASM · KATMAI + MMX
+---@example pshufw mm0, mm1, 1
+
+--- Packed Sign of Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction psignb
+---@syntax psignb mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example psignb mm0, mm1
+
+--- Packed Sign of Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction psignd
+---@syntax psignd mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example psignd mm0, mm1
+
+--- Packed Sign of Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m128 · SSSE3`
+---@instruction psignw
+---@syntax psignw mm, mm/m64
+---@provider NASM · MMX + SSSE3
+---@example psignw mm0, mm1
+
+--- Shift Packed Doubleword Data Left Logical.
+---
+--- Other operand forms
+---
+--- - `mm, imm · MMX + PENT`
+--- - `xmm, imm · SSE2 + WILLAMETTE`
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pslld
+---@syntax pslld mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example pslld mm0, mm1
+
+--- Shift Packed Double Quadword Left Logical.
+---@instruction pslldq
+---@syntax pslldq xmm, imm
+---@provider NASM · SSE2 + WILLAMETTE
+---@example pslldq xmm0, 1
+
+--- Shift Packed Quadword Data Left Logical.
+---
+--- Other operand forms
+---
+--- - `mm, imm · MMX + PENT`
+--- - `xmm, imm · SSE2 + WILLAMETTE`
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psllq
+---@syntax psllq mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example psllq mm0, mm1
+
+--- Shift Packed Word Data Left Logical.
+---
+--- Other operand forms
+---
+--- - `mm, imm · MMX + PENT`
+--- - `xmm, imm · SSE2 + WILLAMETTE`
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psllw
+---@syntax psllw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example psllw mm0, mm1
+
+--- Shift Packed Doubleword Data Right Arithmetic.
+---
+--- Other operand forms
+---
+--- - `mm, imm · MMX + PENT`
+--- - `xmm, imm · SSE2 + WILLAMETTE`
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psrad
+---@syntax psrad mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example psrad mm0, mm1
+
+--- Shift Packed Word Data Right Arithmetic.
+---
+--- Other operand forms
+---
+--- - `mm, imm · MMX + PENT`
+--- - `xmm, imm · SSE2 + WILLAMETTE`
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psraw
+---@syntax psraw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example psraw mm0, mm1
+
+--- Shift Packed Doubleword Data Right Logical.
+---
+--- Other operand forms
+---
+--- - `mm, imm · MMX + PENT`
+--- - `xmm, imm · SSE2 + WILLAMETTE`
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psrld
+---@syntax psrld mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example psrld mm0, mm1
+
+--- Shift Packed Double Quadword Right Logical.
+---@instruction psrldq
+---@syntax psrldq xmm, imm
+---@provider NASM · SSE2 + WILLAMETTE
+---@example psrldq xmm0, 1
+
+--- Shift Packed Quadword Data Right Logical.
+---
+--- Other operand forms
+---
+--- - `mm, imm · MMX + PENT`
+--- - `xmm, imm · SSE2 + WILLAMETTE`
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psrlq
+---@syntax psrlq mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example psrlq mm0, mm1
+
+--- Shift Packed Word Data Right Logical.
+---
+--- Other operand forms
+---
+--- - `mm, imm · MMX + PENT`
+--- - `xmm, imm · SSE2 + WILLAMETTE`
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psrlw
+---@syntax psrlw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example psrlw mm0, mm1
+
+--- Subtract Packed Byte Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psubb
+---@syntax psubb mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example psubb mm0, mm1
+
+--- Subtract Packed Doubleword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psubd
+---@syntax psubd mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example psubd mm0, mm1
+
+--- Subtract Packed Quadword Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psubq
+---@syntax psubq mm, mm/m64
+---@provider NASM · SSE2 + WILLAMETTE
+---@example psubq mm0, mm1
+
+--- Subtract Packed Signed Byte Integers with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psubsb
+---@syntax psubsb mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example psubsb mm0, mm1
+
+--- Subtract packed signed words with saturation.
+---@instruction psubsiw
+---@syntax psubsiw mm, mm/m64
+---@provider NASM · CYRIX + MMX + PENT
+---@example psubsiw mm0, mm1
+
+--- Subtract Packed Signed Word Integers with Signed Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psubsw
+---@syntax psubsw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example psubsw mm0, mm1
+
+--- Subtract Packed Unsigned Byte Integers with Unsigned Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psubusb
+---@syntax psubusb mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example psubusb mm0, mm1
+
+--- Subtract Packed Unsigned Word Integers with Unsigned Saturation.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psubusw
+---@syntax psubusw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example psubusw mm0, mm1
+
+--- Subtract Packed Word Integers.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction psubw
+---@syntax psubw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example psubw mm0, mm1
+
+--- Packed Swap Doubleword.
+---@instruction pswapd
+---@syntax pswapd mm, mm/m64
+---@provider NASM · 3DNOW + PENT
+---@example pswapd mm0, mm1
+
+--- Packed Logical Compare.
+---@instruction ptest
+---@syntax ptest xmm, xmm/m128
+---@provider NASM · SSE41
+---@example ptest xmm0, xmm1
+
+--- Unpack and Interleave High-Order Bytes into Words.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction punpckhbw
+---@syntax punpckhbw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example punpckhbw mm0, mm1
+
+--- Unpack and Interleave High-Order Doublewords into Quadwords.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction punpckhdq
+---@syntax punpckhdq mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example punpckhdq mm0, mm1
+
+--- Unpack and Interleave High-Order Quadwords into Double Quadwords.
+---@instruction punpckhqdq
+---@syntax punpckhqdq xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example punpckhqdq xmm0, xmm1
+
+--- Unpack and Interleave High-Order Words into Doublewords.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction punpckhwd
+---@syntax punpckhwd mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example punpckhwd mm0, mm1
+
+--- Unpack and Interleave Low-Order Bytes into Words.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction punpcklbw
+---@syntax punpcklbw mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example punpcklbw mm0, mm1
+
+--- Unpack and Interleave Low-Order Doublewords into Quadwords.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction punpckldq
+---@syntax punpckldq mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example punpckldq mm0, mm1
+
+--- Unpack and Interleave Low-Order Quadwords into Double Quadwords.
+---@instruction punpcklqdq
+---@syntax punpcklqdq xmm, xmm/m
+---@provider NASM · SSE2 + WILLAMETTE
+---@example punpcklqdq xmm0, xmm1
+
+--- Unpack and Interleave Low-Order Words into Doublewords.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction punpcklwd
+---@syntax punpcklwd mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example punpcklwd mm0, mm1
+
+--- Packed Bitwise Logical Exclusive OR.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm/m · SSE2 + WILLAMETTE`
+---@instruction pxor
+---@syntax pxor mm, mm/m64
+---@provider NASM · MMX + PENT
+---@example pxor mm0, mm1
+
+--- Compute Approximate Reciprocals of Packed Single-Precision Floating-Point Values.
+---@instruction rcpps
+---@syntax rcpps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example rcpps xmm0, xmm1
+
+--- Compute Approximate Reciprocal of Scalar Single-Precision Floating-Point Values.
+---@instruction rcpss
+---@syntax rcpss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example rcpss xmm0, xmm1
+
+--- Round Packed Double Precision Floating-Point Values.
+---@instruction roundpd
+---@syntax roundpd xmm, xmm/m128, imm8
+---@provider NASM · SSE41
+---@example roundpd xmm0, xmm1, 1
+
+--- Round Packed Single Precision Floating-Point Values.
+---@instruction roundps
+---@syntax roundps xmm, xmm/m128, imm8
+---@provider NASM · SSE41
+---@example roundps xmm0, xmm1, 1
+
+--- Round Scalar Double Precision Floating-Point Values.
+---@instruction roundsd
+---@syntax roundsd xmm, xmm/m64, imm8
+---@provider NASM · SSE41
+---@example roundsd xmm0, xmm1, 1
+
+--- Round Scalar Single Precision Floating-Point Values.
+---@instruction roundss
+---@syntax roundss xmm, xmm/m32, imm8
+---@provider NASM · SSE41
+---@example roundss xmm0, xmm1, 1
+
+--- Compute Reciprocals of Square Roots of Packed Single-Precision Floating-Point Values.
+---@instruction rsqrtps
+---@syntax rsqrtps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example rsqrtps xmm0, xmm1
+
+--- Compute Reciprocal of Square Root of Scalar Single-Precision Floating-Point Value.
+---@instruction rsqrtss
+---@syntax rsqrtss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example rsqrtss xmm0, xmm1
+
+--- Shuffle Packed Double-Precision Floating-Point Values.
+---@instruction shufpd
+---@syntax shufpd xmm, xmm/m128, imm8
+---@provider NASM · SSE2 + WILLAMETTE
+---@example shufpd xmm0, xmm1, 1
+
+--- Shuffle Packed Single-Precision Floating-Point Values.
+---@instruction shufps
+---@syntax shufps xmm, xmm/m128, imm8
+---@provider NASM · KATMAI + SSE
+---@example shufps xmm0, xmm1, 1
+
+--- Compute Square Roots of Packed Double-Precision Floating-Point Values.
+---@instruction sqrtpd
+---@syntax sqrtpd xmm, xmm/m128
+---@provider NASM · SSE2 + WILLAMETTE
+---@example sqrtpd xmm0, xmm1
+
+--- Compute Square Roots of Packed Single-Precision Floating-Point Values.
+---@instruction sqrtps
+---@syntax sqrtps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example sqrtps xmm0, xmm1
+
+--- Compute Square Root of Scalar Double-Precision Floating-Point Value.
+---@instruction sqrtsd
+---@syntax sqrtsd xmm, xmm/m64
+---@provider NASM · SSE2 + WILLAMETTE
+---@example sqrtsd xmm0, xmm1
+
+--- Compute Square Root of Scalar Single-Precision Floating-Point Value.
+---@instruction sqrtss
+---@syntax sqrtss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example sqrtss xmm0, xmm1
+
+--- Store MXCSR Register State.
+---@instruction stmxcsr
+---@syntax stmxcsr m32
+---@provider NASM · KATMAI + SSE
+---@example stmxcsr dword [rax]
+
+--- Subtract Packed Double-Precision Floating-Point Values.
+---@instruction subpd
+---@syntax subpd xmm, xmm/m128
+---@provider NASM · SSE2 + WILLAMETTE
+---@example subpd xmm0, xmm1
+
+--- Subtract Packed Single-Precision Floating-Point Values.
+---@instruction subps
+---@syntax subps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example subps xmm0, xmm1
+
+--- Subtract Scalar Double-Precision Floating-Point Values.
+---@instruction subsd
+---@syntax subsd xmm, xmm/m64
+---@provider NASM · SSE2 + WILLAMETTE
+---@example subsd xmm0, xmm1
+
+--- Subtract Scalar Single-Precision Floating-Point Values.
+---@instruction subss
+---@syntax subss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example subss xmm0, xmm1
+
+--- Unordered Compare Scalar Double-Precision Floating-Point Values and Set EFLAGS.
+---@instruction ucomisd
+---@syntax ucomisd xmm, xmm/m64
+---@provider NASM · SSE2 + WILLAMETTE
+---@example ucomisd xmm0, xmm1
+
+--- Unordered Compare Scalar Single-Precision Floating-Point Values and Set EFLAGS.
+---@instruction ucomiss
+---@syntax ucomiss xmm, xmm/m32
+---@provider NASM · KATMAI + SSE
+---@example ucomiss xmm0, xmm1
+
+--- Unpack and Interleave High Packed Double-Precision Floating-Point Values.
+---@instruction unpckhpd
+---@syntax unpckhpd xmm, xmm/m128
+---@provider NASM · SSE2 + WILLAMETTE
+---@example unpckhpd xmm0, xmm1
+
+--- Unpack and Interleave High Packed Single-Precision Floating-Point Values.
+---@instruction unpckhps
+---@syntax unpckhps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example unpckhps xmm0, xmm1
+
+--- Unpack and Interleave Low Packed Double-Precision Floating-Point Values.
+---@instruction unpcklpd
+---@syntax unpcklpd xmm, xmm/m128
+---@provider NASM · SSE2 + WILLAMETTE
+---@example unpcklpd xmm0, xmm1
+
+--- Unpack and Interleave Low Packed Single-Precision Floating-Point Values.
+---@instruction unpcklps
+---@syntax unpcklps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example unpcklps xmm0, xmm1
+
+--- Fused Multiply-Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `ymm, ymm, ymm, ymm/m256 · AMD + SSE5`
+--- - `ymm, ymm, ymm/m256, ymm · AMD + SSE5`
+---@instruction vfmaddpd
+---@syntax vfmaddpd xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vfmaddpd xmm0, xmm1, xmm2, xmm3
+
+--- Fused Multiply-Add of Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `ymm, ymm, ymm, ymm/m256 · AMD + SSE5`
+--- - `ymm, ymm, ymm/m256, ymm · AMD + SSE5`
+---@instruction vfmaddps
+---@syntax vfmaddps xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vfmaddps xmm0, xmm1, xmm2, xmm3
+
+--- Fused Multiply-Add of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m64 · AMD + SSE5`
+---@instruction vfmaddsd
+---@syntax vfmaddsd xmm, xmm, xmm/m64, xmm
+---@provider NASM · AMD + SSE5
+---@example vfmaddsd xmm0, xmm1, xmm2, xmm3
+
+--- Fused Multiply-Add of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m32 · AMD + SSE5`
+---@instruction vfmaddss
+---@syntax vfmaddss xmm, xmm, xmm/m32, xmm
+---@provider NASM · AMD + SSE5
+---@example vfmaddss xmm0, xmm1, xmm2, xmm3
+
+--- Fused Multiply-Alternating Add/Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `ymm, ymm, ymm, ymm/m256 · AMD + SSE5`
+--- - `ymm, ymm, ymm/m256, ymm · AMD + SSE5`
+---@instruction vfmaddsubpd
+---@syntax vfmaddsubpd xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vfmaddsubpd xmm0, xmm1, xmm2, xmm3
+
+--- Fused Multiply-Alternating Add/Subtract of Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `ymm, ymm, ymm, ymm/m256 · AMD + SSE5`
+--- - `ymm, ymm, ymm/m256, ymm · AMD + SSE5`
+---@instruction vfmaddsubps
+---@syntax vfmaddsubps xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vfmaddsubps xmm0, xmm1, xmm2, xmm3
+
+--- Fused Multiply-Alternating Subtract/Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `ymm, ymm, ymm, ymm/m256 · AMD + SSE5`
+--- - `ymm, ymm, ymm/m256, ymm · AMD + SSE5`
+---@instruction vfmsubaddpd
+---@syntax vfmsubaddpd xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vfmsubaddpd xmm0, xmm1, xmm2, xmm3
+
+--- Fused Multiply-Alternating Subtract/Add of Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `ymm, ymm, ymm, ymm/m256 · AMD + SSE5`
+--- - `ymm, ymm, ymm/m256, ymm · AMD + SSE5`
+---@instruction vfmsubaddps
+---@syntax vfmsubaddps xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vfmsubaddps xmm0, xmm1, xmm2, xmm3
+
+--- Fused Multiply-Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `ymm, ymm, ymm, ymm/m256 · AMD + SSE5`
+--- - `ymm, ymm, ymm/m256, ymm · AMD + SSE5`
+---@instruction vfmsubpd
+---@syntax vfmsubpd xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vfmsubpd xmm0, xmm1, xmm2, xmm3
+
+--- Fused Multiply-Subtract of Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `ymm, ymm, ymm, ymm/m256 · AMD + SSE5`
+--- - `ymm, ymm, ymm/m256, ymm · AMD + SSE5`
+---@instruction vfmsubps
+---@syntax vfmsubps xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vfmsubps xmm0, xmm1, xmm2, xmm3
+
+--- Fused Multiply-Subtract of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m64 · AMD + SSE5`
+---@instruction vfmsubsd
+---@syntax vfmsubsd xmm, xmm, xmm/m64, xmm
+---@provider NASM · AMD + SSE5
+---@example vfmsubsd xmm0, xmm1, xmm2, xmm3
+
+--- Fused Multiply-Subtract of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m32 · AMD + SSE5`
+---@instruction vfmsubss
+---@syntax vfmsubss xmm, xmm, xmm/m32, xmm
+---@provider NASM · AMD + SSE5
+---@example vfmsubss xmm0, xmm1, xmm2, xmm3
+
+--- Fused Negative Multiply-Add of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `ymm, ymm, ymm, ymm/m256 · AMD + SSE5`
+--- - `ymm, ymm, ymm/m256, ymm · AMD + SSE5`
+---@instruction vfnmaddpd
+---@syntax vfnmaddpd xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vfnmaddpd xmm0, xmm1, xmm2, xmm3
+
+--- Fused Negative Multiply-Add of Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `ymm, ymm, ymm, ymm/m256 · AMD + SSE5`
+--- - `ymm, ymm, ymm/m256, ymm · AMD + SSE5`
+---@instruction vfnmaddps
+---@syntax vfnmaddps xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vfnmaddps xmm0, xmm1, xmm2, xmm3
+
+--- Fused Negative Multiply-Add of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m64 · AMD + SSE5`
+---@instruction vfnmaddsd
+---@syntax vfnmaddsd xmm, xmm, xmm/m64, xmm
+---@provider NASM · AMD + SSE5
+---@example vfnmaddsd xmm0, xmm1, xmm2, xmm3
+
+--- Fused Negative Multiply-Add of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m32 · AMD + SSE5`
+---@instruction vfnmaddss
+---@syntax vfnmaddss xmm, xmm, xmm/m32, xmm
+---@provider NASM · AMD + SSE5
+---@example vfnmaddss xmm0, xmm1, xmm2, xmm3
+
+--- Fused Negative Multiply-Subtract of Packed Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `ymm, ymm, ymm, ymm/m256 · AMD + SSE5`
+--- - `ymm, ymm, ymm/m256, ymm · AMD + SSE5`
+---@instruction vfnmsubpd
+---@syntax vfnmsubpd xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vfnmsubpd xmm0, xmm1, xmm2, xmm3
+
+--- Fused Negative Multiply-Subtract of Packed Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `ymm, ymm, ymm, ymm/m256 · AMD + SSE5`
+--- - `ymm, ymm, ymm/m256, ymm · AMD + SSE5`
+---@instruction vfnmsubps
+---@syntax vfnmsubps xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vfnmsubps xmm0, xmm1, xmm2, xmm3
+
+--- Fused Negative Multiply-Subtract of Scalar Double-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m64 · AMD + SSE5`
+---@instruction vfnmsubsd
+---@syntax vfnmsubsd xmm, xmm, xmm/m64, xmm
+---@provider NASM · AMD + SSE5
+---@example vfnmsubsd xmm0, xmm1, xmm2, xmm3
+
+--- Fused Negative Multiply-Subtract of Scalar Single-Precision Floating-Point Values.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m32 · AMD + SSE5`
+---@instruction vfnmsubss
+---@syntax vfnmsubss xmm, xmm, xmm/m32, xmm
+---@provider NASM · AMD + SSE5
+---@example vfnmsubss xmm0, xmm1, xmm2, xmm3
+
+--- Extract Fraction Packed Double-Precision Floating-Point.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm/m256 · AMD + SSE5`
+---@instruction vfrczpd
+---@syntax vfrczpd xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vfrczpd xmm0, xmm1
+
+--- Extract Fraction Packed Single-Precision Floating-Point.
+---
+--- Other operand forms
+---
+--- - `ymm, ymm/m256 · AMD + SSE5`
+---@instruction vfrczps
+---@syntax vfrczps xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vfrczps xmm0, xmm1
+
+--- Extract Fraction Scalar Double-Precision Floating-Point.
+---@instruction vfrczsd
+---@syntax vfrczsd xmm, xmm/m64
+---@provider NASM · AMD + SSE5
+---@example vfrczsd xmm0, xmm1
+
+--- Extract Fraction Scalar Single-Precision Floating Point.
+---@instruction vfrczss
+---@syntax vfrczss xmm, xmm/m32
+---@provider NASM · AMD + SSE5
+---@example vfrczss xmm0, xmm1
+
+--- Packed Conditional Move.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `ymm, ymm, ymm, ymm/m256 · AMD + SSE5`
+--- - `ymm, ymm, ymm/m256, ymm · AMD + SSE5`
+---@instruction vpcmov
+---@syntax vpcmov xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpcmov xmm0, xmm1, xmm2, xmm3
+
+--- Compare Packed Signed Byte Integers.
+---@instruction vpcomb
+---@syntax vpcomb xmm, xmm, xmm/m128, imm8
+---@provider NASM · AMD + SSE5
+---@example vpcomb xmm0, xmm1, xmm2, 1
+
+--- Compare Packed Signed Doubleword Integers.
+---@instruction vpcomd
+---@syntax vpcomd xmm, xmm, xmm/m128, imm8
+---@provider NASM · AMD + SSE5
+---@example vpcomd xmm0, xmm1, xmm2, 1
+
+--- Compare Packed Signed Quadword Integers.
+---@instruction vpcomq
+---@syntax vpcomq xmm, xmm, xmm/m128, imm8
+---@provider NASM · AMD + SSE5
+---@example vpcomq xmm0, xmm1, xmm2, 1
+
+--- Compare Packed Unsigned Byte Integers.
+---@instruction vpcomub
+---@syntax vpcomub xmm, xmm, xmm/m128, imm8
+---@provider NASM · AMD + SSE5
+---@example vpcomub xmm0, xmm1, xmm2, 1
+
+--- Compare Packed Unsigned Doubleword Integers.
+---@instruction vpcomud
+---@syntax vpcomud xmm, xmm, xmm/m128, imm8
+---@provider NASM · AMD + SSE5
+---@example vpcomud xmm0, xmm1, xmm2, 1
+
+--- Compare Packed Unsigned Quadword Integers.
+---@instruction vpcomuq
+---@syntax vpcomuq xmm, xmm, xmm/m128, imm8
+---@provider NASM · AMD + SSE5
+---@example vpcomuq xmm0, xmm1, xmm2, 1
+
+--- Compare Packed Unsigned Word Integers.
+---@instruction vpcomuw
+---@syntax vpcomuw xmm, xmm, xmm/m128, imm8
+---@provider NASM · AMD + SSE5
+---@example vpcomuw xmm0, xmm1, xmm2, 1
+
+--- Compare Packed Signed Word Integers.
+---@instruction vpcomw
+---@syntax vpcomw xmm, xmm, xmm/m128, imm8
+---@provider NASM · AMD + SSE5
+---@example vpcomw xmm0, xmm1, xmm2, 1
+
+--- Packed Horizontal Add Signed Byte to Signed Doubleword.
+---@instruction vphaddbd
+---@syntax vphaddbd xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphaddbd xmm0, xmm1
+
+--- Packed Horizontal Add Signed Byte to Signed Quadword.
+---@instruction vphaddbq
+---@syntax vphaddbq xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphaddbq xmm0, xmm1
+
+--- Packed Horizontal Add Signed Byte to Signed Word.
+---@instruction vphaddbw
+---@syntax vphaddbw xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphaddbw xmm0, xmm1
+
+--- Packed Horizontal Add Signed Doubleword to Signed Quadword.
+---@instruction vphadddq
+---@syntax vphadddq xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphadddq xmm0, xmm1
+
+--- Packed Horizontal Add Unsigned Byte to Doubleword.
+---@instruction vphaddubd
+---@syntax vphaddubd xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphaddubd xmm0, xmm1
+
+--- Packed Horizontal Add Unsigned Byte to Quadword.
+---@instruction vphaddubq
+---@syntax vphaddubq xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphaddubq xmm0, xmm1
+
+--- Packed Horizontal Add Unsigned Byte to Word.
+---@instruction vphaddubw
+---@syntax vphaddubw xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphaddubw xmm0, xmm1
+
+--- Packed Horizontal Add Unsigned Doubleword to Quadword.
+---@instruction vphaddudq
+---@syntax vphaddudq xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphaddudq xmm0, xmm1
+
+--- Packed Horizontal Add Unsigned Word to Doubleword.
+---@instruction vphadduwd
+---@syntax vphadduwd xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphadduwd xmm0, xmm1
+
+--- Packed Horizontal Add Unsigned Word to Quadword.
+---@instruction vphadduwq
+---@syntax vphadduwq xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphadduwq xmm0, xmm1
+
+--- Packed Horizontal Add Signed Word to Signed Doubleword.
+---@instruction vphaddwd
+---@syntax vphaddwd xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphaddwd xmm0, xmm1
+
+--- Packed Horizontal Add Signed Word to Signed Quadword.
+---@instruction vphaddwq
+---@syntax vphaddwq xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphaddwq xmm0, xmm1
+
+--- Packed Horizontal Subtract Signed Byte to Signed Word.
+---@instruction vphsubbw
+---@syntax vphsubbw xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphsubbw xmm0, xmm1
+
+--- Packed Horizontal Subtract Signed Doubleword to Signed Quadword.
+---@instruction vphsubdq
+---@syntax vphsubdq xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphsubdq xmm0, xmm1
+
+--- Packed Horizontal Subtract Signed Word to Signed Doubleword.
+---@instruction vphsubwd
+---@syntax vphsubwd xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vphsubwd xmm0, xmm1
+
+--- Packed Multiply Accumulate Signed Doubleword to Signed Doubleword.
+---@instruction vpmacsdd
+---@syntax vpmacsdd xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpmacsdd xmm0, xmm1, xmm2, xmm3
+
+--- Packed Multiply Accumulate Signed High Doubleword to Signed Quadword.
+---@instruction vpmacsdqh
+---@syntax vpmacsdqh xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpmacsdqh xmm0, xmm1, xmm2, xmm3
+
+--- Packed Multiply Accumulate Signed Low Doubleword to Signed Quadword.
+---@instruction vpmacsdql
+---@syntax vpmacsdql xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpmacsdql xmm0, xmm1, xmm2, xmm3
+
+--- Packed Multiply Accumulate with Saturation Signed Doubleword to Signed Doubleword.
+---@instruction vpmacssdd
+---@syntax vpmacssdd xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpmacssdd xmm0, xmm1, xmm2, xmm3
+
+--- Packed Multiply Accumulate with Saturation Signed High Doubleword to Signed Quadword.
+---@instruction vpmacssdqh
+---@syntax vpmacssdqh xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpmacssdqh xmm0, xmm1, xmm2, xmm3
+
+--- Packed Multiply Accumulate with Saturation Signed Low Doubleword to Signed Quadword.
+---@instruction vpmacssdql
+---@syntax vpmacssdql xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpmacssdql xmm0, xmm1, xmm2, xmm3
+
+--- Packed Multiply Accumulate with Saturation Signed Word to Signed Doubleword.
+---@instruction vpmacsswd
+---@syntax vpmacsswd xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpmacsswd xmm0, xmm1, xmm2, xmm3
+
+--- Packed Multiply Accumulate with Saturation Signed Word to Signed Word.
+---@instruction vpmacssww
+---@syntax vpmacssww xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpmacssww xmm0, xmm1, xmm2, xmm3
+
+--- Packed Multiply Accumulate Signed Word to Signed Doubleword.
+---@instruction vpmacswd
+---@syntax vpmacswd xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpmacswd xmm0, xmm1, xmm2, xmm3
+
+--- Packed Multiply Accumulate Signed Word to Signed Word.
+---@instruction vpmacsww
+---@syntax vpmacsww xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpmacsww xmm0, xmm1, xmm2, xmm3
+
+--- Packed Multiply Add Accumulate with Saturation Signed Word to Signed Doubleword.
+---@instruction vpmadcsswd
+---@syntax vpmadcsswd xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpmadcsswd xmm0, xmm1, xmm2, xmm3
+
+--- Packed Multiply Add Accumulate Signed Word to Signed Doubleword.
+---@instruction vpmadcswd
+---@syntax vpmadcswd xmm, xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpmadcswd xmm0, xmm1, xmm2, xmm3
+
+--- Select bytes from either input and apply the operation specified by each control byte.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128, xmm · AMD + SSE5`
+---@instruction vpperm
+---@syntax vpperm xmm, xmm, xmm, xmm/m128
+---@provider NASM · AMD + SSE5
+---@example vpperm xmm0, xmm1, xmm2, xmm3
+
+--- Rotate each packed byte by its signed count. Positive counts rotate left and negative counts rotate right.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `xmm, xmm/m128, imm8 · AMD + SSE5`
+---@instruction vprotb
+---@syntax vprotb xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vprotb xmm0, xmm1, xmm2
+
+--- Packed Rotate Doublewords.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `xmm, xmm/m128, imm8 · AMD + SSE5`
+---@instruction vprotd
+---@syntax vprotd xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vprotd xmm0, xmm1, xmm2
+
+--- Packed Rotate Quadwords.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `xmm, xmm/m128, imm8 · AMD + SSE5`
+---@instruction vprotq
+---@syntax vprotq xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vprotq xmm0, xmm1, xmm2
+
+--- Packed Rotate Words.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AMD + SSE5`
+--- - `xmm, xmm/m128, imm8 · AMD + SSE5`
+---@instruction vprotw
+---@syntax vprotw xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vprotw xmm0, xmm1, xmm2
+
+--- Packed Shift Arithmetic Bytes.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AMD + SSE5`
+---@instruction vpshab
+---@syntax vpshab xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpshab xmm0, xmm1, xmm2
+
+--- Packed Shift Arithmetic Doublewords.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AMD + SSE5`
+---@instruction vpshad
+---@syntax vpshad xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpshad xmm0, xmm1, xmm2
+
+--- Packed Shift Arithmetic Quadwords.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AMD + SSE5`
+---@instruction vpshaq
+---@syntax vpshaq xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpshaq xmm0, xmm1, xmm2
+
+--- Packed Shift Arithmetic Words.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AMD + SSE5`
+---@instruction vpshaw
+---@syntax vpshaw xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpshaw xmm0, xmm1, xmm2
+
+--- Packed Shift Logical Bytes.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AMD + SSE5`
+---@instruction vpshlb
+---@syntax vpshlb xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpshlb xmm0, xmm1, xmm2
+
+--- Packed Shift Logical Doublewords.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AMD + SSE5`
+---@instruction vpshld
+---@syntax vpshld xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpshld xmm0, xmm1, xmm2
+
+--- Packed Shift Logical Quadwords.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AMD + SSE5`
+---@instruction vpshlq
+---@syntax vpshlq xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpshlq xmm0, xmm1, xmm2
+
+--- Packed Shift Logical Words.
+---
+--- Other operand forms
+---
+--- - `xmm, xmm, xmm/m128 · AMD + SSE5`
+---@instruction vpshlw
+---@syntax vpshlw xmm, xmm/m128, xmm
+---@provider NASM · AMD + SSE5
+---@example vpshlw xmm0, xmm1, xmm2
+
+--- Bitwise Logical XOR for Double-Precision Floating-Point Values.
+---@instruction xorpd
+---@syntax xorpd xmm, xmm/m128
+---@provider NASM · SSE2 + WILLAMETTE
+---@example xorpd xmm0, xmm1
+
+--- Bitwise Logical XOR for Single-Precision Floating-Point Values.
+---@instruction xorps
+---@syntax xorps xmm, xmm/m128
+---@provider NASM · KATMAI + SSE
+---@example xorps xmm0, xmm1

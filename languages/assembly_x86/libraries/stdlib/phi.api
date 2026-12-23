@@ -1,0 +1,563 @@
+--- Request eviction of the addressed cache line from L1.
+---
+--- Other operand forms
+---
+--- - `m · Intel Xeon Phi (Knights Corner)`
+---@instruction clevict0
+---@syntax clevict0 m8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example clevict0 [rax]
+
+--- Request eviction of the addressed cache line from L2.
+---
+--- Other operand forms
+---
+--- - `m · Intel Xeon Phi (Knights Corner)`
+---@instruction clevict1
+---@syntax clevict1 m8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example clevict1 [rax]
+
+--- Stall the current hardware thread for the interval specified by the register.
+---
+--- Other operand forms
+---
+--- - `r64 · Intel Xeon Phi (Knights Corner)`
+---@instruction delay
+---@syntax delay r32
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example delay eax
+
+--- Branch to the target if any bit of the mask register is set.
+---
+--- Other operand forms
+---
+--- - `k1, rel32 · Intel Xeon Phi (Knights Corner)`
+---@instruction jknzd
+---@syntax jknzd k1, rel8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example jknzd k1, target
+
+--- Branch to the target if all bits of the mask register are zero.
+---
+--- Other operand forms
+---
+--- - `k1, rel32 · Intel Xeon Phi (Knights Corner)`
+---@instruction jkzd
+---@syntax jkzd k1, rel8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example jkzd k1, target
+
+--- Keep bits set in the destination mask but clear in the source mask.
+---@instruction kandnr
+---@syntax kandnr k1, k2
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example kandnr k1, k2
+
+--- Combine the high portions of two mask registers in a general-purpose register.
+---@instruction kconcath
+---@syntax kconcath r64, k1, k2
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example kconcath rax, k1, k2
+
+--- Combine the low portions of two mask registers in a general-purpose register.
+---@instruction kconcatl
+---@syntax kconcatl r64, k1, k2
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example kconcatl rax, k1, k2
+
+--- Copy the mask selected by the immediate from the general-purpose register.
+---@instruction kextract
+---@syntax kextract k1, r64, imm8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example kextract k1, rcx, 0
+
+--- Shift the old high mask byte down and insert the low source byte into the high byte.
+---@instruction kmerge2l1h
+---@syntax kmerge2l1h k1, k2
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example kmerge2l1h k1, k2
+
+--- Keep the low destination byte and insert the low source mask byte into the high byte.
+---@instruction kmerge2l1l
+---@syntax kmerge2l1l k1, k2
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example kmerge2l1l k1, k2
+
+--- Select the events included in the performance-monitoring filter for the current thread.
+---
+--- Other operand forms
+---
+--- - `r64 · Intel Xeon Phi (Knights Corner)`
+---@instruction spflt
+---@syntax spflt r32
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example spflt eax
+
+--- Find the first set bit above the initial destination index. Carry signals that no such bit exists.
+---
+--- Other operand forms
+---
+--- - `r64, r64 · Intel Xeon Phi (Knights Corner)`
+---@instruction tzcnti
+---@syntax tzcnti r32, r32
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example tzcnti eax, ecx
+
+--- Negate the sum of corresponding packed double-precision elements.
+---@instruction vaddnpd
+---@syntax vaddnpd zmm1 {k1}, zmm2, sf64(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vaddnpd zmm1{k1}, zmm2, zmm3
+
+--- Negate the sum of corresponding packed single-precision elements.
+---@instruction vaddnps
+---@syntax vaddnps zmm1 {k1}, zmm2, sf32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vaddnps zmm1{k1}, zmm2, zmm3
+
+--- Add packed single-precision elements and record result signs in a mask.
+---@instruction vaddsetsps
+---@syntax vaddsetsps zmm1 {k1}, zmm2, sf32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vaddsetsps zmm1{k1}, zmm2, zmm3
+
+--- Convert signed fixed-point doublewords to packed single-precision values with immediate scaling.
+---@instruction vcvtfxpntdq2ps
+---@syntax vcvtfxpntdq2ps zmm1 {k1}, si32(zmm2/mt), imm8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vcvtfxpntdq2ps zmm1{k1}, zmm2, 0
+
+--- Convert packed doubles to signed fixed-point doublewords with immediate scaling.
+---@instruction vcvtfxpntpd2dq
+---@syntax vcvtfxpntpd2dq zmm1 {k1}, sf64(zmm2/mt), imm8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vcvtfxpntpd2dq zmm1{k1}, zmm2, 0
+
+--- Convert packed doubles to unsigned fixed-point doublewords with immediate scaling.
+---@instruction vcvtfxpntpd2udq
+---@syntax vcvtfxpntpd2udq zmm1 {k1}, sf64(zmm2/mt), imm8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vcvtfxpntpd2udq zmm1{k1}, zmm2, 0
+
+--- Convert packed single-precision values to signed fixed-point doublewords.
+---@instruction vcvtfxpntps2dq
+---@syntax vcvtfxpntps2dq zmm1 {k1}, sf32(zmm2/mt), imm8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vcvtfxpntps2dq zmm1{k1}, zmm2, 0
+
+--- Convert packed single-precision values to unsigned fixed-point doublewords.
+---@instruction vcvtfxpntps2udq
+---@syntax vcvtfxpntps2udq zmm1 {k1}, sf32(zmm2/mt), imm8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vcvtfxpntps2udq zmm1{k1}, zmm2, 0
+
+--- Convert unsigned fixed-point doublewords to packed single-precision values.
+---@instruction vcvtfxpntudq2ps
+---@syntax vcvtfxpntudq2ps zmm1 {k1}, si32(zmm2/mt), imm8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vcvtfxpntudq2ps zmm1{k1}, zmm2, 0
+
+--- Approximate two raised to each single-precision input with about 23 bits of precision.
+---@instruction vexp223ps
+---@syntax vexp223ps zmm1 {k1}, zmm2/mt
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vexp223ps zmm1{k1}, zmm2
+
+--- Repair exceptional double-precision results using the control table while passing NaNs through.
+---@instruction vfixupnanpd
+---@syntax vfixupnanpd zmm1 {k1}, zmm2, si64(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vfixupnanpd zmm1{k1}, zmm2, zmm3
+
+--- Repair exceptional single-precision results using the control table while passing NaNs through.
+---@instruction vfixupnanps
+---@syntax vfixupnanps zmm1 {k1}, zmm2, si32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vfixupnanps zmm1{k1}, zmm2, zmm3
+
+--- Multiply packed singles using the specially permuted last source and add that source before rounding.
+---@instruction vfmadd233ps
+---@syntax vfmadd233ps zmm1 {k1}, zmm2, sf32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vfmadd233ps zmm1{k1}, zmm2, zmm3
+
+--- Hint that the indexed double-precision addresses will be gathered into L1.
+---@instruction vgatherpf0hintdpd
+---@syntax vgatherpf0hintdpd uf64(mvt) {k1}
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vgatherpf0hintdpd [rax+zmm2*4]{k1}
+
+--- Hint that the indexed single-precision addresses will be gathered into L1.
+---@instruction vgatherpf0hintdps
+---@syntax vgatherpf0hintdps uf32(mvt) {k1}
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vgatherpf0hintdps [rax+zmm2*4]{k1}
+
+--- Compare absolute magnitudes and select the maximum in each single-precision lane.
+---@instruction vgmaxabsps
+---@syntax vgmaxabsps zmm1 {k1}, zmm2, sf32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vgmaxabsps zmm1{k1}, zmm2, zmm3
+
+--- Select the larger double-precision element in each active lane.
+---@instruction vgmaxpd
+---@syntax vgmaxpd zmm1 {k1}, zmm2, sf64(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vgmaxpd zmm1{k1}, zmm2, zmm3
+
+--- Select the larger single-precision element in each active lane.
+---@instruction vgmaxps
+---@syntax vgmaxps zmm1 {k1}, zmm2, sf32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vgmaxps zmm1{k1}, zmm2, zmm3
+
+--- Select the smaller double-precision element in each active lane.
+---@instruction vgminpd
+---@syntax vgminpd zmm1 {k1}, zmm2, sf64(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vgminpd zmm1{k1}, zmm2, zmm3
+
+--- Select the smaller single-precision element in each active lane.
+---@instruction vgminps
+---@syntax vgminps zmm1 {k1}, zmm2, sf32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vgminps zmm1{k1}, zmm2, zmm3
+
+--- Load the high part of an unaligned vector of doublewords into active lanes.
+---@instruction vloadunpackhd
+---@syntax vloadunpackhd zmm1 {k1}, ui32(mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vloadunpackhd zmm1{k1}, [rax]
+
+--- Load the high part of an unaligned double-precision vector.
+---@instruction vloadunpackhpd
+---@syntax vloadunpackhpd zmm1 {k1}, uf64(mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vloadunpackhpd zmm1{k1}, [rax]
+
+--- Load the high part of an unaligned single-precision vector.
+---@instruction vloadunpackhps
+---@syntax vloadunpackhps zmm1 {k1}, uf32(mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vloadunpackhps zmm1{k1}, [rax]
+
+--- Load the high part of an unaligned vector of quadwords.
+---@instruction vloadunpackhq
+---@syntax vloadunpackhq zmm1 {k1}, ui64(mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vloadunpackhq zmm1{k1}, [rax]
+
+--- Load the low part of an unaligned vector of doublewords.
+---@instruction vloadunpackld
+---@syntax vloadunpackld zmm1 {k1}, ui32(mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vloadunpackld zmm1{k1}, [rax]
+
+--- Load the low part of an unaligned double-precision vector.
+---@instruction vloadunpacklpd
+---@syntax vloadunpacklpd zmm1 {k1}, uf64(mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vloadunpacklpd zmm1{k1}, [rax]
+
+--- Load the low part of an unaligned single-precision vector.
+---@instruction vloadunpacklps
+---@syntax vloadunpacklps zmm1 {k1}, uf32(mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vloadunpacklps zmm1{k1}, [rax]
+
+--- Load the low part of an unaligned vector of quadwords.
+---@instruction vloadunpacklq
+---@syntax vloadunpacklq zmm1 {k1}, ui64(mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vloadunpacklq zmm1{k1}, [rax]
+
+--- Approximate the base-two logarithm of each single-precision element.
+---@instruction vlog2ps
+---@syntax vlog2ps zmm1 {k1}, zmm2/mt
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vlog2ps zmm1{k1}, zmm2
+
+--- Store aligned packed doubles with a hint to avoid a read for ownership.
+---@instruction vmovnrapd
+---@syntax vmovnrapd m {k1}, df64(zmm1)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vmovnrapd [rax]{k1}, zmm1
+
+--- Store aligned packed singles with a hint to avoid a read for ownership.
+---@instruction vmovnraps
+---@syntax vmovnraps m {k1}, df32(zmm1)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vmovnraps [rax]{k1}, zmm1
+
+--- Store aligned packed doubles with no-read and non-globally-ordered hints.
+---@instruction vmovnrngoapd
+---@syntax vmovnrngoapd m {k1}, df64(zmm1)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vmovnrngoapd [rax]{k1}, zmm1
+
+--- Store aligned packed singles with no-read and non-globally-ordered hints.
+---@instruction vmovnrngoaps
+---@syntax vmovnrngoaps m {k1}, df32(zmm1)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vmovnrngoaps [rax]{k1}, zmm1
+
+--- Store the high part of an unaligned vector of doublewords.
+---@instruction vpackstorehd
+---@syntax vpackstorehd mt {k1}, di32(zmm1)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpackstorehd [rax]{k1}, zmm1
+
+--- Store the high part of an unaligned double-precision vector.
+---@instruction vpackstorehpd
+---@syntax vpackstorehpd mt {k1}, df64(zmm1)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpackstorehpd [rax]{k1}, zmm1
+
+--- Store the high part of an unaligned single-precision vector.
+---@instruction vpackstorehps
+---@syntax vpackstorehps mt {k1}, df32(zmm1)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpackstorehps [rax]{k1}, zmm1
+
+--- Store the high part of an unaligned vector of quadwords.
+---@instruction vpackstorehq
+---@syntax vpackstorehq mt {k1}, di64(zmm1)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpackstorehq [rax]{k1}, zmm1
+
+--- Store the low part of an unaligned vector of doublewords.
+---@instruction vpackstoreld
+---@syntax vpackstoreld mt {k1}, di32(zmm1)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpackstoreld [rax]{k1}, zmm1
+
+--- Store the low part of an unaligned double-precision vector.
+---@instruction vpackstorelpd
+---@syntax vpackstorelpd mt {k1}, df64(zmm1)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpackstorelpd [rax]{k1}, zmm1
+
+--- Store the low part of an unaligned single-precision vector.
+---@instruction vpackstorelps
+---@syntax vpackstorelps mt {k1}, df32(zmm1)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpackstorelps [rax]{k1}, zmm1
+
+--- Store the low part of an unaligned vector of quadwords.
+---@instruction vpackstorelq
+---@syntax vpackstorelq mt {k1}, di64(zmm1)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpackstorelq [rax]{k1}, zmm1
+
+--- Add packed doublewords with incoming per-lane carry bits from the mask.
+---@instruction vpadcd
+---@syntax vpadcd zmm1 {k1}, k2, si32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpadcd zmm1{k1}, k2, zmm3
+
+--- Add doublewords and return the unsigned carry from each lane in a mask.
+---@instruction vpaddsetcd
+---@syntax vpaddsetcd zmm1 {k1}, k2, si32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpaddsetcd zmm1{k1}, k2, zmm3
+
+--- Add doublewords and record the sign of each result in a mask.
+---@instruction vpaddsetsd
+---@syntax vpaddsetsd zmm1 {k1}, zmm2, si32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpaddsetsd zmm1{k1}, zmm2, zmm3
+
+--- Rearrange four groups of four single-precision elements using the immediate selector.
+---@instruction vpermf32x4
+---@syntax vpermf32x4 zmm1 {k1}, zmm2/mt, imm8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpermf32x4 zmm1{k1}, zmm2, 0
+
+--- Multiply corresponding doublewords and add the products to the destination.
+---@instruction vpmadd231d
+---@syntax vpmadd231d zmm1 {k1}, zmm2, si32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpmadd231d zmm1{k1}, zmm2, zmm3
+
+--- Multiply doublewords with a specially permuted source and accumulate into the last source value.
+---@instruction vpmadd233d
+---@syntax vpmadd233d zmm1 {k1}, zmm2, si32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpmadd233d zmm1{k1}, zmm2, zmm3
+
+--- Keep the high half of each signed doubleword product.
+---@instruction vpmulhd
+---@syntax vpmulhd zmm1 {k1}, zmm2, si32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpmulhd zmm1{k1}, zmm2, zmm3
+
+--- Keep the high half of each unsigned doubleword product.
+---@instruction vpmulhud
+---@syntax vpmulhud zmm1 {k1}, zmm2, si32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpmulhud zmm1{k1}, zmm2, zmm3
+
+--- Hint that the addressed line will be read soon and request it in L1.
+---
+--- Other operand forms
+---
+--- - `m · Intel Xeon Phi (Knights Corner)`
+---@instruction vprefetch0
+---@syntax vprefetch0 m8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vprefetch0 [rax]
+
+--- Hint that the addressed line will be read and request it in L2.
+---
+--- Other operand forms
+---
+--- - `m · Intel Xeon Phi (Knights Corner)`
+---@instruction vprefetch1
+---@syntax vprefetch1 m8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vprefetch1 [rax]
+
+--- Prefetch the addressed line with the T2 temporal locality hint.
+---
+--- Other operand forms
+---
+--- - `m · Intel Xeon Phi (Knights Corner)`
+---@instruction vprefetch2
+---@syntax vprefetch2 m8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vprefetch2 [rax]
+
+--- Request the addressed line in L1 with exclusive ownership for a future store.
+---
+--- Other operand forms
+---
+--- - `m · Intel Xeon Phi (Knights Corner)`
+---@instruction vprefetche0
+---@syntax vprefetche0 m8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vprefetche0 [rax]
+
+--- Request the addressed line in L2 with exclusive ownership for a future store.
+---
+--- Other operand forms
+---
+--- - `m · Intel Xeon Phi (Knights Corner)`
+---@instruction vprefetche1
+---@syntax vprefetche1 m8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vprefetche1 [rax]
+
+--- Request exclusive ownership with the T2 temporal locality hint.
+---
+--- Other operand forms
+---
+--- - `m · Intel Xeon Phi (Knights Corner)`
+---@instruction vprefetche2
+---@syntax vprefetche2 m8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vprefetche2 [rax]
+
+--- Request exclusive ownership for a non-temporal access to the addressed line.
+---
+--- Other operand forms
+---
+--- - `m · Intel Xeon Phi (Knights Corner)`
+---@instruction vprefetchenta
+---@syntax vprefetchenta m8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vprefetchenta [rax]
+
+--- Prefetch the addressed line for a non-temporal read.
+---
+--- Other operand forms
+---
+--- - `m · Intel Xeon Phi (Knights Corner)`
+---@instruction vprefetchnta
+---@syntax vprefetchnta m8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vprefetchnta [rax]
+
+--- Subtract packed doublewords with one incoming borrow bit per active lane.
+---@instruction vpsbbd
+---@syntax vpsbbd zmm1 {k1}, k2, si32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpsbbd zmm1{k1}, k2, zmm3
+
+--- Reverse the source order and subtract doublewords with per-lane borrow bits.
+---@instruction vpsbbrd
+---@syntax vpsbbrd zmm1 {k1}, k2, si32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpsbbrd zmm1{k1}, k2, zmm3
+
+--- Subtract destination doublewords from corresponding source doublewords.
+---@instruction vpsubrd
+---@syntax vpsubrd zmm1 {k1}, zmm2, si32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpsubrd zmm1{k1}, zmm2, zmm3
+
+--- Reverse subtract doublewords and save unsigned borrows in the mask.
+---@instruction vpsubrsetbd
+---@syntax vpsubrsetbd zmm1 {k1}, k2, si32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpsubrsetbd zmm1{k1}, k2, zmm3
+
+--- Subtract doublewords and save unsigned borrows in the mask.
+---@instruction vpsubsetbd
+---@syntax vpsubsetbd zmm1 {k1}, k2, si32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vpsubsetbd zmm1{k1}, k2, zmm3
+
+--- Approximate each single-precision reciprocal with about 23 bits of precision.
+---@instruction vrcp23ps
+---@syntax vrcp23ps zmm1 {k1}, zmm2/mt
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vrcp23ps zmm1{k1}, zmm2
+
+--- Round packed doubles to fixed-point precision selected by the immediate.
+---@instruction vrndfxpntpd
+---@syntax vrndfxpntpd zmm1 {k1}, sf64(zmm2/mt), imm8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vrndfxpntpd zmm1{k1}, zmm2, 0
+
+--- Round packed singles to fixed-point precision selected by the immediate.
+---@instruction vrndfxpntps
+---@syntax vrndfxpntps zmm1 {k1}, sf32(zmm2/mt), imm8
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vrndfxpntps zmm1{k1}, zmm2, 0
+
+--- Approximate each single-precision reciprocal square root with about 23 bits of precision.
+---@instruction vrsqrt23ps
+---@syntax vrsqrt23ps zmm1 {k1}, zmm2/mt
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vrsqrt23ps zmm1{k1}, zmm2
+
+--- Scale each single-precision element by a power of two selected by the corresponding integer.
+---@instruction vscaleps
+---@syntax vscaleps zmm1 {k1}, zmm2, si32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vscaleps zmm1{k1}, zmm2, zmm3
+
+--- Hint that the indexed double-precision addresses will be used for a scatter.
+---@instruction vscatterpf0hintdpd
+---@syntax vscatterpf0hintdpd uf64(mvt) {k1}
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vscatterpf0hintdpd [rax+zmm2*4]{k1}
+
+--- Hint that the indexed single-precision addresses will be used for a scatter.
+---@instruction vscatterpf0hintdps
+---@syntax vscatterpf0hintdps uf32(mvt) {k1}
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vscatterpf0hintdps [rax+zmm2*4]{k1}
+
+--- Subtract the first packed double-precision source from the second.
+---@instruction vsubrpd
+---@syntax vsubrpd zmm1 {k1}, zmm2, sf64(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vsubrpd zmm1{k1}, zmm2, zmm3
+
+--- Subtract the first packed single-precision source from the second.
+---@instruction vsubrps
+---@syntax vsubrps zmm1 {k1}, zmm2, sf32(zmm3/mt)
+---@provider iced · Intel Xeon Phi (Knights Corner)
+---@example vsubrps zmm1{k1}, zmm2, zmm3

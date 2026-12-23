@@ -1,0 +1,11 @@
+--- Declare a project option in `meson.options` or `meson_options.txt`.
+---@function option(name: str)
+---@kwarg type: str
+---@kwarg value: any
+---@kwarg description: str
+---@kwarg choices: array[str]
+---@kwarg min: int
+---@kwarg max: int
+---@kwarg deprecated: bool or str
+---@kwarg yield: bool
+---@return void

@@ -1,0 +1,5 @@
+--- Begin a single-quoted value. Common dotenv readers preserve spaces and literal dollar signs within these quotes.
+---@keyword '
+
+--- Begin a double-quoted value. Check the reader's escape and interpolation rules before embedding dollar signs.
+---@keyword "

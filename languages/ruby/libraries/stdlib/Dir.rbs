@@ -1,0 +1,132 @@
+# An object of class Dir represents a directory in the underlying file system.
+class Dir < Enumerable
+
+  # Returns a new Dir object for the directory at `dirpath`:
+  def initialize: (path dir, ?encoding: encoding?) -> void
+
+  # Changes the current working directory.
+  def self.chdir: (?path dir) -> 0
+
+  # Changes the current working directory.
+  def self.chdir: (?path dir) { (String dir) -> U } -> U
+
+  # Returns an array of the entry names in the directory at `dirpath` except for `'.'` and `'..'`; sets the given encoding onto each returned entry name:
+  def self.children: (path dirname, ?encoding: encoding?) -> Array[String]
+
+  # Changes the root directory of the calling process to that specified in `dirpath`. The new root directory is used for pathnames beginning with `'/'`. The root directory is inherited by all children of the calling process.
+  def self.chroot: (path root) -> 0
+
+  # Removes the directory at `dirpath` from the underlying file system:
+  def self.delete: (path dirname) -> 0
+
+  # Like Dir.foreach, except that entries `'.'` and `'..'` are not included.
+  def self.each_child: (path dirname, ?encoding: encoding?) -> Enumerator[String, nil]
+
+  # Like Dir.foreach, except that entries `'.'` and `'..'` are not included.
+  def self.each_child: (path dirname, ?encoding: encoding?) { (String filename) -> void } -> nil
+
+  # Returns whether `dirpath` specifies an empty directory:
+  def self.empty?: (path path_name) -> bool
+
+  # Returns an array of the entry names in the directory at `dirpath`; sets the given encoding onto each returned entry name:
+  def self.entries: (path dirname, ?encoding: encoding?) -> Array[String]
+
+  # Returns whether `dirpath` is a directory in the underlying file system:
+  def self.exist?: (path | io file_name) -> bool
+
+  # Changes the current working directory to the directory specified by the integer file descriptor `fd`.
+  def self.fchdir: (int) -> Integer
+
+  # Changes the current working directory to the directory specified by the integer file descriptor `fd`.
+  def self.fchdir: (int) { () -> T } -> T
+
+  # Alias for `each_child`. Calls the block with each entry name in the directory at `dirpath`; sets the given encoding onto each passed `entry_name`:
+  def self.foreach: (::path dirname, ?encoding: ::encoding?) -> ::Enumerator[::String, nil]
+
+  # Alias for `each_child`. Calls the block with each entry name in the directory at `dirpath`; sets the given encoding onto each passed `entry_name`:
+  def self.foreach: (::path dirname, ?encoding: ::encoding?) { (::String filename) -> void } -> nil
+
+  # Returns a new Dir object representing the directory specified by the given integer directory file descriptor `fd`:
+  def self.for_fd: (int) -> Dir
+
+  # Returns the path to the current working directory:
+  def self.getwd: () -> String
+
+  # Forms an array *entry_names* of the entry names selected by the arguments.
+  def self.glob: (array[path] | path pattern, ?int flags, ?base: path?, ?sort: bool) -> Array[String]
+
+  # Forms an array *entry_names* of the entry names selected by the arguments.
+  def self.glob: (array[path] | path pattern, ?int flags, ?base: path?, ?sort: bool) { (String pathname) -> void } -> nil
+
+  # Returns the home directory path of the user specified with `user_name` if it is not `nil`, or the current login user:
+  def self.home: (?string? user) -> String
+
+  # Creates a directory in the underlying file system at `dirpath` with the given `permissions`; returns zero:
+  def self.mkdir: (path dirname, ?int permissions) -> 0
+
+  # Creates a new Dir object *dir* for the directory at `dirpath`.
+  def self.open: (path dirname, ?encoding: encoding?) -> Dir
+
+  # Creates a new Dir object *dir* for the directory at `dirpath`.
+  def self.open: (path dirname, ?encoding: encoding?) { (instance) -> U } -> U
+
+  # Alias for `getwd`. Returns the path to the current working directory:
+  def self.pwd: () -> ::String
+
+  # Alias for `delete`. Removes the directory at `dirpath` from the underlying file system:
+  def self.rmdir: (::path dirname) -> 0
+
+  # Alias for `delete`. Removes the directory at `dirpath` from the underlying file system:
+  def self.unlink: (::path dirname) -> 0
+
+  # Changes the current working directory to `self`:
+  def chdir: () -> Integer
+
+  # Changes the current working directory to `self`:
+  def chdir: () { () -> T } -> T
+
+  # Returns an array of the entry names in `self` except for `'.'` and `'..'`:
+  def children: () -> Array[String]
+
+  # Closes the stream in `self`, if it is open, and returns `nil`; ignored if `self` is already closed:
+  def close: () -> nil
+
+  # Calls the block with each entry name in `self`:
+  def each: () { (String) -> void } -> Dir
+
+  # Calls the block with each entry name in `self`:
+  def each: () -> Enumerator[String, self]
+
+  # Calls the block with each entry name in `self` except `'.'` and `'..'`:
+  def each_child: () { (String) -> void } -> Dir
+
+  # Calls the block with each entry name in `self` except `'.'` and `'..'`:
+  def each_child: () -> Enumerator[String, self]
+
+  # Returns the file descriptor used in *dir*.
+  def fileno: () -> Integer
+
+  # Returns a string description of `self`:
+  def inspect: () -> String
+
+  # Returns the `dirpath` string that was used to create `self` (or `nil` if created by method Dir.for_fd):
+  def path: () -> String?
+
+  # Returns the current position of `self`; see [Dir As Stream-Like](rdoc-ref:Dir@Dir+As+Stream-Like):
+  def pos: () -> Integer
+
+  # Reads and returns the next entry name from `self`; returns `nil` if at end-of-stream; see [Dir As Stream-Like](rdoc-ref:Dir@Dir+As+Stream-Like):
+  def read: () -> String?
+
+  # Sets the position in `self` to zero; see [Dir As Stream-Like](rdoc-ref:Dir@Dir+As+Stream-Like):
+  def rewind: () -> Dir
+
+  # Sets the position in `self` and returns `self`. The value of `position` should have been returned from an earlier call to #tell; if not, the return values from subsequent calls to #read are unspecified.
+  def seek: (int pos) -> Dir
+
+  # Alias for `pos`. Returns the current position of `self`; see [Dir As Stream-Like](rdoc-ref:Dir@Dir+As+Stream-Like):
+  def tell: () -> ::Integer
+
+  # Alias for `path`. Returns the `dirpath` string that was used to create `self` (or `nil` if created by method Dir.for_fd):
+  def to_path: () -> ::String?
+end

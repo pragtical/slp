@@ -1,0 +1,183 @@
+# A rational number can be represented as a pair of integer numbers: a/b (b>0), where a is the numerator and b is the denominator. Integer a equals rational a/1 mathematically.
+class Rational < Numeric
+
+  # Returns the absolute value of `rat`.
+  def abs: () -> Rational
+
+  # Return the squared magnitude. For a real number this is equivalent to multiplying the value by itself.
+  def abs2: () -> Rational
+
+  # Return the argument in radians. A negative real number has angle π.
+  def angle: () -> (Integer | Float)
+
+  # Alias for `angle`.
+  def arg: () -> (::Integer | ::Float)
+
+  # Returns the smallest number greater than or equal to `rat` with a precision of `ndigits` decimal digits (default: 0).
+  def ceil: () -> Integer
+
+  # Returns the smallest number greater than or equal to `rat` with a precision of `ndigits` decimal digits (default: 0).
+  def ceil: (Integer digits) -> (Integer | Rational)
+
+  # Convert the argument and receiver to compatible numeric types for mixed arithmetic. The argument comes first in the returned pair.
+  def coerce: (Numeric) -> [ Numeric, Numeric ]
+
+  # Return the complex conjugate. The imaginary part changes sign and a real number remains unchanged.
+  def conj: () -> Rational
+
+  # Return the complex conjugate. The imaginary part changes sign and a real number remains unchanged.
+  def conjugate: () -> Rational
+
+  # Returns the denominator (always positive).
+  def denominator: () -> Integer
+
+  # Return the quotient rounded down to an integer. A zero divisor raises `ZeroDivisionError`.
+  def div: (Numeric) -> Integer
+
+  # Return the integer quotient and modulo together. The modulo has the divisor's sign when nonzero.
+  def divmod: (Integer | Float | Rational) -> [ Integer, Rational ]
+
+  # Return the integer quotient and modulo together. The modulo has the divisor's sign when nonzero.
+  def divmod: (Numeric) -> [ Numeric, Numeric ]
+
+  # Return a shallow copy. Immutable numbers can return themselves.
+  def dup: () -> Rational
+
+  # Compare for hash-key equality. Equal numeric values of different classes can be distinct keys.
+  def eql?: (untyped) -> bool
+
+  # Performs division and returns the value as a Float.
+  def fdiv: (Numeric) -> Float
+
+  # Test whether the value is finite. NaN and either infinity fail this test.
+  def finite?: () -> bool
+
+  # Returns the largest number less than or equal to `rat` with a precision of `ndigits` decimal digits (default: 0).
+  def floor: () -> Integer
+
+  # Returns the largest number less than or equal to `rat` with a precision of `ndigits` decimal digits (default: 0).
+  def floor: (Integer digits) -> (Integer | Rational)
+
+  # Compute the hash code used when the value is a key in a Hash. The code is not a persistent identifier.
+  def hash: () -> Integer
+
+  # Form a purely imaginary number with this coefficient. For example, `2.i` represents `0+2i`.
+  def i: () -> Complex
+
+  # Return the imaginary component. A real numeric value has an imaginary part of zero.
+  def imag: () -> Integer
+
+  # Return the imaginary component. A real numeric value has an imaginary part of zero.
+  def imaginary: () -> Integer
+
+  # Return the sign of an infinite value, or `nil` for a finite number.
+  def infinite?: () -> Integer?
+
+  # Returns the value as a string for inspection.
+  def inspect: () -> String
+
+  # Test whether the receiver represents an Integer object. A Float with a whole-number value still returns false.
+  def integer?: () -> bool
+
+  # Alias for `abs`. Returns the absolute value of `rat`.
+  def magnitude: () -> ::Rational
+
+  # Compute the remainder using division rounded toward negative infinity. A nonzero result has the divisor's sign.
+  def modulo: (Float) -> Float
+
+  # Compute the remainder using division rounded toward negative infinity. A nonzero result has the divisor's sign.
+  def modulo: (Numeric) -> Rational
+
+  # Returns `true` if `rat` is less than 0.
+  def negative?: () -> bool
+
+  # Return the receiver unless it is zero, in which case return `nil`.
+  def nonzero?: () -> self?
+
+  # Returns the numerator.
+  def numerator: () -> Integer
+
+  # Alias for `angle`.
+  def phase: () -> (::Integer | ::Float)
+
+  # Return a pair containing the magnitude and the argument in radians.
+  def polar: () -> [ Rational, Integer | Float ]
+
+  # Returns `true` if `rat` is greater than 0.
+  def positive?: () -> bool
+
+  # Performs division.
+  def quo: (Float) -> Float
+
+  # Performs division.
+  def quo: (Complex) -> Complex
+
+  # Performs division.
+  def quo: (Numeric) -> Rational
+
+  # Returns a simpler approximation of the value if the optional argument `eps` is given (rat-|eps| <= result <= rat+|eps|), self otherwise.
+  def rationalize: (?Numeric eps) -> Rational
+
+  # Return the real component of this number.
+  def real: () -> Rational
+
+  # Test whether the receiver is a real numeric type. A Complex object returns false even with zero imaginary part.
+  def real?: () -> true
+
+  # Return the real and imaginary components as an array in that order.
+  def rect: () -> [ Rational, Numeric ]
+
+  # Alias for `rect`.
+  def rectangular: () -> [ ::Rational, ::Numeric ]
+
+  # Compute the remainder after truncating division toward zero. A nonzero result has the dividend's sign.
+  def remainder: (Float) -> Float
+
+  # Compute the remainder after truncating division toward zero. A nonzero result has the dividend's sign.
+  def remainder: (Numeric) -> Rational
+
+  # Returns `rat` rounded to the nearest value with a precision of `ndigits` decimal digits (default: 0).
+  def round: (?half: :up | :down | :even) -> Integer
+
+  # Returns `rat` rounded to the nearest value with a precision of `ndigits` decimal digits (default: 0).
+  def round: (Integer digits, ?half: :up | :down | :even) -> (Integer | Rational)
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (?Numeric limit, ?Numeric step) { (Rational) -> void } -> Rational
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (?Numeric limit, ?Numeric step) -> Enumerator[Rational, self]
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (?by: Numeric, ?to: Numeric) { (Rational) -> void } -> Rational
+
+  # Yield successive values separated by the given increment up to the limit. Without a block, return an enumerator.
+  def step: (?by: Numeric, ?to: Numeric) -> Enumerator[Rational, self]
+
+  # Convert to a complex number, using zero for the imaginary part of a real value.
+  def to_c: () -> Complex
+
+  # Returns the value as a Float.
+  def to_f: () -> Float
+
+  # Returns the truncated value as an integer.
+  def to_i: () -> Integer
+
+  # Alias for `to_i`. Returns the truncated value as an integer.
+  def to_int: () -> ::Integer
+
+  # Returns self.
+  def to_r: () -> Rational
+
+  # Returns the value as a string.
+  def to_s: () -> String
+
+  # Returns `rat` truncated (toward zero) to a precision of `ndigits` decimal digits (default: 0).
+  def truncate: () -> Integer
+
+  # Returns `rat` truncated (toward zero) to a precision of `ndigits` decimal digits (default: 0).
+  def truncate: (Integer ndigits) -> (Integer | Rational)
+
+  # Test whether the numeric value equals zero.
+  def zero?: () -> bool
+end

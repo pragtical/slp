@@ -1,0 +1,4 @@
+--- Add `text` as an entry to the table of contents.
+--- Arguments `((symbol-list-or-symbol? '()) markup?)`.
+---@function tocItem(label, text)
+---@syntax \tocItem label text

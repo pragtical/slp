@@ -1,0 +1,12 @@
+# Raised when a method is called on a receiver which doesn't have it defined and also fails to respond with `method_missing`.
+class NoMethodError < NameError
+
+  # Construct a NoMethodError exception for a method of the given name called with the given arguments. The name may be accessed using the `#name` method on the resulting object, and the arguments using the `#args` method.
+  def initialize: (?string? msg, ?String? name, ?Array[untyped] args, ?boolish private, ?receiver: T?) -> void
+
+  # Return the arguments passed in as the third parameter to the constructor.
+  def args: () -> Array[untyped]
+
+  # Return true if the caused method was called as private.
+  def private_call?: () -> bool
+end

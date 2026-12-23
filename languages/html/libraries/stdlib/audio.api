@@ -1,0 +1,35 @@
+--- An audio element represents a sound or audio stream.
+---@element audio
+
+--- The URL of the audio to embed. This is subject to HTTP access controls. This is optional; you may instead use the `<source>` element within the audio block to specify the audio to embed.
+---@attribute src
+---@scope audio
+
+--- This enumerated attribute indicates whether to use CORS to fetch the related image. CORS-enabled resources can be reused in the `<canvas>` element without being _tainted_. The allowed values are:
+---@attribute crossorigin
+---@scope audio
+---@value anonymous
+---@value use-credentials
+
+--- This enumerated attribute is intended to provide a hint to the browser about what the author thinks will lead to the best user experience. It may have one of the following values:
+---@attribute preload
+---@scope audio
+---@value auto
+---@value metadata
+---@value none
+
+--- A Boolean attribute: if specified, the audio will automatically begin playback as soon as it can do so, without waiting for the entire audio file to finish downloading.
+---@attribute autoplay
+---@scope audio
+
+--- A Boolean attribute: if specified, the audio player will automatically seek back to the start upon reaching the end of the audio.
+---@attribute loop
+---@scope audio
+
+--- A Boolean attribute that indicates whether the audio will be initially silenced. Its default value is `false`.
+---@attribute muted
+---@scope audio
+
+--- If this attribute is present, the browser will offer controls to allow the user to control audio playback, including volume, seeking, and pause/resume playback.
+---@attribute controls
+---@scope audio

@@ -1,0 +1,329 @@
+--- Add the value in xs1 to xs2, and store the result in xd. Any overflow is thrown away.
+---@instruction add
+---@syntax add xd, xs1, xs2
+---@provider RISC-V · I
+---@example add a0, a1, a2
+
+--- Adds an immediate value to the value in xs1, and store the result in xd.
+---@instruction addi
+---@syntax addi xd, xs1, imm
+---@provider RISC-V · I
+---@example addi a0, a1, 1
+
+--- Add an immediate to the 32-bit value in xs1, and store the sign extended result in xd.
+---@instruction addiw
+---@syntax addiw xd, xs1, imm
+---@provider RISC-V · I · RV64
+---@example addiw a0, a1, 1
+
+--- Add the 32-bit values in xs1 to xs2, and store the sign-extended result in xd. Any overflow is thrown away.
+---@instruction addw
+---@syntax addw xd, xs1, xs2
+---@provider RISC-V · I · RV64
+---@example addw a0, a1, a2
+
+--- And xs1 with xs2, and store the result in xd.
+---@instruction and
+---@syntax and xd, xs1, xs2
+---@provider RISC-V · I
+---@example and a0, a1, a2
+
+--- And an immediate to the value in xs1, and store the result in xd.
+---@instruction andi
+---@syntax andi xd, xs1, imm
+---@provider RISC-V · I
+---@example andi a0, a1, 1
+
+--- Add an immediate to the current PC.
+---@instruction auipc
+---@syntax auipc xd, imm
+---@provider RISC-V · I
+---@example auipc a0, 1
+
+--- Branch to PC + imm if the value in register xs1 is equal to the value in register xs2.
+---@instruction beq
+---@syntax beq xs1, xs2, label
+---@provider RISC-V · I
+---@example beq a1, a2, target
+
+--- Branch to PC + imm if the signed value in register xs1 is greater than or equal to the signed value in register xs2.
+---@instruction bge
+---@syntax bge xs1, xs2, label
+---@provider RISC-V · I
+---@example bge a1, a2, target
+
+--- Branch to PC + imm if the unsigned value in register xs1 is greater than or equal to the unsigned value in register xs2.
+---@instruction bgeu
+---@syntax bgeu xs1, xs2, label
+---@provider RISC-V · I
+---@example bgeu a1, a2, target
+
+--- Branch to PC + imm if the signed value in register xs1 is less than the signed value in register xs2.
+---@instruction blt
+---@syntax blt xs1, xs2, label
+---@provider RISC-V · I
+---@example blt a1, a2, target
+
+--- Branch to PC + imm if the unsigned value in register xs1 is less than the unsigned value in register xs2.
+---@instruction bltu
+---@syntax bltu xs1, xs2, label
+---@provider RISC-V · I
+---@example bltu a1, a2, target
+
+--- Branch to PC + imm if the value in register xs1 is not equal to the value in register xs2.
+---@instruction bne
+---@syntax bne xs1, xs2, label
+---@provider RISC-V · I
+---@example bne a1, a2, target
+
+--- The EBREAK instruction is used by debuggers to cause control to be transferred back to a debugging environment. Unless overridden by an external debug environment, EBREAK raises a breakpoint exception and performs no other operation.
+---@instruction ebreak
+---@syntax ebreak
+---@provider RISC-V · I
+---@example ebreak
+
+--- Makes a request to the supporting execution environment. When executed in U-mode, S-mode, or M-mode, it generates an environment-call-from-U-mode exception, environment-call-from-S-mode exception, or environment-call-from-M-mode exception, respectively, and performs no other operation.
+---@instruction ecall
+---@syntax ecall
+---@provider RISC-V · I
+---@example ecall
+
+--- Orders memory operations.
+---@instruction fence
+---@syntax fence pred, succ
+---@provider RISC-V · I
+---@example fence rw, rw
+
+--- Orders memory operations.
+---@instruction fence.tso
+---@syntax fence.tso
+---@provider RISC-V · I
+---@example fence.tso
+
+--- Jump to a PC-relative offset and store the return address in xd.
+---@instruction jal
+---@syntax jal xd, label
+---@provider RISC-V · I
+---@example jal a0, target
+
+--- Jump to an address formed by adding xs1 to a signed offset then clearing the least significant bit, and store the return address in xd.
+---@instruction jalr
+---@syntax jalr xd, imm(xs1)
+---@provider RISC-V · I
+---@example jalr a0, 0(a1)
+
+--- Load 8 bits of data into register `xd` from an address formed by adding `xs1` to a signed offset. Sign extend the result.
+---@instruction lb
+---@syntax lb xd, imm(xs1)
+---@provider RISC-V · I
+---@example lb a0, 0(a1)
+
+--- Load 8 bits of data into register `xd` from an address formed by adding `xs1` to a signed offset. Zero extend the result.
+---@instruction lbu
+---@syntax lbu xd, imm(xs1)
+---@provider RISC-V · I
+---@example lbu a0, 0(a1)
+
+--- For RV64, load 64 bits of data into register `xd` from an address formed by adding `xs1` to a signed offset.
+---@instruction ld
+---@syntax ld xd, imm(xs1)
+---@provider RISC-V · I
+---@example ld a0, 0(a1)
+
+--- Load 16 bits of data into register `xd` from an address formed by adding `xs1` to a signed offset. Sign extend the result.
+---@instruction lh
+---@syntax lh xd, imm(xs1)
+---@provider RISC-V · I
+---@example lh a0, 0(a1)
+
+--- Load 16 bits of data into register `xd` from an address formed by adding `xs1` to a signed offset. Zero extend the result.
+---@instruction lhu
+---@syntax lhu xd, imm(xs1)
+---@provider RISC-V · I
+---@example lhu a0, 0(a1)
+
+--- Load the zero-extended imm into xd.
+---@instruction lui
+---@syntax lui xd, imm
+---@provider RISC-V · I
+---@example lui a0, 1
+
+--- Load 32 bits of data into register `xd` from an address formed by adding `xs1` to a signed offset. Sign extend the result.
+---@instruction lw
+---@syntax lw xd, imm(xs1)
+---@provider RISC-V · I
+---@example lw a0, 0(a1)
+
+--- Load 64 bits of data into register `xd` from an address formed by adding `xs1` to a signed offset. Zero extend the result.
+---@instruction lwu
+---@syntax lwu xd, imm(xs1)
+---@provider RISC-V · I · RV64
+---@example lwu a0, 0(a1)
+
+--- Return from machine mode after handling a trap.
+---@instruction mret
+---@syntax mret
+---@provider RISC-V · I
+---@example mret
+
+--- Or xs1 with xs2, and store the result in xd.
+---@instruction or
+---@syntax or xd, xs1, xs2
+---@provider RISC-V · I
+---@example or a0, a1, a2
+
+--- Or an immediate to the value in xs1, and store the result in xd.
+---@instruction ori
+---@syntax ori xd, xs1, imm
+---@provider RISC-V · I
+---@example ori a0, a1, 1
+
+--- Store 8 bits of data from register `xs2` to an address formed by adding `xs1` to a signed offset.
+---@instruction sb
+---@syntax sb xs2, imm(xs1)
+---@provider RISC-V · I
+---@example sb a2, 0(a1)
+
+--- Store a doubleword at the base register plus the signed offset. RV32 with Zilsd takes the data from a register pair.
+---@instruction sd
+---@syntax sd xs2, imm(xs1)
+---@provider RISC-V · I
+---@example sd a2, 0(a1)
+
+--- Store 16 bits of data from register `xs2` to an address formed by adding `xs1` to a signed offset.
+---@instruction sh
+---@syntax sh xs2, imm(xs1)
+---@provider RISC-V · I
+---@example sh a2, 0(a1)
+
+--- Shift the value in `xs1` left by the value in the lower 6 bits of `xs2`, and store the result in `xd`.
+---@instruction sll
+---@syntax sll xd, xs1, xs2
+---@provider RISC-V · I
+---@example sll a0, a1, a2
+
+--- Shift the value in xs1 left by shamt, and store the result in xd.
+---@instruction slli
+---@syntax slli xd, xs1, shamt
+---@provider RISC-V · I
+---@example slli a0, a1, 2
+
+--- Shift the 32-bit value in xs1 left by shamt, and store the sign-extended result in xd.
+---@instruction slliw
+---@syntax slliw xd, xs1, shamt
+---@provider RISC-V · I · RV64
+---@example slliw a0, a1, 2
+
+--- Shift the 32-bit value in `xs1` left by the value in the lower 5 bits of `xs2`, and store the sign-extended result in `xd`.
+---@instruction sllw
+---@syntax sllw xd, xs1, xs2
+---@provider RISC-V · I · RV64
+---@example sllw a0, a1, a2
+
+--- Places the value 1 in register `xd` if register `xs1` is less than the value in register `xs2`, where both sources are treated as signed numbers, else 0 is written to `xd`.
+---@instruction slt
+---@syntax slt xd, xs1, xs2
+---@provider RISC-V · I
+---@example slt a0, a1, a2
+
+--- Places the value 1 in register `xd` if register `xs1` is less than the sign-extended immediate when both are treated as signed numbers, else 0 is written to `xd`.
+---@instruction slti
+---@syntax slti xd, xs1, imm
+---@provider RISC-V · I
+---@example slti a0, a1, 1
+
+--- Places the value 1 in register `xd` if register `xs1` is less than the sign-extended immediate when both are treated as unsigned numbers (_i.e._, the immediate is first sign-extended to XLEN bits then treated as an unsigned number), else 0 is written to `xd`.
+---@instruction sltiu
+---@syntax sltiu xd, xs1, imm
+---@provider RISC-V · I
+---@example sltiu a0, a1, 1
+
+--- Places the value 1 in register `xd` if register `xs1` is less than the value in register `xs2`, where both sources are treated as unsigned numbers, else 0 is written to `xd`.
+---@instruction sltu
+---@syntax sltu xd, xs1, xs2
+---@provider RISC-V · I
+---@example sltu a0, a1, a2
+
+--- Arithmetic shift the value in `xs1` right by the value in the lower 5 bits of `xs2`, and store the result in `xd`.
+---@instruction sra
+---@syntax sra xd, xs1, xs2
+---@provider RISC-V · I
+---@example sra a0, a1, a2
+
+--- Arithmetic shift (the original sign bit is copied into the vacated upper bits) the value in xs1 right by shamt, and store the result in xd.
+---@instruction srai
+---@syntax srai xd, xs1, shamt
+---@provider RISC-V · I
+---@example srai a0, a1, 2
+
+--- Arithmetic shift (the original sign bit is copied into the vacated upper bits) the 32-bit value in xs1 right by shamt, and store the sign-extended result in xd.
+---@instruction sraiw
+---@syntax sraiw xd, xs1, shamt
+---@provider RISC-V · I · RV64
+---@example sraiw a0, a1, 2
+
+--- Arithmetic shift the 32-bit value in `xs1` right by the value in the lower 5 bits of `xs2`, and store the sign-extended result in `xd`.
+---@instruction sraw
+---@syntax sraw xd, xs1, xs2
+---@provider RISC-V · I · RV64
+---@example sraw a0, a1, a2
+
+--- Logical shift the value in `xs1` right by the value in the lower bits of `xs2`, and store the result in `xd`.
+---@instruction srl
+---@syntax srl xd, xs1, xs2
+---@provider RISC-V · I
+---@example srl a0, a1, a2
+
+--- Shift the value in xs1 right by shamt, and store the result in xd.
+---@instruction srli
+---@syntax srli xd, xs1, shamt
+---@provider RISC-V · I
+---@example srli a0, a1, 2
+
+--- Shift the 32-bit value in xs1 right by shamt, and store the sign-extended result in xd.
+---@instruction srliw
+---@syntax srliw xd, xs1, shamt
+---@provider RISC-V · I · RV64
+---@example srliw a0, a1, 2
+
+--- Logical shift the 32-bit value in `xs1` right by the value in the lower 5 bits of `xs2`, and store the sign-extended result in `xd`.
+---@instruction srlw
+---@syntax srlw xd, xs1, xs2
+---@provider RISC-V · I · RV64
+---@example srlw a0, a1, a2
+
+--- Subtract the value in xs2 from xs1, and store the result in xd.
+---@instruction sub
+---@syntax sub xd, xs1, xs2
+---@provider RISC-V · I
+---@example sub a0, a1, a2
+
+--- Subtract the 32-bit values in xs2 from xs1, and store the sign-extended result in xd.
+---@instruction subw
+---@syntax subw xd, xs1, xs2
+---@provider RISC-V · I · RV64
+---@example subw a0, a1, a2
+
+--- Store 32 bits of data from register `xs2` to an address formed by adding `xs1` to a signed offset.
+---@instruction sw
+---@syntax sw xs2, imm(xs1)
+---@provider RISC-V · I
+---@example sw a2, 0(a1)
+
+--- Can causes the processor to enter a low-power state until the next interrupt occurs.
+---@instruction wfi
+---@syntax wfi
+---@provider RISC-V · I
+---@example wfi
+
+--- Exclusive or xs1 with xs2, and store the result in xd.
+---@instruction xor
+---@syntax xor xd, xs1, xs2
+---@provider RISC-V · I
+---@example xor a0, a1, a2
+
+--- Exclusive or an immediate to the value in xs1, and store the result in xd.
+---@instruction xori
+---@syntax xori xd, xs1, imm
+---@provider RISC-V · I
+---@example xori a0, a1, 1

@@ -1,0 +1,4 @@
+--- An executable
+---@class exe
+---@container exe
+---@extends build_tgt

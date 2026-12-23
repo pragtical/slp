@@ -1,0 +1,18 @@
+// Number of extra slots allocated when appending to a full dynamic array.
+let NEW_MEM_CHUNK_ELEMENT_COUNT = 16;
+
+// Allocate storage for at least the current count. Pass the desired
+// capacity in elements. Moving the data invalidates pointers into the array.
+func array_reserve<T>(array: *[..] T, _amount: int);
+
+// Allocate storage and set the element count. Initialize any new elements
+// before reading them. The requested amount must hold the existing elements.
+func array_resize<T>(array: *[..] T, _amount: int);
+
+// Append an element and grow the buffer if necessary.
+// For example, `array_add(*values, 42)` appends to a dynamic integer array.
+func array_add<T>(array: *[..] T, item: T);
+
+// Clear the count and release the array buffer. Discard existing element
+// pointers and views before reusing the array.
+func array_reset<T>(array: *[..] T);

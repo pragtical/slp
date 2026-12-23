@@ -1,0 +1,8 @@
+--- Continue a recursive branch of a `bend` expression.
+---@keyword fork
+
+--- Visit a recursive data structure by matching constructors.
+---@keyword fold
+
+--- Build a value by recursive branching.
+---@keyword bend

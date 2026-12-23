@@ -1,0 +1,27 @@
+# Import `maps` and use `maps.` to access its exports.
+maps = import("maps")
+
+# Has reports whether m holds the key k.
+Has = fn(m, k) {}
+
+# Get returns m[k], or def if the key is absent.
+Get = fn(m, k, def) {}
+
+# Keys returns the keys of m. Works on objects too, where they are the names
+# of the fields.
+Keys = fn(m) {}
+
+# Values returns the values of m, in the same order as Keys.
+Values = fn(m) {}
+
+# Len returns the number of entries.
+Len = fn(m) {}
+
+# Each calls f(key, value) for every entry.
+Each = fn(m, f) {}
+
+# Merge returns a new map with the entries of a and b, those of b winning.
+Merge = fn(a, b) {}
+
+# Equal reports whether two maps hold the same entries.
+Equal = fn(a, b) {}

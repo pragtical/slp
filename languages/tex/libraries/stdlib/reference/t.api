@@ -1,0 +1,417 @@
+--- Icelandic letter thorn: and . Not available with OT1 encoding, you need the fontenc package to select an alternate font encoding, such as T1.
+---@directive TH
+---@syntax \TH
+
+--- The TeX logo.
+---@directive TeX
+---@syntax \TeX
+
+--- Place the tie accent over the braced text argument.
+---@directive t
+---@syntax \t{AB}
+
+--- Distance of the text moved by \' to left of current tab stop; its default value is \labelsep (list labelsep).
+---@directive tabbingsep
+---@syntax \tabbingsep
+
+--- tabular tabcolsep A length that is half of the space between columns. The default is 6pt. Change it with \setlength.
+---@directive tabcolsep
+---@syntax \tabcolsep
+
+--- Produce a table of contents, or list of figures, or list of tables. Put the command in the input file where you want the table or list to go. You do not type the entries; for example, typically the table of contents entries are automatically generated from the sectioning commands \chapter, etc.
+---@directive tableofcontents
+---@syntax \tableofcontents
+
+--- Tangent \tan
+---@directive tan
+---@syntax \tan
+
+--- Hyperbolic tangent \tanh
+---@directive tanh
+---@syntax \tanh
+
+--- Lowercase Greek letter (ordinary).
+---@directive tau
+---@syntax \tau
+
+--- The sender's telephone number. This is typically in the preamble, where it applies to all letters. This only appears if the firstpage pagestyle is selected. If so, it appears on the lower right of the page.
+---@directive telephone
+---@syntax \telephone{number}
+
+--- Used to separate letters that would normally ligature. For example, f\textcompwordmark i produces fi without a ligature. This is most useful in non-English languages. The \textcapitalcompwordmark form has the cap height of the font while the \textascendercompwordmark form has the ascender height.
+---@directive textascendercompwordmark
+---@syntax \textascendercompwordmark
+
+--- ^ ASCII circumflex.
+---@directive textasciicircum
+---@syntax \textasciicircum
+
+--- ~ ASCII tilde.
+---@directive textasciitilde
+---@syntax \textasciitilde
+
+--- Insert ∗ in text mode. Terminate the control word with `{}` before another letter.
+---@directive textasteriskcentered
+---@syntax \textasteriskcentered
+
+--- As to the last three characters, to get a tilde in the text body font use \~{} (omitting the curly braces would result in the next character receiving a tilde accent). Similarly, to get a text body font circumflex use \^{}. To get a backslash in the font of the text body, enter \textbackslash{}.
+---@directive textbackslash
+---@syntax \textbackslash
+
+--- | Vertical bar.
+---@directive textbar
+---@syntax \textbar
+
+--- Double vertical bar.
+---@directive textbardbl
+---@syntax \textbardbl
+
+--- Boldface.
+---@directive textbf
+---@syntax \textbf
+
+--- , Big circle symbol.
+---@directive textbigcircle
+---@syntax \textbigcircle
+
+--- { Left brace. See remarks at \textbackslash above about making \texttt{\textbraceleft} produce a typewriter brace.
+---@directive textbraceleft
+---@syntax \textbraceleft
+
+--- } Right brace. See remarks at \textbackslash above about making \texttt{\textbraceright} produce a typewriter brace.
+---@directive textbraceright
+---@syntax \textbraceright
+
+--- Bullet.
+---@directive textbullet
+---@syntax \textbullet
+
+--- Used to separate letters that would normally ligature. For example, f\textcompwordmark i produces fi without a ligature. This is most useful in non-English languages. The \textcapitalcompwordmark form has the cap height of the font while the \textascendercompwordmark form has the ascender height.
+---@directive textcapitalcompwordmark
+---@syntax \textcapitalcompwordmark
+
+--- , Circle around letter.
+---@directive textcircled
+---@syntax \textcircled
+
+--- Used to separate letters that would normally ligature. For example, f\textcompwordmark i produces fi without a ligature. This is most useful in non-English languages. The \textcapitalcompwordmark form has the cap height of the font while the \textascendercompwordmark form has the ascender height.
+---@directive textcompwordmark
+---@syntax \textcompwordmark
+
+--- The copyright symbol.
+---@directive textcopyright
+---@syntax \textcopyright
+
+--- Dagger.
+---@directive textdagger
+---@syntax \textdagger
+
+--- Double dagger.
+---@directive textdaggerdbl
+---@syntax \textdaggerdbl
+
+--- $ Dollar sign.
+---@directive textdollar
+---@syntax \textdollar
+
+--- An ellipsis (three dots at the baseline): \ldots and \dots also work in math mode (Dots). See that math mode ellipsis description for additional general information.
+---@directive textellipsis
+---@syntax \textellipsis
+
+--- --- Em-dash. Used for punctuation, usually similar to commas or parentheses, as in `The playoffs---if you're lucky enough to make the playoffs---are more like a sprint.' Conventions for spacing around em-dashes vary widely.
+---@directive textemdash
+---@syntax \textemdash
+
+--- -- En-dash. Used for ranges, as in `see pages 12--14'.
+---@directive textendash
+---@syntax \textendash
+
+--- eurosym The Euro currency symbol: . eurosym For an alternative glyph design, try the eurosym package; also, most fonts nowadays come with their own Euro symbol (Unicode U+20AC).
+---@directive texteuro
+---@syntax \texteuro
+
+--- Upside down exclamation point.
+---@directive textexclamdown
+---@syntax \textexclamdown
+
+--- Dash used between numerals, Unicode U+2012. Defined in the June 2021 release of LaTeX. When used in pdfTeX, approximated by an en-dash; with a Unicode engine, either typesets the glyph if available in the current font, or writes the usual ``Missing character'' warning to the log file.
+---@directive textfiguredash
+---@syntax \textfiguredash
+
+--- floats textfloatsep Space between the last (first) float at the top (bottom) of a page; default 20pt plus2pt minus4pt.
+---@directive textfloatsep
+---@syntax \textfloatsep
+
+--- floats textfraction Minimum fraction of a page that must be text; if floats take up too much space to preserve this much text, floats will be moved to a different page. The default is .2.
+---@directive textfraction
+---@syntax \textfraction
+
+--- > Greater than symbol.
+---@directive textgreater
+---@syntax \textgreater
+
+--- page layout parameters textheight The normal vertical height of the page body. If the document is set at a nominal type size of 10pt then for an article or report the default is 43\baselineskip, while for a book it is 41\baselineskip. At a type size of 11pt the default is 38\baselineskip for all document classes. At 12pt it is 36\baselineskip for all classes.
+---@directive textheight
+---@syntax \textheight
+
+--- Horizontal bar character, Unicode U+2015. Defined in the June 2021 release of LaTeX. Behavior as with \textfiguredash above; the pdfTeX approximation is an em-dash.
+---@directive texthorizontalbar
+---@syntax \texthorizontalbar
+
+--- Italics.
+---@directive textit
+---@syntax \textit
+
+--- , Left arrow.
+---@directive textleftarrow
+---@syntax \textleftarrow
+
+--- < Less than symbol.
+---@directive textless
+---@syntax \textless
+
+--- Medium weight (default).
+---@directive textmd
+---@syntax \textmd
+
+--- Non-breaking hyphen character, Unicode U+2011. Defined in the June 2021 release of LaTeX. Behavior as with \textfiguredash above; the pdfTeX approximation is a regular ASCII hyphen (with breaks disallowed after).
+---@directive textnonbreakinghyphen
+---@syntax \textnonbreakinghyphen
+
+--- Main document font.
+---@directive textnormal
+---@syntax \textnormal
+
+--- , Feminine and masculine ordinal symbols.
+---@directive textordfeminine
+---@syntax \textordfeminine
+
+--- , Feminine and masculine ordinal symbols.
+---@directive textordmasculine
+---@syntax \textordmasculine
+
+--- Paragraph sign (pilcrow).
+---@directive textparagraph
+---@syntax \textparagraph
+
+--- Centered period.
+---@directive textperiodcentered
+---@syntax \textperiodcentered
+
+--- Upside down question mark.
+---@directive textquestiondown
+---@syntax \textquestiondown
+
+--- `` Double left quote.
+---@directive textquotedblleft
+---@syntax \textquotedblleft
+
+--- '' Double right quote.
+---@directive textquotedblright
+---@syntax \textquotedblright
+
+--- ` Single left quote.
+---@directive textquoteleft
+---@syntax \textquoteleft
+
+--- ' Single right quote.
+---@directive textquoteright
+---@syntax \textquoteright
+
+--- , Straight single quote. (From TS1 encoding.)
+---@directive textquotesingle
+---@syntax \textquotesingle
+
+--- Single and double straight quotes on the baseline.
+---@directive textquotestraightbase
+---@syntax \textquotestraightbase
+
+--- Single and double straight quotes on the baseline.
+---@directive textquotestraightdblbase
+---@syntax \textquotestraightdblbase
+
+--- Registered symbol.
+---@directive textregistered
+---@syntax \textregistered
+
+--- , Right arrow.
+---@directive textrightarrow
+---@syntax \textrightarrow
+
+--- Roman.
+---@directive textrm
+---@syntax \textrm
+
+--- Small caps.
+---@directive textsc
+---@syntax \textsc
+
+--- Section sign.
+---@directive textsection
+---@syntax \textsection
+
+--- Sans serif.
+---@directive textsf
+---@syntax \textsf
+
+--- Slanted.
+---@directive textsl
+---@syntax \textsl
+
+--- English pounds sterling.
+---@directive textsterling
+---@syntax \textsterling
+
+--- TeX determines a default math style but you can override it with a declaration of \displaystyle, or \textstyle, or \scriptstyle, or \scriptscriptstyle.
+---@directive textstyle
+---@syntax \textstyle
+
+--- , ``Three-quarters'' em-dash, between en-dash and em-dash.
+---@directive textthreequartersemdash
+---@syntax \textthreequartersemdash
+
+--- Trademark symbol.
+---@directive texttrademark
+---@syntax \texttrademark
+
+--- Typewriter.
+---@directive texttt
+---@syntax \texttt
+
+--- , ``Two-thirds'' em-dash, between en-dash and em-dash.
+---@directive texttwelveudash
+---@syntax \texttwelveudash
+
+--- _ Underscore.
+---@directive textunderscore
+---@syntax \textunderscore
+
+--- Upright (default).
+---@directive textup
+---@syntax \textup
+
+--- , Visible space symbol.
+---@directive textvisiblespace
+---@syntax \textvisiblespace
+
+--- page layout parameters textwidth The full horizontal width of the entire page body. For an article or report document, the default is 345pt when the chosen type size is 10pt, the default is 360pt at 11pt, and it is 390pt at 12pt. For a book document, the default is 4.5in at a type size of 10pt, and 5in at 11pt or 12pt.
+---@directive textwidth
+---@syntax \textwidth
+
+--- Icelandic letter thorn: and . Not available with OT1 encoding, you need the fontenc package to select an alternate font encoding, such as T1.
+---@directive th
+---@syntax \th
+
+--- Optional. Produce a footnote. You can use it in the author information for acknowledgements as illustrated above, but you can also use it in the title, or anywhere that a footnote mark makes sense. It can be any text at all so you can use it for any purpose, such as to print an email address.
+---@directive thanks
+---@syntax \thanks
+
+--- If you want to change the appearance of page numbers only in the page headers, for example by adding an ornament, typesetting in small caps, etc., then the fancyhdr package, as mentioned in a previous section, is the best approach.
+---@directive thepage
+---@syntax \thepage
+
+--- Lowercase Greek letter (ordinary). The variant form is \vartheta .
+---@directive theta
+---@syntax \theta
+
+--- Declaration to set the thickness of subsequent lines, circles, and ovals in a picture environment to be 0.8pt. See also \linethickness and \thinlines. This command is illustrated in the Trapezoidal Rule example of \qbezier.
+---@directive thicklines
+---@syntax \thicklines
+
+--- spacing in math mode thickspace amsmath Synonym: \thickspace. Normally 5.0mu plus 5.0mu. With the amsmath package, or as of the 2020-10-01 LaTeX release, can be used in text mode as well as math mode; otherwise, in math mode only.
+---@directive thickspace
+---@syntax \thickspace
+
+--- Declaration to set the thickness of subsequent lines, circles, and ovals in a picture environment to be 0.4pt. This is the default thickness, so this command is unnecessary unless the thickness has been changed with either \linethickness or \thicklines.
+---@directive thinlines
+---@syntax \thinlines
+
+--- These produce unbreakable and unstretchable spaces of 1/6em and -1/6em, respectively. These are the text mode equivalents of \, and \! (Spacing in math mode/\thinspace).
+---@directive thinspace
+---@syntax \thinspace
+
+--- Works in the same way as the \pagestyle (\pagestyle), except that it changes to style for the current page only. This declaration has global scope, so its effect is not delimited by braces
+---@directive thispagestyle
+---@syntax \thispagestyle{style}
+
+--- Math tilde accent
+---@directive tilde
+---@syntax \tilde
+
+--- Primary school multiplication sign (binary). See also \cdot.
+---@directive times
+---@syntax \times
+
+--- Select the tiny font size within the current group. The document class determines its point size.
+---@directive tiny
+---@syntax {\tiny Text}
+
+--- Required. Declare text to be the title of the document. Get line breaks inside text with a double backslash, \\. If you omit the \title declaration then the \maketitle command yields error LaTeX Error: No \title given.
+---@directive title
+---@syntax \title
+
+--- Right-pointing single line arrow (relation). Synonym: \rightarrow.
+---@directive to
+---@syntax \to
+
+--- Produce today's date in the format month dd, yyyy. An example of a date in that format is July 4, 1976.
+---@directive today
+---@syntax \today
+
+--- Top, greatest element of a partially ordered set (ordinary). See also \bot.
+---@directive top
+---@syntax \top
+
+--- floats topfraction Maximum fraction at the top of a page that may be occupied before floats; default .7.
+---@directive topfraction
+---@syntax \topfraction
+
+--- page layout parameters topmargin Space between the top of the TeX page (one inch from the top of the paper, by default) and the top of the header. The value is computed based on many other parameters: \paperheight 2in \headheight \headsep \textheight \footskip, and then divided by two.
+---@directive topmargin
+---@syntax \topmargin
+
+--- list topsep Vertical space added to both the top and bottom of the list, in addition to \parskip (\parindent & \parskip). The defaults for the first three levels in LaTeX's article, book, and report classes at 10 point size are: 8pt plus2pt minus4pt, 4pt plus2pt minus1pt, and 2pt plus1pt minus1pt. The defaults at 11 point are: 9pt plus3pt minus5pt, 4.5pt plus2pt minus1pt, and 2pt plus1pt minus1pt. The defaults at 12 point are: 10pt plus4pt minus6pt, 5pt plus2.5pt minus1pt, and 2.5pt plus1pt minus1pt.
+---@directive topsep
+---@syntax \topsep
+
+--- page layout parameters topskip Minimum distance between the top of the page body and the baseline of the first line of text. For the standard classes, the default is the same as the font size, e.g., 10pt at a type size of 10pt.
+---@directive topskip
+---@syntax \topskip
+
+--- In the width argument you can use the following lengths that refer to the dimension of the box that LaTeX gets on typesetting text: \width, \height, \depth, \totalheight (this is the box's height plus its depth). For example, to make a box with the text stretched to double the natural size you can say this.
+---@directive totalheight
+---@syntax \totalheight
+
+--- Triangle (ordinary).
+---@directive triangle
+---@syntax \triangle
+
+--- Not-filled triangle pointing left (binary). Similar: \lhd. For the normal subgroup symbol you should load amssymb and use \vartriangleleft (which is a relation and so gives better spacing).
+---@directive triangleleft
+---@syntax \triangleleft
+
+--- Not-filled triangle pointing right (binary). For the normal subgroup symbol you should instead load amssymb and use \vartriangleright (which is a relation and so gives better spacing).
+---@directive triangleright
+---@syntax \triangleright
+
+--- Typewriter (monospace, fixed-width).
+---@directive tt
+---@syntax \tt
+
+--- Typewriter.
+---@directive ttfamily
+---@syntax \ttfamily
+
+--- Start a new page and produce two-column output. If the document is given the class option twocolumn then this is the default (Document class options). This command is fragile (\protect).
+---@directive twocolumn
+---@syntax \twocolumn
+---@example \twocolumn[prelim one column text]
+
+--- Print prompt-msg on the terminal and cause LaTeX to stop and wait for you to type a line of input. This line of input ends when you hit the return key.
+---@directive typein
+---@syntax \typein{prompt-msg}
+---@example \typein[cmd]{prompt-msg}
+
+--- Print msg on the terminal and in the log file.
+---@directive typeout
+---@syntax \typeout{msg}

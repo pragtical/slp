@@ -1,0 +1,22 @@
+--- The meta element represents various kinds of metadata that cannot be expressed using the title, base, link, style, and script elements.
+---@element meta
+
+--- This attribute defines the name of a piece of document-level metadata. It should not be set if one of the attributes `itemprop`, `http-equiv` or `charset` is also set.
+---@attribute name
+---@scope meta
+
+--- Defines a pragma directive. The attribute is named `**http-equiv**(alent)` because all the allowed values are names of particular HTTP headers:
+---@attribute http-equiv
+---@scope meta
+
+--- This attribute contains the value for the `http-equiv` or `name` attribute, depending on which is used.
+---@attribute content
+---@scope meta
+
+--- This attribute declares the page's character encoding. It must contain a standard IANA MIME name for character encodings. Although the standard doesn't request a specific encoding, it suggests:
+---@attribute charset
+---@scope meta
+
+--- This attribute defines the scheme in which metadata is described. A scheme is a context leading to the correct interpretations of the `content` value, like a format.
+---@attribute scheme
+---@scope meta

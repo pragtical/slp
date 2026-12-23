@@ -1,0 +1,71 @@
+require 'allocators.allocator'
+
+--- Flags for new allocations.
+global AllocatorFlags: type = @enum(usize){ GCRoot = 1 << 17, -- Allocation always scanned and never collected. GCLeaf = 1 << 18, -- Allocation never scanned (contains no pointers). GCBranch = 1 << 19, -- Allocation should be scanned despite being detected as leaf (contains pointers). GCExtern = 1 << 20, -- External allocation, finalizers should be called, however deallocation is disabled. }
+
+--- The allocator type which the allocator interface will implements the methods.
+local Allocator: type
+
+--- Allocates `size` bytes and returns a pointer of the allocated memory block.
+function Allocator:alloc(size: usize, flags: facultative(usize)): pointer
+
+--- Like `alloc`, but raises an error in case the allocation fails.
+function Allocator:xalloc(size: usize, flags: facultative(usize)): pointer
+
+--- Like `alloc`, but the allocated memory is initialized with zeros.
+function Allocator:alloc0(size: usize, flags: facultative(usize)): pointer
+
+--- Like `alloc0`, but raises an error in case the allocation fails.
+function Allocator:xalloc0(size: usize, flags: facultative(usize)): pointer
+
+--- Deallocates the allocated memory block pointed by `p`.
+function Allocator:dealloc(p: pointer): void
+
+--- Changes the size of the memory block pointer by `p` from size `oldsize` bytes to `newsize` bytes.
+function Allocator:realloc(p: pointer, newsize: usize, oldsize: usize): pointer
+
+--- Like `realloc`, but raises an error in case the allocation fails.
+function Allocator:xrealloc(p: pointer, newsize: usize, oldsize: usize): pointer
+
+--- Like `realloc`, but initializes added memory with zeros.
+function Allocator:realloc0(p: pointer, newsize: usize, oldsize: usize): pointer
+
+--- Like `realloc0`, but raises an error in case the allocation fails.
+function Allocator:xrealloc0(p: pointer, newsize: usize, oldsize: usize): pointer
+
+--- Like `alloc`, but returns a span of `T` with `size` elements.
+function Allocator:spanalloc(T: type, size: usize, flags: facultative(usize)): auto
+
+--- Like `spanalloc`, but raises an error in case the allocation fails.
+function Allocator:xspanalloc(T: type, size: usize, flags: facultative(usize)): auto
+
+--- Like `spanalloc`, but initializes added memory with zeros.
+function Allocator:spanalloc0(T: type, size: usize, flags: facultative(usize)): auto
+
+--- Like `spanalloc0`, but raises an error in case the allocation fails.
+function Allocator:xspanalloc0(T: type, size: usize, flags: facultative(usize)): auto
+
+--- Like `dealloc`, but operates over a span.
+function Allocator:spandealloc(s: span_concept): void
+
+--- Like `realloc`, but operate over a span.
+function Allocator:spanrealloc(s: span_concept, size: usize): auto
+
+--- Like `spanrealloc`, but raises an error in case the allocation fails.
+function Allocator:xspanrealloc(s: span_concept, size: usize): auto
+
+--- Like `spanrealloc`, but initializes added memory with zeros.
+function Allocator:spanrealloc0(s: span_concept, size: usize): auto
+
+--- Like `spanrealloc0`, but raises an error in case the allocation fails.
+function Allocator:xspanrealloc0(s: span_concept, size: usize): auto
+
+--- Allocates a new value.
+function Allocator:new(what: auto, size: facultative(usize), flags: facultative(usize)): auto
+
+--- Deletes value `v`, which must be either a pointer or a span.
+---
+--- It's similar to `dealloc` or `spandealloc`,
+--- but `delete` should only be used when `new` is used for the same allocation.
+--- If the deleted values has `__delete` metamethod, then it's called before deletion.
+function Allocator:delete(v: deleteable_concept): void

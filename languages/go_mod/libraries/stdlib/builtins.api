@@ -1,0 +1,23 @@
+--- Import path of the main module.
+---@directive module
+
+--- Minimum Go version required by this module.
+---@directive go
+
+--- Add a module path and version to the dependency graph.
+---@directive require
+
+--- Substitute a module version or local directory.
+---@directive replace
+
+--- Exclude a version from module selection.
+---@directive exclude
+
+--- Mark a published version as unsuitable for new use.
+---@directive retract
+
+--- Suggest the Go toolchain used to work on this module.
+---@directive toolchain
+
+--- Declare a tool dependency.
+---@directive tool

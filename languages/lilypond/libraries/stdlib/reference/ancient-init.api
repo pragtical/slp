@@ -1,0 +1,19 @@
+--- Prepend character U+2123 (`versicle`) to the lyrics represented by `music`.
+--- Arguments `(ly:music?)`.
+---@function versus(music)
+---@syntax \versus music
+
+--- Prepend character U+211F (`response`) to the lyrics represented by `music`.
+--- Arguments `(ly:music?)`.
+---@function responsum(music)
+---@syntax \responsum music
+
+--- Add augmentum dots (`morae`) to Gregorian chant `expr`.
+--- Arguments `(ly:music?)`.
+---@function augmentum(expr)
+---@syntax \augmentum expr
+
+--- Make a ligature from Gregorian Chant `music`.
+--- Arguments `(ly:music?)`.
+---@function ligature(music)
+---@syntax \ligature music

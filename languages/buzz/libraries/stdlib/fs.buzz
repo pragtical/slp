@@ -1,0 +1,39 @@
+/// Import `"buzz:fs"` to access this namespace with `fs\`.
+namespace fs;
+
+/// Returns current directory absolute path
+/// @return current directory
+/// May raise `errors\FileSystemError, errors\UnexpectedError`.
+export fun currentDirectory() > str;
+
+/// Creates directory path
+/// @param path directory to create
+/// May raise `errors\FileSystemError, errors\UnexpectedError`.
+export fun makeDirectory(path: str) > void;
+
+/// Deletes file at path
+/// @param path direcotry/file to delete
+/// May raise `errors\FileSystemError, errors\UnexpectedError`.
+export fun deleteFile(path: str) > void;
+
+/// Deletes directory at path
+/// @param path direcotry/file to delete
+/// May raise `errors\FileSystemError, errors\UnexpectedError`.
+export fun deleteDirectory(path: str) > void;
+
+/// Moves/renames file
+/// @param source file to move
+/// @param destination where to move it
+/// May raise `errors\FileSystemError, errors\UnexpectedError`.
+export fun move(source: str, destination: str) > void;
+
+/// List files under path
+/// @param path directory to list
+/// May raise `errors\FileSystemError, errors\UnexpectedError`.
+export fun list(path: str) > [str];
+
+/// Returns true if path exists
+/// @param path directory/file to test
+/// @return wether file exists
+/// May raise `errors\FileSystemError`.
+export fun exists(path: str) > bool;

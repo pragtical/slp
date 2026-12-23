@@ -1,0 +1,39 @@
+--- Write formatted arguments to standard output. Match each format directive with a value of the expected type.
+---@function printf(format: str, ...)
+---@return int
+
+--- Format values into a new string for later use. The result is returned without writing to standard output.
+---@function sprintf(format: str, ...)
+---@return str
+
+--- Count the elements of an array or the length of a string. Use the result to bound iteration.
+---@function len(value)
+---@return int
+
+--- Inspect how many elements the dynamic array can hold before its backing storage needs to grow.
+---@function cap(value)
+---@return int
+
+--- Return a dynamic array with the item added at the end. Keep the returned array because the operation may allocate storage.
+---@function append(array, item)
+---@return array
+
+--- Allocate a dynamic array of the specified type and length. Elements begin with their zero values.
+---@function make(type, length)
+---@return array
+
+--- Create an independent copy of a dynamic array before changing its elements.
+---@function copy(array)
+---@return array
+
+--- Allocate a zero-initialized value of the given type and return a pointer to it.
+---@function new(type)
+---@return pointer
+
+--- Convert a real number to its nearest integer. Use a directed rounding operation when the result must stay below the input.
+---@function round(value: real)
+---@return int
+
+--- Compute a square root.
+---@function sqrt(value: real)
+---@return real

@@ -1,0 +1,68 @@
+--- Select the gettext domain used by translated strings in the document. Set it once at document level.
+---@keyword translation-domain
+
+--- Declare a menu model and give it an identifier to reference from a widget. Put items, sections and submenus inside the braces.
+---@keyword menu
+
+--- Add a menu entry. Associate a translated label with an action name such as `"app.open"`.
+---@keyword item
+
+--- Group related menu entries. The renderer can draw separators between sections.
+---@keyword section
+
+--- Nest menu entries under a label. Put child items in the submenu body.
+---@keyword submenu
+
+--- Reference the action activated by a menu item. Use a scope prefix such as `app.` or `win.`.
+---@keyword action
+
+--- Connect a handler to the dialog response identified by the specified name.
+---@keyword response
+
+--- Cast an expression to the declared type before looking up a property or passing a value.
+---@keyword as
+
+--- Obtain a type identifier for a property that expects a GType, for example `typeof(Gtk.Label)`.
+---@keyword typeof
+
+--- Provide an expression object to a property that expects an expression. Use `bind` for automatic value updates.
+---@keyword expr
+
+--- Try alternative expressions in order. A later expression supplies the fallback if the first cannot be evaluated.
+---@keyword try
+
+--- Propagate property changes in both directions. Both properties must be writable.
+---@keyword bidirectional
+
+--- Negate a Boolean binding, for example to make sensitivity follow the inverse of a busy flag.
+---@keyword inverted
+
+--- Do not copy the initial value while creating a binding. Later source changes still propagate.
+---@keyword no-sync-create
+
+--- Invoke a signal handler after the default handler. Place this modifier on the signal connection.
+---@keyword after
+
+--- Exchange the instance and user-data arguments when invoking the signal handler.
+---@keyword swapped
+
+--- Preserve the argument order when a signal connection would otherwise swap the instance and user data.
+---@keyword not-swapped
+
+--- Select GTK 4 for this file. Place `using Gtk 4.0;` before additional namespaces and widget definitions.
+---@module Gtk
+---@syntax using Gtk 4.0;
+
+--- Mark the response activated when the user presses Enter. Only one response should be the default.
+---@keyword default
+---@syntax action response = accept default
+
+--- Translate a user-visible string in the document's translation domain.
+--- For example, `label: _("Save");` lets the translation tools extract the label.
+---@function _(message)
+---@return string
+
+--- Translate a message with a disambiguating context. Use the same context for every occurrence with the same meaning.
+--- For example, `C_("button label", "Open")` distinguishes the action from a state.
+---@function C_(context, message)
+---@return string

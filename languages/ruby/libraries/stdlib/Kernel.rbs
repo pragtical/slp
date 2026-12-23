@@ -1,0 +1,732 @@
+# The Kernel module is included by class Object, so its methods are available in every Ruby object.
+class Kernel
+
+  # Returns the current execution stack---an array containing strings in the form `file:line` or `file:line: in `method'`.
+  def caller: (Integer start_or_range, ?Integer length) -> ::Array[String]?
+
+  # Returns the current execution stack---an array containing strings in the form `file:line` or `file:line: in `method'`.
+  def self.caller: (Integer start_or_range, ?Integer length) -> ::Array[String]?
+
+  # Returns the current execution stack---an array containing strings in the form `file:line` or `file:line: in `method'`.
+  def caller: (::Range[Integer] start_or_range) -> ::Array[String]?
+
+  # Returns the current execution stack---an array containing strings in the form `file:line` or `file:line: in `method'`.
+  def self.caller: (::Range[Integer] start_or_range) -> ::Array[String]?
+
+  # Returns the current execution stack---an array containing strings in the form `file:line` or `file:line: in `method'`.
+  def caller: () -> ::Array[String]
+
+  # Returns the current execution stack---an array containing strings in the form `file:line` or `file:line: in `method'`.
+  def self.caller: () -> ::Array[String]
+
+  # Returns the current execution stack---an array containing backtrace location objects.
+  def caller_locations: (?Integer start_or_range, ?Integer length) -> ::Array[Thread::Backtrace::Location]?
+
+  # Returns the current execution stack---an array containing backtrace location objects.
+  def self.caller_locations: (?Integer start_or_range, ?Integer length) -> ::Array[Thread::Backtrace::Location]?
+
+  # Returns the current execution stack---an array containing backtrace location objects.
+  def caller_locations: (?::Range[Integer] start_or_range) -> ::Array[Thread::Backtrace::Location]?
+
+  # Returns the current execution stack---an array containing backtrace location objects.
+  def self.caller_locations: (?::Range[Integer] start_or_range) -> ::Array[Thread::Backtrace::Location]?
+
+  # `catch` executes its block. If `throw` is not called, the block executes normally, and `catch` returns the value of the last expression evaluated.
+  def catch: (T tag) { (T tag) -> untyped } -> untyped
+
+  # `catch` executes its block. If `throw` is not called, the block executes normally, and `catch` returns the value of the last expression evaluated.
+  def self.catch: (T tag) { (T tag) -> untyped } -> untyped
+
+  # `catch` executes its block. If `throw` is not called, the block executes normally, and `catch` returns the value of the last expression evaluated.
+  def catch: () { (Object tag) -> untyped } -> untyped
+
+  # `catch` executes its block. If `throw` is not called, the block executes normally, and `catch` returns the value of the last expression evaluated.
+  def self.catch: () { (Object tag) -> untyped } -> untyped
+
+  # Returns the class of *obj*. This method must always be called with an explicit receiver, as #class is also a reserved word in Ruby.
+  def class: () -> Class
+
+  # Evaluates the Ruby expression(s) in *string*. If *binding* is given, which must be a Binding object, the evaluation is performed in its context. If the optional *filename* and *lineno* parameters are present, they will be used when reporting syntax errors.
+  def eval: (string src, ?Binding? scope, ?string filename, ?int lineno) -> untyped
+
+  # Evaluates the Ruby expression(s) in *string*. If *binding* is given, which must be a Binding object, the evaluation is performed in its context. If the optional *filename* and *lineno* parameters are present, they will be used when reporting syntax errors.
+  def self.eval: (string src, ?Binding? scope, ?string filename, ?int lineno) -> untyped
+
+  # Returns `true` if `yield` would execute a block in the current context. The `iterator?` form is mildly deprecated.
+  def block_given?: () -> bool
+
+  # Returns `true` if `yield` would execute a block in the current context. The `iterator?` form is mildly deprecated.
+  def self.block_given?: () -> bool
+
+  # Returns the names of the current local variables.
+  def local_variables: () -> ::Array[Symbol]
+
+  # Returns the names of the current local variables.
+  def self.local_variables: () -> ::Array[Symbol]
+
+  # Seeds the system pseudo-random number generator, with `number`. The previous seed value is returned.
+  def srand: (?int number) -> Integer
+
+  # Seeds the system pseudo-random number generator, with `number`. The previous seed value is returned.
+  def self.srand: (?int number) -> Integer
+
+  # Creates a child process.
+  def fork: () -> Integer?
+
+  # Creates a child process.
+  def self.fork: () -> Integer?
+
+  # Creates a child process.
+  def fork: () { () -> void } -> Integer
+
+  # Creates a child process.
+  def self.fork: () { () -> void } -> Integer
+
+  # Returns an array converted from `object`.
+  def Array: (nil) -> [ ]
+
+  # Returns an array converted from `object`.
+  def self.Array: (nil) -> [ ]
+
+  # Returns an array converted from `object`.
+  def Array: (array[T] | _ToA[T] array_like) -> Array[T]
+
+  # Returns an array converted from `object`.
+  def self.Array: (array[T] | _ToA[T] array_like) -> Array[T]
+
+  # Returns an array converted from `object`.
+  def Array: (T ele) -> [ T ]
+
+  # Returns an array converted from `object`.
+  def self.Array: (T ele) -> [ T ]
+
+  # Returns a new Complex object if the arguments are valid; otherwise raises an exception if `exception` is `true`; otherwise returns `nil`.
+  def Complex: (_ToC complex_like, ?exception: true) -> Complex
+
+  # Returns a new Complex object if the arguments are valid; otherwise raises an exception if `exception` is `true`; otherwise returns `nil`.
+  def self.Complex: (_ToC complex_like, ?exception: true) -> Complex
+
+  # Returns a new Complex object if the arguments are valid; otherwise raises an exception if `exception` is `true`; otherwise returns `nil`.
+  def Complex: (_ToC complex_like, exception: bool) -> Complex?
+
+  # Returns a new Complex object if the arguments are valid; otherwise raises an exception if `exception` is `true`; otherwise returns `nil`.
+  def self.Complex: (_ToC complex_like, exception: bool) -> Complex?
+
+  # Returns a new Complex object if the arguments are valid; otherwise raises an exception if `exception` is `true`; otherwise returns `nil`.
+  def Complex: (Numeric | String real, ?Numeric | String imag, ?exception: true) -> Complex
+
+  # Returns a new Complex object if the arguments are valid; otherwise raises an exception if `exception` is `true`; otherwise returns `nil`.
+  def self.Complex: (Numeric | String real, ?Numeric | String imag, ?exception: true) -> Complex
+
+  # Returns a new Complex object if the arguments are valid; otherwise raises an exception if `exception` is `true`; otherwise returns `nil`.
+  def Complex: (Numeric | String real, ?Numeric | String imag, exception: bool) -> Complex?
+
+  # Returns a new Complex object if the arguments are valid; otherwise raises an exception if `exception` is `true`; otherwise returns `nil`.
+  def self.Complex: (Numeric | String real, ?Numeric | String imag, exception: bool) -> Complex?
+
+  # Returns a new Complex object if the arguments are valid; otherwise raises an exception if `exception` is `true`; otherwise returns `nil`.
+  def Complex: (untyped, ?untyped, ?exception: bool) -> Complex?
+
+  # Returns a new Complex object if the arguments are valid; otherwise raises an exception if `exception` is `true`; otherwise returns `nil`.
+  def self.Complex: (untyped, ?untyped, ?exception: bool) -> Complex?
+
+  # Returns *arg* converted to a float. Numeric types are converted directly, and with exception to String and `nil`, the rest are converted using *arg*`.to_f`. Converting a String with invalid characters will result in an ArgumentError. Converting `nil` generates a TypeError. Exceptions can be suppressed by passing `exception: false`.
+  def Float: (_ToF float_like, ?exception: true) -> Float
+
+  # Returns *arg* converted to a float. Numeric types are converted directly, and with exception to String and `nil`, the rest are converted using *arg*`.to_f`. Converting a String with invalid characters will result in an ArgumentError. Converting `nil` generates a TypeError. Exceptions can be suppressed by passing `exception: false`.
+  def self.Float: (_ToF float_like, ?exception: true) -> Float
+
+  # Returns *arg* converted to a float. Numeric types are converted directly, and with exception to String and `nil`, the rest are converted using *arg*`.to_f`. Converting a String with invalid characters will result in an ArgumentError. Converting `nil` generates a TypeError. Exceptions can be suppressed by passing `exception: false`.
+  def Float: (_ToF float_like, exception: bool) -> Float?
+
+  # Returns *arg* converted to a float. Numeric types are converted directly, and with exception to String and `nil`, the rest are converted using *arg*`.to_f`. Converting a String with invalid characters will result in an ArgumentError. Converting `nil` generates a TypeError. Exceptions can be suppressed by passing `exception: false`.
+  def self.Float: (_ToF float_like, exception: bool) -> Float?
+
+  # Returns *arg* converted to a float. Numeric types are converted directly, and with exception to String and `nil`, the rest are converted using *arg*`.to_f`. Converting a String with invalid characters will result in an ArgumentError. Converting `nil` generates a TypeError. Exceptions can be suppressed by passing `exception: false`.
+  def Float: (untyped, ?exception: bool) -> Float?
+
+  # Returns *arg* converted to a float. Numeric types are converted directly, and with exception to String and `nil`, the rest are converted using *arg*`.to_f`. Converting a String with invalid characters will result in an ArgumentError. Converting `nil` generates a TypeError. Exceptions can be suppressed by passing `exception: false`.
+  def self.Float: (untyped, ?exception: bool) -> Float?
+
+  # Returns a hash converted from `object`.
+  def Hash: (nil | [ ] _empty) -> Hash[K, V]
+
+  # Returns a hash converted from `object`.
+  def self.Hash: (nil | [ ] _empty) -> Hash[K, V]
+
+  # Returns a hash converted from `object`.
+  def Hash: (hash[K, V] hash_like) -> Hash[K, V]
+
+  # Returns a hash converted from `object`.
+  def self.Hash: (hash[K, V] hash_like) -> Hash[K, V]
+
+  # Returns an integer converted from `object`.
+  def Integer: (int | _ToI int_like, ?exception: true) -> Integer
+
+  # Returns an integer converted from `object`.
+  def self.Integer: (int | _ToI int_like, ?exception: true) -> Integer
+
+  # Returns an integer converted from `object`.
+  def Integer: (int | _ToI int_like, exception: bool) -> Integer?
+
+  # Returns an integer converted from `object`.
+  def self.Integer: (int | _ToI int_like, exception: bool) -> Integer?
+
+  # Returns an integer converted from `object`.
+  def Integer: (string str, int base, ?exception: true) -> Integer
+
+  # Returns an integer converted from `object`.
+  def self.Integer: (string str, int base, ?exception: true) -> Integer
+
+  # Returns an integer converted from `object`.
+  def Integer: (string str, int base, exception: bool) -> Integer?
+
+  # Returns an integer converted from `object`.
+  def self.Integer: (string str, int base, exception: bool) -> Integer?
+
+  # Returns an integer converted from `object`.
+  def Integer: (untyped, ?untyped, ?exception: bool) -> Integer?
+
+  # Returns an integer converted from `object`.
+  def self.Integer: (untyped, ?untyped, ?exception: bool) -> Integer?
+
+  # Syntax of the string form:
+  def Rational: (int | _ToR rational_like, ?exception: true) -> Rational
+
+  # Syntax of the string form:
+  def self.Rational: (int | _ToR rational_like, ?exception: true) -> Rational
+
+  # Syntax of the string form:
+  def Rational: (int | _ToR rational_like, exception: bool) -> Rational?
+
+  # Syntax of the string form:
+  def self.Rational: (int | _ToR rational_like, exception: bool) -> Rational?
+
+  # Syntax of the string form:
+  def Rational: (int | _ToR numer, ?int | _ToR denom, ?exception: true) -> Rational
+
+  # Syntax of the string form:
+  def self.Rational: (int | _ToR numer, ?int | _ToR denom, ?exception: true) -> Rational
+
+  # Syntax of the string form:
+  def Rational: (int | _ToR numer, ?int | _ToR denom, exception: bool) -> Rational?
+
+  # Syntax of the string form:
+  def self.Rational: (int | _ToR numer, ?int | _ToR denom, exception: bool) -> Rational?
+
+  # Syntax of the string form:
+  def Rational: (Numeric & _RationalDiv[T] numer, Numeric denom, ?exception: bool) -> T
+
+  # Syntax of the string form:
+  def self.Rational: (Numeric & _RationalDiv[T] numer, Numeric denom, ?exception: bool) -> T
+
+  # Syntax of the string form:
+  def Rational: (T value, 1, ?exception: bool) -> T
+
+  # Syntax of the string form:
+  def self.Rational: (T value, 1, ?exception: bool) -> T
+
+  # Syntax of the string form:
+  def Rational: (untyped, ?untyped, ?exception: bool) -> Rational?
+
+  # Syntax of the string form:
+  def self.Rational: (untyped, ?untyped, ?exception: bool) -> Rational?
+
+  # Returns a string converted from `object`.
+  def String: (string | _ToS string_like) -> String
+
+  # Returns a string converted from `object`.
+  def self.String: (string | _ToS string_like) -> String
+
+  # Returns the called name of the current method as a Symbol. If called outside of a method, it returns `nil`.
+  def __callee__: () -> Symbol?
+
+  # Returns the called name of the current method as a Symbol. If called outside of a method, it returns `nil`.
+  def self.__callee__: () -> Symbol?
+
+  # Returns the canonicalized absolute path of the directory of the file from which this method is called. It means symlinks in the path is resolved. If `__FILE__` is `nil`, it returns `nil`. The return value equals to `File.dirname(File.realpath(__FILE__))`.
+  def __dir__: () -> String?
+
+  # Returns the canonicalized absolute path of the directory of the file from which this method is called. It means symlinks in the path is resolved. If `__FILE__` is `nil`, it returns `nil`. The return value equals to `File.dirname(File.realpath(__FILE__))`.
+  def self.__dir__: () -> String?
+
+  # Returns the name at the definition of the current method as a Symbol. If called outside of a method, it returns `nil`.
+  def __method__: () -> Symbol?
+
+  # Returns the name at the definition of the current method as a Symbol. If called outside of a method, it returns `nil`.
+  def self.__method__: () -> Symbol?
+
+  # Terminates execution immediately, effectively by calling `Kernel.exit(false)`.
+  def abort: (?string msg) -> bot
+
+  # Terminates execution immediately, effectively by calling `Kernel.exit(false)`.
+  def self.abort: (?string msg) -> bot
+
+  # Converts *block* to a `Proc` object (and therefore binds it at the point of call) and registers it for execution when the program exits. If multiple handlers are registered, they are executed in reverse order of registration.
+  def at_exit: () { () -> void } -> Proc
+
+  # Converts *block* to a `Proc` object (and therefore binds it at the point of call) and registers it for execution when the program exits. If multiple handlers are registered, they are executed in reverse order of registration.
+  def self.at_exit: () { () -> void } -> Proc
+
+  # Registers *filename* to be loaded (using Kernel::require) the first time that *const* (which may be a String or a symbol) is accessed.
+  def autoload: (interned _module, String filename) -> NilClass
+
+  # Registers *filename* to be loaded (using Kernel::require) the first time that *const* (which may be a String or a symbol) is accessed.
+  def self.autoload: (interned _module, String filename) -> NilClass
+
+  # Returns *filename* to be loaded if *name* is registered as `autoload` in the current namespace or one of its ancestors.
+  def autoload?: (interned name) -> String?
+
+  # Returns *filename* to be loaded if *name* is registered as `autoload` in the current namespace or one of its ancestors.
+  def self.autoload?: (interned name) -> String?
+
+  # Returns a Binding object, describing the variable and method bindings at the point of call. This object can be used when calling Binding#eval to execute the evaluated command in this environment, or extracting its local variables.
+  def binding: () -> Binding
+
+  # Returns a Binding object, describing the variable and method bindings at the point of call. This object can be used when calling Binding#eval to execute the evaluated command in this environment, or extracting its local variables.
+  def self.binding: () -> Binding
+
+  # Initiates termination of the Ruby script by raising SystemExit; the exception may be caught. Returns exit status `status` to the underlying operating system.
+  def exit: (?int | bool status) -> bot
+
+  # Initiates termination of the Ruby script by raising SystemExit; the exception may be caught. Returns exit status `status` to the underlying operating system.
+  def self.exit: (?int | bool status) -> bot
+
+  # Exits the process immediately; no exit handlers are called. Returns exit status `status` to the underlying operating system.
+  def exit!: (?int | bool status) -> bot
+
+  # Exits the process immediately; no exit handlers are called. Returns exit status `status` to the underlying operating system.
+  def self.exit!: (?int | bool status) -> bot
+
+  # Raises an exception; see [Exceptions](rdoc-ref:exceptions.md).
+  def fail: () -> bot
+
+  # Raises an exception; see [Exceptions](rdoc-ref:exceptions.md).
+  def self.fail: () -> bot
+
+  # Raises an exception; see [Exceptions](rdoc-ref:exceptions.md).
+  def fail: (string message, ?cause: Exception?) -> bot
+
+  # Raises an exception; see [Exceptions](rdoc-ref:exceptions.md).
+  def self.fail: (string message, ?cause: Exception?) -> bot
+
+  # Raises an exception; see [Exceptions](rdoc-ref:exceptions.md).
+  def fail: (_Exception exception, ?_ToS? message, ?String | Array[String] | Array[Thread::Backtrace::Location] | nil backtrace, ?cause: Exception?) -> bot
+
+  # Raises an exception; see [Exceptions](rdoc-ref:exceptions.md).
+  def self.fail: (_Exception exception, ?_ToS? message, ?String | Array[String] | Array[Thread::Backtrace::Location] | nil backtrace, ?cause: Exception?) -> bot
+
+  # Raises an exception; see [Exceptions](rdoc-ref:exceptions.md).
+  def fail: (_Exception exception, ?cause: Exception?, **untyped) -> bot
+
+  # Raises an exception; see [Exceptions](rdoc-ref:exceptions.md).
+  def self.fail: (_Exception exception, ?cause: Exception?, **untyped) -> bot
+
+  # Alias for `fail`. Raises an exception; see [Exceptions](rdoc-ref:exceptions.md).
+  def self.raise: () -> bot
+
+  # Alias for `fail`. Raises an exception; see [Exceptions](rdoc-ref:exceptions.md).
+  def self.raise: (::string message, ?cause: ::Exception?) -> bot
+
+  # Alias for `fail`. Raises an exception; see [Exceptions](rdoc-ref:exceptions.md).
+  def self.raise: (::_Exception exception, ?::_ToS? message, ?::String | ::Array[::String] | ::Array[::Thread::Backtrace::Location] | nil backtrace, ?cause: ::Exception?) -> bot
+
+  # Alias for `fail`. Raises an exception; see [Exceptions](rdoc-ref:exceptions.md).
+  def self.raise: (::_Exception exception, ?cause: ::Exception?, **untyped) -> bot
+
+  # Returns the string resulting from formatting `objects` into `format_string`.
+  def format: (String format, *untyped args) -> String
+
+  # Returns the string resulting from formatting `objects` into `format_string`.
+  def self.format: (String format, *untyped args) -> String
+
+  # Alias for `format`. Returns the string resulting from formatting `objects` into `format_string`.
+  def self.sprintf: (::String format, *untyped args) -> ::String
+
+  # Returns (and assigns to `$_`) the next line from the list of files in `ARGV` (or `$*`), or from standard input if no files are present on the command line.
+  def gets: (?String sep, ?Integer limit, ?chomp: boolish) -> String?
+
+  # Returns (and assigns to `$_`) the next line from the list of files in `ARGV` (or `$*`), or from standard input if no files are present on the command line.
+  def self.gets: (?String sep, ?Integer limit, ?chomp: boolish) -> String?
+
+  # Returns an array of the names of global variables. This includes special regexp global variables such as `$~` and `$+`, but does not include the numbered regexp global variables (`$1`, `$2`, etc.).
+  def global_variables: () -> ::Array[Symbol]
+
+  # Returns an array of the names of global variables. This includes special regexp global variables such as `$~` and `$+`, but does not include the numbered regexp global variables (`$1`, `$2`, etc.).
+  def self.global_variables: () -> ::Array[Symbol]
+
+  # Loads and executes the Ruby program in the file *filename*.
+  def load: (String filename, ?Module | bool) -> bool
+
+  # Loads and executes the Ruby program in the file *filename*.
+  def self.load: (String filename, ?Module | bool) -> bool
+
+  # Repeatedly executes the block.
+  def loop: () { () -> void } -> bot
+
+  # Repeatedly executes the block.
+  def self.loop: () { () -> void } -> bot
+
+  # Repeatedly executes the block.
+  def loop: () -> ::Enumerator[nil, bot]
+
+  # Repeatedly executes the block.
+  def self.loop: () -> ::Enumerator[nil, bot]
+
+  # Creates an IO object connected to the given file.
+  def open: (String name, ?String mode, ?Integer perm) -> IO?
+
+  # Creates an IO object connected to the given file.
+  def self.open: (String name, ?String mode, ?Integer perm) -> IO?
+
+  # Creates an IO object connected to the given file.
+  def open: (String name, ?String mode, ?Integer perm) { (IO) -> T } -> T
+
+  # Creates an IO object connected to the given file.
+  def self.open: (String name, ?String mode, ?Integer perm) { (IO) -> T } -> T
+
+  # Equivalent to `$stdout.print(*objects)`, this method is the straightforward way to write to `$stdout`.
+  def print: (*_ToS args) -> nil
+
+  # Equivalent to `$stdout.print(*objects)`, this method is the straightforward way to write to `$stdout`.
+  def self.print: (*_ToS args) -> nil
+
+  # Equivalent to:
+  def printf: () -> nil
+
+  # Equivalent to:
+  def self.printf: () -> nil
+
+  # Equivalent to:
+  def printf: (String fmt, *untyped args) -> nil
+
+  # Equivalent to:
+  def self.printf: (String fmt, *untyped args) -> nil
+
+  # Equivalent to:
+  def printf: (_Writer io, string fmt, *untyped args) -> nil
+
+  # Equivalent to:
+  def self.printf: (_Writer io, string fmt, *untyped args) -> nil
+
+  # Equivalent to Proc.new.
+  def proc: () { (?) -> untyped } -> Proc
+
+  # Equivalent to Proc.new.
+  def self.proc: () { (?) -> untyped } -> Proc
+
+  # Equivalent to Proc.new, except the resulting Proc objects check the number of parameters passed when called.
+  def lambda: () { () -> untyped } -> Proc
+
+  # Equivalent to Proc.new, except the resulting Proc objects check the number of parameters passed when called.
+  def self.lambda: () { () -> untyped } -> Proc
+
+  # Equivalent to:
+  def putc: (T chr) -> T
+
+  # Equivalent to:
+  def self.putc: (T chr) -> T
+
+  # Equivalent to:
+  def putc: (String chr) -> String
+
+  # Equivalent to:
+  def self.putc: (String chr) -> String
+
+  # Equivalent to
+  def puts: (*_ToS objects) -> nil
+
+  # Equivalent to
+  def self.puts: (*_ToS objects) -> nil
+
+  # For each object `obj`, executes:
+  def p: (T arg0) -> T
+
+  # For each object `obj`, executes:
+  def self.p: (T arg0) -> T
+
+  # For each object `obj`, executes:
+  def p: (_Inspect arg0, _Inspect arg1, *_Inspect rest) -> Array[_Inspect]
+
+  # For each object `obj`, executes:
+  def self.p: (_Inspect arg0, _Inspect arg1, *_Inspect rest) -> Array[_Inspect]
+
+  # For each object `obj`, executes:
+  def p: () -> nil
+
+  # For each object `obj`, executes:
+  def self.p: () -> nil
+
+  # prints arguments in pretty form.
+  def pp: (T arg0) -> T
+
+  # prints arguments in pretty form.
+  def self.pp: (T arg0) -> T
+
+  # prints arguments in pretty form.
+  def pp: (untyped, untyped, *untyped) -> Array[untyped]
+
+  # prints arguments in pretty form.
+  def self.pp: (untyped, untyped, *untyped) -> Array[untyped]
+
+  # prints arguments in pretty form.
+  def pp: () -> nil
+
+  # prints arguments in pretty form.
+  def self.pp: () -> nil
+
+  # If called without an argument, or if `max.to_i.abs == 0`, rand returns a pseudo-random floating point number between 0.0 and 1.0, including 0.0 and excluding 1.0.
+  def rand: (?0) -> Float
+
+  # If called without an argument, or if `max.to_i.abs == 0`, rand returns a pseudo-random floating point number between 0.0 and 1.0, including 0.0 and excluding 1.0.
+  def self.rand: (?0) -> Float
+
+  # If called without an argument, or if `max.to_i.abs == 0`, rand returns a pseudo-random floating point number between 0.0 and 1.0, including 0.0 and excluding 1.0.
+  def rand: (int arg0) -> Integer
+
+  # If called without an argument, or if `max.to_i.abs == 0`, rand returns a pseudo-random floating point number between 0.0 and 1.0, including 0.0 and excluding 1.0.
+  def self.rand: (int arg0) -> Integer
+
+  # If called without an argument, or if `max.to_i.abs == 0`, rand returns a pseudo-random floating point number between 0.0 and 1.0, including 0.0 and excluding 1.0.
+  def rand: (::Range[Integer] arg0) -> Integer?
+
+  # If called without an argument, or if `max.to_i.abs == 0`, rand returns a pseudo-random floating point number between 0.0 and 1.0, including 0.0 and excluding 1.0.
+  def self.rand: (::Range[Integer] arg0) -> Integer?
+
+  # If called without an argument, or if `max.to_i.abs == 0`, rand returns a pseudo-random floating point number between 0.0 and 1.0, including 0.0 and excluding 1.0.
+  def rand: (::Range[Float] arg0) -> Float?
+
+  # If called without an argument, or if `max.to_i.abs == 0`, rand returns a pseudo-random floating point number between 0.0 and 1.0, including 0.0 and excluding 1.0.
+  def self.rand: (::Range[Float] arg0) -> Float?
+
+  # Equivalent to method Kernel#gets, except that it raises an exception if called at end-of-stream:
+  def readline: (?String arg0, ?Integer arg1, ?chomp: boolish) -> String
+
+  # Equivalent to method Kernel#gets, except that it raises an exception if called at end-of-stream:
+  def self.readline: (?String arg0, ?Integer arg1, ?chomp: boolish) -> String
+
+  # Returns an array containing the lines returned by calling Kernel#gets until the end-of-stream is reached; (see [Line IO](rdoc-ref:IO@Line+IO)).
+  def readlines: (?string sep, ?int limit, ?chomp: boolish) -> ::Array[String]
+
+  # Returns an array containing the lines returned by calling Kernel#gets until the end-of-stream is reached; (see [Line IO](rdoc-ref:IO@Line+IO)).
+  def self.readlines: (?string sep, ?int limit, ?chomp: boolish) -> ::Array[String]
+
+  # When RubyGems is required, Kernel#require is replaced with our own which is capable of loading gems on demand.
+  def require: (String path) -> bool
+
+  # When RubyGems is required, Kernel#require is replaced with our own which is capable of loading gems on demand.
+  def self.require: (String path) -> bool
+
+  # Ruby tries to load the library named *string* relative to the directory containing the requiring file. If the file does not exist a LoadError is raised. Returns `true` if the file was loaded and `false` if the file was already loaded before.
+  def require_relative: (String feature) -> bool
+
+  # Ruby tries to load the library named *string* relative to the directory containing the requiring file. If the file does not exist a LoadError is raised. Returns `true` if the file was loaded and `false` if the file was already loaded before.
+  def self.require_relative: (String feature) -> bool
+
+  # Invokes system call [select(2)](https://linux.die.net/man/2/select), which monitors multiple file descriptors, waiting until one or more of the file descriptors becomes ready for some class of I/O operation.
+  def select: (::Array[IO] read, ?::Array[IO] write, ?::Array[IO] error, ?Time::_Timeout timeout) -> ::Array[String]
+
+  # Invokes system call [select(2)](https://linux.die.net/man/2/select), which monitors multiple file descriptors, waiting until one or more of the file descriptors becomes ready for some class of I/O operation.
+  def self.select: (::Array[IO] read, ?::Array[IO] write, ?::Array[IO] error, ?Time::_Timeout timeout) -> ::Array[String]
+
+  # Suspends execution of the current thread for the number of seconds specified by numeric argument `secs`, or forever if `secs` is `nil`; returns the integer number of seconds suspended (rounded).
+  def sleep: (?nil) -> bot
+
+  # Suspends execution of the current thread for the number of seconds specified by numeric argument `secs`, or forever if `secs` is `nil`; returns the integer number of seconds suspended (rounded).
+  def self.sleep: (?nil) -> bot
+
+  # Suspends execution of the current thread for the number of seconds specified by numeric argument `secs`, or forever if `secs` is `nil`; returns the integer number of seconds suspended (rounded).
+  def sleep: (Time::_Timeout duration) -> Integer
+
+  # Suspends execution of the current thread for the number of seconds specified by numeric argument `secs`, or forever if `secs` is `nil`; returns the integer number of seconds suspended (rounded).
+  def self.sleep: (Time::_Timeout duration) -> Integer
+
+  # Invokes Posix system call [syscall(2)](https://linux.die.net/man/2/syscall), which calls a specified function.
+  def syscall: (Integer num, *untyped args) -> untyped
+
+  # Invokes Posix system call [syscall(2)](https://linux.die.net/man/2/syscall), which calls a specified function.
+  def self.syscall: (Integer num, *untyped args) -> untyped
+
+  # Performs a test on one or both of the *filesystem entities* at the given paths `path0` and `path1`: * Each path `path0` or `path1` points to a file, directory, device, pipe, etc.
+  def test: (String | Integer cmd, String | IO file1, ?String | IO file2) -> (TrueClass | FalseClass | Time | nil | Integer)
+
+  # Performs a test on one or both of the *filesystem entities* at the given paths `path0` and `path1`: * Each path `path0` or `path1` points to a file, directory, device, pipe, etc.
+  def self.test: (String | Integer cmd, String | IO file1, ?String | IO file2) -> (TrueClass | FalseClass | Time | nil | Integer)
+
+  # Transfers control to the end of the active `catch` block waiting for *tag*. Raises `UncaughtThrowError` if there is no `catch` block for the *tag*. The optional second parameter supplies a return value for the `catch` block, which otherwise defaults to `nil`. For examples, see Kernel::catch.
+  def throw: (untyped tag, ?untyped obj) -> bot
+
+  # Transfers control to the end of the active `catch` block waiting for *tag*. Raises `UncaughtThrowError` if there is no `catch` block for the *tag*. The optional second parameter supplies a return value for the `catch` block, which otherwise defaults to `nil`. For examples, see Kernel::catch.
+  def self.throw: (untyped tag, ?untyped obj) -> bot
+
+  # If warnings have been disabled (for example with the `-W0` flag), does nothing. Otherwise, converts each of the messages to strings, appends a newline character to the string if the string does not end in a newline, and calls Warning.warn with the string.
+  def warn: (*_ToS msg, ?uplevel: int?, ?category: Warning::category?) -> nil
+
+  # If warnings have been disabled (for example with the `-W0` flag), does nothing. Otherwise, converts each of the messages to strings, appends a newline character to the string if the string does not end in a newline, and calls Warning.warn with the string.
+  def self.warn: (*_ToS msg, ?uplevel: int?, ?category: Warning::category?) -> nil
+
+  # Replaces the current process by doing one of the following:
+  def exec: (String command, *String args, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: redirect_fd, ?out: redirect_fd, ?err: redirect_fd, ?close_others: boolish, ?chdir: String) -> bot
+
+  # Replaces the current process by doing one of the following:
+  def self.exec: (String command, *String args, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: redirect_fd, ?out: redirect_fd, ?err: redirect_fd, ?close_others: boolish, ?chdir: String) -> bot
+
+  # Replaces the current process by doing one of the following:
+  def exec: (Hash[string, string?] env, String command, *String args, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: redirect_fd, ?out: redirect_fd, ?err: redirect_fd, ?close_others: boolish, ?chdir: String) -> bot
+
+  # Replaces the current process by doing one of the following:
+  def self.exec: (Hash[string, string?] env, String command, *String args, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: redirect_fd, ?out: redirect_fd, ?err: redirect_fd, ?close_others: boolish, ?chdir: String) -> bot
+
+  # Creates a new child process by doing one of the following in that process:
+  def spawn: (String command, *String args, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: redirect_fd, ?out: redirect_fd, ?err: redirect_fd, ?close_others: boolish, ?chdir: String) -> Integer
+
+  # Creates a new child process by doing one of the following in that process:
+  def self.spawn: (String command, *String args, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: redirect_fd, ?out: redirect_fd, ?err: redirect_fd, ?close_others: boolish, ?chdir: String) -> Integer
+
+  # Creates a new child process by doing one of the following in that process:
+  def spawn: (Hash[string, string?] env, String command, *String args, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: redirect_fd, ?out: redirect_fd, ?err: redirect_fd, ?close_others: boolish, ?chdir: String) -> Integer
+
+  # Creates a new child process by doing one of the following in that process:
+  def self.spawn: (Hash[string, string?] env, String command, *String args, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: redirect_fd, ?out: redirect_fd, ?err: redirect_fd, ?close_others: boolish, ?chdir: String) -> Integer
+
+  # Creates a new child process by doing one of the following in that process:
+  def system: (String command, *String args, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: redirect_fd, ?out: redirect_fd, ?err: redirect_fd, ?close_others: boolish, ?chdir: String, ?exception: bool) -> (NilClass | FalseClass | TrueClass)
+
+  # Creates a new child process by doing one of the following in that process:
+  def self.system: (String command, *String args, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: redirect_fd, ?out: redirect_fd, ?err: redirect_fd, ?close_others: boolish, ?chdir: String, ?exception: bool) -> (NilClass | FalseClass | TrueClass)
+
+  # Creates a new child process by doing one of the following in that process:
+  def system: (Hash[string, string?] env, String command, *String args, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: redirect_fd, ?out: redirect_fd, ?err: redirect_fd, ?close_others: boolish, ?chdir: String, ?exception: bool) -> (NilClass | FalseClass | TrueClass)
+
+  # Creates a new child process by doing one of the following in that process:
+  def self.system: (Hash[string, string?] env, String command, *String args, ?unsetenv_others: boolish, ?pgroup: true | Integer, ?umask: Integer, ?in: redirect_fd, ?out: redirect_fd, ?err: redirect_fd, ?close_others: boolish, ?chdir: String, ?exception: bool) -> (NilClass | FalseClass | TrueClass)
+
+  # Produces a shallow copy of *obj*---the instance variables of *obj* are copied, but not the objects they reference. #clone copies the frozen value state of *obj*, unless the `:freeze` keyword argument is given with a false or true value. See also the discussion under Object#dup.
+  def clone: (?freeze: bool?) -> Kernel
+
+  # Defines a public singleton method in the receiver. The *method* parameter can be a `Proc`, a `Method` or an `UnboundMethod` object. If a block is specified, it is used as the method body. If a block or a method has parameters, they're used as method parameters.
+  def define_singleton_method: (interned name, Method | UnboundMethod | Proc method) -> Symbol
+
+  # Defines a public singleton method in the receiver. The *method* parameter can be a `Proc`, a `Method` or an `UnboundMethod` object. If a block is specified, it is used as the method body. If a block or a method has parameters, they're used as method parameters.
+  def define_singleton_method: (interned name) { (?) [self: self] -> untyped } -> Symbol
+
+  # Writes `self` on the given port:
+  def display: (?_Writer port) -> nil
+
+  # Produces a shallow copy of *obj*---the instance variables of *obj* are copied, but not the objects they reference.
+  def dup: () -> Kernel
+
+  # Creates a new Enumerator which will enumerate by calling `method` on `obj`, passing `args` if any. What was *yielded* by method becomes values of enumerator.
+  def enum_for: (?interned method, *untyped, **untyped) ?{ (*untyped, **untyped) -> Integer } -> Enumerator[untyped, untyped]
+
+  # Alias for `enum_for`. Creates a new Enumerator which will enumerate by calling `method` on `obj`, passing `args` if any. What was *yielded* by method becomes values of enumerator.
+  def to_enum: (?::interned method, *untyped, **untyped) ?{ (*untyped, **untyped) -> ::Integer } -> ::Enumerator[untyped, untyped]
+
+  # Equality --- At the Object level, #== returns `true` only if `obj` and `other` are the same object. Typically, this method is overridden in descendant classes to provide class-specific meaning.
+  def eql?: (untyped other) -> bool
+
+  # Adds to *obj* the instance methods from each module given as a parameter.
+  def extend: (Module module, *Module other_modules) -> Kernel
+
+  # Prevents further modifications to *obj*. A FrozenError will be raised if modification is attempted. There is no way to unfreeze a frozen object. See also Object#frozen?.
+  def freeze: () -> Kernel
+
+  # Returns the freeze status of *obj*.
+  def frozen?: () -> bool
+
+  # Generates an Integer hash value for this object. This function must have the property that `a.eql?(b)` implies `a.hash == b.hash`.
+  def hash: () -> Integer
+
+  # Returns a string containing a human-readable representation of *obj*. The default #inspect shows the object's class name, an encoding of its memory address, and a list of the instance variables and their values (by calling #inspect on each of them). User defined classes should override this method to provide a better representation of *obj*. When overriding this method, it should return a string whose encoding is compatible with the default external encoding.
+  def inspect: () -> String
+
+  # Returns `true` if *obj* is an instance of the given class. See also Object#kind_of?.
+  def instance_of?: (Module | Class module_or_class) -> bool
+
+  # Returns `true` if the given instance variable is defined in *obj*. String arguments are converted to symbols.
+  def instance_variable_defined?: (interned variable) -> bool
+
+  # Returns the value of the given instance variable, or nil if the instance variable is not set. The `@` part of the variable name should be included for regular instance variables. Throws a NameError exception if the supplied symbol is not valid as an instance variable name. String arguments are converted to symbols.
+  def instance_variable_get: (interned variable) -> untyped
+
+  # Sets the instance variable named by *symbol* to the given object. This may circumvent the encapsulation intended by the author of the class, so it should be used with care. The variable does not have to exist prior to this call. If the instance variable name is passed as a string, that string is converted to a symbol.
+  def instance_variable_set: (interned variable, T value) -> T
+
+  # Returns an array of instance variable names for the receiver. Note that simply defining an accessor does not create the corresponding instance variable.
+  def instance_variables: () -> Array[Symbol]
+
+  # Returns `true` if *class* is the class of *obj*, or if *class* is one of the superclasses of *obj* or modules included in *obj*.
+  def is_a?: (Module | Class module_or_class) -> bool
+
+  # Alias for `is_a?`. Returns `true` if *class* is the class of *obj*, or if *class* is one of the superclasses of *obj* or modules included in *obj*.
+  def kind_of?: (::Module | ::Class module_or_class) -> bool
+
+  # Returns the receiver.
+  def itself: () -> Kernel
+
+  # Looks up the named method as a receiver in *obj*, returning a Method object (or raising NameError). The Method object acts as a closure in *obj*'s object instance, so instance variables and the value of `self` remain available.
+  def method: (interned name) -> Method
+
+  # Returns a list of the names of public and protected methods of *obj*. This will include all the methods accessible in *obj*'s ancestors. If the optional parameter is `false`, it returns an array of *obj*'s public and protected singleton methods, the array will not include methods in modules included in *obj*.
+  def methods: (?boolish regular) -> Array[Symbol]
+
+  # Only the object *nil* responds `true` to `nil?`.
+  def nil?: () -> false
+
+  # Alias for `__id__`. Returns an integer identifier for `obj`.
+  def object_id: () -> ::Integer
+
+  # Returns the list of private methods accessible to *obj*. If the *all* parameter is set to `false`, only those methods in the receiver will be listed.
+  def private_methods: (?boolish all) -> Array[Symbol]
+
+  # Returns the list of protected methods accessible to *obj*. If the *all* parameter is set to `false`, only those methods in the receiver will be listed.
+  def protected_methods: (?boolish all) -> Array[Symbol]
+
+  # Similar to *method*, searches public method only.
+  def public_method: (interned name) -> Method
+
+  # Returns the list of public methods accessible to *obj*. If the *all* parameter is set to `false`, only those methods in the receiver will be listed.
+  def public_methods: (?boolish all) -> Array[Symbol]
+
+  # Invokes the method identified by *symbol*, passing it any arguments specified. Unlike send, public_send calls public methods only. When the method is identified by a string, the string is converted to a symbol.
+  def public_send: (interned name, *untyped, **untyped) ?{ (?) -> untyped } -> untyped
+
+  # Removes the named instance variable from *obj*, returning that variable's value. String arguments are converted to symbols.
+  def remove_instance_variable: (interned variable) -> untyped
+
+  # Returns `true` if *obj* responds to the given method. Private and protected methods are included in the search only if the optional second parameter evaluates to `true`.
+  def respond_to?: (interned name, ?boolish include_all) -> bool
+
+  # DO NOT USE THIS DIRECTLY.
+  def respond_to_missing?: (Symbol | String name, bool include_all) -> bool
+
+  # Alias for `__send__`. Invokes the method identified by *symbol*, passing it any arguments specified. When the method is identified by a string, the string is converted to a symbol.
+  def send: (::interned name, *untyped, **untyped) ?{ (?) -> untyped } -> untyped
+
+  # Returns the singleton class of *obj*. This method creates a new singleton class if *obj* does not have one.
+  def singleton_class: () -> Class
+
+  # Similar to *method*, searches singleton method only.
+  def singleton_method: (interned name) -> Method
+
+  # Returns an array of the names of singleton methods for *obj*. If the optional *all* parameter is true, the list will include methods in modules included in *obj*. Only public and protected singleton methods are returned.
+  def singleton_methods: (?boolish all) -> Array[Symbol]
+
+  # Yields self to the block and then returns self. The primary purpose of this method is to "tap into" a method chain, in order to perform operations on intermediate results within the chain.
+  def tap: () { (self) -> void } -> Kernel
+
+  # Returns a string representing *obj*. The default #to_s prints the object's class and an encoding of the object id. As a special case, the top-level object that is the initial execution context of Ruby programs returns ``main''.
+  def to_s: () -> String
+
+  # Pass the receiver to a block and return the block result. Without a block, return a one-element enumerator.
+  def yield_self: () -> Enumerator[self, untyped]
+
+  # Pass the receiver to a block and return the block result. Without a block, return a one-element enumerator.
+  def yield_self: () { (self) -> T } -> T
+
+  # Alias for `yield_self`. Yields self to the block and returns the result of the block.
+  def then: () -> ::Enumerator[self, untyped]
+
+  # Alias for `yield_self`. Yields self to the block and returns the result of the block.
+  def then: () { (self) -> T } -> T
+end

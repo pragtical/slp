@@ -1,0 +1,11 @@
+--- Converts each single-precision floating-point element in vector register vs2 to BFloat16 format, storing results in vector register vd according to mask vm. This is a narrowing conversion that compresses 32-bit single-precision values to 16-bit BFloat16 values.
+---@instruction vfncvtbf16.f.f.w
+---@syntax vfncvtbf16.f.f.w vd, vs2[, v0.t]
+---@provider RISC-V · Zvfbfmin
+---@example vfncvtbf16.f.f.w v8, v24, v0.t
+
+--- Converts each BFloat16 element in vector register vs2 to single-precision floating-point format, storing results in vector register vd according to mask vm. This is a widening conversion that expands 16-bit BFloat16 values to 32-bit single-precision values.
+---@instruction vfwcvtbf16.f.f.v
+---@syntax vfwcvtbf16.f.f.v vd, vs2[, v0.t]
+---@provider RISC-V · Zvfbfmin
+---@example vfwcvtbf16.f.f.v v8, v24, v0.t

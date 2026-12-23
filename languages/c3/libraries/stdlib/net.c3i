@@ -1,0 +1,412 @@
+<*
+  Use `import std::net;` for net support. The module provides `PollEvent`, `PollSubscribe`, `IpProtocol` and `SocketOption`.
+*>
+module std::net;
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  const Duration POLL_FOREVER;
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  constset PollEvent;
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  constset PollSubscribe;
+  <*
+    Represents IP protocol in `net`. Refer to the type as `IpProtocol` in declarations that use this module.
+  *>
+  enum IpProtocol;
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  enum SocketOption;
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  enum SocketShutdownHow;
+
+  <*
+    Failure indicating accept failed. Match `ACCEPT_FAILED` when handling an optional result from `std::net`.
+  *>
+  excuse ACCEPT_FAILED;
+
+  <*
+    Failure indicating address in use. Match `ADDRESS_IN_USE` when handling an optional result from `std::net`.
+  *>
+  excuse ADDRESS_IN_USE;
+
+  <*
+    Failure indicating addrinfo failed. Match `ADDRINFO_FAILED` when handling an optional result from `std::net`.
+  *>
+  excuse ADDRINFO_FAILED;
+
+  <*
+    Failure indicating already connected. Match `ALREADY_CONNECTED` when handling an optional result from `std::net`.
+  *>
+  excuse ALREADY_CONNECTED;
+
+  <*
+    Failure indicating bad socket descriptor. Match `BAD_SOCKET_DESCRIPTOR` when handling an optional result from `std::net`.
+  *>
+  excuse BAD_SOCKET_DESCRIPTOR;
+
+  <*
+    Failure indicating connection already in progress. Match `CONNECTION_ALREADY_IN_PROGRESS` when handling an optional result from `std::net`.
+  *>
+  excuse CONNECTION_ALREADY_IN_PROGRESS;
+
+  <*
+    Failure indicating connection refused. Match `CONNECTION_REFUSED` when handling an optional result from `std::net`.
+  *>
+  excuse CONNECTION_REFUSED;
+
+  <*
+    Failure indicating connection reset. Match `CONNECTION_RESET` when handling an optional result from `std::net`.
+  *>
+  excuse CONNECTION_RESET;
+
+  <*
+    Failure indicating connection timed out. Match `CONNECTION_TIMED_OUT` when handling an optional result from `std::net`.
+  *>
+  excuse CONNECTION_TIMED_OUT;
+
+  <*
+    Failure indicating connect failed. Match `CONNECT_FAILED` when handling an optional result from `std::net`.
+  *>
+  excuse CONNECT_FAILED;
+
+  <*
+    Failure indicating general error. Match `GENERAL_ERROR` when handling an optional result from `std::net`.
+  *>
+  excuse GENERAL_ERROR;
+
+  <*
+    Failure indicating invalid ip string. Match `INVALID_IP_STRING` when handling an optional result from `std::net`.
+  *>
+  excuse INVALID_IP_STRING;
+
+  <*
+    Failure indicating invalid socket. Match `INVALID_SOCKET` when handling an optional result from `std::net`.
+  *>
+  excuse INVALID_SOCKET;
+
+  <*
+    Failure indicating invalid url. Match `INVALID_URL` when handling an optional result from `std::net`.
+  *>
+  excuse INVALID_URL;
+
+  <*
+    Failure indicating ip not decodable. Match `IP_NOT_DECODABLE` when handling an optional result from `std::net`.
+  *>
+  excuse IP_NOT_DECODABLE;
+
+  <*
+    Failure indicating listen failed. Match `LISTEN_FAILED` when handling an optional result from `std::net`.
+  *>
+  excuse LISTEN_FAILED;
+
+  <*
+    Failure indicating network unreachable. Match `NETWORK_UNREACHABLE` when handling an optional result from `std::net`.
+  *>
+  excuse NETWORK_UNREACHABLE;
+
+  <*
+    Failure indicating not a socket. Match `NOT_A_SOCKET` when handling an optional result from `std::net`.
+  *>
+  excuse NOT_A_SOCKET;
+
+  <*
+    Failure indicating operation not supported on socket. Match `OPERATION_NOT_SUPPORTED_ON_SOCKET` when handling an optional result from `std::net`.
+  *>
+  excuse OPERATION_NOT_SUPPORTED_ON_SOCKET;
+
+  <*
+    Failure indicating read failed. Match `READ_FAILED` when handling an optional result from `std::net`.
+  *>
+  excuse READ_FAILED;
+
+  <*
+    Failure indicating sockets not initialized. Match `SOCKETS_NOT_INITIALIZED` when handling an optional result from `std::net`.
+  *>
+  excuse SOCKETS_NOT_INITIALIZED;
+
+  <*
+    Failure indicating sockopt failed. Match `SOCKOPT_FAILED` when handling an optional result from `std::net`.
+  *>
+  excuse SOCKOPT_FAILED;
+
+  <*
+    Failure indicating still processing callback. Match `STILL_PROCESSING_CALLBACK` when handling an optional result from `std::net`.
+  *>
+  excuse STILL_PROCESSING_CALLBACK;
+
+  <*
+    Failure indicating url too long. Match `URL_TOO_LONG` when handling an optional result from `std::net`.
+  *>
+  excuse URL_TOO_LONG;
+
+  <*
+    Failure indicating write failed. Match `WRITE_FAILED` when handling an optional result from `std::net`.
+  *>
+  excuse WRITE_FAILED;
+
+  <*
+    @require port >= 0 && port <= 0xFFFF : "Invalid port"
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn AddrInfo*? addrinfo(String host, int port, AIFamily ai_family, AISockType ai_socktype);
+
+  <*
+    Returns the local InetAddress bound to this socket.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn InetAddress? Socket.local_address(&self);
+
+  <*
+    Returns the InetAddress of the remote peer connected to this socket.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn InetAddress? Socket.peer_address(&self);
+  <*
+    Parse the textual IP address into its binary representation. Handle invalid input before using the address.
+  *>
+  fn InetAddress? ipv4_from_str(String s);
+  <*
+    Parse the textual IP address into its binary representation. Handle invalid input before using the address.
+  *>
+  fn InetAddress? ipv6_from_str(String s);
+  <*
+    Convert the input to string. Returns `string::format(allocator, "%s", *self)`.
+  *>
+  fn String InetAddress.to_string(&self, Allocator allocator);
+  <*
+    Convert the input to tstring. Returns `string::format(tmem, "%s", *self)`.
+  *>
+  fn String InetAddress.to_tstring(&self);
+  <*
+    Convert int to IPV4. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn String? int_to_ipv4(uint val, Allocator allocator);
+  <*
+    Test whether the input is any local under the rules of `net`.
+  *>
+  fn bool InetAddress.is_any_local(InetAddress* addr);
+  <*
+    Test whether the input is link local under the rules of `net`.
+  *>
+  fn bool InetAddress.is_link_local(InetAddress* addr);
+  <*
+    Test whether the input is loopback under the rules of `net`.
+  *>
+  fn bool InetAddress.is_loopback(InetAddress* addr);
+  <*
+    Test whether the input is multicast under the rules of `net`.
+  *>
+  fn bool InetAddress.is_multicast(InetAddress* addr);
+  <*
+    Test whether the input is multicast global under the rules of `net`.
+  *>
+  fn bool InetAddress.is_multicast_global(InetAddress* addr);
+  <*
+    Test whether the input is multicast link local under the rules of `net`.
+  *>
+  fn bool InetAddress.is_multicast_link_local(InetAddress* addr);
+  <*
+    Test whether the input is multicast node local under the rules of `net`.
+  *>
+  fn bool InetAddress.is_multicast_node_local(InetAddress* addr);
+  <*
+    Test whether the input is multicast org local under the rules of `net`.
+  *>
+  fn bool InetAddress.is_multicast_org_local(InetAddress* addr);
+  <*
+    Test whether the input is multicast site local under the rules of `net`.
+  *>
+  fn bool InetAddress.is_multicast_site_local(InetAddress* addr);
+  <*
+    Test whether the input is site local under the rules of `net`.
+  *>
+  fn bool InetAddress.is_site_local(InetAddress* addr);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn bool? Socket.get_broadcast(&self);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn bool? Socket.get_dontroute(&self);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn bool? Socket.get_keepalive(&self);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn bool? Socket.get_oobinline(&self);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn bool? Socket.get_option(&self, SocketOption option);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn bool? Socket.get_reuseaddr(&self);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn char? Socket.read_byte(&self);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? InetAddress.to_format(InetAddress* addr, Formatter* formatter);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn sz? Socket.peek(&self, char[] bytes);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn sz? Socket.read(&self, char[] bytes);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn sz? Socket.write(&self, char[] bytes);
+  <*
+    Ipv4toint for `net`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/net/net.c3#L32)
+  *>
+  fn uint? ipv4toint(String s);
+
+  <*
+    @param [inout] polls
+    @param timeout : "duration to poll (clamped to Cint::max ms), or POLL_FOREVER."
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn ulong? poll(Poll[] polls, Duration timeout);
+
+  <*
+    @param [inout] polls
+    @param timeout_ms : "duration to poll in ms or -1. Clamped to Cint::max"
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn ulong? poll_ms(Poll[] polls, long timeout_ms);
+
+  <*
+    Returns the local port bound to this socket.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn ushort? Socket.local_port(&self);
+
+  <*
+    Returns the port number of the remote peer connected to this socket.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn ushort? Socket.peer_port(&self);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn void? Socket.close(&self);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn void? Socket.destroy(&self);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn void? Socket.set_broadcast(&self, bool value);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn void? Socket.set_dontroute(&self, bool value);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn void? Socket.set_keepalive(&self, bool value);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn void? Socket.set_oobinline(&self, bool value);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn void? Socket.set_option(&self, SocketOption option, bool value);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn void? Socket.set_reuseaddr(&self, bool value);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn void? Socket.shutdown(&self, SocketShutdownHow how);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn void? Socket.write_byte(&self, char byte);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  macro Socket new_socket(fd, ai);
+
+  <*
+    Loop over sockets. Caller should set *retain_socket = true, when creating a new socket.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  macro void @loop_over_addresses(AddrInfo* ai; @body(NativeSocket fd, AddrInfo* ai, bool* retain_socket));
+
+  <*
+    Loop over sockets. Caller must close unused sockets
+
+    @deprecated "use @loop_over_addresses"
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  macro void @loop_over_ai(AddrInfo* ai; @body(NativeSocket fd, AddrInfo* ai));
+  <*
+    Represents inet address in `net`. Returned by `Socket.local_address()` and `Socket.peer_address()`.
+  *>
+  struct InetAddress;
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  struct Poll;
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  struct Socket;

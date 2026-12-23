@@ -1,0 +1,74 @@
+--- Sets the address and port for the socket on which the server will accept connections. It is possible to specify just the port. The address can also be a hostname, for example:
+--- Valid contexts: `server`.
+---@directive listen
+---@syntax listen address:port [default_server] [ssl] [udp] [proxy_protocol] [setfib=number] [fastopen=number] [backlog=number] [rcvbuf=size] [sndbuf=size] [accept_filter=filter] [deferred] [bind] [ipv6only=on|off] [reuseport] [multipath] [so_keepalive=on|off|[keepidle]:[keepintvl]:[keepcnt]];
+
+--- Sets the address and port for the socket on which the server will accept connections. It is possible to specify just the port. The address can also be a hostname, for example:
+--- Valid contexts: `server`.
+---@directive ngx_stream_core_module
+---@syntax listen address:port [default_server] [ssl] [udp] [proxy_protocol] [setfib=number] [fastopen=number] [backlog=number] [rcvbuf=size] [sndbuf=size] [accept_filter=filter] [deferred] [bind] [ipv6only=on|off] [reuseport] [multipath] [so_keepalive=on|off|[keepidle]:[keepintvl]:[keepcnt]];
+
+--- This directive appeared in version 1.11.5.
+--- Valid contexts: `stream, server`.
+---@directive preread_buffer_size
+---@syntax preread_buffer_size size;
+
+--- This directive appeared in version 1.11.5.
+--- Valid contexts: `stream, server`.
+---@directive preread_timeout
+---@syntax preread_timeout timeout;
+
+--- This directive appeared in version 1.11.4.
+--- Valid contexts: `stream, server`.
+---@directive proxy_protocol_timeout
+---@syntax proxy_protocol_timeout timeout;
+
+--- This directive appeared in version 1.11.3.
+--- Valid contexts: `stream, server`.
+---@directive resolver
+---@syntax resolver address ... [valid=time] [ipv4=on|off] [ipv6=on|off] [status_zone=zone];
+
+--- This directive appeared in version 1.11.3.
+--- Valid contexts: `stream, server`.
+---@directive resolver_timeout
+---@syntax resolver_timeout time;
+
+--- Sets the configuration for a virtual server. There is no clear separation between IP-based (based on the IP address) and name-based (based on the TLS Server Name Indication extension (SNI, RFC 6066)) (1.25.5) virtual servers. Instead, the listen directives describe all addresses and ports that should accept connections for the server, and the server_name directive lists all server names.
+--- Valid contexts: `stream`.
+---@directive server
+---@syntax server { ... }
+
+--- This directive appeared in version 1.25.5.
+--- Valid contexts: `server`.
+---@directive server_name
+---@syntax server_name name ...;
+
+--- This directive appeared in version 1.25.5.
+--- Valid contexts: `stream`.
+---@directive server_names_hash_bucket_size
+---@syntax server_names_hash_bucket_size size;
+
+--- This directive appeared in version 1.25.5.
+--- Valid contexts: `stream`.
+---@directive server_names_hash_max_size
+---@syntax server_names_hash_max_size size;
+
+--- Provides the configuration file context in which the stream server directives are specified.
+--- Valid contexts: `main`.
+---@directive stream
+---@syntax stream { ... }
+
+--- This directive appeared in version 1.9.4.
+--- Valid contexts: `stream, server`.
+---@directive tcp_nodelay
+---@syntax tcp_nodelay on | off;
+
+--- This directive appeared in version 1.11.2.
+--- Valid contexts: `stream`.
+---@directive variables_hash_bucket_size
+---@syntax variables_hash_bucket_size size;
+
+--- This directive appeared in version 1.11.2.
+--- Valid contexts: `stream`.
+---@directive variables_hash_max_size
+---@syntax variables_hash_max_size size;

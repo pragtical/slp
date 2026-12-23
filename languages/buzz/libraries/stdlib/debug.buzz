@@ -1,0 +1,5 @@
+/// Import `"buzz:debug"` to access this namespace with `debug\`.
+namespace debug;
+
+/// Dump any value to stdout
+export fun dump(value: any) > void;

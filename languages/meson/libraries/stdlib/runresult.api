@@ -1,0 +1,23 @@
+--- This object encapsulates the result of trying to compile and run a sample piece of code with `compiler.run` or `run_command`.
+---@class runresult
+---@container runresult
+
+--- If `true`, the compilation succeeded, if `false` it did not and the other methods return unspecified data. This is only available for `compiler.run()` results.
+---@method compiled()
+---@scope runresult
+---@return bool
+
+--- The return code of executing the compiled binary
+---@method returncode()
+---@scope runresult
+---@return int
+
+--- The standard error produced when the command was run.
+---@method stderr()
+---@scope runresult
+---@return str
+
+--- The standard out produced when the command was run.
+---@method stdout()
+---@scope runresult
+---@return str

@@ -1,0 +1,23 @@
+# Import `io` and use `io.` to access its exports.
+io = import("io")
+
+# IsReader reports whether r can be read from.
+IsReader = fn(r) {}
+
+# IsWriter reports whether w can be written to.
+IsWriter = fn(w) {}
+
+# ReadAll returns everything left in r.
+ReadAll = fn(r) {}
+
+# ReadFull returns exactly n bytes, or fewer if the stream ends first.
+ReadFull = fn(r, n) {}
+
+# Copy moves everything from src to dst and returns how many bytes it moved.
+Copy = fn(dst, src) {}
+
+# CopyN moves at most n bytes from src to dst.
+CopyN = fn(dst, src, n) {}
+
+# WriteString writes a string to a writer.
+WriteString = fn(w, s) {}

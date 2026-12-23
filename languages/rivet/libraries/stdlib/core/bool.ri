@@ -1,0 +1,13 @@
+/// Use `bool` from `core`.
+extend bool {
+
+  /// Convert the value to `int`.
+  pub func to_int(self) -> int;
+
+  /// Convert the value to `uint`.
+  pub func to_uint(self) -> uint;
+
+  /// Convert the value to `string`.
+  pub func to_string(&self) -> string;
+
+}

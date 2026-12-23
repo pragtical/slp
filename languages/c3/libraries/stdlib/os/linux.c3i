@@ -1,0 +1,438 @@
+<*
+Use `import std::os::linux;` to access the target-specific declarations supported by your build.
+*>
+module std::os::linux;
+
+  <*
+    Alias for `fn CInt(Linux_dl_phdr_info_32*, usz, void*)` in `std::os::linux`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  alias Dl_iterate_phdr_callback32;
+
+  <*
+    Alias for `fn CInt(Linux_dl_phdr_info_64*, usz, void*)` in `std::os::linux`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  alias Dl_iterate_phdr_callback64;
+
+  <*
+    Alias for `uint` in `std::os::linux`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  alias Elf32_Addr;
+
+  <*
+    Alias for `ushort` in `std::os::linux`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  alias Elf32_Half;
+
+  <*
+    Alias for `uint` in `std::os::linux`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  alias Elf32_Off;
+
+  <*
+    Alias for `uint` in `std::os::linux`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  alias Elf32_Word;
+
+  <*
+    Alias for `ulong` in `std::os::linux`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  alias Elf64_Addr;
+
+  <*
+    Alias for `ushort` in `std::os::linux`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  alias Elf64_Half;
+
+  <*
+    Alias for `ulong` in `std::os::linux`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  alias Elf64_Lword;
+
+  <*
+    Alias for `ulong` in `std::os::linux`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  alias Elf64_Off;
+
+  <*
+    Alias for `int` in `std::os::linux`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  alias Elf64_Sword;
+
+  <*
+    Alias for `long` in `std::os::linux`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  alias Elf64_Sxword;
+
+  <*
+    Alias for `uint` in `std::os::linux`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  alias Elf64_Word;
+
+  <*
+    Alias for `ulong` in `std::os::linux`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  alias Elf64_Xword;
+
+  <*
+    Use the named platform constant `linux::EI_NIDENT`. A target definition is `16`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const EI_NIDENT;
+
+  <*
+    Use the named platform constant `linux::EPIOCGPARAMS`. A target definition is `@ioctl_IOR(EPOLL_IOC_TYPE, 0x02, EpollParams)`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const EPIOCGPARAMS;
+
+  <*
+    Use the named platform constant `linux::EPIOCSPARAMS`. A target definition is `@ioctl_IOW(EPOLL_IOC_TYPE, 0x01, EpollParams)`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const EPIOCSPARAMS;
+
+  <*
+    Use the named platform constant `linux::EPOLL_IOC_TYPE`. A target definition is `0x8A`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const EPOLL_IOC_TYPE;
+
+  <*
+    Use the named platform constant `linux::IOCPARM_MASK`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const IOCPARM_MASK;
+
+  <*
+    Use the named platform constant `linux::IOC_IN`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const IOC_IN;
+
+  <*
+    Use the named platform constant `linux::IOC_INOUT`. A target definition is `(IOC_IN | IOC_OUT)`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const IOC_INOUT;
+
+  <*
+    Use the named platform constant `linux::IOC_OUT`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const IOC_OUT;
+
+  <*
+    Use the named platform constant `linux::IOC_VOID`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const IOC_VOID;
+
+  <*
+    Use the named platform constant `linux::PT_PHDR`. A target definition is `6`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const PT_PHDR;
+
+  <*
+    Use the named platform constant `linux::EPOLLERR`. A target definition is `EpollEvents.EPOLLERR`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLERR;
+
+  <*
+    Use the named platform constant `linux::EPOLLET`. A target definition is `EpollEvents.EPOLLET`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLET;
+
+  <*
+    Use the named platform constant `linux::EPOLLEXCLUSIVE`. A target definition is `EpollEvents.EPOLLEXCLUSIVE`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLEXCLUSIVE;
+
+  <*
+    Use the named platform constant `linux::EPOLLHUP`. A target definition is `EpollEvents.EPOLLHUP`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLHUP;
+
+  <*
+    Use the named platform constant `linux::EPOLLIN`. A target definition is `EpollEvents.EPOLLIN`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLIN;
+
+  <*
+    Use the named platform constant `linux::EPOLLMSG`. A target definition is `EpollEvents.EPOLLMSG`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLMSG;
+
+  <*
+    Use the named platform constant `linux::EPOLLONESHOT`. A target definition is `EpollEvents.EPOLLONESHOT`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLONESHOT;
+
+  <*
+    Use the named platform constant `linux::EPOLLOUT`. A target definition is `EpollEvents.EPOLLOUT`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLOUT;
+
+  <*
+    Use the named platform constant `linux::EPOLLPRI`. A target definition is `EpollEvents.EPOLLPRI`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLPRI;
+
+  <*
+    Use the named platform constant `linux::EPOLLRDBAND`. A target definition is `EpollEvents.EPOLLRDBAND`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLRDBAND;
+
+  <*
+    Use the named platform constant `linux::EPOLLRDHUP`. A target definition is `EpollEvents.EPOLLRDHUP`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLRDHUP;
+
+  <*
+    Use the named platform constant `linux::EPOLLRDNORM`. A target definition is `EpollEvents.EPOLLRDNORM`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLRDNORM;
+
+  <*
+    Use the named platform constant `linux::EPOLLWAKEUP`. A target definition is `EpollEvents.EPOLLWAKEUP`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLWAKEUP;
+
+  <*
+    Use the named platform constant `linux::EPOLLWRBAND`. A target definition is `EpollEvents.EPOLLWRBAND`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLWRBAND;
+
+  <*
+    Use the named platform constant `linux::EPOLLWRNORM`. A target definition is `EpollEvents.EPOLLWRNORM`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLLWRNORM;
+
+  <*
+    Use the named platform constant `linux::EPOLL_CTL_ADD`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLL_CTL_ADD;
+
+  <*
+    Use the named platform constant `linux::EPOLL_CTL_DEL`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLL_CTL_DEL;
+
+  <*
+    Use the named platform constant `linux::EPOLL_CTL_MOD`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const uint EPOLL_CTL_MOD;
+
+  <*
+    Platform type from `std::os::linux`. Use `linux::EpollEvents` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  constset EpollEvents;
+
+  <*
+    Call `backtrace_line_parse` from `std::os::linux`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  fn Backtrace? backtrace_line_parse(Allocator allocator, String string, String obj_name, String func_name, bool is_inlined);
+
+  <*
+    Call `symbolize_backtrace` from `std::os::linux`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  fn BacktraceList? symbolize_backtrace(Allocator allocator, void*[] backtrace);
+
+  <*
+    Call `@ioctl_IO` from `std::os::linux`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  macro ulong @ioctl_IO($x,$y);
+
+  <*
+    Call `@ioctl_ION` from `std::os::linux`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  macro ulong @ioctl_ION($x,$y,$n);
+
+  <*
+    Call `@ioctl_IOR` from `std::os::linux`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  macro ulong @ioctl_IOR($x,$y,$Type);
+
+  <*
+    Call `@ioctl_IOW` from `std::os::linux`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  macro ulong @ioctl_IOW($x,$y,$Type);
+
+  <*
+    Call `@ioctl_IOWR` from `std::os::linux`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  macro ulong @ioctl_IOWR($x,$y,$Type);
+
+  <*
+    Platform type from `std::os::linux`. Use `linux::Elf32_Ehdr` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  struct Elf32_Ehdr;
+
+  <*
+    Platform type from `std::os::linux`. Use `linux::Elf32_Phdr` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  struct Elf32_Phdr;
+
+  <*
+    Platform type from `std::os::linux`. Use `linux::Elf32_Shdr` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  struct Elf32_Shdr;
+
+  <*
+    Platform type from `std::os::linux`. Use `linux::Elf64_Ehdr` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  struct Elf64_Ehdr;
+
+  <*
+    Platform type from `std::os::linux`. Use `linux::Elf64_Phdr` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  struct Elf64_Phdr;
+
+  <*
+    Platform type from `std::os::linux`. Use `linux::Elf64_Shdr` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  struct Elf64_Shdr;
+
+  <*
+    Platform type from `std::os::linux`. Use `linux::EpollEvent` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  struct EpollEvent;
+
+  <*
+    Platform type from `std::os::linux`. Use `linux::EpollParams` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  struct EpollParams;
+
+  <*
+    Platform type from `std::os::linux`. Use `linux::Linux_Dl_info` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  struct Linux_Dl_info;
+
+  <*
+    Platform type from `std::os::linux`. Use `linux::Linux_dl_phdr_info_32` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  struct Linux_dl_phdr_info_32;
+
+  <*
+    Platform type from `std::os::linux`. Use `linux::Linux_dl_phdr_info_64` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  struct Linux_dl_phdr_info_64;
+
+  <*
+    Platform type from `std::os::linux`. Use `linux::EpollData` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  union EpollData;

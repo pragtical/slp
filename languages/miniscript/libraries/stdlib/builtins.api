@@ -1,0 +1,39 @@
+--- Display a value. Pass an empty delimiter to keep the next output on the same line.
+---@function print(value = "", delimiter = null)
+---@return null
+
+--- Build a list from the starting value toward the inclusive end. For example, `range(2, 6, 2)` gives `[2, 4, 6]`.
+---@function range(from, to, step = null)
+---@return list
+
+--- Convert a value to text, for example before concatenating a number with a label.
+---@function str(value)
+---@return string
+
+--- Read a number from text. Use `str` for the reverse conversion.
+---@function val(value)
+---@return number
+
+--- Count characters of a string, items of a list or entries of a map.
+---@function len(value)
+---@return number
+
+--- Compute the absolute value of a number.
+---@function abs(x)
+---@return number
+
+--- Round toward negative infinity.
+---@function floor(x)
+---@return number
+
+--- Round toward positive infinity.
+---@function ceil(x)
+---@return number
+
+--- Compute a square root.
+---@function sqrt(x)
+---@return number
+
+--- Return a random number from zero inclusive to one exclusive. Pass a seed to start a repeatable sequence.
+---@function rnd(seed = null)
+---@return number

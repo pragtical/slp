@@ -1,0 +1,41 @@
+--- Make a supported memory read-modify-write atomic.
+---@instruction lock
+---@syntax lock instruction
+---@provider x86
+---@example lock add [rax], ecx
+
+--- Repeat a string operation while the count is nonzero.
+---@instruction rep
+---@syntax rep instruction
+---@provider x86
+---@example rep movsb
+
+--- Repeat a string comparison while equal and the count remains nonzero.
+---@instruction repe
+---@syntax repe instruction
+---@provider x86
+---@example repe cmpsb
+
+--- Repeat a string comparison while unequal and the count remains nonzero.
+---@instruction repne
+---@syntax repne instruction
+---@provider x86
+---@example repne cmpsb
+
+--- Repeat a string comparison while ZF is clear and the count remains nonzero.
+---@instruction repnz
+---@syntax repnz instruction
+---@provider x86
+---@example repnz cmpsb
+
+--- Repeat a string comparison while ZF is set and the count remains nonzero.
+---@instruction repz
+---@syntax repz instruction
+---@provider x86
+---@example repz cmpsb
+
+--- Check for pending unmasked floating-point exceptions.
+---@instruction wait
+---@syntax wait
+---@provider x86
+---@example wait

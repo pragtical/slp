@@ -1,0 +1,67 @@
+--- Index in `ARGV` of the file currently being processed. Distinguishes repeated filenames.
+---@variable ARGIND
+---@type number
+---@provider GNU awk
+
+--- Select binary I/O on systems that distinguish binary and text streams. Set before opening files.
+---@variable BINMODE
+---@provider GNU awk
+
+--- Description of the most recent I/O error. Inspect after a failing `getline` or `close`.
+---@variable ERRNO
+---@type string
+---@provider GNU awk
+
+--- Assign space-separated widths to read fixed-width fields. Assign `FS` again to switch to delimited input.
+---@variable FIELDWIDTHS
+---@type string
+---@provider GNU awk
+
+--- Regular expression describing fields themselves. Use `FS` to specify separators instead.
+---@variable FPAT
+---@type string
+---@provider GNU awk
+
+--- Read-only set of available function names. Use `name in FUNCTAB` before an indirect call.
+---@variable FUNCTAB
+---@type array
+---@provider GNU awk
+
+--- Enable case-insensitive comparison and regular-expression matching with a nonzero value.
+---@variable IGNORECASE
+---@type number
+---@provider GNU awk
+
+--- Enable runtime portability warnings. Set to `"fatal"` to make warnings terminate execution.
+---@variable LINT
+---@provider GNU awk
+
+--- Working precision in bits for arbitrary-precision arithmetic when running with `-M`.
+---@variable PREC
+---@type number
+---@provider GNU awk
+
+--- Runtime metadata, including `PROCINFO["version"]` and the array iteration policy `PROCINFO["sorted_in"]`.
+---@variable PROCINFO
+---@type array
+---@provider GNU awk
+
+--- Rounding policy for arbitrary-precision floating-point arithmetic. `"N"` selects nearest with ties to even.
+---@variable ROUNDMODE
+---@type string
+---@provider GNU awk
+
+--- Text consumed as the record terminator. Inspect it when `RS` is a regular expression.
+---@variable RT
+---@type string
+---@provider GNU awk
+
+--- Access global variables by name. `SYMTAB["NR"]` reads the current record count.
+---@variable SYMTAB
+---@type array
+---@provider GNU awk
+
+--- Select the message catalog domain for internationalized strings and translations.
+---@variable TEXTDOMAIN
+---@type string
+---@provider GNU awk

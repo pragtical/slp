@@ -1,0 +1,69 @@
+# Fibers are primitives for implementing light weight cooperative concurrency in Ruby. Basically they are a means of creating code blocks that can be paused and resumed, much like threads. The main difference is that they are never preempted and that the scheduling must be done by the programmer and not the VM.
+class Fiber < Object
+
+  # Returns `false` if the current fiber is non-blocking. Fiber is non-blocking if it was created via passing `blocking: false` to Fiber.new, or via Fiber.schedule.
+  def self.blocking?: () -> untyped
+
+  # Returns the current fiber. If you are not running in the context of a fiber this method will return the root fiber.
+  def self.current: () -> Fiber
+
+  # Returns the Fiber scheduler, that was last set for the current thread with Fiber.set_scheduler if and only if the current fiber is non-blocking.
+  def self.current_scheduler: () -> untyped?
+
+  # The method is *expected* to immediately run the provided block of code in a separate non-blocking fiber.
+  def self.schedule: () { () -> void } -> Fiber
+
+  # Returns the Fiber scheduler, that was last set for the current thread with Fiber.set_scheduler. Returns `nil` if no scheduler is set (which is the default), and non-blocking fibers' behavior is the same as blocking. (see "Non-blocking fibers" section in class docs for details about the scheduler concept).
+  def self.scheduler: () -> untyped?
+
+  # Sets the Fiber scheduler for the current thread. If the scheduler is set, non-blocking fibers (created by Fiber.new with `blocking: false`, or by Fiber.schedule) call that scheduler's hook methods on potentially blocking operations, and the current thread will call scheduler's `close` method on finalization (allowing the scheduler to properly manage all non-finished fibers).
+  def self.set_scheduler: (untyped) -> untyped
+
+  # Yields control back to the context that resumed the fiber, passing along any arguments that were passed to it. The fiber will resume processing at this point when #resume is called next. Any arguments passed to the next #resume will be the value that this Fiber.yield expression evaluates to.
+  def self.yield: (*untyped) -> untyped
+
+  # Creates new Fiber. Initially, the fiber is not running and can be resumed with #resume. Arguments to the first #resume call will be passed to the block:
+  def initialize: (?blocking: boolish, ?storage: true | Hash[interned, untyped] | nil) { (?) -> void } -> void
+
+  # Returns true if the fiber can still be resumed (or transferred to). After finishing execution of the fiber block this method will always return `false`.
+  def alive?: () -> bool
+
+  # Returns the current execution stack of the fiber. `start`, `count` and `end` allow to select only parts of the backtrace.
+  def backtrace: (?Integer start, ?Integer count) -> Array[String]?
+
+  # Returns the current execution stack of the fiber. `start`, `count` and `end` allow to select only parts of the backtrace.
+  def backtrace: (Range[Integer]) -> Array[String]?
+
+  # Like #backtrace, but returns each line of the execution stack as a Thread::Backtrace::Location. Accepts the same arguments as #backtrace.
+  def backtrace_locations: (?Integer start, ?Integer count) -> Array[Thread::Backtrace::Location]?
+
+  # Like #backtrace, but returns each line of the execution stack as a Thread::Backtrace::Location. Accepts the same arguments as #backtrace.
+  def backtrace_locations: (Range[Integer]) -> Array[Thread::Backtrace::Location]?
+
+  # Returns `true` if `fiber` is blocking and `false` otherwise. Fiber is non-blocking if it was created via passing `blocking: false` to Fiber.new, or via Fiber.schedule.
+  def blocking?: () -> bool
+
+  # Alias for `to_s`.
+  def inspect: () -> untyped
+
+  # Terminates the fiber by raising an uncatchable exception. It only terminates the given fiber and no other fiber, returning `nil` to another fiber if that fiber was calling #resume or #transfer.
+  def kill: () -> nil
+
+  # Raises an exception in the fiber at the point at which the last `Fiber.yield` was called. If the fiber has not been started or has already run to completion, raises `FiberError`. If the fiber is yielding, it is resumed. If it is transferring, it is transferred into. But if it is resuming, raises `FiberError`.
+  def raise: (?string msg) -> untyped
+
+  # Raises an exception in the fiber at the point at which the last `Fiber.yield` was called. If the fiber has not been started or has already run to completion, raises `FiberError`. If the fiber is yielding, it is resumed. If it is transferring, it is transferred into. But if it is resuming, raises `FiberError`.
+  def raise: (_Exception, ?string msg, ?Array[string] | Array[Thread::Backtrace::Location] | nil backtrace) -> untyped
+
+  # Resumes the fiber from the point at which the last Fiber.yield was called, or starts running it if it is the first call to #resume. Arguments passed to resume will be the value of the Fiber.yield expression or will be passed as block parameters to the fiber's block if this is the first #resume.
+  def resume: (*untyped) -> untyped
+
+  # Returns a copy of the storage hash for the fiber. The method can only be called on the Fiber.current.
+  def storage: () -> Hash[interned, untyped]
+
+  # Return a diagnostic representation of the fiber, including its current state.
+  def to_s: () -> untyped
+
+  # Transfer control to another fiber, resuming it from where it last stopped or starting it if it was not resumed before. The calling fiber will be suspended much like in a call to Fiber.yield.
+  def transfer: (*untyped) -> untyped
+end

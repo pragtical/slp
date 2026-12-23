@@ -1,0 +1,29 @@
+--- Specifies a database used to determine the country, region, and city depending on the client IP address. The following variables are available when using this database:
+--- Valid contexts: `http`.
+---@directive geoip_city
+---@syntax geoip_city file;
+
+--- Specifies a database used to determine the country depending on the client IP address. The following variables are available when using this database:
+--- Valid contexts: `http`.
+---@directive geoip_country
+---@syntax geoip_country file;
+
+--- This directive appeared in version 1.0.3.
+--- Valid contexts: `http`.
+---@directive geoip_org
+---@syntax geoip_org file;
+
+--- This directive appeared in versions 1.3.0 and 1.2.1.
+--- Valid contexts: `http`.
+---@directive geoip_proxy
+---@syntax geoip_proxy address | CIDR;
+
+--- This directive appeared in versions 1.3.0 and 1.2.1.
+--- Valid contexts: `http`.
+---@directive geoip_proxy_recursive
+---@syntax geoip_proxy_recursive on | off;
+
+--- Specifies a database used to determine the country depending on the client IP address. The following variables are available when using this database:
+--- Valid contexts: `http`.
+---@directive ngx_http_geoip_module
+---@syntax geoip_country file;

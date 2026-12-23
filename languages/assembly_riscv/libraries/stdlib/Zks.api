@@ -1,0 +1,23 @@
+--- Apply the SM3 P0 permutation to a word.
+---@instruction sm3p0
+---@syntax sm3p0 xd, xs1
+---@provider RISC-V · Zks
+---@example sm3p0 a0, a1
+
+--- Apply the SM3 P1 permutation to a word.
+---@instruction sm3p1
+---@syntax sm3p1 xd, xs1
+---@provider RISC-V · Zks
+---@example sm3p1 a0, a1
+
+--- Apply one SM4 round transformation byte.
+---@instruction sm4ed
+---@syntax sm4ed xd, xs1, xs2, bs
+---@provider RISC-V · Zks
+---@example sm4ed a0, a1, a2, 0
+
+--- Apply the SM4 key schedule transformation to a selected byte.
+---@instruction sm4ks
+---@syntax sm4ks xd, xs1, xs2, bs
+---@provider RISC-V · Zks
+---@example sm4ks a0, a1, a2, 0

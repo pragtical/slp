@@ -1,0 +1,120 @@
+/// Use `string` from `core`.
+pub struct string {
+
+  /// Pointer to the text bytes. Keep the string alive while using this pointer.
+  pub ptr: [&]uint8;
+
+  /// Length in bytes. One UTF-8 character can occupy several bytes.
+  pub len: uint;
+
+  /// Read a terminated byte string. Pass a valid buffer or `none`. A reference must outlive the resulting string.
+  pub func from_raw(ptr: ?[&]uint8, is_ref: bool := false) -> Self;
+
+  /// Read a byte string with an explicit length. Ensure the source has at least that many readable bytes.
+  pub func from_raw_with_len(ptr: ?[&]uint8, len: uint, is_ref: bool := false) -> Self;
+
+  /// Create a string containing one byte. This need not be a complete UTF-8 character.
+  pub func from_byte(byte: uint8) -> Self;
+
+  /// Copy a byte slice into a string, preserving its length.
+  pub func from_bytes(bytes: [:]uint8) -> Self;
+
+  /// Return a string containing the receiver repeated `count` times.
+  pub func repeat(self, count: uint) -> Self;
+
+  /// Append the supplied strings in order and return the combined string.
+  pub func concat(self, others: ...Self) -> Self;
+
+  /// Split the string into fields at whitespace boundaries.
+  pub func fields(self) -> []Self;
+
+  /// Wraps the given string within `width` in characters.
+  pub func wrap(self, width: uint := 60, end: Self := "\n") -> Self;
+
+  /// Returns a string formatted with all the values passed.
+  ///
+  /// Each replacement position is marked with `{}`:
+  ///
+  /// `"x: {}".fmt(1) == "x: 1"`
+  ///
+  /// It is also possible to use a specific position within the replace position:
+  ///
+  /// `"x: {1} | {0}".fmt(1, 2) == "x: 2 | 1"`
+  ///
+  /// If no argument is passed, the string is returned unchanged.
+  ///
+  /// To escape `{` and `}`, `{{` and `}}` can be used, this does not apply if no
+  /// argument is passed.
+  ///
+  /// If the replacement positions exceed the number of passed arguments, a panic
+  /// occurs.
+  pub func fmt(self, args: ...Stringable) -> Self;
+
+  /// Use `string.as_bytes(self)`. Returns `[:]uint8`.
+  pub func as_bytes(self) -> [:]uint8;
+
+  /// Returns an array of all the UTF8 runes in the string `self` which is useful
+  /// if you want random access to them.
+  pub func as_runes(self) -> []rune;
+
+  /// Use `string.utf32_code(self)`. Returns `rune`.
+  pub func utf32_code(self) -> rune;
+
+  /// Returns an iterator that iterates over the slices of `self` that are not
+  /// any of the bytes in `delimiter_bytes`.
+  ///
+  /// `"   abc def    ghi  ".tokenize(' ')` will return slices for "abc", "def",
+  /// "ghi", none, in that order.
+  ///
+  /// If `self` is empty, the iterator will return none.
+  /// If `delimiter_bytes` does not exist in self, the iterator will return `self`,
+  /// none, in that order.
+  pub func tokenize(self, delimiter_bytes: ...uint8) -> TokenIterator;
+
+  /// Returns the number of runes contained in `self`.
+  pub func runes_count(self) -> uint;
+
+  /// Use `string.is_empty(self)`. Returns `bool`.
+  pub func is_empty(self) -> bool;
+
+  /// Use `string.is_digit(self)`. Returns `bool`.
+  pub func is_digit(self) -> bool;
+
+  /// Returns a portion of the current string as a reference. This does not clone
+  /// the returned value.
+  pub func substr(self, start: ?uint := none, end: ?uint := none) -> Self;
+
+  /// Use `string.bytes_between(self, start: ?uint := none, end: ?uint := none)`. Returns `[:]uint8`.
+  pub func bytes_between(self, start: ?uint := none, end: ?uint := none) -> [:]uint8;
+
+  /// Use `string.runes_between(self, start: ?uint := none, end: ?uint := none)`. Returns `[]rune`.
+  pub func runes_between(self, start: ?uint := none, end: ?uint := none) -> []rune;
+
+  /// Copy the text into independent storage.
+  pub func clone(self) -> Self;
+
+  /// Compute the hash of the string's bytes.
+  pub func hash(self) -> uint;
+
+  /// Return the string itself without converting its contents.
+  pub func to_string(self) -> Self;
+
+  /// Use `string.==(self, rhs: Self)`. Returns `bool`.
+  pub func ==(self, rhs: Self) -> bool;
+
+  /// Use `string.!=(self, rhs: Self)`. Returns `bool`.
+  pub func !=(self, rhs: Self) -> bool;
+
+  /// Use `string.<(self, rhs: Self)`. Returns `bool`.
+  pub func <(self, rhs: Self) -> bool;
+
+  /// Use `string.>(self, rhs: Self)`. Returns `bool`.
+  pub func >(self, rhs: Self) -> bool;
+
+  /// Use `string.<=(self, rhs: Self)`. Returns `bool`.
+  pub func <=(self, rhs: Self) -> bool;
+
+  /// Use `string.>=(self, rhs: Self)`. Returns `bool`.
+  pub func >=(self, rhs: Self) -> bool;
+
+}

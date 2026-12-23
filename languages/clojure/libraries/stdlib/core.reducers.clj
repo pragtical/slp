@@ -1,0 +1,10 @@
+;; A library for reduction and parallel folding. Alpha and subject to change.
+(ns clojure.core.reducers)
+  (defn ^Object reduce "Like core/reduce except: When init is not provided, (f) is used. Maps are reduced with reduce-kv" [f coll])
+  (defn ^Object fold "Reduces a collection using a (potentially parallel) reduce-combine strategy. The collection is partitioned into groups of approximately n (default 512), each of which is reduced with reducef (with a seed value obtained by calling (combinef) with no arguments). The results of these reductions are then reduced with combinef (default reducef). combinef must be associative, and, when called with no arguments, (combinef) must produce its identity element. These operations may be performed in parallel, but the results will preserve order." [reducef coll])
+  (defn ^Object reducer "Given a reducible collection, and a transformation function xf, returns a reducible collection, where any supplied reducing fn will be transformed by xf. xf is a function of reducing fn to reducing fn." [coll xf])
+  (defn ^Object folder "Given a foldable collection, and a transformation function xf, returns a foldable collection, where any supplied reducing fn will be transformed by xf. xf is a function of reducing fn to reducing fn." [coll xf])
+  (defn ^Object cat "A high-performance combining fn that yields the catenation of the reduced values. The result is reducible, foldable, seqable and counted, providing the identity collections are reducible, seqable and counted. The single argument version will build a combining fn with the supplied identity constructor. Tests for identity with (zero? (count x)). See also foldcat." [])
+  (defn ^Object append! ".adds x to acc and returns acc" [acc x])
+  (defn ^Object foldcat "Equivalent to (fold cat append! coll)" [coll])
+  (defn ^Object monoid "Builds a combining fn out of the supplied operator and identity constructor. op must be associative and ctor called with no args must return an identity value for it." [op ctor])

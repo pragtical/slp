@@ -1,0 +1,43 @@
+require 'coroutine'
+
+--- The coroutine handle.
+global coroutine: type = @*minicoro.Coro
+
+--- Destroy the coroutine `co`, freeing its stack memory and resources.
+---
+--- Note that this is only needed to be called when the GC is disabled.
+function coroutine.destroy(co: coroutine): (boolean, string)
+
+--- Effectively the same as `destroy`, called when a to-be-closed variable goes out of scope.
+function coroutine:__close(): void
+
+--- Returns a new coroutine with body function `f`.
+--- The function allocates stack memory and resources for the coroutine.
+--- It only creates a new coroutine and returns a handle to it, it does not start the coroutine.
+function coroutine.create(f: function_concept): (coroutine, string)
+
+--- Pushes multiple values into the coroutine `co` storage, returning `true` on success.
+function coroutine.push(co: coroutine, ...: varargs): (boolean, string)
+
+--- Pops multiple values from the coroutine `co` storage, returning `true` on success.
+function coroutine.pop(co: coroutine, ...: varargs): (boolean, string)
+
+--- Checks whether the coroutine `co` can yield.
+function coroutine.isyieldable(co: coroutine): boolean
+
+--- Starts or continues the execution of the coroutine `co`.
+function coroutine.resume(co: coroutine, ...: varargs): (boolean, string)
+
+--- Creates and immediately starts a new coroutine with body function `f`.
+function coroutine.spawn(f: function_concept, ...: varargs): (coroutine, string)
+
+--- Suspends the execution of the running coroutine.
+function coroutine.yield(...: varargs): (boolean, string)
+
+--- Returns the running coroutine plus a boolean that is true when the running coroutine is the main one.
+function coroutine.running(): (coroutine, boolean)
+
+--- Returns the status of the coroutine `co`.
+---
+--- The status string can be any of the following:
+function coroutine.status(co: coroutine): string

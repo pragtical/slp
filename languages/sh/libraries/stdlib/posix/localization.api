@@ -1,0 +1,61 @@
+--- Display active locale settings. Use `locale -a` to inspect available locale names.
+---@function locale
+---@syntax locale [-a|-m]
+---@provider POSIX.1-2024
+---@return status
+---@option -a List available locales.
+---@option -m List available character maps.
+
+--- Compile a locale definition for use by applications. System-wide output can require privileges.
+---@function localedef
+---@syntax localedef [-f charmap] [-i source] name
+---@provider POSIX.1-2024
+---@return status
+---@option -i Read locale source from the named file.
+---@option -f Choose a character map.
+
+--- Convert character encodings on standard output. Invalid input can stop conversion.
+---@function iconv
+---@syntax iconv [-cs] -f from -t to [file...]
+---@provider POSIX.1-2024
+---@return status
+---@option -f Name the input encoding.
+---@option -t Name the output encoding.
+---@option -c Discard unconvertible characters, which can lose data.
+---@option -s Suppress diagnostics for invalid characters.
+
+--- Merge message definitions into a message catalog. Existing sets can be replaced.
+---@function gencat
+---@syntax gencat catalog source...
+---@provider POSIX.1-2024
+---@return status
+
+--- Print the translation of a message in the active locale. A missing translation usually leaves the message unchanged.
+---@function gettext
+---@syntax gettext [-d domain] message
+---@provider POSIX.1-2024
+---@return status
+---@option -d Choose the message catalog domain.
+
+--- Select a translation using the locale's plural rules for the given count.
+---@function ngettext
+---@syntax ngettext [-d domain] singular plural count
+---@provider POSIX.1-2024
+---@return status
+---@option -d Choose the message catalog domain.
+
+--- Compile translated messages into a binary catalog. Check format diagnostics before installing.
+---@function msgfmt
+---@syntax msgfmt [-o output] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -o Choose the binary output file.
+---@option -c Check message catalog consistency.
+
+--- Extract translatable strings from source files into a message catalog. Review the generated entries before translation.
+---@function xgettext
+---@syntax xgettext [-d domain] file...
+---@provider POSIX.1-2024
+---@return status
+---@option -d Choose the default message domain.
+---@option -j Merge extracted messages with existing output.

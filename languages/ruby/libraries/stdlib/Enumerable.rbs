@@ -1,0 +1,409 @@
+# Module Enumerable provides methods that are useful to a collection class for:
+class Enumerable
+
+  # Returns whether every element meets a given criterion.
+  def all?: () -> bool
+
+  # Returns whether every element meets a given criterion.
+  def all?: () { (Elem) -> boolish } -> bool
+
+  # Returns whether any element meets a given criterion.
+  def any?: () -> bool
+
+  # Returns whether any element meets a given criterion.
+  def any?: () { (Elem) -> boolish } -> bool
+
+  # Returns an array of objects returned by the block.
+  def collect: () { (Elem arg0) -> U } -> ::Array[U]
+
+  # Returns an array of objects returned by the block.
+  def collect: () -> ::Enumerator[Elem, ::Array[untyped]]
+
+  # Returns an array of flattened objects returned by the block.
+  def collect_concat: () { (Elem) -> (::Array[U] | U) } -> ::Array[U]
+
+  # Returns an array of flattened objects returned by the block.
+  def collect_concat: () -> ::Enumerator[Elem, ::Array[untyped]]
+
+  # Returns an array of all non-`nil` elements:
+  def compact: () -> Array[Elem]
+
+  # Returns the count of elements, based on an argument or block criterion, if given.
+  def count: () -> Integer
+
+  # Returns the count of elements, based on an argument or block criterion, if given.
+  def count: (Elem) -> Integer
+
+  # Returns the count of elements, based on an argument or block criterion, if given.
+  def count: () { (Elem) -> boolish } -> Integer
+
+  # When called with positive integer argument `n` and a block, calls the block with each element, then does so again, until it has done so `n` times; returns `nil`:
+  def cycle: (?Integer n) { (Elem arg0) -> untyped } -> NilClass
+
+  # When called with positive integer argument `n` and a block, calls the block with each element, then does so again, until it has done so `n` times; returns `nil`:
+  def cycle: (?Integer n) -> ::Enumerator[Elem, NilClass]
+
+  # Returns the first element for which the block returns a truthy value.
+  def detect: (?Proc ifnone) { (Elem) -> boolish } -> Elem?
+
+  # Returns the first element for which the block returns a truthy value.
+  def detect: (?Proc ifnone) -> ::Enumerator[Elem, Elem?]
+
+  # For positive integer `n`, returns an array containing all but the first `n` elements:
+  def drop: (Integer n) -> ::Array[Elem]
+
+  # Calls the block with successive elements as long as the block returns a truthy value; returns an array of all elements after that point:
+  def drop_while: () { (Elem) -> boolish } -> ::Array[Elem]
+
+  # Calls the block with successive elements as long as the block returns a truthy value; returns an array of all elements after that point:
+  def drop_while: () -> ::Enumerator[Elem, ::Array[Elem]]
+
+  # Calls the block with each successive overlapped `n`-tuple of elements; returns `self`:
+  def each_cons: (Integer n) { (::Array[Elem]) -> void } -> Enumerable
+
+  # Calls the block with each successive overlapped `n`-tuple of elements; returns `self`:
+  def each_cons: (Integer n) -> ::Enumerator[::Array[Elem], self]
+
+  # Invoke `self.each` with `*args`. With a block given, the block receives each element and its index; returns `self`:
+  def each_with_index: () { (Elem, Integer index) -> untyped } -> Enumerable
+
+  # Invoke `self.each` with `*args`. With a block given, the block receives each element and its index; returns `self`:
+  def each_with_index: () -> ::Enumerator[[ Elem, Integer ], self]
+
+  # Calls the block once for each element, passing both the element and the given object:
+  def each_with_object: (U obj) { (Elem, U obj) -> untyped } -> U
+
+  # Calls the block once for each element, passing both the element and the given object:
+  def each_with_object: (U obj) -> ::Enumerator[[ Elem, U ], U]
+
+  # Returns an array containing the items in `self`:
+  def entries: () -> ::Array[Elem]
+
+  # Wrap a method call as an enumerator. Iterating the result supplies the method's block.
+  def enum_for: (Symbol method, *untyped, **untyped) ?{ (?) -> Integer } -> Enumerator[untyped, untyped]
+
+  # Wrap a method call as an enumerator. Iterating the result supplies the method's block.
+  def enum_for: () ?{ () -> Integer } -> Enumerator[Elem, self]
+
+  # Alias for `enum_for`.
+  def to_enum: (::Symbol method, *untyped, **untyped) ?{ (?) -> ::Integer } -> ::Enumerator[untyped, untyped]
+
+  # Alias for `enum_for`.
+  def to_enum: () ?{ () -> ::Integer } -> ::Enumerator[Elem, self]
+
+  # Returns an array containing elements selected by the block.
+  def find_all: () { (Elem) -> boolish } -> ::Array[Elem]
+
+  # Returns an array containing elements selected by the block.
+  def find_all: () -> ::Enumerator[Elem, ::Array[Elem]]
+
+  # Alias for `find_all`. Returns an array containing elements selected by the block.
+  def select: () { (Elem) -> ::boolish } -> ::Array[Elem]
+
+  # Alias for `find_all`. Returns an array containing elements selected by the block.
+  def select: () -> ::Enumerator[Elem, ::Array[Elem]]
+
+  # Alias for `find_all`. Returns an array containing elements selected by the block.
+  def filter: () { (Elem) -> ::boolish } -> ::Array[Elem]
+
+  # Alias for `find_all`. Returns an array containing elements selected by the block.
+  def filter: () -> ::Enumerator[Elem, ::Array[Elem]]
+
+  # Returns the index of the first element that meets a specified criterion, or `nil` if no such element is found.
+  def find_index: (untyped value) -> Integer?
+
+  # Returns the index of the first element that meets a specified criterion, or `nil` if no such element is found.
+  def find_index: () { (Elem) -> boolish } -> Integer?
+
+  # Returns the index of the first element that meets a specified criterion, or `nil` if no such element is found.
+  def find_index: () -> ::Enumerator[Elem, Integer?]
+
+  # Returns the first element or elements.
+  def first: () -> Elem?
+
+  # Returns the first element or elements.
+  def first: (_ToInt n) -> ::Array[Elem]
+
+  # Returns an array of objects based elements of `self` that match the given pattern.
+  def grep: (untyped arg0) -> ::Array[Elem]
+
+  # Returns an array of objects based elements of `self` that match the given pattern.
+  def grep: (untyped arg0) { (Elem arg0) -> U } -> ::Array[U]
+
+  # Returns an array of objects based on elements of `self` that *don't* match the given pattern.
+  def grep_v: (untyped) -> ::Array[Elem]
+
+  # Returns an array of objects based on elements of `self` that *don't* match the given pattern.
+  def grep_v: (untyped) { (Elem) -> U } -> ::Array[U]
+
+  # With a block given returns a hash:
+  def group_by: () { (Elem arg0) -> U } -> ::Hash[U, ::Array[Elem]]
+
+  # With a block given returns a hash:
+  def group_by: () -> ::Enumerator[Elem, ::Array[Elem]]
+
+  # Returns whether for any element `object == element`:
+  def include?: (Elem arg0) -> bool
+
+  # Returns the result of applying a reducer to an initial value and the first element of the Enumerable. It then takes the result and applies the function to it and the second element of the collection, and so on. The return value is the result returned by the final call to the function.
+  def inject: (untyped init, Symbol method) -> untyped
+
+  # Returns the result of applying a reducer to an initial value and the first element of the Enumerable. It then takes the result and applies the function to it and the second element of the collection, and so on. The return value is the result returned by the final call to the function.
+  def inject: (Symbol method) -> untyped
+
+  # Returns the result of applying a reducer to an initial value and the first element of the Enumerable. It then takes the result and applies the function to it and the second element of the collection, and so on. The return value is the result returned by the final call to the function.
+  def inject: (A initial) { (A, Elem) -> A } -> A
+
+  # Returns the result of applying a reducer to an initial value and the first element of the Enumerable. It then takes the result and applies the function to it and the second element of the collection, and so on. The return value is the result returned by the final call to the function.
+  def inject: () { (Elem, Elem) -> Elem } -> Elem
+
+  # Returns the element with the maximum element according to a given criterion. The ordering of equal elements is indeterminate and may be unstable.
+  def max: () -> Elem?
+
+  # Returns the element with the maximum element according to a given criterion. The ordering of equal elements is indeterminate and may be unstable.
+  def max: () { (Elem arg0, Elem arg1) -> Integer } -> Elem?
+
+  # Returns the element with the maximum element according to a given criterion. The ordering of equal elements is indeterminate and may be unstable.
+  def max: (Integer arg0) -> ::Array[Elem]
+
+  # Returns the element with the maximum element according to a given criterion. The ordering of equal elements is indeterminate and may be unstable.
+  def max: (Integer arg0) { (Elem arg0, Elem arg1) -> Integer } -> ::Array[Elem]
+
+  # Returns the elements for which the block returns the maximum values.
+  def max_by: () -> ::Enumerator[Elem, Elem?]
+
+  # Returns the elements for which the block returns the maximum values.
+  def max_by: () { (Elem arg0) -> (Comparable | ::Array[untyped]) } -> Elem?
+
+  # Returns the elements for which the block returns the maximum values.
+  def max_by: (Integer arg0) -> ::Enumerator[Elem, ::Array[Elem]]
+
+  # Returns the elements for which the block returns the maximum values.
+  def max_by: (Integer arg0) { (Elem arg0) -> (Comparable | ::Array[untyped]) } -> ::Array[Elem]
+
+  # Returns the element with the minimum element according to a given criterion. The ordering of equal elements is indeterminate and may be unstable.
+  def min: () -> Elem?
+
+  # Returns the element with the minimum element according to a given criterion. The ordering of equal elements is indeterminate and may be unstable.
+  def min: () { (Elem arg0, Elem arg1) -> Integer } -> Elem?
+
+  # Returns the element with the minimum element according to a given criterion. The ordering of equal elements is indeterminate and may be unstable.
+  def min: (Integer arg0) -> ::Array[Elem]
+
+  # Returns the element with the minimum element according to a given criterion. The ordering of equal elements is indeterminate and may be unstable.
+  def min: (Integer arg0) { (Elem arg0, Elem arg1) -> Integer } -> ::Array[Elem]
+
+  # Returns the elements for which the block returns the minimum values.
+  def min_by: () -> ::Enumerator[Elem, Elem?]
+
+  # Returns the elements for which the block returns the minimum values.
+  def min_by: () { (Elem arg0) -> (Comparable | ::Array[untyped]) } -> Elem?
+
+  # Returns the elements for which the block returns the minimum values.
+  def min_by: (Integer arg0) -> ::Enumerator[Elem, ::Array[Elem]]
+
+  # Returns the elements for which the block returns the minimum values.
+  def min_by: (Integer arg0) { (Elem arg0) -> (Comparable | ::Array[untyped]) } -> ::Array[Elem]
+
+  # Returns a 2-element array containing the minimum and maximum elements according to a given criterion. The ordering of equal elements is indeterminate and may be unstable.
+  def minmax: () -> [ Elem?, Elem? ]
+
+  # Returns a 2-element array containing the minimum and maximum elements according to a given criterion. The ordering of equal elements is indeterminate and may be unstable.
+  def minmax: () { (Elem arg0, Elem arg1) -> Integer } -> [ Elem?, Elem? ]
+
+  # Returns a 2-element array containing the elements for which the block returns minimum and maximum values:
+  def minmax_by: () -> [ Elem?, Elem? ]
+
+  # Returns a 2-element array containing the elements for which the block returns minimum and maximum values:
+  def minmax_by: () { (Elem arg0) -> (Comparable | ::Array[untyped]) } -> [ Elem?, Elem? ]
+
+  # Returns whether no element meets a given criterion.
+  def none?: () -> bool
+
+  # Returns whether no element meets a given criterion.
+  def none?: () { (Elem) -> boolish } -> bool
+
+  # Returns whether exactly one element meets a given criterion.
+  def one?: () -> bool
+
+  # Returns whether exactly one element meets a given criterion.
+  def one?: () { (Elem) -> boolish } -> bool
+
+  # With a block given, returns an array of two arrays:
+  def partition: () { (Elem) -> boolish } -> [ ::Array[Elem], ::Array[Elem] ]
+
+  # With a block given, returns an array of two arrays:
+  def partition: () -> ::Enumerator[Elem, [ ::Array[Elem], ::Array[Elem] ]]
+
+  # Returns an array of objects rejected by the block.
+  def reject: () { (Elem) -> boolish } -> ::Array[Elem]
+
+  # Returns an array of objects rejected by the block.
+  def reject: () -> ::Enumerator[Elem, ::Array[Elem]]
+
+  # With a block given, calls the block with each element, but in reverse order; returns `self`:
+  def reverse_each: () { (Elem arg0) -> untyped } -> void
+
+  # With a block given, calls the block with each element, but in reverse order; returns `self`:
+  def reverse_each: () -> ::Enumerator[Elem]
+
+  # Returns an array containing the sorted elements of `self`. The ordering of equal elements is indeterminate and may be unstable.
+  def sort: () -> ::Array[Elem]
+
+  # Returns an array containing the sorted elements of `self`. The ordering of equal elements is indeterminate and may be unstable.
+  def sort: () { (Elem arg0, Elem arg1) -> Integer } -> ::Array[Elem]
+
+  # With a block given, returns an array of elements of `self`, sorted according to the value returned by the block for each element. The ordering of equal elements is indeterminate and may be unstable.
+  def sort_by: () { (Elem arg0) -> (Comparable | ::Array[untyped]) } -> ::Array[Elem]
+
+  # With a block given, returns an array of elements of `self`, sorted according to the value returned by the block for each element. The ordering of equal elements is indeterminate and may be unstable.
+  def sort_by: () -> ::Enumerator[Elem, ::Array[Elem]]
+
+  # For non-negative integer `n`, returns the first `n` elements:
+  def take: (Integer n) -> ::Array[Elem]
+
+  # Calls the block with successive elements as long as the block returns a truthy value; returns an array of all elements up to that point:
+  def take_while: () { (Elem) -> boolish } -> ::Array[Elem]
+
+  # Calls the block with successive elements as long as the block returns a truthy value; returns an array of all elements up to that point:
+  def take_while: () -> ::Enumerator[Elem, ::Array[Elem]]
+
+  # When `self` consists of 2-element arrays, returns a hash each of whose entries is the key-value pair formed from one of those arrays:
+  def to_h: () -> ::Hash[untyped, untyped]
+
+  # When `self` consists of 2-element arrays, returns a hash each of whose entries is the key-value pair formed from one of those arrays:
+  def to_h: () { (Elem) -> [ T, U ] } -> ::Hash[T, U]
+
+  # Calls the block with each successive disjoint `n`-tuple of elements; returns `self`:
+  def each_slice: (Integer n) { (::Array[Elem]) -> void } -> Enumerable
+
+  # Calls the block with each successive disjoint `n`-tuple of elements; returns `self`:
+  def each_slice: (Integer n) -> ::Enumerator[::Array[Elem], self]
+
+  # Returns the first element for which the block returns a truthy value.
+  def find: () { (Elem) -> boolish } -> Elem?
+
+  # Returns the first element for which the block returns a truthy value.
+  def find: () -> ::Enumerator[Elem, Elem?]
+
+  # Returns the first element for which the block returns a truthy value.
+  def find: (_NotFound[T] ifnone) { (Elem) -> boolish } -> (Elem | T)
+
+  # Returns the first element for which the block returns a truthy value.
+  def find: (_NotFound[T] ifnone) -> ::Enumerator[Elem, Elem | T]
+
+  # Returns an array of flattened objects returned by the block.
+  def flat_map: () { (Elem) -> (Array[U] | U) } -> Array[U]
+
+  # Returns an array of flattened objects returned by the block.
+  def flat_map: () -> ::Enumerator[Elem, Array[untyped]]
+
+  # Returns an array of objects returned by the block.
+  def map: () { (Elem arg0) -> U } -> ::Array[U]
+
+  # Returns an array of objects returned by the block.
+  def map: () -> ::Enumerator[Elem, ::Array[untyped]]
+
+  # Returns whether for any element `object == element`:
+  def member?: (Elem arg0) -> bool
+
+  # Alias for `inject`. Returns the result of applying a reducer to an initial value and the first element of the Enumerable. It then takes the result and applies the function to it and the second element of the collection, and so on. The return value is the result returned by the final call to the function.
+  def reduce: (untyped init, ::Symbol method) -> untyped
+
+  # Alias for `inject`. Returns the result of applying a reducer to an initial value and the first element of the Enumerable. It then takes the result and applies the function to it and the second element of the collection, and so on. The return value is the result returned by the final call to the function.
+  def reduce: (::Symbol method) -> untyped
+
+  # Alias for `inject`. Returns the result of applying a reducer to an initial value and the first element of the Enumerable. It then takes the result and applies the function to it and the second element of the collection, and so on. The return value is the result returned by the final call to the function.
+  def reduce: (A initial) { (A, Elem) -> A } -> A
+
+  # Alias for `inject`. Returns the result of applying a reducer to an initial value and the first element of the Enumerable. It then takes the result and applies the function to it and the second element of the collection, and so on. The return value is the result returned by the final call to the function.
+  def reduce: () { (Elem, Elem) -> Elem } -> Elem
+
+  # Returns an array containing the items in `self`:
+  def to_a: () -> ::Array[Elem]
+
+  # Returns an Enumerator::Lazy, which redefines most Enumerable methods to postpone enumeration and enumerate values only on an as-needed basis.
+  def lazy: () -> Enumerator::Lazy[Elem]
+
+  # With no block, returns a new array containing only unique elements; the array has no two elements `e0` and `e1` such that `e0.eql?(e1)`:
+  def uniq: () -> ::Array[Elem]
+
+  # With no block, returns a new array containing only unique elements; the array has no two elements `e0` and `e1` such that `e0.eql?(e1)`:
+  def uniq: () { (Elem item) -> untyped } -> ::Array[Elem]
+
+  # With no block given, returns the sum of `initial_value` and the elements:
+  def sum: () -> (Elem | Integer)
+
+  # With no block given, returns the sum of `initial_value` and the elements:
+  def sum: () { (Elem arg0) -> T } -> (Integer | T)
+
+  # With no block given, returns the sum of `initial_value` and the elements:
+  def sum: (?T arg0) -> (Elem | T)
+
+  # With no block given, returns the sum of `initial_value` and the elements:
+  def sum: (?U arg0) { (Elem arg0) -> U } -> U
+
+  # Returns an array containing truthy elements returned by the block.
+  def filter_map: () { (Elem elem) -> (nil | false | U) } -> ::Array[U]
+
+  # Returns an array containing truthy elements returned by the block.
+  def filter_map: () -> ::Enumerator[Elem, ::Array[untyped]]
+
+  # Returns an enumerator object generated from this enumerator and given enumerables.
+  def chain: (*_Each[Elem2] enumerables) -> ::Enumerator::Chain[Elem | Elem2]
+
+  # When argument `hash` is not given, returns a new hash whose keys are the distinct elements in `self`; each integer value is the count of occurrences of each element:
+  def tally: (?Hash[Elem, Integer] hash) -> ::Hash[Elem, Integer]
+
+  # Calls the given block with each element, converting multiple values from yield to an array; returns `self`:
+  def each_entry: () -> ::Enumerator[Elem, self]
+
+  # Calls the given block with each element, converting multiple values from yield to an array; returns `self`:
+  def each_entry: () { (Elem arg0) -> untyped } -> Enumerable
+
+  # With no block given, returns a new array `new_array` of size self.size whose elements are arrays. Each nested array `new_array[n]` is of size `other_enums.size+1`, and contains:
+  def zip: (_Each[Elem2] enum) -> Array[[ Elem, Elem2? ]]
+
+  # With no block given, returns a new array `new_array` of size self.size whose elements are arrays. Each nested array `new_array[n]` is of size `other_enums.size+1`, and contains:
+  def zip: (_Each[untyped], *_Each[untyped]) -> Array[Array[untyped]]
+
+  # With no block given, returns a new array `new_array` of size self.size whose elements are arrays. Each nested array `new_array[n]` is of size `other_enums.size+1`, and contains:
+  def zip: (_Each[Elem2]) { ([ Elem, Elem2? ]) -> void } -> nil
+
+  # With no block given, returns a new array `new_array` of size self.size whose elements are arrays. Each nested array `new_array[n]` is of size `other_enums.size+1`, and contains:
+  def zip: (_Each[untyped], *_Each[untyped]) { (Array[untyped]) -> void } -> nil
+
+  # Each element in the returned enumerator is a 2-element array consisting of:
+  def chunk: () { (Elem elt) -> U } -> ::Enumerator[[ U, ::Array[Elem] ]]
+
+  # Each element in the returned enumerator is a 2-element array consisting of:
+  def chunk: () -> ::Enumerator[Elem, ::Enumerator[[ untyped, ::Array[Elem] ]]]
+
+  # Creates an enumerator for each chunked elements. The beginnings of chunks are defined by the block.
+  def chunk_while: () { (Elem elt_before, Elem elt_after) -> boolish } -> ::Enumerator[::Array[Elem]]
+
+  # Creates an enumerator for each chunked elements. The beginnings of chunks are defined by the block.
+  def slice_when: () { (Elem elt_before, Elem elt_after) -> boolish } -> ::Enumerator[::Array[Elem]]
+
+  # Creates an enumerator for each chunked elements. The ends of chunks are defined by *pattern* and the block.
+  def slice_after: (untyped pattern) -> ::Enumerator[::Array[Elem]]
+
+  # Creates an enumerator for each chunked elements. The ends of chunks are defined by *pattern* and the block.
+  def slice_after: () { (Elem elt) -> boolish } -> ::Enumerator[::Array[Elem]]
+
+  # With argument `pattern`, returns an enumerator that uses the pattern to partition elements into arrays ("slices"). An element begins a new slice if `element === pattern` (or if it is the first element).
+  def slice_before: (untyped pattern) -> ::Enumerator[::Array[Elem]]
+
+  # With argument `pattern`, returns an enumerator that uses the pattern to partition elements into arrays ("slices"). An element begins a new slice if `element === pattern` (or if it is the first element).
+  def slice_before: () { (Elem elt) -> boolish } -> ::Enumerator[::Array[Elem]]
+end
+
+# Provide traversal, filtering and aggregation to classes implementing `each`. Include it to obtain methods such as `map` and `select`.
+class Enumerable
+
+  # Makes a set from the enumerable object with given arguments. Needs to `require "set"` to use this method.
+  def to_set: () -> Set[Elem]
+
+  # Makes a set from the enumerable object with given arguments. Needs to `require "set"` to use this method.
+  def to_set: () { (Elem) -> T } -> Set[T]
+end

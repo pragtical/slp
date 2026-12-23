@@ -1,0 +1,13 @@
+using System.Reflection;
+
+/// <summary>Specifies that the assembly is not fully signed when created.</summary>
+public class AssemblyDelaySignAttribute : Attribute {
+
+  /// <summary>Gets a value indicating the state of the attribute.</summary>
+  /// <returns>`true` if this assembly has been built as delay-signed; otherwise, `false`.</returns>
+  public bool DelaySign { get; }
+
+  /// <summary>Initializes a new instance of the `System.Reflection.AssemblyDelaySignAttribute` class.</summary>
+  /// <param name="delaySign">`true` if the feature this attribute represents is activated; otherwise, `false`.</param>
+  public AssemblyDelaySignAttribute(bool delaySign);
+}

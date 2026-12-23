@@ -1,0 +1,32 @@
+require 'traits'
+
+--- Namespace for traits module.
+global traits: type = @record{}
+
+--- Type of the identifier for types.
+global traits.typeid: type = @uint32
+
+--- Record for type information.
+global traits.typeinfo: type = @record{}
+
+--- Returns the `typeid` of `v`.
+--- The given `v` can be either a runtime value or a compile-time type.
+function traits.typeidof(v: auto): traits.typeid
+
+--- Returns type information of `v`.
+--- The given `v` can be either a runtime value or a compile-time type.
+function traits.typeinfoof(v: auto): traits.typeinfo
+
+--- Returns the type of `v`, coded as a string, as follows:
+--- * `"nil"` for `niltype`
+--- * `"pointer"` for pointers and `nilptr`
+--- * `"number"` for scalar types (including enums)
+--- * `"string"` for types that can represent a string
+--- * `"record"` for records
+--- * `"union"` for unions
+--- * `"type"` for compile-time types
+--- * `"function"` for functions
+--- * `"polyfunction"` for polymorphic functions
+---
+--- This function behaves as describe to be compatible with Lua APIs.
+global function type(v: auto): string

@@ -1,0 +1,14 @@
+--- Load the Windows resource compiler helper with `import('windows')`.
+---@module windows
+---@container windows
+---@requires windows windows = import('windows')
+
+--- Compile a resource manifest into generated sources or a binary resource bundle.
+---@method compile_resources(...sources: str)
+---@scope windows
+---@requires windows windows = import('windows')
+---@kwarg args: array[str]
+---@kwarg depend_files: array[file]
+---@kwarg depends: array[tgt]
+---@kwarg include_directories: array[inc]
+---@return array[custom_tgt]

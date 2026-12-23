@@ -1,0 +1,1349 @@
+<*
+Use `import libc;` to access the target-specific declarations supported by your build.
+*>
+module libc;
+
+  <*
+    Alias for `long` in `libc`.
+
+    Availability: `@feat(ANDROID)` or `@feat(EMSCRIPTEN)` or `@feat(LINUX)`.
+  *>
+  alias Blkcnt64_t;
+
+  <*
+    Alias for `long` in `libc`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  alias Blkcnt_t;
+
+  <*
+    Alias for `env::X86_64 ? long : CInt` in `libc`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  alias Blksize_t;
+
+  <*
+    Alias for `void*` in `libc`.
+  *>
+  alias CFile;
+
+  <*
+    Platform type from `libc`. Use `libc::Clock_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(!WIN32)` or `@feat(WIN32)`.
+  *>
+  alias Clock_t;
+
+  <*
+    Alias for `fn int(void*, void*)` in `libc`.
+  *>
+  alias CompareFunction;
+
+  <*
+    Alias for `ulong` in `libc`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  alias Dev_t;
+
+  <*
+    Alias for `CInt` in `libc`.
+  *>
+  alias Fd;
+
+  <*
+    Alias for `uint` in `libc`.
+
+    Availability: `@feat(FREEBSD)` or `@feat(OPENBSD)`.
+  *>
+  alias Fflags_t;
+
+  <*
+    Platform type from `libc`. Use `libc::Fpos_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  alias Fpos_t;
+
+  <*
+    Alias for `uint` in `libc`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias Gid_t;
+
+  <*
+    Alias for `ulong` in `libc`.
+
+    Availability: `@feat(ANDROID)` or `@feat(EMSCRIPTEN)` or `@feat(LINUX)`.
+  *>
+  alias Ino64_t;
+
+  <*
+    Alias for `ulong` in `libc`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  alias Ino_t;
+
+  <*
+    Alias for `ushort` in `libc`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  alias Mode_t;
+
+  <*
+    Alias for `env::X86_64 ? ulong : CUInt` in `libc`.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(LINUX)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  alias Nlink_t;
+
+  <*
+    Alias for `env::WIN32 || env::EMSCRIPTEN ? long : sz` in `libc`.
+  *>
+  alias Off_t;
+
+  <*
+    Alias for `int` in `libc`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias Pid_t;
+
+  <*
+    Alias for `CLong` in `libc`.
+  *>
+  alias SeekIndex;
+
+  <*
+    Alias for `fn void(CInt, void*, void*)` in `libc`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias SigActionFunction;
+
+  <*
+    Alias for `fn void(CInt)` in `libc`.
+  *>
+  alias SignalFunction;
+
+  <*
+    Platform type from `libc`. Use `libc::Sigset_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX) @feat(ANDROID)` or `@feat(POSIX) @feat(DARWIN, OPENBSD)` or `@feat(POSIX) @feat(EMSCRIPTEN)` or `@feat(POSIX) @feat(LINUX)` or `@feat(POSIX) @feat(NETBSD, FREEBSD)`.
+  *>
+  alias Sigset_t;
+
+  <*
+    Alias for `fn void()` in `libc`.
+  *>
+  alias TerminateFunction;
+
+  <*
+    Platform type from `libc`. Use `libc::TimeOffset` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(!WASI)` or `@feat(WASI)`.
+  *>
+  alias TimeOffset;
+
+  <*
+    Alias for `env::WIN32 || env::EMSCRIPTEN ? long : CLong` in `libc`.
+  *>
+  alias Time_t;
+
+  <*
+    Alias for `uint` in `libc`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  alias Uid_t;
+
+  <*
+    Platform type from `libc`. Use `libc::WChar` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(!WIN32)` or `@feat(WIN32)`.
+  *>
+  alias WChar;
+
+  <*
+    Alias for `_close` in `libc`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  alias close;
+
+  <*
+    Alias for `_difftime64` in `libc`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  alias difftime;
+
+  <*
+    Alias for `_fdopen` in `libc`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  alias fdopen;
+
+  <*
+    Alias for `_fileno` in `libc`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  alias fileno;
+
+  <*
+    Alias for `_fseeki64` in `libc`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  alias fseek;
+
+  <*
+    Alias for `_ftelli64` in `libc`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  alias ftell;
+
+  <*
+    Alias for `_isatty` in `libc`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  alias isatty;
+
+  <*
+    Alias for `mem::__memcpy` in `libc`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias memcpy;
+
+  <*
+    Alias for `mem::__memcpy` in `libc`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias memmove;
+
+  <*
+    Alias for `mem::__memset` in `libc`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias memset;
+
+  <*
+    Alias for `_mktime64` in `libc`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  alias mktime;
+
+  <*
+    Alias for `_mkgmtime64` in `libc`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  alias timegm;
+
+  <*
+    Use the named platform constant `libc::F_GETFL`. A target definition is `3`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt F_GETFL;
+
+  <*
+    Use the named platform constant `libc::O_ACCMODE`. A target definition is `0x0003`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt O_ACCMODE;
+
+  <*
+    Use the named platform constant `libc::O_ASYNC`. A target definition is `$feat(LINUX) ? 0x2000 : 0x0040`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt O_ASYNC;
+
+  <*
+    Use the named platform constant `libc::O_CREAT`. A target definition is `$feat(LINUX) ? 0x0040 : 0x0200`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt O_CREAT;
+
+  <*
+    Use the named platform constant `libc::O_EXCL`. A target definition is `$feat(LINUX) ? 0x0080 : 0x0800`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt O_EXCL;
+
+  <*
+    Use the named platform constant `libc::O_RDONLY`. A target definition is `0x0000`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt O_RDONLY;
+
+  <*
+    Use the named platform constant `libc::O_RDWR`. A target definition is `0x0002`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt O_RDWR;
+
+  <*
+    Use the named platform constant `libc::O_TRUNC`. A target definition is `$feat(LINUX) ? 0x0200 : 0x0400`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt O_TRUNC;
+
+  <*
+    Use the named platform constant `libc::O_WRONLY`. A target definition is `0x0001`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt O_WRONLY;
+
+  <*
+    Use the named platform constant `libc::SD_BOTH`. A target definition is `2`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  const CInt SD_BOTH;
+
+  <*
+    Use the named platform constant `libc::SD_RECEIVE`. A target definition is `0`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  const CInt SD_RECEIVE;
+
+  <*
+    Use the named platform constant `libc::SD_SEND`. A target definition is `1`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  const CInt SD_SEND;
+
+  <*
+    Use the named platform constant `libc::SHUT_RD`. A target definition is `0`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SHUT_RD;
+
+  <*
+    Use the named platform constant `libc::SHUT_RDWR`. A target definition is `2`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SHUT_RDWR;
+
+  <*
+    Use the named platform constant `libc::SHUT_WR`. A target definition is `1`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SHUT_WR;
+
+  <*
+    Use the named platform constant `libc::SIGABRT`. A target definition is `22`.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  const CInt SIGABRT;
+
+  <*
+    Use the named platform constant `libc::SIGABRT_COMPAT`. A target definition is `6`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  const CInt SIGABRT_COMPAT;
+
+  <*
+    Use the named platform constant `libc::SIGALRM`. A target definition is `14`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGALRM;
+
+  <*
+    Use the named platform constant `libc::SIGBREAK`. A target definition is `21`.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  const CInt SIGBREAK;
+
+  <*
+    Use the named platform constant `libc::SIGBUS`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGBUS;
+
+  <*
+    Use the named platform constant `libc::SIGCHLD`. A target definition is `BSD_FLAVOR_SIG ? 20 : 17`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGCHLD;
+
+  <*
+    Use the named platform constant `libc::SIGCONT`. A target definition is `BSD_FLAVOR_SIG ? 19 : 18`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGCONT;
+
+  <*
+    Use the named platform constant `libc::SIGEMT`. A target definition is `7`.
+
+    Availability: `@feat(DARWIN, BSD)`.
+  *>
+  const CInt SIGEMT;
+
+  <*
+    Use the named platform constant `libc::SIGFPE`. A target definition is `8`.
+  *>
+  const CInt SIGFPE;
+
+  <*
+    Use the named platform constant `libc::SIGHUP`. A target definition is `1`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGHUP;
+
+  <*
+    Use the named platform constant `libc::SIGILL`. A target definition is `4`.
+  *>
+  const CInt SIGILL;
+
+  <*
+    Use the named platform constant `libc::SIGINFO`. A target definition is `29`.
+
+    Availability: `@feat(DARWIN, BSD)`.
+  *>
+  const CInt SIGINFO;
+
+  <*
+    Use the named platform constant `libc::SIGINT`. A target definition is `2`.
+  *>
+  const CInt SIGINT;
+
+  <*
+    Use the named platform constant `libc::SIGIO`. A target definition is `23`.
+
+    Availability: `@feat(DARWIN, BSD)` or `@feat(LINUX)`.
+  *>
+  const CInt SIGIO;
+
+  <*
+    Use the named platform constant `libc::SIGIOT`. A target definition is `6`.
+
+    Availability: `@feat(DARWIN, BSD)` or `@feat(LINUX)`.
+  *>
+  const CInt SIGIOT;
+
+  <*
+    Use the named platform constant `libc::SIGKILL`. A target definition is `9`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGKILL;
+
+  <*
+    Use the named platform constant `libc::SIGPIPE`. A target definition is `13`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGPIPE;
+
+  <*
+    Use the named platform constant `libc::SIGPOLL`. A target definition is `29`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt SIGPOLL;
+
+  <*
+    Use the named platform constant `libc::SIGPROF`. A target definition is `27`.
+
+    Availability: `@feat(DARWIN, BSD)` or `@feat(LINUX)`.
+  *>
+  const CInt SIGPROF;
+
+  <*
+    Use the named platform constant `libc::SIGPWR`. A target definition is `30`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt SIGPWR;
+
+  <*
+    Use the named platform constant `libc::SIGQUIT`. A target definition is `3`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGQUIT;
+
+  <*
+    Use the named platform constant `libc::SIGSEGV`. A target definition is `11`.
+  *>
+  const CInt SIGSEGV;
+
+  <*
+    Use the named platform constant `libc::SIGSTKFLT`. A target definition is `16`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt SIGSTKFLT;
+
+  <*
+    Use the named platform constant `libc::SIGSTOP`. A target definition is `BSD_FLAVOR_SIG ? 17 : 19`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGSTOP;
+
+  <*
+    Use the named platform constant `libc::SIGSYS`. A target definition is `BSD_FLAVOR_SIG ? 12 : 31`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGSYS;
+
+  <*
+    Use the named platform constant `libc::SIGTERM`. A target definition is `15`.
+  *>
+  const CInt SIGTERM;
+
+  <*
+    Use the named platform constant `libc::SIGTHR`. A target definition is `32`.
+
+    Availability: `@feat(DARWIN, BSD)`.
+  *>
+  const CInt SIGTHR;
+
+  <*
+    Use the named platform constant `libc::SIGTRAP`. A target definition is `5`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGTRAP;
+
+  <*
+    Use the named platform constant `libc::SIGTSTP`. A target definition is `BSD_FLAVOR_SIG ? 18 : 20`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGTSTP;
+
+  <*
+    Use the named platform constant `libc::SIGTTIN`. A target definition is `21`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGTTIN;
+
+  <*
+    Use the named platform constant `libc::SIGTTOU`. A target definition is `22`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGTTOU;
+
+  <*
+    Use the named platform constant `libc::SIGUNUSED`. A target definition is `31`.
+
+    Availability: `@feat(LINUX)`.
+  *>
+  const CInt SIGUNUSED;
+
+  <*
+    Use the named platform constant `libc::SIGURG`. A target definition is `BSD_FLAVOR_SIG ? 16 : 23`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGURG;
+
+  <*
+    Use the named platform constant `libc::SIGUSR1`. A target definition is `BSD_FLAVOR_SIG ? 30 : 10`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGUSR1;
+
+  <*
+    Use the named platform constant `libc::SIGUSR2`. A target definition is `BSD_FLAVOR_SIG ? 31 : 12`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGUSR2;
+
+  <*
+    Use the named platform constant `libc::SIGVTALRM`. A target definition is `26`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGVTALRM;
+
+  <*
+    Use the named platform constant `libc::SIGWINCH`. A target definition is `28`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGWINCH;
+
+  <*
+    Use the named platform constant `libc::SIGXCPU`. A target definition is `24`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGXCPU;
+
+  <*
+    Use the named platform constant `libc::SIGXFSZ`. A target definition is `25`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CInt SIGXFSZ;
+
+  <*
+    Use the named platform constant `libc::STDERR_FD`. A target definition is `2`.
+
+    Availability: `@feat(LIBC)`.
+  *>
+  const CInt STDERR_FD;
+
+  <*
+    Use the named platform constant `libc::STDIN_FD`. A target definition is `0`.
+
+    Availability: `@feat(LIBC)`.
+  *>
+  const CInt STDIN_FD;
+
+  <*
+    Use the named platform constant `libc::STDOUT_FD`. A target definition is `1`.
+
+    Availability: `@feat(LIBC)`.
+  *>
+  const CInt STDOUT_FD;
+
+  <*
+    Use the named platform constant `libc::CLOCKS_PER_SEC`. A target definition is `1000000`.
+
+    Availability: `@feat(!WIN32)` or `@feat(WIN32)`.
+  *>
+  const CLOCKS_PER_SEC;
+
+  <*
+    Use the named platform constant `libc::SA_ONSTACK`. A target definition is `env::LINUX || env::ANDROID ? 0x08000000 : 0x0001`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CUInt SA_ONSTACK;
+
+  <*
+    Use the named platform constant `libc::SA_RESETHAND`. A target definition is `env::LINUX || env::ANDROID ? 0x80000000 : 0x0004`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CUInt SA_RESETHAND;
+
+  <*
+    Use the named platform constant `libc::SA_RESTART`. A target definition is `env::LINUX || env::ANDROID ? 0x10000000 : 0x0002`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CUInt SA_RESTART;
+
+  <*
+    Use the named platform constant `libc::SA_SIGINFO`. A target definition is `env::LINUX || env::ANDROID ? 0x00000004 : 0x0040`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const CUInt SA_SIGINFO;
+
+  <*
+    Use the named platform constant `libc::HAS_MALLOC_SIZE`. A target definition is `env::LINUX || env::ANDROID || env::WIN32 || env::DARWIN`.
+  *>
+  const HAS_MALLOC_SIZE;
+
+  <*
+    Use the named platform constant `libc::PRIO_MAX`. A target definition is `20`.
+
+    Availability: `@feat(LINUX, ANDROID)`.
+  *>
+  const PRIO_MAX;
+
+  <*
+    Use the named platform constant `libc::PRIO_MIN`. A target definition is `-20`.
+
+    Availability: `@feat(LINUX, ANDROID)`.
+  *>
+  const PRIO_MIN;
+
+  <*
+    Use the named platform constant `libc::PRIO_PGRP`. A target definition is `1`.
+
+    Availability: `@feat(LINUX, ANDROID)`.
+  *>
+  const PRIO_PGRP;
+
+  <*
+    Use the named platform constant `libc::PRIO_PROCESS`. A target definition is `0`.
+
+    Availability: `@feat(LINUX, ANDROID)`.
+  *>
+  const PRIO_PROCESS;
+
+  <*
+    Use the named platform constant `libc::PRIO_USER`. A target definition is `2`.
+
+    Availability: `@feat(LINUX, ANDROID)`.
+  *>
+  const PRIO_USER;
+
+  <*
+    Use the named platform constant `libc::SCHED_BATCH`. A target definition is `3`.
+
+    Availability: `@feat(LINUX, ANDROID)`.
+  *>
+  const SCHED_BATCH;
+
+  <*
+    Use the named platform constant `libc::SCHED_FIFO`. A target definition is `4`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX, ANDROID)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const SCHED_FIFO;
+
+  <*
+    Use the named platform constant `libc::SCHED_IDLE`. A target definition is `5`.
+
+    Availability: `@feat(LINUX, ANDROID)`.
+  *>
+  const SCHED_IDLE;
+
+  <*
+    Use the named platform constant `libc::SCHED_OTHER`. A target definition is `1`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX, ANDROID)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const SCHED_OTHER;
+
+  <*
+    Use the named platform constant `libc::SCHED_RR`. A target definition is `2`.
+
+    Availability: `@feat(DARWIN)` or `@feat(FREEBSD)` or `@feat(LINUX, ANDROID)` or `@feat(NETBSD)` or `@feat(OPENBSD)`.
+  *>
+  const SCHED_RR;
+
+  <*
+    Use the named platform constant `libc::SYS_GETTID`. A target definition is `gettid_code()`.
+
+    Availability: `@feat(LINUX, ANDROID)`.
+  *>
+  const SYS_GETTID;
+
+  <*
+    Use the named platform constant `libc::S_IFBLK`.
+  *>
+  const S_IFBLK;
+
+  <*
+    Use the named platform constant `libc::S_IFCHR`.
+  *>
+  const S_IFCHR;
+
+  <*
+    Use the named platform constant `libc::S_IFDIR`.
+  *>
+  const S_IFDIR;
+
+  <*
+    Use the named platform constant `libc::S_IFIFO`.
+  *>
+  const S_IFIFO;
+
+  <*
+    Use the named platform constant `libc::S_IFLNK`.
+  *>
+  const S_IFLNK;
+
+  <*
+    Use the named platform constant `libc::S_IFMT`.
+  *>
+  const S_IFMT;
+
+  <*
+    Use the named platform constant `libc::S_IFREG`.
+  *>
+  const S_IFREG;
+
+  <*
+    Use the named platform constant `libc::S_IFSOCK`.
+  *>
+  const S_IFSOCK;
+
+  <*
+    Use the named platform constant `libc::S_IRUSR`.
+  *>
+  const S_IRUSR;
+
+  <*
+    Use the named platform constant `libc::S_ISGID`.
+  *>
+  const S_ISGID;
+
+  <*
+    Use the named platform constant `libc::S_ISUID`.
+  *>
+  const S_ISUID;
+
+  <*
+    Use the named platform constant `libc::S_ISVTX`.
+  *>
+  const S_ISVTX;
+
+  <*
+    Use the named platform constant `libc::S_IWUSR`.
+  *>
+  const S_IWUSR;
+
+  <*
+    Use the named platform constant `libc::S_IXUSR`.
+  *>
+  const S_IXUSR;
+
+  <*
+    Use the named platform constant `libc::BUFSIZ`. A target definition is `1024`.
+  *>
+  const int BUFSIZ;
+
+  <*
+    Use the named platform constant `libc::EOF`. A target definition is `-1`.
+  *>
+  const int EOF;
+
+  <*
+    Use the named platform constant `libc::EXIT_FAILURE`. A target definition is `1`.
+  *>
+  const int EXIT_FAILURE;
+
+  <*
+    Use the named platform constant `libc::EXIT_SUCCESS`. A target definition is `0`.
+  *>
+  const int EXIT_SUCCESS;
+
+  <*
+    Use the named platform constant `libc::FILENAME_MAX`. A target definition is `1024`.
+  *>
+  const int FILENAME_MAX;
+
+  <*
+    Use the named platform constant `libc::FOPEN_MAX`. A target definition is `20`.
+  *>
+  const int FOPEN_MAX;
+
+  <*
+    Use the named platform constant `libc::RAND_MAX`. A target definition is `0x7fffffff`.
+  *>
+  const int RAND_MAX;
+
+  <*
+    Use the named platform constant `libc::RTLD_DEEPBIND`. A target definition is `0x8`.
+
+    Availability: `@feat(POSIX) @feat(LINUX)`.
+  *>
+  const int RTLD_DEEPBIND;
+
+  <*
+    Use the named platform constant `libc::RTLD_FIRST`. A target definition is `0x100`.
+
+    Availability: `@feat(POSIX) @feat(DARWIN)`.
+  *>
+  const int RTLD_FIRST;
+
+  <*
+    Use the named platform constant `libc::RTLD_GLOBAL`. A target definition is `env::DARWIN ? 0x8 : 0x100`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const int RTLD_GLOBAL;
+
+  <*
+    Use the named platform constant `libc::RTLD_LAZY`. A target definition is `0x1`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const int RTLD_LAZY;
+
+  <*
+    Use the named platform constant `libc::RTLD_LOCAL`. A target definition is `env::DARWIN ? 0x4 : (env::NETBSD ? 0x200 : 0)`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const int RTLD_LOCAL;
+
+  <*
+    Use the named platform constant `libc::RTLD_NODELETE`. A target definition is `env::DARWIN ? 0x80 : (env::OPENBSD ? 0x400 : 0x1000)`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const int RTLD_NODELETE;
+
+  <*
+    Use the named platform constant `libc::RTLD_NOLOAD`. A target definition is `env::DARWIN ? 0x10 : ((env::FREEBSD || env::NETBSD) ? 0x2000 : 0x4)`.
+
+    Availability: `@feat(POSIX) @feat(!OPENBSD)`.
+  *>
+  const int RTLD_NOLOAD;
+
+  <*
+    Use the named platform constant `libc::RTLD_NOW`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const int RTLD_NOW;
+
+  <*
+    Use the named platform constant `libc::RTLD_TRACE`. A target definition is `0x200`.
+
+    Availability: `@feat(POSIX) @feat(FREEBSD, OPENBSD)`.
+  *>
+  const int RTLD_TRACE;
+
+  <*
+    Use the named platform constant `libc::SEEK_CUR`. A target definition is `1`.
+  *>
+  const int SEEK_CUR;
+
+  <*
+    Use the named platform constant `libc::SEEK_END`. A target definition is `2`.
+  *>
+  const int SEEK_END;
+
+  <*
+    Use the named platform constant `libc::SEEK_SET`. A target definition is `0`.
+  *>
+  const int SEEK_SET;
+
+  <*
+    Use the named platform constant `libc::TIME_UTC`. A target definition is `1`.
+  *>
+  const int TIME_UTC;
+
+  <*
+    Use the named platform constant `libc::IOFBF`.
+  *>
+  const int _IOFBF;
+
+  <*
+    Use the named platform constant `libc::IOLBF`.
+  *>
+  const int _IOLBF;
+
+  <*
+    Use the named platform constant `libc::IONBF`.
+  *>
+  const int _IONBF;
+
+  <*
+    Use the named platform constant `libc::RTLD_DEFAULT`. A target definition is `(env::DARWIN || env::BSD_FAMILY) ? (void*)(uptr)-2 : null`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const void* RTLD_DEFAULT;
+
+  <*
+    Use the named platform constant `libc::RTLD_MAIN_ONLY`. A target definition is `(void*)(uptr)-5`.
+
+    Availability: `@feat(POSIX) @feat(DARWIN)`.
+  *>
+  const void* RTLD_MAIN_ONLY;
+
+  <*
+    Use the named platform constant `libc::RTLD_NEXT`. A target definition is `(void*)(uptr)-1`.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  const void* RTLD_NEXT;
+
+  <*
+    Use the named platform constant `libc::RTLD_SELF`. A target definition is `(void*)(uptr)-3`.
+
+    Availability: `@feat(POSIX) @feat(DARWIN, BSD)`.
+  *>
+  const void* RTLD_SELF;
+
+  <*
+    Platform type from `libc`. Use `libc::Errno` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(!WIN32 & !DARWIN & !BSD & !EMSCRIPTEN)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD)` or `@feat(NETBSD)` or `@feat(OPENBSD)` or `@feat(WIN32)`.
+  *>
+  constset Errno;
+
+  <*
+    Call `fclose` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn CFile fclose(CFile);
+
+  <*
+    Call `fopen` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn CFile fopen(ZString filename, ZString mode);
+
+  <*
+    Call `freopen` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn CFile freopen(ZString filename, ZString mode, CFile stream);
+
+  <*
+    Call `setjmp` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn CInt setjmp(JmpBuf* buffer);
+
+  <*
+    Call `sigsetjmp` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn CInt sigsetjmp(SigJmpBuf* buffer, CInt save);
+
+  <*
+    Call `errno` from `libc`. Check the target feature before relying on this platform API.
+  *>
+  fn Errno errno();
+
+  <*
+    Convert a duration to a timespec.
+
+    @require self >= time::DURATION_ZERO
+  *>
+  fn TimeSpec Duration.to_timespec(self);
+
+  <*
+    Return a "timespec" from a duration.
+
+    @require self >= time::NANO_DURATION_ZERO
+  *>
+  fn TimeSpec NanoDuration.to_timespec(self);
+
+  <*
+    Convert a timestamp to a timespec.
+  *>
+  fn TimeSpec Time.to_timespec(self);
+
+  <*
+    Call `fgets` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn char* fgets(ZString str, int n, CFile stream);
+
+  <*
+    Call `feof` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn int feof(CFile stream);
+
+  <*
+    Call `fflush` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn int fflush(CFile stream);
+
+  <*
+    Call `fgetc` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn int fgetc(CFile stream);
+
+  <*
+    Call `fputc` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn int fputc(int c, CFile stream);
+
+  <*
+    Call `fseek` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn int fseek(CFile stream, SeekIndex offset, int whence);
+
+  <*
+    Call `putc` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn int putc(int c, CFile stream);
+
+  <*
+    Call `putchar` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn int putchar(int c);
+
+  <*
+    Call `puts` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn int puts(ZString str);
+
+  <*
+    Call `setjmp` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(EMSCRIPTEN)`.
+  *>
+  fn int setjmp(JmpBuf* ptr);
+
+  <*
+    Call `sigsetjmp` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(EMSCRIPTEN)`.
+  *>
+  fn int sigsetjmp(SigJmpBuf* ptr, CInt val);
+
+  <*
+    Call `fread` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn usz fread(void* ptr, usz size, usz nmemb, CFile stream);
+
+  <*
+    Call `fwrite` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn usz fwrite(void* ptr, usz size, usz nmemb, CFile stream);
+
+  <*
+    Call `errno_set` from `libc`. Check the target feature before relying on this platform API.
+  *>
+  fn void errno_set(Errno e);
+
+  <*
+    Call `longjmp` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn void longjmp(JmpBuf* buffer, CInt value);
+
+  <*
+    Call `longjmp` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(EMSCRIPTEN)`.
+  *>
+  fn void longjmp(JmpBuf* ptr, int i);
+
+  <*
+    Call `siglongjmp` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn void siglongjmp(SigJmpBuf* buffer, CInt value);
+
+  <*
+    Call `siglongjmp` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(EMSCRIPTEN)`.
+  *>
+  fn void siglongjmp(SigJmpBuf* ptr, CInt i);
+
+  <*
+    Call `calloc` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn void* calloc(usz count, usz size);
+
+  <*
+    Call `free` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn void* free(void*);
+
+  <*
+    Call `malloc` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn void* malloc(usz size);
+
+  <*
+    Call `realloc` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn void* realloc(void* ptr, usz size);
+
+  <*
+    Call `stderr` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN, FREEBSD)` or `@feat(LIBC)` or `@feat(LINUX, ANDROID, EMSCRIPTEN)` or `@feat(NETBSD, OPENBSD)` or `@feat(WIN32)`.
+  *>
+  macro CFile stderr();
+
+  <*
+    Call `stdin` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN, FREEBSD)` or `@feat(LIBC)` or `@feat(LINUX, ANDROID, EMSCRIPTEN)` or `@feat(NETBSD, OPENBSD)` or `@feat(WIN32)`.
+  *>
+  macro CFile stdin();
+
+  <*
+    Call `stdout` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN, FREEBSD)` or `@feat(LIBC)` or `@feat(LINUX, ANDROID, EMSCRIPTEN)` or `@feat(NETBSD, OPENBSD)` or `@feat(WIN32)`.
+  *>
+  macro CFile stdout();
+
+  <*
+    Call `setjmp` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  macro CInt setjmp(JmpBuf* buffer);
+
+  <*
+    Call `gmtime_r` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  macro Tm* gmtime_r(Time_t* timer, Tm* buf);
+
+  <*
+    Call `localtime_r` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  macro Tm* localtime_r(Time_t* timer, Tm* buf);
+
+  <*
+    Call `libc_S_ISTYPE` from `libc`. Check the target feature before relying on this platform API.
+  *>
+  macro bool libc_S_ISTYPE(value, mask);
+
+  <*
+    Call `gettid_code` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LINUX, ANDROID)`.
+  *>
+  macro gettid_code();
+
+  <*
+    Call `read` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  macro sz read(Fd fd, void* buffer, sz buffer_size);
+
+  <*
+    Call `write` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  macro sz write(Fd fd, void* buffer, sz count);
+
+  <*
+    Call `malloc_size` from `libc`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(FREEBSD)` or `@feat(LINUX, ANDROID, EMSCRIPTEN)` or `@feat(WIN32)`.
+  *>
+  macro usz malloc_size(void* ptr);
+
+  <*
+    Platform type from `libc`. Use `libc::DivResult` for the target ABI instead of assuming a fixed layout.
+  *>
+  struct DivResult;
+
+  <*
+    Platform type from `libc`. Use `libc::Fpos_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(!WIN32)`.
+  *>
+  struct Fpos_t;
+
+  <*
+    Platform type from `libc`. Use `libc::LongDivResult` for the target ABI instead of assuming a fixed layout.
+  *>
+  struct LongDivResult;
+
+  <*
+    Platform type from `libc`. Use `libc::Mbstate_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(!WIN32)`.
+  *>
+  struct Mbstate_t;
+
+  <*
+    Platform type from `libc`. Use `libc::Sigaction` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  struct Sigaction;
+
+  <*
+    Platform type from `libc`. Use `libc::Stack_t` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(POSIX)`.
+  *>
+  struct Stack_t;
+
+  <*
+    Platform type from `libc`. Use `libc::Stat` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(ANDROID) @feat(!X86_64)` or `@feat(ANDROID) @feat(X86_64)` or `@feat(DARWIN)` or `@feat(EMSCRIPTEN)` or `@feat(FREEBSD) @feat(!X86_64)` or `@feat(FREEBSD) @feat(X86_64)` or `@feat(LINUX) @feat(!X86_64)` or `@feat(LINUX) @feat(X86_64)` or `@feat(NETBSD)` or `@feat(OPENBSD) @feat(!X86_64)` or `@feat(OPENBSD) @feat(X86_64)`.
+  *>
+  struct Stat;
+
+  <*
+    Platform type from `libc`. Use `libc::TimeSpec` for the target ABI instead of assuming a fixed layout.
+  *>
+  struct TimeSpec;
+
+  <*
+    Platform type from `libc`. Use `libc::Tm` for the target ABI instead of assuming a fixed layout.
+  *>
+  struct Tm;
+
+  <*
+    Platform type from `libc`. Use `libc::JmpBuf` for the target ABI instead of assuming a fixed layout.
+  *>
+  typedef JmpBuf;
+
+  <*
+    Platform type from `libc`. Use `libc::SigJmpBuf` for the target ABI instead of assuming a fixed layout.
+  *>
+  typedef SigJmpBuf;

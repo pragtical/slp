@@ -1,0 +1,54 @@
+<*
+  Use `import std::hash::poly1305;` for poly1305 support. The module provides `mac`, `tag`, `hash` and `Poly1305`.
+*>
+module std::hash::poly1305;
+
+  <*
+    Alias for the `hash` function; Message Authentication Code.
+  *>
+  alias mac;
+
+  <*
+    Alias for the `hash` function; "tag" generation.
+  *>
+  alias tag;
+
+  <*
+    Fixed length of a Poly1305 block.
+  *>
+  const BLOCK_SIZE;
+
+  <*
+    Fixed length of the required Poly1305 key,
+  *>
+  const KEY_SIZE;
+
+  <*
+    The fixed output length of Poly1305 tags (hashes).
+  *>
+  const TAG_SIZE;
+  <*
+    Finish processing the accumulated input and return the digest. Initialize a new state before processing another message.
+  *>
+  fn char[TAG_SIZE] Poly1305.final(&self);
+
+  <*
+    Compute a Poly1305 message authentication code for the input with the given key (secret + nonce) value.
+    Note that this construct SHOULD NOT be used with the 'Hmac' module; it is its own MAC package.
+
+    @param [in] input
+    @param key
+  *>
+  fn char[TAG_SIZE] hash(char[] input, char[KEY_SIZE] key);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void Poly1305.init(&self, char[KEY_SIZE] key);
+  <*
+    Incorporate the next chunk of input into the running state before finalization.
+  *>
+  fn void Poly1305.update(&self, char[] input);
+  <*
+    Represents poly1305 in `hash/poly1305`. Available operations include `final`, `init` and `update`.
+  *>
+  struct Poly1305;

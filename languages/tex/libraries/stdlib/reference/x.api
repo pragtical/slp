@@ -1,0 +1,19 @@
+--- If you need to process a non-UTF-8 document with LuaTeX, you can use the luainputenc package (https://ctan.org/pkg/luainputenc). With XeTeX, the \XeTeXinputencoding and \XeTeXdefaultencoding primitives can be used (for an explanation and examples, see https://tex.stackexchange.com/questions/324948).
+---@directive XeTeXdefaultencoding
+---@syntax \XeTeXdefaultencoding
+
+--- If you need to process a non-UTF-8 document with LuaTeX, you can use the luainputenc package (https://ctan.org/pkg/luainputenc). With XeTeX, the \XeTeXinputencoding and \XeTeXdefaultencoding primitives can be used (for an explanation and examples, see https://tex.stackexchange.com/questions/324948).
+---@directive XeTeXinputencoding
+---@syntax \XeTeXinputencoding
+
+--- uppercase Greek letter (ordinary).
+---@directive Xi
+---@syntax \Xi
+
+--- Lowercase Greek letter (ordinary).
+---@directive xi
+---@syntax \xi
+
+--- xspace
+---@directive xspace
+---@syntax \xspace

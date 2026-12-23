@@ -1,0 +1,196 @@
+<*
+This module section provides encoding and decoding functions for URL
+components according to RFC 3986.
+*>
+module std::net::url;
+
+  <*
+    Alias for `List{String}` in `std::net::url`.
+  *>
+  alias UrlQueryValueList;
+  <*
+    Represents URL encoding mode in `net/url`. Pass to `std.net.url.encode()` and `std.net.url.tencode()`.
+  *>
+  enum UrlEncodingMode;
+
+  <*
+    Failure indicating empty. Match `EMPTY` when handling an optional result from `std::net::url`.
+  *>
+  excuse EMPTY;
+
+  <*
+    Failure indicating invalid fragment. Match `INVALID_FRAGMENT` when handling an optional result from `std::net::url`.
+  *>
+  excuse INVALID_FRAGMENT;
+
+  <*
+    Failure indicating invalid hex. Match `INVALID_HEX` when handling an optional result from `std::net::url`.
+  *>
+  excuse INVALID_HEX;
+
+  <*
+    Failure indicating invalid host. Match `INVALID_HOST` when handling an optional result from `std::net::url`.
+  *>
+  excuse INVALID_HOST;
+
+  <*
+    Failure indicating invalid password. Match `INVALID_PASSWORD` when handling an optional result from `std::net::url`.
+  *>
+  excuse INVALID_PASSWORD;
+
+  <*
+    Failure indicating invalid path. Match `INVALID_PATH` when handling an optional result from `std::net::url`.
+  *>
+  excuse INVALID_PATH;
+
+  <*
+    Failure indicating invalid scheme. Match `INVALID_SCHEME` when handling an optional result from `std::net::url`.
+  *>
+  excuse INVALID_SCHEME;
+
+  <*
+    Failure indicating invalid user. Match `INVALID_USER` when handling an optional result from `std::net::url`.
+  *>
+  excuse INVALID_USER;
+  <*
+    Convert the input to string. Returns `string::format(allocator, "%s", *self)`.
+  *>
+  fn String Url.to_string(&self, Allocator allocator);
+
+  <*
+    Encode the string s for a given encoding mode.
+    Returned string must be freed.
+
+    @param s : "String to encode"
+    @param mode : "Url encoding mode"
+    @param [inout] allocator
+    @return "Percent-encoded String"
+  *>
+  fn String encode(Allocator allocator, String s, UrlEncodingMode mode);
+
+  <*
+    Encode string s for a given encoding mode, stored on the temp allocator.
+
+    @param s : "String to encode"
+    @param mode : "Url encoding mode"
+    @return "Percent-encoded String"
+  *>
+  fn String tencode(String s, UrlEncodingMode mode);
+
+  <*
+    Decode string s for a given encoding mode.
+    Returned string must be freed.
+
+    @param s : "String to decode"
+    @param mode : "Url encoding mode"
+    @param [inout] allocator
+    @return "Percent-decoded String"
+  *>
+  fn String? decode(Allocator allocator, String s, UrlEncodingMode  mode);
+
+  <*
+    Decode string s for a given encoding mode, stored on the temp allocator.
+
+    @param s : "String to decode"
+    @param mode : "Url encoding mode"
+    @return "Percent-decoded String"
+  *>
+  fn String? tdecode(String s, UrlEncodingMode  mode);
+
+  <*
+    Parse a URL string into a Url struct.
+
+    @param [in] url_string
+    @require url_string.len > 0 : "the url_string must be len 1 or more"
+    @return "the parsed Url"
+  *>
+  fn Url? parse(Allocator allocator, String url_string);
+
+  <*
+    Parse a URL string into a Url struct.
+
+    @param [in] url_string
+    @require url_string.len > 0 : "the url_string must be len 1 or more"
+    @return "the parsed Url"
+  *>
+  fn Url? tparse(String url_string);
+
+  <*
+    Parse the query parameters of the Url into a UrlQueryValues map.
+
+    @param [in] query
+    @param [inout] allocator
+    @return "a UrlQueryValues HashMap"
+  *>
+  fn UrlQueryValues parse_query(Allocator allocator, String query);
+
+  <*
+    Parse the query parameters of the Url into a UrlQueryValues map.
+
+    @param [in] query
+    @return "a UrlQueryValues HashMap"
+  *>
+  fn UrlQueryValues parse_query_to_temp(String query);
+
+  <*
+    Add copies of the key and value strings to the UrlQueryValues map. These
+    copies are freed when the UrlQueryValues map is freed.
+
+    @param [&inout] self
+    @param key
+    @param value
+    @return "a UrlQueryValues map"
+  *>
+  fn UrlQueryValues* UrlQueryValues.add(&self, String key, String value);
+
+  <*
+    Calculate the length of the percent-encoded string.
+  *>
+  fn sz encode_len(String s, UrlEncodingMode mode);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? Url.to_format(&self, Formatter* f);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? UrlQueryValues.to_format(&self, Formatter* f);
+
+  <*
+    Calculate the length of the percent-decoded string.
+
+    @return? INVALID_HEX
+  *>
+  fn sz? decode_len(String s, UrlEncodingMode mode);
+
+  <*
+    Free an Url struct.
+
+    @param [in] self
+  *>
+  fn void Url.free(&self);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void UrlQueryValues.free(&self);
+
+  <*
+    Represents the actual (decoded) Url.
+
+    An Url can be parsed from a String with `new_parse()` or `temp_parse()`. The
+    parsed fields are decoded. The only field that is not decoded is `query`.
+    To access the decoded query values, use `new_parse_query(query)`.
+
+    `Url.to_string()` will re-assemble the fields into a valid Url string with
+    proper percent-encoded values.
+
+    If the Url struct fields are filled in manually, use the actual (un-encoded)
+    values. To create a raw query string, initialize an `UrlQueryValues` map, use
+    `UrlQueryValues.add()` to add the query parameters and, finally, call
+    `UrlQueryValues.to_string()`.
+  *>
+  struct Url;
+  <*
+    Represents URL query values in `net/url`. Returned by `std.net.url.parse_query()` and `std.net.url.parse_query_to_temp()`.
+  *>
+  struct UrlQueryValues;

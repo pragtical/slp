@@ -1,0 +1,431 @@
+--- Atomic fetch-and-add doubleword.
+---@instruction amoadd.d
+---@syntax amoadd.d xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoadd.d a0, a2, (a1)
+
+--- Atomic fetch-and-add doubleword (acquire).
+---@instruction amoadd.d.aq
+---@syntax amoadd.d.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoadd.d.aq a0, a2, (a1)
+
+--- Atomic fetch-and-add doubleword (acquire-release).
+---@instruction amoadd.d.aqrl
+---@syntax amoadd.d.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoadd.d.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-add doubleword (release).
+---@instruction amoadd.d.rl
+---@syntax amoadd.d.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoadd.d.rl a0, a2, (a1)
+
+--- Atomic fetch-and-add word.
+---@instruction amoadd.w
+---@syntax amoadd.w xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoadd.w a0, a2, (a1)
+
+--- Atomic fetch-and-add word (acquire).
+---@instruction amoadd.w.aq
+---@syntax amoadd.w.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoadd.w.aq a0, a2, (a1)
+
+--- Atomic fetch-and-add word (acquire-release).
+---@instruction amoadd.w.aqrl
+---@syntax amoadd.w.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoadd.w.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-add word (release).
+---@instruction amoadd.w.rl
+---@syntax amoadd.w.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoadd.w.rl a0, a2, (a1)
+
+--- Atomic fetch-and-and doubleword.
+---@instruction amoand.d
+---@syntax amoand.d xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoand.d a0, a2, (a1)
+
+--- Atomic fetch-and-and doubleword (acquire).
+---@instruction amoand.d.aq
+---@syntax amoand.d.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoand.d.aq a0, a2, (a1)
+
+--- Atomic fetch-and-and doubleword (acquire-release).
+---@instruction amoand.d.aqrl
+---@syntax amoand.d.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoand.d.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-and doubleword (release).
+---@instruction amoand.d.rl
+---@syntax amoand.d.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoand.d.rl a0, a2, (a1)
+
+--- Atomic fetch-and-and word.
+---@instruction amoand.w
+---@syntax amoand.w xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoand.w a0, a2, (a1)
+
+--- Atomic fetch-and-and word (acquire).
+---@instruction amoand.w.aq
+---@syntax amoand.w.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoand.w.aq a0, a2, (a1)
+
+--- Atomic fetch-and-and word (acquire-release).
+---@instruction amoand.w.aqrl
+---@syntax amoand.w.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoand.w.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-and word (release).
+---@instruction amoand.w.rl
+---@syntax amoand.w.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoand.w.rl a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the larger signed value. The destination receives the original memory value.
+---@instruction amomax.d
+---@syntax amomax.d xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amomax.d a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the larger signed value with acquire ordering. The destination receives the original memory value.
+---@instruction amomax.d.aq
+---@syntax amomax.d.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amomax.d.aq a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the larger signed value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amomax.d.aqrl
+---@syntax amomax.d.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amomax.d.aqrl a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the larger signed value with release ordering. The destination receives the original memory value.
+---@instruction amomax.d.rl
+---@syntax amomax.d.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amomax.d.rl a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the larger signed value. The destination receives the original memory value.
+---@instruction amomax.w
+---@syntax amomax.w xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amomax.w a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the larger signed value with acquire ordering. The destination receives the original memory value.
+---@instruction amomax.w.aq
+---@syntax amomax.w.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amomax.w.aq a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the larger signed value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amomax.w.aqrl
+---@syntax amomax.w.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amomax.w.aqrl a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the larger signed value with release ordering. The destination receives the original memory value.
+---@instruction amomax.w.rl
+---@syntax amomax.w.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amomax.w.rl a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the larger unsigned value. The destination receives the original memory value.
+---@instruction amomaxu.d
+---@syntax amomaxu.d xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amomaxu.d a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the larger unsigned value with acquire ordering. The destination receives the original memory value.
+---@instruction amomaxu.d.aq
+---@syntax amomaxu.d.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amomaxu.d.aq a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the larger unsigned value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amomaxu.d.aqrl
+---@syntax amomaxu.d.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amomaxu.d.aqrl a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the larger unsigned value with release ordering. The destination receives the original memory value.
+---@instruction amomaxu.d.rl
+---@syntax amomaxu.d.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amomaxu.d.rl a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the larger unsigned value. The destination receives the original memory value.
+---@instruction amomaxu.w
+---@syntax amomaxu.w xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amomaxu.w a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the larger unsigned value with acquire ordering. The destination receives the original memory value.
+---@instruction amomaxu.w.aq
+---@syntax amomaxu.w.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amomaxu.w.aq a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the larger unsigned value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amomaxu.w.aqrl
+---@syntax amomaxu.w.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amomaxu.w.aqrl a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the larger unsigned value with release ordering. The destination receives the original memory value.
+---@instruction amomaxu.w.rl
+---@syntax amomaxu.w.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amomaxu.w.rl a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the smaller signed value. The destination receives the original memory value.
+---@instruction amomin.d
+---@syntax amomin.d xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amomin.d a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the smaller signed value with acquire ordering. The destination receives the original memory value.
+---@instruction amomin.d.aq
+---@syntax amomin.d.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amomin.d.aq a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the smaller signed value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amomin.d.aqrl
+---@syntax amomin.d.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amomin.d.aqrl a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the smaller signed value with release ordering. The destination receives the original memory value.
+---@instruction amomin.d.rl
+---@syntax amomin.d.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amomin.d.rl a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the smaller signed value. The destination receives the original memory value.
+---@instruction amomin.w
+---@syntax amomin.w xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amomin.w a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the smaller signed value with acquire ordering. The destination receives the original memory value.
+---@instruction amomin.w.aq
+---@syntax amomin.w.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amomin.w.aq a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the smaller signed value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amomin.w.aqrl
+---@syntax amomin.w.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amomin.w.aqrl a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the smaller signed value with release ordering. The destination receives the original memory value.
+---@instruction amomin.w.rl
+---@syntax amomin.w.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amomin.w.rl a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the smaller unsigned value. The destination receives the original memory value.
+---@instruction amominu.d
+---@syntax amominu.d xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amominu.d a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the smaller unsigned value with acquire ordering. The destination receives the original memory value.
+---@instruction amominu.d.aq
+---@syntax amominu.d.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amominu.d.aq a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the smaller unsigned value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amominu.d.aqrl
+---@syntax amominu.d.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amominu.d.aqrl a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the smaller unsigned value with release ordering. The destination receives the original memory value.
+---@instruction amominu.d.rl
+---@syntax amominu.d.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amominu.d.rl a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the smaller unsigned value. The destination receives the original memory value.
+---@instruction amominu.w
+---@syntax amominu.w xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amominu.w a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the smaller unsigned value with acquire ordering. The destination receives the original memory value.
+---@instruction amominu.w.aq
+---@syntax amominu.w.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amominu.w.aq a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the smaller unsigned value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amominu.w.aqrl
+---@syntax amominu.w.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amominu.w.aqrl a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the smaller unsigned value with release ordering. The destination receives the original memory value.
+---@instruction amominu.w.rl
+---@syntax amominu.w.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amominu.w.rl a0, a2, (a1)
+
+--- Atomic fetch-and-or doubleword.
+---@instruction amoor.d
+---@syntax amoor.d xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoor.d a0, a2, (a1)
+
+--- Atomic fetch-and-or doubleword (acquire).
+---@instruction amoor.d.aq
+---@syntax amoor.d.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoor.d.aq a0, a2, (a1)
+
+--- Atomic fetch-and-or doubleword (acquire-release).
+---@instruction amoor.d.aqrl
+---@syntax amoor.d.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoor.d.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-or doubleword (release).
+---@instruction amoor.d.rl
+---@syntax amoor.d.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoor.d.rl a0, a2, (a1)
+
+--- Atomic fetch-and-or word.
+---@instruction amoor.w
+---@syntax amoor.w xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoor.w a0, a2, (a1)
+
+--- Atomic fetch-and-or word (acquire).
+---@instruction amoor.w.aq
+---@syntax amoor.w.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoor.w.aq a0, a2, (a1)
+
+--- Atomic fetch-and-or word (acquire-release).
+---@instruction amoor.w.aqrl
+---@syntax amoor.w.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoor.w.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-or word (release).
+---@instruction amoor.w.rl
+---@syntax amoor.w.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoor.w.rl a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the source register value. The destination receives the original memory value.
+---@instruction amoswap.d
+---@syntax amoswap.d xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoswap.d a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the source register value with acquire ordering. The destination receives the original memory value.
+---@instruction amoswap.d.aq
+---@syntax amoswap.d.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoswap.d.aq a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the source register value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amoswap.d.aqrl
+---@syntax amoswap.d.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoswap.d.aqrl a0, a2, (a1)
+
+--- Atomically read the doubleword at the address in xs1 and store the source register value with release ordering. The destination receives the original memory value.
+---@instruction amoswap.d.rl
+---@syntax amoswap.d.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoswap.d.rl a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the source register value. The destination receives the original memory value.
+---@instruction amoswap.w
+---@syntax amoswap.w xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoswap.w a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the source register value with acquire ordering. The destination receives the original memory value.
+---@instruction amoswap.w.aq
+---@syntax amoswap.w.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoswap.w.aq a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the source register value with acquire and release ordering. The destination receives the original memory value.
+---@instruction amoswap.w.aqrl
+---@syntax amoswap.w.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoswap.w.aqrl a0, a2, (a1)
+
+--- Atomically read the word at the address in xs1 and store the source register value with release ordering. The destination receives the original memory value.
+---@instruction amoswap.w.rl
+---@syntax amoswap.w.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoswap.w.rl a0, a2, (a1)
+
+--- Atomic fetch-and-xor doubleword.
+---@instruction amoxor.d
+---@syntax amoxor.d xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoxor.d a0, a2, (a1)
+
+--- Atomic fetch-and-xor doubleword (acquire).
+---@instruction amoxor.d.aq
+---@syntax amoxor.d.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoxor.d.aq a0, a2, (a1)
+
+--- Atomic fetch-and-xor doubleword (acquire-release).
+---@instruction amoxor.d.aqrl
+---@syntax amoxor.d.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoxor.d.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-xor doubleword (release).
+---@instruction amoxor.d.rl
+---@syntax amoxor.d.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo · RV64
+---@example amoxor.d.rl a0, a2, (a1)
+
+--- Atomic fetch-and-xor word.
+---@instruction amoxor.w
+---@syntax amoxor.w xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoxor.w a0, a2, (a1)
+
+--- Atomic fetch-and-xor word (acquire).
+---@instruction amoxor.w.aq
+---@syntax amoxor.w.aq xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoxor.w.aq a0, a2, (a1)
+
+--- Atomic fetch-and-xor word (acquire-release).
+---@instruction amoxor.w.aqrl
+---@syntax amoxor.w.aqrl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoxor.w.aqrl a0, a2, (a1)
+
+--- Atomic fetch-and-xor word (release).
+---@instruction amoxor.w.rl
+---@syntax amoxor.w.rl xd, xs2, (xs1)
+---@provider RISC-V · Zaamo
+---@example amoxor.w.rl a0, a2, (a1)

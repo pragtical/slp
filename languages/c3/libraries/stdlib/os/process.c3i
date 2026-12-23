@@ -1,0 +1,223 @@
+<*
+Use `import std::os::process;` to access the target-specific declarations supported by your build.
+*>
+module std::os::process;
+
+  <*
+    Alias for `env::WIN32 ? Win32_HANDLE : CInt` in `std::os::process`.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  alias RawFd;
+
+  <*
+    Use the named platform constant `process::CAPTURE`. A target definition is `{ .action = CAPTURE }`.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  const ProcessStdio CAPTURE;
+
+  <*
+    Use the named platform constant `process::DEFAULT`. A target definition is `{ .action = DEFAULT }`.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  const ProcessStdio DEFAULT;
+
+  <*
+    Use the named platform constant `process::INHERIT`. A target definition is `{ .action = INHERIT }`.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  const ProcessStdio INHERIT;
+
+  <*
+    Use the named platform constant `process::EMPTY_ENVIRONMENT`. A target definition is `{ null }`.
+
+    Availability: `@feat(WIN32, POSIX) @feat(POSIX)`.
+  *>
+  const ZString[1] EMPTY_ENVIRONMENT;
+
+  <*
+    Platform type from `std::os::process`. Use `process::SpawnOptions` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  constset SpawnOptions;
+
+  <*
+    Platform type from `std::os::process`. Use `process::ProcessStdioAction` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  enum ProcessStdioAction;
+
+  <*
+    Failure indicating command line too long. Match `COMMAND_LINE_TOO_LONG` when handling an optional result from `std::os::process`.
+  *>
+  excuse COMMAND_LINE_TOO_LONG;
+
+  <*
+    Failure indicating failed to bind stderr. Match `FAILED_TO_BIND_STDERR` when handling an optional result from `std::os::process`.
+  *>
+  excuse FAILED_TO_BIND_STDERR;
+
+  <*
+    Failure indicating failed to bind stdin. Match `FAILED_TO_BIND_STDIN` when handling an optional result from `std::os::process`.
+  *>
+  excuse FAILED_TO_BIND_STDIN;
+
+  <*
+    Failure indicating failed to bind stdout. Match `FAILED_TO_BIND_STDOUT` when handling an optional result from `std::os::process`.
+  *>
+  excuse FAILED_TO_BIND_STDOUT;
+
+  <*
+    Failure indicating failed to create pipe. Match `FAILED_TO_CREATE_PIPE` when handling an optional result from `std::os::process`.
+  *>
+  excuse FAILED_TO_CREATE_PIPE;
+
+  <*
+    Failure indicating failed to initialize actions. Match `FAILED_TO_INITIALIZE_ACTIONS` when handling an optional result from `std::os::process`.
+  *>
+  excuse FAILED_TO_INITIALIZE_ACTIONS;
+
+  <*
+    Failure indicating failed to open stderr. Match `FAILED_TO_OPEN_STDERR` when handling an optional result from `std::os::process`.
+  *>
+  excuse FAILED_TO_OPEN_STDERR;
+
+  <*
+    Failure indicating failed to open stdin. Match `FAILED_TO_OPEN_STDIN` when handling an optional result from `std::os::process`.
+  *>
+  excuse FAILED_TO_OPEN_STDIN;
+
+  <*
+    Failure indicating failed to open stdout. Match `FAILED_TO_OPEN_STDOUT` when handling an optional result from `std::os::process`.
+  *>
+  excuse FAILED_TO_OPEN_STDOUT;
+
+  <*
+    Failure indicating failed to start process. Match `FAILED_TO_START_PROCESS` when handling an optional result from `std::os::process`.
+  *>
+  excuse FAILED_TO_START_PROCESS;
+
+  <*
+    Failure indicating process join failed. Match `PROCESS_JOIN_FAILED` when handling an optional result from `std::os::process`.
+  *>
+  excuse PROCESS_JOIN_FAILED;
+
+  <*
+    Failure indicating process termination failed. Match `PROCESS_TERMINATION_FAILED` when handling an optional result from `std::os::process`.
+  *>
+  excuse PROCESS_TERMINATION_FAILED;
+
+  <*
+    Failure indicating read failed. Match `READ_FAILED` when handling an optional result from `std::os::process`.
+  *>
+  excuse READ_FAILED;
+
+  <*
+    Call `Process.join` from `std::os::process`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32, POSIX) @feat(POSIX)` or `@feat(WIN32, POSIX) @feat(WIN32)`.
+  *>
+  fn CInt? Process.join(&self);
+
+  <*
+    Call `Process.stderr` from `std::os::process`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn File Process.stderr(&self);
+
+  <*
+    Call `Process.stdout` from `std::os::process`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn File Process.stdout(&self);
+
+  <*
+    @require !environment || !(options & INHERIT_ENV)
+
+    Availability: `@feat(WIN32, POSIX) @feat(WIN32, POSIX)`.
+  *>
+  fn Process? spawn(String[] command_line, SpawnOptions options = {}, String[] environment = {}, ProcessStdio in = DEFAULT, ProcessStdio out = DEFAULT, ProcessStdio err = DEFAULT);
+
+  <*
+    Call `run_capture_stdout` from `std::os::process`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn String? run_capture_stdout(char[] buffer, String[] command_line, SpawnOptions options = {}, String[] environment = {});
+
+  <*
+    Call `Process.destroy` from `std::os::process`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn bool Process.destroy(&self);
+
+  <*
+    Call `Process.is_running` from `std::os::process`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn bool? Process.is_running(&self);
+
+  <*
+    Call `run` from `std::os::process`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn int? run(String[] command_line, SpawnOptions options = {}, String[] environment = {}, ProcessStdio in = DEFAULT, ProcessStdio out = DEFAULT, ProcessStdio err = DEFAULT);
+
+  <*
+    Call `Process.read_stderr` from `std::os::process`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn sz? Process.read_stderr(&self, char* buffer, sz size);
+
+  <*
+    Call `Process.read_stdout` from `std::os::process`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn sz? Process.read_stdout(&self, char* buffer, sz size);
+
+  <*
+    Call `Process.write_stdin` from `std::os::process`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn sz? Process.write_stdin(&self, char[] buffer);
+
+  <*
+    Call `Process.terminate` from `std::os::process`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn void? Process.terminate(&self);
+
+  <*
+    Call `bind` from `std::os::process`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  macro ProcessStdio bind(RawFd fd);
+
+  <*
+    Platform type from `std::os::process`. Use `process::Process` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  struct Process;
+
+  <*
+    Platform type from `std::os::process`. Use `process::ProcessStdio` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  struct ProcessStdio;

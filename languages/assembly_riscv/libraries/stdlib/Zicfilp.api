@@ -1,0 +1,5 @@
+--- Mark an allowed indirect control transfer target with a landing pad label.
+---@instruction lpad
+---@syntax lpad imm
+---@provider RISC-V · Zicfilp
+---@example lpad 1

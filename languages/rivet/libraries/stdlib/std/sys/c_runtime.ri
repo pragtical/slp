@@ -1,0 +1,18 @@
+import std/sys;
+
+/// Use `CRuntime` from `std/sys`.
+pub enum CRuntime {
+
+  /// Use `CRuntime.Glibc` to select this variant.
+  Glibc,
+
+  /// Use `CRuntime.Bionic` to select this variant.
+  Bionic,
+
+  /// Use `CRuntime.Musl` to select this variant.
+  Musl,
+
+}
+
+/// Returns the current C core.
+pub func c_runtime() -> CRuntime;

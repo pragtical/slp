@@ -1,0 +1,4 @@
+--- Opaque object returned by `run_target`.
+---@class run_tgt
+---@container run_tgt
+---@extends tgt

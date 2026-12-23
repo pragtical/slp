@@ -1,0 +1,134 @@
+# Import `ffi` and use `ffi.` to access its exports.
+ffi = import("ffi")
+
+# The type codes, which are the other half of an agreement with the enum at
+# the top of internal/obj/ffi.c: the numbers travel to cfunc and must line up.
+Void = 0
+
+# Use `ffi.Bool` after importing `ffi`.
+Bool = 1
+
+# Use `ffi.Int8` after importing `ffi`.
+Int8 = 2
+
+# Use `ffi.UInt8` after importing `ffi`.
+UInt8 = 3
+
+# Use `ffi.Int16` after importing `ffi`.
+Int16 = 4
+
+# Use `ffi.UInt16` after importing `ffi`.
+UInt16 = 5
+
+# Use `ffi.Int32` after importing `ffi`.
+Int32 = 6
+
+# Use `ffi.UInt32` after importing `ffi`.
+UInt32 = 7
+
+# Use `ffi.Int64` after importing `ffi`.
+Int64 = 8
+
+# Use `ffi.UInt64` after importing `ffi`.
+UInt64 = 9
+
+# Use `ffi.Float32` after importing `ffi`.
+Float32 = 10
+
+# Use `ffi.Float64` after importing `ffi`.
+Float64 = 11
+
+# Use `ffi.Pointer` after importing `ffi`.
+Pointer = 12
+
+# Use `ffi.CString` after importing `ffi`.
+CString = 13
+
+# Sig reads a signature and returns [result code, [argument codes], name],
+# where the name is the one the declaration gave the function, or "".
+#
+# It is the parse on its own, for building a call without going through text:
+# what it returns is what Func hands to cfunc.
+Sig = fn(text) {}
+
+# Func returns a callable for the symbol sym, with the types the signature
+# says. sym comes from the dot on a shared object:
+#
+# libm = dlopen("libm.so.6")
+# pow = ffi.Func(libm.pow, "double pow(double, double)")
+Func = fn(sym, signature) {}
+
+# Alloc returns n bytes of memory C owns. Unlike bytes(n), the collector knows
+# nothing about it and will not free it: that is Free, and forgetting to call
+# it leaks.
+Alloc = fn(n) {}
+
+# Free gives back what Alloc returned.
+Free = fn(p) {}
+
+# Write copies data, a string or bytes, into memory at p, which is what fills
+# a buffer a C function handed back.
+Write = fn(p, data) {}
+
+# Read returns n bytes copied out of the pointer p, which is bytes(p, n) under
+# another name, here so that the module reads as one thing.
+Read = fn(p, n) {}
+
+# String returns the C string at p, read up to its NUL and copied into tau.
+String = fn(p) {}
+
+# Export turns a tau function into one C can call, which is what a library
+# wants when it takes a handler, a comparator or a visitor:
+#
+# cmp = ffi.Export("int compare(const void *a, const void *b)", fn(a, b) {
+# ...
+# })
+# libc.qsort(buf, 5, 1, cmp)
+#
+# The signature is the one C will call it by, and the declaration comes first
+# here because the function is usually written on the spot.
+#
+# What comes back lives for as long as the program does: whoever was given it
+# keeps it, and there is no moment at which tau can know they are finished
+# with it. A function handed to C and then freed is a crash waiting for the
+# next event.
+#
+# ponytail: the call is answered by the VM of the thread that entered C, so a
+# library that calls back from a thread of its own gets zero and nothing runs.
+# Threads of that kind need a VM of their own to be created and registered,
+# which is a change to the collector, not to this.
+Export = fn(signature, f) {}
+
+# Lib opens a shared library by the name it has on this system, so that a
+# program that wants the maths library says "m" rather than the file name of
+# one machine:
+#
+# libm = ffi.Lib("m")           # libm.so.6 here, libm.dylib elsewhere
+# libc = ffi.Lib("c")
+#
+# A name with a separator or an extension in it is a path and is opened as it
+# stands. Everything else is tried in the shapes this system uses, and if none
+# of them opens, the error says what was tried.
+#
+# ponytail: the candidates are a list, not a query to the loader. glibc keeps
+# the real library behind a version suffix and the unversioned name is a
+# linker script that dlopen refuses, which is why libm.so.6 is in the list; a
+# machine whose suffix is not there needs the path spelled out. Reading the
+# ldconfig cache is the fix if that ever bites.
+Lib = fn(name) {}
+
+# Bind returns an object with one function per signature, named the way the
+# signature names it, which is the short way to take a library whose names are
+# the ones you want to call:
+#
+# m = ffi.Bind("libm.so.6", [
+# "double pow(double, double)",
+# "double sqrt(double)",
+# ])
+# m.pow(2.0, 10.0)
+#
+# The first argument is a library: a handle from dlopen, or the name of one,
+# which is opened here. Nothing else is done to it - a module that wants its
+# own names, its own error handling or a wrapper around a call writes them out
+# one by one with Func, which is what stdlib/math.tau does.
+Bind = fn(lib, signatures) {}

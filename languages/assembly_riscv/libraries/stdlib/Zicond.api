@@ -1,0 +1,11 @@
+--- If xs2 contains the value zero, this instruction writes the value zero to xd.
+---@instruction czero.eqz
+---@syntax czero.eqz xd, xs1, xs2
+---@provider RISC-V · Zicond
+---@example czero.eqz a0, a1, a2
+
+--- If xs2 contains a nonzero value, this instruction writes the value zero to xd.
+---@instruction czero.nez
+---@syntax czero.nez xd, xs1, xs2
+---@provider RISC-V · Zicond
+---@example czero.nez a0, a1, a2

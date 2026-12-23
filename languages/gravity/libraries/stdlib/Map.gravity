@@ -1,0 +1,18 @@
+/// Collection of key and value pairs. Use `hasKey` to distinguish absence from a stored null.
+class Map {
+  /// Number of distinct keys in the map.
+  /// @return Int
+  var count;
+
+  /// Collect keys for iteration. Avoid depending on a particular traversal order.
+  /// @return List
+  func keys() {}
+
+  /// Remove the entry for this key and report whether it existed.
+  /// @return Bool
+  func remove(key) {}
+
+  /// Check whether a key is present before looking up its value.
+  /// @return Bool
+  func hasKey(key) {}
+}

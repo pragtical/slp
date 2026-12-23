@@ -1,0 +1,15 @@
+--- Wait on the given port (or use standard i/o) for commands to run. Use `--server-listen [[host:]port]|stdio]`.
+---@directive --server-listen
+---@syntax --server-listen [[host:]port]|stdio]
+
+--- Wait on the given port (or use standard i/o) for commands to run. Use `--wait [[host:]port]|stdio]`.
+---@directive --wait
+---@syntax --wait [[host:]port]|stdio]
+
+--- Connect to the given port and wait for commands to run. Use `--server-connect [host:]port]`.
+---@directive --server-connect
+---@syntax --server-connect [host:]port]
+
+--- Connect on the given port and run commands there. Use `--connect <[host:]port>`.
+---@directive --connect
+---@syntax --connect <[host:]port>

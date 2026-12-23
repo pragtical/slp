@@ -1,0 +1,223 @@
+--- Save the return address and call using the inline relative displacement. Assemble using a bare label.
+--- Opcode `60`.
+---@instruction JSI
+---@syntax JSI
+---@provider Uxn
+---@example work ( JSI ) BRK @work JMP2r
+
+--- Increment the top value, wrapping at the selected width. Operate on a 16-bit value. Use the return stack.
+--- Opcode `61`.
+---@instruction INC2r
+---@syntax INC2r
+---@provider Uxn
+---@example LIT2r 0003 INC2r
+
+--- Remove the top value. In keep mode the stack is unchanged. Operate on a 16-bit value. Use the return stack.
+--- Opcode `62`.
+---@instruction POP2r
+---@syntax POP2r
+---@provider Uxn
+---@example LIT2r 0003 POP2r
+
+--- Drop the second value, leaving the top value. Operate on a 16-bit value. Use the return stack.
+--- Opcode `63`.
+---@instruction NIP2r
+---@syntax NIP2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 NIP2r
+
+--- Exchange the two top values. Operate on a 16-bit value. Use the return stack.
+--- Opcode `64`.
+---@instruction SWP2r
+---@syntax SWP2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 SWP2r
+
+--- Rotate the three top values from `a b c` to `b c a`. Operate on a 16-bit value. Use the return stack.
+--- Opcode `65`.
+---@instruction ROT2r
+---@syntax ROT2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 LIT2r 0001 ROT2r
+
+--- Duplicate the top value. Operate on a 16-bit value. Use the return stack.
+--- Opcode `66`.
+---@instruction DUP2r
+---@syntax DUP2r
+---@provider Uxn
+---@example LIT2r 0003 DUP2r
+
+--- Copy the second value to the top. Operate on a 16-bit value. Use the return stack.
+--- Opcode `67`.
+---@instruction OVR2r
+---@syntax OVR2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 OVR2r
+
+--- Push a byte equal to one when both values are equal, otherwise zero. Operate on a 16-bit value. Use the return stack.
+--- Opcode `68`.
+---@instruction EQU2r
+---@syntax EQU2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 EQU2r
+
+--- Push a byte equal to one when the values differ, otherwise zero. Operate on a 16-bit value. Use the return stack.
+--- Opcode `69`.
+---@instruction NEQ2r
+---@syntax NEQ2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 NEQ2r
+
+--- Compare unsigned values, testing whether the lower item is greater than the top item. Operate on a 16-bit value. Use the return stack.
+--- Opcode `6a`.
+---@instruction GTH2r
+---@syntax GTH2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 GTH2r
+
+--- Compare unsigned values, testing whether the lower item is less than the top item. Operate on a 16-bit value. Use the return stack.
+--- Opcode `6b`.
+---@instruction LTH2r
+---@syntax LTH2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 LTH2r
+
+--- Transfer control to the supplied target. Use a 16-bit absolute address. Use the return stack.
+--- Opcode `6c`.
+---@instruction JMP2r
+---@syntax JMP2r
+---@provider Uxn
+---@example LIT2r 0104 JMP2r
+
+--- Jump if the condition byte below the target is nonzero. Use a 16-bit absolute address. Use the return stack.
+--- Opcode `6d`.
+---@instruction JCN2r
+---@syntax JCN2r
+---@provider Uxn
+---@example LITr 03 LIT2r 0106 JCN2r
+
+--- Save the next address on the opposite stack and jump to a subroutine. Use a 16-bit absolute address. Use the return stack.
+--- Opcode `6e`.
+---@instruction JSR2r
+---@syntax JSR2r
+---@provider Uxn
+---@example LIT2r 0104 JSR2r
+
+--- Transfer the top value to the other stack. Operate on a 16-bit value. Use the return stack.
+--- Opcode `6f`.
+---@instruction STH2r
+---@syntax STH2r
+---@provider Uxn
+---@example LIT2r 0003 STH2r
+
+--- Read a value from zero page using a one-byte address. Operate on a 16-bit value. Use the return stack.
+--- Opcode `70`.
+---@instruction LDZ2r
+---@syntax LDZ2r
+---@provider Uxn
+---@example LITr 03 LDZ2r
+
+--- Store a value in zero page at the one-byte address on top. Operate on a 16-bit value. Use the return stack.
+--- Opcode `71`.
+---@instruction STZ2r
+---@syntax STZ2r
+---@provider Uxn
+---@example LIT2r 0003 LITr 02 STZ2r
+
+--- Read relative to the next instruction using a signed byte displacement. Operate on a 16-bit value. Use the return stack.
+--- Opcode `72`.
+---@instruction LDR2r
+---@syntax LDR2r
+---@provider Uxn
+---@example LITr 03 LDR2r
+
+--- Store relative to the next instruction using a signed byte displacement. Operate on a 16-bit value. Use the return stack.
+--- Opcode `73`.
+---@instruction STR2r
+---@syntax STR2r
+---@provider Uxn
+---@example LIT2r 0003 LITr 02 STR2r
+
+--- Read memory at a 16-bit absolute address. Operate on a 16-bit value. Use the return stack.
+--- Opcode `74`.
+---@instruction LDA2r
+---@syntax LDA2r
+---@provider Uxn
+---@example LIT2r 0200 LDA2r
+
+--- Store the value below the 16-bit absolute address to memory. Operate on a 16-bit value. Use the return stack.
+--- Opcode `75`.
+---@instruction STA2r
+---@syntax STA2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0200 STA2r
+
+--- Read a device port. The port address always occupies one byte. Operate on a 16-bit value. Use the return stack.
+--- Opcode `76`.
+---@instruction DEI2r
+---@syntax DEI2r
+---@provider Uxn
+---@example LITr 03 DEI2r
+
+--- Write the value below the port address to the device. Operate on a 16-bit value. Use the return stack.
+--- Opcode `77`.
+---@instruction DEO2r
+---@syntax DEO2r
+---@provider Uxn
+---@example LIT2r 0003 LITr 02 DEO2r
+
+--- Add two values and keep the low bits of the sum. Operate on a 16-bit value. Use the return stack.
+--- Opcode `78`.
+---@instruction ADD2r
+---@syntax ADD2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 ADD2r
+
+--- Subtract the top value from the preceding one. Operate on a 16-bit value. Use the return stack.
+--- Opcode `79`.
+---@instruction SUB2r
+---@syntax SUB2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 SUB2r
+
+--- Multiply two values and keep the low bits of the product. Operate on a 16-bit value. Use the return stack.
+--- Opcode `7a`.
+---@instruction MUL2r
+---@syntax MUL2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 MUL2r
+
+--- Divide the lower unsigned value by the upper value. Use a nonzero divisor. Operate on a 16-bit value. Use the return stack.
+--- Opcode `7b`.
+---@instruction DIV2r
+---@syntax DIV2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 DIV2r
+
+--- Keep bits set in both operands. Operate on a 16-bit value. Use the return stack.
+--- Opcode `7c`.
+---@instruction AND2r
+---@syntax AND2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 AND2r
+
+--- Keep bits set in either operand. Operate on a 16-bit value. Use the return stack.
+--- Opcode `7d`.
+---@instruction ORA2r
+---@syntax ORA2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 ORA2r
+
+--- Keep bits set in exactly one operand. Operate on a 16-bit value. Use the return stack.
+--- Opcode `7e`.
+---@instruction EOR2r
+---@syntax EOR2r
+---@provider Uxn
+---@example LIT2r 0003 LIT2r 0002 EOR2r
+
+--- Shift right by the low nibble of the control byte, then left by its high nibble. Operate on a 16-bit value. Use the return stack.
+--- Opcode `7f`.
+---@instruction SFT2r
+---@syntax SFT2r
+---@provider Uxn
+---@example LIT2r 0003 LITr 02 SFT2r

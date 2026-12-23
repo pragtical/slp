@@ -1,0 +1,9 @@
+import std/semver;
+
+/// Use `InvalidComparatorFormatError` from `std/semver`.
+pub struct InvalidComparatorFormatError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}

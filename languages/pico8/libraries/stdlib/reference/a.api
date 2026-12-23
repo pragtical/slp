@@ -1,0 +1,31 @@
+--- Returns an iterator for all non-nil items in a sequence in a table, for use with for...in.
+--- - tbl: The table to iterate.
+--- - return-value: An interator function that can be used with for...in to iterate over tbl.
+---@function all( tbl )
+---@syntax all( tbl )
+
+--- Returns the absolute value of a number.
+---@function abs( num )
+---@syntax abs( num )
+
+--- Calculates the arctangent of dy/dx, the angle formed by the vector on the unit circle. The result is adjusted to represent the full circle.
+--- - dx: The horizontal component.
+--- - dy: The vertical component.
+--- - return-value: The angle of the line from 0,0 to dx,dy.
+---@function atan2( dx, dy )
+---@syntax atan2( dx, dy )
+
+--- Adds a element to the end of a sequence in a table.
+--- - table: The table.
+--- - value: The value to add.
+--- - index: The index for the value to be inserted.
+--- - return-value: The value that was passed in.
+---@function add( table, value, [index] )
+---@syntax add( table, value, [index] )
+
+--- Causes a runtime error if a conditional expression is false.
+--- - cond: The conditional expression to assert.
+--- - message: A message to print when the assertion fails.
+--- - return-value: All arguments as passed to assert() in a tuple (if the assert didn't fail).
+---@function assert( cond, [message] )
+---@syntax assert( cond, [message] )

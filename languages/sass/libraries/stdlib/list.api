@@ -1,0 +1,28 @@
+--- Import `sass:list` to inspect and transform space-, comma- and slash-separated values.
+---@module list
+---@container list
+---@requires sass:list @use "sass:list";
+
+--- Read the length of the sequence.
+---@function length(list)
+---@scope list
+---@requires sass:list @use "sass:list";
+---@return number
+
+--- Select an item by one-based index. Use `-1` to select the last item of a nonempty list.
+---@function nth(list, n)
+---@scope list
+---@requires sass:list @use "sass:list";
+---@return value
+
+--- Return a new list containing the additional value as one item. Use `list.join` to flatten another list into it.
+---@function append(list, val, separator: auto)
+---@scope list
+---@requires sass:list @use "sass:list";
+---@return list
+
+--- Combine the supplied elements using a separator.
+---@function join(list1, list2, separator: auto)
+---@scope list
+---@requires sass:list @use "sass:list";
+---@return list

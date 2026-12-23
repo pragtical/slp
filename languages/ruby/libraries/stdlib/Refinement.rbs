@@ -1,0 +1,6 @@
+# Refinement is a class of the `self` (current context) inside `refine` statement. It allows to import methods from other modules, see #import_methods.
+class Refinement < Module
+
+  # Return the class or module refined by the receiver.
+  def target: () -> Module?
+end

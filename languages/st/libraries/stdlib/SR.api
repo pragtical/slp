@@ -1,0 +1,18 @@
+--- Set-dominant latch. Setting and resetting together sets the output.
+---@class SR
+---@container SR
+
+--- Set the output, overriding a simultaneous reset.
+---@property S1
+---@scope SR
+---@type BOOL
+
+--- Clear the output while the set input is false.
+---@property R
+---@scope SR
+---@type BOOL
+
+--- Retained output when both inputs are false.
+---@property Q1
+---@scope SR
+---@type BOOL

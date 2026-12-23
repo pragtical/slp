@@ -1,0 +1,15 @@
+--- Display code tips. Use `--display`.
+---@directive --display
+---@syntax --display
+
+--- Generate XML types description. Use `--xml <file>`.
+---@directive --xml
+---@syntax --xml <file>
+
+--- Generate XML types description. Use `-xml <file>`.
+---@directive -xml
+---@syntax -xml <file>
+
+--- Generate JSON types description. Use `--json <file>`.
+---@directive --json
+---@syntax --json <file>

@@ -1,0 +1,1326 @@
+<*
+  Use `import std::math;` for math support. The module provides `COMPLEXF_IDENTITY`, `COMPLEX_IDENTITY`, `Complex` and `Complexf`.
+*>
+module std::math;
+  <*
+    Represents complexf identity in `math`. Refer to the type as `COMPLEXF_IDENTITY` in declarations that use this module.
+  *>
+  alias COMPLEXF_IDENTITY;
+  <*
+    Represents complex identity in `math`. Refer to the type as `COMPLEX_IDENTITY` in declarations that use this module.
+  *>
+  alias COMPLEX_IDENTITY;
+
+  <*
+    Alias for `ComplexNumber {double}` in `std::math`.
+  *>
+  alias Complex;
+
+  <*
+    Alias for `ComplexNumber {float}` in `std::math`.
+  *>
+  alias Complexf;
+  <*
+    Represents i in `math`. Refer to the type as `I` in declarations that use this module.
+  *>
+  alias I;
+  <*
+    Represents i f in `math`. Refer to the type as `I_F` in declarations that use this module.
+  *>
+  alias I_F;
+
+  <*
+    Alias for `Matrix2x2 {float}` in `std::math`.
+  *>
+  alias Mat2;
+
+  <*
+    Alias for `Matrix3x3 {float}` in `std::math`.
+  *>
+  alias Mat3;
+
+  <*
+    Alias for `Matrix4x4 {float}` in `std::math`.
+  *>
+  alias Mat4;
+
+  <*
+    Alias for `Matrix2x2 {double}` in `std::math`.
+  *>
+  alias Matrix2;
+
+  <*
+    Alias for `Matrix2x2 {float}` in `std::math`.
+  *>
+  alias Matrix2f;
+
+  <*
+    Alias for `Matrix3x3 {double}` in `std::math`.
+  *>
+  alias Matrix3;
+
+  <*
+    Alias for `Matrix3x3 {float}` in `std::math`.
+  *>
+  alias Matrix3f;
+
+  <*
+    Alias for `Matrix4x4 {double}` in `std::math`.
+  *>
+  alias Matrix4;
+
+  <*
+    Alias for `Matrix4x4 {float}` in `std::math`.
+  *>
+  alias Matrix4f;
+
+  <*
+    Alias for `TAU` in `std::math`.
+  *>
+  alias TWO_PI;
+  <*
+    Double dec digits in `math`, defined as `17`.
+  *>
+  const DOUBLE_DEC_DIGITS;
+  <*
+    Double denorm min in `math`, defined as `4.94065645841246544177e-324`.
+  *>
+  const DOUBLE_DENORM_MIN;
+  <*
+    Double dig in `math`, defined as `15`.
+  *>
+  const DOUBLE_DIG;
+  <*
+    Double epsilon in `math`, defined as `2.22044604925031308085e-16`.
+  *>
+  const DOUBLE_EPSILON;
+  <*
+    Double mant dig in `math`, defined as `53`.
+  *>
+  const DOUBLE_MANT_DIG;
+  <*
+    Double max in `math`, defined as `1.79769313486231570815e+308`.
+  *>
+  const DOUBLE_MAX;
+  <*
+    Double max 10 exp in `math`, defined as `308`.
+  *>
+  const DOUBLE_MAX_10_EXP;
+  <*
+    Double max exp in `math`, defined as `1024`.
+  *>
+  const DOUBLE_MAX_EXP;
+  <*
+    Double min in `math`, defined as `2.2250738585072014e-308`.
+  *>
+  const DOUBLE_MIN;
+  <*
+    Double min 10 exp in `math`, defined as `-307`.
+  *>
+  const DOUBLE_MIN_10_EXP;
+  <*
+    Double min exp in `math`, defined as `-1021`.
+  *>
+  const DOUBLE_MIN_EXP;
+  <*
+    Double vector epsilon in `math`, defined as `2e-12`.
+  *>
+  const DOUBLE_VECTOR_EPSILON;
+  <*
+    E constant used by `math`. Refer to the named constant so the value follows the selected target.
+  *>
+  const E;
+  <*
+    Float dec digits in `math`, defined as `9`.
+  *>
+  const FLOAT_DEC_DIGITS;
+  <*
+    Float denorm min in `math`, defined as `1.40129846432481707092e-45`.
+  *>
+  const FLOAT_DENORM_MIN;
+  <*
+    Float dig in `math`, defined as `6`.
+  *>
+  const FLOAT_DIG;
+  <*
+    Float epsilon in `math`, defined as `1.1920928955078125e-07`.
+  *>
+  const FLOAT_EPSILON;
+  <*
+    Float mant dig in `math`, defined as `24`.
+  *>
+  const FLOAT_MANT_DIG;
+  <*
+    Float max in `math`, defined as `0x1.fffffep+127`.
+  *>
+  const FLOAT_MAX;
+  <*
+    Float max 10 exp in `math`, defined as `38`.
+  *>
+  const FLOAT_MAX_10_EXP;
+  <*
+    Float max exp in `math`, defined as `128`.
+  *>
+  const FLOAT_MAX_EXP;
+  <*
+    Float min in `math`, defined as `1.17549435e-38`.
+  *>
+  const FLOAT_MIN;
+  <*
+    Float min 10 exp in `math`, defined as `-37`.
+  *>
+  const FLOAT_MIN_10_EXP;
+  <*
+    Float min exp in `math`, defined as `-125`.
+  *>
+  const FLOAT_MIN_EXP;
+  <*
+    Float vector epsilon in `math`, defined as `2e-6`.
+  *>
+  const FLOAT_VECTOR_EPSILON;
+  <*
+    Half dec digits in `math`, defined as `5`.
+  *>
+  const HALF_DEC_DIGITS;
+  <*
+    Half denorm min in `math`, defined as `5.9604644775390625e-8`.
+  *>
+  const HALF_DENORM_MIN;
+  <*
+    Half dig in `math`, defined as `3`.
+  *>
+  const HALF_DIG;
+  <*
+    Half epsilon in `math`, defined as `9.765625e-4`.
+  *>
+  const HALF_EPSILON;
+  <*
+    Half mant dig in `math`, defined as `11`.
+  *>
+  const HALF_MANT_DIG;
+  <*
+    Half max in `math`, defined as `6.5504e+4`.
+  *>
+  const HALF_MAX;
+  <*
+    Half max 10 exp in `math`, defined as `4`.
+  *>
+  const HALF_MAX_10_EXP;
+  <*
+    Half max exp in `math`, defined as `16`.
+  *>
+  const HALF_MAX_EXP;
+  <*
+    Half min in `math`, defined as `6.103515625e-5`.
+  *>
+  const HALF_MIN;
+  <*
+    Half min 10 exp in `math`, defined as `-4`.
+  *>
+  const HALF_MIN_10_EXP;
+  <*
+    Half min exp in `math`, defined as `-13`.
+  *>
+  const HALF_MIN_EXP;
+  <*
+    Half pi in `math`, defined as `1.57079632679489661923132169163975144`.
+  *>
+  const HALF_PI;
+  <*
+    Inv pi in `math`, defined as `0.318309886183790671537767526745028724`.
+  *>
+  const INV_PI;
+  <*
+    Inv sqrt2 in `math`, defined as `0.707106781186547524400844362104849039`.
+  *>
+  const INV_SQRT2;
+  <*
+    Ln10 in `math`, defined as `2.30258509299404568401799145468436421`.
+  *>
+  const LN10;
+  <*
+    Ln2 in `math`, defined as `0.693147180559945309417232121458176568`.
+  *>
+  const LN2;
+  <*
+    Log10 e in `math`, defined as `0.434294481903251827651128918916605082`.
+  *>
+  const LOG10E;
+  <*
+    Log2 e in `math`, defined as `1.44269504088896340735992468100189214`.
+  *>
+  const LOG2E;
+
+  <*
+    The ratio of a circle's circumference to its diameter. A half turn is `math::PI` radians.
+  *>
+  const PI;
+  <*
+    Quarter pi in `math`, defined as `0.785398163397448309615660845819875721`.
+  *>
+  const QUARTER_PI;
+  <*
+    Sqrt2 in `math`, defined as `1.41421356237309504880168872420969808`.
+  *>
+  const SQRT2;
+  <*
+    Tau in `math`, defined as `6.28318530717958647692528676655900576839433879875021`.
+  *>
+  const TAU;
+  <*
+    Two over pi in `math`, defined as `0.636619772367581343075535053490057448`.
+  *>
+  const TWO_OVER_PI;
+  <*
+    Two over sqrt pi in `math`, defined as `1.12837916709551257389615890312154517`.
+  *>
+  const TWO_OVER_SQRT_PI;
+  <*
+    Represents rounding mode in `math`. Refer to the type as `RoundingMode` in declarations that use this module.
+  *>
+  enum RoundingMode;
+
+  <*
+    Failure indicating matrix inverse doesnt exist. Match `MATRIX_INVERSE_DOESNT_EXIST` when handling an optional result from `std::math`.
+  *>
+  excuse MATRIX_INVERSE_DOESNT_EXIST;
+
+  <*
+    Failure indicating no intersection. Match `NO_INTERSECTION` when handling an optional result from `std::math`.
+  *>
+  excuse NO_INTERSECTION;
+
+  <*
+    Failure indicating overflow. Match `OVERFLOW` when handling an optional result from `std::math`.
+  *>
+  excuse OVERFLOW;
+
+  <*
+    @require $defined($x < 0, -$x) : `The input must be a numerical value which can be negated`
+  *>
+  macro @abs($x);
+
+  <*
+    Ceil for compile time evaluation.
+
+    @require @kindof($input) == FLOAT : "Only float and double may be used"
+  *>
+  macro @ceil($input);
+
+  <*
+    @require values::@is_int($x) : `The input value must be an integer.`
+    @require $x >= 0 : `The input value must be a positive integer.`
+    @return `A floored base-2 log of an input integer value.`
+  *>
+  macro @intlog2($x);
+
+  <*
+    Compile time version.
+    Returns the next power of two that is greater than or equal to x.
+
+    @require types::is_int($Typeof($x)) : "Input must be an integer type"
+    @require $x >= 0 : "Input must be non-negative"
+  *>
+  macro @next_power_of_2($x);
+
+  <*
+    Return the magnitude of a numerical value. With a vector, take the absolute value of each component.
+
+    @require types::is_numerical($Typeof(x)) : `The input must be a numerical value or numerical vector`
+  *>
+  macro abs(x);
+
+  <*
+    @require values::@is_int(x) || values::@is_float(x) : "Expected an integer or floating point value"
+  *>
+  macro acos(x);
+
+  <*
+    @require values::@is_int(x) || values::@is_float(x) : "Expected an integer or floating point value"
+  *>
+  macro acosh(x);
+
+  <*
+    @require values::@is_int(x) || values::@is_float(x) : "Expected an integer or floating point value"
+  *>
+  macro asin(x);
+
+  <*
+    @require values::@is_int(x) || values::@is_float(x) : "Expected an integer or floating point value"
+  *>
+  macro asinh(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number value or float vector`
+  *>
+  macro atan(x);
+
+  <*
+    @require values::@is_int(x) || values::@is_float(x) : "Expected an integer or floating point value"
+    @require values::@is_int(y) || values::@is_float(y) : "Expected an integer or floating point value"
+  *>
+  macro atan2(x, y);
+
+  <*
+    @require values::@is_int(x) || values::@is_float(x) : "Expected an integer or floating point value"
+  *>
+  macro atanh(x);
+
+  <*
+    Compile time version.
+    @require types::is_underlying_int($Typeof($x)) : `is_power_of_2 may only be used on integer types`
+  *>
+  macro bool @is_power_of_2($x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool char.is_even(char x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool char.is_odd(char x);
+  <*
+    Check for infinite values.
+  *>
+  macro bool double.is_inf(double d);
+  <*
+    Check for infinite values.
+  *>
+  macro bool float.is_inf(float f);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool ichar.is_even(ichar x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool ichar.is_odd(ichar x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool int.is_even(int x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool int.is_odd(int x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool int128.is_even(int128 x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool int128.is_odd(int128 x);
+
+  <*
+    @require values::@is_int(x) || values::@is_float(x) : "Expected an integer or floating point value"
+    @require values::@is_int(y) || values::@is_float(y) : "Expected an integer or floating point value"
+  *>
+  macro bool is_approx(x, y, eps);
+
+  <*
+    @require values::@is_int(x) || values::@is_float(x) : "Expected an integer or floating point value"
+    @require values::@is_int(y) || values::@is_float(y) : "Expected an integer or floating point value"
+  *>
+  macro bool is_approx_rel(x, y, eps);
+
+  <*
+    @require values::@is_int(x) : `The input must be an integer`
+  *>
+  macro bool is_even(x);
+
+  <*
+    @require values::@is_promotable_to_float(x) : `The input must be a float`
+  *>
+  macro bool is_finite(x);
+
+  <*
+    @require values::@is_promotable_to_float(x) : `The input must be a float`
+  *>
+  macro bool is_inf(x);
+
+  <*
+    @require values::@is_promotable_to_float(x) : `The input must be a float`
+  *>
+  macro bool is_nan(x);
+
+  <*
+    @require values::@is_int(x) : `The input must be an integer`
+  *>
+  macro bool is_odd(x);
+
+  <*
+    @require types::is_underlying_int($Typeof(x)) : `is_power_of_2 may only be used on integer types`
+  *>
+  macro bool is_power_of_2(x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool long.is_even(long x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool long.is_odd(long x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool short.is_even(short x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool short.is_odd(short x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool uint.is_even(uint x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool uint.is_odd(uint x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool uint128.is_even(uint128 x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool uint128.is_odd(uint128 x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool ulong.is_even(ulong x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool ulong.is_odd(ulong x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool ushort.is_even(ushort x);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  macro bool ushort.is_odd(ushort x);
+
+  <*
+    @require values::@is_floatlike(x) : `The input must be a floating point value or float vector`
+  *>
+  macro ceil(x);
+  <*
+    Compute a product followed by division. The divisor must be nonzero. Returns `mul_div_helper(self, mul, div)`.
+  *>
+  macro char char.muldiv(self, char mul, char div);
+  <*
+    Perform addition with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro char char.sat_add(char x, char y);
+  <*
+    Perform multiplication with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro char char.sat_mul(char x, char y);
+  <*
+    Perform a left shift with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro char char.sat_shl(char x, char y);
+  <*
+    Perform subtraction with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro char char.sat_sub(char x, char y);
+  <*
+    Check for overflow during addition. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro char? char.overflow_add(char x, char y);
+  <*
+    Check for overflow during multiplication. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro char? char.overflow_mul(char x, char y);
+  <*
+    Check for overflow during subtraction. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro char? char.overflow_sub(char x, char y);
+
+  <*
+    Constrain the value to lie within the given interval.
+
+    @param x : "the value to clamp, may be a number or a numerical vector."
+    @param lower : "the lower bounds"
+    @param upper : "the upper bounds"
+    @return "lower if x < lower, upper if x > upper, otherwise return x."
+
+    @require types::is_numerical($Typeof(x)) : `The input must be a numerical value or numerical vector`
+    @require $defined(x = lower) : `The lower bound must be convertible to the value type.`
+    @require $defined(x = upper) : `The upper bound must be convertible to the value type.`
+  *>
+  macro clamp(x, lower, upper);
+
+  <*
+    @require values::@is_promotable_to_floatlike(mag) : `The input must be a number value or float vector`
+    @require $defined(($Typeof(values::promote_int(mag)))mag) : `It's not possible to cast the sign to the type of the magnitude`
+  *>
+  macro copysign(mag, sgn);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number value or float vector`
+  *>
+  macro cos(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number value or float vector`
+  *>
+  macro cosh(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number value or float vector`
+  *>
+  macro cot(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number value or float vector`
+  *>
+  macro coth(x);
+
+  <*
+    Cosecant
+
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number value or float vector`
+  *>
+  macro csc(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number value or float vector`
+  *>
+  macro csch(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(degrees) : `The input must be a numerical value or numerical vector`
+  *>
+  macro deg_to_rad(degrees);
+  <*
+    Round toward positive infinity to the least integer greater than or equal to the input.
+  *>
+  macro double double.ceil(double x);
+  <*
+    Limit the input to the inclusive interval between the lower and upper bounds.
+  *>
+  macro double double.clamp(double x, double lower, double upper);
+  <*
+    Combine the magnitude of the first input with the sign of the second, including signed zero.
+  *>
+  macro double double.copysign(double mag, double sgn);
+  <*
+    Round toward negative infinity to the greatest integer less than or equal to the input.
+  *>
+  macro double double.floor(double x);
+  <*
+    Evaluate the product of the first two inputs plus the third using a fused multiply-add operation.
+  *>
+  macro double double.fma(double a, double b, double c);
+  <*
+    Multiply the first two operands and add the third.
+  *>
+  macro double double.mad(double a, double b, double c);
+  <*
+    Round to an integral value according to the current floating-point rounding direction.
+  *>
+  macro double double.nearbyint(double x);
+  <*
+    Return the next representable floating-point value in the positive direction.
+  *>
+  macro double double.nexthigher(double value);
+  <*
+    Raise the base to the supplied exponent. Returns `pow(x, exp)`.
+  *>
+  macro double double.pow(double x, exp);
+  <*
+    Round to an integral value according to the current floating-point rounding direction.
+  *>
+  macro double double.rint(double x);
+  <*
+    Round the input to a nearest integer value.
+  *>
+  macro double double.round(double x);
+  <*
+    Round to the nearest integer, resolving ties in favor of the even result.
+  *>
+  macro double double.roundeven(double x);
+  <*
+    Convert radians to degrees. A half turn maps from π to 180. Returns `radians * (180 / PI)`.
+  *>
+  macro double double.to_degrees(double radians);
+  <*
+    Convert degrees to radians. A half turn maps from 180 to π. Returns `degrees * (PI / 180)`.
+  *>
+  macro double double.to_radians(double degrees);
+  <*
+    Discard the fractional part, rounding toward zero.
+  *>
+  macro double double.trunc(double x);
+
+  <*
+    @require values::@is_int(x) || values::@is_float(x) : "Expected an integer or floating point value"
+  *>
+  macro erf(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number value or float vector`
+  *>
+  macro exp(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number value or float vector`
+  *>
+  macro exp10(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number value or float vector`
+  *>
+  macro exp2(x);
+  <*
+    Round toward positive infinity to the least integer greater than or equal to the input.
+  *>
+  macro float float.ceil(float x);
+  <*
+    Limit the input to the inclusive interval between the lower and upper bounds.
+  *>
+  macro float float.clamp(float x, float lower, float upper);
+  <*
+    Combine the magnitude of the first input with the sign of the second, including signed zero.
+  *>
+  macro float float.copysign(float mag, float sgn);
+  <*
+    Round toward negative infinity to the greatest integer less than or equal to the input.
+  *>
+  macro float float.floor(float x);
+  <*
+    Evaluate the product of the first two inputs plus the third using a fused multiply-add operation.
+  *>
+  macro float float.fma(float a, float b, float c);
+  <*
+    Multiply the first two operands and add the third.
+  *>
+  macro float float.mad(float a, float b, float c);
+  <*
+    Round to an integral value according to the current floating-point rounding direction.
+  *>
+  macro float float.nearbyint(float x);
+  <*
+    Return the next representable floating-point value in the positive direction.
+  *>
+  macro float float.nexthigher(float value);
+  <*
+    Raise the base to the supplied exponent. Returns `pow(x, exp)`.
+  *>
+  macro float float.pow(float x, exp);
+  <*
+    Round to an integral value according to the current floating-point rounding direction.
+  *>
+  macro float float.rint(float x);
+  <*
+    Round the input to a nearest integer value.
+  *>
+  macro float float.round(float x);
+  <*
+    Round to the nearest integer, resolving ties in favor of the even result.
+  *>
+  macro float float.roundeven(float x);
+  <*
+    Convert radians to degrees. A half turn maps from π to 180. Returns `radians * (float)(180 / PI)`.
+  *>
+  macro float float.to_degrees(float radians);
+  <*
+    Convert degrees to radians. A half turn maps from 180 to π. Returns `degrees * (float)(PI / 180)`.
+  *>
+  macro float float.to_radians(float degrees);
+  <*
+    Discard the fractional part, rounding toward zero.
+  *>
+  macro float float.trunc(float x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number value or float vector`
+  *>
+  macro floor(x);
+
+  <*
+    Fused multiply-add. Also consider mad if looser guarantees on fusing the operation is desired.
+
+    @require values::@is_promotable_to_floatlike(a) : `The input must be a number or float vector`
+    @require values::@is_promotable_to_floatlike(b) : `The input must be a number or float vector`
+    @require values::@is_promotable_to_floatlike(c) : `The input must be a number or float vector`
+    @require values::@is_same_vector_type(a, b) : `The input types must be equal`
+    @require values::@is_same_vector_type(a, c) : `The input types must match`
+  *>
+  macro fma(a, b, c);
+
+  <*
+    @require values::@is_promotable_to_float(x) : `The input must be integer or floating type`
+  *>
+  macro frexp(x, int* e);
+
+  <*
+    Calculate the greatest common divisor for the provided arguments.
+
+    @require $vaarg.len >= 2 : "At least two arguments are required."
+  *>
+  macro gcd(...);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number or a float vector`
+    @require values::@is_promotable_to_floatlike(y) : `The input must be a number or a float vector`
+    @require values::@is_same_vector_type(x, y) : `The input types must match`
+  *>
+  macro hypot(x, y);
+  <*
+    Compute a product followed by division. The divisor must be nonzero. Returns `mul_div_helper(self, mul, div)`.
+  *>
+  macro ichar ichar.muldiv(self, ichar mul, ichar div);
+  <*
+    Perform addition with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro ichar ichar.sat_add(ichar x, ichar y);
+  <*
+    Perform multiplication with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro ichar ichar.sat_mul(ichar x, ichar y);
+  <*
+    Perform a left shift with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro ichar ichar.sat_shl(ichar x, ichar y);
+  <*
+    Perform subtraction with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro ichar ichar.sat_sub(ichar x, ichar y);
+  <*
+    Check for overflow during addition. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro ichar? ichar.overflow_add(ichar x, ichar y);
+  <*
+    Check for overflow during multiplication. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro ichar? ichar.overflow_mul(ichar x, ichar y);
+  <*
+    Check for overflow during subtraction. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro ichar? ichar.overflow_sub(ichar x, ichar y);
+  <*
+    Compute a product followed by division. The divisor must be nonzero. Returns `mul_div_helper(self, mul, div)`.
+  *>
+  macro int int.muldiv(self, int mul, int div);
+  <*
+    Perform addition with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro int int.sat_add(int x, int y);
+  <*
+    Perform multiplication with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro int int.sat_mul(int x, int y);
+  <*
+    Perform a left shift with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro int int.sat_shl(int x, int y);
+  <*
+    Perform subtraction with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro int int.sat_sub(int x, int y);
+
+  <*
+    @require values::@is_promotable_to_float(x) : `The input must be integer or floating type`
+  *>
+  macro int signbit(x);
+  <*
+    Perform addition with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro int128 int128.sat_add(int128 x, int128 y);
+  <*
+    Perform multiplication with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro int128 int128.sat_mul(int128 x, int128 y);
+  <*
+    Perform a left shift with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro int128 int128.sat_shl(int128 x, int128 y);
+  <*
+    Perform subtraction with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro int128 int128.sat_sub(int128 x, int128 y);
+  <*
+    Check for overflow during addition. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro int128? int128.overflow_add(int128 x, int128 y);
+  <*
+    Check for overflow during multiplication. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro int128? int128.overflow_mul(int128 x, int128 y);
+  <*
+    Check for overflow during subtraction. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro int128? int128.overflow_sub(int128 x, int128 y);
+  <*
+    Check for overflow during addition. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro int? int.overflow_add(int x, int y);
+  <*
+    Check for overflow during multiplication. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro int? int.overflow_mul(int x, int y);
+  <*
+    Check for overflow during subtraction. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro int? int.overflow_sub(int x, int y);
+
+  <*
+    Return the interpolation amount that produces `value` between `x` and `y`.
+
+    This is the inverse of `lerp` and does not clamp its result.
+
+    @require x != y : "The interpolation range must not be empty"
+    @require [x] values::@is_floatlike(x) : "The value must be a floating point scalar or vector"
+    @require [y] values::@is_floatlike(y) : "The value must be a floating point scalar or vector"
+    @require [value] values::@is_floatlike(value) : "The value must be a floating point scalar or vector"
+    @require [y] $defined(y - x) : "`y - x` must be well defined"
+    @require [value] $defined(value - x) : "`value - x` must be well defined"
+    @require [x] $defined((x - y) / (value - x)) : "The types don't properly match."
+  *>
+  macro inverse_lerp(x, y, value);
+
+  <*
+    @require types::is_vector($Type) || ($Type::kind == ARRAY &&& types::is_numerical($Typefrom($Type::inner)))
+  *>
+  macro iota($Type);
+
+  <*
+    Calculate the least common multiple for the provided arguments.
+
+    @require $vaarg.len >= 2 : "At least two arguments are required."
+  *>
+  macro lcm(...);
+
+  <*
+    Linearly interpolate between `x` and `y`: `amount` 0 gives `x` and 1 gives `y`.
+  *>
+  macro lerp(x, y, amount);
+
+  <*
+    @require values::@is_int(x) || values::@is_float(x) : "Expected an integer or floating point value"
+  *>
+  macro lgamma(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number or a float vector`
+  *>
+  macro ln(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number or a float vector`
+    @require values::@is_promotable_to_floatlike(base) : `The base must be a number or a float vector`
+  *>
+  macro log(x, base);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number or a float vector`
+  *>
+  macro log10(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number or a float vector`
+  *>
+  macro log2(x);
+  <*
+    Compute a product followed by division. The divisor must be nonzero. Returns `mul_div_helper(self, mul, div)`.
+  *>
+  macro long long.muldiv(self, long mul, long div);
+  <*
+    Perform addition with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro long long.sat_add(long x, long y);
+  <*
+    Perform multiplication with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro long long.sat_mul(long x, long y);
+  <*
+    Perform a left shift with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro long long.sat_shl(long x, long y);
+  <*
+    Perform subtraction with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro long long.sat_sub(long x, long y);
+  <*
+    Check for overflow during addition. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro long? long.overflow_add(long x, long y);
+  <*
+    Check for overflow during multiplication. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro long? long.overflow_mul(long x, long y);
+  <*
+    Check for overflow during subtraction. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro long? long.overflow_sub(long x, long y);
+
+  <*
+    Multiply and add - possibly fused
+
+    @require types::@is_float(a) : `The input must be a floating point value`
+    @require types::@has_same(a, b, c) : `The input types must be equal`
+  *>
+  macro mad(a, b, c);
+
+  <*
+    @require types::is_numerical($Typeof(x)) : `The input must be a floating point value or float vector`
+    @require @typematch(x, y) : `The input types must be equal`
+  *>
+  macro max(x, y, ...);
+
+  <*
+    @require types::is_numerical($Typeof(x)) : `The input must be a numerical value or numerical vector`
+    @require types::is_same($Typeof(x), $Typeof(y)) : `The input types must be equal`
+  *>
+  macro min(x, y, ...);
+
+  <*
+    @require values::@is_floatlike(x) : `The input must be a floating point value or float vector`
+  *>
+  macro nearbyint(x);
+
+  <*
+    Returns the next power of two that is greater than or equal to x.
+
+    @require types::is_int($Typeof(x)) : "Input must be an integer type"
+    @require x >= 0 : "Input must be non-negative"
+  *>
+  macro next_power_of_2(x);
+
+  <*
+    @param [&out] out : "Where the result of the addition is stored"
+    @return "Whether the addition resulted in an integer overflow"
+    @require @typematch(a, b) : "a and b must be the same type"
+    @require values::@is_flat_intlike(a) &&& values::@is_flat_intlike(b) : "a and b must both be integer or integer vector based"
+    @require $defined(*out) &&& @typematch(*out, a) : "out must be a pointer of the same type as a and b"
+  *>
+  macro overflow_add(a, b, out);
+
+  <*
+    @param [&out] out : "Where the result of the multiplication is stored"
+    @return "Whether the multiplication resulted in an integer overflow"
+    @require @typematch(a, b) : "a and b must be the same type"
+    @require values::@is_flat_intlike(a) &&& values::@is_flat_intlike(b) : "a and b must both be integer or integer vector based"
+    @require $defined(*out) &&& @typematch(*out, a) : "out must be a pointer of the same type as a and b"
+  *>
+  macro overflow_mul(a, b, out);
+
+  <*
+    @param [&out] out : "Where the result of the subtraction is stored"
+    @return "Whether the subtraction resulted in an integer overflow"
+    @require @typematch(a, b) : "a and b must be the same type"
+    @require values::@is_flat_intlike(a) &&& values::@is_flat_intlike(b) : "a and b must both be integer or integer vector based"
+    @require $defined(*out) &&& @typematch(*out, a) : "out must be a pointer of the same type as a and b"
+  *>
+  macro overflow_sub(a, b, out);
+
+  <*
+    Raise `x` to the power `exp`. For example, `math::pow(2.0, 3)` yields `8.0`.
+
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number or a float vector`
+    @require $defined($Typeof(values::promote_int(x)) v = exp) || values::@is_int(exp) : `The input must be an integer, castable to the type of x`
+  *>
+  macro pow(x, exp);
+
+  <*
+    @require values::@is_promotable_to_floatlike(radians) : `The input must be a numerical value or numerical vector`
+  *>
+  macro rad_to_deg(radians);
+
+  <*
+    @require values::@is_floatlike(x) : `The input must be a number or a float vector`
+  *>
+  macro rint(x);
+
+  <*
+    @require values::@is_floatlike(x) : `The input must be a floating point value or float vector`
+  *>
+  macro round(x);
+
+  <*
+    @require values::@is_floatlike(x) : `The input must be a floating point value or float vector`
+  *>
+  macro round_to_decimals(x, int decimal_places);
+
+  <*
+    @require values::@is_floatlike(x) : `The input must be a floating point value or float vector`
+  *>
+  macro roundeven(x);
+
+  <*
+    @require [x] values::@is_promotable_to_float(x) : `The input must be a number`
+  *>
+  macro scalbn(x, int n);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number or a float vector`
+  *>
+  macro sec(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number or a float vector`
+  *>
+  macro sech(x);
+
+  <*
+    Use a mask to select values from either "then" or "else" vectors.
+
+    @param mask : "The mask to use for the select, 'true' will pick the then_value, 'false' the else_value"
+    @param then_value : "The vector to get elements from where the mask is 'true'"
+    @param else_value : "The vector to get elements from where the mask is 'false'"
+    @require values::@is_vector(then_value) && values::@is_vector(else_value) : "'Then' and 'else' must be vectors."
+    @require @typematch(then_value, else_value) : "'Then' and 'else' vectors must be of the same type."
+    @require then_value.len == mask.len : "Mask and selected vectors must be of the same width."
+
+    @return "a vector of the same type as then/else"
+  *>
+  macro select(bool[<*>] mask, then_value, else_value);
+  <*
+    Compute a product followed by division. The divisor must be nonzero. Returns `mul_div_helper(self, mul, div)`.
+  *>
+  macro short short.muldiv(self, short mul, short div);
+  <*
+    Perform addition with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro short short.sat_add(short x, short y);
+  <*
+    Perform multiplication with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro short short.sat_mul(short x, short y);
+  <*
+    Perform a left shift with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro short short.sat_shl(short x, short y);
+  <*
+    Perform subtraction with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro short short.sat_sub(short x, short y);
+  <*
+    Check for overflow during addition. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro short? short.overflow_add(short x, short y);
+  <*
+    Check for overflow during multiplication. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro short? short.overflow_mul(short x, short y);
+  <*
+    Check for overflow during subtraction. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro short? short.overflow_sub(short x, short y);
+
+  <*
+    Return -1, 0 or 1 depending on the sign of x. For floats, ±0 and NaN are returned unchanged.
+
+    @require [x] values::@is_int(x) || values::@is_float(x) : `The input must be an integer or floating point value`
+  *>
+  macro sign(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number or a float vector`
+  *>
+  macro sin(x);
+
+  <*
+    Return a vector with sin / cos of the given angle.
+
+    @param x : `the angle in radians`
+    @require values::@is_int(x) || values::@is_float(x) : "Expected an integer or floating point value"
+  *>
+  macro sincos(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number or a float vector`
+  *>
+  macro sinh(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number or a float vector`
+  *>
+  macro sqr(x);
+
+  <*
+    Compute the principal square root. For example, `math::sqrt(9.0)` yields `3.0`. Vector inputs are processed element by element.
+
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number or a float vector`
+  *>
+  macro sqrt(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number or a float vector`
+  *>
+  macro tan(x);
+
+  <*
+    @require values::@is_promotable_to_floatlike(x) : `The input must be a number or a float vector`
+  *>
+  macro tanh(x);
+
+  <*
+    @require values::@is_int(x) || values::@is_float(x) : "Expected an integer or floating point value"
+  *>
+  macro tgamma(x);
+
+  <*
+    @require values::@is_floatlike(x) : `The input must be a floating point value or float vector`
+  *>
+  macro trunc(x);
+  <*
+    Extract the indicated word of the floating-point bit pattern without converting its numeric value.
+  *>
+  macro uint double.high_word(double d);
+  <*
+    Extract the indicated word of the floating-point bit pattern without converting its numeric value.
+  *>
+  macro uint double.low_word(double d);
+  <*
+    Extract the indicated word of the floating-point bit pattern without converting its numeric value.
+  *>
+  macro uint float.word(float f);
+  <*
+    Compute a product followed by division. The divisor must be nonzero. Returns `mul_div_helper(self, mul, div)`.
+  *>
+  macro uint uint.muldiv(self, uint mul, uint div);
+  <*
+    Perform addition with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro uint uint.sat_add(uint x, uint y);
+  <*
+    Perform multiplication with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro uint uint.sat_mul(uint x, uint y);
+  <*
+    Perform a left shift with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro uint uint.sat_shl(uint x, uint y);
+  <*
+    Perform subtraction with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro uint uint.sat_sub(uint x, uint y);
+  <*
+    Perform addition with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro uint128 uint128.sat_add(uint128 x, uint128 y);
+  <*
+    Perform multiplication with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro uint128 uint128.sat_mul(uint128 x, uint128 y);
+  <*
+    Perform a left shift with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro uint128 uint128.sat_shl(uint128 x, uint128 y);
+  <*
+    Perform subtraction with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro uint128 uint128.sat_sub(uint128 x, uint128 y);
+  <*
+    Check for overflow during addition. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro uint128? uint128.overflow_add(uint128 x, uint128 y);
+  <*
+    Check for overflow during multiplication. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro uint128? uint128.overflow_mul(uint128 x, uint128 y);
+  <*
+    Check for overflow during subtraction. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro uint128? uint128.overflow_sub(uint128 x, uint128 y);
+  <*
+    Check for overflow during addition. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro uint? uint.overflow_add(uint x, uint y);
+  <*
+    Check for overflow during multiplication. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro uint? uint.overflow_mul(uint x, uint y);
+  <*
+    Check for overflow during subtraction. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro uint? uint.overflow_sub(uint x, uint y);
+  <*
+    Compute a product followed by division. The divisor must be nonzero. Returns `mul_div_helper(self, mul, div)`.
+  *>
+  macro ulong ulong.muldiv(self, ulong mul, ulong div);
+  <*
+    Perform addition with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro ulong ulong.sat_add(ulong x, ulong y);
+  <*
+    Perform multiplication with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro ulong ulong.sat_mul(ulong x, ulong y);
+  <*
+    Perform a left shift with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro ulong ulong.sat_shl(ulong x, ulong y);
+  <*
+    Perform subtraction with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro ulong ulong.sat_sub(ulong x, ulong y);
+  <*
+    Check for overflow during addition. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro ulong? ulong.overflow_add(ulong x, ulong y);
+  <*
+    Check for overflow during multiplication. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro ulong? ulong.overflow_mul(ulong x, ulong y);
+  <*
+    Check for overflow during subtraction. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro ulong? ulong.overflow_sub(ulong x, ulong y);
+  <*
+    Compute a product followed by division. The divisor must be nonzero. Returns `mul_div_helper(self, mul, div)`.
+  *>
+  macro ushort ushort.muldiv(self, ushort mul, ushort div);
+  <*
+    Perform addition with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro ushort ushort.sat_add(ushort x, ushort y);
+  <*
+    Perform multiplication with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro ushort ushort.sat_mul(ushort x, ushort y);
+  <*
+    Perform a left shift with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro ushort ushort.sat_shl(ushort x, ushort y);
+  <*
+    Perform subtraction with saturation. Clamp overflow to the representable limit of the integer type.
+  *>
+  macro ushort ushort.sat_sub(ushort x, ushort y);
+  <*
+    Check for overflow during addition. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro ushort? ushort.overflow_add(ushort x, ushort y);
+  <*
+    Check for overflow during multiplication. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro ushort? ushort.overflow_mul(ushort x, ushort y);
+  <*
+    Check for overflow during subtraction. Inspect the overflow indicator before relying on the arithmetic result.
+  *>
+  macro ushort? ushort.overflow_sub(ushort x, ushort y);
+  <*
+    Replace the selected word of the underlying bit pattern and preserve the remaining bits.
+  *>
+  macro void double.set_high_word(double* d, uint u);
+  <*
+    Replace the selected word of the underlying bit pattern and preserve the remaining bits.
+  *>
+  macro void double.set_low_word(double* d, uint u);
+  <*
+    Replace the selected word of the underlying bit pattern and preserve the remaining bits.
+  *>
+  macro void float.set_word(float* f, uint u);
+
+  <*
+    @require values::@is_int(x) || values::@is_float(x) : "Expected an integer or floating point value"
+    @require @kindof(sinp) == POINTER : "Expected sinp to be a pointer"
+    @require @typematch(sinp, cosp) : "Expected sinp and cosp to have the same type"
+    @require $defined(*sinp = x) : "Expected x and *sinp/*cosp to have the same type"
+  *>
+  macro void sincos_ref(x, sinp, cosp);

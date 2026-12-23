@@ -1,0 +1,20 @@
+--- Link line with a URL and an optional label.
+---@directive =>
+
+--- Top-level heading.
+---@directive #
+
+--- Second-level heading.
+---@directive ##
+
+--- Third-level heading.
+---@directive ###
+
+--- List item when followed by a space.
+---@directive *
+
+--- Quoted text.
+---@directive >
+
+--- Start or end a preformatted block.
+---@directive ```

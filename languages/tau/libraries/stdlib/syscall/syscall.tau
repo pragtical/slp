@@ -1,0 +1,263 @@
+# Import `syscall` and use `syscall.` to access its exports.
+syscall = import("syscall")
+
+# Use `syscall.Errno()` after importing `syscall`.
+Errno = fn() {}
+
+# Use `syscall.SetErrno(err)` after importing `syscall`.
+SetErrno = fn(err) {}
+
+# Strerror returns the message of an errno value.
+Strerror = fn(err) {}
+
+# Error builds an error for a failed call, with the message of the errno.
+Error = fn(what) {}
+
+# lseek() whence
+SEEK_SET = 0
+
+# Use `syscall.SEEK_CUR` after importing `syscall`.
+SEEK_CUR = 1
+
+# Use `syscall.SEEK_END` after importing `syscall`.
+SEEK_END = 2
+
+# Protocols
+IPPROTO_IP = 0
+
+# Use `syscall.IPPROTO_TCP` after importing `syscall`.
+IPPROTO_TCP = 6
+
+# Use `syscall.IPPROTO_UDP` after importing `syscall`.
+IPPROTO_UDP = 17
+
+# Socket options - level
+SOL_SOCKET = 1
+
+# Socket options - names
+SO_REUSEADDR = 2
+
+# Use `syscall.SO_REUSEPORT` after importing `syscall`.
+SO_REUSEPORT = 15
+
+# Use `syscall.SO_KEEPALIVE` after importing `syscall`.
+SO_KEEPALIVE = 9
+
+# Use `syscall.SO_BROADCAST` after importing `syscall`.
+SO_BROADCAST = 6
+
+# Use `syscall.SO_LINGER` after importing `syscall`.
+SO_LINGER = 13
+
+# Use `syscall.SO_RCVBUF` after importing `syscall`.
+SO_RCVBUF = 8
+
+# Use `syscall.SO_SNDBUF` after importing `syscall`.
+SO_SNDBUF = 7
+
+# Use `syscall.SO_RCVTIMEO` after importing `syscall`.
+SO_RCVTIMEO = 20
+
+# Use `syscall.SO_SNDTIMEO` after importing `syscall`.
+SO_SNDTIMEO = 21
+
+# shutdown() how
+SHUT_RD = 0
+
+# Use `syscall.SHUT_WR` after importing `syscall`.
+SHUT_WR = 1
+
+# Use `syscall.SHUT_RDWR` after importing `syscall`.
+SHUT_RDWR = 2
+
+# Listen backlog
+SOMAXCONN = 128
+
+# Use `syscall.Open(path, flags, mode)` after importing `syscall`.
+Open = fn(path, flags, mode) {}
+
+# Use `syscall.Close(fd)` after importing `syscall`.
+Close = fn(fd) {}
+
+# Use `syscall.Read(fd, buf, count)` after importing `syscall`.
+Read = fn(fd, buf, count) {}
+
+# Use `syscall.Write(fd, buf, count)` after importing `syscall`.
+Write = fn(fd, buf, count) {}
+
+# Use `syscall.Lseek(fd, offset, whence)` after importing `syscall`.
+Lseek = fn(fd, offset, whence) {}
+
+# Use `syscall.Unlink(path)` after importing `syscall`.
+Unlink = fn(path) {}
+
+# Use `syscall.Mkdir(path, mode)` after importing `syscall`.
+Mkdir = fn(path, mode) {}
+
+# Use `syscall.Rmdir(path)` after importing `syscall`.
+Rmdir = fn(path) {}
+
+# Use `syscall.Chmod(path, mode)` after importing `syscall`.
+Chmod = fn(path, mode) {}
+
+# Use `syscall.Access(path, mode)` after importing `syscall`.
+Access = fn(path, mode) {}
+
+# Use `syscall.Socket(domain, socktype, protocol)` after importing `syscall`.
+Socket = fn(domain, socktype, protocol) {}
+
+# Use `syscall.Bind(sockfd, addr, addrlen)` after importing `syscall`.
+Bind = fn(sockfd, addr, addrlen) {}
+
+# Use `syscall.Listen(sockfd, backlog)` after importing `syscall`.
+Listen = fn(sockfd, backlog) {}
+
+# Use `syscall.Accept(sockfd, addr, addrlen)` after importing `syscall`.
+Accept = fn(sockfd, addr, addrlen) {}
+
+# Use `syscall.Getsockname(sockfd, addr, addrlen)` after importing `syscall`.
+Getsockname = fn(sockfd, addr, addrlen) {}
+
+# Use `syscall.Connect(sockfd, addr, addrlen)` after importing `syscall`.
+Connect = fn(sockfd, addr, addrlen) {}
+
+# Use `syscall.Send(sockfd, buf, len, flags)` after importing `syscall`.
+Send = fn(sockfd, buf, len, flags) {}
+
+# Use `syscall.Recv(sockfd, buf, len, flags)` after importing `syscall`.
+Recv = fn(sockfd, buf, len, flags) {}
+
+# Use `syscall.Sendto(sockfd, buf, len, flags, dest_addr, addrlen)` after importing `syscall`.
+Sendto = fn(sockfd, buf, len, flags, dest_addr, addrlen) {}
+
+# Use `syscall.Recvfrom(sockfd, buf, len, flags, src_addr, addrlen)` after importing `syscall`.
+Recvfrom = fn(sockfd, buf, len, flags, src_addr, addrlen) {}
+
+# Use `syscall.Setsockopt(sockfd, level, optname, optval, optlen)` after importing `syscall`.
+Setsockopt = fn(sockfd, level, optname, optval, optlen) {}
+
+# Use `syscall.Getsockopt(sockfd, level, optname, optval, optlen)` after importing `syscall`.
+Getsockopt = fn(sockfd, level, optname, optval, optlen) {}
+
+# Use `syscall.Shutdown(sockfd, how)` after importing `syscall`.
+Shutdown = fn(sockfd, how) {}
+
+# Use `syscall.Htons(hostshort)` after importing `syscall`.
+Htons = fn(hostshort) {}
+
+# Use `syscall.Ntohs(netshort)` after importing `syscall`.
+Ntohs = fn(netshort) {}
+
+# Use `syscall.Htonl(hostlong)` after importing `syscall`.
+Htonl = fn(hostlong) {}
+
+# Use `syscall.Ntohl(netlong)` after importing `syscall`.
+Ntohl = fn(netlong) {}
+
+# Use `syscall.InetAddr(cp)` after importing `syscall`.
+InetAddr = fn(cp) {}
+
+# SockaddrInSize is the length of a sockaddr_in.
+SockaddrInSize = fn() {}
+
+# SockaddrIn returns a sockaddr_in filled for ip:port, ready for Bind,
+# Connect and Sendto. An empty ip means "any address".
+SockaddrIn = fn(ip, port) {}
+
+# SockaddrPort returns the port stored in a sockaddr_in.
+SockaddrPort = fn(sa) {}
+
+# SockaddrIP returns the dotted address stored in a sockaddr_in.
+SockaddrIP = fn(sa) {}
+
+# Int32 returns the bytes of a native int32, for the calls that want a
+# pointer to one.
+Int32 = fn(n) {}
+
+# Timeval returns the bytes of a struct timeval of ms milliseconds, for the
+# timeout options of setsockopt.
+Timeval = fn(ms) {}
+
+# TimeUnix returns the wall clock time in seconds since the Unix epoch.
+TimeUnix = fn() {}
+
+# TimeMillis returns the wall clock time in milliseconds.
+TimeMillis = fn() {}
+
+# TimeMono returns a monotonic timestamp in milliseconds.
+TimeMono = fn() {}
+
+# SleepMillis pauses the current tau routine for ms milliseconds.
+SleepMillis = fn(ms) {}
+
+# Getenv returns the value of the variable name, or null when it isn't set.
+Getenv = fn(name) {}
+
+# Setenv sets the variable name to value, overwriting what was there.
+Setenv = fn(name, value) {}
+
+# Unsetenv removes the variable name.
+Unsetenv = fn(name) {}
+
+# The bits of a file mode, as returned by StatMode.
+S_IFMT = 0170000
+
+# Use `syscall.S_IFDIR` after importing `syscall`.
+S_IFDIR = 0040000
+
+# Use `syscall.S_IFREG` after importing `syscall`.
+S_IFREG = 0100000
+
+# Use `syscall.S_IFLNK` after importing `syscall`.
+S_IFLNK = 0120000
+
+# StatSize returns the size of the file at path in bytes.
+StatSize = fn(path) {}
+
+# StatMode returns the mode of the file at path, permissions and type.
+StatMode = fn(path) {}
+
+# StatMtime returns when the file at path was last modified, in seconds since
+# the Unix epoch.
+StatMtime = fn(path) {}
+
+# StatIsDir reports whether path is a directory.
+StatIsDir = fn(path) {}
+
+# Use `syscall.Rename(from, to)` after importing `syscall`.
+Rename = fn(from, to) {}
+
+# Getwd returns the working directory.
+Getwd = fn() {}
+
+# Use `syscall.Chdir(path)` after importing `syscall`.
+Chdir = fn(path) {}
+
+# Readdirnames returns the names inside the directory at path, "." and ".."
+# included, the way the system hands them over.
+Readdirnames = fn(path) {}
+
+# TzOffset returns the seconds between local time and UTC at the instant sec,
+# daylight saving included.
+TzOffset = fn(sec) {}
+
+# TzName returns the abbreviation of the local zone at the instant sec.
+TzName = fn(sec) {}
+
+# Spawn runs a program and waits for it. blob holds the program and its
+# arguments one after the other, each one ended by a zero byte, and nargs says
+# how many there are. What the program writes on its standard output is copied
+# into out, and the return value is how many bytes it wrote in all: more than
+# len(out) means the rest was thrown away.
+#
+# input is written to the standard input of the program, or null for nothing.
+# The flags are 1 to fold standard error into the output and 2 to leave both
+# alone, inherited from this process.
+#
+# The exit status is read with SpawnStatus after the call. See the exec module
+# for the usual way to reach all this.
+Spawn = fn(blob, nargs, input, out, flags) {}
+
+# SpawnStatus is the exit status of the last Spawn: what the program passed to
+# exit, or 128 plus the signal that killed it, or 127 when it wasn't found.
+SpawnStatus = fn() {}

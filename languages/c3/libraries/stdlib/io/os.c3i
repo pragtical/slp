@@ -1,0 +1,349 @@
+<*
+Use `import std::io::os;` to access the target-specific declarations supported by your build.
+*>
+module std::io::os;
+
+  <*
+    Alias for `fn void?(void*)` in `std::io::os`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias FcloseFn;
+
+  <*
+    Alias for `fn void*?(CInt, String)` in `std::io::os`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias FdopenFn;
+
+  <*
+    Alias for `fn void?(void*)` in `std::io::os`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias FflushFn;
+
+  <*
+    Alias for `fn void*?(String, String)` in `std::io::os`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias FopenFn;
+
+  <*
+    Alias for `fn void?(int, void*)` in `std::io::os`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias FputcFn;
+
+  <*
+    Alias for `fn sz?(void*, char[] buffer)` in `std::io::os`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias FreadFn;
+
+  <*
+    Alias for `fn void*?(void*, String, String)` in `std::io::os`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias FreopenFn;
+
+  <*
+    Alias for `fn void?(void*, long, SeekOrigin)` in `std::io::os`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias FseekFn;
+
+  <*
+    Alias for `fn long?(void*)` in `std::io::os`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias FtellFn;
+
+  <*
+    Alias for `fn sz?(void*, char[] buffer)` in `std::io::os`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias FwriteFn;
+
+  <*
+    Alias for `fn void?(String)` in `std::io::os`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias RemoveFn;
+
+  <*
+    Alias for `fn void?(String, Time_t)` in `std::io::os`.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  alias SetModifiedTimeFn;
+
+  <*
+    Use the named platform constant `os::MAX_CWD`. A target definition is `64 * 1024`.
+  *>
+  const MAX_CWD;
+
+  <*
+    Use the named platform constant `os::MAX_LINK_LEN`. A target definition is `64 * 1024`.
+  *>
+  const MAX_LINK_LEN;
+
+  <*
+    Platform type from `std::io::os`. Use `os::NativeSystemDir` for the target ABI instead of assuming a fixed layout.
+  *>
+  enum NativeSystemDir;
+
+  <*
+    Call `native_home_directory` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LIBC)`.
+  *>
+  fn Path? native_home_directory(Allocator allocator);
+
+  <*
+    Call `native_temp_directory` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LIBC) @feat(!WIN32)` or `@feat(LIBC) @feat(WIN32)`.
+  *>
+  fn Path? native_temp_directory(Allocator allocator);
+
+  <*
+    Call `native_user_directory` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LIBC)` or `@feat(NO_LIBC)`.
+  *>
+  fn Path? native_user_directory(Allocator allocator, NativeSystemDir dir);
+
+  <*
+    Call `native_ls` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn PathList? native_ls(Path dir, bool no_dirs, bool no_symlinks, String mask, Allocator allocator);
+
+  <*
+    Call `native_readlink` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn String? native_readlink(Allocator allocator, Path link);
+
+  <*
+    Call `native_get_modified_time` from `std::io::os`. Check the target feature before relying on this platform API.
+  *>
+  fn Time_t? native_get_modified_time(String path);
+
+  <*
+    Call `native_file_or_dir_exists` from `std::io::os`. Check the target feature before relying on this platform API.
+  *>
+  fn bool native_file_or_dir_exists(String path);
+
+  <*
+    Call `native_is_dir` from `std::io::os`. Check the target feature before relying on this platform API.
+  *>
+  fn bool native_is_dir(String path);
+
+  <*
+    Call `native_is_file` from `std::io::os`. Check the target feature before relying on this platform API.
+  *>
+  fn bool native_is_file(String path);
+
+  <*
+    Call `native_is_link` from `std::io::os`. Check the target feature before relying on this platform API.
+  *>
+  fn bool native_is_link(String path);
+
+  <*
+    Call `native_file_size` from `std::io::os`. Check the target feature before relying on this platform API.
+  *>
+  fn long? native_file_size(String path);
+
+  <*
+    Call `native_ftell` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LIBC)` or `@feat(NO_LIBC)`.
+  *>
+  fn long? native_ftell(CFile file);
+
+  <*
+    Call `native_fread` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LIBC)` or `@feat(NO_LIBC)`.
+  *>
+  fn sz? native_fread(CFile file, char[] buffer);
+
+  <*
+    Call `native_fwrite` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LIBC)` or `@feat(NO_LIBC)`.
+  *>
+  fn sz? native_fwrite(CFile file, char[] buffer);
+
+  <*
+    @require mode.len > 0
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn void*? native_fdopen(CInt fd, String mode);
+
+  <*
+    @require mode.len > 0
+
+    Availability: `@feat(LIBC)`.
+  *>
+  fn void*? native_fdopen(Fd fd, String mode);
+
+  <*
+    @require mode.len > 0
+    @require filename.len > 0
+
+    Availability: `@feat(LIBC)` or `@feat(NO_LIBC)`.
+  *>
+  fn void*? native_fopen(String filename, String mode);
+
+  <*
+    @require mode.len > 0
+    @require filename.len > 0
+
+    Availability: `@feat(LIBC)` or `@feat(NO_LIBC)`.
+  *>
+  fn void*? native_freopen(void* file, String filename, String mode);
+
+  <*
+    Call `native_chmod` from `std::io::os`. Check the target feature before relying on this platform API.
+  *>
+  fn void? native_chmod(String path, FilePermission mode);
+
+  <*
+    Call `native_fchmod` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LIBC)`.
+  *>
+  fn void? native_fchmod(CFile file, FilePermission mode);
+
+  <*
+    Call `native_fflush` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LIBC)` or `@feat(NO_LIBC)`.
+  *>
+  fn void? native_fflush(CFile file);
+
+  <*
+    Call `native_fputc` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LIBC)` or `@feat(NO_LIBC)`.
+  *>
+  fn void? native_fputc(CInt c, CFile stream);
+
+  <*
+    Call `native_fseek` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LIBC)`.
+  *>
+  fn void? native_fseek(void* file, long offset, SeekOrigin seek_mode);
+
+  <*
+    Call `native_fseek` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  fn void? native_fseek(void* file, long offset, SeekOrigin whence);
+
+  <*
+    Call `native_remove` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LIBC)` or `@feat(NO_LIBC)`.
+  *>
+  fn void? native_remove(String filename);
+
+  <*
+    @require dir.len > 0
+
+    Availability: `@feat(POSIX)`.
+  *>
+  fn void? native_rmtree(Path dir);
+
+  <*
+    Call `native_rmtree` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(WIN32)`.
+  *>
+  fn void? native_rmtree(Path path);
+
+  <*
+    Call `native_set_modified_time` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(LIBC)` or `@feat(NO_LIBC)`.
+  *>
+  fn void? native_set_modified_time(String filename, Time_t time);
+
+  <*
+    Call `native_stat` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN, LINUX, ANDROID, BSD, EMSCRIPTEN)`.
+  *>
+  fn void? native_stat(Stat* stat, String path);
+
+  <*
+    Call `native_symlink` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(POSIX)` or `@feat(WIN32)`.
+  *>
+  fn void? native_symlink(String target, Path link);
+
+  <*
+    Call `native_home_directory` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  macro Path? native_home_directory(Allocator allocator);
+
+  <*
+    Call `native_temp_directory` from `std::io::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(NO_LIBC)`.
+  *>
+  macro Path? native_temp_directory(Allocator allocator);
+
+  <*
+    Call `getcwd` from `std::io::os`. Check the target feature before relying on this platform API.
+  *>
+  macro String? getcwd(Allocator allocator);
+
+  <*
+    Call `native_mkdir` from `std::io::os`. Check the target feature before relying on this platform API.
+  *>
+  macro bool? native_mkdir(Path path, MkdirPermissions permissions);
+
+  <*
+    Call `native_rmdir` from `std::io::os`. Check the target feature before relying on this platform API.
+  *>
+  macro bool? native_rmdir(Path path);
+
+  <*
+    Call `native_chdir` from `std::io::os`. Check the target feature before relying on this platform API.
+  *>
+  macro void? native_chdir(Path path);
+
+  <*
+    Platform type from `std::io::os`. Use `os::FileTime` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LIBC) @feat(WIN32)`.
+  *>
+  struct FileTime;
+
+  <*
+    Platform type from `std::io::os`. Use `os::Utimbuf` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(LIBC) @feat(!EMSCRIPTEN) @feat(!WIN32)` or `@feat(LIBC) @feat(EMSCRIPTEN)`.
+  *>
+  struct Utimbuf;

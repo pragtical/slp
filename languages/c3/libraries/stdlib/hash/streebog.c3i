@@ -1,0 +1,38 @@
+<*
+  Use `import std::hash::streebog;` for streebog support. The module provides `StreebogLength`, `hash`, `hash_256` and `hash_512`.
+*>
+module std::hash::streebog;
+  <*
+    Represents streebog length in `hash/streebog`. Pass to `Streebog.final()` and `std.hash.streebog.hash()`.
+  *>
+  constset StreebogLength;
+  <*
+    Incorporate the next chunk of input into the running state before finalization.
+  *>
+  fn void Streebog.update(&self, char[] data);
+
+  <*
+    @require $hash_size == self.hash_size : "You must use the same output hash size as was initialized with the context."
+  *>
+  macro char[*] Streebog.final(&self, StreebogLength $hash_size);
+
+  <*
+    @require $defined(data[0]) &&& $Typeof(data[0]) == char : "Input data must be a char slice, char array, or string value."
+  *>
+  macro char[*] hash(StreebogLength $hash_size, data);
+  <*
+    Apply hash 256 to the running state for `hash/streebog`. Keep the same algorithm variant across all chunks.
+  *>
+  macro char[*] hash_256(char[] data);
+  <*
+    Apply hash 512 to the running state for `hash/streebog`. Keep the same algorithm variant across all chunks.
+  *>
+  macro char[*] hash_512(char[] data);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  macro void Streebog.init(&self, StreebogLength $hash_size);
+  <*
+    Represents streebog in `hash/streebog`. Available operations include `update`, `final` and `init`.
+  *>
+  struct Streebog;

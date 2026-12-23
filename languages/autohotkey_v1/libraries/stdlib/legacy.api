@@ -1,0 +1,15 @@
+--- Change the separator between command parameters in legacy scripts.
+--- Deprecated in v1. Keep the default comma in new scripts.
+---@keyword #Delimiter
+---@syntax #Delimiter NewChar
+
+--- Select the delimiter around a variable reference in legacy command syntax.
+--- Deprecated in v1. Keep the default percent sign for new scripts.
+---@keyword #DerefChar
+---@syntax #DerefChar NewChar
+
+--- Strip leading spaces and tabs from subsequent continuation sections.
+--- This lets you indent a literal block without preserving its indentation.
+--- Use `#LTrim Off` to restore the default.
+---@keyword #LTrim
+---@syntax #LTrim [On|Off]

@@ -1,0 +1,238 @@
+<*
+Fixed size (8192 bit) BigInt implementation.
+
+Note that overflow is only tracked through asserts in safe builds.
+This means that some care has to be taken to ensure that it doesn't overflow.
+
+Furthermore, if used for crypto, note that operations are not constant time and may leak timings for
+side-channel attacks.
+*>
+module std::math::bigint;
+  <*
+    Bit size in `math/bigint`, defined as `8192`.
+  *>
+  const BIT_SIZE;
+  <*
+    One constant used by `math/bigint`. Refer to the named constant so the value follows the selected target.
+  *>
+  const BigInt ONE;
+  <*
+    Zero constant used by `math/bigint`. Refer to the named constant so the value follows the selected target.
+  *>
+  const BigInt ZERO;
+  <*
+    Max len in `math/bigint`, defined as `BIT_SIZE / 32`.
+  *>
+  const MAX_LEN;
+  <*
+    Return the magnitude, removing the sign of a negative value.
+  *>
+  fn BigInt BigInt.abs(&self);
+  <*
+    Add corresponding components.
+  *>
+  fn BigInt BigInt.add(self, BigInt other);
+  <*
+    Keep only bits set in both operands.
+  *>
+  fn BigInt BigInt.bit_and(self, BigInt bi2);
+  <*
+    Bit negate for `BigInt`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/math/bigint.c3#L435)
+  *>
+  fn BigInt BigInt.bit_negate(self);
+  <*
+    Combine the set bits of the operands.
+  *>
+  fn BigInt BigInt.bit_or(self, BigInt bi2);
+  <*
+    Keep bits set in exactly one operand.
+  *>
+  fn BigInt BigInt.bit_xor(self, BigInt bi2);
+  <*
+    Compute the greatest common divisor of two integers.
+  *>
+  fn BigInt BigInt.gcd(&self, BigInt other);
+  <*
+    Compute the least common multiple of two integers.
+  *>
+  fn BigInt BigInt.lcm(&self, BigInt other);
+  <*
+    Mod for `BigInt`. Usage: `value.mod(bi2)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/math/bigint.c3#L384)
+  *>
+  fn BigInt BigInt.mod(self, BigInt bi2);
+
+  <*
+    @require !exp.is_negative() : "Positive exponents only"
+  *>
+  fn BigInt BigInt.mod_pow(&self, BigInt exp, BigInt mod);
+  <*
+    Mult for `BigInt`. Usage: `value.mult(bi2)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/math/bigint.c3#L179)
+  *>
+  fn BigInt BigInt.mult(self, BigInt bi2);
+  <*
+    Shift the bit pattern left.
+  *>
+  fn BigInt BigInt.shl(self, int shift);
+  <*
+    Shift the bit pattern right.
+  *>
+  fn BigInt BigInt.shr(self, int shift);
+  <*
+    Compute the principal square root. A negative real input has no real square root.
+  *>
+  fn BigInt BigInt.sqrt(&self);
+  <*
+    Subtract corresponding components.
+  *>
+  fn BigInt BigInt.sub(self, BigInt other);
+  <*
+    Unary minus for `BigInt`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/math/bigint.c3#L332)
+  *>
+  fn BigInt BigInt.unary_minus(&self);
+
+  <*
+    Fast calculation of modular reduction using Barrett's reduction.
+    Requires x < b^(2k), where b is the base.  In this case, base is
+    2^32 (uint).
+  *>
+  fn BigInt barrett_reduction(BigInt x, BigInt n, BigInt constant);
+  <*
+    Construct `BigInt` from int.
+  *>
+  fn BigInt from_int(int128 val);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn BigInt* BigInt.init(&self, int128 value);
+
+  <*
+    @require values.len <= MAX_LEN
+  *>
+  fn BigInt* BigInt.init_with_array(&self, uint[] values);
+  <*
+    Init with u128 for `BigInt`. Requires `!self.is_negative()`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/math/bigint.c3#L51)
+  *>
+  fn BigInt* BigInt.init_with_u128(&self, uint128 value);
+  <*
+    Update the receiver in place with the result of sub. Copy the operand first if its original value is still needed.
+  *>
+  fn BigInt* BigInt.sub_this(&self, BigInt other);
+  <*
+    Parse a large integer from text in the chosen base. Handle invalid digits or insufficient storage before using it.
+  *>
+  fn BigInt*? BigInt.init_string_radix(&self, String value, int radix);
+  <*
+    Convert the input to string. Returns `self.to_string_with_radix(10, allocator)`.
+  *>
+  fn String BigInt.to_string(&self, Allocator allocator);
+
+  <*
+    @require radix > 1 && radix <= 36 : "Radix must be 2-36"
+  *>
+  fn String BigInt.to_string_with_radix(&self, int radix, Allocator allocator);
+  <*
+    Test whether the input is negative under the rules of `math/bigint`. Returns `self.data[MAX_LEN - 1] & 0x80000000 != 0`.
+  *>
+  fn bool BigInt.is_negative(&self);
+  <*
+    Test the least significant bit. Even integers have a clear low bit and odd integers have a set low bit.
+  *>
+  fn bool BigInt.is_odd(&self);
+  <*
+    Test whether the input is one under the rules of `math/bigint`. Returns `self.len == 1 && self.data[0] == 1`.
+  *>
+  fn bool BigInt.is_one(&self);
+  <*
+    Bitcount for `BigInt`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/math/bigint.c3#L316)
+  *>
+  fn int BigInt.bitcount(&self);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? BigInt.to_format(&self, Formatter* format);
+  <*
+    Update the receiver in place with the result of add. Copy the operand first if its original value is still needed.
+  *>
+  fn void BigInt.add_this(&self, BigInt other);
+  <*
+    Update the receiver in place with the result of bit and. Copy the operand first if its original value is still needed.
+  *>
+  fn void BigInt.bit_and_this(&self, BigInt bi2);
+  <*
+    Update the receiver in place with the result of bit negate. Copy the operand first if its original value is still needed.
+  *>
+  fn void BigInt.bit_negate_this(&self);
+  <*
+    Update the receiver in place with the result of bit or. Copy the operand first if its original value is still needed.
+  *>
+  fn void BigInt.bit_or_this(&self, BigInt bi2);
+  <*
+    Update the receiver in place with the result of bit xor. Copy the operand first if its original value is still needed.
+  *>
+  fn void BigInt.bit_xor_this(&self, BigInt bi2);
+  <*
+    Update the receiver in place with the result of div. Copy the operand first if its original value is still needed.
+  *>
+  fn void BigInt.div_this(&self, BigInt other);
+  <*
+    Update the receiver in place with the result of mod. Copy the operand first if its original value is still needed.
+  *>
+  fn void BigInt.mod_this(&self, BigInt bi2);
+  <*
+    Update the receiver in place with the result of mult. Copy the operand first if its original value is still needed.
+  *>
+  fn void BigInt.mult_this(&self, BigInt bi2);
+  <*
+    Reverse the sign of each component.
+  *>
+  fn void BigInt.negate(&self);
+
+  <*
+    @require bits >> 5 < MAX_LEN : "Required bits > maxlength"
+    @require bits > 0 : "Must be more than 0 bits"
+  *>
+  fn void BigInt.randomize_bits(&self, Random random, int bits);
+  <*
+    Update the receiver in place with the result of shl. Copy the operand first if its original value is still needed.
+  *>
+  fn void BigInt.shl_this(&self, int shift);
+  <*
+    Update the receiver in place with the result of shr. Copy the operand first if its original value is still needed.
+  *>
+  fn void BigInt.shr_this(&self, int shift);
+  <*
+    Div for `BigInt`. Usage: `value.div(other)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/math/bigint.c3#L341)
+  *>
+  macro BigInt BigInt.div(self, BigInt other);
+  <*
+    Compare corresponding components for equality. For approximate floating-point comparisons use a tolerance.
+  *>
+  macro bool BigInt.equals(&self, BigInt other);
+  <*
+    Returns `self.greater_than(other) || self.equals(other)`.
+  *>
+  macro bool BigInt.greater_or_equal(&self, BigInt other);
+  <*
+    Greater than for `BigInt`. Usage: `value.greater_than(other)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/math/bigint.c3#L464)
+  *>
+  macro bool BigInt.greater_than(&self, BigInt other);
+  <*
+    Test whether the input is zero under the rules of `math/bigint`. Returns `self.len == 1 && self.data[0] == 0`.
+  *>
+  macro bool BigInt.is_zero(&self);
+  <*
+    Returns `self.less_than(other) || self.equals(other)`.
+  *>
+  macro bool BigInt.less_or_equal(&self, BigInt other);
+  <*
+    Less than for `BigInt`. Usage: `value.less_than(other)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/math/bigint.c3#L474)
+  *>
+  macro bool BigInt.less_than(&self, BigInt other);
+  <*
+    Find length for `math/bigint`. Usage: `bigint::find_length(data, length)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/math/bigint.c3#L170)
+  *>
+  macro int find_length(uint* data, int length);
+  <*
+    Represents big int in `math/bigint`. Pass to `std.math.bigint.barrett_reduction()`.
+  *>
+  struct BigInt;

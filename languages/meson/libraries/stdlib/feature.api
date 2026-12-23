@@ -1,0 +1,56 @@
+--- Meson object representing a `feature` options
+---@class feature
+---@container feature
+
+--- Returns whether the feature was set to `'enabled'` or `'auto'`
+---@method allowed()
+---@scope feature
+---@return bool
+
+--- Returns whether the feature was set to `'auto'`
+---@method auto()
+---@scope feature
+---@return bool
+
+--- Returns the feature, with `'auto'` converted to `'disabled'` if value is true.
+---@method disable_auto_if
+---@scope feature
+---@param value: bool = ...
+---@return feature
+
+--- Returns the object itself if the value is false; an error if the object is `'enabled'` and the value is true; a disabled feature if the object is `'auto'` or `'disabled'` and the value is true.
+---@method disable_if
+---@scope feature
+---@param value: bool = ...
+---@kwarg error_message: str = ''
+---@return feature
+
+--- Returns whether the feature was set to `'disabled'`
+---@method disabled()
+---@scope feature
+---@return bool
+
+--- Returns the feature, with `'auto'` converted to `'enabled'` if value is true.
+---@method enable_auto_if
+---@scope feature
+---@param value: bool = ...
+---@return feature
+
+--- Returns the object itself if the value is false; an error if the object is `'disabled'` and the value is true; an enabled feature if the object is `'auto'` or `'enabled'` and the value is true.
+---@method enable_if
+---@scope feature
+---@param value: bool = ...
+---@kwarg error_message: str = ''
+---@return feature
+
+--- Returns whether the feature was set to `'enabled'`
+---@method enabled()
+---@scope feature
+---@return bool
+
+--- Returns the object itself if the value is true; an error if the object is `'enabled'` and the value is false; a disabled feature if the object is `'auto'` or `'disabled'` and the value is false.
+---@method require
+---@scope feature
+---@param value: bool = ...
+---@kwarg error_message: str = ''
+---@return feature

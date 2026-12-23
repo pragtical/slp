@@ -1,0 +1,14 @@
+--- Include the string and fingering information in a chord repetition.
+--- Arguments `((list? '()) ly:music?)`.
+---@function chordRepeats(event-types, music)
+---@syntax \chordRepeats event-types music
+
+--- Include the string and fingering information in a chord repetition.
+--- Arguments `((list? '()) ly:music?)`.
+---@function tabChordRepeats(event-types, music)
+---@syntax \tabChordRepeats event-types music
+
+--- Include the string and fingering information in a chord repetition.
+--- Arguments `()`.
+---@function tabChordRepetition()
+---@syntax \tabChordRepetition 

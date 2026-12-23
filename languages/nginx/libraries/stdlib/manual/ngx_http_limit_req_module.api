@@ -1,0 +1,29 @@
+--- Sets the shared memory zone and the maximum burst size of requests. If the requests rate exceeds the rate configured for a zone, their processing is delayed such that requests are processed at a defined rate. Excessive requests are delayed until their number exceeds the maximum burst size in which case the request is terminated with an error. By default, the maximum burst size is equal to zero. For example, the directives
+--- Valid contexts: `http, server, location`.
+---@directive limit_req
+---@syntax limit_req zone=name [burst=number] [nodelay | delay=number];
+
+--- This directive appeared in version 1.17.1.
+--- Valid contexts: `http, server, location`.
+---@directive limit_req_dry_run
+---@syntax limit_req_dry_run on | off;
+
+--- This directive appeared in version 0.8.18.
+--- Valid contexts: `http, server, location`.
+---@directive limit_req_log_level
+---@syntax limit_req_log_level info | notice | warn | error;
+
+--- This directive appeared in version 1.3.15.
+--- Valid contexts: `http, server, location`.
+---@directive limit_req_status
+---@syntax limit_req_status code;
+
+--- Sets parameters for a shared memory zone that will keep states for various keys. In particular, the state stores the current number of excessive requests. The key can contain text, variables, and their combination. Requests with an empty key value are not accounted.
+--- Valid contexts: `http`.
+---@directive limit_req_zone
+---@syntax limit_req_zone key zone=name:size rate=rate [sync];
+
+--- Sets the shared memory zone and the maximum burst size of requests. If the requests rate exceeds the rate configured for a zone, their processing is delayed such that requests are processed at a defined rate. Excessive requests are delayed until their number exceeds the maximum burst size in which case the request is terminated with an error. By default, the maximum burst size is equal to zero. For example, the directives
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_limit_req_module
+---@syntax limit_req zone=name [burst=number] [nodelay | delay=number];

@@ -1,0 +1,14 @@
+# Import `runtime` and use `runtime.` to access its exports.
+runtime = import("runtime")
+
+# NumCPU returns how many cores the program may run on, which is the number to
+# size a pool of tau routines with. It never returns less than 1.
+NumCPU = fn() {}
+
+# OS returns the system this was built for, named the way Go names it:
+# "linux", "darwin", "windows", "freebsd", "openbsd", "netbsd".
+OS = fn() {}
+
+# Arch returns the architecture this was built for, again named the way Go
+# names it: "amd64", "arm64", "386", "arm", "riscv64".
+Arch = fn() {}

@@ -1,0 +1,17 @@
+--- Removes the element at the given index of a sequence in a table.
+--- - table: The table.
+--- - index: The index for the value to be removed.
+---@function deli( table, [index] )
+---@syntax deli( table, [index] )
+
+--- Gets a value from persistent cartridge data.
+---@function dget( index )
+---@syntax dget( index )
+
+--- Deletes the first occurrence of a value from a sequence in a table.
+---@function del( table, value )
+---@syntax del( table, value )
+
+--- Sets a value in persistent cartridge data.
+---@function dset( index, value )
+---@syntax dset( index, value )

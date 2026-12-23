@@ -1,0 +1,169 @@
+--- Enable end-of-line comments in legacy scripts where same-line comments were disabled.
+--- `#AllowSameLineComments` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_AllowSameLineComments.htm)
+---@keyword #AllowSameLineComments
+---@syntax #AllowSameLineComments
+
+--- Set the maximum wait in milliseconds for another application to release the clipboard.
+--- `#ClipboardTimeout Milliseconds` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_ClipboardTimeout.htm)
+---@keyword #ClipboardTimeout
+---@syntax #ClipboardTimeout Milliseconds
+
+--- Change the character sequence that starts a comment in the script.
+--- `#CommentFlag NewString` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_CommentFlag.htm)
+---@keyword #CommentFlag
+---@syntax #CommentFlag NewString
+
+--- Send load-time error messages to standard output for use by a calling program.
+--- `#ErrorStdOut [Encoding]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_ErrorStdOut.htm)
+---@keyword #ErrorStdOut
+---@syntax #ErrorStdOut [Encoding]
+
+--- Change the escape character used in subsequent source text.
+--- `#EscapeChar NewChar` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_EscapeChar.htm)
+---@keyword #EscapeChar
+---@syntax #EscapeChar NewChar
+
+--- Choose the time window in milliseconds used with MaxHotkeysPerInterval.
+--- `#HotkeyInterval Milliseconds` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_HotkeyInterval.htm)
+---@keyword #HotkeyInterval
+---@syntax #HotkeyInterval Milliseconds
+
+--- Set how long the script waits before treating hotkey modifiers as released.
+--- `#HotkeyModifierTimeout Milliseconds` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_HotkeyModifierTimeout.htm)
+---@keyword #HotkeyModifierTimeout
+---@syntax #HotkeyModifierTimeout Milliseconds
+
+--- Set default options for subsequent hotstrings, or replace the ending character list.
+--- `#Hotstring NoMouse` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_Hotstring.htm)
+---@keyword #Hotstring
+---@syntax #Hotstring NoMouse
+
+--- Limit following hotkeys and hotstrings to an expression. Use a bare directive to end the context.
+--- `#If [Expression]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_If.htm)
+---@keyword #If
+---@syntax #If [Expression]
+
+--- Limit the time allowed to evaluate a hotkey context expression.
+--- `#IfTimeout Timeout` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_IfTimeout.htm)
+---@keyword #IfTimeout
+---@syntax #IfTimeout Timeout
+
+--- Enable following hotkeys only when a matching window is active.
+--- `#IfWinActive [WinTitle, WinText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_IfWinActive.htm)
+---@keyword #IfWinActive
+---@syntax #IfWinActive [WinTitle, WinText]
+
+--- Enable following hotkeys when a matching window exists, even if it is inactive.
+--- `#IfWinExist [WinTitle, WinText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_IfWinActive.htm)
+---@keyword #IfWinExist
+---@syntax #IfWinExist [WinTitle, WinText]
+
+--- Enable following hotkeys when the active window does not match.
+--- `#IfWinNotActive [WinTitle, WinText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_IfWinActive.htm)
+---@keyword #IfWinNotActive
+---@syntax #IfWinNotActive [WinTitle, WinText]
+
+--- Enable following hotkeys only while no matching window exists.
+--- `#IfWinNotExist [WinTitle, WinText]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_IfWinActive.htm)
+---@keyword #IfWinNotExist
+---@syntax #IfWinNotExist [WinTitle, WinText]
+
+--- Read a file at this location when the script loads. Repeated includes are normally ignored.
+--- `#Include FileOrDirName` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_Include.htm)
+---@keyword #Include
+---@syntax #Include FileOrDirName
+
+--- Include a file even when the script has already read it.
+--- `#IncludeAgain FileOrDirName` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_Include.htm)
+---@keyword #IncludeAgain
+---@syntax #IncludeAgain FileOrDirName
+
+--- Set the minimum input level used by subsequent hook hotkeys and hotstrings.
+--- `#InputLevel [Level]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_InputLevel.htm)
+---@keyword #InputLevel
+---@syntax #InputLevel [Level]
+
+--- Install the keyboard hook even if no current hotkey requires it.
+--- `#InstallKeybdHook` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_InstallKeybdHook.htm)
+---@keyword #InstallKeybdHook
+---@syntax #InstallKeybdHook
+
+--- Install the mouse hook for physical button tracking and input history.
+--- `#InstallMouseHook` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_InstallMouseHook.htm)
+---@keyword #InstallMouseHook
+---@syntax #InstallMouseHook
+
+--- Set how many recent input events to retain. Specify zero to disable recording.
+--- `#KeyHistory MaxEvents` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_KeyHistory.htm)
+---@keyword #KeyHistory
+---@syntax #KeyHistory MaxEvents
+
+--- Set the hotkey activation limit that triggers a warning within the configured interval.
+--- `#MaxHotkeysPerInterval Value` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_MaxHotkeysPerInterval.htm)
+---@keyword #MaxHotkeysPerInterval
+---@syntax #MaxHotkeysPerInterval Value
+
+--- Set the legacy per-variable memory limit in megabytes.
+--- `#MaxMem Megabytes` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_MaxMem.htm)
+---@keyword #MaxMem
+---@syntax #MaxMem Megabytes
+
+--- Limit how many script threads can be active at the same time.
+--- `#MaxThreads Value` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_MaxThreads.htm)
+---@keyword #MaxThreads
+---@syntax #MaxThreads Value
+
+--- Choose whether to buffer a hotkey press while that hotkey is already at its thread limit.
+--- `#MaxThreadsBuffer OnOff` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_MaxThreadsBuffer.htm)
+---@keyword #MaxThreadsBuffer
+---@syntax #MaxThreadsBuffer OnOff
+
+--- Limit simultaneous invocations of each following hotkey.
+--- `#MaxThreadsPerHotkey Value` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_MaxThreadsPerHotkey.htm)
+---@keyword #MaxThreadsPerHotkey
+---@syntax #MaxThreadsPerHotkey Value
+
+--- Choose the key used to prevent unintended menu activation during modifier hotkeys.
+--- `#MenuMaskKey KeyName` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_MenuMaskKey.htm)
+---@keyword #MenuMaskKey
+---@syntax #MenuMaskKey KeyName
+
+--- Prevent an unset script variable from falling back to the process environment.
+--- `#NoEnv` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_NoEnv.htm)
+---@keyword #NoEnv
+---@syntax #NoEnv
+
+--- Start without a notification area icon. Provide another way to exit the script.
+--- `#NoTrayIcon` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_NoTrayIcon.htm)
+---@keyword #NoTrayIcon
+---@syntax #NoTrayIcon
+
+--- Keep the script running after the auto-execute section finishes.
+--- `#Persistent` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_Persistent.htm)
+---@keyword #Persistent
+---@syntax #Persistent
+
+--- Specify the interpreter version needed to load this script.
+--- `#Requires Requirement` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_Requires.htm)
+---@keyword #Requires
+---@syntax #Requires Requirement
+
+--- Choose how to handle starting another copy of the same script.
+--- `#SingleInstance [Force|Ignore|Prompt|Off]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_SingleInstance.htm)
+---@keyword #SingleInstance
+---@syntax #SingleInstance [Force|Ignore|Prompt|Off]
+
+--- Force subsequent keyboard hotkeys to use the keyboard hook.
+--- `#UseHook [OnOff]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_UseHook.htm)
+---@keyword #UseHook
+---@syntax #UseHook [OnOff]
+
+--- Enable selected warnings, including reads of uninitialized variables.
+--- `#Warn [WarningType, WarningMode]` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_Warn.htm)
+---@keyword #Warn
+---@syntax #Warn [WarningType, WarningMode]
+
+--- Use the alternate activation method when switching between windows.
+--- `#WinActivateForce` · [v1 reference](https://www.autohotkey.com/docs/v1/lib/_WinActivateForce.htm)
+---@keyword #WinActivateForce
+---@syntax #WinActivateForce

@@ -1,0 +1,14 @@
+--- Enables validation of user name and password using the “HTTP Basic Authentication” protocol. The specified parameter is used as a realm. Parameter value can contain variables (1.3.10, 1.2.7). The special value off cancels the effect of the auth_basic directive inherited from the previous configuration level.
+--- Valid contexts: `http, server, location, limit_except`.
+---@directive auth_basic
+---@syntax auth_basic string | off;
+
+--- Specifies a file that keeps user names and passwords, in the following format:
+--- Valid contexts: `http, server, location, limit_except`.
+---@directive auth_basic_user_file
+---@syntax auth_basic_user_file file;
+
+--- Enables validation of user name and password using the “HTTP Basic Authentication” protocol. The specified parameter is used as a realm. Parameter value can contain variables (1.3.10, 1.2.7). The special value off cancels the effect of the auth_basic directive inherited from the previous configuration level.
+--- Valid contexts: `http, server, location, limit_except`.
+---@directive ngx_http_auth_basic_module
+---@syntax auth_basic string | off;

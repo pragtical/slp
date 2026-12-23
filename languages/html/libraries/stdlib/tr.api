@@ -1,0 +1,6 @@
+--- The tr element represents a row of cells in a table.
+---@element tr
+
+--- A `DOMString` which specifies how the cell's context should be aligned horizontally within the cells in the row; this is shorthand for using `align` on every cell in the row individually.
+---@attribute align
+---@scope tr

@@ -1,0 +1,77 @@
+--- Divide xs1 by xs2, and store the result in xd. The remainder is discarded.
+---@instruction div
+---@syntax div xd, xs1, xs2
+---@provider RISC-V · M
+---@example div a0, a1, a2
+
+--- Divide unsigned values in xs1 by xs2, and store the result in xd.
+---@instruction divu
+---@syntax divu xd, xs1, xs2
+---@provider RISC-V · M
+---@example divu a0, a1, a2
+
+--- Divide the unsigned 32-bit values in xs1 and xs2, and store the sign-extended result in xd.
+---@instruction divuw
+---@syntax divuw xd, xs1, xs2
+---@provider RISC-V · M · RV64
+---@example divuw a0, a1, a2
+
+--- Divide the lower 32-bits of register xs1 by the lower 32-bits of register xs2, and store the sign-extended result in xd.
+---@instruction divw
+---@syntax divw xd, xs1, xs2
+---@provider RISC-V · M · RV64
+---@example divw a0, a1, a2
+
+--- MUL performs an XLEN-bitxXLEN-bit multiplication of `xs1` by `xs2` and places the lower XLEN bits in the destination register. Any overflow is thrown away.
+---@instruction mul
+---@syntax mul xd, xs1, xs2
+---@provider RISC-V · M
+---@example mul a0, a1, a2
+
+--- Multiply the signed values in xs1 to xs2, and store the upper half of the result in xd. The lower half is thrown away.
+---@instruction mulh
+---@syntax mulh xd, xs1, xs2
+---@provider RISC-V · M
+---@example mulh a0, a1, a2
+
+--- Multiply the signed value in xs1 by the unsigned value in xs2, and store the upper half of the result in xd. The lower half is thrown away.
+---@instruction mulhsu
+---@syntax mulhsu xd, xs1, xs2
+---@provider RISC-V · M
+---@example mulhsu a0, a1, a2
+
+--- Multiply the unsigned values in xs1 to xs2, and store the upper half of the result in xd. The lower half is thrown away.
+---@instruction mulhu
+---@syntax mulhu xd, xs1, xs2
+---@provider RISC-V · M
+---@example mulhu a0, a1, a2
+
+--- Multiplies the lower 32 bits of the source registers, placing the sign-extension of the lower 32 bits of the result into the destination register.
+---@instruction mulw
+---@syntax mulw xd, xs1, xs2
+---@provider RISC-V · M · RV64
+---@example mulw a0, a1, a2
+
+--- Calculate the remainder of signed division of xs1 by xs2, and store the result in xd.
+---@instruction rem
+---@syntax rem xd, xs1, xs2
+---@provider RISC-V · M
+---@example rem a0, a1, a2
+
+--- Calculate the remainder of unsigned division of xs1 by xs2, and store the result in xd.
+---@instruction remu
+---@syntax remu xd, xs1, xs2
+---@provider RISC-V · M
+---@example remu a0, a1, a2
+
+--- Calculate the remainder of unsigned division of the 32-bit values in xs1 by xs2, and store the sign-extended result in xd.
+---@instruction remuw
+---@syntax remuw xd, xs1, xs2
+---@provider RISC-V · M · RV64
+---@example remuw a0, a1, a2
+
+--- Calculate the remainder of signed division of the 32-bit values xs1 by xs2, and store the sign-extended result in xd.
+---@instruction remw
+---@syntax remw xd, xs1, xs2
+---@provider RISC-V · M · RV64
+---@example remw a0, a1, a2

@@ -1,0 +1,39 @@
+--- Cipher Suite available for negotiation in SSL handshake
+--- Module `mod_ssl`. Requires `AllowOverride AuthConfig`.
+---@directive SSLCipherSuite
+---@syntax SSLCipherSuite [protocol] cipher-spec
+
+--- Configure various SSL engine run-time options
+--- Module `mod_ssl`. Requires `AllowOverride Options`.
+---@directive SSLOptions
+---@syntax SSLOptions [+|-]option ...
+
+--- Set the size for the SSL renegotiation buffer
+--- Module `mod_ssl`. Requires `AllowOverride AuthConfig`.
+---@directive SSLRenegBufferSize
+---@syntax SSLRenegBufferSize bytes
+
+--- Allow access only when an arbitrarily complex boolean expression is true
+--- Module `mod_ssl`. Requires `AllowOverride AuthConfig`.
+---@directive SSLRequire
+---@syntax SSLRequire expression
+
+--- Deny access when SSL is not used for the HTTP request
+--- Module `mod_ssl`. Requires `AllowOverride AuthConfig`.
+---@directive SSLRequireSSL
+---@syntax SSLRequireSSL
+
+--- Variable name to determine user name
+--- Module `mod_ssl`. Requires `AllowOverride AuthConfig`.
+---@directive SSLUserName
+---@syntax SSLUserName varname
+
+--- Type of Client Certificate verification
+--- Module `mod_ssl`. Requires `AllowOverride AuthConfig`.
+---@directive SSLVerifyClient
+---@syntax SSLVerifyClient level
+
+--- Maximum depth of CA Certificates in Client Certificate verification
+--- Module `mod_ssl`. Requires `AllowOverride AuthConfig`.
+---@directive SSLVerifyDepth
+---@syntax SSLVerifyDepth number

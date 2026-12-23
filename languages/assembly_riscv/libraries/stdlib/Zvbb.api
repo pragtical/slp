@@ -1,0 +1,41 @@
+--- Reverses the bit order within each element of vector register vs2, storing results in vector register vd according to mask vm. This is equivalent to a bit-level reversal of each element.
+---@instruction vbrev.v
+---@syntax vbrev.v vd, vs2[, v0.t]
+---@provider RISC-V · Zvbb
+---@example vbrev.v v8, v24, v0.t
+
+--- Counts the number of leading zero bits in each element of vector register vs2, storing results in vector register vd according to mask vm. For zero elements, returns the element width.
+---@instruction vclz.v
+---@syntax vclz.v vd, vs2[, v0.t]
+---@provider RISC-V · Zvbb
+---@example vclz.v v8, v24, v0.t
+
+--- Counts the number of set bits (population count) in each element of vector register vs2, storing results in vector register vd according to mask vm.
+---@instruction vcpop.v
+---@syntax vcpop.v vd, vs2[, v0.t]
+---@provider RISC-V · Zvbb
+---@example vcpop.v v8, v24, v0.t
+
+--- Counts the number of trailing zero bits in each element of vector register vs2, storing results in vector register vd according to mask vm. For zero elements, returns the element width.
+---@instruction vctz.v
+---@syntax vctz.v vd, vs2[, v0.t]
+---@provider RISC-V · Zvbb
+---@example vctz.v v8, v24, v0.t
+
+--- Performs a widening shift left logical operation on each element in vector register vs2 by the immediate shift amount, storing double-width results in vector register vd according to mask vm.
+---@instruction vwsll.vi
+---@syntax vwsll.vi vd, vs2, imm[, v0.t]
+---@provider RISC-V · Zvbb
+---@example vwsll.vi v8, v24, 1, v0.t
+
+--- Performs a widening shift left logical operation on each element in vector register vs2 by the shift amount in vector register vs1, storing double-width results in vector register vd according to mask vm.
+---@instruction vwsll.vv
+---@syntax vwsll.vv vd, vs2, vs1[, v0.t]
+---@provider RISC-V · Zvbb
+---@example vwsll.vv v8, v24, v16, v0.t
+
+--- Performs a widening shift left logical operation on each element in vector register vs2 by the shift amount in scalar register xs1, storing double-width results in vector register vd according to mask vm.
+---@instruction vwsll.vx
+---@syntax vwsll.vx vd, vs2, xs1[, v0.t]
+---@provider RISC-V · Zvbb
+---@example vwsll.vx v8, v24, a1, v0.t

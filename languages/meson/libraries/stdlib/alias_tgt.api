@@ -1,0 +1,4 @@
+--- Opaque object returned by `alias_target`.
+---@class alias_tgt
+---@container alias_tgt
+---@extends tgt

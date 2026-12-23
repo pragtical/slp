@@ -1,0 +1,35 @@
+<*
+  Use `import std::collections::list_common;` for list common support. The module provides `list_to_aligned_array`, `list_to_array`, `list_compact` and `list_remove_if`.
+*>
+module std::collections::list_common;
+
+  <*
+    IMPORTANT The returned array must be freed using free_aligned.
+  *>
+  macro list_to_aligned_array($Type, self, Allocator allocator);
+  <*
+    Convert list to array. The allocator determines the lifetime of the returned storage.
+  *>
+  macro list_to_array($Type, self, Allocator allocator);
+
+  <*
+    Single pass, stable compaction: removes all null entries.
+  *>
+  macro sz list_compact(self);
+  <*
+    Remove entries selected by the predicate while preserving the order of retained entries.
+  *>
+  macro sz list_remove_if(self, filter, bool $invert);
+
+  <*
+    Single pass, stable removal of all entries equal to value.
+  *>
+  macro sz list_remove_item(self, value);
+  <*
+    Remove entries selected by the predicate while preserving the order of retained entries.
+  *>
+  macro sz list_remove_using_test(self, filter, bool $invert, ctx);
+  <*
+    List reverse for `collections/list_common`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/list_common.c3#L22)
+  *>
+  macro void list_reverse(self);

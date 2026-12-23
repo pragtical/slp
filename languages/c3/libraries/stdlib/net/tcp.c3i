@@ -1,0 +1,64 @@
+<*
+  Use `import std::net::tcp;` for TCP support. The module provides `listen`, `listen_to`, `accept` and `connect`.
+*>
+module std::net::tcp;
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn TcpServerSocket? listen(String host, int port, int backlog, SocketOption... options, IpProtocol ip_protocol = UNSPECIFIED);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn TcpServerSocket? listen_to(AddrInfo* ai, int backlog, SocketOption... options);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn TcpSocket? accept(TcpServerSocket* server_socket);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn TcpSocket? connect(String host, int port, Duration timeout = time::DURATION_ZERO, SocketOption... options, IpProtocol ip_protocol = UNSPECIFIED);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn TcpSocket? connect_async(String host, int port, SocketOption... options, IpProtocol ip_protocol = UNSPECIFIED);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn TcpSocket? connect_async_to(AddrInfo* ai, SocketOption... options);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn TcpSocket? connect_to(AddrInfo* ai, SocketOption... options);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn TcpSocketPair*? TcpSocketPair.init(&self);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  fn void? TcpSocketPair.destroy(&self);
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  struct TcpSocketPair;
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  typedef TcpServerSocket;
+
+  <*
+    Availability: `@feat(WIN32, POSIX)`.
+  *>
+  typedef TcpSocket;

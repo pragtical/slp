@@ -1,0 +1,4 @@
+--- Enable tracking of time to first byte (TTFB)
+--- Module `mod_logio`. Requires `AllowOverride All`.
+---@directive LogIOTrackTTFB
+---@syntax LogIOTrackTTFB ON|OFF

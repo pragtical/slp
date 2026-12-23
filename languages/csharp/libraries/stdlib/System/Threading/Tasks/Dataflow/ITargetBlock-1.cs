@@ -1,0 +1,14 @@
+using System.Threading.Tasks.Dataflow;
+
+/// <summary>Represents a dataflow block that is a target for data.</summary>
+public interface ITargetBlock<TInput> {
+
+  /// <summary>Offers a message to the `System.Threading.Tasks.Dataflow.ITargetBlock`, giving the target the opportunity to consume or postpone the message.</summary>
+  /// <param name="messageHeader">A `System.Threading.Tasks.Dataflow.DataflowMessageHeader` instance that represents the header of the message being offered.</param>
+  /// <param name="messageValue">The value of the message being offered.</param>
+  /// <param name="source">The `System.Threading.Tasks.Dataflow.ISourceBlock` offering the message. This may be null.</param>
+  /// <param name="consumeToAccept">Set to `true` to instruct the target to call `System.Threading.Tasks.Dataflow.ISourceBlock.ConsumeMessage(System.Threading.Tasks.Dataflow.DataflowMessageHeader,System.Threading.Tasks.Dataflow.ITargetBlock{},System.Boolean@)` synchronously during the call to `System.Threading.Tasks.Dataflow.ITargetBlock.OfferMessage(System.Threading.Tasks.Dataflow.DataflowMessageHeader,,System.Threading.Tasks.Dataflow.ISourceBlock{},System.Boolean)`, prior to returning `System.Threading.Tasks.Dataflow.DataflowMessageStatus.Accepted`, in order to consume the message.</param>
+  /// <exception cref="T:System.ArgumentException">The `messageHeader` is not valid. -or- `consumeToAccept` may only be true if provided with a non-null `source`.</exception>
+  /// <returns>The status of the offered message. If the message was accepted by the target, `System.Threading.Tasks.Dataflow.DataflowMessageStatus.Accepted` is returned, and the source should no longer use the offered message, because it is now owned by the target. If the message was postponed by the target, `System.Threading.Tasks.Dataflow.DataflowMessageStatus.Postponed` is returned as a notification that the target may later attempt to consume or reserve the message; in the meantime, the source still owns the message and may offer it to other blocks. If the target would have otherwise postponed message, but source was `null`, `System.Threading.Tasks.Dataflow.DataflowMessageStatus.Declined` is instead returned. If the target tried to accept the message but missed it due to the source delivering the message to another target or simply discarding it, `System.Threading.Tasks.Dataflow.DataflowMessageStatus.NotAvailable` is returned. If the target chose not to accept the message, `System.Threading.Tasks.Dataflow.DataflowMessageStatus.Declined` is returned. If the target chose not to accept the message and will never accept another message from this source, `System.Threading.Tasks.Dataflow.DataflowMessageStatus.DecliningPermanently` is returned.</returns>
+  public DataflowMessageStatus OfferMessage(DataflowMessageHeader messageHeader, TInput messageValue, ISourceBlock<TInput> source, bool consumeToAccept);
+}

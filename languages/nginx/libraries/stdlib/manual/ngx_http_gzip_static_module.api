@@ -1,0 +1,9 @@
+--- Enables (“on”) or disables (“off”) checking the existence of precompressed files. The following directives are also taken into account: gzip_http_version, gzip_proxied, gzip_disable, and gzip_vary.
+--- Valid contexts: `http, server, location`.
+---@directive gzip_static
+---@syntax gzip_static on | off | always;
+
+--- Enables (“on”) or disables (“off”) checking the existence of precompressed files. The following directives are also taken into account: gzip_http_version, gzip_proxied, gzip_disable, and gzip_vary.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_gzip_static_module
+---@syntax gzip_static on | off | always;

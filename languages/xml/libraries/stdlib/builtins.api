@@ -1,0 +1,21 @@
+--- Default XML namespace for this element and its descendants.
+---@attribute xmlns
+
+--- Natural language of the element content.
+---@attribute xml:lang
+
+--- Whitespace handling inherited by descendants.
+---@attribute xml:space
+
+--- Base URI for relative references.
+---@attribute xml:base
+
+--- Control whitespace processing.
+---@property xml:space
+---@value default
+---@value preserve
+
+--- Declare whether external declarations affect the XML document.
+---@property standalone
+---@value yes
+---@value no

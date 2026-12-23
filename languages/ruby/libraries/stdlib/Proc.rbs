@@ -1,0 +1,51 @@
+# A `Proc` object is an encapsulation of a block of code, which can be stored in a local variable, passed to a method or another Proc, and can be called. Proc is an essential concept in Ruby and a core of its functional programming features.
+class Proc
+
+  # Creates a new Proc object, bound to the current context.
+  def self.new: () { (?) -> untyped } -> Proc
+
+  # Copy the receiver while retaining singleton methods and, by default, its frozen state.
+  def clone: () -> Proc
+
+  # Return a shallow copy. Immutable numbers can return themselves.
+  def dup: () -> Proc
+
+  # Alias for `call`. Invokes the block, setting the block's parameters to the values in *params* using something close to method calling semantics. Returns the value of the last expression evaluated in the block.
+  def yield: (?) -> untyped
+
+  # Alias for `==`. Two procs are the same if, and only if, they were created from the same code block.
+  def eql?: (untyped other) -> bool
+
+  # Returns the number of mandatory arguments.
+  def arity: () -> Integer
+
+  # Returns the binding associated with *prc*.
+  def binding: () -> Binding
+
+  # Invokes the block, setting the block's parameters to the values in *params* using something close to method calling semantics. Returns the value of the last expression evaluated in the block.
+  def call: (?) -> untyped
+
+  # Returns a curried proc. If the optional *arity* argument is given, it determines the number of arguments. A curried proc receives some arguments. If a sufficient number of arguments are supplied, it passes the supplied arguments to the original proc and returns the result. Otherwise, returns another curried proc that takes the rest of arguments.
+  def curry: (?int? arity) -> Proc
+
+  # Returns a hash value corresponding to proc body.
+  def hash: () -> Integer
+
+  # Returns `true` if a Proc object is lambda. `false` if non-lambda.
+  def lambda?: () -> bool
+
+  # Returns the parameter information of this proc. If the lambda keyword is provided and not nil, treats the proc as a lambda if true and as a non-lambda if false.
+  def parameters: (?lambda: boolish) -> Method::param_types
+
+  # Returns the Ruby source filename and line number containing this proc or `nil` if this proc was not defined in Ruby (i.e. native).
+  def source_location: () -> [ String, Integer ]?
+
+  # Part of the protocol for converting objects to Proc objects. Instances of class Proc simply return themselves.
+  def to_proc: () -> Proc
+
+  # Returns the unique identifier for this proc, along with an indication of where the proc was defined.
+  def to_s: () -> String
+
+  # Alias for `to_s`. Returns the unique identifier for this proc, along with an indication of where the proc was defined.
+  def inspect: () -> ::String
+end

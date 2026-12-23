@@ -1,0 +1,29 @@
+--- Separate authors with `and`.
+---@property author
+
+--- Work title. Use braces to preserve capitalization.
+---@property title
+
+--- Publication year.
+---@property year
+
+--- Periodical that published the article.
+---@property journal
+
+--- Title of the containing book or proceedings.
+---@property booktitle
+
+--- Journal or series volume.
+---@property volume
+
+--- Use a double hyphen for a page range.
+---@property pages
+
+--- Digital object identifier.
+---@property doi
+
+--- Organization that published the work.
+---@property publisher
+
+--- Editor names in author-list format.
+---@property editor

@@ -1,0 +1,24 @@
+--- Sets a string to replace and a replacement string. The string to replace is matched ignoring the case. The string to replace (1.9.4) and replacement string can contain variables. Several sub_filter directives can be specified on the same configuration level (1.9.4). These directives are inherited from the previous configuration level if and only if there are no sub_filter directives defined on the current level.
+--- Valid contexts: `http, server, location`.
+---@directive ngx_http_sub_module
+---@syntax sub_filter string replacement;
+
+--- Sets a string to replace and a replacement string. The string to replace is matched ignoring the case. The string to replace (1.9.4) and replacement string can contain variables. Several sub_filter directives can be specified on the same configuration level (1.9.4). These directives are inherited from the previous configuration level if and only if there are no sub_filter directives defined on the current level.
+--- Valid contexts: `http, server, location`.
+---@directive sub_filter
+---@syntax sub_filter string replacement;
+
+--- This directive appeared in version 1.5.1.
+--- Valid contexts: `http, server, location`.
+---@directive sub_filter_last_modified
+---@syntax sub_filter_last_modified on | off;
+
+--- Indicates whether to look for each string to replace once or repeatedly.
+--- Valid contexts: `http, server, location`.
+---@directive sub_filter_once
+---@syntax sub_filter_once on | off;
+
+--- Enables string replacement in responses with the specified MIME types in addition to “text/html”. The special value “*” matches any MIME type (0.8.29).
+--- Valid contexts: `http, server, location`.
+---@directive sub_filter_types
+---@syntax sub_filter_types mime-type ...;

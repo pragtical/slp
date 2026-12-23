@@ -1,0 +1,17 @@
+--- Converts FP32 floating-point elements in vector register vs2 to OFP8 elements and stores the results in vector register vd according to mask vm. Results are rounded using the dynamic floating-point rounding mode.
+---@instruction vfncvt.f.f.q
+---@syntax vfncvt.f.f.q vd, vs2[, v0.t]
+---@provider RISC-V · Zvfofp8min 0.9.0 (development)
+---@example vfncvt.f.f.q v8, v24, v0.t
+
+--- Converts FP32 floating-point elements in vector register vs2 to OFP8 elements and stores the results in vector register vd according to mask vm. Infinite results are converted to the maximum-magnitude finite value of the same sign.
+---@instruction vfncvt.sat.f.f.q
+---@syntax vfncvt.sat.f.f.q vd, vs2[, v0.t]
+---@provider RISC-V · Zvfofp8min 0.9.0 (development)
+---@example vfncvt.sat.f.f.q v8, v24, v0.t
+
+--- Converts BFloat16 floating-point elements in vector register vs2 to OFP8 elements and stores the results in vector register vd according to mask vm. Infinite results are converted to the maximum-magnitude finite value of the same sign.
+---@instruction vfncvtbf16.sat.f.f.w
+---@syntax vfncvtbf16.sat.f.f.w vd, vs2[, v0.t]
+---@provider RISC-V · Zvfofp8min 0.9.0 (development)
+---@example vfncvtbf16.sat.f.f.w v8, v24, v0.t

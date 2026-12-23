@@ -1,0 +1,9 @@
+--- Specifies a value to send to the client. The value can contain text, variables, and their combination.
+--- Valid contexts: `server`.
+---@directive ngx_stream_return_module
+---@syntax return value;
+
+--- Specifies a value to send to the client. The value can contain text, variables, and their combination.
+--- Valid contexts: `server`.
+---@directive return
+---@syntax return value;

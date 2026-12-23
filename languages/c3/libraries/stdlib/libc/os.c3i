@@ -1,0 +1,18 @@
+<*
+Use `import libc::os;` to access the target-specific declarations supported by your build.
+*>
+module libc::os;
+
+  <*
+    Call `errno` from `libc::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN, FREEBSD)` or `@feat(LINUX, EMSCRIPTEN)` or `@feat(OPENBSD, NETBSD)` or `@feat(WIN32)`.
+  *>
+  macro int errno();
+
+  <*
+    Call `errno_set` from `libc::os`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(ANDROID)` or `@feat(DARWIN, FREEBSD)` or `@feat(LINUX, EMSCRIPTEN)` or `@feat(OPENBSD, NETBSD)` or `@feat(WIN32)`.
+  *>
+  macro void errno_set(int err);

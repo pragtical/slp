@@ -1,0 +1,114 @@
+<*
+  Use `import std::collections::ringbuffer;` for ringbuffer support. The module provides `RingBuffer`.
+*>
+module std::collections::ringbuffer;
+
+  <*
+    @require index >= 0 && index < self.len() : `Access out of bounds`
+  *>
+  fn Type RingBuffer.get(&self, sz index);
+
+  <*
+    @require index >= 0 && index < self.len() : `Access out of bounds`
+  *>
+  fn Type* RingBuffer.get_ref(&self, sz index);
+
+  <*
+    Returns a reference to the element at the start of the ring list.
+  *>
+  fn Type*? RingBuffer.first_ref(&self);
+
+  <*
+    Returns a reference to the element at the end of the ring list.
+  *>
+  fn Type*? RingBuffer.last_ref(&self);
+
+  <*
+    Returns the element at the start of the ring list.
+  *>
+  fn Type? RingBuffer.first(&self);
+
+  <*
+    Returns the element at the end of the ring list.
+  *>
+  fn Type? RingBuffer.last(&self);
+
+  <*
+    Pops the element from the start of the ring list.
+  *>
+  fn Type? RingBuffer.pop_first(&self);
+
+  <*
+    Performs subsequent 'pop' calls and writes the output into 'target'
+    Count of the popped elements calculated by taking the 'min'
+    on the input array length and ring lists's internal length
+
+    @param [out] target : "Slice into which data will be read"
+    @return "The resulting slice"
+  *>
+  fn Type[] RingBuffer.pop_first_into(&self, Type[] target);
+
+  <*
+    Allocates a slice and copies the contents from the ring list in push order.
+    The user is responsible for freeing the memory.
+  *>
+  fn Type[]? RingBuffer.copy_to_array(&self, Allocator alloc);
+
+  <*
+    Tells if the ring list is currently empty.
+  *>
+  fn bool RingBuffer.is_empty(&self);
+
+  <*
+    Tells if the ring list is currently full, it is full 1 slot behind actually being full or we can't detect it.
+  *>
+  fn bool RingBuffer.is_full(&self);
+
+  <*
+    Calculates count of elements in ring list.
+  *>
+  fn sz RingBuffer.len(&self);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? RingBuffer.to_format(&self, Formatter* formatter);
+
+  <*
+    Reset the ring list's length and offset to zero, letting it write new elements over
+    old memory, in effect clearing the accessible contents.
+  *>
+  fn void RingBuffer.clear(&self);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void RingBuffer.init(&self);
+  <*
+    Init from values for `RingBuffer`. Usage: `value.init_from_values(values)`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/collections/ringbuffer.c3#L26)
+  *>
+  fn void RingBuffer.init_from_values(&self, Type[] values);
+
+  <*
+    Pushes a new element to the end of the ring list.
+  *>
+  fn void RingBuffer.push(&self, Type element);
+
+  <*
+    Performs subsequent 'push' calls on each value in the array or slice
+
+    @param [in] array : "Array to push elements from"
+  *>
+  fn void RingBuffer.push_all(&self, Type[] array);
+
+  <*
+    @require index >= 0 && index < self.len() : `Access out of bounds`
+  *>
+  fn void RingBuffer.set(&self, sz index, Type value);
+
+  <*
+    Ring list is a queue-like, FIFO, fixed size (stack allocated) data structure.
+    The useful property of a ring list is that it does not need to have its elements shuffled around (mem::move) when one is consumed by 'pop' operation.
+    User can 'push' indefinitely, but subsequent pushes can override the oldest values.
+    tail - points to the next write location (push).
+    head - points to the current read location (pop).
+  *>
+  struct RingBuffer;

@@ -1,0 +1,27 @@
+require 'allocators.stack'
+
+--- Stack allocator record defined when instantiating the generic `StackAllocator`.
+local StackAllocatorT: type = @record{}
+
+--- Allocates `size` bytes and returns a pointer to the allocated memory block,
+--- advancing the internal stack offset.
+function StackAllocatorT:alloc(size: usize, flags: facultative(usize)): pointer
+
+--- Deallocates the allocated memory block pointed by `p`,
+--- rewinding the internal stack offset by one allocation.
+function StackAllocatorT:dealloc(p: pointer): void
+
+--- Deallocate all allocations,
+--- rewinding the entire internal stack offset.
+function StackAllocatorT:deallocall(): void
+
+--- Changes the size of the memory block pointer by `p` from size `oldsize` bytes to `newsize` bytes,
+--- rewinding or advancing the internal stack offset as necessary.
+function StackAllocatorT:realloc(p: pointer, newsize: usize, oldsize: usize): pointer
+
+--- Generic used to instantiate a stack allocator type in the form of `StackAllocator(SIZE, ALIGN)`.
+---
+--- Argument `SIZE` is the fixed stack buffer size in bytes, must be multiple of `ALIGN`.
+--- Argument `ALIGN` is the default alignment for new allocations,
+--- must be at least 4 and in power of two, in case absent then `8` is used.
+global StackAllocator: type

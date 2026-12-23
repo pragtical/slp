@@ -1,0 +1,20 @@
+<*
+  Use `import std::crypto::aes128;` for aes128 support. The module provides `decrypt`, `encrypt`, `tdecrypt` and `tencrypt`.
+*>
+module std::crypto::aes128;
+  <*
+    Decrypt for `crypto/aes128`. The allocator determines the lifetime of the returned storage. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/crypto/aes_128_192_256.c3#L18)
+  *>
+  fn char[] decrypt(Allocator allocator, char[16]* key, char[aes::BLOCKLEN] iv, char[] data);
+  <*
+    Encrypt for `crypto/aes128`. The allocator determines the lifetime of the returned storage. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/crypto/aes_128_192_256.c3#L5)
+  *>
+  fn char[] encrypt(Allocator allocator, char[16]* key, char[aes::BLOCKLEN] iv, char[] data);
+  <*
+    Returns `decrypt(tmem, key, iv, data)`.
+  *>
+  fn char[] tdecrypt(char[16]* key, char[aes::BLOCKLEN] iv, char[] data);
+  <*
+    Returns `encrypt(tmem, key, iv, data)`.
+  *>
+  fn char[] tencrypt(char[16]* key, char[aes::BLOCKLEN] iv, char[] data);

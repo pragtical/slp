@@ -1,0 +1,24 @@
+--- Sets the URL of the HTTP authentication server. The protocol is described below.
+--- Valid contexts: `mail, server`.
+---@directive auth_http
+---@syntax auth_http URL;
+
+--- Appends the specified header to requests sent to the authentication server. This header can be used as the shared secret to verify that the request comes from nginx. For example:
+--- Valid contexts: `mail, server`.
+---@directive auth_http_header
+---@syntax auth_http_header header value;
+
+--- This directive appeared in version 1.7.11.
+--- Valid contexts: `mail, server`.
+---@directive auth_http_pass_client_cert
+---@syntax auth_http_pass_client_cert on | off;
+
+--- Sets the timeout for communication with the authentication server.
+--- Valid contexts: `mail, server`.
+---@directive auth_http_timeout
+---@syntax auth_http_timeout time;
+
+--- Sets the URL of the HTTP authentication server. The protocol is described below.
+--- Valid contexts: `mail, server`.
+---@directive ngx_mail_auth_http_module
+---@syntax auth_http URL;

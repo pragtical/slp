@@ -1,0 +1,34 @@
+--- Enables or disables processing of SSI commands in responses.
+--- Valid contexts: `http, server, location, if in location`.
+---@directive ngx_http_ssi_module
+---@syntax ssi on | off;
+
+--- Enables or disables processing of SSI commands in responses.
+--- Valid contexts: `http, server, location, if in location`.
+---@directive ssi
+---@syntax ssi on | off;
+
+--- This directive appeared in version 1.5.1.
+--- Valid contexts: `http, server, location`.
+---@directive ssi_last_modified
+---@syntax ssi_last_modified on | off;
+
+--- Sets the minimum size for parts of a response stored on disk, starting from which it makes sense to send them using sendfile.
+--- Valid contexts: `http, server, location`.
+---@directive ssi_min_file_chunk
+---@syntax ssi_min_file_chunk size;
+
+--- If enabled, suppresses the output of the “[an error occurred while processing the directive]” string if an error occurred during SSI processing.
+--- Valid contexts: `http, server, location`.
+---@directive ssi_silent_errors
+---@syntax ssi_silent_errors on | off;
+
+--- Enables processing of SSI commands in responses with the specified MIME types in addition to “text/html”. The special value “*” matches any MIME type (0.8.29).
+--- Valid contexts: `http, server, location`.
+---@directive ssi_types
+---@syntax ssi_types mime-type ...;
+
+--- Sets the maximum length of parameter values in SSI commands.
+--- Valid contexts: `http, server, location`.
+---@directive ssi_value_length
+---@syntax ssi_value_length length;

@@ -1,0 +1,41 @@
+import std/fs;
+
+/// Use `OperationFailedError` from `std/fs`.
+pub struct OperationFailedError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `File` from `std/fs`.
+pub struct File {
+
+  /// Use `File.open(path: string, mode: string := "r")`. Returns `File`. Handle errors with `catch` or propagate them to the caller.
+  pub func open(path: string, mode: string := "r") -> !File;
+
+  /// Writes the byte `b` into the file.
+  pub func write_byte(mut self, b: uint8);
+
+  /// Writes the string `s` into the file.
+  pub func write(mut self, s: string);
+
+  /// Writes the string `s` into the file and appends a '\n' character.
+  pub func writeln(mut self, s: string);
+
+  /// Use `File.write_string_fmt(mut self, s: string, args: ...Stringable)`.
+  pub func write_string_fmt(mut self, s: string, args: ...Stringable);
+
+  /// Use `File.writeln_fmt(mut self, s: string, args: ...Stringable)`.
+  pub func writeln_fmt(mut self, s: string, args: ...Stringable);
+
+  /// Returns the current file contents.
+  pub func read_all(self) -> !string;
+
+  /// Returns true if the file is at end.
+  pub func is_eof(self) -> bool;
+
+  /// Closes the current file.
+  pub func close(mut self);
+
+}

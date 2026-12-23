@@ -1,0 +1,50 @@
+import std/fs;
+
+/// Use `CannotMakeDirectoryError` from `std/fs`.
+pub struct CannotMakeDirectoryError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `CannotMakeFileError` from `std/fs`.
+pub struct CannotMakeFileError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `CouldNotOpenDirectoryError` from `std/fs`.
+pub struct CouldNotOpenDirectoryError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `EmptyStringError` from `std/fs`.
+pub struct EmptyStringError {
+
+  /// Convert the value to `string`.
+  pub func to_string(self) -> string;
+
+}
+
+/// Use `Directory` from `std/fs`.
+pub struct Directory {
+
+  /// Use `Directory.make(path_: string, mode: uint := 0o777)`. Handle errors with `catch` or propagate them to the caller.
+  pub func make(path_: string, mode: uint := 0o777) -> !;
+
+  /// Use `Directory.remove(dir: string)`. Handle errors with `catch` or propagate them to the caller.
+  pub func remove(dir: string) -> !;
+
+  /// Use `Directory.tmp_dir()`. Returns `string`.
+  pub func tmp_dir() -> string;
+
+  /// Use `Directory.walk(path_: string, ext: string := "")`. Returns `[]string`. Handle errors with `catch` or propagate them to the caller.
+  pub func walk(path_: string, ext: string := "") -> ![]string;
+
+}

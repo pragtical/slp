@@ -1,0 +1,23 @@
+--- Begin a comment at the start of a line. Prefix a literal leading hash with a backslash.
+---@keyword #
+
+--- Match a filename starting with an exclamation mark without negating the pattern.
+---@keyword \!
+
+--- Match a literal leading hash in a filename instead of starting a comment.
+---@keyword \#
+
+--- Match one of the listed characters in a single path component. A range such as `[0-9]` matches a digit.
+---@keyword [abc]
+
+--- Match one character outside the given set. Slashes still separate path components.
+---@keyword [!abc]
+
+--- Match at any directory depth. For example, `**/build/` ignores directories named build throughout the tree.
+---@keyword **/
+
+--- Match everything below a directory. For example, `artifacts/**` applies to every nested path.
+---@keyword /**
+
+--- Match paths recursively. Use a trailing slash to restrict a pattern to directories.
+---@keyword **/*

@@ -1,0 +1,3 @@
+--- Default signed integer type.
+---@type integer
+---@container integer

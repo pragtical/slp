@@ -1,0 +1,99 @@
+--- Draws a circle shape, without fill.
+--- - x: The x coordinate of the center of the circle.
+--- - y: The y coordinate of the center of the circle.
+--- - r: The radius of the circle, in pixels. If omitted, the radius will be 4.
+--- - col: The color of the circle and fill. If omitted, the color from the draw state is used.
+---@function circ( x, y, [r,] [col] )
+---@syntax circ( x, y, [r,] [col] )
+
+--- Sets the left-margin cursor position for print().
+--- - x: The x coordinate of the upper left corner of the line. The default is 0.
+--- - y: The y coordinate of the upper left corner of the line. The default is 0.
+--- - col: (Optional) The palette index to set the pen color to.
+--- - return-value: An x,y,c tuple representing the previous cursor position and color.
+---@function cursor( [x,] [y,] [col] )
+---@syntax cursor( [x,] [y,] [col] )
+
+--- Clears the graphics buffer.
+--- - color: A color to use for the background. The default is 0 (black).
+---@function cls( [color] )
+---@syntax cls( [color] )
+
+--- Draws a filled-in circle shape.
+--- - x: The x coordinate of the center of the circle.
+--- - y: The y coordinate of the center of the circle.
+--- - r: The radius of the circle, in pixels. If omitted, the radius will be 4.
+--- - col: The color of the circle and fill. If omitted, the color from the draw state is used.
+---@function circfill( x, y, [r,] [col] )
+---@syntax circfill( x, y, [r,] [col] )
+
+--- Sets the draw color in the draw state.
+---@function color( [col] )
+---@syntax color( [col] )
+
+--- Sets the camera offset in the draw state.
+--- - x: The x offset, in pixels, to subtract from future draw coordinates. (default 0)
+--- - y: The y offset, in pixels, to subtract from future draw coordinates. (default 0)
+--- - return-value: An x,y tuple representing the previous camera offset.
+---@function camera( [x,] [y] )
+---@syntax camera( [x,] [y] )
+
+--- Sets the clipping region in the draw state.
+--- - x: The x coordinate of the upper left corner of the clipping rectangle.
+--- - y: The y coordinate of the upper left corner of the clipping rectangle.
+--- - w: The width of the clipping rectangle, in pixels.
+--- - h: The height of the clipping rectangle, in pixels.
+--- - clip_previous: If true, the new clipping rectangle is formed by clipping it to the area of the one currently specified within the draw state.
+--- - return-value: An x,y,w,h tuple representing the previous clipping rectangle.
+---@function clip( x, y, w, h, [clip_previous] )
+---@syntax clip( x, y, w, h, [clip_previous] )
+
+--- Returns the length of a table, or the number of instances of a value within a table.
+---@function count( tbl, [v] )
+---@syntax count( tbl, [v] )
+
+--- Calculates the cosine of an angle.
+---@function cos( angle )
+---@syntax cos( angle )
+
+--- Returns the nearest integer at or above a number (its "ceiling").
+--- - num: The number.
+--- - return-value: The nearest integer at or above num.
+---@function ceil( num )
+---@syntax ceil( num )
+
+--- Sets up cartridge data for the cart.
+--- - id: A string that is likely to be unique across all PICO-8 carts.
+---@function cartdata( id )
+---@syntax cartdata( id )
+
+--- Tests a coroutine and returns a string representing its status.
+---@function costatus( cor )
+---@syntax costatus( cor )
+
+--- Creates a coroutine from a function.
+--- - func: The function for the coroutine to run.
+--- - return-value: A new coroutine.
+---@function cocreate( func )
+---@syntax cocreate( func )
+
+--- Gets the character(s) corresponding to an ordinal(s) (numeric) value.
+--- - ord [, ord1, ordn]: The ordinal value to be converted to a single-character string. Accepts an array of ordinals and will return a string of characters
+--- - return-value: A string consisting of a single character corresponding to the given ordinal number or a string of characters if an array was provided
+---@function chr()
+---@syntax New in PICO-8 0.2.0.
+
+--- Store a region of memory in the cartridge file, or another cartridge file.
+--- - destaddr: The address of the first byte of the destination in the cartridge.
+--- - sourceaddr: The address of the first byte in memory to copy.
+--- - len: The length of the memory region to copy, as a number of bytes.
+--- - filename: If specified, the filename of a cartridge to which data is written. The default is to write to the currently loaded cartridge.
+---@function cstore( destaddr, sourceaddr, len, [filename] )
+---@syntax cstore( destaddr, sourceaddr, len, [filename] )
+
+--- Starts a coroutine, or resumes a suspended coroutine.
+--- - cor: The coroutine, as created by cocreate().
+--- - ...: The arguments to pass to the coroutine's function or the coroutine's subsequent yields.
+--- - return-values: A boolean indicating whether or not the coroutine is alive. On death, there may be a second value with an exception string.
+---@function coresume( cor, [...] )
+---@syntax coresume( cor, [...] )

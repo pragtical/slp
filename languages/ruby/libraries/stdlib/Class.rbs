@@ -1,0 +1,24 @@
+# Classes in Ruby are first-class objects---each is an instance of class Class.
+class Class < Module
+
+  # Creates a new anonymous (unnamed) class with the given superclass (or Object if no parameter is given). You can give a class a name by assigning the class object to a constant.
+  def initialize: (?Class superclass) ?{ (Class newclass) -> void } -> void
+
+  # Allocates space for a new object of *class*'s class and does not call initialize on the new instance. The returned object must be an instance of *class*.
+  def allocate: () -> untyped
+
+  # Returns the object for which the receiver is the singleton class.
+  def attached_object: () -> untyped
+
+  # Callback invoked whenever a subclass of the current class is created.
+  def inherited: (Class arg0) -> untyped
+
+  # Calls #allocate to create a new object of *class*'s class, then invokes that object's #initialize method, passing it *args*. This is the method that ends up getting called whenever an object is constructed using `.new`.
+  def new: () -> untyped
+
+  # Returns an array of classes where the receiver is the direct superclass of the class, excluding singleton classes. The order of the returned array is not defined.
+  def subclasses: () -> Array[Class]
+
+  # Returns the superclass of *class*, or `nil`.
+  def superclass: () -> Class?
+end

@@ -1,0 +1,907 @@
+--- A minimum required CMake version must be specified.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0000.html)
+---@constant CMP0000
+
+--- `CMAKE_BACKWARDS_COMPATIBILITY` should no longer be used.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0001.html)
+---@constant CMP0001
+
+--- Logical target names must be globally unique.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0002.html)
+---@constant CMP0002
+
+--- Libraries linked via full path no longer produce linker search paths.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0003.html)
+---@constant CMP0003
+
+--- Libraries linked may not have leading or trailing whitespace.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0004.html)
+---@constant CMP0004
+
+--- Preprocessor definition values are now escaped automatically.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0005.html)
+---@constant CMP0005
+
+--- Installing `MACOSX_BUNDLE` targets requires a `BUNDLE DESTINATION`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0006.html)
+---@constant CMP0006
+
+--- list command no longer ignores empty elements.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0007.html)
+---@constant CMP0007
+
+--- Libraries linked by full-path must have a valid library file name.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0008.html)
+---@constant CMP0008
+
+--- FILE GLOB_RECURSE calls should not follow symlinks by default.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0009.html)
+---@constant CMP0009
+
+--- Bad variable reference syntax is an error.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0010.html)
+---@constant CMP0010
+
+--- Included scripts do automatic `cmake_policy` PUSH and POP.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0011.html)
+---@constant CMP0011
+
+--- `if` recognizes numbers and boolean constants.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0012.html)
+---@constant CMP0012
+
+--- Duplicate binary directories are not allowed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0013.html)
+---@constant CMP0013
+
+--- Input directories must have `CMakeLists.txt`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0014.html)
+---@constant CMP0014
+
+--- `link_directories` treats paths relative to the source dir.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0015.html)
+---@constant CMP0015
+
+--- `target_link_libraries` reports error if its only argument is not a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0016.html)
+---@constant CMP0016
+
+--- Prefer files from the CMake module directory when including from there.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0017.html)
+---@constant CMP0017
+
+--- Ignore `CMAKE_SHARED_LIBRARY_<Lang>_FLAGS` variable.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0018.html)
+---@constant CMP0018
+
+--- Do not re-expand variables in include and link information.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0019.html)
+---@constant CMP0019
+
+--- Automatically link Qt executables to `qtmain` target on Windows.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0020.html)
+---@constant CMP0020
+
+--- Fatal error on relative paths in `INCLUDE_DIRECTORIES` target property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0021.html)
+---@constant CMP0021
+
+--- `INTERFACE_LINK_LIBRARIES` defines the link interface.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0022.html)
+---@constant CMP0022
+
+--- Plain and keyword `target_link_libraries` signatures cannot be mixed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0023.html)
+---@constant CMP0023
+
+--- Disallow include export result.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0024.html)
+---@constant CMP0024
+
+--- Compiler id for Apple Clang is now `AppleClang`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0025.html)
+---@constant CMP0025
+
+--- Disallow use of the LOCATION property for build targets.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0026.html)
+---@constant CMP0026
+
+--- Conditionally linked imported targets with missing include directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0027.html)
+---@constant CMP0027
+
+--- Double colon in target name means `ALIAS` or `IMPORTED` target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0028.html)
+---@constant CMP0028
+
+--- The `subdir_depends` command should not be called.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0029.html)
+---@constant CMP0029
+
+--- The `use_mangled_mesa` command should not be called.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0030.html)
+---@constant CMP0030
+
+--- The `load_command` command should not be called.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0031.html)
+---@constant CMP0031
+
+--- The `output_required_files` command should not be called.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0032.html)
+---@constant CMP0032
+
+--- The `export_library_dependencies` command should not be called.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0033.html)
+---@constant CMP0033
+
+--- The `utility_source` command should not be called.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0034.html)
+---@constant CMP0034
+
+--- The `variable_requires` command should not be called.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0035.html)
+---@constant CMP0035
+
+--- The `build_name` command should not be called.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0036.html)
+---@constant CMP0036
+
+--- Target names should not be reserved and should match a validity pattern.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0037.html)
+---@constant CMP0037
+
+--- Targets may not link directly to themselves.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0038.html)
+---@constant CMP0038
+
+--- Utility targets may not have link dependencies.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0039.html)
+---@constant CMP0039
+
+--- The target in the `TARGET` signature of `add_custom_command` must exist and must be defined in the current directory.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0040.html)
+---@constant CMP0040
+
+--- Error on relative include with generator expression.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0041.html)
+---@constant CMP0041
+
+--- `MACOSX_RPATH` is enabled by default.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0042.html)
+---@constant CMP0042
+
+--- Ignore COMPILE_DEFINITIONS_<Config> properties
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0043.html)
+---@constant CMP0043
+
+--- Case sensitive `<LANG>_COMPILER_ID` generator expressions
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0044.html)
+---@constant CMP0044
+
+--- Error on non-existent target in get_target_property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0045.html)
+---@constant CMP0045
+
+--- Error on non-existent dependency in add_dependencies.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0046.html)
+---@constant CMP0046
+
+--- Use `QCC` compiler id for the qcc drivers on QNX.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0047.html)
+---@constant CMP0047
+
+--- The `project` command manages `VERSION` variables.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0048.html)
+---@constant CMP0048
+
+--- Do not expand variables in target source entries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0049.html)
+---@constant CMP0049
+
+--- Disallow add_custom_command SOURCE signatures.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0050.html)
+---@constant CMP0050
+
+--- List `TARGET_OBJECTS` in SOURCES target property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0051.html)
+---@constant CMP0051
+
+--- Reject source and build dirs in installed `INTERFACE_INCLUDE_DIRECTORIES`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0052.html)
+---@constant CMP0052
+
+--- Simplify variable reference and escape sequence evaluation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0053.html)
+---@constant CMP0053
+
+--- Only interpret `if` arguments as variables or keywords when unquoted.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0054.html)
+---@constant CMP0054
+
+--- Strict checking for the `break` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0055.html)
+---@constant CMP0055
+
+--- Honor link flags in `try_compile` source-file signature.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0056.html)
+---@constant CMP0056
+
+--- Support new `if` IN_LIST operator.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0057.html)
+---@constant CMP0057
+
+--- Ninja requires custom command byproducts to be explicit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0058.html)
+---@constant CMP0058
+
+--- Do not treat `DEFINITIONS` as a built-in directory property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0059.html)
+---@constant CMP0059
+
+--- Link libraries by full path even in implicit directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0060.html)
+---@constant CMP0060
+
+--- CTest does not by default tell `make` to ignore errors (`-i`).
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0061.html)
+---@constant CMP0061
+
+--- Disallow `install` of `export` result.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0062.html)
+---@constant CMP0062
+
+--- Honor visibility properties for all target types.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0063.html)
+---@constant CMP0063
+
+--- Recognize `TEST` as a operator for the `if` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0064.html)
+---@constant CMP0064
+
+--- Do not add flags to export symbols from executables without the `ENABLE_EXPORTS` target property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0065.html)
+---@constant CMP0065
+
+--- Honor per-config flags in `try_compile` source-file signature.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0066.html)
+---@constant CMP0066
+
+--- Honor language standard in `try_compile` source-file signature.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0067.html)
+---@constant CMP0067
+
+--- `RPATH` settings on macOS do not affect `install_name`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0068.html)
+---@constant CMP0068
+
+--- `INTERPROCEDURAL_OPTIMIZATION` is enforced when enabled.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0069.html)
+---@constant CMP0069
+
+--- Define `file(GENERATE)` behavior for relative paths.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0070.html)
+---@constant CMP0070
+
+--- Let `AUTOMOC` and `AUTOUIC` process `GENERATED` files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0071.html)
+---@constant CMP0071
+
+--- `FindOpenGL` prefers GLVND by default when available.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0072.html)
+---@constant CMP0072
+
+--- Do not produce legacy `LIB_DEPENDS` cache entries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0073.html)
+---@constant CMP0073
+
+--- `find_package` uses `<PackageName>_ROOT` variables.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0074.html)
+---@constant CMP0074
+
+--- Include file check macros honor `CMAKE_REQUIRED_LIBRARIES`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0075.html)
+---@constant CMP0075
+
+--- The `target_sources` command converts relative paths to absolute.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0076.html)
+---@constant CMP0076
+
+--- `option` honors normal variables.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0077.html)
+---@constant CMP0077
+
+--- `UseSWIG` generates standard target names.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0078.html)
+---@constant CMP0078
+
+--- `target_link_libraries` allows use with targets in other directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0079.html)
+---@constant CMP0079
+
+--- `BundleUtilities` cannot be included at configure time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0080.html)
+---@constant CMP0080
+
+--- Relative paths not allowed in `LINK_DIRECTORIES` target property.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0081.html)
+---@constant CMP0081
+
+--- Install rules from `add_subdirectory` calls are interleaved with those in caller.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0082.html)
+---@constant CMP0082
+
+--- To control generation of Position Independent Executable (`PIE`) or not, some flags are required at link time.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0083.html)
+---@constant CMP0083
+
+--- The `FindQt` module does not exist for `find_package`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0084.html)
+---@constant CMP0084
+
+--- `$<IN_LIST:...>` handles empty list items.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0085.html)
+---@constant CMP0085
+
+--- `UseSWIG` honors `SWIG_MODULE_NAME` via `-module` flag.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0086.html)
+---@constant CMP0086
+
+--- `install(CODE)` and `install(SCRIPT)` support generator expressions.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0087.html)
+---@constant CMP0087
+
+--- `FindBISON` runs bison in `CMAKE_CURRENT_BINARY_DIR` when executing.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0088.html)
+---@constant CMP0088
+
+--- Compiler id for IBM Clang-based XL compilers is now `XLClang`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0089.html)
+---@constant CMP0089
+
+--- `export(PACKAGE)` does not populate package registry by default.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0090.html)
+---@constant CMP0090
+
+--- MSVC runtime library flags are selected by an abstraction.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0091.html)
+---@constant CMP0091
+
+--- MSVC warning flags are not in `CMAKE_<LANG>_FLAGS` by default.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0092.html)
+---@constant CMP0092
+
+--- `FindBoost` reports `Boost_VERSION` in `x.y.z` format.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0093.html)
+---@constant CMP0093
+
+--- Modules `FindPython3`, `FindPython2` and `FindPython` use `LOCATION` for lookup strategy.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0094.html)
+---@constant CMP0094
+
+--- `RPATH` entries are properly escaped in the intermediary CMake install script.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0095.html)
+---@constant CMP0095
+
+--- The `project` command preserves leading zeros in version components.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0096.html)
+---@constant CMP0096
+
+--- `ExternalProject_Add` with `GIT_SUBMODULES ""` initializes no submodules.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0097.html)
+---@constant CMP0097
+
+--- `FindFLEX` runs `flex` in directory `CMAKE_CURRENT_BINARY_DIR` when executing.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0098.html)
+---@constant CMP0098
+
+--- Link properties are transitive over private dependencies of static libraries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0099.html)
+---@constant CMP0099
+
+--- Let `AUTOMOC` and `AUTOUIC` process header files that end with a `.hh` extension.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0100.html)
+---@constant CMP0100
+
+--- `target_compile_options` now always honors the `BEFORE` keyword.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0101.html)
+---@constant CMP0101
+
+--- The `mark_as_advanced` command no longer creates a cache entry if one does not already exist.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0102.html)
+---@constant CMP0102
+
+--- Multiple calls to `export` command with same `FILE` without `APPEND` is no longer allowed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0103.html)
+---@constant CMP0103
+
+--- Initialize `CMAKE_CUDA_ARCHITECTURES` when `CMAKE_CUDA_COMPILER_ID <CMAKE_<LANG>_COMPILER_ID>` is `NVIDIA`. Raise an error if `CUDA_ARCHITECTURES` is empty.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0104.html)
+---@constant CMP0104
+
+--- `LINK_OPTIONS` and `INTERFACE_LINK_OPTIONS` target properties are now used for the device link step.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0105.html)
+---@constant CMP0105
+
+--- The `Documentation` module is removed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0106.html)
+---@constant CMP0106
+
+--- It is not allowed to create an `ALIAS` target with the same name as an another target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0107.html)
+---@constant CMP0107
+
+--- A target is not allowed to link to itself even through an `ALIAS` target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0108.html)
+---@constant CMP0108
+
+--- `find_program` requires permission to execute but not to read.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0109.html)
+---@constant CMP0109
+
+--- `add_test` supports arbitrary characters in test names.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0110.html)
+---@constant CMP0110
+
+--- An imported target missing its location property fails during generation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0111.html)
+---@constant CMP0111
+
+--- Target file component generator expressions do not add target dependencies.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0112.html)
+---@constant CMP0112
+
+--- `Makefile Generators` do not repeat custom commands from target dependencies.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0113.html)
+---@constant CMP0113
+
+--- `ExternalProject` step targets fully adopt their steps.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0114.html)
+---@constant CMP0114
+
+--- Source file extensions must be explicit.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0115.html)
+---@constant CMP0115
+
+--- Ninja generators transform `DEPFILE` s from `add_custom_command`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0116.html)
+---@constant CMP0116
+
+--- MSVC RTTI flag `/GR` is not added to `CMAKE_CXX_FLAGS <CMAKE_<LANG>_FLAGS>` by default.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0117.html)
+---@constant CMP0117
+
+--- `GENERATED` sources may be used across directories without manual marking.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0118.html)
+---@constant CMP0118
+
+--- `LANGUAGE` source file property explicitly compiles as specified language.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0119.html)
+---@constant CMP0119
+
+--- The `WriteCompilerDetectionHeader` module is removed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0120.html)
+---@constant CMP0120
+
+--- The `list` command now detects invalid indices.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0121.html)
+---@constant CMP0121
+
+--- `UseSWIG` use library name conventions for `CSharp` language.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0122.html)
+---@constant CMP0122
+
+--- `ARMClang` cpu/arch compile and link flags must be set explicitly.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0123.html)
+---@constant CMP0123
+
+--- `foreach` loop variables are only available in the loop scope.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0124.html)
+---@constant CMP0124
+
+--- The `find_file`, `find_path`, `find_library` and `find_program` commands cache their result in the variable specified by their first argument. Prior to CMake 3.21, if a cache variable of that name already existed before the call but the cache variable had no type, any non-cache variable of the same name would be discarded and the cache variable was always used (see also `CMP0126` for a different but similar behavior). This contradicts the convention that a non-cache variable should take precedence over a cache variable of the same name. Such a situation can arise if a user sets a cache variable on the command line without specifying a type, such as `cmake -DMYVAR=blah ...` instead of `cmake -DMYVAR:FILEPATH=blah`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0125.html)
+---@constant CMP0125
+
+--- When this policy is set to `NEW`, the `set(CACHE)` command does not remove any normal variable of the same name from the current scope. The `OLD` behavior removes any normal variable of the same name from the current scope in the following situations:
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0126.html)
+---@constant CMP0126
+
+--- `cmake_dependent_option` supports full `Condition Syntax`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0127.html)
+---@constant CMP0127
+
+--- When this policy is set to `NEW`:
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0128.html)
+---@constant CMP0128
+
+--- Compiler id for MCST LCC compilers is now `LCC`, not `GNU`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0129.html)
+---@constant CMP0129
+
+--- `while` diagnoses condition evaluation errors.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0130.html)
+---@constant CMP0130
+
+--- `LINK_LIBRARIES` supports the `$<LINK_ONLY:...>` generator expression.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0131.html)
+---@constant CMP0131
+
+--- Do not set compiler environment variables on first run.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0132.html)
+---@constant CMP0132
+
+--- The `CPack` module disables SLA by default in the `CPack DragNDrop Generator`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0133.html)
+---@constant CMP0133
+
+--- The default registry view is `TARGET` for the `find_file`, `find_path`, `find_library`, and `find_package` commands and `BOTH` for the `find_program` command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0134.html)
+---@constant CMP0134
+
+--- When using the `URL` download method with the `ExternalProject_Add` or `FetchContent_Declare` commands, CMake 3.23 and below sets the timestamps of the extracted contents to the same as the timestamps in the archive. When the `URL` changes, the new archive is downloaded and extracted, but the timestamps of the extracted contents might not be newer than the previous contents. Anything that depends on the extracted contents might not be rebuilt, even though the contents may change.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0135.html)
+---@constant CMP0135
+
+--- Watcom runtime library flags are selected by an abstraction.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0136.html)
+---@constant CMP0136
+
+--- `try_compile` passes platform variables in project mode.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0137.html)
+---@constant CMP0137
+
+--- `CheckIPOSupported` uses flags from calling project.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0138.html)
+---@constant CMP0138
+
+--- The `if` command supports path comparisons using `PATH_EQUAL` operator.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0139.html)
+---@constant CMP0139
+
+--- The `return` command checks its parameters.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0140.html)
+---@constant CMP0140
+
+--- MSVC debug information format flags are selected by an abstraction.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0141.html)
+---@constant CMP0141
+
+--- The `Xcode` generator does not append per-config suffixes to library search paths.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0142.html)
+---@constant CMP0142
+
+--- `USE_FOLDERS` global property is treated as `ON` by default.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0143.html)
+---@constant CMP0143
+
+--- `find_package` uses upper-case `<PACKAGENAME>_ROOT` variables.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0144.html)
+---@constant CMP0144
+
+--- The `Dart` and `FindDart` modules are removed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0145.html)
+---@constant CMP0145
+
+--- The `FindCUDA` module is removed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0146.html)
+---@constant CMP0146
+
+--- `Visual Studio Generators` build custom commands in parallel.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0147.html)
+---@constant CMP0147
+
+--- The `FindPythonInterp` and `FindPythonLibs` modules are removed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0148.html)
+---@constant CMP0148
+
+--- `Visual Studio Generators` select latest Windows SDK by default.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0149.html)
+---@constant CMP0149
+
+--- `ExternalProject_Add` and `FetchContent_Declare` commands treat relative `GIT_REPOSITORY` paths as being relative to the parent project's remote.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0150.html)
+---@constant CMP0150
+
+--- AUTOMOC include directory is a system include directory by default.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0151.html)
+---@constant CMP0151
+
+--- `file(REAL_PATH)` resolves symlinks before collapsing ../ components.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0152.html)
+---@constant CMP0152
+
+--- The `exec_program` command should not be called.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0153.html)
+---@constant CMP0153
+
+--- Generated files are private by default in targets using `file sets`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0154.html)
+---@constant CMP0154
+
+--- C++ sources in targets with at least C++20 are scanned for imports when supported.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0155.html)
+---@constant CMP0155
+
+--- De-duplicate libraries on link lines based on linker capabilities.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0156.html)
+---@constant CMP0156
+
+--- Swift compilation mode is selected by an abstraction.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0157.html)
+---@constant CMP0157
+
+--- `add_test` honors `CMAKE_CROSSCOMPILING_EMULATOR` only when `cross-compiling <CMAKE_CROSSCOMPILING>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0158.html)
+---@constant CMP0158
+
+--- `file(STRINGS)` with `REGEX` updates `CMAKE_MATCH_<n>`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0159.html)
+---@constant CMP0159
+
+--- More read-only target properties now error when trying to set them.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0160.html)
+---@constant CMP0160
+
+--- The `CPACK_PRODUCTBUILD_DOMAINS` variable defaults to true.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0161.html)
+---@constant CMP0161
+
+--- `Visual Studio Generators` add `UseDebugLibraries` indicators by default.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0162.html)
+---@constant CMP0162
+
+--- The `GENERATED` source file property is now visible in all directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0163.html)
+---@constant CMP0163
+
+--- `add_library` rejects `SHARED` libraries when not supported by the platform.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0164.html)
+---@constant CMP0164
+
+--- `enable_language` must not be called before `project`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0165.html)
+---@constant CMP0165
+
+--- `TARGET_PROPERTY` evaluates link properties transitively over private dependencies of static libraries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0166.html)
+---@constant CMP0166
+
+--- The `FindBoost` module is removed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0167.html)
+---@constant CMP0167
+
+--- The `FetchContent` module implements steps directly instead of through a sub-build.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0168.html)
+---@constant CMP0168
+
+--- Calling `FetchContent_Populate` with a single argument (the name of a declared dependency) is deprecated.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0169.html)
+---@constant CMP0169
+
+--- When `FETCHCONTENT_FULLY_DISCONNECTED` is set to true, `FetchContent_MakeAvailable` and `FetchContent_Populate` enforce the constraint that their source directory must already be populated. The requirement has always been documented, but it was not checked or enforced with CMake 3.29 or older. This sometimes led to hard-to-trace errors when a project expected a dependency to have been populated, but its population was silently skipped.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0170.html)
+---@constant CMP0170
+
+--- `codegen` is a reserved target name.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0171.html)
+---@constant CMP0171
+
+--- The `CPack` module enables per-machine installation by default in the `CPack WIX Generator`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0172.html)
+---@constant CMP0172
+
+--- The `CMakeFindFrameworks` module is removed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0173.html)
+---@constant CMP0173
+
+--- `cmake_parse_arguments(PARSE_ARGV)` defines a variable for an empty string after a single-value keyword.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0174.html)
+---@constant CMP0174
+
+--- `add_custom_command` rejects invalid arguments.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0175.html)
+---@constant CMP0175
+
+--- `execute_process` `ENCODING` is `UTF-8` by default.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0176.html)
+---@constant CMP0176
+
+--- `install` `DESTINATION` paths are normalized.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0177.html)
+---@constant CMP0177
+
+--- Test command lines preserve empty arguments.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0178.html)
+---@constant CMP0178
+
+--- De-duplication of static libraries on link lines keeps first occurrence. This policy is only relevant when policy `CMP0156` is set to `NEW`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0179.html)
+---@constant CMP0179
+
+--- `project` always sets `<PROJECT-NAME>_*` as normal variables.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0180.html)
+---@constant CMP0180
+
+--- The `CMAKE_EXE_LINKER_FLAGS`, `CMAKE_EXE_LINKER_FLAGS_<CONFIG>`, `CMAKE_SHARED_LINKER_FLAGS`, `CMAKE_SHARED_LINKER_FLAGS_<CONFIG>`, `CMAKE_MODULE_LINKER_FLAGS`, and `CMAKE_MODULE_LINKER_FLAGS_<CONFIG>` variables are parsed and re-quoted and support the `LINKER:` prefix.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0181.html)
+---@constant CMP0181
+
+--- Create shared library archives by default on AIX.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0182.html)
+---@constant CMP0182
+
+--- `add_feature_info` supports full `Condition Syntax`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0183.html)
+---@constant CMP0183
+
+--- MSVC runtime checks flags are selected by an abstraction.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0184.html)
+---@constant CMP0184
+
+--- `FindRuby` no longer provides upper-case `RUBY_*` variables.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0185.html)
+---@constant CMP0185
+
+--- Regular expressions match `^` at most once in repeated searches.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0186.html)
+---@constant CMP0186
+
+--- Include source file without an extension after the same name with an extension.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0187.html)
+---@constant CMP0187
+
+--- The `FindGCCXML` module is removed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0188.html)
+---@constant CMP0188
+
+--- `TARGET_PROPERTY` evaluates `LINK_LIBRARIES` properties transitively.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0189.html)
+---@constant CMP0189
+
+--- Modules `FindPython3`, `FindPython2` and `FindPython` enforce consistency of artifacts in cross-compiling mode.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0190.html)
+---@constant CMP0190
+
+--- The `FindCABLE` module is removed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0191.html)
+---@constant CMP0191
+
+--- `GNUInstallDirs` uses absolute `SYSCONFDIR`, `LOCALSTATEDIR`, and `RUNSTATEDIR` in special prefixes.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0192.html)
+---@constant CMP0192
+
+--- `GNUInstallDirs` caches `CMAKE_INSTALL_*` with leading `usr/` for install prefix `/`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0193.html)
+---@constant CMP0193
+
+--- MSVC is not an assembler for language ASM.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0194.html)
+---@constant CMP0194
+
+--- Swift modules in build trees use the Swift module directory structure.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0195.html)
+---@constant CMP0195
+
+--- The `CMakeDetermineVSServicePack` module is removed.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0196.html)
+---@constant CMP0196
+
+--- MSVC link `-machine:` flag is not in `CMAKE_*_LINKER_FLAGS`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0197.html)
+---@constant CMP0197
+
+--- `CMAKE_PARENT_LIST_FILE` is not defined in `CMakeLists.txt`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0198.html)
+---@constant CMP0198
+
+--- `$<CONFIG:cfgs>` does not match mapped configurations that are not selected.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0199.html)
+---@constant CMP0199
+
+--- Location and configuration selection for imported targets is more consistent.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0200.html)
+---@constant CMP0200
+
+--- `Python::NumPy` does not depend on `Python::Development.Module`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0201.html)
+---@constant CMP0201
+
+--- PDB file names always include their target's per-config POSTFIX.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0202.html)
+---@constant CMP0202
+
+--- `WINDLL` is defined for shared libraries targeting the MSVC ABI.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0203.html)
+---@constant CMP0203
+
+--- A character set is always defined when targeting the MSVC ABI.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0204.html)
+---@constant CMP0204
+
+--- `file(CREATE_LINK)` with `COPY_ON_ERROR` copies directory content.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0205.html)
+---@constant CMP0205
+
+--- The `CPack Archive Generator` defaults to UID 0 and GID 0.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0206.html)
+---@constant CMP0206
+
+--- `file(GET_RUNTIME_DEPENDENCIES)` normalizes paths before matching.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0207.html)
+---@constant CMP0207
+
+--- `export(EXPORT)` does not allow empty arguments.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0208.html)
+---@constant CMP0208
+
+--- Verify interface header sets checks executables without exports.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0209.html)
+---@constant CMP0209
+
+--- `CMAKE_<LANG>_LINK_FLAGS` adds link flags to all target types.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0210.html)
+---@constant CMP0210
+
+--- A file may belong to at most one non-`HEADERS` `file set <file sets>` in a target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0211.html)
+---@constant CMP0211
+
+--- `add_custom_command` `DEPENDS` does not strip `.exe` suffixes.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0212.html)
+---@constant CMP0212
+
+--- `file(ARCHIVE_CREATE)` and `file(ARCHIVE_EXTRACT)` encode archive paths as UTF-8 by default.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0213.html)
+---@constant CMP0213
+
+--- Honor `CMAKE_EXE_LINKER_FLAGS` for Swift executable targets.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0214.html)
+---@constant CMP0214
+
+--- `Ninja Generators` emit Swift modules separately from compilation.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0215.html)
+---@constant CMP0215
+
+--- Swift targets have a default project name.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0216.html)
+---@constant CMP0216
+
+--- The `MACROS` directory property does not exist anymore.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0217.html)
+---@constant CMP0217
+
+--- The `CMAKE_WARN_DEPRECATED` and `CMAKE_ERROR_DEPRECATED` variables are ignored.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0218.html)
+---@constant CMP0218
+
+--- `macro` invocations preserve backslashes in arguments.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0219.html)
+---@constant CMP0219
+
+--- Languages enabled in subdirectories propagate to the top-level directory.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0220.html)
+---@constant CMP0220
+
+--- `cmake_host_system_information` `DISTRIB_*` queries read the host os-release.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0221.html)
+---@constant CMP0221
+
+--- The `if` command supports path prefix tests using `PATH_IS_PREFIX` operator.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0222.html)
+---@constant CMP0222
+
+--- An empty path is not a prefix of any path.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0223.html)
+---@constant CMP0223
+
+--- Test fixtures use `AROUND_EACH_REPEAT` mode by default with `ctest --repeat`.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0224.html)
+---@constant CMP0224
+
+--- `ExternalProject_Add` sets `CMAKE_INSTALL_PREFIX` to `<INSTALL_DIR>` in the default configure command.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0225.html)
+---@constant CMP0225
+
+--- Apply Swift module name to targets when using the `Xcode` generator.
+--- [CMake reference](https://cmake.org/cmake/help/latest/policy/CMP0226.html)
+---@constant CMP0226

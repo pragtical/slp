@@ -1,0 +1,179 @@
+--- Allow duplicate custom targets to be created.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/ALLOW_DUPLICATE_CUSTOM_TARGETS.html)
+---@property ALLOW_DUPLICATE_CUSTOM_TARGETS
+
+--- Name of the `source_group` for `AUTOMOC`, `AUTORCC` and `AUTOUIC` generated files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/AUTOGEN_SOURCE_GROUP.html)
+---@property AUTOGEN_SOURCE_GROUP
+
+--- Name of `FOLDER` for `*_autogen` targets that are added automatically by CMake for targets for which `AUTOMOC` is enabled.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/AUTOGEN_TARGETS_FOLDER.html)
+---@property AUTOGEN_TARGETS_FOLDER
+
+--- Name of the `source_group` for `AUTOMOC` generated files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/AUTOMOC_SOURCE_GROUP.html)
+---@property AUTOMOC_SOURCE_GROUP
+
+--- Name of `FOLDER` for `*_autogen` targets that are added automatically by CMake for targets for which `AUTOMOC` is enabled.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/AUTOMOC_TARGETS_FOLDER.html)
+---@property AUTOMOC_TARGETS_FOLDER
+
+--- Name of the `source_group` for `AUTORCC` generated files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/AUTORCC_SOURCE_GROUP.html)
+---@property AUTORCC_SOURCE_GROUP
+
+--- Name of the `source_group` for `AUTOUIC` generated files.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/AUTOUIC_SOURCE_GROUP.html)
+---@property AUTOUIC_SOURCE_GROUP
+
+--- Command line to be prepended to compile commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/CMAKE_COMPILE_WRAPPER_NAME.html)
+---@property CMAKE_COMPILE_WRAPPER_<NAME>
+
+--- List of CUDA features known to this version of CMake.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/CMAKE_CUDA_KNOWN_FEATURES.html)
+---@property CMAKE_CUDA_KNOWN_FEATURES
+
+--- List of C++ features known to this version of CMake.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/CMAKE_CXX_KNOWN_FEATURES.html)
+---@property CMAKE_CXX_KNOWN_FEATURES
+
+--- List of C features known to this version of CMake.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/CMAKE_C_KNOWN_FEATURES.html)
+---@property CMAKE_C_KNOWN_FEATURES
+
+--- List of HIP features known to this version of CMake.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/CMAKE_HIP_KNOWN_FEATURES.html)
+---@property CMAKE_HIP_KNOWN_FEATURES
+
+--- Command line to be prepended to link commands.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/CMAKE_LINK_WRAPPER_NAME.html)
+---@property CMAKE_LINK_WRAPPER_<NAME>
+
+--- Tells what mode the current running script is in. Could be one of several values:
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/CMAKE_ROLE.html)
+---@property CMAKE_ROLE
+
+--- List of SYCL features known to this version of CMake.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/CMAKE_SYCL_KNOWN_FEATURES.html)
+---@property CMAKE_SYCL_KNOWN_FEATURES
+
+--- This property specifies which `Build Configurations` are for debugging.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/DEBUG_CONFIGURATIONS.html)
+---@property DEBUG_CONFIGURATIONS
+
+--- List of features which are disabled during the CMake run.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/DISABLED_FEATURES.html)
+---@property DISABLED_FEATURES
+
+--- Additional contents to be inserted into the generated Eclipse cproject file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/ECLIPSE_EXTRA_CPROJECT_CONTENTS.html)
+---@property ECLIPSE_EXTRA_CPROJECT_CONTENTS
+
+--- List of natures to add to the generated Eclipse project file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/ECLIPSE_EXTRA_NATURES.html)
+---@property ECLIPSE_EXTRA_NATURES
+
+--- List of features which are enabled during the CMake run.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/ENABLED_FEATURES.html)
+---@property ENABLED_FEATURES
+
+--- Read-only property that contains the list of currently enabled languages
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/ENABLED_LANGUAGES.html)
+---@property ENABLED_LANGUAGES
+
+--- Whether the `find_library` command should automatically search `lib32` directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/FIND_LIBRARY_USE_LIB32_PATHS.html)
+---@property FIND_LIBRARY_USE_LIB32_PATHS
+
+--- Whether `find_library` should automatically search lib64 directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/FIND_LIBRARY_USE_LIB64_PATHS.html)
+---@property FIND_LIBRARY_USE_LIB64_PATHS
+
+--- Whether the `find_library` command should automatically search `libx32` directories.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/FIND_LIBRARY_USE_LIBX32_PATHS.html)
+---@property FIND_LIBRARY_USE_LIBX32_PATHS
+
+--- Whether `find_library` should find OpenBSD-style shared libraries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/FIND_LIBRARY_USE_OPENBSD_VERSIONING.html)
+---@property FIND_LIBRARY_USE_OPENBSD_VERSIONING
+
+--- Read-only property that is true on multi-configuration generators.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/GENERATOR_IS_MULTI_CONFIG.html)
+---@property GENERATOR_IS_MULTI_CONFIG
+
+--- Enable global target dependency graph debug mode.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/GLOBAL_DEPENDS_DEBUG_MODE.html)
+---@property GLOBAL_DEPENDS_DEBUG_MODE
+
+--- Disallow global target dependency graph cycles.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/GLOBAL_DEPENDS_NO_CYCLES.html)
+---@property GLOBAL_DEPENDS_NO_CYCLES
+
+--- Enables parallel installation option for a project. The install code for each subdirectory added with `add_subdirectory` can run independently.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/INSTALL_PARALLEL.html)
+---@property INSTALL_PARALLEL
+
+--- Read-only property that is true during a try-compile configuration.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/IN_TRY_COMPILE.html)
+---@property IN_TRY_COMPILE
+
+--- Ninja only: List of available pools.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/JOB_POOLS.html)
+---@property JOB_POOLS
+
+--- List of packages which were found during the CMake run.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/PACKAGES_FOUND.html)
+---@property PACKAGES_FOUND
+
+--- List of packages which were not found during the CMake run.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/PACKAGES_NOT_FOUND.html)
+---@property PACKAGES_NOT_FOUND
+
+--- Name of FOLDER for targets that are added automatically by CMake.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/PREDEFINED_TARGETS_FOLDER.html)
+---@property PREDEFINED_TARGETS_FOLDER
+
+--- When this global property is set to true, the `CMAKE_PROJECT_TOP_LEVEL_INCLUDES` variable is propagated into `try_compile` calls that use the `whole-project signature <Try Compiling Whole Projects>`. Calls to the `source file signature <Try Compiling Source Files>` are not affected by this property. `PROPAGATE_TOP_LEVEL_INCLUDES_TO_TRY_COMPILE` is unset by default.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/PROPAGATE_TOP_LEVEL_INCLUDES_TO_TRY_COMPILE.html)
+---@property PROPAGATE_TOP_LEVEL_INCLUDES_TO_TRY_COMPILE
+
+--- If set, report any undefined properties to this file.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/REPORT_UNDEFINED_PROPERTIES.html)
+---@property REPORT_UNDEFINED_PROPERTIES
+
+--- Specify a launcher for compile rules.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/RULE_LAUNCH_COMPILE.html)
+---@property RULE_LAUNCH_COMPILE
+
+--- Specify a launcher for custom rules.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/RULE_LAUNCH_CUSTOM.html)
+---@property RULE_LAUNCH_CUSTOM
+
+--- Specify a launcher for link rules.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/RULE_LAUNCH_LINK.html)
+---@property RULE_LAUNCH_LINK
+
+--- Specify whether to report a message for each make rule.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/RULE_MESSAGES.html)
+---@property RULE_MESSAGES
+
+--- Set if shared libraries may be named like archives.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/TARGET_ARCHIVES_MAY_BE_SHARED_LIBS.html)
+---@property TARGET_ARCHIVES_MAY_BE_SHARED_LIBS
+
+--- Specify whether to report the completion of each target.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/TARGET_MESSAGES.html)
+---@property TARGET_MESSAGES
+
+--- Does the target platform support shared libraries.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/TARGET_SUPPORTS_SHARED_LIBS.html)
+---@property TARGET_SUPPORTS_SHARED_LIBS
+
+--- Controls whether to use the `FOLDER` target property to organize targets into folders. The value of `USE_FOLDERS` at the end of the top level `CMakeLists.txt` file is what determines the behavior.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/USE_FOLDERS.html)
+---@property USE_FOLDERS
+
+--- Control emission of `EFFECTIVE_PLATFORM_NAME` by the `Xcode` generator.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_gbl/XCODE_EMIT_EFFECTIVE_PLATFORM_NAME.html)
+---@property XCODE_EMIT_EFFECTIVE_PLATFORM_NAME

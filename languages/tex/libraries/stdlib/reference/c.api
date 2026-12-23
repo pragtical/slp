@@ -1,0 +1,253 @@
+--- Like \newcommand (\newcommand & \renewcommand) but does not define cmd; instead it checks that the current definition of cmd is exactly as given by definition and is or is not \long as expected. A long command is a command that accepts \par within an argument.
+---@directive CheckCommand
+---@syntax \CheckCommand{cmd}[num][default]{definition}
+---@example \CheckCommand* (same parameters)
+
+--- Issue a error message from a document class.
+---@directive ClassError
+---@syntax \ClassError{class}{message}{help}
+
+--- Issue a info message from a document class.
+---@directive ClassInfo
+---@syntax \ClassInfo{class}{message}
+
+--- Issue a note message from a document class.
+---@directive ClassNote
+---@syntax \ClassNote{class}{message}
+
+--- Issue a note message from a document class. Omit the input line number.
+---@directive ClassNoteNoLine
+---@syntax \ClassNoteNoLine{class}{message}
+
+--- Issue a warning message from a document class.
+---@directive ClassWarning
+---@syntax \ClassWarning{class}{message}
+
+--- Issue a warning message from a document class. Omit the input line number.
+---@directive ClassWarningNoLine
+---@syntax \ClassWarningNoLine{class}{message}
+
+--- Expands to the name of the option currently being processed. This can only be used within the code argument of either \DeclareOption or \DeclareOption*.
+---@directive CurrentOption
+---@syntax \CurrentOption
+
+--- {c} Cedilla accent underneath.
+---@directive c
+---@syntax \c
+
+--- Switch to calligraphic letters for math.
+---@directive cal
+---@syntax \cal
+
+--- Intersection of two sets (binary). Similar: variable-sized operator \bigcap.
+---@directive cap
+---@syntax \cap
+
+--- Place the acute accent over the braced text argument.
+---@directive capitalacute
+---@syntax \capitalacute{A}
+
+--- Place the breve accent over the braced text argument.
+---@directive capitalbreve
+---@syntax \capitalbreve{A}
+
+--- Place the caron accent over the braced text argument.
+---@directive capitalcaron
+---@syntax \capitalcaron{A}
+
+--- Place the cedilla accent over the braced text argument.
+---@directive capitalcedilla
+---@syntax \capitalcedilla{A}
+
+--- Place the circumflex accent over the braced text argument.
+---@directive capitalcircumflex
+---@syntax \capitalcircumflex{A}
+
+--- Place the dieresis accent over the braced text argument.
+---@directive capitaldieresis
+---@syntax \capitaldieresis{A}
+
+--- Place the dotaccent accent over the braced text argument.
+---@directive capitaldotaccent
+---@syntax \capitaldotaccent{A}
+
+--- Place the grave accent over the braced text argument.
+---@directive capitalgrave
+---@syntax \capitalgrave{A}
+
+--- Place the hungarumlaut accent over the braced text argument.
+---@directive capitalhungarumlaut
+---@syntax \capitalhungarumlaut{A}
+
+--- Place the macron accent over the braced text argument.
+---@directive capitalmacron
+---@syntax \capitalmacron{A}
+
+--- Place the tie accent over the braced text argument.
+---@directive capitalnewtie
+---@syntax \capitalnewtie{AB}
+
+--- Place the ogonek accent over the braced text argument.
+---@directive capitalogonek
+---@syntax \capitalogonek{A}
+
+--- Place the ring accent over the braced text argument.
+---@directive capitalring
+---@syntax \capitalring{A}
+
+--- Place the tie accent over the braced text argument.
+---@directive capitaltie
+---@syntax \capitaltie{AB}
+
+--- Place the tilde accent over the braced text argument.
+---@directive capitaltilde
+---@syntax \capitaltilde{A}
+
+--- Make a caption for a floating environment, such as a figure or table environment (figure or table).
+---@directive caption
+---@syntax \caption{caption-text}
+---@example \caption[short-caption-text]{caption-text}
+
+--- Produce a list of names to which copies of the letter were sent. This command is optional. If it appears then typically it comes after \closing. Put the names on different lines by separating them with a double backslash, \\, as in:
+---@directive cc
+---@syntax \cc{name0 \\
+
+--- Multiplication (binary). Similar: Bullet dot \bullet.
+---@directive cdot
+---@syntax \cdot
+
+--- Horizontal ellipsis with the dots raised to the center of the line, as in . Used as: \( a_0\cdot a_1\cdots a_{n-1} \).
+---@directive cdots
+---@syntax \cdots
+
+--- Center the material in its scope. It is most often used inside an environment such as figure, or in a parbox.
+---@directive centering
+---@syntax \centering ...
+
+--- Start a chapter. The standard LaTeX classes book and report have this command but article does not.
+---@directive chapter
+---@syntax \chapter{title}
+---@example \chapter*{title}
+---@example \chapter[toc-title]{title}
+
+--- Math h@'acek (check) accent
+---@directive check
+---@syntax \check
+
+--- Lowercase Greek chi (ordinary).
+---@directive chi
+---@syntax \chi
+
+--- Function composition, ring operator (binary). Similar: variable-sized operator \bigcirc.
+---@directive circ
+---@syntax \circ
+
+--- Produces a circle with a diameter as close as possible to the specified one. The * form produces a filled-in circle.
+---@directive circle
+---@syntax \circle{diameter}
+---@example \circle*{diameter}
+
+--- \cite, \nocite
+---@directive citation
+---@syntax \citation
+
+--- Generate as output a citation to the references associated with keys. The mandatory keys is a citation key, or a comma-separated list of citation keys (\bibitem).
+---@directive cite
+---@syntax \cite{keys}
+---@example \cite[subcite]{keys}
+
+--- End the current page and output all of the pending floating figures and tables (Floats). If there are too many floats to fit on the page then LaTeX will put in extra pages containing only floats. In two-sided printing (twoside option), \cleardoublepage also makes the next page of content a right-hand page, an odd-numbered page, if necessary inserting a blank page. The \clearpage command is robust while \cleardoublepage is fragile (\protect).
+---@directive cleardoublepage
+---@syntax \cleardoublepage
+
+--- \cleardoublepage
+---@directive clearpage
+---@syntax \clearpage
+
+--- In an array or tabular environment, draw a horizontal rule beginning in column i and ending in column j. The dash, -, must appear in the mandatory argument. To span a single column use the number twice, as with \cline{2-2}.
+---@directive cline
+---@syntax \cline{i-j}
+
+--- Open a file for reading material, or for writing it. In most engines, the number must be between 0 and 15, as in \openin3; in LuaLaTeX, number can be between 0 and 127.
+---@directive closein
+---@syntax \closein
+
+--- Open a file for reading material, or for writing it. In most engines, the number must be between 0 and 15, as in \openin3; in LuaLaTeX, number can be between 0 and 127.
+---@directive closeout
+---@syntax \closeout
+
+--- Produce the letter's closing. This is optional, but usual. It appears at the end of a letter, above a handwritten signature. For example:
+---@directive closing
+---@syntax \closing{text}
+
+--- Club card suit (ordinary).
+---@directive clubsuit
+---@syntax \clubsuit
+
+--- In mathematics, the colon character, :, is a relation.
+---@directive colon
+---@syntax \colon
+
+--- twocolumn columnsep The distance between columns. The default is 35pt. Change it with a command such as \setlength{\columnsep}{40pt}. You must change it before the two column mode starts; in the preamble is a good place.
+---@directive columnsep
+---@syntax \columnsep
+
+--- twocolumn columnseprule The width of the rule between columns. The default is 0pt, meaning that there is no rule. Otherwise, the rule appears halfway between the two columns. Change it with a command such as \setlength{\columnseprule}{0.4pt}, before the two-column mode starts.
+---@directive columnseprule
+---@syntax \columnseprule
+
+--- twocolumn columnwidth The width of a single column. In one-column mode this is equal to \textwidth. In two-column mode by default LaTeX sets the width of each of the two columns, \columnwidth, to be half of \textwidth minus \columnsep.
+---@directive columnwidth
+---@syntax \columnwidth
+
+--- , Set complement, used as a superscript as in $S^\complement$ (ordinary). NeedsAMSSymb Also used: $S^{\mathsf{c}}$ or $\bar{S}$.
+---@directive complement
+---@syntax \complement
+
+--- Congruent (relation).
+---@directive cong
+---@syntax \cong
+
+--- Used internally by LaTeX to typeset an entry of the table of contents, list of figures, or list of tables (Table of contents etc.). Authors do not directly enter \contentsline commands.
+---@directive contentsline
+---@syntax \contentsline{unit}{text}{pagenumber}
+
+--- Coproduct (operator).
+---@directive coprod
+---@syntax \coprod
+
+--- The copyright symbol.
+---@directive copyright
+---@syntax \copyright
+
+--- Cosine \cos
+---@directive cos
+---@syntax \cos
+
+--- Hyperbolic cosine \cosh
+---@directive cosh
+---@syntax \cosh
+
+--- Cotangent \cot
+---@directive cot
+---@syntax \cot
+
+--- Hyperbolic cotangent \coth
+---@directive coth
+---@syntax \coth
+
+--- \cprotect also allows use of \begin...\end environments in moving arguments, where they are normally not allowed, via a similar prefix command \cprotEnv.
+---@directive cprotEnv
+---@syntax \cprotEnv
+
+--- Alternatively, to use \verb, you can apply the \cprotect command from cprotect package (https://ctan.org/pkg/cprotect) to the \caption:
+---@directive cprotect
+---@syntax \cprotect
+
+--- Cosecant \csc
+---@directive csc
+---@syntax \csc
+
+--- Union of two sets (binary). Similar: variable-sized operator \bigcup.
+---@directive cup
+---@syntax \cup

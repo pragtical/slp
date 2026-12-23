@@ -1,0 +1,104 @@
+/// Import `"buzz:serialize"` to access this namespace with `serialize\`.
+namespace serialize;
+
+/// Utility object to manage deserialized data from, for example, decoded JSON
+export object Boxed {
+
+  /// Wrapped data.
+  data: any,
+
+  /// Creates a `Boxed` wrapper around serializable data.
+  /// @param data Data to wrap
+  /// @return A new `Boxed`
+  /// May raise `CircularReference, NotSerializable => Boxed`.
+  static fun init(data: any);
+
+  /// When wrapped data is a string
+  fun string();
+
+  /// When wrapped data is a boolean
+  fun boolean();
+
+  /// When wrapped data is a int
+  fun integer();
+
+  /// When wrapped data is a double
+  fun float();
+
+  /// When wrapped data is an object, object property values are themselves wrapped in a `Boxed`
+  fun map() > {str: Boxed}?;
+
+  /// When wrapped data is a list, list elements are themselves warpped in a `Boxed`
+  fun list() > [Boxed]?;
+
+  /// Call `Boxed.stringValue`.
+  /// @return wrapped data string value or empty string if not a string
+  fun stringValue() > str => this.string() ?? "";
+
+  /// Call `Boxed.booleanValue`.
+  /// @return wrapped data boolean value or `false` if not a boolean
+  fun booleanValue() > bool => this.boolean() ?? false;
+
+  /// Call `Boxed.integerValue`.
+  /// @return wrapped data number value or `0` if not an integer
+  fun integerValue() > int => this.integer() ?? 0;
+
+  /// Call `Boxed.floatValue`.
+  /// @return wrapped data number value or `0` if not a double
+  fun floatValue() > double => this.float() ?? 0.0;
+
+  /// Call `Boxed.mapValue`.
+  /// @return wrapped data map value or empty map if not a map
+  fun mapValue() > {str: Boxed};
+
+  /// Call `Boxed.listValue`.
+  /// @return wrapped data list value or empty list if not a list
+  fun listValue() > [Boxed] => this.list() ?? [<Boxed>];
+
+  /// Query the json element at `path`, if nothing matches return `Boxed{}`
+  /// @param path Path to query
+  /// @return Found `Boxed` or `Boxed{}` (which is `null`)
+  fun q(path: [any]) > Boxed;
+
+}
+
+/// Error raised when serialization detects a circular reference.
+export object CircularReference {
+
+  /// Read `message` on a `CircularReference` instance.
+  message: str,
+
+}
+
+/// Error raised when a value cannot be serialized.
+export object NotSerializable {
+
+  /// Read `message` on a `NotSerializable` instance.
+  message: str,
+
+}
+
+/// Converts any serializable Buzz value into JSON-compatible data.
+/// @param value Value to serialize
+/// @return Serialized data
+/// May raise `CircularReference, NotSerializable`.
+export fun serializeValue(value: any) > any;
+
+/// Error raised when JSON parsing fails.
+export object JsonParseError {
+
+  /// Read `message` on a `JsonParseError` instance.
+  message: str?,
+
+}
+
+/// Encode to a JSON string
+/// @return the JSON string
+/// May raise `CircularReference, NotSerializable`.
+export fun jsonEncode(data: Boxed) > str;
+
+/// Decode string into a Json instance
+/// @param str json The JSON string
+/// @return Boxed
+/// May raise `JsonParseError, buffer\WriteWhileReadingError => Boxed`.
+export fun jsonDecode(json: str);

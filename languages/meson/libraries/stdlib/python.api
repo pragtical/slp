@@ -1,0 +1,14 @@
+--- Import Python support with `py = import('python')`. Call `py.find_installation()` to select an interpreter.
+---@module python
+---@container python
+---@requires python python = import('python')
+
+--- Locate a Python executable. With `required: false`, check the result with `found()` before creating extension targets.
+---@method find_installation(name_or_path?: str)
+---@scope python
+---@requires python python = import('python')
+---@kwarg required: bool/feature
+---@kwarg modules: array[str]
+---@kwarg pure: bool
+---@kwarg disabler: bool
+---@return python_installation

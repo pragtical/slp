@@ -1,0 +1,39 @@
+--- Stops processing the current set of ngx_http_rewrite_module directives.
+--- Valid contexts: `server, location, if`.
+---@directive break
+---@syntax break;
+
+--- The specified condition is evaluated. If true, this module directives specified inside the braces are executed, and the request is assigned the configuration inside the if directive. Configurations inside the if directives are inherited from the previous configuration level.
+--- Valid contexts: `server, location`.
+---@directive if
+---@syntax if (condition) { ... }
+
+--- Stops processing the current set of ngx_http_rewrite_module directives.
+--- Valid contexts: `server, location, if`.
+---@directive ngx_http_rewrite_module
+---@syntax break;
+
+--- Stops processing and returns the specified code to a client. The non-standard code 444 closes a connection without sending a response header.
+--- Valid contexts: `server, location, if`.
+---@directive return
+---@syntax return code [text];return code URL;return URL;
+
+--- If the specified regular expression matches a request URI, URI is changed as specified in the replacement string. The rewrite directives are executed sequentially in order of their appearance in the configuration file. It is possible to terminate further processing of the directives using flags. If a replacement string starts with “http://”, “https://”, or “$scheme”, the processing stops and the redirect is returned to a client.
+--- Valid contexts: `server, location, if`.
+---@directive rewrite
+---@syntax rewrite regex replacement [flag];
+
+--- Enables or disables logging of ngx_http_rewrite_module module directives processing results into the error_log at the notice level.
+--- Valid contexts: `http, server, location, if`.
+---@directive rewrite_log
+---@syntax rewrite_log on | off;
+
+--- Sets a value for the specified variable. The value can contain text, variables, and their combination.
+--- Valid contexts: `server, location, if`.
+---@directive set
+---@syntax set $variable value;
+
+--- Controls whether warnings about uninitialized variables are logged.
+--- Valid contexts: `http, server, location, if`.
+---@directive uninitialized_variable_warn
+---@syntax uninitialized_variable_warn on | off;

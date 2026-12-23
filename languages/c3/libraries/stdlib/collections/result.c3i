@@ -1,0 +1,128 @@
+<*
+  Use `import std::collections::result;` for result support. The module provides `err`, `ok` and `Result`.
+*>
+module std::collections::result;
+
+  <*
+    Failure indicating result error. Match `RESULT_ERROR` when handling an optional result from `std::collections::result`.
+  *>
+  excuse RESULT_ERROR;
+
+  <*
+    Failure indicating result ok. Match `RESULT_OK` when handling an optional result from `std::collections::result`.
+  *>
+  excuse RESULT_OK;
+
+  <*
+    Returns the error value or a fault
+
+    @return "The error of the result"
+    @return? RESULT_OK
+  *>
+  fn ErrType? Result.err(&self);
+
+  <*
+    Returns the ok value or a fault
+
+    @return "The ok value of the result"
+    @return? RESULT_ERROR
+  *>
+  fn OkType? Result.ok(&self);
+  <*
+    Error for `collections/result`. Usage: `result::err(err)`.
+  *>
+  fn Result err(ErrType err);
+  <*
+    Ok for `collections/result`. Usage: `result::ok(val)`.
+  *>
+  fn Result ok(OkType val);
+  <*
+    Compare the operands for equality. For sequences the length and order of the elements matter.
+  *>
+  fn bool Result.equals(self, Result other);
+  <*
+    Append the receiver’s textual representation to the supplied formatter. Propagate formatting or output failures to the caller.
+  *>
+  fn sz? Result.to_format(&self, Formatter* f);
+
+  <*
+    This macro allows the result to diverge on error (return/break/continue)
+
+    **Aborts the program if the body doesn't diverge**
+
+    Examples:
+    ```c3
+    fn Result{int, String} foo()
+    {
+    Result{int, String} res = result::err("Error");
+    int value = res.@or_else(;it) { return it; }; // early function return
+    // ...
+    }
+
+    fn Result{int, String} bar()
+    {
+    Result{int, String} res = result::ok(22);
+    int value = res.@or_else(;it) { return it; };
+    // value is 22
+    }
+    ```
+  *>
+  macro OkType Result.@or_else(&self; @body(Result res));
+
+  <*
+    Result{OkType, ErrType} holds either a success value or an error value with a payload.
+
+    **Prefer C3 optionals for normal error handling.**
+    C3's built-in optional/fault system handles most error cases with less overhead.
+    See: https://c3-lang.org/language-common/optionals-essential/
+
+    Use Result only when the error path must carry structured data that a bare fault cannot express.
+
+    Good Example:
+    ```c3
+    struct ParseError { int line; String msg; }
+
+    fn Result{int, ParseError} parse_number(String s)
+    {
+    int! v = s.to_int();
+    if (catch v) return result::err({ .line = 1, .msg = string::tformat("not a number: %s", s) });
+    return result::ok(v);
+    }
+
+    fn void main()
+    {
+    Result{int, ParseError} r = parse_number("42");
+    if (try int v = r.ok())
+    {
+    io::printfn("got %d", v);
+    }
+
+    Result{int, ParseError} bad = parse_number("abc");
+    if (try ParseError e = bad.err())
+    {
+    io::printfn("error on line %d: %s", e.line, e.msg);
+    }
+    }
+    ```
+
+    Bad Example (should be a fault):
+    ```c3
+    fn Result{int, String} div(int a, int b)
+    {
+    if (b == 0) return result::err("division by zero");
+    return result::ok(a / b);
+    }
+
+    fn void print_int(int x)
+    {
+    io::printfn("Integer %d", x);
+    }
+
+    fn void main()
+    {
+    print_int(div(4, 1).ok())!!;
+    print_int(div(4, 0).ok())!!;
+    }
+    ```
+  *>
+  struct Result;

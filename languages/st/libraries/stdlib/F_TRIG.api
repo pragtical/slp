@@ -1,0 +1,13 @@
+--- Detect a falling edge. Keep the same instance across scans.
+---@class F_TRIG
+---@container F_TRIG
+
+--- Input whose previous state is retained between calls.
+---@property CLK
+---@scope F_TRIG
+---@type BOOL
+
+--- True for one scan when the input changes from true to false.
+---@property Q
+---@scope F_TRIG
+---@type BOOL

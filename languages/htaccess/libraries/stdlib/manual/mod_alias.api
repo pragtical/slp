@@ -1,0 +1,19 @@
+--- Sends an external redirect asking the client to fetch a different URL
+--- Module `mod_alias`. Requires `AllowOverride FileInfo`.
+---@directive Redirect
+---@syntax Redirect [status] [URL-path] URL
+
+--- Sends an external redirect based on a regular expression match of the current URL
+--- Module `mod_alias`. Requires `AllowOverride FileInfo`.
+---@directive RedirectMatch
+---@syntax RedirectMatch [status] regex URL
+
+--- Sends an external permanent redirect asking the client to fetch a different URL
+--- Module `mod_alias`. Requires `AllowOverride FileInfo`.
+---@directive RedirectPermanent
+---@syntax RedirectPermanent URL-path URL
+
+--- Sends an external temporary redirect asking the client to fetch a different URL
+--- Module `mod_alias`. Requires `AllowOverride FileInfo`.
+---@directive RedirectTemp
+---@syntax RedirectTemp URL-path URL

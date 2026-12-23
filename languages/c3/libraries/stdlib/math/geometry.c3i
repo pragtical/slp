@@ -1,0 +1,19 @@
+<*
+  Use `import std::math::geometry;` for geometry support. The module provides `Bounds`, `IntRect` and `Rect`.
+*>
+module std::math::geometry;
+
+  <*
+    Alias for `BoundingBox{float}` in `std::math::geometry`.
+  *>
+  alias Bounds;
+
+  <*
+    Alias for `Rectangle{int}` in `std::math::geometry`.
+  *>
+  alias IntRect;
+
+  <*
+    Alias for `Rectangle{float}` in `std::math::geometry`.
+  *>
+  alias Rect;

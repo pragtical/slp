@@ -1,0 +1,17 @@
+using System.Data.SqlTypes;
+
+/// <summary>The exception that is thrown when the `Value` property of a `System.Data.SqlTypes` structure is set to null.</summary>
+public class SqlNullValueException : SqlTypeException {
+
+  /// <summary>Initializes a new instance of the `System.Data.SqlTypes.SqlNullValueException` class with a system-supplied message that describes the error.</summary>
+  public SqlNullValueException();
+
+  /// <summary>Initializes a new instance of the `System.Data.SqlTypes.SqlNullValueException` class with a specified message that describes the error.</summary>
+  /// <param name="message">The message that describes the exception. The caller of this constructor is required to ensure that this string has been localized for the current system culture.</param>
+  public SqlNullValueException(string message);
+
+  /// <summary>Initializes a new instance of the `System.Data.SqlTypes.SqlNullValueException` class with a specified error message and a reference to the inner exception that is the cause of this exception.</summary>
+  /// <param name="message">The message that describes the exception. The caller of this constructor is required to ensure that this string has been localized for the current system culture.</param>
+  /// <param name="e">The exception that is the cause of the current exception. If the `innerException` parameter is not `null`, the current exception is raised in a `catch` block that handles the inner exception.</param>
+  public SqlNullValueException(string message, Exception e);
+}

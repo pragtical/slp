@@ -1,0 +1,214 @@
+<*
+Use `import std::os::netbsd;` to access the target-specific declarations supported by your build.
+*>
+module std::os::netbsd;
+
+  <*
+    Use the named platform constant `netbsd::CTL_DDB`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const CTL_DDB;
+
+  <*
+    Use the named platform constant `netbsd::CTL_DEBUG`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const CTL_DEBUG;
+
+  <*
+    Use the named platform constant `netbsd::CTL_EMUL`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const CTL_EMUL;
+
+  <*
+    Use the named platform constant `netbsd::CTL_HW`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const CTL_HW;
+
+  <*
+    Use the named platform constant `netbsd::CTL_KERN`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const CTL_KERN;
+
+  <*
+    Use the named platform constant `netbsd::CTL_MACHDEP`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const CTL_MACHDEP;
+
+  <*
+    Use the named platform constant `netbsd::CTL_NET`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const CTL_NET;
+
+  <*
+    Use the named platform constant `netbsd::CTL_PROC`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const CTL_PROC;
+
+  <*
+    Use the named platform constant `netbsd::CTL_SECURITY`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const CTL_SECURITY;
+
+  <*
+    Use the named platform constant `netbsd::CTL_UNSPEC`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const CTL_UNSPEC;
+
+  <*
+    Use the named platform constant `netbsd::CTL_USER`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const CTL_USER;
+
+  <*
+    Use the named platform constant `netbsd::CTL_VENDOR`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const CTL_VENDOR;
+
+  <*
+    Use the named platform constant `netbsd::CTL_VFS`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const CTL_VFS;
+
+  <*
+    Use the named platform constant `netbsd::CTL_VM`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const CTL_VM;
+
+  <*
+    Use the named platform constant `netbsd::HW_ALIGNBYTES`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_ALIGNBYTES;
+
+  <*
+    Use the named platform constant `netbsd::HW_BYTEORDER`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_BYTEORDER;
+
+  <*
+    Use the named platform constant `netbsd::HW_CNMAGIC`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_CNMAGIC;
+
+  <*
+    Use the named platform constant `netbsd::HW_DISKNAMES`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_DISKNAMES;
+
+  <*
+    Use the named platform constant `netbsd::HW_IOSTATNAMES`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_IOSTATNAMES;
+
+  <*
+    Use the named platform constant `netbsd::HW_IOSTATS`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_IOSTATS;
+
+  <*
+    Use the named platform constant `netbsd::HW_MACHINE`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_MACHINE;
+
+  <*
+    Use the named platform constant `netbsd::HW_MACHINE_ARCH`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_MACHINE_ARCH;
+
+  <*
+    Use the named platform constant `netbsd::HW_MODEL`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_MODEL;
+
+  <*
+    Use the named platform constant `netbsd::HW_NCPU`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_NCPU;
+
+  <*
+    Use the named platform constant `netbsd::HW_NCPUONLINE`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_NCPUONLINE;
+
+  <*
+    Use the named platform constant `netbsd::HW_PAGESIZE`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_PAGESIZE;
+
+  <*
+    Use the named platform constant `netbsd::HW_PHYSMEM64`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_PHYSMEM64;
+
+  <*
+    Use the named platform constant `netbsd::HW_PHYSMEM`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_PHYSMEM;
+
+  <*
+    Use the named platform constant `netbsd::HW_USERMEM64`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_USERMEM64;
+
+  <*
+    Use the named platform constant `netbsd::HW_USERMEM`.
+
+    Availability: `@feat(NETBSD)`.
+  *>
+  const HW_USERMEM;

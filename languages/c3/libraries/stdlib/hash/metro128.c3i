@@ -1,0 +1,24 @@
+<*
+  Use `import std::hash::metro128;` for metro128 support. The module provides `hash` and `MetroHash128`.
+*>
+module std::hash::metro128;
+  <*
+    Finish processing the accumulated input and return the digest. Initialize a new state before processing another message.
+  *>
+  fn uint128 MetroHash128.final(&self);
+  <*
+    Derive a hash for a table lookup. Use the same equality and hashing rules at insertion and retrieval.
+  *>
+  fn uint128 hash(char[] data, ulong seed = 0);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void MetroHash128.init(&self, ulong seed = 0);
+  <*
+    Incorporate the next chunk of input into the running state before finalization.
+  *>
+  fn void MetroHash128.update(&self, char[] data);
+  <*
+    Represents metro hash128 in `hash/metro128`. Available operations include `final`, `init` and `update`.
+  *>
+  struct MetroHash128;

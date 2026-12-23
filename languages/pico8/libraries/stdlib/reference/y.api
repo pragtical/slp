@@ -1,0 +1,4 @@
+--- Yields control back to the caller from within a coroutine.
+--- - ...: Arguments to be passed to the coresume() that resumed its coroutine.
+---@function yield( [...] )
+---@syntax yield( [...] )

@@ -1,0 +1,100 @@
+/// Import `"buzz:io"` to access this namespace with `io\`.
+namespace io;
+
+/// File mode with which you can open a file
+export enum FileMode {
+
+  /// Match `FileMode.read` when handling `io\FileMode`.
+  read,
+
+  /// Match `FileMode.write` when handling `io\FileMode`.
+  write,
+
+  /// Match `FileMode.update` when handling `io\FileMode`.
+  update,
+
+}
+
+/// Object to manipulate an opened file
+export object File {
+
+  /// File descriptor
+  file: ud,
+
+  /// Open file
+  /// @param filename Path of file to open
+  /// @param mode Mode with which to open it
+  /// @return opened file
+  /// May raise `errors\FileSystemError, errors\UnexpectedError => mut File`.
+  static fun open(filename: str, mode: FileMode) > File;
+
+  /// Close file when it is collected.
+  mut fun collect() > void;
+
+  /// Close file
+  mut fun close() > void;
+
+  /// Reads file until `EOF`
+  /// @return Read data
+  /// May raise `errors\ReadWriteError, errors\FileSystemError, errors\UnexpectedError => FileReadAll(`.
+  mut fun readAll(maxSize: int?);
+
+  /// Reads next line, returns null if nothing to read
+  /// @return Read data
+  /// May raise `errors\ReadWriteError, errors\FileSystemError, errors\UnexpectedError => FileReadLine(`.
+  mut fun readLine(maxSize: int?);
+
+  /// Reads `n` bytes, returns null if nothing to read
+  /// @param n how many bytes to read
+  /// @return Read data
+  /// May raise `errors\ReadWriteError, errors\FileSystemError, errors\InvalidArgumentError, errors\UnexpectedError => FileRead(this.file, n)`.
+  mut fun read(n: int);
+
+  /// Write bytes
+  /// @param bytes string to write
+  /// May raise `errors\FileSystemError, errors\ReadWriteError, errors\UnexpectedError`.
+  fun write(bytes: str) > void;
+
+  /// Call `File.isTTY`.
+  /// @return true if file is TTY
+  fun isTTY();
+
+  /// Call `File.getPoller`.
+  /// @return FilePoller that can be used to poll incoming data on that file
+  fun getPoller() > FilePoller;
+
+}
+
+/// Object used to poll incoming data on a file.
+export object FilePoller {
+
+  /// Underlying zig poller
+  poller: ud,
+
+  /// Poll file, blocking for at most `timeout` before returning.
+  /// @param timeout Maximum time to block, or null to block indefinitely
+  /// @returns The string read if any, `null` otherwise
+  /// May raise `errors\FileSystemError, errors\UnexpectedError`.
+  fun poll(timeout: int?) > str?;
+
+  /// Deinitialize poller when it is collected.
+  mut fun collect() > void;
+
+  /// Frees the poller.
+  fun deinit() > void;
+
+}
+
+/// stdin
+export final stdin: File;
+
+/// stdout
+export final stdout: File;
+
+/// stderr
+export final stderr: File;
+
+/// Run a buzz file
+/// @param filename path to buzz file
+/// May raise `errors\CompileError, errors\InterpretError, errors\FileSystemError, errors\ReadWriteError, errors\UnexpectedError`.
+export fun runFile(filename: str) > void;

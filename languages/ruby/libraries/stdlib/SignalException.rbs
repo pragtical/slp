@@ -1,0 +1,15 @@
+# Raised when a signal is received.
+class SignalException < Exception
+
+  # Construct a new SignalException object. `sig_name` should be a known signal name.
+  def initialize: (?string sig_name) -> void
+
+  # Construct a new SignalException object. `sig_name` should be a known signal name.
+  def initialize: (int sig_number, ?string sig_name) -> void
+
+  # Return the signal name associated with this exception.
+  def signm: () -> String
+
+  # Returns a signal number.
+  def signo: () -> Integer
+end

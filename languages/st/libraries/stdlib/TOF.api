@@ -1,0 +1,23 @@
+--- Off-delay timer. Call the instance each scan. A falling input starts the delay before the output switches off.
+---@class TOF
+---@container TOF
+
+--- Set true to energize the output immediately. A transition to false starts the off delay.
+---@property IN
+---@scope TOF
+---@type BOOL
+
+--- Duration to keep the output true after a falling edge, for example `T#2s`.
+---@property PT
+---@scope TOF
+---@type TIME
+
+--- Remains true while the input is active and during the subsequent off delay.
+---@property Q
+---@scope TOF
+---@type BOOL
+
+--- Time elapsed since the input fell, limited to the preset delay. A true input resets it.
+---@property ET
+---@scope TOF
+---@type TIME

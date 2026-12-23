@@ -1,0 +1,179 @@
+--- The `fadd.s` instruction performs single-precision floating-point addition of `fs1` and `fs2` and writes the final result to `fd`.
+---@instruction fadd.s
+---@syntax fadd.s fd, fs1, fs2, rm
+---@provider RISC-V · F
+---@example fadd.s fa0, fa1, fa2, rne
+
+--- The `fclass.s` instruction examines the value in floating-point register `fs1` and writes to integer register `xd` a 10-bit mask that indicates the class of the floating-point number.
+---@instruction fclass.s
+---@syntax fclass.s xd, fs1
+---@provider RISC-V · F
+---@example fclass.s a0, fa1
+
+--- The `fcvt.l.s` instruction converts a floating-point number in floating-point register `fs1` to a signed 64-bit integer, in integer register `xd`.
+---@instruction fcvt.l.s
+---@syntax fcvt.l.s xd, fs1, rm
+---@provider RISC-V · F · RV64
+---@example fcvt.l.s a0, fa1, rne
+
+--- The `fcvt.lu.s` instruction converts a floating-point number in floating-point register `fs1` to a unsigned 64-bit integer, in integer register `xd`.
+---@instruction fcvt.lu.s
+---@syntax fcvt.lu.s xd, fs1, rm
+---@provider RISC-V · F · RV64
+---@example fcvt.lu.s a0, fa1, rne
+
+--- The `fcvt.s.l` instruction converts a 64-bit signed integer in integer register `xs1` into a floating-point number in floating-point register `fd`.
+---@instruction fcvt.s.l
+---@syntax fcvt.s.l fd, xs1, rm
+---@provider RISC-V · F · RV64
+---@example fcvt.s.l fa0, a1, rne
+
+--- The `fcvt.s.lu` instruction converts a 64-bit unsigned integer into a single-precision floating-point number.
+---@instruction fcvt.s.lu
+---@syntax fcvt.s.lu fd, xs1, rm
+---@provider RISC-V · F · RV64
+---@example fcvt.s.lu fa0, a1, rne
+
+--- The `fcvt.s.w` instruction converts a 32-bit signed integer in integer register `xs1` into a floating-point number in floating-point register `fd`.
+---@instruction fcvt.s.w
+---@syntax fcvt.s.w fd, xs1, rm
+---@provider RISC-V · F
+---@example fcvt.s.w fa0, a1, rne
+
+--- The `fcvt.s.wu` instruction converts a 32-bit unsigned integer in integer register `xs1` into a floating-point number in floating-point register `fd`.
+---@instruction fcvt.s.wu
+---@syntax fcvt.s.wu fd, xs1, rm
+---@provider RISC-V · F
+---@example fcvt.s.wu fa0, a1, rne
+
+--- The `fcvt.w.s` instruction converts a floating-point number in floating-point register `fs1` to a signed 32-bit integer in integer register `xd`. For XLEN &gt;32, `fcvt.w.s` sign-extends the 32-bit result to the destination register width.
+---@instruction fcvt.w.s
+---@syntax fcvt.w.s xd, fs1, rm
+---@provider RISC-V · F
+---@example fcvt.w.s a0, fa1, rne
+
+--- Converts a floating-point number in floating-point register `fs1` to an unsigned 32-bit integer in integer register `xd`. For XLEN &gt;32, `fcvt.wu.s` sign-extends the 32-bit result to the destination register width.
+---@instruction fcvt.wu.s
+---@syntax fcvt.wu.s xd, fs1, rm
+---@provider RISC-V · F
+---@example fcvt.wu.s a0, fa1, rne
+
+--- The `fdiv.s` instruction performs the single-precision floating-point division of `fs1` by `fs2`, and writes the final result to `fd`.
+---@instruction fdiv.s
+---@syntax fdiv.s fd, fs1, fs2, rm
+---@provider RISC-V · F
+---@example fdiv.s fa0, fa1, fa2, rne
+
+--- The `feq.s` instruction writes 1 to `xd` if `fs1` and `fs2` are equal, and 0 otherwise. If either operand is NaN, the result is 0 (not equal). If either operand is a signaling NaN, the invalid flag is set. Positive zero is considered equal to negative zero.
+---@instruction feq.s
+---@syntax feq.s xd, fs1, fs2
+---@provider RISC-V · F
+---@example feq.s a0, fa1, fa2
+
+--- The `fle.s` instruction writes 1 to `xd` if `fs1` is less than or equal to `fs2`, and 0 otherwise. If either operand is NaN, the result is 0 (not equal). If either operand is a NaN (signaling or quiet), the invalid flag is set. Positive zero and negative zero are considered equal.
+---@instruction fle.s
+---@syntax fle.s xd, fs1, fs2
+---@provider RISC-V · F
+---@example fle.s a0, fa1, fa2
+
+--- The `flt.s` instruction writes 1 to `xd` if `fs1` is less than `fs2`, and 0 otherwise. If either operand is NaN, the result is 0 (not equal). If either operand is a NaN (signaling or quiet), the invalid flag is set.
+---@instruction flt.s
+---@syntax flt.s xd, fs1, fs2
+---@provider RISC-V · F
+---@example flt.s a0, fa1, fa2
+
+--- The `flw` instruction loads a single-precision floating-point value from memory at address `xs1` + `imm` into floating-point register `fd`. It does not modify the bits being transferred; in particular, the payloads of non-canonical NaNs are preserved.
+---@instruction flw
+---@syntax flw fd, imm(xs1)
+---@provider RISC-V · F
+---@example flw fa0, 0(a1)
+
+--- The `fmadd.s` multiplies the values in `fs1` and `fs2`, adds the value in `fs3`, and writes the final result to `fd`.
+---@instruction fmadd.s
+---@syntax fmadd.s fd, fs1, fs2, fs3, rm
+---@provider RISC-V · F
+---@example fmadd.s fa0, fa1, fa2, fa3, rne
+
+--- The `fmax.s` instruction writes larger of `fs1` and `fs2` to `fd`.
+---@instruction fmax.s
+---@syntax fmax.s fd, fs1, fs2
+---@provider RISC-V · F
+---@example fmax.s fa0, fa1, fa2
+
+--- The `fmin.s` instruction writes smaller of `fs1` and `fs2` to `fd`.
+---@instruction fmin.s
+---@syntax fmin.s fd, fs1, fs2
+---@provider RISC-V · F
+---@example fmin.s fa0, fa1, fa2
+
+--- The `fmsub.s` multiplies the values in `fs1` and `fs2`, subtracts the value in `fs3`, and writes the final result to `fd`.
+---@instruction fmsub.s
+---@syntax fmsub.s fd, fs1, fs2, fs3, rm
+---@provider RISC-V · F
+---@example fmsub.s fa0, fa1, fa2, fa3, rne
+
+--- The `fmul.s` instruction performs the single-precision floating-point multiplication between `fs1` and `fs2`, and writes the result in `fd`.
+---@instruction fmul.s
+---@syntax fmul.s fd, fs1, fs2, rm
+---@provider RISC-V · F
+---@example fmul.s fa0, fa1, fa2, rne
+
+--- The `fmv.w.x` instruction moves the single-precision value encoded in `IEEE 754-2008` standard encoding from the lower 32 bits of integer register `xs1` to the floating-point register `fd`.
+---@instruction fmv.w.x
+---@syntax fmv.w.x fd, xs1
+---@provider RISC-V · F
+---@example fmv.w.x fa0, a1
+
+--- Copy the low 32 bits of the floating-point source into an integer register, sign-extending on RV64. The bit pattern is preserved.
+---@instruction fmv.x.w
+---@syntax fmv.x.w xd, fs1
+---@provider RISC-V · F
+---@example fmv.x.w a0, fa1
+
+--- The `fnmadd.s` multiplies the values in `fs1` and `fs2`, negates the product, subtracts the value in `fs3`, and writes the final result to `fd`.
+---@instruction fnmadd.s
+---@syntax fnmadd.s fd, fs1, fs2, fs3, rm
+---@provider RISC-V · F
+---@example fnmadd.s fa0, fa1, fa2, fa3, rne
+
+--- The `fnmsub.s` instruction multiplies the values in `fs1` and `fs2`, negates the product, adds the value in `fs3`, and writes the final result to `fd`.
+---@instruction fnmsub.s
+---@syntax fnmsub.s fd, fs1, fs2, fs3, rm
+---@provider RISC-V · F
+---@example fnmsub.s fa0, fa1, fa2, fa3, rne
+
+--- The `fsgnj.s` instruction produces a result that takes all bits except the sign bit from `fs1`.
+---@instruction fsgnj.s
+---@syntax fsgnj.s fd, fs1, fs2
+---@provider RISC-V · F
+---@example fsgnj.s fa0, fa1, fa2
+
+--- The `fsgnjn.s` instruction produces a result that takes all bits except the sign bit from `fs1`.
+---@instruction fsgnjn.s
+---@syntax fsgnjn.s fd, fs1, fs2
+---@provider RISC-V · F
+---@example fsgnjn.s fa0, fa1, fa2
+
+--- The `fsgnjx.s` instruction produces a result that takes all bits except the sign bit from `fs1`.
+---@instruction fsgnjx.s
+---@syntax fsgnjx.s fd, fs1, fs2
+---@provider RISC-V · F
+---@example fsgnjx.s fa0, fa1, fa2
+
+--- The `fsqrt.s` instruction computes the square root of `fs1` and writes the result is written to `fd`.
+---@instruction fsqrt.s
+---@syntax fsqrt.s fd, fs1, rm
+---@provider RISC-V · F
+---@example fsqrt.s fa0, fa1, rne
+
+--- The `fsub.s` instruction performs the single-precision floating-point subtraction of `fs2` from `fs1` and writes the result in `fd`.
+---@instruction fsub.s
+---@syntax fsub.s fd, fs1, fs2, rm
+---@provider RISC-V · F
+---@example fsub.s fa0, fa1, fa2, rne
+
+--- The `fsw` instruction stores a single-precision floating-point value in `fs2` to memory at address `xs1` + `imm`. It does not modify the bits being transferred; in particular, the payloads of non-canonical NaNs are preserved.
+---@instruction fsw
+---@syntax fsw fs2, imm(xs1)
+---@provider RISC-V · F
+---@example fsw fa2, 0(a1)

@@ -1,0 +1,46 @@
+import std/console/styles;
+
+/// Use `styles.support_ansi_escape_codes()`. Returns `bool`.
+pub func support_ansi_escape_codes() -> bool;
+
+/// Use `styles.fmt(msg: string, open: string, close: string)`. Returns `string`.
+pub func fmt(msg: string, open: string, close: string) -> string;
+
+/// Use `styles.fmt_rgb(r: int32, g: int32, b: int32, msg: string, open: string, close: string)`. Returns `string`.
+pub func fmt_rgb(r: int32, g: int32, b: int32, msg: string, open: string, close: string) -> string;
+
+/// Use `styles.from_hex(hex: int32, msg: string)`. Returns `string`.
+pub func from_hex(hex: int32, msg: string) -> string;
+
+/// Use `styles.bg_rgb(r: int32, g: int32, b: int32, msg: string)`. Returns `string`.
+pub func bg_rgb(r: int32, g: int32, b: int32, msg: string) -> string;
+
+/// Use `styles.bg_hex(hex: int32, msg: string)`. Returns `string`.
+pub func bg_hex(hex: int32, msg: string) -> string;
+
+/// Use `styles.rgb(r: int32, g: int32, b: int32, msg: string)`. Returns `string`.
+pub func rgb(r: int32, g: int32, b: int32, msg: string) -> string;
+
+/// Use `styles.reset(msg: string)`. Returns `string`.
+pub func reset(msg: string) -> string;
+
+/// Use `styles.bold(msg: string)`. Returns `string`.
+pub func bold(msg: string) -> string;
+
+/// Use `styles.dim(msg: string)`. Returns `string`.
+pub func dim(msg: string) -> string;
+
+/// Use `styles.hidden(msg: string)`. Returns `string`.
+pub func hidden(msg: string) -> string;
+
+/// Use `styles.italic(msg: string)`. Returns `string`.
+pub func italic(msg: string) -> string;
+
+/// Use `styles.inverse(msg: string)`. Returns `string`.
+pub func inverse(msg: string) -> string;
+
+/// Use `styles.strikethrough(msg: string)`. Returns `string`.
+pub func strikethrough(msg: string) -> string;
+
+/// Use `styles.underline(msg: string)`. Returns `string`.
+pub func underline(msg: string) -> string;

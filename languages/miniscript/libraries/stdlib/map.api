@@ -1,0 +1,63 @@
+--- Store values by key. Check `hasIndex` before looking up optional keys.
+---@class map
+---@container map
+
+--- Test a key or index before accessing it. A present key can still contain `null`.
+---@method hasIndex(index)
+---@scope map
+---@return number
+
+--- List valid indices or keys. Use `for key in obj.indexes` to visit stored entries.
+---@method indexes()
+---@scope map
+---@return list
+
+--- Search for a value, optionally starting after the specified key. A miss returns `null`.
+---@method indexOf(value, after = null)
+---@scope map
+---@return value
+
+--- Count map entries, including entries whose values are `null`.
+---@method len()
+---@scope map
+---@return number
+
+--- Remove and return an item from the end of a list or one key from a map. Check `len` first.
+---@method pop()
+---@scope map
+---@return value
+
+--- Append an item to a list or add a key to a map. The receiver is modified.
+---@method push(value)
+---@scope map
+---@return value
+
+--- Remove and return the first list item. Pair with `push` to implement a queue. Map ordering is unspecified.
+---@method pull()
+---@scope map
+---@return value
+
+--- Randomly reorder the stored values in place. Copy first to preserve their original order.
+---@method shuffle()
+---@scope map
+---@return value
+
+--- Add the numeric values of a list or map. Divide by `len` only when the collection is nonempty.
+---@method sum()
+---@scope map
+---@return number
+
+--- Remove an entry by index or key. On a string, return text with the specified substring removed.
+---@method remove(k)
+---@scope map
+---@return value
+
+--- Replace matching values up to the optional count. Save the returned value when working with strings.
+---@method replace(oldval, newval, maxCount = null)
+---@scope map
+---@return value
+
+--- Collect the stored values into a list. For a string, this produces individual characters.
+---@method values()
+---@scope map
+---@return list

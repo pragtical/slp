@@ -1,0 +1,47 @@
+--- Count characters, excluding the terminating zero. An empty string has length zero.
+---@function StrLen(String)
+---@return integer
+
+--- Positions start at one. A negative offset counts from the end.
+---@function SubStr(String, StartingPos, Length)
+---@return string
+
+--- Find the requested occurrence and return its one-based position, or zero if absent. A nonpositive starting position searches backward.
+---@function InStr(Haystack, Needle, CaseSensitive = false, StartingPos = 1, Occurrence = 1)
+---@return integer
+
+--- Return a modified copy. Supply the output variable to count replacements or set a limit to stop early.
+---@function StrReplace(Haystack, SearchText, ReplaceText, OutputVarCount, Limit)
+---@return string
+
+--- Return an array of fields. With no delimiter, split the input into individual characters.
+---@function StrSplit(String, Delimiters, OmitChars, MaxParts)
+---@return Array
+
+--- Return the first matching position or zero. Use the output variable to read the match and captured groups.
+---@function RegExMatch(Haystack, NeedleRegEx, OutputVar, StartingPos = 1)
+---@return integer
+
+--- Replace pattern matches. Refer to the first captured group as `$1` in the replacement.
+---@function RegExReplace(Haystack, NeedleRegEx, Replacement)
+---@return string
+
+--- Return file attributes for the first matching path, or an empty string for no match. The letter `D` identifies a directory.
+---@function FileExist(FilePattern)
+---@return string
+
+--- Return the first matching window handle or zero. A match also sets the last found window.
+---@function WinExist(WinTitle, WinText, ExcludeTitle, ExcludeText)
+---@return integer
+
+--- Check whether the supplied value is an object before calling methods or accessing keys.
+---@function IsObject(Value)
+---@return boolean
+
+--- Round toward negative infinity.
+---@function Floor(Number)
+---@return integer
+
+--- Round to the requested decimal place. Negative precision rounds to the left of the decimal point.
+---@function Round(Number, N = 0)
+---@return number

@@ -1,0 +1,158 @@
+<*
+  Use `import std::thread::channel;` for channel support. The module provides `create_buffered`, `create_one_shot`, `create_unbounded` and `create_unbuffered`.
+*>
+module std::thread::channel;
+
+  <*
+    @require size > 0: "channel size must be > 0"
+  *>
+  fn BufferedChannel*? create_buffered(Allocator allocator, sz size = 1);
+
+  <*
+    Initialize a one-shot channel for sending exactly one value between threads.
+
+    The first successful `push` stores the value, and the first successful `pop`
+    receives it. Closing the channel wakes blocked receivers; if a value was
+    already sent before closing, it remains receivable once.
+
+    Example:
+    ```c3
+    OneShotChannel{int}* channel = channel::create_one_shot(mem);
+    defer channel.destroy();
+
+    Thread thread;
+    thread.create(fn int(void* arg)
+    {
+    OneShotChannel{int}* channel = arg;
+    channel.push(123)!!;
+    return 0;
+    }, (void*)channel)!!;
+    defer thread.join();
+
+    int value = channel.pop()!!;
+    ```
+  *>
+  fn OneShotChannel*? create_one_shot(Allocator allocator);
+  <*
+    Remove and return the last element. Check for an empty collection before consuming the result.
+  *>
+  fn Type? BufferedChannel.pop(&self);
+  <*
+    Attempt to receive one item without blocking. Handle the empty or closed channel before using the result.
+  *>
+  fn Type? BufferedChannel.try_pop(&self);
+
+  <*
+    Receive the value from the channel.
+
+    Blocks until a value is sent or the channel is closed. If the value was sent
+    before closing, it can still be received exactly once.
+
+    @return? thread::CHANNEL_CLOSED : "If the channel was closed before sending, or the value was already consumed."
+  *>
+  fn Type? OneShotChannel.pop(&self);
+  <*
+    Remove and return the last element. Check for an empty collection before consuming the result.
+  *>
+  fn Type? UnboundedChannel.pop(&self);
+  <*
+    Attempt to receive one item without blocking. Handle the empty or closed channel before using the result.
+  *>
+  fn Type? UnboundedChannel.try_pop(&self);
+  <*
+    Remove and return the last element. Check for an empty collection before consuming the result.
+  *>
+  fn Type? UnbufferedChannel.pop(&self);
+  <*
+    Attempt to receive one item without blocking. Handle the empty or closed channel before using the result.
+  *>
+  fn Type? UnbufferedChannel.try_pop(&self);
+
+  <*
+    @require start_size > 0: "channel size must be > 0"
+  *>
+  fn UnboundedChannel*? create_unbounded(Allocator allocator, sz start_size = 16);
+  <*
+    Create a rendezvous channel. A send must wait for a receiver because the channel has no buffer. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn UnbufferedChannel*? create_unbuffered(Allocator allocator);
+  <*
+    Finish using the resource and release the underlying handle. Check for deferred output errors when closing a writer.
+  *>
+  fn void BufferedChannel.close(&self);
+  <*
+    Release the resources held by this instance. Outstanding references to its internal storage become invalid.
+  *>
+  fn void BufferedChannel.destroy(&self);
+
+  <*
+    Close the channel and wake any blocked receivers.
+  *>
+  fn void OneShotChannel.close(&self);
+  <*
+    Release the resources held by this instance. Outstanding references to its internal storage become invalid.
+  *>
+  fn void OneShotChannel.destroy(&self);
+  <*
+    Remove all current entries so the collection can be reused.
+  *>
+  fn void UnboundedChannel.clear(&self);
+  <*
+    Finish using the resource and release the underlying handle. Check for deferred output errors when closing a writer.
+  *>
+  fn void UnboundedChannel.close(&self);
+  <*
+    Release the resources held by this instance. Outstanding references to its internal storage become invalid.
+  *>
+  fn void UnboundedChannel.destroy(&self);
+  <*
+    Finish using the resource and release the underlying handle. Check for deferred output errors when closing a writer.
+  *>
+  fn void UnbufferedChannel.close(&self);
+  <*
+    Release the resources held by this instance. Outstanding references to its internal storage become invalid.
+  *>
+  fn void UnbufferedChannel.destroy(&self);
+  <*
+    Append an element at the end of the collection.
+  *>
+  fn void? BufferedChannel.push(&self, Type val);
+  <*
+    Attempt to send a value without waiting for a consumer or a free buffer slot. Check the result before assuming delivery.
+  *>
+  fn void? BufferedChannel.try_push(&self, Type val);
+
+  <*
+    Send the one value for this channel.
+
+    @return? thread::CHANNEL_CLOSED : "If the channel was closed or already has a value."
+  *>
+  fn void? OneShotChannel.push(&self, Type val);
+  <*
+    Append an element at the end of the collection.
+  *>
+  fn void? UnboundedChannel.push(&self, Type val);
+  <*
+    Append an element at the end of the collection.
+  *>
+  fn void? UnbufferedChannel.push(&self, Type val);
+  <*
+    Attempt to send a value without waiting for a consumer or a free buffer slot. Check the result before assuming delivery.
+  *>
+  fn void? UnbufferedChannel.try_push(&self, Type val);
+  <*
+    Represents buffered channel in `thread/channel`. Returned by `std.thread.channel.create_buffered()`.
+  *>
+  typedef BufferedChannel;
+  <*
+    Represents one shot channel in `thread/channel`. Returned by `std.thread.channel.create_one_shot()`.
+  *>
+  typedef OneShotChannel;
+  <*
+    Represents unbounded channel in `thread/channel`. Returned by `std.thread.channel.create_unbounded()`.
+  *>
+  typedef UnboundedChannel;
+  <*
+    Represents unbuffered channel in `thread/channel`. Returned by `std.thread.channel.create_unbuffered()`.
+  *>
+  typedef UnbufferedChannel;

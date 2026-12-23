@@ -1,0 +1,179 @@
+--- Contains directives that apply only if the condition of a previous <If> or <ElseIf> section is not satisfied by a request at runtime
+--- Module `core`. Requires `AllowOverride All`.
+---@directive <Else>
+---@syntax <Else> ... </Else>
+
+--- Contains directives that apply only if a condition is satisfied by a request at runtime while the condition of a previous <If> or <ElseIf> section is not satisfied
+--- Module `core`. Requires `AllowOverride All`.
+---@directive <ElseIf>
+---@syntax <ElseIf expression> ... </ElseIf>
+
+--- Contains directives that apply to matched filenames
+--- Module `core`. Requires `AllowOverride All`.
+---@directive <Files>
+---@syntax <Files filename> ... </Files>
+
+--- Contains directives that apply to regular-expression matched filenames
+--- Module `core`. Requires `AllowOverride All`.
+---@directive <FilesMatch>
+---@syntax <FilesMatch regex> ... </FilesMatch>
+
+--- Contains directives that apply only if a condition is satisfied by a request at runtime
+--- Module `core`. Requires `AllowOverride All`.
+---@directive <If>
+---@syntax <If expression> ... </If>
+
+--- Encloses directives that will be processed only if a test is true at startup
+--- Module `core`. Requires `AllowOverride All`.
+---@directive <IfDefine>
+---@syntax <IfDefine [!]parameter-name> ... </IfDefine>
+
+--- Encloses directives that are processed conditional on the presence or absence of a specific directive
+--- Module `core`. Requires `AllowOverride All`.
+---@directive <IfDirective>
+---@syntax <IfDirective [!]directive-name> ... </IfDirective>
+
+--- Encloses directives that will be processed only if file exists at startup
+--- Module `core`. Requires `AllowOverride All`.
+---@directive <IfFile>
+---@syntax <IfFile [!]filename> ... </IfFile>
+
+--- Encloses directives that are processed conditional on the presence or absence of a specific module
+--- Module `core`. Requires `AllowOverride All`.
+---@directive <IfModule>
+---@syntax <IfModule [!]module-file|module-identifier> ... </IfModule>
+
+--- Encloses directives that are processed conditional on the presence or absence of a specific section directive
+--- Module `core`. Requires `AllowOverride All`.
+---@directive <IfSection>
+---@syntax <IfSection [!]section-name> ... </IfSection>
+
+--- Restrict enclosed access controls to only certain HTTP methods
+--- Module `core`. Requires `AllowOverride AuthConfig, Limit`.
+---@directive <Limit>
+---@syntax <Limit method [method] ... > ... </Limit>
+
+--- Restrict access controls to all HTTP methods except the named ones
+--- Module `core`. Requires `AllowOverride AuthConfig, Limit`.
+---@directive <LimitExcept>
+---@syntax <LimitExcept method [method] ... > ... </LimitExcept>
+
+--- Resources accept trailing pathname information
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive AcceptPathInfo
+---@syntax AcceptPathInfo On|Off|Default
+
+--- Default charset parameter to be added when a response content-type is text/plain or text/html
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive AddDefaultCharset
+---@syntax AddDefaultCharset On|Off|charset
+
+--- Technique for locating the interpreter for CGI scripts
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive CGIMapExtension
+---@syntax CGIMapExtension cgi-path .extension
+
+--- Enables passing HTTP authorization headers to scripts as CGI variables
+--- Module `core`. Requires `AllowOverride AuthConfig`.
+---@directive CGIPassAuth
+---@syntax CGIPassAuth On|Off
+
+--- Controls how some CGI variables are set
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive CGIVar
+---@syntax CGIVar variable rule
+
+--- Enables the generation of Content-MD5 HTTP Response headers
+--- Module `core`. Requires `AllowOverride Options`.
+---@directive ContentDigest
+---@syntax ContentDigest On|Off
+
+--- This directive has no effect other than to emit warnings if the value is not none. In prior versions, DefaultType would specify a default media type to assign to response content for which no other media type configuration could be found.
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive DefaultType
+---@syntax DefaultType media-type|none
+
+--- Use memory-mapping to read files during delivery
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive EnableMMAP
+---@syntax EnableMMAP On|Off
+
+--- Use the kernel sendfile support to deliver files to the client
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive EnableSendfile
+---@syntax EnableSendfile On|Off
+
+--- Abort configuration parsing with a custom error message
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive Error
+---@syntax Error message
+
+--- What the server will return to the client in case of an error
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive ErrorDocument
+---@syntax ErrorDocument error-code document
+
+--- File attributes used to create the ETag HTTP response header for static files
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive FileETag
+---@syntax FileETag component ...
+
+--- Forces all matching files to be served with the specified media type in the HTTP Content-Type header field
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive ForceType
+---@syntax ForceType media-type|None
+
+--- Restricts the total size of the HTTP request body sent from the client
+--- Module `core`. Requires `AllowOverride All`.
+---@directive LimitRequestBody
+---@syntax LimitRequestBody bytes
+
+--- Limits the size of an XML-based request body
+--- Module `core`. Requires `AllowOverride All`.
+---@directive LimitXMLRequestBody
+---@syntax LimitXMLRequestBody bytes
+
+--- Configures what features are available in a particular directory
+--- Module `core`. Requires `AllowOverride Options`.
+---@directive Options
+---@syntax Options [+|-]option [[+|-]option] ...
+
+--- Limits the CPU consumption of processes launched by Apache httpd children
+--- Module `core`. Requires `AllowOverride All`.
+---@directive RLimitCPU
+---@syntax RLimitCPU seconds|max [seconds|max]
+
+--- Limits the memory consumption of processes launched by Apache httpd children
+--- Module `core`. Requires `AllowOverride All`.
+---@directive RLimitMEM
+---@syntax RLimitMEM bytes|max [bytes|max]
+
+--- Limits the number of processes that can be launched by processes launched by Apache httpd children
+--- Module `core`. Requires `AllowOverride All`.
+---@directive RLimitNPROC
+---@syntax RLimitNPROC number|max [number|max]
+
+--- Technique for locating the interpreter for CGI scripts
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive ScriptInterpreterSource
+---@syntax ScriptInterpreterSource Registry|Registry-Strict|Script
+
+--- Configures the footer on server-generated documents
+--- Module `core`. Requires `AllowOverride All`.
+---@directive ServerSignature
+---@syntax ServerSignature On|Off|EMail
+
+--- Forces all matching files to be processed by a handler
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive SetHandler
+---@syntax SetHandler handler-name|none|expression
+
+--- Sets the filters that will process client requests and POST input
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive SetInputFilter
+---@syntax SetInputFilter filter[;filter...]
+
+--- Sets the filters that will process responses from the server
+--- Module `core`. Requires `AllowOverride FileInfo`.
+---@directive SetOutputFilter
+---@syntax SetOutputFilter filter[;filter...]

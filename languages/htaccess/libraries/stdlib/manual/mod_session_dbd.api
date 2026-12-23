@@ -1,0 +1,39 @@
+--- Name and attributes for the RFC2109 cookie storing the session ID
+--- Module `mod_session_dbd`.
+---@directive SessionDBDCookieName
+---@syntax SessionDBDCookieName name attributes
+
+--- Name and attributes for the RFC2965 cookie storing the session ID
+--- Module `mod_session_dbd`.
+---@directive SessionDBDCookieName2
+---@syntax SessionDBDCookieName2 name attributes
+
+--- Control for whether session ID cookies should be removed from incoming HTTP headers
+--- Module `mod_session_dbd`.
+---@directive SessionDBDCookieRemove
+---@syntax SessionDBDCookieRemove On|Off
+
+--- The SQL query to use to remove sessions from the database
+--- Module `mod_session_dbd`.
+---@directive SessionDBDDeleteLabel
+---@syntax SessionDBDDeleteLabel label
+
+--- The SQL query to use to insert sessions into the database
+--- Module `mod_session_dbd`.
+---@directive SessionDBDInsertLabel
+---@syntax SessionDBDInsertLabel label
+
+--- Enable a per user session
+--- Module `mod_session_dbd`.
+---@directive SessionDBDPerUser
+---@syntax SessionDBDPerUser On|Off
+
+--- The SQL query to use to select sessions from the database
+--- Module `mod_session_dbd`.
+---@directive SessionDBDSelectLabel
+---@syntax SessionDBDSelectLabel label
+
+--- The SQL query to use to update existing sessions in the database
+--- Module `mod_session_dbd`.
+---@directive SessionDBDUpdateLabel
+---@syntax SessionDBDUpdateLabel label

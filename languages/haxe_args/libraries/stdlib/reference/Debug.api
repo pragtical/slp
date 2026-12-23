@@ -1,0 +1,27 @@
+--- Turn on verbose mode. Use `-v`.
+---@directive -v
+---@syntax -v
+
+--- Turn on verbose mode. Use `--verbose`.
+---@directive --verbose
+---@syntax --verbose
+
+--- Add debug information to the compiled code. Use `--debug`.
+---@directive --debug
+---@syntax --debug
+
+--- Add debug information to the compiled code. Use `-debug`.
+---@directive -debug
+---@syntax -debug
+
+--- Prompt on error. Use `--prompt`.
+---@directive --prompt
+---@syntax --prompt
+
+--- Prompt on error. Use `-prompt`.
+---@directive -prompt
+---@syntax -prompt
+
+--- Measure compilation times. Use `--times`.
+---@directive --times
+---@syntax --times

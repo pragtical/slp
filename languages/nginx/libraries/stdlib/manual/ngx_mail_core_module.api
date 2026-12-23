@@ -1,0 +1,49 @@
+--- Sets the address and port for the socket on which the server will accept requests. It is possible to specify just the port. The address can also be a hostname, for example:
+--- Valid contexts: `server`.
+---@directive listen
+---@syntax listen address:port [ssl] [proxy_protocol] [backlog=number] [rcvbuf=size] [sndbuf=size] [bind] [ipv6only=on|off] [multipath] [so_keepalive=on|off|[keepidle]:[keepintvl]:[keepcnt]];
+
+--- Provides the configuration file context in which the mail server directives are specified.
+--- Valid contexts: `main`.
+---@directive mail
+---@syntax mail { ... }
+
+--- This directive appeared in version 1.21.0.
+--- Valid contexts: `mail, server`.
+---@directive max_errors
+---@syntax max_errors number;
+
+--- Sets the address and port for the socket on which the server will accept requests. It is possible to specify just the port. The address can also be a hostname, for example:
+--- Valid contexts: `server`.
+---@directive ngx_mail_core_module
+---@syntax listen address:port [ssl] [proxy_protocol] [backlog=number] [rcvbuf=size] [sndbuf=size] [bind] [ipv6only=on|off] [multipath] [so_keepalive=on|off|[keepidle]:[keepintvl]:[keepcnt]];
+
+--- Sets the protocol for a proxied server. Supported protocols are IMAP, POP3, and SMTP.
+--- Valid contexts: `server`.
+---@directive protocol
+---@syntax protocol imap | pop3 | smtp;
+
+--- Configures name servers used to find the client’s hostname to pass it to the authentication server, and in the XCLIENT command when proxying SMTP. For example:
+--- Valid contexts: `mail, server`.
+---@directive resolver
+---@syntax resolver address ... [valid=time] [ipv4=on|off] [ipv6=on|off] [status_zone=zone];resolver off;
+
+--- Sets a timeout for DNS operations, for example:
+--- Valid contexts: `mail, server`.
+---@directive resolver_timeout
+---@syntax resolver_timeout time;
+
+--- Sets the configuration for a server.
+--- Valid contexts: `mail`.
+---@directive server
+---@syntax server { ... }
+
+--- Sets the server name that is used:
+--- Valid contexts: `mail, server`.
+---@directive server_name
+---@syntax server_name name;
+
+--- Sets the timeout that is used before proxying to the backend starts.
+--- Valid contexts: `mail, server`.
+---@directive timeout
+---@syntax timeout time;

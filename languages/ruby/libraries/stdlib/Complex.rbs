@@ -1,0 +1,156 @@
+# A Complex object houses a pair of values, given when the object is created as either *rectangular coordinates* or *polar coordinates*.
+class Complex < Numeric
+
+  # Returns a new Complex object formed from the arguments, each of which must be an instance of Numeric, or an instance of one of its subclasses: Complex, Float, Integer, Rational. Argument `arg` is given in radians; see [Polar Coordinates](rdoc-ref:Complex@Polar+Coordinates):
+  def self.polar: (Numeric, ?Numeric) -> Complex
+
+  # Returns a new Complex object formed from the arguments, each of which must be an instance of Numeric, or an instance of one of its subclasses: Complex, Float, Integer, Rational; see [Rectangular Coordinates](rdoc-ref:Complex@Rectangular+Coordinates):
+  def self.rect: (Numeric, ?Numeric) -> Complex
+
+  # Alias for `rect`. Returns a new Complex object formed from the arguments, each of which must be an instance of Numeric, or an instance of one of its subclasses: Complex, Float, Integer, Rational; see [Rectangular Coordinates](rdoc-ref:Complex@Rectangular+Coordinates):
+  def self.rectangular: (::Numeric, ?::Numeric) -> ::Complex
+
+  # Returns the absolute value (magnitude) for `self`; see [polar coordinates](rdoc-ref:Complex@Polar+Coordinates):
+  def abs: () -> Numeric
+
+  # Returns square of the absolute value (magnitude) for `self`; see [polar coordinates](rdoc-ref:Complex@Polar+Coordinates):
+  def abs2: () -> Numeric
+
+  # Returns the argument (angle) for `self` in radians; see [polar coordinates](rdoc-ref:Complex@Polar+Coordinates):
+  def angle: () -> Float
+
+  # Alias for `angle`. Returns the argument (angle) for `self` in radians; see [polar coordinates](rdoc-ref:Complex@Polar+Coordinates):
+  def arg: () -> ::Float
+
+  # Unavailable on complex numbers. Apply `ceil` to a suitable real component or magnitude instead.
+  def ceil: (*untyped) -> bot
+
+  # Convert the argument and receiver to compatible numeric types for mixed arithmetic. The argument comes first in the returned pair.
+  def coerce: (Numeric) -> [ Complex, Complex ]
+
+  # Returns the conjugate of `self`, `Complex.rect(self.imag, self.real)`:
+  def conj: () -> Complex
+
+  # Returns the conjugate of `self`, `Complex.rect(self.imag, self.real)`:
+  def conjugate: () -> Complex
+
+  # Returns the denominator of `self`, which is the [least common multiple](https://en.wikipedia.org/wiki/Least_common_multiple) of `self.real.denominator` and `self.imag.denominator`:
+  def denominator: () -> Integer
+
+  # Unavailable on complex numbers. Apply `div` to a suitable real component or magnitude instead.
+  def div: (Numeric) -> bot
+
+  # Unavailable on complex numbers. Apply `divmod` to a suitable real component or magnitude instead.
+  def divmod: (Numeric) -> bot
+
+  # Return a shallow copy. Immutable numbers can return themselves.
+  def dup: () -> Complex
+
+  # Compare for hash-key equality. Equal numeric values of different classes can be distinct keys.
+  def eql?: (untyped) -> bool
+
+  # Complex.rect(11, 22).fdiv(3) # => (3.6666666666666665+7.333333333333333i)
+  def fdiv: (Numeric) -> Complex
+
+  # Returns `true` if both `self.real.finite?` and `self.imag.finite?` are true, `false` otherwise:
+  def finite?: () -> bool
+
+  # Unavailable on complex numbers. Apply `floor` to a suitable real component or magnitude instead.
+  def floor: (?Integer) -> bot
+
+  # Returns the integer hash value for `self`.
+  def hash: () -> Integer
+
+  # Unavailable on complex numbers. Apply `i` to a suitable real component or magnitude instead.
+  def i: () -> bot
+
+  # Returns the imaginary value for `self`:
+  def imag: () -> Numeric
+
+  # Returns the imaginary value for `self`:
+  def imaginary: () -> Numeric
+
+  # Complex.rect(Float::INFINITY, 0).infinite? # => 1 Complex.rect(1, 1).infinite? # => nil
+  def infinite?: () -> Integer?
+
+  # Returns a string representation of `self`:
+  def inspect: () -> String
+
+  # Test whether the receiver represents an Integer object. A Float with a whole-number value still returns false.
+  def integer?: () -> bool
+
+  # Alias for `abs`. Returns the absolute value (magnitude) for `self`; see [polar coordinates](rdoc-ref:Complex@Polar+Coordinates):
+  def magnitude: () -> ::Numeric
+
+  # Unavailable on complex numbers. Apply `modulo` to a suitable real component or magnitude instead.
+  def modulo: (Numeric) -> bot
+
+  # Unavailable on complex numbers. Apply `negative?` to a suitable real component or magnitude instead.
+  def negative?: () -> bot
+
+  # Return the receiver unless it is zero, in which case return `nil`.
+  def nonzero?: () -> self?
+
+  # Returns the Complex object created from the numerators of the real and imaginary parts of `self`, after converting each part to the [lowest common denominator](https://en.wikipedia.org/wiki/Lowest_common_denominator) of the two:
+  def numerator: () -> Complex
+
+  # Alias for `angle`. Returns the argument (angle) for `self` in radians; see [polar coordinates](rdoc-ref:Complex@Polar+Coordinates):
+  def phase: () -> ::Float
+
+  # Returns the array `[self.abs, self.arg]`:
+  def polar: () -> [ Numeric, Float ]
+
+  # Unavailable on complex numbers. Apply `positive?` to a suitable real component or magnitude instead.
+  def positive?: () -> bot
+
+  # Returns the quotient of `self` and `numeric`:
+  def quo: (Numeric) -> Complex
+
+  # Returns a Rational object whose value is exactly or approximately equivalent to that of `self.real`.
+  def rationalize: (?Numeric eps) -> Rational
+
+  # Returns the real value for `self`:
+  def real: () -> Numeric
+
+  # Returns `false`; for compatibility with Numeric#real?.
+  def real?: () -> false
+
+  # Returns a new Complex object formed from the arguments, each of which must be an instance of Numeric, or an instance of one of its subclasses: Complex, Float, Integer, Rational; see [Rectangular Coordinates](rdoc-ref:Complex@Rectangular+Coordinates):
+  def rect: () -> [ Numeric, Numeric ]
+
+  # Alias for `rect`. Returns the array `[self.real, self.imag]`:
+  def rectangular: () -> [ ::Numeric, ::Numeric ]
+
+  # Unavailable on complex numbers. Apply `remainder` to a suitable real component or magnitude instead.
+  def reminder: (Numeric) -> bot
+
+  # Unavailable on complex numbers. Apply `round` to a suitable real component or magnitude instead.
+  def round: (*untyped) -> bot
+
+  # Unavailable on complex numbers. Apply `step` to a suitable real component or magnitude instead.
+  def step: (*untyped) ?{ (*untyped) -> untyped } -> bot
+
+  # Convert to a complex number, using zero for the imaginary part of a real value.
+  def to_c: () -> Complex
+
+  # Returns the value of `self.real` as a Float, if possible:
+  def to_f: () -> Float
+
+  # Returns the value of `self.real` as an Integer, if possible:
+  def to_i: () -> Integer
+
+  # Alias for `to_i`. Returns the value of `self.real` as an Integer, if possible:
+  def to_int: () -> ::Integer
+
+  # Returns the value of `self.real` as a Rational, if possible:
+  def to_r: () -> Rational
+
+  # Returns a string representation of `self`:
+  def to_s: () -> String
+
+  # Unavailable on complex numbers. Apply `truncate` to a suitable real component or magnitude instead.
+  def truncate: (?Integer) -> bot
+
+  # Test whether the numeric value equals zero.
+  def zero?: () -> bool
+end

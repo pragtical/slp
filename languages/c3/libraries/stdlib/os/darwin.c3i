@@ -1,0 +1,405 @@
+<*
+Use `import std::os::darwin;` to access the target-specific declarations supported by your build.
+*>
+module std::os::darwin;
+
+  <*
+    Alias for `Darwin_mach_timebase_info` in `std::os::darwin`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias Darwin_mach_timebase_info_data_t;
+
+  <*
+    Alias for `Darwin_mach_timebase_info` in `std::os::darwin`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias Darwin_mach_timebase_info_t;
+
+  <*
+    Alias for `env::ARCH_64_BIT ??? long : int` in `std::os::darwin`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias NSInteger;
+
+  <*
+    Alias for `env::ARCH_64_BIT ??? ulong : uint` in `std::os::darwin`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  alias NSUInteger;
+
+  <*
+    Use the named platform constant `darwin::CTL_DEBUG`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_DEBUG;
+
+  <*
+    Use the named platform constant `darwin::CTL_HW`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_HW;
+
+  <*
+    Use the named platform constant `darwin::CTL_KERN`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_KERN;
+
+  <*
+    Use the named platform constant `darwin::CTL_MACHDEP`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_MACHDEP;
+
+  <*
+    Use the named platform constant `darwin::CTL_MAXID`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_MAXID;
+
+  <*
+    Use the named platform constant `darwin::CTL_NET`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_NET;
+
+  <*
+    Use the named platform constant `darwin::CTL_UNSPEC`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_UNSPEC;
+
+  <*
+    Use the named platform constant `darwin::CTL_USER`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_USER;
+
+  <*
+    Use the named platform constant `darwin::CTL_VFS`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_VFS;
+
+  <*
+    Use the named platform constant `darwin::CTL_VM`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const CTL_VM;
+
+  <*
+    Use the named platform constant `darwin::HW_BUS_FREQ`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_BUS_FREQ;
+
+  <*
+    Use the named platform constant `darwin::HW_BYTEORDER`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_BYTEORDER;
+
+  <*
+    Use the named platform constant `darwin::HW_CACHELINE`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_CACHELINE;
+
+  <*
+    Use the named platform constant `darwin::HW_CPU_FREQ`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_CPU_FREQ;
+
+  <*
+    Use the named platform constant `darwin::HW_DISKNAMES`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_DISKNAMES;
+
+  <*
+    Use the named platform constant `darwin::HW_DISKSTATS`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_DISKSTATS;
+
+  <*
+    Use the named platform constant `darwin::HW_EPOCH`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_EPOCH;
+
+  <*
+    Use the named platform constant `darwin::HW_FLOATINGPT`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_FLOATINGPT;
+
+  <*
+    Use the named platform constant `darwin::HW_L1DCACHESIZE`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_L1DCACHESIZE;
+
+  <*
+    Use the named platform constant `darwin::HW_L1ICACHESIZE`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_L1ICACHESIZE;
+
+  <*
+    Use the named platform constant `darwin::HW_L2CACHESIZE`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_L2CACHESIZE;
+
+  <*
+    Use the named platform constant `darwin::HW_L2SETTINGS`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_L2SETTINGS;
+
+  <*
+    Use the named platform constant `darwin::HW_L3CACHESIZE`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_L3CACHESIZE;
+
+  <*
+    Use the named platform constant `darwin::HW_L3SETTINGS`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_L3SETTINGS;
+
+  <*
+    Use the named platform constant `darwin::HW_MACHINE`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_MACHINE;
+
+  <*
+    Use the named platform constant `darwin::HW_MACHINE_ARCH`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_MACHINE_ARCH;
+
+  <*
+    Use the named platform constant `darwin::HW_MAXID`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_MAXID;
+
+  <*
+    Use the named platform constant `darwin::HW_MODEL`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_MODEL;
+
+  <*
+    Use the named platform constant `darwin::HW_NCPU`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_NCPU;
+
+  <*
+    Use the named platform constant `darwin::HW_PAGESIZE`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_PAGESIZE;
+
+  <*
+    Use the named platform constant `darwin::HW_PHYSMEM`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_PHYSMEM;
+
+  <*
+    Use the named platform constant `darwin::HW_USERMEM`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_USERMEM;
+
+  <*
+    Use the named platform constant `darwin::HW_VECTORUNIT`.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  const HW_VECTORUNIT;
+
+  <*
+    The pixel formats of Metal textures and layers, `MTLPixelFormat` in MTLPixelFormat.h.
+
+    Not every format is available on every platform and OS version, see the header.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  constset MTLPixelFormat;
+
+  <*
+    Platform type from `std::os::darwin`. Use `darwin::NSSearchPathDirectory` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  constset NSSearchPathDirectory;
+
+  <*
+    Platform type from `std::os::darwin`. Use `darwin::NSSearchPathDomainMask` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  constset NSSearchPathDomainMask;
+
+  <*
+    Call `symbolize_backtrace` from `std::os::darwin`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn BacktraceList? symbolize_backtrace(Allocator allocator, void*[] backtrace);
+
+  <*
+    Call `cametal_layer` from `std::os::darwin`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjClass cametal_layer();
+
+  <*
+    Call `nsarray` from `std::os::darwin`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjClass nsarray();
+
+  <*
+    Call `nsdate` from `std::os::darwin`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjClass nsdate();
+
+  <*
+    Call `nsmutable_array` from `std::os::darwin`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjClass nsmutable_array();
+
+  <*
+    Call `nsmutable_string` from `std::os::darwin`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjClass nsmutable_string();
+
+  <*
+    Call `nsrun_loop` from `std::os::darwin`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjClass nsrun_loop();
+
+  <*
+    Call `nsstring` from `std::os::darwin`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjClass nsstring();
+
+  <*
+    Call `nstimer` from `std::os::darwin`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjClass nstimer();
+
+  <*
+    Call `String.to_nsstring` from `std::os::darwin`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjId String.to_nsstring(self);
+
+  <*
+    Call `string` from `std::os::darwin`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ObjId string(ZString str);
+
+  <*
+    Call `executable_path` from `std::os::darwin`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn String? executable_path();
+
+  <*
+    Call `find_first_directory_temp` from `std::os::darwin`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn String? find_first_directory_temp(NSSearchPathDirectory directory, NSSearchPathDomainMask domainMask);
+
+  <*
+    Call `string_to_zstr` from `std::os::darwin`. Check the target feature before relying on this platform API.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  fn ZString string_to_zstr(ObjId str);
+
+  <*
+    Platform type from `std::os::darwin`. Use `darwin::Darwin_Dl_info` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  struct Darwin_Dl_info;
+
+  <*
+    Platform type from `std::os::darwin`. Use `darwin::Darwin_mach_timebase_info` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  struct Darwin_mach_timebase_info;
+
+  <*
+    Platform type from `std::os::darwin`. Use `darwin::Darwin_segment_command_64` for the target ABI instead of assuming a fixed layout.
+
+    Availability: `@feat(DARWIN)`.
+  *>
+  struct Darwin_segment_command_64;

@@ -1,0 +1,39 @@
+--- Import build helpers for GLib, GObject introspection and resources.
+---@module gnome
+---@container gnome
+---@requires gnome gnome = import('gnome')
+
+--- Compile a resource manifest into generated sources or a binary resource bundle.
+---@method compile_resources(name: str, input: file)
+---@scope gnome
+---@requires gnome gnome = import('gnome')
+---@kwarg source_dir: array[str]
+---@kwarg c_name: str
+---@kwarg dependencies: array[file]
+---@kwarg export: bool
+---@kwarg extra_args: array[str]
+---@kwarg gresource_bundle: bool
+---@kwarg install: bool
+---@kwarg install_dir: str
+---@return array[custom_tgt]
+
+--- Compile the GSettings schemas in the current directory for use from the build tree.
+---@method compile_schemas()
+---@scope gnome
+---@requires gnome gnome = import('gnome')
+---@kwarg depend_files: array[file]
+---@kwarg build_by_default: bool
+---@return custom_tgt
+
+--- Produce introspection data and a typelib from a library and its public headers.
+---@method generate_gir(target: lib)
+---@scope gnome
+---@requires gnome gnome = import('gnome')
+---@kwarg namespace: str
+---@kwarg nsversion: str
+---@kwarg sources: array[file]
+---@kwarg dependencies: array[dep]
+---@kwarg includes: array[str]
+---@kwarg install: bool
+---@kwarg extra_args: array[str]
+---@return array[custom_tgt]

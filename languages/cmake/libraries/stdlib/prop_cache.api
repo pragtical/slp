@@ -1,0 +1,23 @@
+--- True if entry should be hidden by default in GUIs.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_cache/ADVANCED.html)
+---@property ADVANCED
+
+--- Help associated with entry in GUIs.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_cache/HELPSTRING.html)
+---@property HELPSTRING
+
+--- Internal management property. Do not set or get.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_cache/MODIFIED.html)
+---@property MODIFIED
+
+--- Enumerate possible `STRING` entry values for GUI selection.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_cache/STRINGS.html)
+---@property STRINGS
+
+--- Widget type for entry in GUIs.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_cache/TYPE.html)
+---@property TYPE
+
+--- Value of a cache entry.
+--- [CMake reference](https://cmake.org/cmake/help/latest/prop_cache/VALUE.html)
+---@property VALUE

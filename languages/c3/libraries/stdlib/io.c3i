@@ -1,0 +1,1245 @@
+<*
+  Use `import std::io;` for IO support. The module provides `FloatType`, `OutputFn`, `ReadByteFn` and `ReadFn`.
+*>
+module std::io;
+
+  <*
+    Alias for `double` in `std::io`.
+  *>
+  alias FloatType;
+
+  <*
+    Alias for `fn void?(void* buffer, char c)` in `std::io`.
+  *>
+  alias OutputFn;
+
+  <*
+    Alias for `fn char?()` in `std::io`.
+  *>
+  alias ReadByteFn;
+
+  <*
+    Alias for `fn sz?(void*, char[] buffer)` in `std::io`.
+  *>
+  alias ReadFn;
+
+  <*
+    Alias for `fn void?(void*, long offset, SeekOrigin whence = FROM_START)` in `std::io`.
+  *>
+  alias SeekFn;
+
+  <*
+    Alias for `fn void?(void*, char c)` in `std::io`.
+  *>
+  alias WriteByteFn;
+
+  <*
+    Alias for `fn sz?(void*, char[] bytes)` in `std::io`.
+  *>
+  alias WriteFn;
+  <*
+    Represents print flags in `io`. Refer to the type as `PrintFlags` in declarations that use this module.
+  *>
+  bitstruct PrintFlags;
+  <*
+    Printf ntoa buffer size in `io`, defined as `256`.
+  *>
+  const int PRINTF_NTOA_BUFFER_SIZE;
+  <*
+    Writer bits in `io`, defined as `24`.
+  *>
+  const int WRITER_BITS;
+  <*
+    Represents seek origin in `io`. Pass to `ByteBuffer.seek()` and `ByteReader.seek()`.
+  *>
+  enum SeekOrigin;
+
+  <*
+    Failure indicating already exists. Match `ALREADY_EXISTS` when handling an optional result from `std::io`.
+  *>
+  excuse ALREADY_EXISTS;
+
+  <*
+    Failure indicating buffer exceeded. Match `BUFFER_EXCEEDED` when handling an optional result from `std::io`.
+  *>
+  excuse BUFFER_EXCEEDED;
+
+  <*
+    Failure indicating busy. Match `BUSY` when handling an optional result from `std::io`.
+  *>
+  excuse BUSY;
+
+  <*
+    Failure indicating cannot read dir. Match `CANNOT_READ_DIR` when handling an optional result from `std::io`.
+  *>
+  excuse CANNOT_READ_DIR;
+
+  <*
+    Failure indicating closed. Match `CLOSED` when handling an optional result from `std::io`.
+  *>
+  excuse CLOSED;
+
+  <*
+    Failure indicating dir not empty. Match `DIR_NOT_EMPTY` when handling an optional result from `std::io`.
+  *>
+  excuse DIR_NOT_EMPTY;
+
+  <*
+    Failure indicating eof. Match `EOF` when handling an optional result from `std::io`.
+  *>
+  excuse EOF;
+
+  <*
+    Failure indicating file cannot delete. Match `FILE_CANNOT_DELETE` when handling an optional result from `std::io`.
+  *>
+  excuse FILE_CANNOT_DELETE;
+
+  <*
+    Failure indicating file is dir. Match `FILE_IS_DIR` when handling an optional result from `std::io`.
+  *>
+  excuse FILE_IS_DIR;
+
+  <*
+    Failure indicating file is pipe. Match `FILE_IS_PIPE` when handling an optional result from `std::io`.
+  *>
+  excuse FILE_IS_PIPE;
+
+  <*
+    Failure indicating file not dir. Match `FILE_NOT_DIR` when handling an optional result from `std::io`.
+  *>
+  excuse FILE_NOT_DIR;
+
+  <*
+    Failure indicating file not found. Match `FILE_NOT_FOUND` when handling an optional result from `std::io`.
+  *>
+  excuse FILE_NOT_FOUND;
+
+  <*
+    Failure indicating file not valid. Match `FILE_NOT_VALID` when handling an optional result from `std::io`.
+  *>
+  excuse FILE_NOT_VALID;
+
+  <*
+    Failure indicating general error. Match `GENERAL_ERROR` when handling an optional result from `std::io`.
+  *>
+  excuse GENERAL_ERROR;
+
+  <*
+    Failure indicating illegal argument. Match `ILLEGAL_ARGUMENT` when handling an optional result from `std::io`.
+  *>
+  excuse ILLEGAL_ARGUMENT;
+
+  <*
+    Failure indicating incomplete write. Match `INCOMPLETE_WRITE` when handling an optional result from `std::io`.
+  *>
+  excuse INCOMPLETE_WRITE;
+
+  <*
+    Failure indicating internal buffer exceeded. Match `INTERNAL_BUFFER_EXCEEDED` when handling an optional result from `std::io`.
+  *>
+  excuse INTERNAL_BUFFER_EXCEEDED;
+
+  <*
+    Failure indicating interrupted. Match `INTERRUPTED` when handling an optional result from `std::io`.
+  *>
+  excuse INTERRUPTED;
+
+  <*
+    Failure indicating invalid argument. Match `INVALID_ARGUMENT` when handling an optional result from `std::io`.
+  *>
+  excuse INVALID_ARGUMENT;
+
+  <*
+    Failure indicating invalid format. Match `INVALID_FORMAT` when handling an optional result from `std::io`.
+  *>
+  excuse INVALID_FORMAT;
+
+  <*
+    Failure indicating invalid position. Match `INVALID_POSITION` when handling an optional result from `std::io`.
+  *>
+  excuse INVALID_POSITION;
+
+  <*
+    Failure indicating invalid pushback. Match `INVALID_PUSHBACK` when handling an optional result from `std::io`.
+  *>
+  excuse INVALID_PUSHBACK;
+
+  <*
+    Failure indicating name too long. Match `NAME_TOO_LONG` when handling an optional result from `std::io`.
+  *>
+  excuse NAME_TOO_LONG;
+
+  <*
+    Failure indicating not enough arguments. Match `NOT_ENOUGH_ARGUMENTS` when handling an optional result from `std::io`.
+  *>
+  excuse NOT_ENOUGH_ARGUMENTS;
+
+  <*
+    Failure indicating not seekable. Match `NOT_SEEKABLE` when handling an optional result from `std::io`.
+  *>
+  excuse NOT_SEEKABLE;
+
+  <*
+    Failure indicating no permission. Match `NO_PERMISSION` when handling an optional result from `std::io`.
+  *>
+  excuse NO_PERMISSION;
+
+  <*
+    Failure indicating out of space. Match `OUT_OF_SPACE` when handling an optional result from `std::io`.
+  *>
+  excuse OUT_OF_SPACE;
+
+  <*
+    Failure indicating overflow. Match `OVERFLOW` when handling an optional result from `std::io`.
+  *>
+  excuse OVERFLOW;
+
+  <*
+    Failure indicating parent dir missing. Match `PARENT_DIR_MISSING` when handling an optional result from `std::io`.
+  *>
+  excuse PARENT_DIR_MISSING;
+
+  <*
+    Failure indicating path could not be found. Match `PATH_COULD_NOT_BE_FOUND` when handling an optional result from `std::io`.
+  *>
+  excuse PATH_COULD_NOT_BE_FOUND;
+
+  <*
+    Failure indicating read only. Match `READ_ONLY` when handling an optional result from `std::io`.
+  *>
+  excuse READ_ONLY;
+
+  <*
+    Failure indicating symlink failed. Match `SYMLINK_FAILED` when handling an optional result from `std::io`.
+  *>
+  excuse SYMLINK_FAILED;
+
+  <*
+    Failure indicating too many descriptors. Match `TOO_MANY_DESCRIPTORS` when handling an optional result from `std::io`.
+  *>
+  excuse TOO_MANY_DESCRIPTORS;
+
+  <*
+    Failure indicating unexpected eof. Match `UNEXPECTED_EOF` when handling an optional result from `std::io`.
+  *>
+  excuse UNEXPECTED_EOF;
+
+  <*
+    Failure indicating unknown error. Match `UNKNOWN_ERROR` when handling an optional result from `std::io`.
+  *>
+  excuse UNKNOWN_ERROR;
+
+  <*
+    Failure indicating unsupported operation. Match `UNSUPPORTED_OPERATION` when handling an optional result from `std::io`.
+  *>
+  excuse UNSUPPORTED_OPERATION;
+
+  <*
+    Failure indicating would block. Match `WOULD_BLOCK` when handling an optional result from `std::io`.
+  *>
+  excuse WOULD_BLOCK;
+
+  <*
+    ByteBuffer provides a streamable read/write buffer.
+    max_read defines how many bytes might be kept before its internal buffer is shrunk.
+    @require self.bytes.len == 0 : "Buffer already initialized."
+  *>
+  fn ByteBuffer* ByteBuffer.init(&self, Allocator allocator, sz max_read, sz initial_capacity = 16);
+
+  <*
+    @require buf.len > 0
+    @require self.bytes.len == 0 : "Buffer already initialized."
+  *>
+  fn ByteBuffer* ByteBuffer.init_with_buffer(&self, char[] buf);
+  <*
+    Initialize the receiver using temporary storage. Keep its lifetime within the temporary allocator’s scope.
+  *>
+  fn ByteBuffer* ByteBuffer.tinit(&self, sz max_read, sz initial_capacity = 16);
+
+  <*
+    Wrap bytes for reading using io functions.
+  *>
+  fn ByteReader wrap_bytes(char[] bytes);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn ByteReader* ByteReader.init(&self, char[] bytes);
+
+  <*
+    @param [&inout] self
+    @param [&inout] allocator
+    @param reserve : "The bytes to reserve up front, defaults to 0"
+
+    @require self.bytes.len == 0 : "Init may not run on already initialized data"
+    @ensure (bool)allocator, self.index == 0
+  *>
+  fn ByteWriter* ByteWriter.init(&self, Allocator allocator, sz reserve = 0);
+  <*
+    Initialize the writer to use caller-supplied storage. Keep that buffer alive for the lifetime of the writer.
+  *>
+  fn ByteWriter* ByteWriter.init_with_buffer(&self, char[] data);
+
+  <*
+    @param [&inout] self
+    @param reserve : "The bytes to reserve up front, defaults to 0"
+
+    @require self.bytes.len == 0 : "Init may not run on already initialized data"
+    @ensure self.index == 0
+  *>
+  fn ByteWriter* ByteWriter.tinit(&self, sz reserve = 0);
+
+  <*
+    Get standard err.
+
+    @return `stderr as a File`
+
+    Availability: `@feat(!LIBC)` or `@feat(LIBC)`.
+  *>
+  fn File* stderr();
+
+  <*
+    Get standard in.
+
+    @return `stdin as a File`
+
+    Availability: `@feat(!LIBC)` or `@feat(LIBC)`.
+  *>
+  fn File* stdin();
+
+  <*
+    Get standard out.
+
+    @return `stdout as a File`
+
+    Availability: `@feat(!LIBC)` or `@feat(LIBC)`.
+  *>
+  fn File* stdout();
+
+  <*
+    Read at most `limit` bytes from `wrapped_stream`. When the limit is exhausted the wrapper behaves as though it reached end of input.
+    @param [&inout] wrapped_stream : "The stream to read from"
+    @param limit : "The max limit to read"
+  *>
+  fn LimitReader* LimitReader.init(&self, InStream wrapped_stream, long limit);
+
+  <*
+    @param [&inout] self
+    @param [&inout] allocator
+    @require self.readers.len == 0 : "Init may not run on already initialized data"
+    @ensure self.index == 0
+  *>
+  fn MultiReader* MultiReader.init(&self, Allocator allocator, InStream... readers);
+
+  <*
+    @param [&inout] self
+    @require self.readers.len == 0 : "Init may not run on already initialized data"
+    @ensure self.index == 0
+  *>
+  fn MultiReader* MultiReader.tinit(&self, InStream... readers);
+
+  <*
+    @param [&inout] self
+    @param [&inout] allocator
+    @require writers.len > 0
+    @require self.writers.len == 0 : "Init may not run on already initialized data"
+  *>
+  fn MultiWriter* MultiWriter.init(&self, Allocator allocator, OutStream... writers);
+
+  <*
+    @param [&inout] self
+    @require writers.len > 0
+    @require self.writers.len == 0 : "Init may not run on already initialized data"
+  *>
+  fn MultiWriter* MultiWriter.tinit(&self, OutStream... writers);
+
+  <*
+    Buffer reads from a stream.
+    @param [inout] self
+    @require buffer.len > 0 : "The buffer must be at least 1 byte"
+    @require !self.buffer.len : "Init may not run on already initialized data"
+  *>
+  fn ReadBuffer* ReadBuffer.init(&self, InStream wrapped_stream, char[] buffer);
+  <*
+    Expose a view of the current buffer without transferring ownership. Copy it before resizing or releasing the backing storage.
+  *>
+  fn String ByteWriter.str_view(&self);
+  <*
+    Expose a view of the current buffer without transferring ownership. Copy it before resizing or releasing the backing storage.
+  *>
+  fn String ReadBuffer.str_view(&self);
+  <*
+    Expose a view of the current buffer without transferring ownership. Copy it before resizing or releasing the backing storage.
+  *>
+  fn String WriteBuffer.str_view(&self);
+
+  <*
+    @param [&inout] self
+    @param [&inout] r : "Stream r to read from."
+    @param [&inout] w : "Stream w to write to what it reads from r."
+  *>
+  fn TeeReader* TeeReader.init(&self, InStream r, OutStream w);
+
+  <*
+    Buffer writes to a stream. Call `flush` when done writing to the buffer.
+    @param [inout] self
+    @require buffer.len > 0 : "Non-empty buffer required"
+    @require self.buffer.len == 0 : "Init may not run on already initialized data"
+  *>
+  fn WriteBuffer* WriteBuffer.init(&self, OutStream wrapped_stream, char[] buffer);
+
+  <*
+    @require nbits <= 8 && nbits > 0
+    @require self.len + (sz)nbits <= uint::size * 8
+  *>
+  fn char? BitReader.read_bits(&self, int nbits);
+  <*
+    Read the next byte and advance the stream on success. Handle the end of input before consuming the value.
+  *>
+  fn char? ByteBuffer.read_byte(&self);
+  <*
+    Read the next byte and advance the stream on success. Handle the end of input before consuming the value.
+  *>
+  fn char? ByteReader.read_byte(&self);
+  <*
+    Read the next byte and advance the stream on success. Handle the end of input before consuming the value.
+  *>
+  fn char? LimitReader.read_byte(&self);
+  <*
+    Read the next byte and advance the stream on success. Handle the end of input before consuming the value.
+  *>
+  fn char? MultiReader.read_byte(&self);
+  <*
+    Read the next byte and advance the stream on success. Handle the end of input before consuming the value.
+  *>
+  fn char? ReadBuffer.read_byte(&self);
+  <*
+    Read the next byte and advance the stream on success. Handle the end of input before consuming the value.
+  *>
+  fn char? Scanner.read_byte(&self);
+  <*
+    Read the next byte and advance the stream on success. Handle the end of input before consuming the value.
+  *>
+  fn char? TeeReader.read_byte(&self);
+  <*
+    Expose a view of the current buffer without transferring ownership. Copy it before resizing or releasing the backing storage.
+  *>
+  fn char[] ByteWriter.array_view(self);
+  <*
+    Expose a view of the current buffer without transferring ownership. Copy it before resizing or releasing the backing storage.
+  *>
+  fn char[] ReadBuffer.array_view(&self);
+
+  <*
+    Return and clear any remaining unscanned data.
+  *>
+  fn char[] Scanner.flush(&self);
+
+  <*
+    Scan the stream for the next split character and return data up to the match.
+    @require pattern.len > 0 : "Non-empty pattern required."
+    @require self.buf.len > pattern.len : "Pattern too large."
+  *>
+  fn char[]? Scanner.scan(&self, String pattern = "\n");
+
+  <*
+    Prints using a 'printf'-style formatting string,
+    to a string buffer. See `printf`.
+
+    @param [inout] buffer : `The buffer to print to`
+    @param [in] format : `The printf-style format string`
+    @return `a slice formed from the "buffer" with the resulting length.`
+  *>
+  fn char[]? bprintf(char[] buffer, String format, args...);
+  <*
+    Return the current element count. Allocated capacity can be larger than the logical length.
+  *>
+  fn long ByteReader.len(&self);
+  <*
+    Return the number of bytes available at the current buffer position.
+  *>
+  fn long? ByteBuffer.available(&self);
+  <*
+    Return the current position within the buffer, measured from its start.
+  *>
+  fn long? ByteBuffer.cursor(&self);
+  <*
+    Return the number of bytes available at the current buffer position.
+  *>
+  fn long? ByteReader.available(&self);
+  <*
+    Return the current position within the buffer, measured from its start.
+  *>
+  fn long? ByteReader.cursor(&self);
+  <*
+    Write to to the destination. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn long? ByteReader.write_to(&self, OutStream writer);
+
+  <*
+    @param [&inout] self
+    @param reader
+  *>
+  fn long? ByteWriter.read_from(&self, InStream reader);
+  <*
+    Return the number of bytes available at the current buffer position.
+  *>
+  fn long? LimitReader.available(&self);
+  <*
+    Available for `io`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/io/stream.c3#L67)
+  *>
+  fn long? available(InStream s);
+  <*
+    Transfer data from the current read position to the destination stream. Check the amount copied when handling short input.
+  *>
+  fn long? copy_to(InStream in, OutStream dst, char[] buffer = {});
+  <*
+    Read into the destination buffer and return the amount consumed. Only the received portion of the buffer is valid.
+  *>
+  fn sz? ByteBuffer.read(&self, char[] bytes);
+  <*
+    Send data to the destination. Check for a short write or error before discarding the source.
+  *>
+  fn sz? ByteBuffer.write(&self, char[] bytes);
+  <*
+    Read into the destination buffer and return the amount consumed. Only the received portion of the buffer is valid.
+  *>
+  fn sz? ByteReader.read(&self, char[] bytes);
+  <*
+    Send data to the destination. Check for a short write or error before discarding the source.
+  *>
+  fn sz? ByteWriter.write(&self, char[] bytes);
+  <*
+    Print for `Formatter`. Updates `self.out_fn`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/io/formatter.c3#L323)
+  *>
+  fn sz? Formatter.print(&self, String str);
+  <*
+    Print char for `Formatter`. Updates `self.first_fault`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/io/formatter.c3#L312)
+  *>
+  fn sz? Formatter.print_char(&self, char c);
+  <*
+    Print with function for `Formatter`. Updates `self.flags`, `self.prec` and `self.width`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/io/formatter.c3#L90)
+  *>
+  fn sz? Formatter.print_with_function(&self, Printable arg);
+  <*
+    Returns `self.vprintf(format, args) @inline`.
+  *>
+  fn sz? Formatter.printf(&self, String format, args...);
+  <*
+    Vprintf for `Formatter`. Updates `self.first_fault`, `self.flags` and `self.out_fn`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/io/formatter.c3#L155)
+  *>
+  fn sz? Formatter.vprintf(&self, String format, any[] anys);
+  <*
+    Read into the destination buffer and return the amount consumed. Only the received portion of the buffer is valid.
+  *>
+  fn sz? LimitReader.read(&self, char[] buffer);
+  <*
+    Read into the destination buffer and return the amount consumed. Only the received portion of the buffer is valid.
+  *>
+  fn sz? MultiReader.read(&self, char[] buffer);
+  <*
+    Send data to the destination. Check for a short write or error before discarding the source.
+  *>
+  fn sz? MultiWriter.write(&self, char[] bytes);
+
+  <*
+    @require buffer.len > 0 : "The buffer must be non-zero"
+    @return "The number of bytes read, or 0 if the end of the stream is reached"
+  *>
+  fn sz? ReadBuffer.read(&self, char[] buffer);
+  <*
+    Read into the destination buffer and return the amount consumed. Only the received portion of the buffer is valid.
+  *>
+  fn sz? Scanner.read(&self, char[] buffer);
+  <*
+    Read into the destination buffer and return the amount consumed. Only the received portion of the buffer is valid.
+  *>
+  fn sz? TeeReader.read(&self, char[] buffer);
+  <*
+    Send data to the destination. Check for a short write or error before discarding the source.
+  *>
+  fn sz? WriteBuffer.write(&self, char[] bytes);
+
+  <*
+    Prints using a 'printf'-style formatting string
+    to stderr.
+
+    @param [in] format : `The printf-style format string`
+    @return `the number of characters printed`
+  *>
+  fn sz? eprintf(String format, args...);
+
+  <*
+    Prints using a 'printf'-style formatting string,
+    to stderr appending '\n' at the end. See `printf`.
+
+    @param [in] format : `The printf-style format string`
+    @return `the number of characters printed`
+  *>
+  fn sz? eprintfn(String format, args...);
+
+  <*
+    Prints using a 'printf'-style formatting string.
+    See `printf` for details on formatting.
+
+    @param [inout] out : `The OutStream to print to`
+    @param [in] format : `The printf-style format string`
+    @return `the number of characters printed`
+  *>
+  fn sz? fprintf(OutStream out, String format, args...);
+
+  <*
+    Prints using a 'printf'-style formatting string,
+    appending '\n' at the end. See `printf`.
+
+    @param [inout] out : `The OutStream to print to`
+    @param [in] format : `The printf-style format string`
+    @return `the number of characters printed`
+  *>
+  fn sz? fprintfn(OutStream out, String format, args...);
+
+  <*
+    Example: `io::printf("name: %s", name);`
+
+    Prints using a 'printf'-style formatting string.
+    To print integer numbers, use "%d" or "%x"/"%X,
+    the latter gives the hexadecimal representation.
+
+    All types can be printed using "%s" which gives
+    the default representation of the value.
+
+    To create a custom output for a type, implement
+    the Printable interface.
+
+    @param [in] format : `The printf-style format string`
+    @return `the number of characters printed`
+  *>
+  fn sz? printf(String format, args...);
+
+  <*
+    Example: `io::printfn("count = %d", count);`
+
+    Prints using a 'printf'-style formatting string,
+    appending '\n' at the end. See `printf`.
+
+    @param [in] format : `The printf-style format string`
+    @return `the number of characters printed`
+  *>
+  fn sz? printfn(String format, args...);
+  <*
+    Remove all current entries so the collection can be reused.
+  *>
+  fn void BitReader.clear(&self);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void BitReader.init(&self, InStream byte_reader);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void BitWriter.init(&self, OutStream byte_writer);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void ByteBuffer.free(&self);
+  <*
+    Increase the available storage for future writes. Reacquire any views after the operation moves the buffer.
+  *>
+  fn void ByteBuffer.grow(&self, sz n);
+  <*
+    Initialize the receiver before first use. Pair with its cleanup operation when the receiver owns allocated storage.
+  *>
+  fn void Formatter.init(&self, OutputFn out_fn, void* data = null);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void MultiReader.free(&self);
+  <*
+    Release the storage owned by this instance. Discard outstanding views into its data before freeing it.
+  *>
+  fn void MultiWriter.free(&self);
+
+  <*
+    Scanner provides a way to read delimited data (with newlines as the default).
+    The supplied buffer must be at least as large as the expected data length
+    including its pattern.
+
+    @param [&in] stream : "The stream to read data from."
+    @require buffer.len > 0 : "Non-empty buffer required."
+  *>
+  fn void Scanner.init(&self, InStream stream, char[] buffer);
+
+  <*
+    Libc `putchar`, prints a single character to stdout.
+
+    Availability: `@feat(!LIBC)` or `@feat(LIBC)`.
+  *>
+  fn void putchar(char c);
+  <*
+    Push buffered output to the underlying destination before continuing.
+  *>
+  fn void? BitWriter.flush(&self);
+
+  <*
+    @require nbits <= 32 && nbits >= 0
+  *>
+  fn void? BitWriter.write_bits(&self, uint bits, int nbits);
+
+  <*
+    Only the last byte of a successful read can be pushed back.
+  *>
+  fn void? ByteBuffer.pushback_byte(&self);
+  <*
+    Move the cursor to the requested offset using the selected reference position.
+  *>
+  fn void? ByteBuffer.seek(&self, long offset, SeekOrigin whence = FROM_START);
+  <*
+    Write one byte at the current output position. Check the result for a write failure.
+  *>
+  fn void? ByteBuffer.write_byte(&self, char c);
+  <*
+    Return one byte to the input so it can be consumed again on the next read.
+  *>
+  fn void? ByteReader.pushback_byte(&self);
+  <*
+    Move the cursor to the requested offset using the selected reference position.
+  *>
+  fn void? ByteReader.seek(&self, long offset, SeekOrigin whence = FROM_START);
+  <*
+    Release the resources held by this instance. Outstanding references to its internal storage become invalid. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? ByteWriter.destroy(&self);
+  <*
+    Increase the available storage for future writes. Reacquire any views after the operation moves the buffer.
+  *>
+  fn void? ByteWriter.ensure_capacity(&self, sz len);
+  <*
+    Write one byte at the current output position. Check the result for a write failure.
+  *>
+  fn void? ByteWriter.write_byte(&self, char c);
+  <*
+    Finish using the resource and release the underlying handle. Check for deferred output errors when closing a writer. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? LimitReader.close(&self);
+  <*
+    Write one byte at the current output position. Check the result for a write failure.
+  *>
+  fn void? MultiWriter.write_byte(&self, char c);
+  <*
+    Finish using the resource and release the underlying handle. Check for deferred output errors when closing a writer. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? ReadBuffer.close(&self);
+  <*
+    Finish using the resource and release the underlying handle. Check for deferred output errors when closing a writer. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? Scanner.close(&self);
+  <*
+    Finish using the resource and release the underlying handle. Check for deferred output errors when closing a writer. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  fn void? WriteBuffer.close(&self);
+  <*
+    Push buffered output to the underlying destination before continuing.
+  *>
+  fn void? WriteBuffer.flush(&self);
+  <*
+    Write one byte at the current output position. Check the result for a write failure.
+  *>
+  fn void? WriteBuffer.write_byte(&self, char c);
+  <*
+    Represents in stream in `io`. Pass to `LimitReader.init()` and `MultiReader.init()`.
+  *>
+  interface InStream;
+  <*
+    Represents out stream in `io`. Pass to `MultiWriter.init()` and `MultiWriter.tinit()`.
+  *>
+  interface OutStream;
+  <*
+    Represents printable in `io`. Pass to `Formatter.print_with_function()`.
+  *>
+  interface Printable;
+  <*
+    Cached stream for `InStream`. Returns `CachedInStream`.
+  *>
+  macro CachedInStream InStream.cached_stream(self);
+  <*
+    Cached stream for `OutStream`. Returns `CachedOutStream`.
+  *>
+  macro CachedOutStream OutStream.cached_stream(self);
+
+  <*
+    Read from a stream (default is stdin) to the next "\n"
+    or to the end of the stream, whatever comes first.
+    "\r" will be filtered from the String.
+
+    @param [&inout] allocator : "The allocator used to allocate the read string."
+    @param stream : `The stream to read from.`
+    @param limit : `Optionally limits the amount of bytes to read in a single line. Will NOT discard the remaining line data.`
+    @require @is_not_instream_if_ptr(stream) : "The value for 'stream' should have been passed as a pointer and not as a value, please add '&'."
+    @require @is_instream(stream) : `Make sure that the stream is actually an InStream.`
+    @param [inout] allocator : `the allocator to use.`
+    @return `The string containing the data read.`
+  *>
+  macro String? readline(Allocator allocator, stream = io::stdin(), sz limit = 0);
+
+  <*
+    Reads a string, see `readline`, except the it is allocated
+    on the temporary allocator and does not need to be freed.
+
+    @param stream : `The stream to read from.`
+    @param limit : `Optionally limits the amount of bytes to read in a single line. Will NOT discard the remaining line data.`
+    @require @is_not_instream_if_ptr(stream) : "The value for 'stream' should have been passed as a pointer and not as a value, please add '&'."
+    @require @is_instream(stream) : `The stream must implement InStream.`
+    @return `The temporary string containing the data read.`
+  *>
+  macro String? treadline(stream = io::stdin(), sz limit = 0);
+
+  <*
+    Returns a reader that implements InStream and that will write any data read
+    from the wrapped reader r to the writer w. There is no internal buffering.
+
+    @param [&inout] r : "Stream r to read from."
+    @param [&inout] w : "Stream w to write to what it reads from r."
+  *>
+  macro TeeReader tee_reader(InStream r, OutStream w);
+  <*
+    Test whether the input is instream under the rules of `io`.
+  *>
+  macro bool @is_instream(#expr);
+  <*
+    Test whether the input is not instream if pointer under the rules of `io`.
+  *>
+  macro bool @is_not_instream_if_ptr(#expr);
+  <*
+    Test whether the input is not outstream if pointer under the rules of `io`.
+  *>
+  macro bool @is_not_outstream_if_ptr(#expr);
+  <*
+    Test whether the input is outstream under the rules of `io`.
+  *>
+  macro bool @is_outstream(#expr);
+  <*
+    Test whether the input is struct with default print under the rules of `io`.
+  *>
+  macro bool is_struct_with_default_print($Type);
+
+  <*
+    @require @is_instream(s)
+  *>
+  macro char? read_byte_using_read(s);
+  <*
+    Convert read buffer to end. Handle the optional result with `if (try ...)` or propagate the fault with `!`.
+  *>
+  macro char[]? read_buffer_to_end(stream, char[] buffer);
+
+  <*
+    This function will read to the end of the stream.
+
+    @require @is_instream(stream)
+  *>
+  macro char[]? read_fully(Allocator allocator, stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro char[]? read_short_bytearray(stream, Allocator allocator);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro char[]? read_tiny_bytearray(stream, Allocator allocator);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro int128? read_be_int128(stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro int128? read_le_int128(stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro int? read_be_int(stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro int? read_le_int(stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro long? read_be_long(stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro long? read_le_long(stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro short? read_be_short(stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro short? read_le_short(stream);
+  <*
+    Putchar buffer size for `io`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/io/io.c3#L287)
+  *>
+  macro sz putchar_buf_size();
+  <*
+    Report fault for `io`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/io/formatter.c3#L128)
+  *>
+  macro sz? @report_fault(Formatter* f, $fault);
+  <*
+    Wrap bad for `io`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/io/formatter.c3#L134)
+  *>
+  macro sz? @wrap_bad(Formatter* f, #action);
+  <*
+    Returns `self.read_fn(self.ptr, buffer)`.
+  *>
+  macro sz? CachedInStream.read(self, char[] buffer);
+  <*
+    Returns `self.write_fn(self.ptr, bytes)`.
+  *>
+  macro sz? CachedOutStream.write(self, char[] bytes);
+
+  <*
+    Print a value to a stream.
+
+    @param out : `the stream to print to`
+    @param x : `the value to print`
+    @require @is_outstream(out) : `The output must implement OutStream.`
+    @return `the number of bytes printed.`
+  *>
+  macro sz? fprint(out, x);
+
+  <*
+    @require @is_outstream(out) : "The output must implement OutStream"
+  *>
+  macro sz? fprintn(out, x = "");
+
+  <*
+    @require @is_instream(stream)
+    @return? read_buffer_to_end!
+    @return? UNEXPECTED_EOF : "If the buffer wasn't filled"
+  *>
+  macro sz? read_all(stream, char[] buffer);
+
+  <*
+    @param [&out] ref
+    @require @is_instream(stream) : "Expected a stream"
+  *>
+  macro sz? read_any(stream, any ref);
+
+  <*
+    Read into a buffer, where reading an io::EOF returns 0.
+
+    @return "The number of bytes read, 0 if reading yields an io::EOF"
+    @require buffer.len > 0 : "The buffer may not be empty."
+  *>
+  macro sz? read_buffer(stream, char[] buffer);
+
+  <*
+    @require @is_instream(s)
+  *>
+  macro sz? read_using_read_byte(s, char[] buffer);
+
+  <*
+    @require @is_instream(stream)
+    @require @kindof(x_ptr) == POINTER && @kindof(*x_ptr).is_int()
+  *>
+  macro sz? read_varint(stream, x_ptr);
+
+  <*
+    Reads a string, see `readline`, the data is passed to an outstream
+
+    @param out_stream : `The stream to write to`
+    @param in_stream : `The stream to read from.`
+    @param limit : `Optionally limits the byte-length of the allocated output string.`
+    @require @is_not_instream_if_ptr(in_stream) : "The value for 'in_stream' should have been passed as a pointer and not as a value, please add '&'."
+    @require @is_not_outstream_if_ptr(out_stream) : "The value for 'out_stream' should have been passed as a pointer and not as a value, please add '&'."
+    @require @is_instream(in_stream) : `The in_stream must implement InStream.`
+    @require @is_outstream(out_stream) : `The out_stream must implement OutStream.`
+    @return `The number of bytes written. When a 'limit' is provided and the return value is equal to it, there may be more to read on the current line.`
+  *>
+  macro sz? readline_to_stream(out_stream, in_stream = io::stdin(), sz limit = 0);
+
+  <*
+    Introspect a struct and print it to a formatter
+
+    @require @kindof(value) == STRUCT || @kindof(value) == BITSTRUCT : `This macro is only valid on macros`
+  *>
+  macro sz? struct_to_format(value, Formatter* f, bool $force_dump);
+
+  <*
+    Write an entire buffer.
+
+    @require @is_outstream(stream)
+    @return? OutStream.write!, INCOMPLETE_WRITE
+  *>
+  macro sz? write_all(stream, char[] buffer);
+
+  <*
+    @param [&in] ref : "the object to write."
+    @require @is_outstream(stream)
+    @ensure return == ref.type.size
+  *>
+  macro sz? write_any(stream, any ref);
+
+  <*
+    @require @is_outstream(stream)
+    @require data.len < 0x1000 : "Data exceeded 65535"
+  *>
+  macro sz? write_short_bytearray(stream, char[] data);
+
+  <*
+    @require @is_outstream(stream)
+    @require data.len < 256 : "Data exceeded 255"
+  *>
+  macro sz? write_tiny_bytearray(stream, char[] data);
+
+  <*
+    @require @is_outstream(s)
+  *>
+  macro sz? write_using_write_byte(s, char[] bytes);
+
+  <*
+    @require @is_outstream(stream)
+    @require @kindof(x).is_int()
+  *>
+  macro sz? write_varint(stream, x);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro uint128? read_be_uint128(stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro uint128? read_le_uint128(stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro uint? read_be_uint(stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro uint? read_le_uint(stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro ulong? read_be_ulong(stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro ulong? read_le_ulong(stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro ushort? read_be_ushort(stream);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro ushort? read_le_ushort(stream);
+  <*
+    Reduce the buffer’s allocation after discarding unused capacity. Reacquire any views after resizing.
+  *>
+  macro void ByteBuffer.shrink(&self);
+
+  <*
+    Print any value to stderr.
+  *>
+  macro void eprint(x);
+
+  <*
+    Print any value to stderr, appending an '\n’ after.
+
+    @param x : "The value to print"
+  *>
+  macro void eprintn(x = "");
+
+  <*
+    Print any value to stdout.
+  *>
+  macro void print(x);
+
+  <*
+    Print any value to stdout, appending an '\n’ after.
+
+    @param x : "The value to print"
+  *>
+  macro void printn(x = "");
+  <*
+    Pushback using seek for `io`. Handle the optional result with `if (try ...)` or propagate the fault with `!`. [Source](https://github.com/c3lang/c3c/blob/v0.8.7/lib/std/io/stream.c3#L253)
+  *>
+  macro void? pushback_using_seek(s);
+
+  <*
+    @require @is_instream(stream)
+  *>
+  macro void? skip(stream, sz bytes);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_be_int(stream, int s);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_be_int128(stream, int128 s);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_be_long(stream, long s);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_be_short(stream, short s);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_be_uint(stream, uint s);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_be_uint128(stream, uint128 s);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_be_ulong(stream, ulong s);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_be_ushort(stream, ushort s);
+
+  <*
+    @require @is_outstream(s)
+  *>
+  macro void? write_byte_using_write(s, char c);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_le_int(stream, int s);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_le_int128(stream, int128 s);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_le_long(stream, long s);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_le_short(stream, short s);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_le_uint(stream, uint s);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_le_uint128(stream, uint128 s);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_le_ulong(stream, ulong s);
+
+  <*
+    @require @is_outstream(stream)
+  *>
+  macro void? write_le_ushort(stream, ushort s);
+  <*
+    Represents bit reader in `io`. Available operations include `read_bits`, `clear` and `init`.
+  *>
+  struct BitReader;
+  <*
+    Represents bit writer in `io`. Available operations include `init`, `flush` and `write_bits`.
+  *>
+  struct BitWriter;
+  <*
+    Represents byte buffer in `io`. Available operations include `init`, `init_with_buffer` and `tinit`.
+  *>
+  struct ByteBuffer;
+  <*
+    Represents byte reader in `io`. Returned by `std.io.wrap_bytes()`.
+  *>
+  struct ByteReader;
+  <*
+    Represents byte writer in `io`. Available operations include `init`, `init_with_buffer` and `tinit`.
+  *>
+  struct ByteWriter;
+  <*
+    Represents cached in stream in `io`. Returned by `InStream.cached_stream()`.
+  *>
+  struct CachedInStream;
+  <*
+    Represents cached out stream in `io`. Returned by `OutStream.cached_stream()`.
+  *>
+  struct CachedOutStream;
+
+  <*
+    An open stream. Use `file::open` with a filename and mode. Close the stream when finished.
+  *>
+  struct File;
+  <*
+    Represents formatter in `io`. Pass to `std.io.@report_fault()` and `std.io.@wrap_bad()`.
+  *>
+  struct Formatter;
+  <*
+    Represents limit reader in `io`. Available operations include `init`, `read_byte` and `available`.
+  *>
+  struct LimitReader;
+  <*
+    Represents multi reader in `io`. Available operations include `init`, `tinit` and `read_byte`.
+  *>
+  struct MultiReader;
+  <*
+    Represents multi writer in `io`. Available operations include `init`, `tinit` and `write`.
+  *>
+  struct MultiWriter;
+  <*
+    Represents putchar buffer in `io`. Refer to the type as `PutcharBuffer` in declarations that use this module.
+  *>
+  struct PutcharBuffer;
+  <*
+    Represents read buffer in `io`. Available operations include `init`, `str_view` and `read_byte`.
+  *>
+  struct ReadBuffer;
+  <*
+    Represents scanner in `io`. Available operations include `read_byte`, `flush` and `scan`.
+  *>
+  struct Scanner;
+  <*
+    Represents tee reader in `io`. Returned by `std.io.tee_reader()`.
+  *>
+  struct TeeReader;
+  <*
+    Represents write buffer in `io`. Available operations include `str_view`, `init` and `write`.
+  *>
+  struct WriteBuffer;

@@ -1,0 +1,5 @@
+--- Zeros an entire cache block.
+---@instruction cbo.zero
+---@syntax cbo.zero (xs1)
+---@provider RISC-V · Zicboz
+---@example cbo.zero (a1)
