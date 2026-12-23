@@ -194,6 +194,7 @@ rules.exports =
 rules.returns = { keyword = "return", patterns = { "^([%u][%w_.]*)%s*%b()$" } }
 rules.directory_modules = { __init__ = true }
 rules.receiver_parameters = { self = true, cls = true }
+rules.receiver_union = { separator = "|", skip = { None = true } }
 rules.accessors = {
   ["."] = {
     classify = true,

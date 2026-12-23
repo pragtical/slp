@@ -165,6 +165,10 @@ Include public constructors of concrete classes and the implicit public
 default when the source declares no constructor. The JavaScript target
 reads construct signatures in TypeScript interface and global declarations.
 It keeps their overloads, usage examples and available parameter comments.
+The generator pairs global variables with their interfaces, including
+DOM aliases such as `document` for `Document` and intersection types
+such as `Window & typeof globalThis`. Check `Math.abs`, `JSON.parse` and
+`Atomics.add` alongside a static method such as `Array.isArray`.
 TypeScript includes this runtime catalog. Compare constructor counts and
 descriptions separately from the named member inventories below.
 Check source headers and update the [Java notices](../languages/java/libraries/stdlib/LICENSE)

@@ -257,6 +257,7 @@ Context.definitions = definitions
 local function expression(text, language)
   local parts = {}
   local rules = Languages.rules_for(language)
+  local identifier = rules.receiver_identifier or "[%w_\128-\255]"
   local original = text
   if text:find("(", 1, true) then text = Scanner.call_mask(language, text) end
   for _ = 1, 12 do
@@ -278,7 +279,7 @@ local function expression(text, language)
       call = original:sub(#text - after + 2, #text)
       text = text:sub(1, #text - after + 1):gsub("%s+$", "")
     end
-    local name = text:reverse():match("^([%w_\128-\255]+)")
+    local name = text:reverse():match("^(" .. identifier .. "+)")
     if not name then break end
     local stop = #text - #name
     local sigil = text:sub(stop, stop)
@@ -371,7 +372,8 @@ local function inferred(index, query, tag, depth, part, parent)
       rules.resolve_annotation(index, query, tag, part or {}, parent, type_name)
     if name then return name end
   end
-  local name = type_name(index, query, tag.typeref or tag.container, tag)
+  local target = Semantics.receiver_type(rules.receiver_union, tag.typeref)
+  local name = type_name(index, query, target or tag.container, tag)
   if name then return name end
   -- A shortened alias loses the sigil distinguishing a variable from a
   -- class. For those languages use the original assignment expression below.
@@ -383,8 +385,9 @@ local function inferred(index, query, tag, depth, part, parent)
   local id = tag.name:gsub("(%W)", "%%%1")
   local annotation = rules.annotation and rules.annotation(text, id, tag)
   if annotation then return type_name(index, query, annotation, tag) end
-  local rhs = text:match("%f[%w_]" .. id .. "%s*:%s*=%s*(.+)")
-    or text:match("%f[%w_]" .. id .. "%s*=%s*(.+)")
+  local binding_name = "%f" .. (rules.receiver_identifier or "[%w_]") .. id
+  local rhs = text:match(binding_name .. "%s*:%s*=%s*(.+)")
+    or text:match(binding_name .. "%s*=%s*(.+)")
   local position, operation
   if rules.assignment then
     rhs, position, operation = rules.assignment(text, tag, rhs)

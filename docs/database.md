@@ -26,6 +26,12 @@ language. It compares each file's size, modification time and scanner
 revision. **Loading index** means that this check is in progress. **Parsing
 files** means that the worker has source to scan.
 
+Library declarations arrive in batches. If a member lookup has no
+matches while the first batches are arriving, SLP waits up to two
+seconds and retries once when the library scan finishes. Moving the
+caret, editing the document or switching tabs cancels that request.
+Project indexing can continue while you use the library results.
+
 The worker honors Pragtical's ignore rules and file size limit. It skips
 symlinks and `.pragtical` directories. To exclude a top-level directory
 of generated files, add a pattern such as `^/output/$` to Pragtical's

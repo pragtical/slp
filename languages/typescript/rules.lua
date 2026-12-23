@@ -3,6 +3,9 @@ local braces = require "plugins.slp.scanners.braces"
 
 local rules = {
   import_search = require("plugins.slp.languages.javascript.search")(true),
+  receiver_kinds = js.receiver_kinds,
+  receiver_identifier = js.receiver_identifier,
+  receiver_union = js.receiver_union,
   loops = js.loops,
   namespace_completion = { root = true, enclosing = true },
   name = "TypeScript symbols",

@@ -32,6 +32,13 @@ options can share a nested table. Use descriptive local names for policies
 that several operators share. Run `stylua --verify .` and `stylua --check .`
 after editing Lua or regenerating catalogs. StyLua is a development tool.
 
+## Git commits
+
+Keep the subject at 50 characters or fewer. Separate it from the body
+with a blank line and wrap body lines at 72 characters. Explain what
+changed and why in a few sentences. For multi-line messages, check the
+line lengths in a temporary file and commit with `git commit -F <file>`.
+
 ## Language support
 
 - **Keep all shared improvements generic.** Shared scanners, indexing,

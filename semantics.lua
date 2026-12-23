@@ -2,6 +2,29 @@
 -- Only trusted language packages supply patterns. Never evaluate source.
 local Semantics = {}
 
+-- A member lookup can follow the only value-bearing arm of a nullable
+-- return type. Keep the original type for display and for ambiguous unions.
+function Semantics.receiver_type(spec, text)
+  if not spec or not text then return text end
+  local separator = spec.separator
+  if not separator or separator == "" or not text:find(separator, 1, true) then
+    return text
+  end
+  local union = spec.unwrap and text:match(spec.unwrap) or text
+  local first, value = 1
+  repeat
+    local pos, last = union:find(separator, first, true)
+    local arm = union:sub(first, pos and pos - 1 or -1):match("^%s*(%S.-)%s*$")
+    if not arm then return text end
+    if not spec.skip[arm] then
+      if value then return text end
+      value = arm
+    end
+    first = last and last + 1
+  until not first
+  return value or text
+end
+
 function Semantics.capture(patterns, text)
   if patterns then
     for _, pattern in ipairs(patterns) do

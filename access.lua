@@ -164,10 +164,20 @@ local function receiver_kind(index, query, part, receiver, rules)
   if name ~= receiver and not query.imports[part.name] then
     return "instance"
   end
+  -- A named member scope can itself be a value. Apply the package's
+  -- classification to the resolving declaration, after local bindings
+  -- and before falling back from project declarations to the library.
   local function classify(source)
+    local fallback
     for tag in pairs(source.names[receiver] or {}) do
-      if type_kinds[tag.kind] then return "type" end
+      local kind = rules.receiver_kinds and rules.receiver_kinds[tag.kind]
+      if kind then return kind end
+      if type_kinds[tag.kind] then
+        if not rules.receiver_kinds then return "type" end
+        fallback = "type"
+      end
     end
+    return fallback
   end
   return classify(index) or query.library and classify(query.library)
 end

@@ -6221,8 +6221,136 @@ new Extra
       run("reload-definitions")
     end
   )
+  for _, extension in ipairs { "js", "ts" } do
+    test.test("completes global objects in ." .. extension, function(ctx)
+      workspace.options.external_imports = false
+      local path = ctx.root .. PATHSEP .. "browser." .. extension
+      local examples = {
+        { "document?.getE", "getElementsByClassName" },
+        { "window.document.getElementById", "getElementById" },
+        { 'document.getElementById("item")?.cli', "click" },
+        { "document.body.ap", "appendChild" },
+        { "document.pr", "prepend", "prototype" },
+        { "window.doc", "document" },
+        { "location.rel", "reload" },
+        { "navigator.ge", "getGamepads" },
+        { "console.lo", "log" },
+        { "Math.ab", "abs" },
+        { "JSON.par", "parse" },
+        { "Atomics.ad", "add" },
+        { "Array.", "isArray", "map" },
+      }
+      local lines = { "document." }
+      for _, example in ipairs(examples) do
+        lines[#lines + 1] = example[1]
+      end
+      lines[#lines + 1] = [[class Panel { getTitle() {} }
+function show() {
+  const document = new Panel();
+  document.ge
+}]]
+      write(path, table.concat(lines, "\n") .. "\n")
+      local doc = core.open_doc(path)
+      core.root_view:open_doc(doc)
+      ready_file(path, 20)
+      doc:set_selection(1, #doc.lines[1])
+      core.root_view:on_text_input("ge")
+      local items = suggestions()
+      test.ok(items.getElementsByTagName)
+      test.is_nil(items.get)
+      test.contains(items.getElementById.desc, "elementId: string")
+      test.contains(items.getElementById.desc, "HTMLElement | null")
+      core.root_view:on_text_input("tElementByI")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[1], "document.getElementById\n")
+      core.root_view:on_text_input("(")
+      test.equal(slp.hints.mode, "signature")
+      test.contains(slp.hints.rows[1].parameter, "elementId")
+      slp.hints:hide_floating()
+
+      local function check(line, wanted, excluded)
+        slp.hints.autocomplete.close()
+        doc:set_selection(line, #doc.lines[line])
+        run("complete")
+        local matches = suggestions()
+        test.ok(matches[wanted], doc.lines[line])
+        if excluded then test.is_nil(matches[excluded], doc.lines[line]) end
+      end
+      for i, example in ipairs(examples) do
+        check(i + 1, example[2], example[3])
+      end
+      check(#lines + 3, "getTitle", "getElementById")
+    end)
+
+    test.test("resolves dollar identifiers in ." .. extension, function(ctx)
+      local dir = workspace.libraries.interface_root
+        .. PATHSEP
+        .. "javascript"
+        .. PATHSEP
+        .. "jquery"
+      assert(common.mkdirp(dir))
+      write(
+        dir .. PATHSEP .. "jquery.js",
+        [[/** @returns {JQuery} The matching elements. */
+function $(selector) {}
+class JQuery {
+  /**
+   * Add a CSS class to each matched element.
+   * @returns {JQuery} The same collection.
+   */
+  addClass(name) {}
+  /** @returns {JQuery} The matching descendants. */
+  find(selector) {}
+}
+]]
+      )
+      local path = ctx.root .. PATHSEP .. "selector." .. extension
+      write(
+        path,
+        [[$("select").
+$(".items").find("a").ad
+const $items = $(".items");
+$items.ad
+]]
+      )
+      local doc = core.open_doc(path)
+      core.root_view:open_doc(doc)
+      run("reload-definitions")
+      ready_file(path, 20)
+      for _, row in ipairs { 1, 2, 4 } do
+        doc:set_selection(row, #doc.lines[row])
+        run("complete")
+        local items = suggestions()
+        test.ok(items.addClass, doc.lines[row])
+        test.contains(items.addClass.desc, "Add a CSS class")
+        test.is_nil(items.getElementById)
+        slp.hints.autocomplete.close()
+      end
+    end)
+  end
+
+  test.test("completes members on first entering a script", function(ctx)
+    local path = ctx.root .. PATHSEP .. "page.ejs"
+    write(path, "<%= document. %>\n")
+    local doc = core.open_doc(path)
+    core.root_view:open_doc(doc)
+    doc:set_selection(1, #"<%= document." + 1)
+    core.root_view:on_text_input("ge")
+    test.equal(workspace.language, "JavaScript")
+    await(
+      function()
+        return slp.hints.autocomplete.map_manually.slp
+          and suggestions().getElementById
+      end
+    )
+    test.is_nil(suggestions().get)
+  end)
+
   for _, example in ipairs {
     { "py", "names = []\nnames.", "append", "upper" },
+    { "py", 'from os import getenv\ngetenv("PATH").', "upper", "append" },
+    { "rb", "values = {}\nvalues.default_proc.", "call", "keys" },
+    { "php", "<?php\nxmlwriter_open_memory()->", "startElement", "strlen" },
     { "js", "const names = [];\nnames.", "filter", "querySelector" },
     { "ts", 'const name = "Ana";\nname.', "toUpperCase", "map" },
     { "rb", 'name = "Ana"\nname.', "upcase", "join" },

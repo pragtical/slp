@@ -1185,6 +1185,41 @@ metadata takes precedence. `library_static` gives a default for unmarked
 library methods and fields. Leave it unset in mixed catalogs. Constants,
 nested types and enumerators are treated as type members.
 
+When an accessor uses `members = "receiver"`, SLP decides whether the
+expression to its left denotes a type or a value. Use `receiver_kinds`
+to map declaration kinds to `"type"` or `"instance"`. For example,
+JavaScript, TypeScript and EJS share these rules.
+
+```lua
+receiver_kinds = { object = "instance" },
+receiver_identifier = "[%w_$\128-\255]",
+receiver_union = {
+  separator = "|",
+  skip = { null = true, undefined = true },
+},
+```
+
+This makes `document.getElementById` an instance lookup while
+`Array.isArray` remains a type lookup. Calls, locals and implicit
+receivers keep their context. SLP checks project declarations before
+library declarations, preferring an explicit mapping within each source.
+Unmapped kinds retain the default classification. For example, Scala
+uses the default type lookup for its companion objects.
+
+`receiver_identifier` is a Lua pattern character class for a single
+identifier byte in member expressions and assignment targets. Include
+`$` when it belongs to the name, as in `$("a").find("span")` and
+`$items.addClass("active")`. Keep variable prefixes that are separate
+from the name in [sigils](#variable-completion-after-a-sigil).
+
+`receiver_union` handles simple unions in a declaration's `typeref`.
+SLP splits on the literal `separator`, trims the alternatives and skips
+the spellings in `skip`. An optional `unwrap` pattern captures the inner
+text first, as in Ruby's `(Proc | nil)`. If exactly one alternative
+remains, SLP uses it for member lookup. Otherwise the usual type resolver
+receives the original text. The popup still shows the complete return
+type, including `null`, `None` or other possible results.
+
 Use `receiver_kind(part, query, receiver)` to override inference. Return
 `"type"`, `"instance"` or nil for the shared inference. The optional
 `receiver_expression(prefix, operator)` hook returns a replacement prefix

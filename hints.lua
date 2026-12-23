@@ -630,13 +630,17 @@ local function keyword_items(index, doc, library, rules, partial)
   if next(items) then return items end
 end
 
--- Entering a guest language can start its first library scan. Retry a
--- catalog lookup once when the worker publishes the first interface.
+-- A first lookup can arrive between batches, including when entering an
+-- embedded language. Retry once after all library files are visible.
 local function await_library(hints, view, db, manual, line, caret, commands)
   local workspace, doc = hints.workspace, view.doc
   if
     not commands
-    and (not workspace.scan or not db.interfaces[1] or next(db.index.readers))
+    and (
+      not workspace.scan
+      or not db.interfaces[1]
+      or workspace.scan.interfaces_ready
+    )
   then
     return
   end
@@ -664,7 +668,8 @@ local function await_library(hints, view, db, manual, line, caret, commands)
         return
       end
     until commands and not commands.loading
-      or not commands and (next(db.index.readers) or not workspace.scan)
+      or not commands
+        and (not workspace.scan or workspace.scan.interfaces_ready)
     hints.waiting = nil
     if commands then
       if commands.tag or commands == workspace.commands then
@@ -881,7 +886,7 @@ function Hints:complete(view, manual)
     or library_member
     or keywords
     or phrase
-  if short and not contextual and not variable then return end
+  if short and not contextual and not variable and not receiver then return end
   local items, has_locals = {}, false
   if site and site.items then
     items = site.items
@@ -998,6 +1003,19 @@ function Hints:complete(view, manual)
           end
         end
       end
+    end
+    -- The vocabulary can name a receiver before the worker publishes
+    -- its members. Retry an empty result at the original caret only.
+    if
+      receiver
+      and receiver ~= ""
+      and db
+      and not next(items)
+      and await_library(self, view, db, manual, line, caret)
+    then
+      ac.close()
+      self.empty_exclusive = true
+      return
     end
     if not receiver and not query.construction then
       local extra = doc.slp_supplement

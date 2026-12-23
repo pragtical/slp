@@ -576,6 +576,10 @@ function Project.scan(options, out, stop)
     options.excluded = options.excluded or {}
     options.excluded[source.root] = true
   end
+  if options.interfaces and not options.changes then
+    -- An open reader may still be missing declarations from later batches.
+    out:push({ phase = "Checking files", interfaces_ready = true })
+  end
   Languages.worker(language, options.package)
   local revision = Languages.rules(language).revision
   options.ignore = options.ignore or {}

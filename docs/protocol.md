@@ -83,6 +83,11 @@ Other records can include visibility, inheritance, aliases and export
 information. Keep those facts on the declaration. Apply context such as
 [implicit receivers](rules.md#member-operators-and-call-signatures) to the
 current lookup so a later call can use a different operator.
+An accessor can use `receiver_kinds` to tell whether a named declaration
+is a value or a type. The package can also define `receiver_identifier`
+for expression parsing and `receiver_union` for nullable results. These
+[receiver rules](rules.md#member-operators-and-call-signatures) leave
+the stored name, member flags and return type intact.
 Keep dotted scope keys for resolution. Use [`Access.qualified`](rules.md#qualified-symbol-labels)
 for labels and matching the displayed name in symbol search. It formats the
 owning path separately from the operator used to access the final member.

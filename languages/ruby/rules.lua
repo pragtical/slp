@@ -58,6 +58,11 @@ local spec = {
   },
   accessors = { ["."] = member, ["&."] = member, ["::"] = member },
   type_receiver = "self",
+  receiver_union = {
+    separator = "|",
+    unwrap = "^%((.*)%)$",
+    skip = { ["nil"] = true },
+  },
   static_scopes = { object = true },
   type_block = function(word, s)
     if word ~= "class" or s:peek().text ~= "<" then return end

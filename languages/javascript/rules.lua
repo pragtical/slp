@@ -166,6 +166,14 @@ rules.comment_types = {
 }
 rules.static_modifiers = { static = true }
 rules.library_static = false
+-- A declared object is already a value. Its methods, including inherited
+-- ones, are available directly through both ordinary and optional access.
+rules.receiver_kinds = { object = "instance" }
+rules.receiver_union = {
+  separator = "|",
+  skip = { null = true, undefined = true },
+}
+
 local member = {
   members = "receiver",
   allow = function(tag)
@@ -230,13 +238,14 @@ function rules.extract(s) braces.extract(s, { property_methods = true }) end
 rules.directory_modules = { index = true }
 rules.instance_fields = "."
 rules.receivers = { this = "owner", super = "base" }
+rules.receiver_identifier = "[%w_$\128-\255]"
 rules.construction = {
   patterns = { "%f[%w_]new%s+" },
   separators = { ["."] = true },
   kinds = { "class" },
   method = "constructor",
   exclude = { "%f[%w_]abstract%s+class%f[%W]" },
-  identifier = "[%w_$\128-\255]",
+  identifier = rules.receiver_identifier,
 }
 
 rules.constructors = { "^new%s+([%w_.$]+)" }

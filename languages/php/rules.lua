@@ -67,6 +67,10 @@ local function foreach_targets(s, _, bind)
 end
 
 rules.loops = { foreach = { targets = foreach_targets } }
+rules.receiver_union = {
+  separator = "|",
+  skip = { null = true, ["false"] = true },
+}
 
 -- Static locals and explicit global imports bind without an initializer.
 -- Tag later declarators without consuming calls inside initializers.

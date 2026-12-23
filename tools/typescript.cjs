@@ -145,6 +145,7 @@ function memberDocs(member, owner, name) {
 
 const functions = [];
 const variables = new Map();
+const objects = new Set();
 const types = [];
 const namespaces = new Map();
 const constructors = [];
@@ -295,6 +296,13 @@ for (const filename of fs.readdirSync(dir).sort()) {
         if (ts.isTypeLiteralNode(item.type)) {
           constructors.push([name, item.type]);
         } else {
+          // A global value can implement its own interface (Math, Atomics)
+          // or a DOM interface, as in window: Window & typeof globalThis.
+          const refs = ts.isIntersectionTypeNode(item.type)
+            ? item.type.types : [item.type];
+          const matches = (ref) => ts.isTypeReferenceNode(ref)
+            && aliasOf(ref.typeName.getText()) === name;
+          if (refs.some(matches)) objects.add(name);
           const typeref = compact(item.type);
           const help = documentation(node);
           let description = withReference(null, help, "Window/" + name);
@@ -319,21 +327,11 @@ for (const filename of fs.readdirSync(dir).sort()) {
     if (!ts.isInterfaceDeclaration(node)) continue;
     const base = node.name.text.replace(/Constructor$/, "");
     if (!base || base.startsWith("_")) continue;
-    // The constructor interface describes class members. Some DOM globals
-    // are objects and expose their interface directly.
+    // The constructor interface describes class members.
     const shared = base !== node.name.text || undefined;
     const name =
       shared && ["String", "Number", "Boolean"].includes(base) ? base : aliasOf(base);
-    const object = [
-      "Math",
-      "JSON",
-      "console",
-      "document",
-      "location",
-      "window",
-      "navigator",
-    ].includes(name);
-    const owner = globals.get(name) ?? { name, kind: object ? "object" : "class", members: [] };
+    const owner = globals.get(name) ?? { name, kind: "class", members: [] };
     const description = documentation(node);
     owner.description ??= description && !description.startsWith("[MDN Reference]")
       ? description : withReference(null, description, base);
@@ -343,9 +341,17 @@ for (const filename of fs.readdirSync(dir).sort()) {
     globals.set(name, owner);
     const bases =
       node.heritageClauses?.flatMap((c) => c.types.map((b) => b.expression.getText())) ?? [];
-    if (bases.length) owner.inherits = bases.join(object ? " & " : ",");
+    if (bases.length) owner.inherits = bases;
     for (const member of node.members) addMember(owner, member, node.name.text, shared);
   }
+}
+// Variables and their interfaces can be declared in separate SDK files.
+for (const [name, owner] of globals) {
+  if (objects.has(name)) owner.kind = "object";
+  if (owner.inherits) {
+    owner.inherits = owner.inherits.join(owner.kind === "object" ? " & " : ",");
+  }
+  variables.delete(name);
 }
 for (const [name, declaration] of constructors) {
   const owner = globals.get(aliasOf(name));
@@ -357,7 +363,6 @@ for (const [name, declaration] of constructors) {
   }
   for (const member of declaration.members) addMember(owner, member, name, true);
 }
-for (const name of globals.keys()) variables.delete(name);
 variables.set("globalThis", { name: "globalThis", kind: "variable", typeref: "typeof globalThis",
   description: "Access global bindings across hosts. For example, check `typeof globalThis.fetch` before using the Fetch API." });
 variables.set("undefined", { name: "undefined", kind: "variable", typeref: "undefined",

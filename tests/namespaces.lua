@@ -1,9 +1,12 @@
 local test = require "core.test"
 local Doc = require "core.doc"
+local Access = require "plugins.slp.access"
 local Index = require "plugins.slp.index"
 local Context = require "plugins.slp.context"
 local Counterpart = require "plugins.slp.counterpart"
+local Languages = require "plugins.slp.languages"
 local Scanner = require "plugins.slp.scanner"
+local Semantics = require "plugins.slp.semantics"
 
 local function add(index, language, path, source)
   local lines = Scanner.lines(source)
@@ -42,6 +45,54 @@ local function declaration_doc(index, language, source)
 end
 
 test.describe("Member access policies", function()
+  test.test("classifies named objects through the active package", function()
+    local object = { kind = "object", name = "Service" }
+    local library = { names = { Service = { [object] = true } } }
+    local class = { kind = "class", name = "Service" }
+    for _, case in ipairs {
+      { "JavaScript", "instance" },
+      { "TypeScript", "instance" },
+      { "EJS", "instance" },
+      { "Scala", "type" },
+      { "Kotlin", "type" },
+    } do
+      local language, expected = table.unpack(case)
+      local query =
+        { language = language, library = library, visible = {}, imports = {} }
+      local index = { names = {} }
+      local function check(kind)
+        Access.bind(index, query, object, ".", object.name)
+        test.equal(query.receiver_kind, kind, language)
+      end
+      check(expected)
+      index.names.Service = { [class] = true }
+      check("type")
+      query.visible.Service = { kind = "variable" }
+      check("instance")
+    end
+  end)
+
+  test.test("narrows only configured nullable receiver types", function()
+    local function resolve(language, text)
+      local rules = Languages.rules_for(language)
+      return Semantics.receiver_type(rules.receiver_union, text)
+    end
+    test.equal(resolve("TypeScript", "null | Panel | undefined"), "Panel")
+    test.equal(resolve("Python", "Panel | None"), "Panel")
+    test.equal(resolve("PHP", "Panel|false"), "Panel")
+    test.equal(resolve("Ruby", "(Panel | nil)"), "Panel")
+    for _, text in ipairs {
+      "Panel | Other | null",
+      "Panel |",
+      "null | undefined",
+      "Box<Panel | null>",
+      "Panel | None",
+    } do
+      test.equal(resolve("JavaScript", text), text)
+    end
+    test.equal(resolve("Java", "Panel | null"), "Panel | null")
+  end)
+
   test.test(
     "distinguishes qualified definitions from calls on a type",
     function()

@@ -1,7 +1,7 @@
 /**
  * Atomics interface. Members include `add`, `and`, `compareExchange` and `exchange`.
  */
-declare class Atomics {
+declare const Atomics: {
 
   /**
    * Adds a value to the value at the given position in the array, returning the original value. Until this atomic operation completes, any other read or write operation against the array will block.
@@ -127,4 +127,4 @@ declare class Atomics {
    * A non-blocking, asynchronous version of wait which is usable on the main thread. Waits asynchronously on a shared memory location and returns a Promise
    */
   waitAsync(typedArray: BigInt64Array, index: number, value: bigint, timeout?: number): { async: false; value: "not-equal" | "timed-out"; } | { async: true; value: Promise<"ok" | "timed-out">; };
-}
+};

@@ -497,6 +497,7 @@ function Workspace:start(language, session)
     end
   end
   session.pending, session.scanning, session.changes = nil, true, nil
+  session.interfaces_ready = job.changes ~= nil
   session.phase, session.processed, session.total = "Checking files", nil, nil
   local ignore = core.get_ignore_file_rules()
   if not session.scratch then
@@ -567,6 +568,7 @@ function Workspace:receive()
   -- Coalesce short phases without delaying the next batch of files.
   while result and result.phase do
     job.out:pop()
+    if result.interfaces_ready then job.session.interfaces_ready = true end
     job.session.phase = result.phase
     job.session.processed, job.session.total = result.processed, result.total
     core.redraw = true

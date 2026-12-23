@@ -75,6 +75,47 @@ for optional arguments, `---@overload fun(...): Type` for alternate calls
 and `---@version JIT` for LuaJIT built-ins. See [string buffers](../languages/lua/libraries/luajit/string/buffer.lua)
 and [standard strings](../languages/lua/libraries/stdlib/string.lua).
 
+### jQuery completion
+
+For a project that loads jQuery as a global, save the following example as
+`USERDIR/slp/libraries/javascript/jquery/jquery.js`. TypeScript also reads
+personal JavaScript libraries. SLP reads the declarations without loading
+jQuery or running the file.
+
+```js
+/**
+ * Select elements using a CSS selector. An empty selection is valid.
+ * @param {string} selector - For example, ".menu a".
+ * @returns {JQuery} The matching elements.
+ */
+function $(selector) {}
+
+/** A collection of matched elements. */
+class JQuery {
+  /**
+   * Add a CSS class to each matched element.
+   * @param {string} name - One or more space-separated class names.
+   * @returns {JQuery} The same collection.
+   */
+  addClass(name) {}
+
+  /**
+   * Search the descendants of each matched element.
+   * @param {string} selector - A CSS selector relative to the collection.
+   * @returns {JQuery} The matching descendants.
+   */
+  find(selector) {}
+}
+```
+
+Run **SLP → Reload Language Definitions**. Type `$("select").` to see
+`addClass` and `find`, or try `$(".menu").find("a").ad`. Both
+[`$()`](https://api.jquery.com/jQuery/) and
+[`find()`](https://api.jquery.com/find/) return a jQuery collection.
+The `@returns` annotations connect each call to its methods.
+This example covers two methods. Extend the class with the methods and
+overloads you use, following the [jQuery API](https://api.jquery.com/).
+
 ## Maintain bundled sources
 
 Ship the standard library under `languages/<package>/libraries/stdlib/`.
