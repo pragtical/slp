@@ -1,8 +1,13 @@
-local test = require "core.test"
-local Index = require "plugins.slp.index"
-local Outline = require "plugins.slp.outline"
-local Scanner = require "plugins.slp.scanner"
+---Check outline hierarchy, ordering and source ranges.
 
+local test = require "core.test"
+local Index = require "plugins.slp.index.symbols"
+local Outline = require "plugins.slp.ui.outline"
+local Scanner = require "plugins.slp.scanners.scanner"
+
+---Scan a source fixture for outline construction.
+---@param language string
+---@param source string
 local function scan(language, source)
   local lines = Scanner.lines(source)
   local tags = Scanner.scan(language, lines)
@@ -30,6 +35,8 @@ local function scan(language, source)
   return Outline.items(tags), index
 end
 
+---Reduce a tree to names and nesting for comparison.
+---@param items table
 local function shape(items)
   local names = {}
   for _, item in ipairs(items) do

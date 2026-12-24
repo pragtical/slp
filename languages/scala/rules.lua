@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Describe Scala declarations and module lookup.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
   import_search = Search.new {
@@ -6,7 +8,12 @@ return require("plugins.slp.scanners.language").build {
     env = { "CLASSPATH", "SCALA_HOME/src" },
     files = { "?.scala" },
     folders = { "?" },
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec) return Search.owners(Search.dotted(spec)) end,
+    ---Translate the import spelling into candidate dependency names.
+    ---@param spec string
     package_names = function(spec) return { Search.dotted(spec) } end,
     member = Search.members("scala"),
   },
@@ -35,6 +42,8 @@ return require("plugins.slp.scanners.language").build {
     block = { "/**", "*/", true },
     header = true,
     ignore = "^[};]+$",
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "function" and tag.scope and tag.scope ~= "Source" then
         tag.kind = "method"

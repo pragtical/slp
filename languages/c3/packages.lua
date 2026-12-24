@@ -1,5 +1,8 @@
-local Search = require "plugins.slp.importsearch"
+---Locate installed C3 modules under package directories.
 
+local Search = require "plugins.slp.libraries.importsearch"
+
+---@param project slp.package_root
 return function(project)
   local config = Search.json(project.read("project.json"))
   local paths = config["dependency-search-paths"]

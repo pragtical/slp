@@ -1,7 +1,13 @@
-local Search = require "plugins.slp.importsearch"
+---Find Nim module sources in installed Nimble packages.
 
+local Search = require "plugins.slp.libraries.importsearch"
+
+---@param project slp.package_root
 return function(project)
   local locked = Search.json(project.read("nimble.lock")).packages
+  ---Register installed package directories under the Nimble root.
+  ---@param base slp.location
+  ---@param path string
   local function packages(base, path)
     for _, dir in ipairs(base.dirs(path)) do
       local name, version = dir:match("^([%w_]+)%-([%d.]+)")

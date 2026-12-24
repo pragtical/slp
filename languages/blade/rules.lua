@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Configure Blade declarations and module search.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
   import_search = Search.new {
@@ -26,6 +28,8 @@ return require("plugins.slp.scanners.language").build {
       { "variable", "var $name" },
       { "property", "static var $name", static = true },
     },
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
     finish = function(tag)
       local required = tag.extra.requires
       if required and not tag.scope then

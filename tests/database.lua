@@ -1,10 +1,14 @@
+---Check persistence, transactions, reader visibility and index deletion.
+
 local test = require "core.test"
 local core = require "core"
 local common = require "core.common"
-local Database = require "plugins.slp.database"
-local Reader = require "plugins.slp.reader"
-local Index = require "plugins.slp.index"
+local Database = require "plugins.slp.index.database"
+local Reader = require "plugins.slp.index.reader"
+local Index = require "plugins.slp.index.symbols"
 
+---Create a minimal file record containing one named symbol.
+---@param name string
 local function record(name)
   return {
     stamp = "valid",
@@ -36,12 +40,19 @@ test.describe("SQLite project index", function()
     common.rm(ctx.path, true)
   end)
 
+  ---Reopen the fixture writer for the requested language.
+  ---@param ctx table
+  ---@param language string
+  ---@param revision? integer
   local function writer(ctx, language, revision)
     if ctx.store then ctx.store:close() end
     ctx.store = assert(Database.open(ctx.path, language, revision))
     return ctx.store
   end
 
+  ---Publish the committed file through a fresh reader.
+  ---@param ctx table
+  ---@param key string
   local function index_file(ctx, key)
     local store = ctx.store
     store:commit()
@@ -191,7 +202,7 @@ test.describe("SQLite project index", function()
       local source =
         { abs_filename = file.path, lines = { "#include <sample.h>\n" } }
       local _, _, _, _, ref =
-        require("plugins.slp.context").symbol(index, source, 1, 13)
+        require("plugins.slp.analysis.context").symbol(index, source, 1, 13)
       test.equal(ref.kind, "header")
       test.equal(ref.line, 1)
       test.equal(ref.col, 11)
@@ -453,6 +464,8 @@ test.describe("SQLite project index", function()
       local index, file = index_file(ctx, "common.c")
       local reader = file.reader
       local bucket = reader.bucket
+      ---@param field string
+      ---@param key string
       function reader:bucket(field, key)
         test.not_ok(field == "names" and key == "repeatName")
         return bucket(self, field, key)

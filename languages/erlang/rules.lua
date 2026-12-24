@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Configure Erlang function records and include paths.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 return require("plugins.slp.scanners.language").build {
   file_paths = {
@@ -11,6 +13,9 @@ return require("plugins.slp.scanners.language").build {
     files = { "?" },
     relative = true,
     env = { "ERL_LIBS" },
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       if spec:match("%.hrl$") then return spec end
       return { spec .. ".erl", "src/" .. spec .. ".erl" }

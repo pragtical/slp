@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Scan Inno Setup declarations and delegate code sections to Pascal.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 local closers = { ["<"] = ">", ['"'] = '"' }
 local contexts = {
@@ -28,6 +30,10 @@ return require("plugins.slp.scanners.language").build {
   imports = { ["#"] = Imports.from_headers(contexts, true) },
   embeddings = {
     host_library = { Pascal = true },
+    ---Emit guest regions and carry unfinished delimiters to the next line.
+    ---@param text string
+    ---@param in_code boolean
+    ---@param emit function
     scan = function(_, text, in_code, emit)
       local section = text:match("^%s*%[([%w_]+)%]")
       if section then return section:lower() == "code" end
@@ -49,6 +55,10 @@ return require("plugins.slp.scanners.language").build {
   interpolation = {
     { unquoted = true, quotes = { '"', "'" }, { "{#", "}" } },
   },
+  ---Recognize a declaration that needs more context than the shared patterns.
+  ---@param s slp.scanner
+  ---@param t slp.token
+  ---@param text string
   declaration = function(s, t, text)
     if t.text == "#" then
       local col, name = text:match("^%s*#define%s+()([%w_]+)")

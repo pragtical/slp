@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Map Caddyfile directives to configuration records.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 return require("plugins.slp.scanners.language").build {
   file_paths = { { "^%s*import%s+", quotes = '"', bare = "[%w_+./%-]*" } },

@@ -1,5 +1,8 @@
--- CMake documents both its command overloads and its data vocabulary in
--- reStructuredText. Retain the upstream placeholder notation in signatures.
+---CMake documents both its command overloads and its data vocabulary in
+---reStructuredText. Retain the upstream placeholder notation in signatures.
+
+---Normalize whitespace, links and inline roles from reStructuredText.
+---@param text string
 local function normalize(text)
   return (
     text
@@ -13,6 +16,8 @@ local function normalize(text)
   )
 end
 
+---Find the first usable prose paragraph in a command's documentation.
+---@param text string
 local function summary(text)
   for chunk in (text .. "\n\n"):gmatch("(.-)\n%s*\n") do
     local paragraph = normalize(chunk)
@@ -31,6 +36,9 @@ local function summary(text)
   end
 end
 
+---Extract distinct command invocation forms from the reference text.
+---@param text string
+---@param name string
 local function overloads(text, name)
   local result, seen = {}, {}
   for raw in text:gmatch("\n +" .. name .. "%s*(%b())") do
@@ -85,6 +93,7 @@ local sections = {
   prop_rule = "property",
 }
 
+---@param gen table
 return function(gen)
   local root = assert(
     gen.run("cmake", "--system-information"):match('CMAKE_ROOT "([^"]+)"')

@@ -1,13 +1,20 @@
+---Exercise symbol ranking, lookup, completion and presentation.
+
 local test = require "core.test"
 local Doc = require "core.doc"
 local MarkdownView = require "core.markdownview"
-local Index = require "plugins.slp.index"
-local Context = require "plugins.slp.context"
-local Imports = require "plugins.slp.imports"
-local Headers = require "plugins.slp.headers"
-local Outline = require "plugins.slp.outline"
-local Scanner = require "plugins.slp.scanner"
+local Index = require "plugins.slp.index.symbols"
+local Context = require "plugins.slp.analysis.context"
+local Imports = require "plugins.slp.analysis.imports"
+local PathIndex = require "plugins.slp.completion.pathindex"
+local Outline = require "plugins.slp.ui.outline"
+local Scanner = require "plugins.slp.scanners.scanner"
 
+---Install a set of tags in the index as one source file.
+---@param index slp.index
+---@param path string|core.doc
+---@param language string
+---@param tags slp.tag[]
 local function put(index, path, language, tags)
   for i, tag in ipairs(tags) do
     tag.line = tag.line or i
@@ -162,6 +169,10 @@ test.describe("Symbol index", function()
     "refreshes forwarded imports after edits and search path changes",
     function()
       local index = Index.new()
+      ---Register an optional forwarding import in the fixture.
+      ---@param name string
+      ---@param spec? string
+      ---@param forward? boolean
       local function add(name, spec, forward)
         local path = name:gsub("/", PATHSEP)
         local file = { language = "C", path = path, tags = {}, imports = {} }
@@ -173,6 +184,7 @@ test.describe("Symbol index", function()
       end
       local source = add("src/main.c", "api.h")
       local api = add("src/api.h", "detail.h", true)
+      ---Inspect direct and transitive imports after replacing a file.
       local function lookup()
         local _, preferred, included =
           Imports.collect(index, index.files[source], 2, {})
@@ -204,6 +216,7 @@ test.describe("Symbol index", function()
     function()
       local index = Index.new()
       local root = require("core").projects[1].path
+      ---@param name string
       local function add(name)
         local path = root .. PATHSEP .. name:gsub("/", PATHSEP)
         index:replace(path, { path = path, language = "C", tags = {} })
@@ -215,8 +228,9 @@ test.describe("Symbol index", function()
       local second = add("other/Kit/part.h")
       add("deps/OtherKit/private.h")
       add("deps/Kit/source.c")
+      ---@param partial string
       local function complete(partial)
-        return Headers.complete(index, nil, source, partial)
+        return PathIndex.complete_headers(index, nil, source, partial)
       end
       index.files[source].imports = { { spec = "Kit/part.h" } }
       test.ok(complete("")["Kit/part.h"])
@@ -248,6 +262,7 @@ test.describe("Symbol index", function()
     "ranks module roots without widening explicit relative imports",
     function()
       local index = Index.new()
+      ---@param name string
       local function add(name)
         local path = name:gsub("/", PATHSEP)
         index:replace(path, {
@@ -369,6 +384,8 @@ test.describe("Symbol index", function()
     )
   end
 
+  ---Build a fresh index from the JSON fixture.
+  ---@param source string
   local function json_tree(source)
     local index = Index.new()
     local tags = Scanner.scan("JSON", Scanner.lines(source))
@@ -746,10 +763,13 @@ test.describe("Symbol index", function()
       local signature =
         [[(map<Key, Value> items, cb = fn(1, 2), label = "a, b", ...)]]
       local params = {}
-      require("plugins.slp.locals").parameters(signature, function(text, start)
-        test.equal(signature:sub(start, start + #text - 1), text)
-        params[#params + 1] = text
-      end)
+      require("plugins.slp.analysis.locals").parameters(
+        signature,
+        function(text, start)
+          test.equal(signature:sub(start, start + #text - 1), text)
+          params[#params + 1] = text
+        end
+      )
       test.equal(#params, 4)
       test.equal(params[1], "map<Key, Value> items")
       test.equal(params[3], 'label = "a, b"')

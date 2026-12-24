@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Describe R declarations and the members offered for each accessor.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 local package_import =
   Imports.literal("^%s*%w+%s*%(%s*['\"]?([%w_.]+)['\"]?%s*[),]")
@@ -13,6 +15,8 @@ return require("plugins.slp.scanners.language").build {
     },
   },
   import_search = Search.new {
+    ---Discover dependency sources from the project's local package metadata.
+    ---@param project table
     packages = function(project)
       for _, version in ipairs(project.dirs("renv/library")) do
         project.add("renv/library/" .. version, nil, ".")
@@ -22,6 +26,9 @@ return require("plugins.slp.scanners.language").build {
     env = { "R_LIBS", "R_LIBS_USER", "R_LIBS_SITE" },
     files = { "?" },
     relative = true,
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       if spec:match("%.[Rr]$") then return spec end
       if spec:match("^[%w_.]+$") then return spec .. "/R" end
@@ -34,12 +41,16 @@ return require("plugins.slp.scanners.language").build {
   display = { scope_separator = "." },
   accessors = {
     ["@"] = {
+      ---Filter members for the active receiver and operator.
+      ---@param tag slp.tag
       allow = function(tag)
         return tag.kind == "field" or tag.kind == "property"
       end,
     },
     ["::"] = {
       namespace = true,
+      ---Filter members for the active receiver and operator.
+      ---@param tag slp.tag
       allow = function(tag) return tag.exported ~= false end,
     },
   },
@@ -47,6 +58,8 @@ return require("plugins.slp.scanners.language").build {
     extension = "R",
     comment = "#'",
     ignore = "^[};]+$",
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.documentation then
         local result = tag.documentation:match("@returns? ([^\n]+)")

@@ -1,3 +1,8 @@
+---Describe PHPDoc tags, type positions and parameter spellings.
+
+---Build a PHPDoc property tag with an example and parameter spelling.
+---@param description string
+---@param name string
 local function property(description, name)
   return { description, "/** @" .. name .. " string $title Page title. */" }
 end

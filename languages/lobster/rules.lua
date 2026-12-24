@@ -1,8 +1,12 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Configure Lobster declarations and import search paths.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 return require("plugins.slp.scanners.language").build {
   import_search = Search.new {
+    ---Discover dependency sources from the project's local package metadata.
+    ---@param project table
     packages = function(project) project.add("modules") end,
     unix = { "/usr/share/lobster/modules", "/usr/local/share/lobster/modules" },
     files = { "?.lobster" },

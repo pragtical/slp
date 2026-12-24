@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Configure Rivet declarations and source imports.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
   import_search = Search.new {
@@ -29,6 +31,8 @@ return require("plugins.slp.scanners.language").build {
       { "property", "pub $name: $result;" },
       { "constant", "$name," },
     },
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.scope and tag.kind == "function" then
         tag.kind = "method"
@@ -44,6 +48,8 @@ return require("plugins.slp.scanners.language").build {
   literals = { string = "string", integer = "int", boolean = "bool" },
   receivers = { self = "owner" },
   accessors = { ["."] = { members = "receiver" } },
+  ---Identify a type member from the source declaration.
+  ---@param tag slp.tag
   is_static = function(tag)
     if tag.signature then
       return not tag.signature:match("^%([^,)]*%f[%w_]self%f[^%w_]")

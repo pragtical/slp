@@ -1,3 +1,7 @@
+---Define JSDoc tag examples and argument completion.
+
+---Describe a parameter tag with an optional type and default value.
+---@param keyword string
 local function parameter(keyword)
   return {
     "Describe a parameter, optionally including its type and default.",

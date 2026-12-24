@@ -1,5 +1,7 @@
-local Imports = require "plugins.slp.imports"
-local Search = require "plugins.slp.importsearch"
+---Recognize Haskell definitions and imported modules.
+
+local Imports = require "plugins.slp.analysis.imports"
+local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
   import_search = Search.new {
@@ -12,6 +14,8 @@ return require("plugins.slp.scanners.language").build {
     comment = "-- |",
     header = true,
     ignore = "^[};]+$",
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
     finish = function(tag)
       if not tag.signature then return end
       local params = {}
@@ -43,6 +47,9 @@ return require("plugins.slp.scanners.language").build {
     { "function", "^()([%a_][%w_']*)%s+[^=]*=" },
   },
   imports = {
+    ---Record the module or file named by this import form.
+    ---@param text string
+    ---@param add function
     import = function(text, add)
       Imports.parse((text:gsub("^(%s*import%s+)qualified%s+", "%1")), add)
     end,

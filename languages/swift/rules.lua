@@ -1,4 +1,9 @@
-local Search = require "plugins.slp.importsearch"
+---Configure Swift declarations and string interpolation with raw delimiters.
+
+local Search = require "plugins.slp.libraries.importsearch"
+
+---Derive the matching interpolation delimiters from the literal prefix.
+---@param before string
 local function delimiters(before)
   local hashes = before:match("(#+)$")
   if not hashes then return true end
@@ -7,14 +12,23 @@ end
 
 return require("plugins.slp.scanners.language").build {
   import_search = Search.new {
+    ---Discover dependency sources from the project's local package metadata.
+    ---@param project table
     packages = function(project)
       project.add(".build/checkouts", nil, ".", "Sources")
     end,
     env = { "SDKROOT/usr/lib/swift", "SWIFT_ROOT/lib/swift" },
     files = { "?.swiftinterface" },
     folders = { "?.swiftmodule", "Sources/?", "?" },
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec) return Search.owners(Search.dotted(spec)) end,
+    ---Translate the import spelling into candidate dependency names.
+    ---@param spec string
     package_names = function(spec) return { Search.dotted(spec) } end,
+    ---Check whether a file belongs to the imported module.
+    ---@param name string
     member = function(name)
       return name:match("%.swift$")
         or name:match("%.swiftinterface$")
@@ -41,6 +55,8 @@ return require("plugins.slp.scanners.language").build {
     comment = "///",
     header = true,
     ignore = "^[};]+$",
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "function" and tag.scope then tag.kind = "method" end
     end,
@@ -78,6 +94,8 @@ return require("plugins.slp.scanners.language").build {
   parameter_labels = true,
   imports = { import = true },
   keyword_separator = ":",
+  ---Identify the name of an argument supplied by keyword.
+  ---@param text string
   keyword_name = function(text)
     local label = text:match("^([%w_]+)[%s:]")
     if label ~= "_" then return label end

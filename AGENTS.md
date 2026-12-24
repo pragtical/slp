@@ -14,6 +14,35 @@ see `../pragtical/docs/api/` and `../pragtical/data/`. Check that the test
 binary provides the native APIs. The module version alone does not guarantee
 that a build includes `db`.
 
+## Source structure
+
+`init.lua` is the Pragtical entry point. It registers settings, commands,
+menus and key bindings and connects the editor to the workspace. Keep it
+at the plugin root. Require other modules by their full path, for example
+`require "plugins.slp.index.symbols"`. See the [source walkthrough](docs/source.md)
+for the path from a buffer edit or a saved file to a symbol lookup.
+
+| Directory | What belongs here |
+| --- | --- |
+| `protocol/` | Package discovery, definition validation, type conventions and documentation parsing. `definitions.lua` locates the plugin root for bundled resources. |
+| `languages/<package>/` | File associations and vocabulary in `definitions.lua`, syntax and callbacks in `rules.lua`, package helpers and library interfaces in `libraries/`. |
+| `scanners/` | Tokenization and scanner operations in `scanner.lua`, shared grammar families, embedded regions and incremental rescanning. |
+| `analysis/` | Name and type resolution, imports, receiver and construction policies. `locals.lua` tracks scope and branch assignments. |
+| `index/` | Workspace sessions, project workers, SQLite storage and queries. `symbols.lua` combines live and persisted results and defines the symbol records. |
+| `libraries/` | Interface scanning, catalog indexing, installed dependency discovery and optional tag downloads. Keep the actual stubs in the language packages. |
+| `completion/` | Context providers for documentation, interpolation, commands and paths. `pathindex.lua` indexes project paths for module and header suggestions. |
+| `navigation/` | Reference and call queries, declaration and file pairing, rename planning and application. |
+| `ui/` | Pragtical hooks, completion popups, source jumps, history, outline, hierarchy and results views. Icon assets live in `fonts/`. |
+| `tests/` | Offline scanner, index and editor regression tests. See [testing](docs/testing.md) for the isolated profile. |
+| `tools/` | Maintainer commands, catalog generators and SDK extractors. The database also uses the shared SHA-256 helper. |
+| `docs/` | [User guides and protocol reference](docs/README.md). |
+
+Keep helpers with the module that owns their state. Separate code when
+it has a different lifetime, needs a different Lua state or provides a
+shared service. Worker dependencies must be loadable without editor views.
+When moving a module, check worker entry points, test fixtures, tool
+scripts and paths derived from the source file as well as regular imports.
+
 ## Pre-release policy
 
 Until the first publication on GitHub, change the current formats directly.
@@ -31,6 +60,12 @@ top-level option in a long rule table on its own line. Short related
 options can share a nested table. Use descriptive local names for policies
 that several operators share. Run `stylua --verify .` and `stylua --check .`
 after editing Lua or regenerating catalogs. StyLua is a development tool.
+
+Use LuaLS documentation comments (`---`) for modules, named functions
+and language callbacks. Describe the contract, including side effects,
+fallbacks and coordinate units where relevant. Use `---@param` and
+`---@return` for types and multiple results that callers need to know.
+Keep implementation notes beside the code they explain.
 
 ## Git commits
 
@@ -107,7 +142,7 @@ line lengths in a temporary file and commit with `git commit -F <file>`.
   Document its arguments, results and fallback in [docs/rules.md](docs/rules.md).
   A new hook should be usable by an unrelated language without editing the
   engine again.
-- Start from a package with a similar grammar. `languages.lua` discovers
+- Start from a package with a similar grammar. `protocol/languages.lua` discovers
   packages and selects a language. Reuse a scanner family under `scanners/`
   when possible. Copy inherited tables before modifying them for a dialect.
   A package can define a private tokenizer syntax and `rules.extract` for a
@@ -118,31 +153,33 @@ line lengths in a temporary file and commit with `git commit -F <file>`.
 
 ## From source to symbols
 
-1. `scanner.lua` tokenizes lines and tracks token positions, scopes, local
+1. `scanners/scanner.lua` tokenizes lines and tracks token positions, scopes, local
    lifetimes, references and imports. Put comments, literals and multi-token
    operators before generic identifiers. Ensure each scanner loop advances
    and handles incomplete strings, delimiters and end of file. Use one-based
    line numbers and byte columns. Keep the identifier's exact position so a
    jump selects the declaration.
 2. Use scanner operations to emit declarations, pair blocks and record
-   references. `documentation.lua` attaches summaries and parameter help.
-   `semantics.lua` interprets configured exports, factories and returns.
+   references. `protocol/documentation.lua` attaches summaries and parameter help.
+   `analysis/semantics.lua` interprets configured exports, factories and returns.
    Preserve explicit types and the distinction between a prototype and a
    body. Give nested symbols a stable parent and a distinct navigation
    target, including containers with no explicit declaration keyword.
-3. `locals.lua`, `flow.lua`, `imports.lua` and `context.lua` resolve visibility
-   at the caret. Emit variable writes in the language scanner and configure
-   conditional keywords through `branches`. Keep branch state in live buffers.
+3. `analysis/locals.lua`, `analysis/imports.lua` and `analysis/context.lua`
+   resolve visibility at the caret. Emit variable writes in the language
+   scanner and configure conditional keywords through `branches`. Keep
+   branch state in live buffers.
    Test both sides of a reassignment and a join after a conditional.
    Keep alias resolution, namespace, active receiver and inferred
    types in the current query. Respect shadowing, file-local imports,
    re-exports and explicit return types. Bound recursion and cycle detection.
    Never run project code, evaluate expressions or load libraries into the
    runtime. Treat installed source as text.
-4. `index.lua` combines live symbols with lazy project lookups. `symbol.lua`
-   supplies shared type helpers. Preserve fully qualified names when matching
-   short names. Check overrides, inherited members, constructor results and
-   chained expressions. Prefer project bindings for resolution and jumps.
+4. `index/symbols.lua` combines live symbols with lazy project lookups.
+   `protocol/languages.lua` supplies shared type helpers. Preserve fully
+   qualified names when matching short names. Check overrides, inherited
+   members, constructor results and chained expressions. Prefer project
+   bindings for resolution and jumps.
    In [completion and help](docs/protocol.md), show matching library
    documentation first and retain the project declaration as an alternative.
    Keep local shadows, explicit project imports and separate scopes distinct.
@@ -150,11 +187,11 @@ line lengths in a temporary file and commit with `git commit -F <file>`.
 
 ## Indexing and memory
 
-- `workspace.lua` owns language sessions, worker scheduling and the overlay
+- `index/workspace.lua` owns language sessions, worker scheduling and the overlay
   for open documents. Keep interactive work bounded. Reuse token rows,
   yield during long passes and verify document identity, change ID, language
   and path before publishing. Cancel stale work on project switches.
-- `project.lua` walks eligible files and performs scans on a worker. Respect
+- `index/project.lua` walks eligible files and performs scans on a worker. Respect
   ignore and size settings, skip symlinks and exclude editor cache directories.
   Preserve warm starts, updates limited to saved paths and stale-file removal.
   A directory check on startup can finish without parsing any source.
@@ -171,8 +208,8 @@ line lengths in a temporary file and commit with `git commit -F <file>`.
   Use `Database.path` for the normalized path key and verify the stored root.
   Keep project trees free of index files. Test both NagView deletion commands
   with an isolated profile, including cancellation and a running writer.
-  Languages share the file and have separate records. `database.lua` owns
-  writes and transactions. `reader.lua` serves lazy, read-only queries.
+  Languages share the file and have separate records. `index/database.lua` owns
+  writes and transactions. `index/reader.lua` serves lazy, read-only queries.
   Keep each connection in its own Lua state. Publish committed file IDs,
   paths and counts in batches. Sending the whole symbol set over channels
   or collecting every project symbol in Lua can exhaust memory.
@@ -184,10 +221,11 @@ line lengths in a temporary file and commit with `git commit -F <file>`.
 
 ## Definitions and tools
 
-- `definitions.lua` validates package settings and vocabulary. `libraries.lua`
-  builds a separate library index. Keep personal and downloaded data out of
-  project jump targets and rename results. `registry.lua` and `tagfile.lua` support
-  optional downloads. **Get Tags** fetches catalogs on request and only
+- `protocol/definitions.lua` validates package settings and vocabulary.
+  `libraries/catalog.lua` builds a separate library index. Keep personal
+  and downloaded data out of project jump targets and rename results.
+  `libraries/registry.lua` and `libraries/tagfile.lua` support optional
+  downloads. **Get Tags** fetches catalogs on request and only
   downloads the selected source. Keep updates limited to installed versions.
   Preserve the last valid catalog on errors.
 - Keep selection, vocabulary and operators in `definitions.lua`. Store
@@ -278,7 +316,7 @@ line lengths in a temporary file and commit with `git commit -F <file>`.
   the [user guide](docs/usage.md). Put language walkthroughs in
   [examples](docs/examples.md). Keep type annotations current. Use `PATHSEP`
   and editor path helpers for filesystem operations.
-- `hints.lua` integrates with Pragtical Autocomplete. Preserve existing
+- `ui/hints.lua` integrates with Pragtical Autocomplete. Preserve existing
   hooks, normal word suggestions, kind icons and fully typed matches.
   Check ranking, deduplication, overloads, active arguments and hover text.
   Completion should respect the receiver and context even with an empty
@@ -286,32 +324,33 @@ line lengths in a temporary file and commit with `git commit -F <file>`.
 - Declare [literal import operands](docs/rules.md#import-operands) with
   `file_paths`. Use `modules` when imports can also name indexed project
   modules. Keep explicit relative paths local and navigation independent
-  of incomplete strings. Reuse `paths.lua` for directory listings and
-  `pathindex.lua` for project lookups. Check each affected package in
+  of incomplete strings. Reuse `completion/paths.lua` for directory listings and
+  `completion/pathindex.lua` for project lookups. Check each affected package in
   `tests/paths.lua` and exercise acceptance and jumps in `tests/editor.lua`.
 - Use [relative path completion](docs/rules.md#relative-path-completion)
   for file destinations. Keep delimiters, escaping and patterns in the
-  language package. Let `paths.lua` handle directory reads on a worker.
+  language package. Let `completion/paths.lua` handle directory reads on a worker.
   Check [directory acceptance and cancellation](docs/testing.md#relative-path-completion)
   with both Markdown links and EditorConfig sections.
-- `navigation.lua` handles source jumps, implementations and history.
+- `ui/navigation.lua` handles source jumps, implementations and history.
   Check same-name symbols in different files. An asynchronous jump must
-  respect cancellation and the current caret. `outline.lua` owns the Symbols
+  respect cancellation and the current caret. `ui/outline.lua` owns the Symbols
   panel. Check hierarchy, filtering, scrolling, focus and the visibility
   setting. Confirm the actual cursor destination after clicking a row.
 - Keep [declaration pairing](docs/rules.md#declaration-and-file-pairing)
-  in `counterpart.lua` and the matching policies in each language. Test
+  in `navigation/counterpart.lua` and the matching policies in each language. Test
   both directions, shared headers, overloaded declarations and multiple
   platform implementations. Offer all matching targets without assuming
   the host platform is the build target. Check qualified definitions and
   calls with the same spelling separately. Test constructors and destructors
   with identical parameter lists and a derived type in the same index.
-- `calls.lua` resolves indexed calls through `references.lua`. Keep nested
-  expansion in `hierarchy.lua` lazy, with cycle detection and precise jump
-  coordinates. Check aliases, nested callables and repeated sites on one
-  line. Keep documentation tabs and completion descriptions consistent
-  through `Index.description`. Sort outline rows without reordering source
-  records. Check per-document filters and expansion across index refreshes.
+- `navigation/calls.lua` resolves indexed calls through
+  `navigation/references.lua`. Keep nested expansion in `ui/hierarchy.lua`
+  lazy, with cycle detection and precise jump coordinates. Check aliases,
+  nested callables and repeated sites on one line. Keep documentation tabs
+  and completion descriptions consistent through `Index.description`.
+  Sort outline rows without reordering source records. Check per-document
+  filters and expansion across index refreshes.
 
 ## Verification
 

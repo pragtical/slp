@@ -1,11 +1,16 @@
--- Use signature and variable names from AutoHotkeyDocs v1. The usage notes
--- below are local. Link to the relevant manual page for detailed semantics.
+---Use signature and variable names from AutoHotkeyDocs v1. The usage notes
+---below are local. Link to the relevant manual page for detailed semantics.
+
 local tools = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(tools .. "generator.lua")
 local out = gen.languages .. "/autohotkey_v1/libraries/stdlib/"
 local groups, seen = {}, {}
 local usage = dofile(tools .. "autohotkey_usage.lua")
 
+---Emit the documented command or function declaration.
+---@param group string
+---@param key string
+---@param text string
 local function emit(group, key, text)
   if seen[key] then return end
   seen[key] = true
@@ -13,6 +18,8 @@ local function emit(group, key, text)
   groups[group][key] = text
 end
 
+---Convert manual markup to plain text for a description.
+---@param html string
 local function plain(html)
   return (
     html
@@ -62,6 +69,9 @@ local hints = {
   DllCall = "Pass a native function name followed by type and value pairs. Use `Ptr` for pointer-sized arguments.",
 }
 
+---Recover a call signature from a reference page.
+---@param page string
+---@param line string
 local function signature(page, line)
   local before, name, tail =
     line:match('^(.-)<span class="func">([#_%w]+)</span>(.*)')

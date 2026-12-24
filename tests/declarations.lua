@@ -1,12 +1,14 @@
+---Compare package policies against live declarations and SQLite results.
+
 local test = require "core.test"
 local core = require "core"
-local Database = require "plugins.slp.database"
-local Reader = require "plugins.slp.reader"
-local Construction = require "plugins.slp.construction"
-local Context = require "plugins.slp.context"
-local Index = require "plugins.slp.index"
-local Languages = require "plugins.slp.languages"
-local Scanner = require "plugins.slp.scanner"
+local Database = require "plugins.slp.index.database"
+local Reader = require "plugins.slp.index.reader"
+local Construction = require "plugins.slp.analysis.construction"
+local Context = require "plugins.slp.analysis.context"
+local Index = require "plugins.slp.index.symbols"
+local Languages = require "plugins.slp.protocol.languages"
+local Scanner = require "plugins.slp.scanners.scanner"
 
 -- Each package must find a real source declaration and its original position.
 -- A second fragment exercises typed completion in a different file. Leave
@@ -223,6 +225,11 @@ local cases = {
 -- Run the same source fixtures through the tokenizer with each language's
 -- comment syntax. Keep delimiters independent of the scanner under test.
 local comments = {}
+
+---Register a comment delimiter pair for the listed packages.
+---@param open string
+---@param close? string
+---@param packages string
 local function comment(open, close, packages)
   for package in packages:gmatch("%S+") do
     comments[package] = comments[package] or {}
@@ -273,6 +280,10 @@ comment("%{", "%}", "lilypond")
 comment("!", nil, "fortran")
 comment("rem", nil, "batch")
 
+---Check that declarations inside a comment stay out of the index.
+---@param language string
+---@param case table
+---@param pair table
 local function check_comment(language, case, pair)
   local source = case[1]:gsub("/%*.-%*/", ""):gsub("^<%?php ", "")
   local start, stop = pair[1], pair[2]
@@ -294,6 +305,11 @@ local function check_comment(language, case, pair)
   test.ok(found, language .. " lost a declaration after " .. start)
 end
 
+---Scan a source fixture and attach it to the test index.
+---@param index slp.index
+---@param language string
+---@param path string|core.doc
+---@param code string
 local function add(index, language, path, code)
   local lines = Scanner.lines(code)
   local tags, refs, locals, imports = Scanner.scan(language, lines)
@@ -315,6 +331,10 @@ local function add(index, language, path, code)
   return { lines = lines, abs_filename = path, slp_language = language }
 end
 
+---Replace the source fixture with a reader backed by the test database.
+---@param ctx table
+---@param index slp.index
+---@param language string
 local function persist(ctx, index, language)
   local source = index.files.library
   ctx.path = core.temp_filename(".db")
@@ -357,9 +377,13 @@ local packages = {
   typescript = "namespace acme { export class LogBook { static RecordError() {} } }",
 }
 
--- Some packages support qualified lookup without a declaration syntax
--- for namespaces. Give the resolver the same three records a catalog can
--- supply, and exercise every separator configured by the package.
+---Some packages support qualified lookup without a declaration syntax
+---for namespaces. Give the resolver the same three records a catalog can
+---supply, and exercise every separator configured by the package.
+---@param index slp.index
+---@param language string
+---@param tags slp.tag[]
+---@param library? string
 local function catalog(index, language, tags, library)
   for line, tag in ipairs(tags) do
     tag.path, tag.language, tag.line, tag.col = "library", language, line, 1
@@ -377,6 +401,9 @@ local function catalog(index, language, tags, library)
   })
 end
 
+---Supply library declarations for the namespace being tested.
+---@param index slp.index
+---@param language string
 local function catalog_namespace(index, language)
   local module = language == "Erlang"
   catalog(index, language, {
@@ -396,6 +423,12 @@ local function catalog_namespace(index, language)
   })
 end
 
+---Check qualified lookups with a live or persisted namespace.
+---@param ctx table
+---@param language string
+---@param mode string
+---@param spec table
+---@param source string
 local function check_namespace(ctx, language, mode, spec, source)
   local index = Index.new()
   if source then
@@ -505,10 +538,20 @@ local imported_packages = {
   odin = { "package alpha\nSample :: proc() {}", 'import "project:alpha"' },
 }
 
+---Test visibility before an accessor, including imported aliases.
+---@param ctx table
+---@param language string
+---@param mode string
+---@param example table
+---@param imported? boolean
 local function check_bare_namespace(ctx, language, mode, example, imported)
   local index = Index.new()
   add(index, language, "library", example[1])
   if mode == "SQLite" then persist(ctx, index, language) end
+  ---Check namespace visibility for empty, partial and exact input.
+  ---@param header string
+  ---@param wanted? string|false
+  ---@param forbidden? string|false
   local function check(header, wanted, forbidden)
     local doc = add(index, language, "client", header .. "\n  \n")
     local line = #doc.lines
@@ -572,6 +615,11 @@ local instance_only = {
   rust = { ["."] = true },
 }
 
+---Compare receiver and member choices under different access operators.
+---@param ctx table
+---@param language string
+---@param mode string
+---@param spec table
 local function check_operators(ctx, language, mode, spec)
   local index = Index.new()
   catalog(index, language, {
@@ -624,6 +672,11 @@ local function check_operators(ctx, language, mode, spec)
   if mode == "SQLite" then persist(ctx, index, language) end
 
   local package = spec.rule
+  ---Check that resolution and completion agree on each side of the operator.
+  ---@param text string
+  ---@param op string
+  ---@param wanted string
+  ---@param forbidden string
   local function check(text, op, wanted, forbidden)
     local doc = {
       lines = { text .. "\n" },
@@ -647,6 +700,7 @@ local function check_operators(ctx, language, mode, spec)
     local receiver = Context.receiver(index, doc, 1, col, nil, query)
     test.ok(receiver or query.invalid_access and wanted == "", text)
     local items = index:complete("", "client", receiver, query)
+    ---@param name string
     local function find(name)
       return Context.definitions(index, query, name, receiver)
     end
@@ -839,14 +893,23 @@ local constructors = {
   },
 }
 
+---Check instantiation candidates and constructor argument help.
+---@param ctx table
+---@param language string
+---@param mode string
+---@param example table
 local function check_construction(ctx, language, mode, example)
   local index = Index.new()
   local rules = Languages.rules_for(language)
   add(index, language, "library", example[1])
   if mode == "SQLite" then persist(ctx, index, language) end
+  ---Create a client document for this expression.
+  ---@param text string
   local function client(text)
     local doc = add(index, language, "client", (example[4] or "") .. text)
+    ---Place the test caret at the expression boundary.
     function doc:get_selection() return #self.lines, #self.lines[#self.lines] end
+    ---Use the default identifier delimiters.
     function doc:get_non_word_chars() return " \t\n()[]{},;:=.\\<>" end
     return doc
   end
@@ -1010,7 +1073,9 @@ namespace Model { struct Box { Box(float weight); }; }
           "std::make_shared<UI::Box>(",
         } do
           local doc = add(index, "C++", "client", text .. "1, ")
+          ---Place the test caret at the expression boundary.
           function doc:get_selection() return 1, #self.lines[1] end
+          ---Use the default identifier delimiters.
           function doc:get_non_word_chars() return " \t\n()[]{},;:=.\\<>" end
           local name, receiver, argument, query = Context.call(index, doc)
           test.equal(name, "Box", text)
@@ -1045,6 +1110,7 @@ namespace Site.Widgets.Layout {
         )
         if mode == "SQLite" then persist(ctx, index, "C#") end
         local rules = Languages.rules_for("C#")
+        ---@param text string
         local function items(text)
           local doc =
             add(index, "C#", "client", "namespace Site;\nvar x = new " .. text)

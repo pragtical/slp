@@ -14,6 +14,10 @@ const aliases = {
   Number: "number",
   Boolean: "boolean",
 };
+/**
+ * Read the first JSDoc block with descriptive text.
+ * @param {import("typescript").Node} node
+ */
 function documentation(node) {
   const doc = node.jsDoc?.find((block) => block.comment);
   if (!doc) return undefined;
@@ -22,6 +26,10 @@ function documentation(node) {
   return summary.split(/\n\s*\n/)[0].replace(/\s+/g, " ").trim();
 }
 
+/**
+ * Collapse line breaks in a signature fragment.
+ * @param {import("typescript").Node} [node]
+ */
 const compact = (node) => node?.getText().replace(/\s+/g, " ");
 const builtinDocs = {
   postMessage: "Send a structured message to a window. Specify the expected target origin when transmitting data across origins.",
@@ -51,6 +59,10 @@ const builtinDocs = {
 // follow reference links from the SDK, never URLs from an editor project.
 const mdn = process.env.MDN_CONTENT;
 const pages = new Map();
+/**
+ * Normalize reference Markdown for use inside a stub comment.
+ * @param {string} text
+ */
 function cleanMarkdown(text) {
   return text
     .replace(/\{\{(?:domxref|jsxref|cssxref|glossary|htmlElement)\("([^"]+)"(?:,\s*"([^"]+)")?\)\}\}/gi,
@@ -59,6 +71,10 @@ function cleanMarkdown(text) {
     .replace(/\*\*(`[^`]+`)\*\*/g, "$1")
     .replace(/\s+/g, " ").trim();
 }
+/**
+ * Resolve an SDK documentation link against the local reference checkout.
+ * @param {?string} link
+ */
 function intro(link) {
   if (!mdn || !link) return;
   const slug = link.match(/developer\.mozilla\.org\/(?:en-US\/)?docs\/(Web\/API\/[\w/-]+)/i)?.[1];
@@ -80,8 +96,10 @@ function intro(link) {
   return pages.get(slug);
 }
 
-// Constants lack individual pages. Match both name and value in the SDK
-// against the MDN reference and keep parameter queries as usage examples.
+/**
+ * Match the name and value of each WebGL constant against the MDN reference.
+ * Keep the parameter queries as usage examples.
+ */
 function webglConstants() {
   const docs = new Map();
   if (!mdn) return docs;
@@ -101,6 +119,12 @@ function webglConstants() {
   return docs;
 }
 const webgl = webglConstants();
+/**
+ * Keep the original description and supplement it with a reference link.
+ * @param {?string} help
+ * @param {?string} link
+ * @param {string} api
+ */
 function withReference(help, link, api) {
   if (!help && !link && mdn) {
     const url = "https://developer.mozilla.org/en-US/docs/Web/API/" + api;
@@ -110,6 +134,12 @@ function withReference(help, link, api) {
   const text = help || intro(link);
   return text && link ? text + "\n\n" + link : text || link;
 }
+/**
+ * Look up member help using the original SDK spelling of its owner.
+ * @param {import("typescript").Node} member
+ * @param {string} owner
+ * @param {string} name
+ */
 function memberDocs(member, owner, name) {
   const summary = documentation(member);
   if (summary && !summary.startsWith("[MDN Reference]")) return summary;
@@ -150,10 +180,25 @@ const types = [];
 const namespaces = new Map();
 const constructors = [];
 const nested = new Map();
+/**
+ * Map an interface name to its runtime spelling.
+ * @param {string} name
+ */
 const aliasOf = (name) => Object.hasOwn(aliases, name) ? aliases[name] : name;
+/**
+ * Test whether a property name can be used with dot access.
+ * @param {import("typescript").Node} node
+ */
 const identifier = (node) => node && (ts.isIdentifier(node) ||
   ts.isStringLiteral(node) && /^[A-Za-z_$][\w$]*$/.test(node.text));
 
+/**
+ * Append a declaration to its owner and keep distinct constructor overloads.
+ * @param {object} owner
+ * @param {import("typescript").Node} member
+ * @param {string} base
+ * @param {boolean} [shared]
+ */
 function addMember(owner, member, base, shared) {
   if (ts.isConstructSignatureDeclaration(member) && owner.kind === "class") {
     const signature = "(" + member.parameters.map(compact).join(", ") + ")";
@@ -220,6 +265,11 @@ function addMember(owner, member, base, shared) {
   }
 }
 
+/**
+ * Record a public type alias and retain its generic parameters.
+ * @param {import("typescript").TypeAliasDeclaration} node
+ * @param {string} filename
+ */
 function readAlias(node, filename) {
   const name = node.name.text;
   if (name.startsWith("_")) return;
@@ -235,6 +285,10 @@ function readAlias(node, filename) {
 }
 
 const printer = ts.createPrinter({ removeComments: true });
+/**
+ * Collect the exported declarations of a namespace block.
+ * @param {import("typescript").ModuleDeclaration} node
+ */
 function readNamespace(node) {
   const name = node.name.text;
   const owner = namespaces.get(name) ?? {

@@ -1,3 +1,5 @@
+---Define the preprocessing directives that change conditional state.
+
 -- Each alternative starts in the lexical scope preceding the conditional.
 return {
   marker = "#",

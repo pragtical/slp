@@ -1,5 +1,8 @@
--- Match equal-length backtick runs before looking for HTML, math or links.
--- Index the next run of each length once, including unmatched delimiters.
+---Index Markdown headings and code fences and complete local link targets.
+
+---Match equal-length backtick runs before looking for HTML, math or links.
+---Index the next run of each length once, including unmatched delimiters.
+---@param text string
 local function mask_code(text)
   if not text:find("`", 1, true) or not text:find("[<$%]]") then return text end
   local runs, previous, pos = {}, {}, 1
@@ -27,6 +30,11 @@ end
 
 local reference = "^ ? ? ?%[[^%]]+%]:[ \t]*()"
 
+---Locate the start of an inline link destination.
+---@param text string
+---@param col integer
+---@param doc core.doc
+---@param line integer
 local function link_start(text, col, doc, line)
   if text:find("]", 1, true) then
     local before = mask_code(text):sub(1, col - 1):gsub("\\.", "  ")
@@ -42,8 +50,11 @@ local function link_start(text, col, doc, line)
   end
 end
 
--- A bare destination ends before the optional title or the link's closing
--- parenthesis. Parentheses in the filename itself must balance.
+---A bare destination ends before the optional title or the link's closing
+---parenthesis. Parentheses in the filename itself must balance.
+---@param text string
+---@param first integer
+---@param angle? boolean
 local function destination_end(text, first, angle)
   if angle then return text:find("[<>#?%c]", first) or #text + 1 end
   local depth = 0
@@ -59,10 +70,20 @@ local function destination_end(text, first, angle)
   return #text + 1
 end
 
+---Escape a file name for insertion into a Markdown link.
+---@param char string
 local function encode(char) return string.format("%%%02X", char:byte()) end
 
+---Recover a literal filesystem path from the link spelling.
+---@param hex string
 local function decode(hex) return string.char(tonumber(hex, 16)) end
 
+---Find the current path component without replacing the link delimiters.
+---@param text string
+---@param col integer
+---@param doc core.doc
+---@param line integer
+---@param rules table
 local function link_range(text, col, doc, line, rules)
   local first, inline = link_start(text, col, doc, line)
   if not first then return end
@@ -73,7 +94,8 @@ local function link_range(text, col, doc, line, rules)
   local target = text:sub(first, last - 1)
   if target:find("^/") or target:find("^%a[%w+%.%-]*:") then return end
   if
-    require("plugins.slp.scanner").caret(rules, doc, line, col) == "comment"
+    require("plugins.slp.scanners.scanner").caret(rules, doc, line, col)
+    == "comment"
   then
     return
   end
@@ -82,11 +104,16 @@ local function link_range(text, col, doc, line, rules)
     directory = prefix:gsub("%%(%x%x)", decode),
     prefix = prefix,
     parents = true,
+    ---Format an eligible directory entry for insertion into the path.
+    ---@param entry string
     format = function(entry)
       local special = angle and "[%%#?<>\\]" or "[%%#?<>\\%s()]"
       return (entry:gsub(special, encode))
     end,
   }
+  ---Keep the destination delimiters when inserting a link component.
+  ---@param name string
+  ---@param tag slp.tag
   local function insert(name, tag)
     local more = tag.kind == "directory"
     local tail = text:sub(last):gsub("[\r\n]+$", "")
@@ -103,11 +130,17 @@ return require("plugins.slp.scanners.language").build {
   embeddings = {
     labels = true,
     mask = mask_code,
+    ---Check whether the remainder of this line permits an opening code fence.
+    ---@param text string
+    ---@param mark string
     accept = function(text, mark)
       if mark:sub(1, 1) ~= "`" then return true end
       local _, stop = text:find(mark, 1, true)
       return not text:find("`", stop + 1, true)
     end,
+    ---Emit embedded ranges inside this line of Markdown.
+    ---@param text string
+    ---@param emit function
     inline = function(text, emit)
       if text:find("<", 1, true) or not text:find("$", 1, true) then return end
       local pos = 1
@@ -163,7 +196,11 @@ return require("plugins.slp.scanners.language").build {
     fallback = require("plugins.slp.languages.html.rules").embeddings,
   },
   prose = true,
-  levels = { heading = function(text) return #text:match("^#+") end },
+  levels = {
+    ---Use the number of leading heading markers as the outline depth.
+    ---@param text string
+    heading = function(text) return #text:match("^#+") end,
+  },
   records = {
     { "heading", "^#+%s+()([^%c]+)" },
     { "label", "^%[()([^%]]+)%]:" },

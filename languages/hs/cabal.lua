@@ -1,5 +1,8 @@
+---Locate Haskell module roots for Cabal packages.
+
 -- Cabal lists source packages in a whitespace or comma separated field.
 -- Handle simple local paths and one level of directory globs.
+---@param project slp.package_root
 return function(project)
   local text = project.read("cabal.project") or ""
   local active

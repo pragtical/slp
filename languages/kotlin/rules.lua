@@ -1,7 +1,11 @@
-local Search = require "plugins.slp.importsearch"
-local Locals = require "plugins.slp.locals"
+---Recognize Kotlin type blocks and named call arguments.
 
--- Only val and var parameters introduce properties on the constructed object.
+local Search = require "plugins.slp.libraries.importsearch"
+local Locals = require "plugins.slp.analysis.locals"
+
+---Only val and var parameters introduce properties on the constructed object.
+---@param tag slp.tag
+---@param add function
 local function properties(tag, add)
   if tag.kind ~= "class" then return end
   Locals.parameters(tag.signature, function(argument)
@@ -10,7 +14,8 @@ local function properties(tag, add)
   end)
 end
 
--- A leading run of dollars sets the minimum interpolation marker length.
+---A leading run of dollars sets the minimum interpolation marker length.
+---@param before string
 local function marker(before)
   local dollars = before:match("(%$%$+)$")
   if not dollars then return true end
@@ -23,7 +28,12 @@ return require("plugins.slp.scanners.language").build {
     env = { "CLASSPATH", "KOTLIN_HOME/src" },
     files = { "?.kt" },
     folders = { "?" },
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec) return Search.owners(Search.dotted(spec)) end,
+    ---Translate the import spelling into candidate dependency names.
+    ---@param spec string
     package_names = function(spec) return { Search.dotted(spec) } end,
     member = Search.members("kt"),
   },
@@ -49,6 +59,9 @@ return require("plugins.slp.scanners.language").build {
     block = { "/**", "*/", true },
     header = true,
     ignore = "^[};]+$",
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
+    ---@param item table
     finish = function(tag, item)
       if item.receiver then
         local receiver = item.receiver:gsub("%b<>", ""):gsub("%?$", "")
@@ -113,6 +126,9 @@ return require("plugins.slp.scanners.language").build {
     ["?."] = { members = "receiver" },
   },
   static_scopes = { object = true, class = false, interface = false },
+  ---Check whether this keyword introduces a type scope.
+  ---@param word string
+  ---@param s slp.scanner
   type_block = function(word, s)
     if word == "companion" and s:peek().text == "object" then
       s:take()
@@ -144,6 +160,8 @@ return require("plugins.slp.scanners.language").build {
   imports = { import = true },
   keyword_separator = "=",
   keyword_suffix = " = ",
+  ---Identify the name of an argument supplied by keyword.
+  ---@param text string
   keyword_name = function(text) return text:match("^([%w_]+)%s*:") end,
   generics = true,
   constructor_params = true,

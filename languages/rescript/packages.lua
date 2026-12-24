@@ -1,5 +1,8 @@
-local Search = require "plugins.slp.importsearch"
+---Resolve ReScript module names against local package sources.
 
+local Search = require "plugins.slp.libraries.importsearch"
+
+---@param project slp.package_root
 return function(project)
   local config =
     Search.json(project.read("rescript.json") or project.read("bsconfig.json"))

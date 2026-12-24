@@ -1,5 +1,9 @@
--- Read the scalar fields from the RISC-V Unified Database instruction schema.
--- Do not evaluate the operation snippets or expand YAML tags.
+---Read the scalar fields from the RISC-V Unified Database instruction schema.
+---Do not evaluate the operation snippets or expand YAML tags.
+
+---Extract one required scalar by key, stripping surrounding double quotes.
+---@param source string
+---@param key string
 local function field(source, key)
   return (
     assert(source:match("\n" .. key .. ": ([^\r\n]+)"), key):gsub(
@@ -134,6 +138,9 @@ local summaries = {
   sd = "Store a doubleword at the base register plus the signed offset. RV32 with Zilsd takes the data from a register pair.",
 }
 
+---Find the description for an instruction or derive it from the source record.
+---@param name string
+---@param source string
 local function synopsis(name, source)
   if summaries[name] then return summaries[name] end
   local op, size, suffix = name:match("^amo(%a+)%.([bhwd])(.*)$")
@@ -237,7 +244,13 @@ local operands = {
   symbol = "value",
   constant = "1.0",
 }
+
+---Substitute representative registers and immediates into an operand list.
+---@param name string
+---@param args string
 local function example(name, args)
+  ---Substitute a concrete operand for the assembler example.
+  ---@param word string
   local function replace(word)
     if name == "fcvtmod.w.d" and word == "rm" then return "rtz" end
     if word == "imm" and args:find("imm%(") then return "0" end
@@ -250,6 +263,13 @@ local function example(name, args)
   return name .. (args == "" and "" or " " .. args:gsub("[%w_]+", replace))
 end
 
+---Add one instruction, rejecting duplicate spellings.
+---@param records table
+---@param group string
+---@param name string
+---@param args string
+---@param doc string
+---@param provider string
 local function add(records, group, name, args, doc, provider)
   assert(not records[name], name)
   local usage = example(name, args)
@@ -263,7 +283,14 @@ local function add(records, group, name, args, doc, provider)
     provider = provider or "RISC-V · " .. group,
   }
 end
+
+---Expand the inventory with documented assembler aliases.
+---@param records table
 local function aliases(records)
+  ---Add a pseudoinstruction unless the opcode inventory already defines it.
+  ---@param name string
+  ---@param args string
+  ---@param help string
   local function alias(name, args, help)
     if not records[name] then
       add(
@@ -534,6 +561,11 @@ local function aliases(records)
     "Widen integer elements by zero extension"
   )
   for suffix, interpretation in pairs({ [""] = "signed", u = "unsigned" }) do
+    ---Document a vector comparison and its mask result.
+    ---@param op string
+    ---@param form string
+    ---@param rhs string
+    ---@param relation string
     local function compare(op, form, rhs, relation)
       local doc = "Write a mask where the "
         .. interpretation
@@ -581,8 +613,11 @@ local function aliases(records)
   end
 end
 
--- The inventory includes proposals. Label them explicitly, and only
--- attach an XLEN restriction if it applies to every alternative.
+---The inventory includes proposals. Label them explicitly, and only
+---attach an XLEN restriction if it applies to every alternative.
+---@param gen table
+---@param root string
+---@param group string
 local function extension(gen, root, group)
   local data = gen.read(root .. "/spec/std/isa/ext/" .. group .. ".yaml")
   local label = "RISC-V · " .. group
@@ -594,6 +629,9 @@ local function extension(gen, root, group)
   return label
 end
 
+---Read the extension requirement from an instruction's availability rule.
+---@param source string
+---@param provider string
 local function requirement(source, provider)
   local rule = source:match("\ndefinedBy:%s*(.-)\n[%w_]")
   if rule and rule:match("^allOf:") and not rule:find("anyOf:") then
@@ -603,6 +641,8 @@ local function requirement(source, provider)
   return provider
 end
 
+---@param gen table
+---@param root string
 return function(gen, root)
   local base = root .. "/spec/std/isa/inst/"
   local records, inventory, credits = {}, {}, {}

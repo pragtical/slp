@@ -1,17 +1,20 @@
--- Shared by maintenance commands run with Pragtical from any directory.
+---Shared by maintenance commands run with Pragtical from any directory.
+
 local core = require "core"
 local common = require "core.common"
 local process = require "process"
-local Documentation = require "plugins.slp.documentation"
-local Interfaces = require "plugins.slp.interfaces"
-local Scanner = require "plugins.slp.scanner"
+local Documentation = require "plugins.slp.protocol.documentation"
+local Interfaces = require "plugins.slp.libraries.interfaces"
+local Scanner = require "plugins.slp.scanners.scanner"
 
 local tools =
   common.dirname(system.absolute_path(debug.getinfo(1, "S").source:sub(2)))
 local root = common.dirname(tools)
-local storage = dofile(root .. "/storage.lua")
+local storage = dofile(root .. "/index/storage.lua")
 local generator = { tools = tools, languages = root .. "/languages" }
 
+---Pass script arguments to the generator and report failures to the shell.
+---@param fn function
 function generator.main(fn)
   -- 'run' normally evaluates every positional argument as a separate script.
   -- Consume our arguments here, then exit with a useful status for automation.
@@ -32,6 +35,8 @@ function generator.main(fn)
   os.exit(ok and 0 or 1)
 end
 
+---Read the complete input or report the path that could not be opened.
+---@param path string
 function generator.read(path)
   local file = assert(io.open(path, "rb"))
   local text, err = file:read("*a")
@@ -39,7 +44,9 @@ function generator.read(path)
   return assert(text, err)
 end
 
--- Publish complete files only. Keep modification times stable on a no-op.
+---Publish complete files only. Keep modification times stable on a no-op.
+---@param path string
+---@param text string
 function generator.write(path, text)
   if system.get_file_info(path) and generator.read(path) == text then return end
   local tmp =
@@ -56,8 +63,9 @@ function generator.write(path, text)
   end
 end
 
--- Drain stdout while the SDK runs, including bytes buffered after exit.
--- Inherit stderr so compiler messages cannot contaminate machine output.
+---Drain stdout while the SDK runs, including bytes buffered after exit.
+---Inherit stderr so compiler messages cannot contaminate machine output.
+---@param ... string
 function generator.run(...)
   local command = { ... }
   local p, err = process.start(command, {
@@ -83,6 +91,8 @@ function generator.run(...)
   return (table.concat(chunks):gsub("\r\n", "\n"))
 end
 
+---Return sorted keys so output order is reproducible.
+---@param map table
 function generator.keys(map)
   local keys = {}
   for name in pairs(map) do
@@ -92,9 +102,10 @@ function generator.keys(map)
   return keys
 end
 
--- Compare with names supplied independently of the bundled declarations.
--- Consume exact signatures first so a name-only expectation can still
--- match a different overload. Repeated lines require distinct matches.
+---Compare with names supplied independently of the bundled declarations.
+---Consume exact signatures first so a name-only expectation can still
+---match a different overload. Repeated lines require distinct matches.
+---@param text string
 function generator.inventory(text)
   local wanted, remaining = {}, 0
   for line in text:gmatch("[^\r\n]+") do
@@ -105,6 +116,8 @@ function generator.inventory(text)
     end
   end
   assert(remaining > 0, "Empty reference inventory")
+  ---Consume one occurrence so identical overloads remain distinct.
+  ---@param key? string
   local function consume(key)
     if not key or not wanted[key] then return false end
     local count = wanted[key] - 1
@@ -112,6 +125,8 @@ function generator.inventory(text)
     remaining = remaining - 1
     return true
   end
+  ---Check the qualified declaration against the requested inventory.
+  ---@param tag slp.tag
   local function include(tag)
     local name = (tag.scope and tag.scope .. "." or "") .. tag.name
     if tag.signature and consume(name .. tag.signature) then return end
@@ -122,8 +137,11 @@ end
 
 local Writer = dofile(tools .. "/interfaces.lua")
 
--- Preserve supplemental descriptions in the stubs themselves. Match both
--- the enclosing type and the entire declaration in the same source file.
+---Preserve supplemental descriptions in the stubs themselves. Match both
+---the enclosing type and the entire declaration in the same source file.
+---@param path string
+---@param source string
+---@param syntax table
 function generator.preserve(path, source, syntax)
   if not syntax or not system.get_file_info(path) then return source end
   local previous = generator.read(path)
@@ -132,6 +150,9 @@ function generator.preserve(path, source, syntax)
   -- Different constraints or target platforms can give several overloads
   -- the same rendered signature. Preserve their order within that group.
   local occurrences = {}
+  ---Distinguish repeated signatures by scope and occurrence number.
+  ---@param tag slp.tag
+  ---@param lines string[]
   local function key(tag, lines)
     local text = (tag.scope or "") .. "\n" .. lines[tag.line]
     occurrences[text] = (occurrences[text] or 0) + 1
@@ -187,6 +208,8 @@ function generator.preserve(path, source, syntax)
   return table.concat(lines)
 end
 
+---Build a comparison key for a declaration in an inventory.
+---@param entry table
 local function identity(entry)
   -- Two modules can use the same short name, e.g. html/template and
   -- text/template. Never carry prose between unrelated import paths.
@@ -201,11 +224,13 @@ local function identity(entry)
   }, "\n")
 end
 
--- Refresh only the files produced by this SDK. Leave other modules alone.
--- Keep manually edited descriptions when the exact overload is regenerated.
+---Refresh only the files produced by this SDK. Leave other modules alone.
+---Keep manually edited descriptions when the exact overload is regenerated.
+---@param key string
+---@param symbols table
 function generator.catalog(key, symbols)
-  local Languages = require "plugins.slp.languages"
-  local Definitions = require "plugins.slp.definitions"
+  local Languages = require "plugins.slp.protocol.languages"
+  local Definitions = require "plugins.slp.protocol.definitions"
   Languages.configure(assert(Definitions.load()))
   local spec =
     generator.read(generator.languages .. "/" .. key .. "/definitions.lua")

@@ -1,8 +1,14 @@
-local test = require "core.test"
-local Scanner = require "plugins.slp.scanner"
-local Languages = require "plugins.slp.languages"
-local Locals = require "plugins.slp.locals"
+---Exercise shared scanner families and package-specific extraction policies.
 
+local test = require "core.test"
+local Scanner = require "plugins.slp.scanners.scanner"
+local Languages = require "plugins.slp.protocol.languages"
+local Locals = require "plugins.slp.analysis.locals"
+
+---Tokenize a source string with optional reuse of an earlier line cache.
+---@param language string
+---@param source string
+---@param cache? table
 local function parse(language, source, cache)
   local lines = Scanner.lines(source)
   local tags, refs, locals = Scanner.scan(language, lines, cache)
@@ -164,6 +170,7 @@ const char *s = "import <string>;";
       target_link_libraries = { "PUBLIC", "PRIVATE", "INTERFACE" },
       option = { "ON", "OFF" },
     }
+    ---@param text string
     local function context(text)
       local lines = Scanner.lines(text)
       return rules.value_context(
@@ -1194,6 +1201,7 @@ function separate() {}
     "ignores colons inside selectors, strings, comments and nested CSS functions",
     function()
       local css = Languages.rules("CSS")
+      ---@param text string
       local function context(text)
         local lines = Scanner.lines(text)
         return css.value_context({ lines = lines }, #lines, #lines[#lines])
@@ -1312,7 +1320,9 @@ export function publicName() {}
 
   for _, language in ipairs({ "CSS", "Sass" }) do
     test.test("recognizes only selector prefixes in " .. language, function()
-      local Context = require "plugins.slp.context"
+      local Context = require "plugins.slp.analysis.context"
+      ---Use the vertical bar as a caret marker.
+      ---@param text string
       local function phrase(text)
         local col = assert(text:find("|", 1, true))
         local doc = {
@@ -1375,7 +1385,7 @@ export function publicName() {}
   end
 
   test.test("matches only the active argument span outside comments", function()
-    local Context = require "plugins.slp.context"
+    local Context = require "plugins.slp.analysis.context"
     local doc = {
       slp_language = "Meson",
       lines = Scanner.lines([[

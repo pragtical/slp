@@ -1,11 +1,16 @@
--- Explicit, one-shot import. Editor startup, indexing and completion never
--- invoke this tool. The caller chooses the executable and the exact help form.
+---Explicit, one-shot import. Editor startup, indexing and completion never
+---invoke this tool. The caller chooses the executable and the exact help form.
+
 local dir = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(dir .. "generator.lua")
 local Help = dofile(dir .. "command_help.lua")
 local common = require "core.common"
 local process = require "process"
 
+---Capture help text from the program explicitly selected by the maintainer.
+---@param binary string
+---@param form table
+---@param subcommand? string
 local function capture(binary, form, subcommand)
   assert(
     common.is_absolute_path(binary),

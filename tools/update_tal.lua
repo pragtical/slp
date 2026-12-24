@@ -1,3 +1,5 @@
+---Generate the Uxntal instruction catalog from its opcode documentation.
+
 -- https://wiki.xxiivv.com/site/uxntal_opcodes.html
 -- Each opcode row describes the operands from deepest to shallowest.
 -- v follows the short bit, b is a byte, a is an address and j is a jump.
@@ -115,6 +117,10 @@ gen.main(function()
   assert(#operations == 31)
   for index, mode in ipairs({ "", "2", "r", "2r", "k", "2k", "kr", "2kr" }) do
     local data = {}
+    ---Add the documented spelling and its usage example.
+    ---@param name string
+    ---@param desc string
+    ---@param example? string
     local function add(name, desc, example)
       local code = 32 * (index - 1) + #data
       data[#data + 1] = ("--- %s\n--- Opcode `%02x`.\n---@instruction %s\n---@syntax %s\n---@provider Uxn\n---@example %s"):format(

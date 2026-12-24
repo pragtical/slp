@@ -1,5 +1,11 @@
+---Discover Lua module roots installed by LuaRocks.
+
 -- LuaRocks deploys source modules under the interpreter ABI version.
+---@param project slp.package_root
 return function(project)
+  ---Register versioned Lua module roots within the rocks tree.
+  ---@param base slp.location
+  ---@param path string
   local function tree(base, path)
     local versions = base.dirs(path)
     for i = #versions, 1, -1 do

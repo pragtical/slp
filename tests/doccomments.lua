@@ -1,8 +1,13 @@
-local test = require "core.test"
-local Languages = require "plugins.slp.languages"
-local Scanner = require "plugins.slp.scanner"
-local Comments = require "plugins.slp.doccomments"
+---Verify tag examples and declaration-aware documentation suggestions.
 
+local test = require "core.test"
+local Languages = require "plugins.slp.protocol.languages"
+local Scanner = require "plugins.slp.scanners.scanner"
+local Comments = require "plugins.slp.completion.doccomments"
+
+---Request documentation suggestions at the marked byte position.
+---@param language string
+---@param source string
 local function at(language, source)
   local pos = assert(source:find("¦", 1, true))
   local left = source:sub(1, pos - 1)

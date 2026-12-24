@@ -1,11 +1,17 @@
+---Search Composer autoload mappings without executing package code.
+
 -- Composer publishes the installed packages as JSON. Do not load its PHP
 -- autoloader or use an absolute installation path supplied by the project.
-local decode = require("plugins.slp.importsearch").json
+local decode = require("plugins.slp.libraries.importsearch").json
 
+---Resolve a package directory relative to the manifest.
+---@param path string
 local function directory(path)
   return (path:gsub("\\", "/"):gsub("^%./", ""):gsub("/+$", ""))
 end
 
+---Collect class paths from the declared autoload mappings.
+---@param packages table
 local function autoload(packages)
   local prefixes = {}
   if type(packages) ~= "table" then return end
@@ -46,6 +52,7 @@ local function autoload(packages)
     end
   end
   if not next(prefixes) then return end
+  ---@param spec string
   return function(spec)
     if not spec:match("^[%w_/]+$") then return end
     local files, prefix = {}, spec
@@ -59,6 +66,7 @@ local function autoload(packages)
   end
 end
 
+---@param project slp.package_root
 return function(project)
   local config = decode(project.read("composer.json")).config
   local vendor = type(config) == "table" and config["vendor-dir"]

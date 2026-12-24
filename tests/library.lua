@@ -1,8 +1,14 @@
+---Check interface conversion, documentation and library symbol lookup.
+
 local test = require "core.test"
 local json = require "core.json"
-local Registry = require "plugins.slp.registry"
-local Tagfile = require "plugins.slp.tagfile"
+local Registry = require "plugins.slp.libraries.registry"
+local Tagfile = require "plugins.slp.libraries.tagfile"
 
+---Convert a library payload using the specified source format.
+---@param language string
+---@param data string
+---@param format? string
 local function convert(language, data, format)
   local source = {
     id = "sample",
@@ -23,7 +29,7 @@ end
 
 test.describe("Language libraries", function()
   test.test("keeps parser storage names portable and distinct", function()
-    local key = require("plugins.slp.storage").language_key
+    local key = require("plugins.slp.index.storage").language_key
     test.equal(key("C++"), "C++")
     test.equal(key("C#"), "C%23")
     test.equal(key("Aux"), "%41ux")

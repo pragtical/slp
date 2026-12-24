@@ -1,3 +1,5 @@
+---Project Ruby expressions from ERB markup.
+
 local ruby = require "plugins.slp.languages.ruby.rules"
 
 return require("plugins.slp.scanners.language").build {

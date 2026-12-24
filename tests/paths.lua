@@ -1,8 +1,10 @@
+---Check path completion ranges and escaping in host language syntax.
+
 local core = require "core"
 local test = require "core.test"
-local Index = require "plugins.slp.index"
-local PathIndex = require "plugins.slp.pathindex"
-local Paths = require "plugins.slp.paths"
+local Index = require "plugins.slp.index.symbols"
+local PathIndex = require "plugins.slp.completion.pathindex"
+local Paths = require "plugins.slp.completion.paths"
 
 -- The caret is at the end of each unfinished operand.
 local samples = {
@@ -67,12 +69,19 @@ local modules = {
   wren = { 'import "lib/mo', ".wren" },
 }
 
+---Identify the path provider and replacement span at the marked position.
+---@param key string
+---@param text string
 local function context(key, text)
   local rules = require("plugins.slp.languages." .. key .. ".rules")
   local doc = { lines = { text .. "\n" } }
   return Paths.context(rules, doc, 1, #text + 1)
 end
 
+---Apply the package's path policy to a fixed list of directory entries.
+---@param key string
+---@param text string
+---@param entries table
 local function complete(key, text, entries)
   local first, last, kind, groups = context(key, text)
   test.equal(kind, "file")
@@ -125,6 +134,8 @@ test.describe("Local import paths", function()
       local rules = require("plugins.slp.languages." .. key .. ".rules")
       local sample = modules[key]
       local index = Index.new()
+      ---@param relative string
+      ---@param lang? string
       local function add(relative, lang)
         local path = core.projects[1].path
           .. PATHSEP
@@ -139,6 +150,7 @@ test.describe("Local import paths", function()
       local target = add("data/lib/model" .. sample[2])
       local init = add("data/lib/init" .. sample[2])
       add("data/lib/mock.h", "C")
+      ---@param text string
       local function lookup(text)
         local items, groups, partial = complete(key, text, {})
         PathIndex.complete_modules(

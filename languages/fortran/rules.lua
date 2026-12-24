@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Configure Fortran scopes, declarations and included source files.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 local closers = { ["'"] = "'", ['"'] = '"' }
 local contexts = {
@@ -9,6 +11,8 @@ local contexts = {
 
 return require("plugins.slp.scanners.language").build {
   import_search = Search.new {
+    ---Discover dependency sources from the project's local package metadata.
+    ---@param project table
     packages = function(project)
       project.add("build/dependencies", nil, ".", "include")
     end,

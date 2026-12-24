@@ -1,5 +1,6 @@
--- Supplement the NASM inventory with vendor and historical instructions
--- from iced. Read the tables as data, never load the upstream Lua module.
+---Supplement the NASM inventory with vendor and historical instructions
+---from iced. Read the tables as data, never load the upstream Lua module.
+
 local skip = {
   invalid = true, -- decoder error
   zero_bytes = true, -- zero-length encoder directive
@@ -32,6 +33,9 @@ local samples = {
   rel32 = "target",
 }
 
+---Choose concrete example operands for an instruction form.
+---@param name string
+---@param operands string
 local function example(name, operands)
   -- MVEX operand wrappers describe conversions, not source punctuation.
   local text =
@@ -47,6 +51,10 @@ local function example(name, operands)
   return name .. (#args > 0 and " " .. table.concat(args, ", ") or "")
 end
 
+---@param gen table
+---@param root string
+---@param records table
+---@param inventory table
 return function(gen, root, records, inventory)
   local names = gen.read(root .. "/src/rust/iced-x86-lua/lua/Mnemonic.lua")
   local missing = {}

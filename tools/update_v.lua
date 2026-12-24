@@ -1,8 +1,9 @@
--- Extract public native V declarations and their adjacent documentation.
+---Extract public native V declarations and their adjacent documentation.
+
 local dir = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(dir .. "generator.lua")
-local Documentation = require "plugins.slp.documentation"
-local scanner = require "plugins.slp.scanner"
+local Documentation = require "plugins.slp.protocol.documentation"
+local scanner = require "plugins.slp.scanners.scanner"
 local reader = require "plugins.slp.scanners.interface"
 local syntax = require("plugins.slp.languages.v.rules").interface
 
@@ -27,6 +28,11 @@ local skip = {
   ios = true,
   macos = true,
 }
+
+---Visit the source files in each V module.
+---@param path string
+---@param module? string
+---@param read function
 local function visit(path, module, read)
   local files = assert(system.list_dir(path))
   table.sort(files)
@@ -69,6 +75,9 @@ local constants = {
   },
 }
 
+---Read a module introduction from its library directory.
+---@param root string
+---@param name string
 local function introduction(root, name)
   local path = root .. "/vlib/" .. name:gsub("%.", "/") .. "/README.md"
   if not system.get_file_info(path) then return "" end
@@ -88,6 +97,8 @@ local function introduction(root, name)
   return doc
 end
 
+---Recognize a literal initializer that can be shown in the interface.
+---@param code string
 local function literal(code)
   local value = code:match("%s=%s+(.+)")
   if
@@ -110,6 +121,10 @@ local factory_notes = {
   ["Transform.new"] = "Create a canvas transform from the supplied matrix.",
 }
 
+---Parse documented public declarations from one V source file.
+---@param module string
+---@param text string
+---@param emit function
 local function parse(module, text, emit)
   local comments, public, owner, pending, deprecated = {}, false
   for line in (text .. "\n"):gmatch("([^\n]*)\n") do
@@ -223,9 +238,17 @@ local function parse(module, text, emit)
   end
 end
 
+---Render one V module with its introduction and declarations.
+---@param name string
+---@param entries table
+---@param intro? string
 local function render(name, entries, intro)
   local lines = {}
   local indent = name == "builtin" and "" or "  "
+  ---Preserve indentation when emitting a documented declaration.
+  ---@param decl string
+  ---@param doc string
+  ---@param spaces string
   local function write(decl, doc, spaces)
     if Documentation.has_summary(doc) then
       lines[#lines + 1] = ""

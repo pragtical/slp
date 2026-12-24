@@ -1,5 +1,10 @@
-local Imports = require "plugins.slp.imports"
-local Search = require "plugins.slp.importsearch"
+---Describe Groovy imports, members and interpolated expressions.
+
+local Imports = require "plugins.slp.analysis.imports"
+local Search = require "plugins.slp.libraries.importsearch"
+
+---Recognize a dotted expression inside a GString.
+---@param text string
 local function dotted(text)
   if text:match("^[%w_]*$") then return { names = true, partial = text } end
   if text:match("^[%w_]+%.[%w_.]*$") then
@@ -13,7 +18,12 @@ return require("plugins.slp.scanners.language").build {
     env = { "CLASSPATH", "GROOVY_HOME/src" },
     files = { "?.groovy" },
     folders = { "?" },
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec) return Search.owners(Search.dotted(spec)) end,
+    ---Translate the import spelling into candidate dependency names.
+    ---@param spec string
     package_names = function(spec) return { Search.dotted(spec) } end,
     member = Search.members("groovy"),
   },
@@ -41,6 +51,8 @@ return require("plugins.slp.scanners.language").build {
     extension = "groovy",
     block = { "/**", "*/", true },
     ignore = "^[};]+$",
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "function" and tag.scope then tag.kind = "method" end
       if tag.typeref and tag.typeref:match("^static ") then
@@ -80,6 +92,9 @@ return require("plugins.slp.scanners.language").build {
   returns = { keyword = "return", stop = "^(.-)%s*[;}]" },
   inferred_types = { var = true, def = true },
   imports = {
+    ---Record the module or file named by this import form.
+    ---@param text string
+    ---@param add function
     import = function(text, add)
       Imports.parse((text:gsub("^(%s*import%s+)static%s+", "%1")), add)
     end,

@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Configure Carbon declarations and member visibility.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 return require("plugins.slp.scanners.language").build {
   import_search = Search.new {
@@ -7,9 +9,14 @@ return require("plugins.slp.scanners.language").build {
     names = Search.dotted,
   },
   namespace_completion = {
+    ---Check the fully qualified name against the visibility policy.
+    ---@param full string
     allow = function(full) return full == "Core" end,
   },
   imports = {
+    ---Record the module or file named by this import form.
+    ---@param text string
+    ---@param add function
     import = function(text, add)
       local name = text:match([[^%s*import%s+[%w_]*%s*library%s+"([^"]+)"]])
       if name then
@@ -44,6 +51,8 @@ return require("plugins.slp.scanners.language").build {
       { "function", "fn $name$args -> $result;" },
       { "function", "fn $name$args;" },
     },
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "function" then
         if tag.scope then

@@ -1,6 +1,7 @@
--- A declaration file uses a small subset of the source grammar. Compile its
--- single-line forms once. Scope follows indentation, so a body, initializer
--- or reference graph is never needed to read a standard library.
+---A declaration file uses a small subset of the source grammar. Compile its
+---single-line forms once. Scope follows indentation, so a body, initializer
+---or reference graph is never needed to read a standard library.
+
 local M = {}
 
 local captures = {
@@ -15,8 +16,14 @@ local captures = {
   signature = "(.+)",
   module = "(.-)",
 }
+
+---Escape fixed text before incorporating it into a declaration matcher.
+---@param text string
 local function literal(text) return (text:gsub("(%W)", "%%%1")) end
 
+---Compile a declaration template into a Lua pattern and an ordered capture
+---list.
+---@param form table
 local function compile(form)
   local pattern, fields, start = "^", {}, 1
   for pos, field, after in form[2]:gmatch("()%$(%w+)()") do
@@ -30,6 +37,7 @@ local function compile(form)
     start = after
   end
   pattern = pattern .. literal(form[2]:sub(start)) .. "$"
+  ---@param line string
   return function(line)
     local values = { line:match(pattern) }
     if #values == 0 then return end
@@ -42,6 +50,9 @@ local function compile(form)
   end
 end
 
+---Match an interface line and recover the fields named by its template.
+---@param syntax table
+---@param line string
 local function parse(syntax, line)
   if not syntax.matchers then
     syntax.matchers = {}
@@ -55,12 +66,20 @@ local function parse(syntax, line)
   end
 end
 
+---Normalize whitespace around a captured declaration field.
+---@param text string
 local function clean(text) return text:match("^%s*(.-)%s*$") end
 
+---Decode escapes in a documented interface value.
+---@param text string
 local function unescape(text)
   return (text:gsub("&lt;", "<"):gsub("&gt;", ">"):gsub("&amp;", "&"))
 end
 
+---Join the preceding documentation lines according to the package's comment
+---syntax.
+---@param lines string[]
+---@param syntax table
 local function description(lines, syntax)
   if #lines == 0 then return end
   local text = clean(table.concat(lines, "\n"))
@@ -70,15 +89,21 @@ local function description(lines, syntax)
   if text ~= "" then return text end
 end
 
--- The worker and the navigation index must agree on the public import
--- spelling even when a stub has a different extension from the source.
+---The worker and the navigation index must agree on the public import
+---spelling even when a stub has a different extension from the source.
+---@param syntax table
+---@param path string
 function M.file_requirement(syntax, path)
   local stem = path:match("([^/\\]+)%.[^%.]+$")
   local lookup = syntax.module_file and syntax.finish_file or syntax.requirement
   return lookup and lookup(stem), stem
 end
 
--- Source comments can precede the signature, or follow it as a docstring.
+---Source comments can precede the signature, or follow it as a docstring.
+---@param syntax table
+---@param path string
+---@param lines string[]
+---@param checkpoint? function
 function M.scan(syntax, path, lines, checkpoint)
   local required, stem = M.file_requirement(syntax, path)
   local prefix, blocks = syntax.comment, syntax.blocks or {}
@@ -101,6 +126,10 @@ function M.scan(syntax, path, lines, checkpoint)
       last = tags[1]
     end
   end
+  ---Match this line against the declaration forms for the active scope.
+  ---@param line string
+  ---@param n integer
+  ---@param indent string|integer
   local function declaration(line, n, indent)
     local item = parse(syntax, line)
     if not item then

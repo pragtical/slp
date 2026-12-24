@@ -1,3 +1,5 @@
+---Track nested YAML mappings, sequence items, anchors and scalar ranges.
+
 local Tree = require "plugins.slp.scanners.structured"
 
 -- Keep strings local to a line. Quotes in a shell script or an apostrophe
@@ -22,7 +24,9 @@ local flow = {
   },
   key = ":",
   separator = ",",
-  -- An unfinished inline value should not consume the following sibling.
+  ---An unfinished inline value should not consume the following sibling.
+  ---@param owner slp.token
+  ---@param t slp.token
   boundary = function(owner, t)
     return t.col <= owner.col and t.text ~= "]" and t.text ~= "}"
   end,
@@ -34,12 +38,19 @@ local flow = {
   },
 }
 
+---Skip a line that cannot start another key.
+---@param s slp.scanner
+---@param line integer
 local function skip_line(s, line)
   while s:peek().line == line do
     s:take()
   end
 end
 
+---Read a YAML anchor and its source position.
+---@param s slp.scanner
+---@param parent? slp.tag
+---@param t slp.token
 local function anchor(s, parent, t)
   if t.text:match("^&.+") then
     local name = { text = t.text:sub(2), col = t.col + 1, line = t.line }
@@ -50,8 +61,10 @@ local function anchor(s, parent, t)
   end
 end
 
--- Only a colon followed by space or end of line separates a block key.
--- Keep quoted keys and keys with spaces, URLs and punctuation intact.
+---Only a colon followed by space or end of line separates a block key.
+---Keep quoted keys and keys with spaces, URLs and punctuation intact.
+---@param s slp.scanner
+---@param first slp.token
 local function mapping(s, first)
   local line = s.lines[first.line]
   while s:peek().line == first.line do
@@ -73,6 +86,12 @@ local function mapping(s, first)
   end
 end
 
+---Determine the span of a block scalar.
+---@param s slp.scanner
+---@param tag slp.tag
+---@param first slp.token
+---@param indent integer
+---@param quote? string|false
 local function scalar(s, tag, first, indent, quote)
   local line = first.line
   skip_line(s, line)
@@ -90,15 +109,27 @@ local function scalar(s, tag, first, indent, quote)
   end
 end
 
+---Emit nested mapping and sequence symbols with their source ranges.
+---@param s slp.scanner
 function rules.extract(s)
   local stack = { { count = 0 } }
+  ---Open a nested key or sequence item at the current indentation.
+  ---@param tag slp.tag
+  ---@param col integer
+  ---@param item? boolean|table
   local function push(tag, col, item)
     stack[#stack + 1] = { tag = tag, col = col, item = item, count = 0 }
   end
+  ---Close containers that end before this position.
+  ---@param before? slp.token
   local function pop(before)
     Tree.finish(s, stack[#stack].tag, before)
     stack[#stack] = nil
   end
+  ---Attach scalar or nested value information to the key.
+  ---@param tag slp.tag
+  ---@param line integer
+  ---@param indent integer
   local function value(tag, line, indent)
     local t = s:peek()
     while t.line == line and t.text:find("^[!&]") do
@@ -120,6 +151,8 @@ function rules.extract(s)
       scalar(s, tag, t, indent, quote)
     end
   end
+  ---Record a mapping entry at the token's byte position.
+  ---@param t slp.token
   local function record(t)
     local parent = stack[#stack]
     if t.col == 1 and (t.text == "---" or t.text == "...") then

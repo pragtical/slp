@@ -1,8 +1,12 @@
+---Identify GraphQL declarations and their enclosing scopes.
+
 return require("plugins.slp.scanners.language").build {
   interface = {
     extension = "graphql",
     block = { '"""', '"""' },
     ignore = "^[};]+$",
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "function" then
         tag.typeref, tag.inherits = "directive", nil

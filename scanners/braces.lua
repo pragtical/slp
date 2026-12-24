@@ -1,9 +1,15 @@
--- Common lexical rules for the brace-delimited languages. A syntax can
--- prepend its own patterns and assign declaration roles to keywords.
-local utf8 = require "utf8extra"
-local Construction = require "plugins.slp.construction"
-local Languages = require "plugins.slp.languages"
+---Common lexical rules for the brace-delimited languages. A syntax can
+---prepend its own patterns and assign declaration roles to keywords.
 
+local utf8 = require "utf8extra"
+local Construction = require "plugins.slp.analysis.construction"
+local Languages = require "plugins.slp.protocol.languages"
+
+---Assemble a tokenizer specification with package-specific keywords and
+---patterns.
+---@param name string
+---@param extra table[]
+---@param keywords table
 local function build(name, extra, keywords)
   local patterns = {}
   for _, p in ipairs(extra) do
@@ -32,6 +38,9 @@ local function build(name, extra, keywords)
   return { name = name .. " symbols", patterns = patterns, symbols = symbols }
 end
 
+---Read a declaration's type annotation into its symbol record.
+---@param s slp.scanner
+---@param tag slp.tag
 local function annotation(s, tag)
   if s:peek().text == ":" then
     s:take()
@@ -54,6 +63,9 @@ local directive_actions = {
   skip = true,
 }
 
+---Record a header reference at the first byte inside its delimiters.
+---@param s slp.scanner
+---@param token slp.token
 local function header(s, token)
   local name = token.text:sub(2, -2)
   s:reference(
@@ -63,6 +75,11 @@ local function header(s, token)
   )
 end
 
+---Consume a directive at the start of a line without treating its arguments as
+---declarations.
+---@param s slp.scanner
+---@param token slp.token
+---@param rules table
 local function directive(s, token, rules)
   local keyword = s:peek()
   if
@@ -110,9 +127,11 @@ local function directive(s, token, rules)
   return action
 end
 
--- Mutually exclusive declarations may represent one binding. Inner groups
--- are already complete here. Two independent definitions in the same arm
--- make the outer group ambiguous, even if another arm defines the name.
+---Mutually exclusive declarations may represent one binding. Inner groups
+---are already complete here. Two independent definitions in the same arm
+---make the outer group ambiguous, even if another arm defines the name.
+---@param s slp.scanner
+---@param start slp.token
 local function group_alternatives(s, start)
   local arms = start.arms
   if not arms or #arms < 2 then return end
@@ -147,8 +166,10 @@ local function group_alternatives(s, start)
   end
 end
 
--- An inline destructor uses the constructor's name. An out-of-line one
--- gets its owner from the same qualifier as an ordinary method.
+---An inline destructor uses the constructor's name. An out-of-line one
+---gets its owner from the same qualifier as an ordinary method.
+---@param s slp.scanner
+---@param prefix slp.token
 local function destructor(s, prefix)
   local name = s:peek()
   if
@@ -177,8 +198,10 @@ local function destructor(s, prefix)
     scope
 end
 
--- Prototypes and abstract declarations must never become the parent of the
--- following definition. Only attach a pending declaration to its own body.
+---Prototypes and abstract declarations must never become the parent of the
+---following definition. Only attach a pending declaration to its own body.
+---@param s slp.scanner
+---@param options table
 local function extract(s, options)
   local pending, previous, before, owner, access, return_type
   -- File-wide exports and flow state need a complete pass. Other grammars
@@ -189,14 +212,16 @@ local function extract(s, options)
       or s.rules.commands
       or s.rules.declaration and not s.rules.incremental_declarations
     ) and s.boundaries
+  ---Recognize modifiers that extend a type before the declared name.
+  ---@param token slp.token
   local function type_suffix(token)
     return token.text == "*"
       or token.text == "&"
       or s.rules.type_suffixes and s.rules.type_suffixes[token.text]
   end
   local conditionals, branches = s.rules.conditionals, {}
-  -- A restart inside a conditional inherits the enclosing arm. Identity
-  -- matters here, since two separate guards can have identical spelling.
+  ---A restart inside a conditional inherits the enclosing arm. Identity
+  ---matters here, since two separate guards can have identical spelling.
   local function guards()
     local current = branches[#branches]
     local outer = s.range and s.range.guards
@@ -214,6 +239,10 @@ local function extract(s, options)
   end
   local source_locals = s.file_role == "source"
     and s.rules.source_local_modifiers
+  ---Emit the declaration with access inherited from its block.
+  ---@param token slp.token
+  ---@param kind string
+  ---@param scope? string
   local function declare(token, kind, scope)
     local tag = s:emit(token, kind, scope)
     local block = s.blocks[#s.blocks]
@@ -221,11 +250,18 @@ local function extract(s, options)
     access = nil
     return tag
   end
+  ---Link a distinct alias to the declared record type.
+  ---@param record table
+  ---@param name slp.token
   local function alias(record, name)
     if name.text == record.name then return end
     record.type_name = name.text
     s:emit(name, "type").typeref = record.name
   end
+  ---Record a callable with its owner and optional result type.
+  ---@param token slp.token
+  ---@param scope? string
+  ---@param result? string|table
   local function callable(token, scope, result)
     local method = scope
       or (s.owner and not s.func and s.owner.kind ~= "namespace")
@@ -443,7 +479,7 @@ local function extract(s, options)
           parts[#parts + 1] = part.text
         end
       end
-      require("plugins.slp.imports").group(
+      require("plugins.slp.analysis.imports").group(
         table.concat(parts),
         function(spec, alias, name) s:import(t.line, spec, alias, name) end
       )

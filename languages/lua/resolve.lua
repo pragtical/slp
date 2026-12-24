@@ -1,13 +1,21 @@
+---Resolve LuaLS type expressions against the live and persisted indexes.
+
 -- LuaCATS projections for a single expression. A projection may contain
 -- several nominal types and anonymous records, each with its own bindings.
 local Types = require "plugins.slp.languages.lua.types"
 local Doc = require "plugins.slp.languages.lua.annotations"
-local Locals = require "plugins.slp.locals"
+local Locals = require "plugins.slp.analysis.locals"
 
 local Resolve = {}
 
+---Read a symbol's optional annotation metadata.
+---@param tag? slp.tag
 local function info(tag) return tag and tag.extra and tag.extra.annotation end
 
+---Find the type declaration in the project or the attached library.
+---@param index slp.index
+---@param query slp.query
+---@param name string
 local function declaration(index, query, name)
   local bucket = index.types[name]
   if not bucket and query.library then bucket = query.library.types[name] end
@@ -19,6 +27,9 @@ local function declaration(index, query, name)
   end
 end
 
+---Replace bound generic names in a type expression.
+---@param text string
+---@param bindings table
 local function substitute(text, bindings)
   if not text or not next(bindings) then return text end
   return (
@@ -29,6 +40,10 @@ local function substitute(text, bindings)
   )
 end
 
+---Pair generic parameters with their supplied type arguments.
+---@param variables table
+---@param names table
+---@param args? table
 local function bind(variables, names, args)
   if not names then return variables end
   local result = {}
@@ -43,12 +58,20 @@ local function bind(variables, names, args)
   return result
 end
 
+---Recover the arguments from a call expression.
+---@param call? string
 local function arguments(call)
   local args = {}
   Locals.parameters(call, function(text) args[#args + 1] = text end)
   return args
 end
 
+---Infer generic substitutions from the arguments at this call site.
+---@param query slp.query
+---@param part table
+---@param tag slp.tag
+---@param data table
+---@param variables table
 local function infer_args(query, part, tag, data, variables)
   if not data.generics then return variables end
   local result = bind(variables, data.generics)
@@ -80,6 +103,9 @@ local function infer_args(query, part, tag, data, variables)
   return result
 end
 
+---Estimate an argument's type using the current query.
+---@param arg string
+---@param query slp.query
 local function actual_type(arg, query)
   if arg:find("^['\"]") then return "string" end
   if arg == "true" or arg == "false" then return "boolean" end
@@ -90,8 +116,13 @@ local function actual_type(arg, query)
   return local_tag and local_tag.typeref
 end
 
--- Prefer literal matches over named parameter types. With no evidence
--- to distinguish two signatures retain the declared return type.
+---Prefer literal matches over named parameter types. With no evidence
+---to distinguish two signatures retain the declared return type.
+---@param tag slp.tag
+---@param data table
+---@param part table
+---@param slot integer
+---@param query slp.query
 local function variant(tag, data, part, slot, query)
   local args = arguments(part.call)
   local best, score
@@ -138,6 +169,10 @@ local function variant(tag, data, part, slot, query)
   end
 end
 
+---Create a navigable field symbol for a structural type.
+---@param state table
+---@param v table
+---@param field table
 local function member(state, v, field)
   local source = v.source
   local place = info(source) and info(source).location or source
@@ -171,6 +206,12 @@ local function member(state, v, field)
   state.members[#state.members + 1] = tag
 end
 
+---Expand named types and aliases within the query's recursion budget.
+---@param state table
+---@param value? table
+---@param source? slp.tag
+---@param variables? table
+---@param depth integer
 local function expand(state, value, source, variables, depth)
   if not value or depth > 12 or state.budget <= 0 then return end
   state.budget = state.budget - 1
@@ -225,10 +266,16 @@ local function expand(state, value, source, variables, depth)
   end
 end
 
+---Start a bounded expansion for one type query.
+---@param index slp.index
+---@param query slp.query
 local function build(index, query)
   return { index = index, query = query, budget = 64 }
 end
 
+---Expose the resolved alternatives and structural members to the lookup.
+---@param state table
+---@param lookup function
 local function publish(state, lookup)
   local query, index = state.query, state.index
   local alternatives, first = {}, nil
@@ -270,6 +317,10 @@ local function publish(state, lookup)
   end
 end
 
+---Apply one expression operation to a candidate type.
+---@param next_state table
+---@param item table
+---@param op string
 local function operate(next_state, item, op)
   local data = info(item.source)
   for _, operator in ipairs(data and data.operators or {}) do
@@ -285,6 +336,9 @@ local function operate(next_state, item, op)
   end
 end
 
+---Recover generic bindings from the enclosing receiver.
+---@param tag slp.tag
+---@param parent? table
 local function bindings(tag, parent)
   local variables = {}
   for _, item in ipairs(parent or {}) do
@@ -299,7 +353,9 @@ local function bindings(tag, parent)
   return variables
 end
 
--- Instantiate only the copy presented at this use site.
+---Instantiate only the copy presented at this use site.
+---@param tag slp.tag
+---@param query slp.query
 function Resolve.present(tag, query)
   if not query.annotation then return tag end
   local variables = bindings(tag, query.annotation)
@@ -321,6 +377,13 @@ function Resolve.present(tag, query)
   return copy
 end
 
+---Resolve the annotated type of a declaration in this expression.
+---@param index slp.index
+---@param query slp.query
+---@param tag slp.tag
+---@param part table
+---@param parent? table
+---@param lookup function
 function Resolve.annotation(index, query, tag, part, parent, lookup)
   local text = tag.typeref
   local data = info(tag)
@@ -355,6 +418,11 @@ function Resolve.annotation(index, query, tag, part, parent, lookup)
   return publish(state, lookup)
 end
 
+---Project the current alternatives through the next part of a chain.
+---@param index slp.index
+---@param query slp.query
+---@param part table
+---@param lookup function
 function Resolve.project(index, query, part, lookup)
   local state = query.annotation
   if not state then return end
@@ -370,6 +438,8 @@ function Resolve.project(index, query, part, lookup)
     local key = indexer:match("^%s*['\"](.-)['\"]%s*$")
     for _, item in ipairs(state) do
       local v = item.value
+      ---Add a distinct projected value.
+      ---@param value table
       local function add(value)
         expand(result, value, item.source, item.variables, 0)
       end
@@ -419,6 +489,10 @@ local operators = {
   [".."] = "concat",
 }
 
+---Recognize the operation on the right side of an assignment.
+---@param text string
+---@param tag slp.tag
+---@param rhs string
 function Resolve.assignment(text, tag, rhs)
   local names, values = text:match("^%s*local%s+([%w_,%s]+)%s*=%s*(.+)")
   if not names then
@@ -453,10 +527,19 @@ function Resolve.assignment(text, tag, rhs)
   return rhs, slot
 end
 
--- Contextual enum and literal choices are valid only at the start of an
--- argument. In particular, quoted prose elsewhere stays quiet.
+---Contextual enum and literal choices are valid only at the start of an
+---argument. In particular, quoted prose elsewhere stays quiet.
+---@param index slp.index
+---@param query slp.query
+---@param parameter string|table
+---@param tag slp.tag
+---@param offer function
 local function literals(index, query, parameter, tag, offer)
   local seen = {}
+  ---Follow the type expression within the expansion limit.
+  ---@param v? table
+  ---@param owner? table
+  ---@param depth integer
   local function visit(v, owner, depth)
     if not v or depth > 8 then return end
     local data = info(owner)
@@ -512,12 +595,19 @@ local function literals(index, query, parameter, tag, offer)
   visit(Types.read(parameter.typeref), tag, 0)
 end
 
+---Find type names matching the unfinished annotation.
+---@param index slp.index
+---@param library? slp.index
+---@param left string
 local function annotation_site(index, library, left)
   local items = {}
   local raw = left .. "X"
   local allowed, first = Types.at(raw, #raw)
   if not allowed or not first then return end
   local key = left:sub(first)
+  ---Offer a matching annotation type once.
+  ---@param name string
+  ---@param tag? slp.tag
   local function add(name, tag)
     items[name] = {
       tag = tag or { kind = "type" },
@@ -535,14 +625,26 @@ local function annotation_site(index, library, left)
   if library then library:annotation_names(key, add) end
   index:annotation_names(key, add)
   if next(items) then
-    return { partial = key, keys = function() return items end }
+    return {
+      partial = key,
+      ---Offer the types collected for this annotation.
+      keys = function() return items end,
+    }
   end
 end
 
+---Offer annotation types or literal arguments in eligible Lua contexts.
+---@param rules table
+---@param index slp.index
+---@param doc core.doc
+---@param line integer
+---@param col integer
+---@param library? slp.index
+---@param blocked? boolean
 function Resolve.completion_site(rules, index, doc, line, col, library, blocked)
   local left = doc.lines[line]:sub(math.max(1, col - 512), col - 1)
   if blocked and left:match("^%s*%-%-%-") and #left == col - 1 then
-    local Scanner = require "plugins.slp.scanner"
+    local Scanner = require "plugins.slp.scanners.scanner"
     local role = Scanner.caret(rules, doc, line, col)
     if role == "annotation" then
       return annotation_site(index, library, left)
@@ -552,16 +654,20 @@ function Resolve.completion_site(rules, index, doc, line, col, library, blocked)
   local quote, partial = left:match("[(,]%s*(['\"]?)([%w_%-]*)$")
   if not quote or (quote ~= "") ~= blocked then return end
   if blocked then
-    local Scanner = require "plugins.slp.scanner"
+    local Scanner = require "plugins.slp.scanners.scanner"
     if Scanner.caret(rules, doc, line, col) ~= "literal" then return end
   end
-  local Context = require "plugins.slp.context"
+  local Context = require "plugins.slp.analysis.context"
   local name, receiver, argument, query = Context.call(index, doc, library)
   if not name then return end
   local local_tag = not receiver and query.visible[name]
   local tags = local_tag and { local_tag }
     or Context.definitions(index, query, name, receiver)
   local items = {}
+  ---Render a literal argument for the active quote context.
+  ---@param value string
+  ---@param string_value? boolean
+  ---@param detail? string
   local function offer(value, string_value, detail)
     if quote ~= "" and not string_value then return end
     if value:sub(1, #partial):lower() ~= partial:lower() then return end
@@ -572,6 +678,8 @@ function Resolve.completion_site(rules, index, doc, line, col, library, blocked)
     items[value] =
       { tag = { kind = "value" }, rank = 500, desc = detail or value }
   end
+  ---Consider the literals accepted by one call signature.
+  ---@param tag slp.tag
   local function choices(tag)
     local params = tag.parameters
     if params then
@@ -595,7 +703,11 @@ function Resolve.completion_site(rules, index, doc, line, col, library, blocked)
     end
   end
   if next(items) then
-    return { partial = partial, keys = function() return items end }
+    return {
+      partial = partial,
+      ---Offer the literal values accepted at this argument position.
+      keys = function() return items end,
+    }
   end
 end
 

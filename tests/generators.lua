@@ -1,9 +1,11 @@
+---Check offline interface generation against reproducible local fixtures.
+
 local test = require "core.test"
 local core = require "core"
-local Documentation = require "plugins.slp.documentation"
+local Documentation = require "plugins.slp.protocol.documentation"
 local generator = require "plugins.slp.tools.generator"
 local reader = require "plugins.slp.scanners.interface"
-local scanner = require "plugins.slp.scanner"
+local scanner = require "plugins.slp.scanners.scanner"
 local sha256 = require "plugins.slp.tools.sha256"
 local declarations = require "plugins.slp.tools.typeshed"
 
@@ -76,6 +78,10 @@ test.describe("Catalog generators", function()
     end
   )
 
+  ---Refresh a disposable interface and parse the generated declarations.
+  ---@param package string
+  ---@param previous string
+  ---@param source string
   local function refresh(package, previous, source)
     local syntax =
       require("plugins.slp.languages." .. package .. ".rules").interface

@@ -1,14 +1,17 @@
--- Shared lexical builder. Packages specify declaration words and scope
--- delimiters independently from the editor's highlighting grammars.
-local Construction = require "plugins.slp.construction"
+---Shared lexical builder. Packages specify declaration words and scope
+---delimiters independently from the editor's highlighting grammars.
+
+local Construction = require "plugins.slp.analysis.construction"
 local braces = require "plugins.slp.scanners.braces"
 local records = require "plugins.slp.scanners.records"
 local structured = require "plugins.slp.scanners.structured"
 local markup = require "plugins.slp.scanners.markup"
-local languages = require "plugins.slp.languages"
+local languages = require "plugins.slp.protocol.languages"
 
 local M = {}
 
+---Collect the words in a whitespace-delimited vocabulary.
+---@param text string
 local function words(text)
   local result = {}
   for word in (text or ""):gmatch("%S+") do
@@ -17,8 +20,13 @@ local function words(text)
   return result
 end
 
+---Quote a literal for use in a Lua token pattern.
+---@param text string
 local function escape(text) return (text:gsub("(%W)", "%%%1")) end
 
+---Append string patterns for the delimiters supported by the package.
+---@param spec table
+---@param patterns table
 local function quotes(spec, patterns)
   for _, pair in ipairs(spec.quotes or {}) do
     local pattern = { escape(pair[1]), escape(pair[2]), pair[3] }
@@ -27,8 +35,13 @@ local function quotes(spec, patterns)
   return patterns
 end
 
+---Build the token patterns and role map for this language.
+---@param spec table
 local function lexical(spec)
   local p = {}
+  ---Append a tokenizer pattern with its assigned lexical role.
+  ---@param pattern string|table
+  ---@param role string|table
   local function add(pattern, role)
     p[#p + 1] = { pattern = pattern, type = role }
   end
@@ -66,6 +79,9 @@ local function lexical(spec)
   return p
 end
 
+---Apply the selected declaration and block policies to the scanner stream.
+---@param s slp.scanner
+---@param spec table
 local function extract(s, spec)
   local funcs = words(spec.functions)
   local types = words(
@@ -79,6 +95,9 @@ local function extract(s, spec)
     "if else for foreach while match switch return catch do try assert sizeof"
   )
   local pending, previous, line, indent, bound, in_import, file_class, file_base
+  ---Read the callable's signature and associated scope.
+  ---@param token slp.token
+  ---@param scope? string
   local function callable(token, scope)
     local method = scope
       or s.owner and s.owner.kind ~= "namespace" and not s.func
@@ -115,10 +134,14 @@ local function extract(s, spec)
     if s:peek().role == "name" then tag.typeref = s:take().text end
     return tag
   end
+  ---Open the declaration's lexical block.
+  ---@param tag? slp.tag
   local function open(tag)
     s:open(tag)
     s.blocks[#s.blocks].indent = indent
   end
+  ---Check whether this token can introduce a binding.
+  ---@param token slp.token
   local function binding_name(token)
     if token.role ~= "name" then return false end
     -- In "static function f()" and "static var count" the second
@@ -409,6 +432,8 @@ local function extract(s, spec)
   end
 end
 
+---Build the complete rules table for a package using a shared scanner family.
+---@param spec table
 function M.build(spec)
   local rules
   if spec.style == "typed" then
@@ -424,6 +449,8 @@ function M.build(spec)
     })
     rules.declaration_heads = spec.declaration_heads
     rules.type_first = true
+    ---Scan type-first declarations and their managed scopes.
+    ---@param s slp.scanner
     function rules.extract(s)
       braces.extract(s, { type_first = true, managed = true })
     end
@@ -431,12 +458,18 @@ function M.build(spec)
     rules =
       { name = spec.name .. " symbols", patterns = lexical(spec), symbols = {} }
     if spec.style == "code" then
+      ---Apply the package's code declaration patterns.
+      ---@param s slp.scanner
       function rules.extract(s) extract(s, spec) end
     elseif spec.structure then
+      ---Track container depth and nested keys.
+      ---@param s slp.scanner
       function rules.extract(s) structured.extract(s, spec.structure) end
     else
       if spec.markup then
         rules.markup = spec.markup
+        ---Match elements against their closing tags.
+        ---@param s slp.scanner
         function rules.extract(s) markup.extract(s, spec.markup) end
         rules.value_contexts = {
           {
@@ -447,6 +480,8 @@ function M.build(spec)
           },
         }
       else
+        ---Collect line-oriented declarations with their section levels.
+        ---@param s slp.scanner
         function rules.extract(s) records.extract(s, spec) end
       end
     end

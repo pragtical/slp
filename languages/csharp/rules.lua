@@ -1,7 +1,11 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Describe C# members, namespace imports and interpolated strings.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 local c = require "plugins.slp.languages.c.rules"
 
+---Identify the opening delimiters of a raw string.
+---@param before string
 local function raw(before)
   local dollars = before:match("(%$+)$")
   if dollars then
@@ -9,6 +13,8 @@ local function raw(before)
   end
 end
 
+---Read the declaration's XML documentation.
+---@param tag slp.tag
 local function documentation(tag)
   local text = tag.documentation
   if not text then return end
@@ -35,6 +41,8 @@ local function documentation(tag)
   end
 end
 
+---Normalize generic names and documentation on an interface declaration.
+---@param tag slp.tag
 local function finish(tag)
   documentation(tag)
   local name, generics = tag.name:match("^([^<]+)(%b<>)$")
@@ -78,10 +86,16 @@ for _, prefix in ipairs({ "public static ", "public " }) do
   end
 end
 
+---Decide whether to offer this member for the current receiver.
+---@param tag slp.tag
 local function member(tag) return tag.kind ~= "constructor" end
 
--- Keep the implementation under its class for the outline and 'this'.
--- Only the interface exposes the explicitly implemented method to callers.
+---Keep the implementation under its class for the outline and 'this'.
+---Only the interface exposes the explicitly implemented method to callers.
+---@param line string
+---@param col integer
+---@param scope? string
+---@param owner? slp.tag
 local function callable_scope(line, col, scope, owner)
   if not owner or owner.kind == "namespace" then return end
   local prefix = line:sub(math.max(1, col - 512), col - 1)
@@ -113,6 +127,9 @@ return require("plugins.slp.scanners.language").build {
   callable_scope = callable_scope,
   signature_key = c.signature_key,
   display = {
+    ---Render the qualified name for display while keeping the lookup key
+    ---unchanged.
+    ---@param tag slp.tag
     format = function(tag)
       local contract = tag.extra and tag.extra.declaration_scope
       if contract then return contract .. "." .. tag.name end
@@ -156,6 +173,10 @@ return require("plugins.slp.scanners.language").build {
     finish = finish,
   },
   static_modifiers = { static = true },
+  ---Determine whether the expression denotes a value or a type.
+  ---@param part table
+  ---@param query slp.query
+  ---@param receiver? string
   receiver_kind = function(part, query, receiver)
     -- A keyword such as string resolves to String. It is still a type
     -- receiver even though the spelling changes during resolution.

@@ -1,9 +1,14 @@
-local Search = require "plugins.slp.importsearch"
+---Configure ReScript declarations and installed module lookup.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
   import_search = Search.new {
     packages = require "plugins.slp.languages.rescript.packages",
     files = { "?.resi", "?.res", "src/?.resi", "src/?.res" },
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec) return Search.owners(Search.dotted(spec)) end,
   },
   interface = {

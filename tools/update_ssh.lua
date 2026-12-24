@@ -1,4 +1,5 @@
--- Generate SSH client options from the portable OpenSSH mdoc manual.
+---Generate SSH client options from the portable OpenSSH mdoc manual.
+
 local dir = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(dir .. "generator.lua")
 
@@ -31,6 +32,8 @@ do
   choices[name] = "yes no"
 end
 
+---Extract a short description of an SSH client option.
+---@param text string
 local function summary(text)
   local words = {}
   for source_line in text:gmatch("[^\n]+") do

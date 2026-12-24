@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Extend CSS completion with Sass variables and interpolation.
+
+local Search = require "plugins.slp.libraries.importsearch"
 local css = require "plugins.slp.languages.css.rules"
 
 local rules = {
@@ -13,6 +15,9 @@ local rules = {
     env = { "SASS_PATH" },
     files = { "?" },
     relative = true,
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       spec = spec:gsub("^pkg:", "")
       if spec:find(":") then return end
@@ -46,6 +51,9 @@ local rules = {
 }
 
 rules.imports = {
+  ---Record the module or file named by this import form.
+  ---@param text string
+  ---@param add function
   ["@"] = function(text, add)
     local directive, path = text:match([[^%s*@(%w+)%s+['"]([^'"]+)]])
     if
@@ -75,6 +83,12 @@ rules.contexts = css.contexts
 rules.word_range = css.word_range
 rules.context_library = css.context_library
 rules.context_only = css.context_only
+
+---Find a Sass value context using the shared CSS property rules.
+---@param doc core.doc
+---@param line integer
+---@param col integer
+---@param values table
 function rules.value_context(doc, line, col, values)
   return css.value_context(doc, line, col, values, rules)
 end

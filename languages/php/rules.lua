@@ -1,9 +1,12 @@
-local Search = require "plugins.slp.importsearch"
+---Parse PHP regions in markup and distinguish variables, classes and
+---namespaces.
+
+local Search = require "plugins.slp.libraries.importsearch"
 local braces = require "plugins.slp.scanners.braces"
-local Access = require "plugins.slp.access"
-local Documentation = require "plugins.slp.documentation"
-local Imports = require "plugins.slp.imports"
-local Languages = require "plugins.slp.languages"
+local Access = require "plugins.slp.analysis.access"
+local Documentation = require "plugins.slp.protocol.documentation"
+local Imports = require "plugins.slp.analysis.imports"
+local Languages = require "plugins.slp.protocol.languages"
 local Loops = require "plugins.slp.scanners.loops"
 
 local rules = braces.build("PHP", {
@@ -18,8 +21,10 @@ local rules = braces.build("PHP", {
   control = "if else switch while do return for foreach catch",
 })
 
--- Only the targets after "as" are written. In a destructuring list the
--- left side of => selects an input key, unlike the outer iteration key.
+---Only the targets after "as" are written. In a destructuring list the
+---left side of => selects an input key, unlike the outer iteration key.
+---@param s slp.scanner
+---@param bind function
 local function foreach_targets(s, _, bind)
   if s:peek().text ~= "(" then return end
   local separator = Loops.find(s, 2, "as")
@@ -72,8 +77,12 @@ rules.receiver_union = {
   skip = { null = true, ["false"] = true },
 }
 
--- Static locals and explicit global imports bind without an initializer.
--- Tag later declarators without consuming calls inside initializers.
+---Static locals and explicit global imports bind without an initializer.
+---Tag later declarators without consuming calls inside initializers.
+---@param s slp.scanner
+---@param token slp.token
+---@param previous? slp.token
+---@param before? slp.token
 function rules.local_declaration(s, token, previous, before)
   if token.declared then return true end
   if not before or previous.text ~= "$" then return end
@@ -115,6 +124,10 @@ local objects = {
   extension = true,
 }
 
+---Recognize the start of a SQL statement at this position in the string.
+---@param text string
+---@param pos integer
+---@param quote string
 local function sql_statement(text, pos, quote)
   local word, start = text:match("^%s*%(*%s*(%a+)%s+()", pos)
   if not word then return end
@@ -146,8 +159,12 @@ local function sql_statement(text, pos, quote)
   end
 end
 
--- The PHP lexer runs before HTML, including inside attributes and scripts.
--- A closing tag ends a line comment, but not a string or a block comment.
+---The PHP lexer runs before HTML, including inside attributes and scripts.
+---A closing tag ends a line comment, but not a string or a block comment.
+---@param text string
+---@param pos integer
+---@param mode? table|boolean
+---@param embedded function
 local function closing_tag(text, pos, mode, embedded)
   while pos <= #text do
     if mode == "/*" then
@@ -229,11 +246,17 @@ end
 rules.embeddings = {
   base = "HTML",
   labels = true,
+  ---Check whether this file should use the embedding rules.
+  ---@param path? string
   enabled = function(path)
     return not path
       or not path:lower():match("%.phps$")
         and not path:lower():match("%.phpstub$")
   end,
+  ---Emit guest regions and carry unfinished delimiters to the next line.
+  ---@param text string
+  ---@param mode? table
+  ---@param emit function
   scan = function(_, text, mode, emit)
     local pos = 1
     while pos <= #text do
@@ -249,6 +272,11 @@ rules.embeddings = {
           pos = start + 2
         end
       else
+        ---Publish an embedded range with the requested visibility.
+        ---@param first integer
+        ---@param last integer
+        ---@param language string
+        ---@param visibility string|boolean
         local function embedded(first, last, language, visibility)
           if first > pos then emit(pos, first, "PHP", false, true) end
           emit(first, last, language, visibility)
@@ -265,8 +293,10 @@ rules.embeddings = {
   end,
 }
 
--- Attribute groups on PHP stubs often carry version information. Mask
--- them without moving the name or breaking the preceding PHPDoc block.
+---Attribute groups on PHP stubs often carry version information. Mask
+---them without moving the name or breaking the preceding PHPDoc block.
+---@param lines string[]
+---@param comments table
 function rules.prepare_interface(lines, comments)
   for n, line in ipairs(lines) do
     if line:find("#[", 1, true) and not line:match("^%s*[/*]") then
@@ -282,12 +312,16 @@ function rules.prepare_interface(lines, comments)
   end
 end
 
--- Pragtical's .php syntax starts in HTML. Bare declarations can go
--- straight to the PHP Source syntax registered for .phps files.
+---Pragtical's .php syntax starts in HTML. Bare declarations can go
+---straight to the PHP Source syntax registered for .phps files.
+---@param text string
 function rules.code_fence(text)
   if not text:match("^%s*<%?") then return "phps" end
 end
 
+---Record a literal include or require operand.
+---@param text string
+---@param add function
 local function include(text, add)
   local spec = text:match("^%s*[%w_]+%s*%(?%s*['\"]([^'\"]+)")
     or text:match("^%s*[%w_]+%s*%(?%s*__DIR__%s*%.%s*['\"]/([^'\"]+)")
@@ -306,6 +340,9 @@ rules.import_search = Search.new {
   unix = { "/usr/share/php", "/usr/local/share/php" },
   files = { "?" },
   relative = true,
+  ---Translate the import spelling into source paths relative to each search
+  ---root.
+  ---@param spec string
   names = function(spec)
     if spec:match("%.[%w_]+$") then return spec end
     local paths = { spec .. ".php" }
@@ -327,6 +364,9 @@ rules.import_search = Search.new {
       "-r",
       "echo get_include_path(), PATH_SEPARATOR, PHP_DATADIR;",
     },
+    ---Read search roots from the configured tool's output.
+    ---@param output string
+    ---@param platform string
     parse = function(output, platform)
       local paths = {}
       Search.paths(output, platform, function(path)
@@ -344,27 +384,41 @@ rules.imports = {
   include_once = include,
 }
 
--- Treat the slash after __DIR__ as the join between the two operands.
--- An ordinary leading slash denotes an absolute path instead.
+---Treat the slash after __DIR__ as the join between the two operands.
+---An ordinary leading slash denotes an absolute path instead.
+---@param quote? string
+---@param raw string
 local function literal_path(_, _, quote, raw)
   return not raw:find("[:\\]") and (quote ~= '"' or not raw:find("%$"))
 end
 
+---Complete a file path joined to a directory expression.
+---@param paths table
+---@param partial string
+---@param quote? string
+---@param raw string
 local function joined_path(paths, partial, quote, raw)
   if not literal_path(paths, partial, quote, raw) then return false end
   paths.prefix = paths.directory
   if partial:sub(1, 1) == "/" then
     paths.directory = paths.prefix:sub(2)
   else
+    ---Restore the slash joining this component to the directory expression.
+    ---@param name string
     paths.rewrite = function(name) return "/" .. name end
   end
 end
 
+---Escape a file name for the enclosing PHP string.
+---@param entry string
+---@param quote? string
 local function file_name(entry, quote)
   if quote == '"' and entry:find("%$") then return end
   return entry
 end
 
+---Configure file completion for PHP include and require forms.
+---@param configure function
 local function include_paths(configure)
   return {
     fold = true,
@@ -404,6 +458,9 @@ rules.fold, rules.type_first = true, true
 rules.member_keywords, rules.qualified_keywords = true, true
 rules.literals =
   { integer = "int", float = "float", boolean = "bool", array = "array" }
+
+---Extract PHP declarations with return type annotations.
+---@param s slp.scanner
 function rules.extract(s) braces.extract(s, { return_annotations = true }) end
 rules.receivers =
   { this = "owner", self = "owner", static = "owner", parent = "base" }
@@ -412,10 +469,16 @@ rules.returns =
   { keyword = "return", stop = "^(.-)%s*[;}]", identifier = "^%$([%w_]+)$" }
 rules.dynamic_returns = { static = true, ["$this"] = true }
 rules.keyword_separator = ":"
+
+---Read the keyword argument name used at a call site.
+---@param text string
 function rules.keyword_name(text)
   if not text:find("...", 1, true) then return text:match("%$([%w_]+)") end
 end
 
+---Recover the annotated type belonging to an identifier.
+---@param text string
+---@param id string
 function rules.annotation(text, id)
   return text:match("([%w_\\]+)%s+%$" .. id .. "%f[^%w_]")
 end
@@ -431,6 +494,9 @@ rules.construction = {
     "%f[%w_]abstract%s+class%f[%W]",
     "%f[%w_]abstract%s+readonly%s+class%f[%W]",
   },
+  ---Resolve the name relative to its declaring scope.
+  ---@param name string
+  ---@param tag slp.tag
   qualify = function(name, tag)
     local prefix = tag.scope and tag.scope:gsub("%.", "\\") .. "\\" or ""
     return "\\" .. prefix .. name
@@ -447,8 +513,11 @@ rules.attached_namespace = true
 rules.import_context =
   Imports.root_context("[;{}]", { use = true, namespace = true }, true)
 
--- Only a namespace can precede a further namespace separator. Imports
--- and declarations start at the root even without a leading separator.
+---Only a namespace can precede a further namespace separator. Imports
+---and declarations start at the root even without a leading separator.
+---@param text string
+---@param col integer
+---@param name string
 function rules.reference_namespace(text, col, name)
   if text:sub(col + #name, col + #name) ~= "\\" then return end
   local before = text:sub(math.max(1, col - 512), col - 1)
@@ -459,6 +528,11 @@ function rules.reference_namespace(text, col, name)
   return prefix .. name, rooted
 end
 
+---Resolve a qualified name relative to imports and the active namespace.
+---@param raw string
+---@param full string
+---@param namespace? string
+---@param binding? slp.binding
 function rules.qualify(raw, full, namespace, binding)
   if binding or raw:sub(1, 1) == "\\" or raw:find(".", 1, true) then
     return full
@@ -472,6 +546,11 @@ rules.static_modifiers = { static = true }
 rules.library_static = false
 rules.display = {
   instance = "->",
+  ---Render the qualified name for display while keeping the lookup key
+  ---unchanged.
+  ---@param tag slp.tag
+  ---@param scope? string
+  ---@param operator string
   format = function(tag, scope, operator)
     if
       operator == "::"
@@ -483,6 +562,8 @@ rules.display = {
   end,
 }
 
+---Recognize an expression that can supply an object receiver.
+---@param prefix string
 function rules.receiver_expression(prefix)
   local body = prefix:match("(%b())%s*$")
   if body then
@@ -490,6 +571,9 @@ function rules.receiver_expression(prefix)
   end
 end
 
+---Distinguish variable access from named class access.
+---@param part table
+---@param query slp.query
 function rules.receiver_kind(part, query)
   if part.name == "this" and query.owner_static then return "type" end
   return (
@@ -502,12 +586,17 @@ function rules.receiver_kind(part, query)
     or "type"
 end
 
+---Check whether the member belongs to an instance.
+---@param tag slp.tag
 local function object_member(tag)
   return tag.kind == "method" or tag.kind == "property" or tag.kind == "field"
 end
 
--- A bare function or constant can fall back to the global namespace.
--- Other namespaces require an import or an explicit path at the use site.
+---A bare function or constant can fall back to the global namespace.
+---Other namespaces require an import or an explicit path at the use site.
+---@param tag slp.tag
+---@param query slp.query
+---@param binding? slp.binding
 function rules.allow_bare(tag, query, binding)
   if object_member(tag) then
     -- Keep symbol information available on the declaration itself.
@@ -542,6 +631,8 @@ rules.accessors = {
       constant = true,
       ["function"] = true,
     },
+    ---Filter members for the active receiver and operator.
+    ---@param tag slp.tag
     allow = function(tag)
       return tag.kind ~= "variable" and not object_member(tag)
     end,
@@ -550,16 +641,25 @@ rules.accessors = {
   ["?->"] = object,
   ["::"] = {
     strict = true,
+    ---Refine the lookup to match the receiver before this operator.
+    ---@param part table
+    ---@param query slp.query
     context = function(part, query)
       return (not part.sigil or part.name == "this")
         and rules.receivers[part.name]
         and query.owner
         and not query.owner_static
     end,
+    ---Filter declarations for this form of access.
+    ---@param tag slp.tag
+    ---@param query slp.query
     members = function(tag, query)
       if query.access_context and tag.kind == "method" then return end
       return "type"
     end,
+    ---Filter members for the active receiver and operator.
+    ---@param tag slp.tag
+    ---@param query slp.query
     allow = function(tag, query)
       if query.member_sigil then return tag.kind == "property" end
       if tag.kind == "method" then
@@ -569,6 +669,10 @@ rules.accessors = {
         or tag.kind == "property"
         or tag.kind == "enumerator"
     end,
+    ---Preserve the variable prefix required for static property access.
+    ---@param name string
+    ---@param tag slp.tag
+    ---@param query slp.query
     spelling = function(name, tag, query)
       if tag.kind == "property" and not query.member_sigil then
         return "$" .. name
@@ -578,8 +682,9 @@ rules.accessors = {
   },
 }
 
--- Associative arrays in native interface files can document a fixed set
--- of keys. Project code continues to use the live, scope-aware scan below.
+---Associative arrays in native interface files can document a fixed set
+---of keys. Project code continues to use the live, scope-aware scan below.
+---@param s slp.scanner
 function rules.finish_interface(s)
   for _, tag in ipairs(s.tags) do
     if tag.kind == "variable" and s.lines[tag.line]:match("=%s*%[%s*$") then
@@ -598,10 +703,14 @@ function rules.finish_interface(s)
   end
 end
 
--- Only literal keys of this binding count. Keep nested arrays distinct and
--- discard stale keys on reassignment. Dynamic key expressions stay unknown.
+---Only literal keys of this binding count. Keep nested arrays distinct and
+---discard stale keys on reassignment. Dynamic key expressions stay unknown.
+---@param query slp.query
+---@param path string[]
+---@param prefix string
+---@param bare? boolean
 local function keys(query, path, prefix, bare)
-  local scanner = require "plugins.slp.scanner"
+  local scanner = require "plugins.slp.scanners.scanner"
   local first = query.owner and query.owner.line or 1
   local tokens = scanner.window(rules, query.doc, first, query.line, query.col)
   local expression = "$" .. path[1]
@@ -609,12 +718,19 @@ local function keys(query, path, prefix, bare)
     expression = expression .. "['" .. path[i] .. "']"
   end
   local items = {}
+  ---Read the token at an offset in the surrounding expression.
+  ---@param i integer
   local function at(i) return tokens[i] and tokens[i].text or "" end
+  ---Recover a literal key at this position.
+  ---@param i integer
   local function key(i)
     if tokens[i] and tokens[i].role == "literal" then
       return at(i):match([[^["']([^"']+)["']$]])
     end
   end
+  ---Add a known key with its documentation.
+  ---@param name string
+  ---@param description? string
   local function add(name, description)
     if
       name
@@ -643,6 +759,9 @@ local function keys(query, path, prefix, bare)
       end
     end
   end
+  ---Follow nested array entries within the depth limit.
+  ---@param i integer
+  ---@param depth integer
   local function array(i, depth)
     if at(i):lower() == "array" then i = i + 1 end
     if at(i) ~= "[" and at(i) ~= "(" then return end
@@ -704,6 +823,9 @@ local superglobals = {
   _ENV = true,
 }
 
+---Check variable visibility at the current lookup site.
+---@param tag slp.tag
+---@param query slp.query
 local function visible(tag, query)
   if tag.library and query.owner then return superglobals[tag.name] end
   if tag.name ~= "this" then return true end
@@ -711,6 +833,8 @@ local function visible(tag, query)
   return owner and owner.kind == "method" and not Access.static(owner, rules)
 end
 
+---Create a variable-only completion request for the interpolated name.
+---@param name? string
 local function variable(name)
   return {
     names = variables,
@@ -724,6 +848,9 @@ end
 
 rules.sigil_bindings = { ["$"] = variable() }
 
+---Read a simple or braced interpolation expression.
+---@param text string
+---@param advanced boolean
 local function interpolate(text, advanced)
   if text:match("^[%w_\128-\255]*$") then return variable(text) end
   local index = text:match("%[%s*%$([%w_]*)$")
@@ -750,6 +877,8 @@ local function interpolate(text, advanced)
   if prefix then
     return {
       partial = prefix,
+      ---Offer keys belonging to the current expression.
+      ---@param query slp.query
       keys = function(_, query) return keys(query, path, prefix, not advanced) end,
     }
   end
@@ -758,12 +887,35 @@ end
 local quoted = {
   quotes = { '"', "`" },
   escape = "\\",
-  { "{$", "}", context = function(text) return interpolate(text, true) end },
-  { "${", "}", context = function(text) return interpolate(text, false) end },
-  { "$", context = function(text) return interpolate(text, false) end },
+  {
+    "{$",
+    "}",
+    ---Allow complex variable expressions inside braces.
+    ---@param text string
+    context = function(text) return interpolate(text, true) end,
+  },
+  {
+    "${",
+    "}",
+    ---@param text string
+    context = function(text) return interpolate(text, false) end,
+  },
+  {
+    "$",
+    ---@param text string
+    context = function(text) return interpolate(text, false) end,
+  },
 }
 
 rules.interpolation = { quoted }
+
+---Restrict string completion to PHP interpolation and supported key positions.
+---@param doc core.doc
+---@param line integer
+---@param col integer
+---@param role string
+---@param before? string
+---@param literal? string
 function rules.string_context(doc, line, col, role, before, literal)
   if role == "literal" and before and literal then
     local root = before:match("%$([%w_]+)%s*%[%s*$")
@@ -771,6 +923,8 @@ function rules.string_context(doc, line, col, role, before, literal)
     if root and prefix then
       return {
         partial = prefix,
+        ---Offer keys belonging to the current expression.
+        ---@param query slp.query
         keys = function(_, query) return keys(query, { root }, prefix, false) end,
       }
     end

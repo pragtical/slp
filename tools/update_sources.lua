@@ -1,19 +1,32 @@
--- Extract declarations from a checked-out standard library. The source
--- packages are input data, never modules to execute or build.
+---Extract declarations from a checked-out standard library. The source
+---packages are input data, never modules to execute or build.
+
 local dir = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(dir .. "generator.lua")
-local scanner = require "plugins.slp.scanner"
-local Interfaces = require "plugins.slp.interfaces"
-local Languages = require "plugins.slp.languages"
-local Definitions = require "plugins.slp.definitions"
-local Documentation = require "plugins.slp.documentation"
+local scanner = require "plugins.slp.scanners.scanner"
+local Interfaces = require "plugins.slp.libraries.interfaces"
+local Languages = require "plugins.slp.protocol.languages"
+local Definitions = require "plugins.slp.protocol.definitions"
+local Documentation = require "plugins.slp.protocol.documentation"
 local json = require "core.json"
 local sources = {}
 
+---Trim the source fragment at both ends.
+---@param s string
 local function clean(s) return (s or ""):match("^%s*(.-)%s*$") end
+
+---Normalize spacing after extracting source text.
+---@param s string
 local function compact(s) return (clean(s):gsub("%s+", " ")) end
+
+---Read a source file with normalized line endings.
+---@param path string
 local function read(path) return (gen.read(path):gsub("\r\n", "\n")) end
 
+---Visit matching source files in a stable order.
+---@param path string
+---@param pattern string
+---@param visit function
 local function walk(path, pattern, visit)
   local files = assert(system.list_dir(path))
   table.sort(files)
@@ -30,6 +43,8 @@ local function walk(path, pattern, visit)
   end
 end
 
+---Convert source documentation markup into a readable summary.
+---@param raw string
 local function text(raw)
   return (
     compact(raw:gsub("<[^>]+>", ""))
@@ -41,6 +56,12 @@ local function text(raw)
   )
 end
 
+---Append a declaration with an indented documentation block.
+---@param lines string[]
+---@param signature? string
+---@param doc string
+---@param indent? string
+---@param leader? string
 local function append(lines, signature, doc, indent, leader)
   indent, leader = indent or "", leader or "///"
   if doc and doc ~= "" then
@@ -54,7 +75,9 @@ local function append(lines, signature, doc, indent, leader)
   lines[#lines + 1] = indent .. signature
 end
 
--- Preserve maintained prose only when the entire declaration matches.
+---Preserve maintained prose only when the entire declaration matches.
+---@param key string
+---@param file string
 local function previous_comments(key, file)
   local path = gen.languages .. "/" .. key .. "/libraries/stdlib/" .. file
   local docs, current = {}, {}
@@ -71,6 +94,9 @@ local function previous_comments(key, file)
   return docs
 end
 
+---Convert the AngelScript SDK reference into add-on interfaces.
+---@param root string
+---@param emit function
 function sources.angelscript(root, emit)
   local docs = root .. "/docs/manual/"
   local types = {
@@ -190,11 +216,16 @@ function sources.angelscript(root, emit)
     .. clean(license)
 end
 
+---Choose a compact paragraph from a longer comment.
+---@param s string
 local function paragraph(s)
   local body = clean(s)
   return compact(body:match("^(.-)\n%s*\n") or body)
 end
 
+---Collect documented Elm module exports.
+---@param root string
+---@param emit function
 function sources.elm(root, emit)
   local metadata = json.decode(read(root .. "/elm.json"))
   for _, modules in pairs(metadata["exposed-modules"]) do
@@ -243,8 +274,15 @@ function sources.elm(root, emit)
   return read(root .. "/LICENSE")
 end
 
+---Extract public Nim declarations and their summaries.
+---@param root string
+---@param emit function
 function sources.nim(root, emit)
   local entries = {}
+  ---Filter internal modules before collecting public declarations.
+  ---@param path string
+  ---@param source string
+  ---@param file string
   local function module(path, source, file)
     if
       path:find("/private/")
@@ -367,8 +405,16 @@ local godot_help = {
   ["GLTFSkin.skin_root"] = "Node index of the skeleton root specified by the skin.",
 }
 
+---Read GDScript API entries from the engine's reference files.
+---@param root string
+---@param emit function
 function sources.gdscript(root, emit)
+  ---Read a named XML attribute.
+  ---@param s string
+  ---@param key string
   local function attr(s, key) return s:match("%s" .. key .. '="([^"]+)"') end
+  ---Keep the first line of normalized documentation.
+  ---@param content string
   local function summary(content)
     local s = clean(content):match("^[^\n]+") or ""
     return text(s)
@@ -380,6 +426,9 @@ function sources.gdscript(root, emit)
   -- Virtual extension hooks often have empty descriptions. Look up the
   -- corresponding operation on the base class in this same SDK snapshot.
   local inherited = {}
+  ---Look up a member description in the base class documentation.
+  ---@param base? string
+  ---@param id? string
   local function base_description(base, id)
     if not base or not id then return end
     if not inherited[base] then
@@ -411,6 +460,9 @@ function sources.gdscript(root, emit)
     end
     return inherited[base][id]
   end
+  ---Read a class and its members from a documentation file.
+  ---@param path string
+  ---@param xml string
   local function parse(path, xml)
     local header = xml:match("<class ([^>]+)>")
     if not header or header:find('api_type="editor"') then return end
@@ -429,6 +481,8 @@ function sources.gdscript(root, emit)
         "##"
       )
     end
+    ---Extract parameters from a method's XML body.
+    ---@param body string
     local function parameters(body)
       local args = {}
       for param in body:gmatch("<param ([^>]+)/>") do
@@ -542,8 +596,13 @@ function sources.gdscript(root, emit)
     .. read(root .. "/LICENSE.txt")
 end
 
+---Collect Elixir module introductions and public declarations.
+---@param root string
+---@param emit function
 function sources.elixir(root, emit)
   local modules, introductions = {}, {}
+  ---Collect declarations from one source file.
+  ---@param source string
   local function parse(_, source)
     local scope, doc, module_doc, block
     for line in source:gmatch("[^\n]*\n") do
@@ -615,6 +674,9 @@ function sources.elixir(root, emit)
     .. read(root .. "/LICENSE")
 end
 
+---Build Wren types and methods from the supplied runtime sources.
+---@param root string
+---@param emit function
 function sources.wren(root, emit)
   local types = {
     System = { clock = "Num", print = "Null", write = "Null" },
@@ -723,6 +785,9 @@ function sources.wren(root, emit)
   return read(root .. "/LICENSE")
 end
 
+---Combine Haxe declarations with their descriptions.
+---@param root string
+---@param emit function
 function sources.haxe(root, emit)
   local summaries = {
     HttpJs = "Browser implementation of HTTP requests. Prefer haxe.Http for code shared across targets.",
@@ -743,6 +808,10 @@ function sources.haxe(root, emit)
     SysTools = "Quote command arguments for a target shell. Choose the quoting function for the platform running the command.",
   }
   local header = read(root .. "/std/String.hx"):match("^/%*(.-)%*/")
+  ---Derive the Haxe module from the source filename.
+  ---@param path? string
+  ---@param source string
+  ---@param file string
   local function parse(path, source, file)
     local name = file:match("^(%w+)%.hx$")
     if not name or not source:match("class " .. name .. "%f[%W]") then
@@ -801,6 +870,9 @@ function sources.haxe(root, emit)
     .. header
 end
 
+---Group public Odin declarations by package.
+---@param root string
+---@param emit function
 function sources.odin(root, emit)
   local modules = {}
   local core = root .. "/core/"
@@ -917,6 +989,9 @@ local process_docs = {
   executeShell = "Run trusted shell text and collect the exit status and output. Use `execute` for a program with a separate argument list.",
 }
 
+---Extract D standard library declarations by module.
+---@param root string
+---@param emit function
 function sources.d(root, emit)
   local modules = {}
   local licenses = {
@@ -1001,6 +1076,9 @@ function sources.d(root, emit)
   return table.concat(licenses, "\n")
 end
 
+---Read Clojure definitions from its library sources.
+---@param root string
+---@param emit function
 function sources.clojure(root, emit)
   local dir = root .. "/src/clj/clojure/"
   local notices, modules = {}, {}

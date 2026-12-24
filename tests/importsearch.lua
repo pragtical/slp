@@ -1,9 +1,12 @@
+---Exercise installed library and package resolution with local directory
+---trees.
+
 local core = require "core"
 local common = require "core.common"
 local test = require "core.test"
-local External = require "plugins.slp.external"
-local Languages = require "plugins.slp.languages"
-local Scanner = require "plugins.slp.scanner"
+local External = require "plugins.slp.libraries.external"
+local Languages = require "plugins.slp.protocol.languages"
+local Scanner = require "plugins.slp.scanners.scanner"
 
 -- Use real syntax so that the test also catches mismatches between import
 -- extraction, inherited dialect policies and the worker's filename mapping.
@@ -99,6 +102,10 @@ local examples = {
   zig = { 'const lib = @import("slp");', "slp/src/root.zig" },
 }
 
+---Create an installed-source fixture under the temporary search root.
+---@param ctx table
+---@param name string
+---@param text? string
 local function write(ctx, name, text)
   local path = ctx.root .. PATHSEP .. name:gsub("/", PATHSEP)
   if not system.get_file_info(common.dirname(path)) then
@@ -110,6 +117,9 @@ local function write(ctx, name, text)
   return path
 end
 
+---Create a resolver for the test package and its isolated search paths.
+---@param ctx table
+---@param language string
 local function search(ctx, language)
   return External.new({
     language = language,
@@ -218,6 +228,10 @@ test.describe("Installed package layouts", function()
     end
   )
 
+  ---Run the lookup with an isolated package cache.
+  ---@param name string
+  ---@param root string
+  ---@param fn function
   local function with_cache(name, root, fn)
     local old = os.getenv(name)
     system.setenv(name, root)
@@ -443,6 +457,9 @@ pub mod other;
     },
   }
 
+  ---@param ctx table
+  ---@param id string
+  ---@param text? string
   local function dependency(ctx, id, text)
     local language = assert(Languages.resolve(id))
     local _, _, _, imports =
@@ -457,6 +474,7 @@ pub mod other;
       local expected = write(ctx, case[2])
       if case[4] then write(ctx, case[4], case[5]) end
       if case[6] then write(ctx, case[6], case[7]) end
+      ---Compare the detected dependency with its installed path.
       local function check()
         local found = assert(dependency(ctx, case[1]), case[2])
         test.equal(found.path, expected)
@@ -499,6 +517,7 @@ pub mod other;
       if PLATFORM == "Windows" then base = "/" .. base end
       local path = write(ctx, "cache/hosted/pub.dev/slp-1.2.0/lib/io.dart")
       with_cache("PUB_CACHE", ctx.root .. PATHSEP .. "cache", function()
+        ---@param uri string
         local function resolve(uri)
           write(
             ctx,
@@ -567,7 +586,7 @@ pub mod other;
   test.test(
     "reads modular SDK sources with a sliding window and rejects corrupt data",
     function(ctx)
-      local archive = require "plugins.slp.archive"
+      local archive = require "plugins.slp.libraries.archive"
       -- Raw DEFLATE with dynamic codes, crossing a 32 KiB window.
       local packed = "edc8bb0d80201400c09e29de1e8ee104482c4cfc45a032ee6ee1103677e59d7d"
         .. "5a971265cdb5c6d8ae396f71a788f3fb656f518ebeb7c139e79c73ce39e79c73"
@@ -576,6 +595,9 @@ pub mod other;
         .. "73ce39e79c73ce39e79c73ce39e79c73ce39e79c73ce39e79c73ce39e79c73ce"
         .. "39e79c73ce39e79c73ce39e79c73ce39e79c73ce39e79c73ce39e79c73ce39e7"
         .. "9c73ce39e79c73eed77bd20b"
+      ---Write a fixed-width little-endian number into the archive fixture.
+      ---@param value integer
+      ---@param bytes integer
       local function number(value, bytes)
         local result = ""
         for _ = 1, bytes do
@@ -674,6 +696,10 @@ pub mod other;
   test.test(
     "honors path lists, template paths and platform-specific probe results",
     function()
+      ---Enumerate the package roots for a simulated platform and environment.
+      ---@param id string
+      ---@param platform string
+      ---@param values table
       local function roots(id, platform, values)
         local paths = {}
         local rule = Languages.rules(Languages.resolve(id)).import_search

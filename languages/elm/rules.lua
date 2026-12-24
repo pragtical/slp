@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Configure functional declarations and Elm module lookup.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
   import_search = Search.new {
@@ -12,6 +14,8 @@ return require("plugins.slp.scanners.language").build {
     header = true,
     ignore = "^[};]+$",
     block = { "{-|", "-}" },
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "module" then
         tag.extra.requires =

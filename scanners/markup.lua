@@ -1,11 +1,20 @@
--- Match closing tags against the element name even when the visible
--- outline entry is an id. Keep the original source spelling and column.
+---Match closing tags against the element name even when the visible
+---outline entry is an id. Keep the original source spelling and column.
+
 local Tree = require "plugins.slp.scanners.structured"
 
 local M = {}
 
+---Walk opening and closing elements and emit the configured attributes and
+---owners.
+---@param s slp.scanner
+---@param spec table
 function M.extract(s, spec)
   local stack, skipped = {}, 0
+  ---Process an opening or closing tag at its original source location.
+  ---@param start slp.token
+  ---@param closing boolean
+  ---@param name string
   local function element(start, closing, name)
     local key = spec.fold and name:lower() or name
     local parent = stack[#stack]

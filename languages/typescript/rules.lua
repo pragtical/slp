@@ -1,3 +1,5 @@
+---Extend JavaScript extraction with TypeScript types and members.
+
 local js = require "plugins.slp.languages.javascript.rules"
 local braces = require "plugins.slp.scanners.braces"
 
@@ -44,6 +46,8 @@ do
   rules.symbols[word] = "modifier"
 end
 
+---Extract typed declarations with JavaScript expression support.
+---@param s slp.scanner
 function rules.extract(s)
   braces.extract(
     s,

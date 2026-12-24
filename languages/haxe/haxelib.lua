@@ -1,7 +1,11 @@
-local Search = require "plugins.slp.importsearch"
+---Find Haxe library source roots using local installation metadata.
 
--- Use only the selected revision. A .dev file may point anywhere and is
--- intentionally left to the user's configured import paths.
+local Search = require "plugins.slp.libraries.importsearch"
+
+---Use only the selected revision. A .dev file may point anywhere and is
+---intentionally left to the user's configured import paths.
+---@param base slp.location
+---@param path string
 local function repository(base, path)
   for _, name in ipairs(base.dirs(path)) do
     local root = path == "" and name or path .. "/" .. name
@@ -19,6 +23,7 @@ local function repository(base, path)
   end
 end
 
+---@param project slp.package_root
 return function(project)
   repository(project, ".haxelib")
   local cache = project.at(project.getenv("HAXELIB_PATH"))

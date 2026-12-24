@@ -1,3 +1,7 @@
+---Project script, style and inline attribute regions and expose CSS selectors.
+
+---Choose a guest language for a script type.
+---@param kind string
 local function script(kind)
   if
     kind == ""
@@ -24,6 +28,8 @@ local function script(kind)
   end
 end
 
+---Choose a guest language for a style type.
+---@param kind string
 local function style(kind)
   if kind == "" or kind == "css" or kind == "text/css" then return "CSS" end
   if kind == "scss" or kind == "sass" or kind == "text/scss" then
@@ -52,12 +58,20 @@ local stylesheets = { "CSS", "Sass" }
 local markers = { class = ".", id = "#" }
 local attribute_name = { hidden = true, fold = true }
 
+---Check whether this attribute can participate in selector completion.
+---@param name string
 local function selectable(name)
   return name
     and #name <= 128
     and name:match("^[%a_%-\128-\255][%w_%-\128-\255]*$")
 end
 
+---Emit class and ID names at their original attribute positions.
+---@param offer function
+---@param attr string
+---@param text string
+---@param pos integer
+---@param stop integer
 local function selectors(offer, attr, text, pos, stop)
   local value = text:sub(pos, stop - 1)
   -- Use whole attribute tokens. Templates and punctuation that would need
@@ -76,6 +90,13 @@ local function selectors(offer, attr, text, pos, stop)
   end
 end
 
+---Record attribute values and project any embedded code inside them.
+---@param state table
+---@param lower string
+---@param pos integer
+---@param stop integer
+---@param emit function
+---@param offer function
 local function attribute(state, lower, pos, stop, emit, offer)
   local name = state.attr
   -- Keep the whole literal for exact and substring tests. Never index
@@ -106,7 +127,13 @@ local function attribute(state, lower, pos, stop, emit, offer)
   end
 end
 
--- An unrecognized data block stays opaque until the matching end tag.
+---An unrecognized data block stays opaque until the matching end tag.
+---@param spec table
+---@param text string
+---@param previous? table
+---@param emit function
+---@param offer? function
+---@param group function
 local function scan(spec, text, previous, emit, _, _, _, offer, group)
   local state, pos = {}, 1
   for key, value in pairs(previous or {}) do
@@ -223,6 +250,9 @@ return require("plugins.slp.scanners.language").build {
     fold = true,
     id = "id",
     attributes = { class = true },
+    ---Choose an outline label from the element name and its attributes.
+    ---@param name string
+    ---@param attrs table
     label = function(name, attrs)
       local label = name
       if attrs.id then

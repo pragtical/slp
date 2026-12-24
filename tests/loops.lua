@@ -1,6 +1,8 @@
+---Test iteration bindings, visibility and shadowing in loop bodies.
+
 local test = require "core.test"
-local Scanner = require "plugins.slp.scanner"
-local Locals = require "plugins.slp.locals"
+local Scanner = require "plugins.slp.scanners.scanner"
+local Locals = require "plugins.slp.analysis.locals"
 
 -- Each case binds "value" and optionally "key". The collection is a read.
 local cases = {
@@ -57,6 +59,10 @@ local cases = {
   { "Perl", "foreach my $value (@items) {", "}" },
 }
 
+---Scan a loop fixture with an optional token cache.
+---@param language string
+---@param text string
+---@param cache? table
 local function scan(language, text, cache)
   local lines = Scanner.lines(text)
   local tags, _, locals = Scanner.scan(language, lines, cache)
@@ -126,6 +132,8 @@ end
 print(item)
 ]=]
     )
+    ---@param line integer
+    ---@param col integer
     local function binding(line, col)
       return Locals.visible(file, doc, line, col).item.line
     end

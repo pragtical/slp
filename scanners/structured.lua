@@ -1,14 +1,22 @@
--- Container grammars use source order and depth for the outline. A key
--- can itself contain path separators, or occur twice under the same parent.
+---Container grammars use source order and depth for the outline. A key
+---can itself contain path separators, or occur twice under the same parent.
+
 local M = { limit = 128 }
 
+---Decode a token for use as a property name.
+---@param token slp.token
 function M.key(token)
   if token.role ~= "literal" or #token.text <= 2 then return token end
   return { text = token.text:sub(2, -2), line = token.line, col = token.col + 1 }
 end
 
--- Keep lexical scope for lookup, but use depth for the actual parent.
--- Limit the cost of copying long paths into every descendant.
+---Keep lexical scope for lookup, but use depth for the actual parent.
+---Limit the cost of copying long paths into every descendant.
+---@param s slp.scanner
+---@param parent? slp.tag
+---@param token slp.token
+---@param kind string
+---@param indexed? boolean
 function M.emit(s, parent, token, kind, indexed)
   local depth = parent and parent.depth + 1 or 0
   if depth >= M.limit then return end
@@ -27,7 +35,10 @@ function M.emit(s, parent, token, kind, indexed)
   return tag
 end
 
--- Close a block just before the next record, or at end of input.
+---Close a block just before the next record, or at end of input.
+---@param s slp.scanner
+---@param tag? slp.tag
+---@param before? slp.token
 function M.finish(s, tag, before)
   if not tag then return end
   local line = before and before.line and before.line - 1 or #s.lines
@@ -38,16 +49,26 @@ function M.finish(s, tag, before)
   end
 end
 
+---Track the active container and its owning symbol on the parse stack.
+---@param stack table
+---@param container table|boolean
+---@param tag? slp.tag
 local function push(stack, container, tag)
   stack[#stack + 1] =
     { container = container, tag = tag, index = 0, ready = true }
 end
 
--- The opening delimiter has already been consumed. An existing key may
--- own this container in an otherwise line-oriented document.
+---The opening delimiter has already been consumed. An existing key may
+---own this container in an otherwise line-oriented document.
+---@param s slp.scanner
+---@param spec table
+---@param root boolean|table
+---@param owner? slp.tag
 function M.container(s, spec, root, owner)
   local stack, skipped, before = {}, 0
   push(stack, root, owner)
+  ---Check whether the current token ends this container.
+  ---@param t slp.token
   local function boundary(t)
     return spec.boundary
       and owner
@@ -144,6 +165,9 @@ function M.container(s, spec, root, owner)
   end
 end
 
+---Extract ordered object properties and array children from a token stream.
+---@param s slp.scanner
+---@param spec table
 function M.extract(s, spec)
   while s:peek() ~= s.eof do
     local root = spec.containers[s:take().text]

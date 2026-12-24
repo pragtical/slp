@@ -1,19 +1,23 @@
+---Check discovery, vocabulary and bundled library documentation by package.
+
 local test = require "core.test"
 local common = require "core.common"
-local Project = require "plugins.slp.project"
-local Workspace = require "plugins.slp.workspace"
-local Definitions = require "plugins.slp.definitions"
-local Documentation = require "plugins.slp.documentation"
-local Languages = require "plugins.slp.languages"
-local Scanner = require "plugins.slp.scanner"
-local Libraries = require "plugins.slp.libraries"
-local Index = require "plugins.slp.index"
-local Access = require "plugins.slp.access"
-local Context = require "plugins.slp.context"
+local Project = require "plugins.slp.index.project"
+local Workspace = require "plugins.slp.index.workspace"
+local Definitions = require "plugins.slp.protocol.definitions"
+local Documentation = require "plugins.slp.protocol.documentation"
+local Languages = require "plugins.slp.protocol.languages"
+local Scanner = require "plugins.slp.scanners.scanner"
+local Libraries = require "plugins.slp.libraries.catalog"
+local Index = require "plugins.slp.index.symbols"
+local Access = require "plugins.slp.analysis.access"
+local Context = require "plugins.slp.analysis.context"
 
--- Exercise the shared default as well as packages with custom policies.
--- A known global must not appear after an unknown receiver even when its
--- spelling exactly matches the text being completed or navigated.
+---Exercise the shared default as well as packages with custom policies.
+---A known global must not appear after an unknown receiver even when its
+---spelling exactly matches the text being completed or navigated.
+---@param language string
+---@param operator string
 local function check_receiver(language, operator)
   local index = Index.new()
   local path = "source"
@@ -690,7 +694,9 @@ test.describe("Language packages", function()
       -- Exercise the same file discovery, database writes and published
       -- batches as the editor, without a separate thread for each package.
       local out = { push = function() end, pop = function() end }
+      ---@param batch table
       function out:supply(batch)
+        ---Expose the published batch to the workspace reader.
         function out:first() return batch end
         local workspace = {
           libraries = libraries,

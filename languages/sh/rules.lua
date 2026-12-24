@@ -1,6 +1,8 @@
-local Search = require "plugins.slp.importsearch"
+---Model shell commands, substitutions and variable expansions.
+
+local Search = require "plugins.slp.libraries.importsearch"
 local Strings = require "plugins.slp.scanners.strings"
-local Imports = require "plugins.slp.imports"
+local Imports = require "plugins.slp.analysis.imports"
 local External = require "plugins.slp.languages.sh.completions"
 
 local profiles = {
@@ -23,6 +25,8 @@ local profiles = {
   sh = { usage = "cd [-L|-P] [directory]", options = {} },
 }
 
+---Choose the shell invocation profile for this script.
+---@param doc core.doc
 local function profile(doc)
   if not doc then return end
   local header = doc.lines[1]:match("^#!%s*(.-)%s*$")
@@ -33,6 +37,8 @@ local function profile(doc)
   return profiles[shell]
 end
 
+---Identify the command that owns the current argument.
+---@param args string[]
 local function command(args)
   local i = 1
   while
@@ -79,12 +85,20 @@ local commands = {
   terminator = "--",
   command = command,
   external = External.lookup,
+  ---Present the command syntax for the current shell dialect.
+  ---@param tag slp.tag
+  ---@param doc core.doc
   usage = function(tag, doc)
     if tag.name == "cd" and tag.interface and not tag.user then
       local dialect = profile(doc)
       return dialect and dialect.usage or "cd [-L | -P [-e]] [-@] [directory]"
     end
   end,
+  ---Offer switches applicable to this invocation and its existing arguments.
+  ---@param tag slp.tag
+  ---@param doc core.doc
+  ---@param used table
+  ---@param offer function
   options = function(tag, doc, used, offer)
     if not tag.interface or tag.user or tag.provider then return end
     local dialect = profile(doc)
@@ -105,6 +119,9 @@ local commands = {
 }
 
 local heredoc = [=[<<%-?%s*(["'\\]?)([%w_]+)["']?%s*$]=]
+
+---Find the closing delimiter of a shell expansion.
+---@param id string
 local function terminator(id) return "^\t*" .. id .. "%s*$" end
 
 local rules = require("plugins.slp.scanners.language").build {
@@ -112,6 +129,8 @@ local rules = require("plugins.slp.scanners.language").build {
     { "^%s*source%s+", "^%s*%.%s+", bare = "[%w_+./%-]*", reject = "[$`]" },
   },
   import_search = Search.new {
+    ---Discover dependency sources from the project's local package metadata.
+    ---@param project table
     packages = function(project)
       local script = Search.members("sh", "bash", "zsh", "ksh")
       Search.paths(project.getenv("PATH"), project.platform, function(path)
@@ -127,6 +146,9 @@ local rules = require("plugins.slp.scanners.language").build {
   loops = {
     ["for"] = {
       separators = { ["in"] = true },
+      ---Check the text before the loop keyword to exclude unrelated uses.
+      ---@param s slp.scanner
+      ---@param head slp.token
       when = function(s, head)
         local before = s.lines[head.line]:sub(1, head.col - 1)
         return before:match("^%s*$") or before:match("[;&|]%s*$")
@@ -134,6 +156,7 @@ local rules = require("plugins.slp.scanners.language").build {
     },
   },
   commands = commands,
+  ---Choose the syntax identifier used in Markdown examples.
   code_fence = function() return "sh" end,
   embeddings = Strings.heredoc(heredoc, terminator),
   interpolation = {
@@ -150,6 +173,9 @@ local rules = require("plugins.slp.scanners.language").build {
   },
   imports = {
     source = Imports.source,
+    ---Record the module or file named by this import form.
+    ---@param text string
+    ---@param add function
     ["."] = function(text, add)
       Imports.source((text:gsub("^%s*%.%s+", "source ")), add)
     end,
@@ -159,6 +185,10 @@ local rules = require("plugins.slp.scanners.language").build {
   comment = "#",
 }
 
+---Distinguish command substitution from ordinary string and variable contexts.
+---@param doc core.doc
+---@param line integer
+---@param col integer
 function rules.string_context(doc, line, col)
   local quote, body = Strings.labelled(doc, line, col, heredoc, terminator)
   if quote == "" then return rules.interpolation[1], body end

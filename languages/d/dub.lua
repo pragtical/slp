@@ -1,5 +1,8 @@
-local Search = require "plugins.slp.importsearch"
+---Resolve D import paths from locally installed DUB packages.
 
+local Search = require "plugins.slp.libraries.importsearch"
+
+---@param project slp.package_root
 return function(project)
   local versions = Search.json(project.read("dub.selections.json")).versions
   if type(versions) ~= "table" then return end
@@ -18,6 +21,9 @@ return function(project)
     end
   end
   table.sort(dirs)
+  ---Register package source roots relative to the DUB installation.
+  ---@param root slp.location
+  ---@param path string
   local function packages(root, path)
     for _, dir in ipairs(dirs) do
       local base = path .. "/" .. dir

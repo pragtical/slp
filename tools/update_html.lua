@@ -1,4 +1,5 @@
--- Refresh from the pinned Microsoft HTML data listed in docs/catalogs.md.
+---Refresh from the pinned Microsoft HTML data listed in docs/catalogs.md.
+
 local dir = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(dir .. "generator.lua")
 local sha256 = dofile(dir .. "sha256.lua")
@@ -97,6 +98,8 @@ local values = {
   enctype = "application/x-www-form-urlencoded multipart/form-data text/plain",
 }
 
+---Extract a summary from a plain or structured HTML description.
+---@param entry table
 local function summary(entry)
   local doc = entry.description
   if type(doc) == "table" then doc = doc.value end
@@ -128,6 +131,10 @@ gen.main(function(args)
     sets[s.name] = s.values
   end
 
+  ---Collect distinct attributes and value choices for an element.
+  ---@param list table[]
+  ---@param scope? string
+  ---@param entries table
   local function attributes(list, scope, entries)
     local seen = {}
     for _, a in ipairs(list) do

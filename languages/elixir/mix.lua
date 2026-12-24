@@ -1,3 +1,6 @@
+---Locate Elixir module sources in Mix dependencies.
+
+---@param project slp.package_root
 return function(project)
   local deps = project.getenv("MIX_DEPS_PATH")
   if deps then

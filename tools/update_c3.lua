@@ -1,9 +1,10 @@
--- Build C3 declaration files from a local c3c release. No project or
--- library code is run. Only top-level declarations are considered.
+---Build C3 declaration files from a local c3c release. No project or
+---library code is run. Only top-level declarations are considered.
+
 local dir = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(dir .. "generator.lua")
 local common = require "core.common"
-local scanner = require "plugins.slp.scanner"
+local scanner = require "plugins.slp.scanners.scanner"
 local reader = require "plugins.slp.scanners.interface"
 local syntax = require("plugins.slp.languages.c3.rules").interface
 
@@ -48,6 +49,10 @@ local random_methods = {
   next_bytes = "Fill the supplied byte slice in place, advancing the generator's state. Seed the generator before the first call.",
 }
 
+---Find a usage summary for a public C3 declaration.
+---@param module string
+---@param name string
+---@param line string
 local function declaration_help(module, name, line)
   if name == "void*.hash" then
     return "Hash the address of the pointer. The result depends on the address rather than the contents of the allocation."
@@ -85,6 +90,9 @@ local function declaration_help(module, name, line)
   end
 end
 
+---Visit source files beneath the supplied standard library directory.
+---@param root string
+---@param visit function
 local function walk(root, visit)
   local files = assert(system.list_dir(root))
   table.sort(files)
@@ -106,6 +114,9 @@ local function walk(root, visit)
   end
 end
 
+---Check whether a declaration is part of the exported API.
+---@param path string
+---@param line string
 local function public(path, line)
   if not path or line:find("@private") or line:find("@local") then
     return false
@@ -131,6 +142,8 @@ local types = {
   constset = true,
 }
 
+---Identify a declaration that can appear in an interface.
+---@param line string
 local function declaration(line)
   if
     line:find("@private")
@@ -164,9 +177,13 @@ local function declaration(line)
   end
 end
 
+---Gather public declarations and introductions by module.
+---@param root string
 local function collect(root)
   local modules, introductions = {}, {}
   local availability = {}
+  ---Create missing parent modules before recording their children.
+  ---@param path string
   local function ensure(path)
     if modules[path] then return modules[path] end
     local parent = path:match("^(.*)::")

@@ -1,6 +1,11 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Describe Julia module imports and local include paths.
 
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
+
+---Record the module path before a list of explicitly imported names.
+---@param text string
+---@param add function
 local function module_import(text, add)
   Imports.parse((text:gsub(":.*$", "")), add)
 end
@@ -18,6 +23,9 @@ return require("plugins.slp.scanners.language").build {
     packages = require "plugins.slp.languages.julia.depot",
     env = { "JULIA_LOAD_PATH", "HOME/.julia/dev", "USERPROFILE/.julia/dev" },
     files = { "?.jl" },
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       local path = Search.dotted(spec)
       if not path then return end

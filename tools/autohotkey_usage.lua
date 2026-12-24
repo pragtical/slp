@@ -1,4 +1,5 @@
--- Command and function notes for the v1 interface generator.
+---Command and function notes for the v1 interface generator.
+
 return {
   ["AutoTrim"] = "Control whether legacy assignments strip surrounding spaces and tabs. Expression assignments preserve them.",
   ["BlockInput"] = "Control whether keyboard and mouse input reaches applications. Restore normal input promptly.",

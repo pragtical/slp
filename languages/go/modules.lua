@@ -1,11 +1,16 @@
-local Search = require "plugins.slp.importsearch"
+---Resolve Go imports against module metadata and the local module cache.
 
+local Search = require "plugins.slp.libraries.importsearch"
+
+---Encode upper-case letters using the Go module cache convention.
+---@param path string
 local function escape(path)
   return (path:gsub("%u", function(letter) return "!" .. letter:lower() end))
 end
 
--- Only use versions present in explicit require directives. Replacements
--- can point anywhere on disk, so leave those modules to configured roots.
+---Only use versions present in explicit require directives. Replacements
+---can point anywhere on disk, so leave those modules to configured roots.
+---@param text string
 local function requirements(text)
   local modules, replaced, block = {}, {}
   for raw in text:gmatch("[^\r\n]+") do
@@ -34,12 +39,15 @@ local function requirements(text)
   return modules
 end
 
+---@param project slp.package_root
 return function(project)
   project.add("vendor")
   local text = project.read("go.mod")
   if not text then return end
   local modules = requirements(text)
   if not next(modules) then return end
+  ---Expand the import into candidate module directories.
+  ---@param spec string
   local function folders(spec)
     for _, prefix in ipairs(Search.owners(spec)) do
       if modules[prefix] then

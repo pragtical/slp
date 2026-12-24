@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Configure Buzz namespaces, import paths and public declarations.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
   file_paths = {
@@ -6,6 +8,8 @@ return require("plugins.slp.scanners.language").build {
       "^%s*import%s+",
       quotes = '"',
       reject = ":",
+      ---Format an eligible directory entry for insertion into the path.
+      ---@param entry string
       format = function(entry)
         if entry:match("/$") or entry:match("%.buzz$") then return entry end
       end,
@@ -15,6 +19,9 @@ return require("plugins.slp.scanners.language").build {
     env = { "BUZZ_PATH/lib/buzz", "BUZZ_PATH/lib", "BUZZ_PATH" },
     unix = { "/usr/local/lib/buzz", "/usr/lib/buzz" },
     files = { "?.buzz", "?/main.buzz" },
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       return { spec:gsub(":", "/"), (spec:gsub("^buzz:", "")) }
     end,
@@ -50,6 +57,8 @@ return require("plugins.slp.scanners.language").build {
       { "field", "$name: $result," },
       { "constant", "$name," },
     },
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "module" then
         local path = "buzz:" .. tag.name

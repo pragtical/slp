@@ -1,5 +1,6 @@
--- Generate offline API snapshots from the installed SDKs.
--- pragtical run tools/update_api.lua [meson go ...]
+---Generate offline API snapshots from the installed SDKs.
+---pragtical run tools/update_api.lua [meson go ...]
+
 local dir = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(dir .. "generator.lua")
 local core = require "core"
@@ -9,10 +10,19 @@ local regex = require "regex"
 local run = gen.run
 local sources = {}
 
+---Remove whitespace from the boundaries of an extracted field.
+---@param text string
 local function trim(text) return text:match("^%s*(.-)%s*$") end
 
+---Normalize internal whitespace in a signature.
+---@param text string
 local function compact(text) return trim(text:gsub("%s+", " ")) end
 
+---Build a method record for the current owner.
+---@param name string
+---@param args string
+---@param result? string
+---@param kind? string
 local function method(name, args, result, kind)
   return {
     name = name,
@@ -22,6 +32,13 @@ local function method(name, args, result, kind)
   }
 end
 
+---Build a container record with members and optional import metadata.
+---@param name string
+---@param members table
+---@param module? string
+---@param statement? string
+---@param kind? string
+---@param parent? string
 local function group(name, members, module, statement, kind, parent)
   local item = {
     name = name,
@@ -35,6 +52,9 @@ local function group(name, members, module, statement, kind, parent)
   return item
 end
 
+---Find a local SDK package, honoring the explicit environment override.
+---@param variable string
+---@param path string
 local function package_dir(variable, path)
   local override = os.getenv(variable)
   if override and override ~= "" then return override end
@@ -53,10 +73,13 @@ local function package_dir(variable, path)
   )
 end
 
+---Generate Python interfaces from public stub declarations.
 function sources.python()
   local root = package_dir("TYPESHED", "pyright/dist/typeshed-fallback/stdlib")
   local declarations = dofile(dir .. "typeshed.lua")
   local cache, private = {}, {}
+  ---Cache public and private module declarations separately.
+  ---@param mod string
   local function read(mod)
     if cache[mod] then return cache[mod], private[mod] end
     cache[mod] = {}
@@ -67,6 +90,8 @@ function sources.python()
     local package = system.get_file_info(stem .. "/__init__.pyi")
     local path = stem .. (package and "/__init__.pyi" or ".pyi")
     if not system.get_file_info(path) then return {} end
+    ---Resolve leading dots against the enclosing Python package.
+    ---@param name string
     local function resolve(name)
       local dots, suffix = name:match("^(%.*)(.*)$")
       if dots == "" then return read(name) end
@@ -80,6 +105,9 @@ function sources.python()
     return cache[mod], private[mod]
   end
   local symbols = read("builtins")
+  ---Visit the package tree in reproducible filename order.
+  ---@param directory string
+  ---@param prefix string
   local function walk(directory, prefix)
     local files = assert(system.list_dir(directory))
     table.sort(files)
@@ -110,6 +138,7 @@ function sources.python()
   return symbols
 end
 
+---Build the JavaScript interfaces from the SDK declaration inventory.
 function sources.javascript()
   local ts = package_dir("TYPESCRIPT", "typescript")
   return assert(
@@ -123,6 +152,7 @@ function sources.javascript()
   )
 end
 
+---Build TypeScript interfaces with their type declarations.
 function sources.typescript()
   local ts = package_dir("TYPESCRIPT", "typescript")
   local declarations = json.decode(
@@ -155,10 +185,12 @@ function sources.typescript()
   end
 end
 
+---Collect the Ruby runtime APIs for the bundled library.
 function sources.ruby()
   return assert(json.decode(run("ruby", gen.tools .. "/ruby_api.rb")))
 end
 
+---Convert the .NET public API into C# declarations.
 function sources.csharp()
   local pack = assert(
     os.getenv("DOTNET_REF"),
@@ -179,10 +211,10 @@ function sources.csharp()
   os.remove(program)
   assert(ok, output)
 
-  local Languages = require "plugins.slp.languages"
-  local Definitions = require "plugins.slp.definitions"
-  local Interfaces = require "plugins.slp.interfaces"
-  local Scanner = require "plugins.slp.scanner"
+  local Languages = require "plugins.slp.protocol.languages"
+  local Definitions = require "plugins.slp.protocol.definitions"
+  local Interfaces = require "plugins.slp.libraries.interfaces"
+  local Scanner = require "plugins.slp.scanners.scanner"
   Languages.configure(assert(Definitions.load()))
   local root = gen.languages .. "/csharp/libraries/stdlib/"
   local count = 0
@@ -207,6 +239,7 @@ function sources.csharp()
   print("csharp", count)
 end
 
+---Collect exported Go declarations grouped by package.
 function sources.go()
   local command = { "go", "run", gen.tools .. "/GoApi.go" }
   for path in run("go", "list", "std"):gmatch("%S+") do
@@ -231,6 +264,7 @@ function sources.go()
   return modules
 end
 
+---Write the public Java API in source form.
 function sources.java()
   local command = { os.getenv("JAVA") or "java", gen.tools .. "/JavaApi.java" }
   local entries = {}
@@ -278,6 +312,10 @@ function sources.java()
   for _, entry in ipairs(entries) do
     by_name[entry.name] = entry
   end
+  ---Follow inherited members without revisiting a base class.
+  ---@param entry table
+  ---@param item table
+  ---@param seen? table
   local function inherited(entry, item, seen)
     seen = seen or {}
     if seen[entry] then return end
@@ -328,6 +366,7 @@ function sources.java()
   return entries
 end
 
+---Extract public Rust standard library declarations.
 function sources.rust()
   local root = trim(run("rustc", "--print", "sysroot"))
     .. "/lib/rustlib/src/rust/library/"
@@ -390,10 +429,13 @@ function sources.rust()
   return symbols
 end
 
+---Produce the Zig standard library interfaces.
 function sources.zig() dofile(dir .. "zig.lua")(gen) end
 
+---Build CMake command and variable documentation.
 function sources.cmake() dofile(dir .. "cmake.lua")(gen) end
 
+---Collect the Meson built-ins and their argument and result types.
 function sources.meson()
   local manual = os.getenv("MESON_REFERENCE")
     or "/usr/share/doc/meson/reference_manual.json"
@@ -417,6 +459,8 @@ function sources.meson()
     full_path = "Return the absolute path of this build output or program.",
   }
 
+  ---Clean the first paragraph of an API description.
+  ---@param description? string
   local function paragraph(description)
     if type(description) ~= "string" then return end
     local text = compact(description:match("^(.-)\n%s*\n") or description)
@@ -430,6 +474,9 @@ function sources.meson()
   -- Meson's positional arguments are JSON object entries in declaration
   -- order. SQLite's json_each preserves this order even for nested objects.
   local conn = assert(require("db").open(":memory:"))
+  ---Read the requested collection of JSON entries.
+  ---@param text string
+  ---@param field string
   local function entries(text, field)
     return assert(
       conn:query(
@@ -438,9 +485,14 @@ function sources.meson()
       )
     )
   end
+  ---Convert one entry and its arguments to a catalog declaration.
+  ---@param text string
+  ---@param kind string
   local function entry(text, kind)
     local f = assert(json.decode(text))
     local args, keywords = {}, {}
+    ---@param a table
+    ---@param field string
     local function add(a, field)
       local item = { name = a.name, typeref = a.type_str, default = a.default }
       if field == "kwargs" then

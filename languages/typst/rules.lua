@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Recognize Typst headings and package imports.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 return require("plugins.slp.scanners.language").build {
   file_paths = { { "#import%s+", "#include%s+", quotes = '"', reject = "^@" } },
@@ -8,6 +10,9 @@ return require("plugins.slp.scanners.language").build {
     literal = true,
     files = { "?" },
     relative = true,
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       if spec:sub(1, 1) ~= "@" then return spec end
       local scope, version =
@@ -32,6 +37,8 @@ return require("plugins.slp.scanners.language").build {
     extension = "typ",
     comment = "///",
     ignore = "^[);}]+$",
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "function" and tag.scope then tag.kind = "method" end
     end,
@@ -40,7 +47,11 @@ return require("plugins.slp.scanners.language").build {
       { "function", "#let $name$args = $result" },
     },
   },
-  levels = { heading = function(text) return #text:match("^=+") end },
+  levels = {
+    ---Use the number of leading heading markers as the outline depth.
+    ---@param text string
+    heading = function(text) return #text:match("^=+") end,
+  },
   records = {
     { "function", "^#let%s+()([%w_%-]+)%s*(%b())" },
     { "variable", "^#let%s+()([%w_%-]+)" },

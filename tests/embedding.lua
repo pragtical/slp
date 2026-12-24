@@ -1,7 +1,14 @@
-local test = require "core.test"
-local Embedding = require "plugins.slp.embedding"
-local Scanner = require "plugins.slp.scanner"
+---Verify guest language boundaries and their projected source positions.
 
+local test = require "core.test"
+local Embedding = require "plugins.slp.scanners.embedding"
+local Scanner = require "plugins.slp.scanners.scanner"
+
+---Resolve the marked position and check which language owns it.
+---@param language string
+---@param text string
+---@param target string
+---@param path? string
 local function check(language, text, target, path)
   local pos = assert(text:find("¦", 1, true))
   local before = text:sub(1, pos - 1)
@@ -192,6 +199,9 @@ test.describe("Language embeddings", function()
       local live = Embedding.new("PHP", lines, "page.php")
       test.equal(live:at(4, 5), "HTML")
       live:ensure(#lines)
+      ---Collect the names contributed by a single guest language.
+      ---@param map table
+      ---@param language string
       local function names(map, language)
         local tags, result = {}, {}
         map:append(language, tags)
@@ -246,6 +256,7 @@ test.describe("Language embeddings", function()
     line">
 </form>
 ]=])
+      ---@param map table
       local function details(map)
         local tags, names = {}, {}
         map:append("CSS", tags)
@@ -482,6 +493,7 @@ function run() {
   test.test(
     "keeps lookup-only markers out of nested projections in large files",
     function()
+      ---Build a fresh region map for each edit scenario.
       local function regions()
         local lines = Scanner.lines(
           "<example><style>.temp {}</style></example>\n" .. ("\n"):rep(360)
@@ -539,12 +551,12 @@ function run() {
     )
   end)
   test.test("resolves every package key in a labelled fence", function()
-    local definitions = require "plugins.slp.definitions"
+    local definitions = require "plugins.slp.protocol.definitions"
     for _, entry in ipairs(assert(definitions.load()).entries) do
       if entry.rule then
         local language = entry.spec.language
         test.equal(
-          require("plugins.slp.languages").resolve(entry.rule),
+          require("plugins.slp.protocol.languages").resolve(entry.rule),
           language
         )
         check(

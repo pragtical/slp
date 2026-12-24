@@ -1,10 +1,14 @@
--- Identify iteration targets without consuming the collection expression.
--- Only queued tokens are marked. Cached tokenizer rows remain immutable.
+---Identify iteration targets without consuming the collection expression.
+---Only queued tokens are marked. Cached tokenizer rows remain immutable.
+
 local Loops = {}
 local pairs_of = { ["("] = ")", ["["] = "]", ["{"] = "}" }
 local limit = 256
 
--- Find a delimiter outside nested calls, subscripts and literals.
+---Find a delimiter outside nested calls, subscripts and literals.
+---@param s slp.scanner
+---@param first integer
+---@param wanted string
 function Loops.find(s, first, wanted)
   local stack = {}
   for i = first, limit do
@@ -27,8 +31,11 @@ function Loops.find(s, first, wanted)
   end
 end
 
--- Parse comma-separated names before a separator. In a typed list the
--- final identifier in each field is the name. Leave inferred types open.
+---Parse comma-separated names before a separator. In a typed list the
+---final identifier in each field is the name. Leave inferred types open.
+---@param s slp.scanner
+---@param spec table
+---@param bind function
 local function names(s, spec, bind)
   local first = 1
   if spec.open then
@@ -83,12 +90,19 @@ local function names(s, spec, bind)
   end
 end
 
+---Prepare loop bindings and their visibility boundaries from the loop header.
+---@param s slp.scanner
+---@param head slp.token
+---@param spec table
 function Loops.prepare(s, head, spec)
   if spec.line_start and s.lines[head.line]:sub(1, head.col - 1):find("%S") then
     return
   end
   if spec.when and not spec.when(s, head) then return end
   local targets = {}
+  ---Record an iteration target and any explicit element type.
+  ---@param token slp.token
+  ---@param typeref? string
   local function bind(token, typeref)
     targets[#targets + 1] = { token = token, typeref = typeref }
   end

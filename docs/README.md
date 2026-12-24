@@ -29,6 +29,7 @@ Start with [installation](../README.md#install), then open the
 
 | I want to… | Guide |
 | --- | --- |
+| Follow an edit from the scanner to the editor or find the module to change | [Source structure](source.md) |
 | Understand how language definitions, symbols and stubs fit together | [Scriptable Language Protocol](protocol.md) |
 | Configure file associations, operators and vocabulary | [Language definitions](definitions.md) |
 | Offer files and folders in a language package | [Import operands](rules.md#import-operands) and [relative path completion](rules.md#relative-path-completion) |
@@ -50,5 +51,3 @@ and try **Reload Language Definitions**. For a missing declaration in project
 source, find the language in the [catalog](languages.md) and inspect its
 `rules.lua`. Restart Pragtical after editing rule code and use **Rebuild Index**
 to refresh stored declarations.
-
-For changes to shared code, read the [development guide](../AGENTS.md).

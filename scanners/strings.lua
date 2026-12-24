@@ -1,7 +1,13 @@
+---Describe paired and user-labeled string delimiters for interpolation rules.
+
 local M = {}
 
--- Literal operators such as %Q{...} and qq(...) are part of the opening
--- token. Register their matching terminators with both consumers.
+---Literal operators such as %Q{...} and qq(...) are part of the opening
+---token. Register their matching terminators with both consumers.
+---@param spec table
+---@param prefixes table
+---@param pairs table
+---@param active boolean|function
 function M.paired(spec, prefixes, pairs, active)
   local rule = spec.interpolation[1]
   rule.closing = rule.closing or {}
@@ -17,8 +23,13 @@ function M.paired(spec, prefixes, pairs, active)
   end
 end
 
--- A labelled multiline string has a dynamic closing delimiter. Only
--- search a bounded distance and never evaluate the delimiter as code.
+---A labelled multiline string has a dynamic closing delimiter. Only
+---search a bounded distance and never evaluate the delimiter as code.
+---@param doc core.doc
+---@param line integer
+---@param col integer
+---@param pattern string
+---@param terminator function
 function M.labelled(doc, line, col, pattern, terminator)
   for first = line - 1, math.max(line - 96, 1), -1 do
     local source = doc.lines[first]
@@ -42,12 +53,18 @@ function M.labelled(doc, line, col, pattern, terminator)
   end
 end
 
--- A named heredoc is code only if the label identifies a known language.
--- The host owns both markers and keeps its ordinary heredoc semantics.
+---A named heredoc is code only if the label identifies a known language.
+---The host owns both markers and keeps its ordinary heredoc semantics.
+---@param pattern string
+---@param terminator function
 function M.heredoc(pattern, terminator)
-  local Languages = require "plugins.slp.languages"
+  local Languages = require "plugins.slp.protocol.languages"
   return {
     labels = true,
+    ---Project the labelled heredoc body until its closing marker.
+    ---@param text string
+    ---@param state? table
+    ---@param emit function
     scan = function(_, text, state, emit)
       if state then
         if text:match(state.close) then return end

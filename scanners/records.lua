@@ -1,11 +1,19 @@
--- Line-oriented declarations. The native lexer decides where comments,
--- code and strings start. Match only records beginning at a visible token.
+---Line-oriented declarations. The native lexer decides where comments,
+---code and strings start. Match only records beginning at a visible token.
+
 local M = {}
 
--- Complete a whole word only in designated positions on a line. The
--- caller supplies a one-character Lua pattern and the valid left contexts.
+---Complete a whole word only in designated positions on a line. The
+---caller supplies a one-character Lua pattern and the valid left contexts.
+---@param character string
+---@param contexts table
+---@param minimum integer
 function M.word_site(character, contexts, minimum)
   local prefix, suffix = "(" .. character .. "+)$", "^" .. character .. "*()"
+  ---@param doc core.doc
+  ---@param line integer
+  ---@param col integer
+  ---@param blocked? boolean
   return function(_, _, doc, line, col, _, blocked)
     if blocked then return end
     local text = doc.lines[line]
@@ -42,6 +50,9 @@ local styles = {
 local Fences = require "plugins.slp.scanners.fences"
 local Tree = require "plugins.slp.scanners.structured"
 
+---Emit matching records with the configured hierarchy and source ranges.
+---@param s slp.scanner
+---@param spec table
 function M.extract(s, spec)
   local style, patterns = spec.style, spec.records or styles[spec.style] or {}
   if spec.extra_records then
@@ -57,6 +68,10 @@ function M.extract(s, spec)
   local levels, blocks = spec.levels, spec.record_blocks
   local stack, skipped, parent = {}, 0
   local last, pending, start, after, fence
+  ---Place a record at its declared nesting level.
+  ---@param tag slp.tag
+  ---@param level? integer
+  ---@param path? string
   local function push(tag, level, path)
     if #stack == Tree.limit then
       skipped = skipped + 1
@@ -69,6 +84,9 @@ function M.extract(s, spec)
       or tag
       or parent
   end
+  ---Close the active section at this boundary.
+  ---@param token slp.token
+  ---@param before? boolean|slp.token
   local function close(token, before)
     if skipped > 0 then
       skipped = skipped - 1
@@ -83,6 +101,9 @@ function M.extract(s, spec)
     end
     stack[#stack], parent = nil, frame.parent
   end
+  ---Match the line against the configured record patterns.
+  ---@param t slp.token
+  ---@param text string
   local function record(t, text)
     for _, rule in ipairs(patterns) do
       local pos, value, params = (s.rules.fold and text:lower() or text):match(

@@ -1,3 +1,5 @@
+---Describe Lox functions and classes with the shared code scanner.
+
 return require("plugins.slp.scanners.language").build {
   construction = {
     kinds = { "class" },

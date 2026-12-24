@@ -1,3 +1,7 @@
+---Organize INI assignments by section.
+
+---Limit property interpolation to the optional section prefix.
+---@param body string
 local function property(body)
   local scope, name = body:match("^([%w_.%-]+):([%w_.%-]*)$")
   if not name then name = body:match("^[%w_.%-]*$") end

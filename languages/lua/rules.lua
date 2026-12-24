@@ -1,10 +1,15 @@
+---Scan Lua tables, module exports and lexical bindings with LuaLS annotations.
+
 local Resolve = require "plugins.slp.languages.lua.resolve"
 local Types = require "plugins.slp.languages.lua.types"
 local Doc = require "plugins.slp.languages.lua.annotations"
-local Imports = require "plugins.slp.imports"
+local Imports = require "plugins.slp.analysis.imports"
 
 local comments = require "plugins.slp.languages.lua.comments"
 
+---Offer a table initializer as the target of a class or enum annotation.
+---@param tag slp.tag
+---@param add function
 local function table_name(tag, add)
   if
     tag.declaration
@@ -17,6 +22,11 @@ end
 
 comments.tags.class.target = table_name
 comments.tags.enum.target = table_name
+
+---Offer fields belonging to the table after a field annotation.
+---@param tag slp.tag
+---@param add function
+---@param tags slp.tag[]
 comments.tags.field.target = function(tag, add, tags)
   if tag.signature then return end
   for _, field in ipairs(tags) do
@@ -52,20 +62,32 @@ local rules = {
   embeddings = {
     {
       open = "%-%-%[(=*)%[",
+      ---Derive the embedded language and closing pattern from the opening
+      ---delimiter.
+      ---@param equals string
       resolve = function(equals) return nil, "%]" .. equals .. "%]" end,
     },
     { open = "%-%-", close = "\n" },
     {
       open = "%f[%w_]ffi%s*%.%s*cdef%s*%(?%s*%[(=*)%[",
+      ---Derive the embedded language and closing pattern from the opening
+      ---delimiter.
+      ---@param equals string
       resolve = function(equals) return "C", "%]" .. equals .. "%]" end,
     },
     {
       open = "%f[%w_]ffi%s*%.%s*cdef%s*%(?%s*(['\"])",
+      ---Derive the embedded language and closing pattern from the opening
+      ---delimiter.
+      ---@param quote string
       resolve = function(quote) return "C", quote end,
       escape = "\\",
     },
     {
       open = "%[(=*)%[",
+      ---Derive the embedded language and closing pattern from the opening
+      ---delimiter.
+      ---@param equals string
       resolve = function(equals) return nil, "%]" .. equals .. "%]" end,
     },
     { open = '"', close = '"', escape = "\\" },
@@ -85,6 +107,9 @@ local rules = {
     ["local"] = Imports.require_call,
     require = Imports.require_call,
     name = Imports.require_call,
+    ---Record the module or file named by this import form.
+    ---@param text string
+    ---@param add function
     ["return"] = function(text, add)
       local spec = text:match("^%s*return%s+require%s*%(?%s*['\"]([^'\"]+)")
       if spec then add(spec, nil, nil, nil, true) end
@@ -122,7 +147,11 @@ local rules = {
   },
 }
 
--- A record constructor can bind a key and read a local of the same name.
+---A record constructor can bind a key and read a local of the same name.
+---@param lines string[]
+---@param line integer
+---@param col integer
+---@param name string
 function rules.reference_filter(lines, line, col, name)
   local text = lines[line]
   if not text:find("^%s*=[^=]", col + #name) then return end
@@ -131,10 +160,16 @@ function rules.reference_filter(lines, line, col, name)
   if before:match("[{,]%s*$") then return false end
 end
 
+---Check the annotation metadata for a module marked as a meta file.
+---@param tag slp.tag
 local function meta(tag)
   return tag.extra and tag.extra.annotation and tag.extra.annotation.meta
 end
 
+---Compute module search paths for a require expression.
+---@param index slp.index
+---@param spec string
+---@param paths table
 function rules.module_paths(index, spec, paths)
   local named = {}
   if spec ~= "_" then
@@ -155,6 +190,8 @@ function rules.module_paths(index, spec, paths)
   return paths
 end
 
+---Find the source position associated with a module name.
+---@param tag slp.tag
 function rules.source_location(tag)
   local data = tag.extra and tag.extra.annotation
   local text = data and data.source
@@ -175,19 +212,25 @@ function rules.source_location(tag)
   return path:gsub("[/\\]", PATHSEP), tonumber(line) or 1, tonumber(col) or 1
 end
 
--- Parentheses can close after an inline assertion. Confirm the delimiter
--- with the native tokenizer before interpreting source text as a type.
+---Parentheses can close after an inline assertion. Confirm the delimiter
+---with the native tokenizer before interpreting source text as a type.
+---@param prefix string
+---@param query slp.query
+---@param stop integer
 function rules.receiver_annotation(prefix, query, stop)
   if not prefix:find("@as", 1, true) then return end
   local first, body = prefix:match("()%-%-%[=*%[@as%s+(.+)%]=*%]%s*%)*%s*$")
   if not first then return end
-  local Scanner = require "plugins.slp.scanner"
+  local Scanner = require "plugins.slp.scanners.scanner"
   local raw =
     Scanner.comment_at(rules, query.doc, query.line, stop - #prefix + first)
   local value = raw and Types.read(body)
   return value and value.text
 end
 
+---Build a qualified Lua member name from its enclosing scope.
+---@param s slp.scanner
+---@param name slp.token
 local function qualified(s, name)
   local parts, operator = {}
   while
@@ -201,9 +244,11 @@ local function qualified(s, name)
   return name, #parts > 0 and table.concat(parts, ".") or nil, operator
 end
 
--- A wrapper may take an options literal and return the initialized object.
--- Only treat that literal as part of an annotated class when its first
--- named field also appears in the class contract.
+---A wrapper may take an options literal and return the initialized object.
+---Only treat that literal as part of an annotated class when its first
+---named field also appears in the class contract.
+---@param s slp.scanner
+---@param fields table
 local function class_initializer(s, fields)
   if s:peek().text ~= "=" then return end
   if s:peek(2).text == "{" then return true end
@@ -222,12 +267,18 @@ local function class_initializer(s, fields)
     and s:peek(i + 2).text == "="
 end
 
+---Extract Lua declarations, references and documentation from the token
+---stream.
+---@param s slp.scanner
 function rules.extract(s)
   local doc = {}
   local tables, functions, pending = {}, {}
   local declared, exact = {}, {}
   local bindings = {}
   local assigned
+  ---Link a class annotation to its declared table.
+  ---@param tag slp.tag
+  ---@param scope? string
   local function declare_class(tag, scope)
     local fields = Doc.class(doc, s, tag, scope)
     if doc.info.exact then exact[scope] = fields end
@@ -235,6 +286,10 @@ function rules.extract(s)
       declared[scope], pending = fields, scope
     end
   end
+  ---Record a name at its declaration site in the current scope.
+  ---@param name slp.token
+  ---@param kind string
+  ---@param position? integer
   local function binding(name, kind, position)
     local tag = s:emit(name, doc.class and "class" or kind)
     if #s.blocks == 0 then bindings[name.text] = true end
@@ -245,8 +300,10 @@ function rules.extract(s)
       Doc.bind(doc, s, tag, position or 1)
     end
   end
-  -- The shared scanner captures multiline calls at the equals sign, which
-  -- follows the last name. Every slot needs that same expression.
+  ---The shared scanner captures multiline calls at the equals sign, which
+  ---follows the last name. Every slot needs that same expression.
+  ---@param names table
+  ---@param kind string
   local function bind_list(names, kind)
     local tags = {}
     for position, name in ipairs(names) do
@@ -259,6 +316,11 @@ function rules.extract(s)
       end
     end
   end
+  ---Extract a function or method with its owner and access operator.
+  ---@param name slp.token
+  ---@param scope? string
+  ---@param operator? string
+  ---@param private? boolean
   local function callable(name, scope, operator, private)
     local tag = s:emit(name, scope and "method" or "function", scope)
     tag.operator = operator
@@ -453,8 +515,11 @@ function rules.extract(s)
   Doc.finish(doc, s)
 end
 
--- A table value does not inherit the functions of the global table library.
--- Retain the exact owner even if its children are added in another module.
+---A table value does not inherit the functions of the global table library.
+---Retain the exact owner even if its children are added in another module.
+---@param tag slp.tag
+---@param parent table
+---@param name string
 function rules.member_scope(tag, parent, name)
   if not tag then return parent .. "." .. name end
   if tag.typeref and tag.typeref ~= "table" and tag.typeref ~= "table?" then
@@ -467,9 +532,10 @@ function rules.member_scope(tag, parent, name)
   end
 end
 
--- LuaLS-style interfaces can name a module independently of its filename.
--- Only an explicit @meta name implies an import. Global libraries also use
--- @meta to mark the file as declaration-only.
+---LuaLS-style interfaces can name a module independently of its filename.
+---Only an explicit @meta name implies an import. Global libraries also use
+---@meta to mark the file as declaration-only.
+---@param s slp.scanner
 local function interface_header(s)
   local provider, requires
   for n = 1, math.min(32, #s.lines) do
@@ -488,6 +554,8 @@ local function interface_header(s)
   return provider, requires
 end
 
+---Finalize module and type information for an interface file.
+---@param s slp.scanner
 function rules.finish_interface(s)
   local provider, requires = interface_header(s)
   for _, tag in ipairs(s.tags) do
@@ -510,6 +578,10 @@ rules.factories = {
   setmetatable = { pattern = "^%(%s*%b{}%s*,%s*([%w_.]+)%s*%)$" },
 }
 
+---Return the module name from a literal, unqualified require call.
+---@param name string
+---@param arguments string
+---@param receiver? string
 function rules.call_symbol(name, arguments, receiver)
   if name == "require" and not receiver then
     return arguments:match("^%(%s*['\"]([%w_.]+)['\"]%s*%)$")
@@ -520,8 +592,9 @@ rules.returns = { keyword = "return", stop = "^(.-)%s+end%f[%W]" }
 rules.directory_modules = { init = true }
 rules.receiver_parameters = { self = true }
 
--- The declaration operator describes the stored function. At the call
--- site a colon supplies the first parameter, while a dot passes nothing.
+---The declaration operator describes the stored function. At the call
+---site a colon supplies the first parameter, while a dot passes nothing.
+---@param tag slp.tag
 local function runtime_member(tag)
   local data = tag.extra and tag.extra.annotation
   return not (data and (data.type_only or data.injected or data.meta))
@@ -531,6 +604,8 @@ rules.accessors = {
   ["."] = {
     allow = runtime_member,
     present = Resolve.present,
+    ---Select the receiver arguments to add or omit at this call site.
+    ---@param tag slp.tag
     arguments = function(tag)
       if
         tag.implicit
@@ -547,6 +622,8 @@ rules.accessors = {
     allow = runtime_member,
     present = Resolve.present,
     callable = true,
+    ---Select the receiver arguments to add or omit at this call site.
+    ---@param tag slp.tag
     arguments = function(tag)
       if
         tag.implicit

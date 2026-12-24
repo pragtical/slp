@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Recognize Bend declarations and module imports.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 local parse_import = Imports.literal("^%s*%w+%s+([%w_/%-]+)")
 
@@ -19,6 +21,8 @@ return require("plugins.slp.scanners.language").build {
       { "class", "type $name is $result:" },
       { "type", "law $name:" },
     },
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
     finish = function(tag)
       local scope, name = tag.name:match("^(.*)%.([^.]+)$")
       if name then

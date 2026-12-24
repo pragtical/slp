@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Configure AngelScript types, object members and namespace access.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 local contexts = {
   Imports.header('^%s*#%s*include%s*"()[^"\n]*()', { ['"'] = '"' }),
@@ -56,9 +58,16 @@ return require("plugins.slp.scanners.language").build {
         ["function"] = true,
         prototype = true,
       },
+      ---Refine the lookup to match the receiver before this operator.
+      ---@param query slp.query
+      ---@param index slp.index
+      ---@param receiver? string
       context = function(_, query, index, receiver)
         return index:can_access_protected(query, query.qualified or receiver)
       end,
+      ---Filter members for the active receiver and operator.
+      ---@param tag slp.tag
+      ---@param query slp.query
       allow = function(tag, query)
         return tag.kind == "enumerator"
           or query.access_context
@@ -70,6 +79,8 @@ return require("plugins.slp.scanners.language").build {
     extension = "as",
     comment = "///",
     ignore = "^[};]+$",
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "function" and tag.scope then tag.kind = "method" end
     end,

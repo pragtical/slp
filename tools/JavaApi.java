@@ -12,7 +12,9 @@ import java.util.zip.ZipEntry;
 import javax.lang.model.element.Modifier;
 import javax.tools.*;
 
+/** Exports public JDK declarations and their Javadoc as tab-separated records. */
 class JavaApi {
+  /** Converts inline Javadoc tags and markup into readable summaries. */
   static String clean(String value) {
     return value.replaceAll("(?i)<sup>(.*?)</sup>", "^($1)")
         .replaceAll("(?i)<sub>(.*?)</sub>", "_($1)")
@@ -29,10 +31,12 @@ class JavaApi {
         .replaceAll("\\s+", " ").replace("*/", "* /").trim();
   }
 
+  /** Joins and normalizes a sequence of documentation nodes. */
   static String text(List<? extends DocTree> nodes) {
     return clean(nodes.stream().map(Object::toString).collect(Collectors.joining()));
   }
 
+  /** Collects the description and supported block tags of one declaration. */
   static String docs(DocCommentTree doc) {
     if (doc == null) return "";
     String intro = text(doc.getFirstSentence());
@@ -53,15 +57,18 @@ class JavaApi {
     return String.join("\u001e", lines);
   }
 
+  /** Formats a type without source annotations or long package prefixes. */
   static String type(Tree tree) {
     return clean(tree.toString().replaceAll("@[\\w.]+(?:\\([^()]*\\))?\\s*", "")
         .replaceAll("\\b(?:[a-z]\\w*\\.)+([A-Z])", "$1"));
   }
 
+  /** Writes one record in the field order consumed by the Lua generator. */
   static void print(String... fields) {
     System.out.println(String.join("\t", fields));
   }
 
+  /** Reads exported packages from the selected JDK source archive. */
   public static void main(String[] args) throws Exception {
     var source = System.getenv("JDK_SOURCES");
     Path archive = source == null ? Path.of(System.getProperty("java.home"), "lib", "src.zip")

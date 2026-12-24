@@ -1,3 +1,5 @@
+---Identify Elixir expression regions in HEEx templates.
+
 return require("plugins.slp.scanners.language").build {
   embeddings = {
     base = "HTML",

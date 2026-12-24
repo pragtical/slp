@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Track MoonScript receiver binding in arrow functions.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 local lua = require "plugins.slp.languages.lua.rules"
 
 local parse_import = Imports.literal(
@@ -33,6 +35,8 @@ return require("plugins.slp.scanners.language").build {
     },
   },
   accessors = { ["."] = lua.accessors["."], ["\\"] = lua.accessors[":"] },
+  ---Identify the arrow form that binds the enclosing receiver.
+  ---@param s slp.scanner
   arrow_receiver = function(s)
     if s:peek().text == "=" and s:peek(2).text == ">" then return "self" end
   end,

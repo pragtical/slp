@@ -1,4 +1,7 @@
--- GCC and Clang print the effective include search order on stderr.
+---Discover system header roots and parse compiler include search output.
+
+---GCC and Clang print the effective include search order on stderr.
+---@param output string
 local function parse(output)
   local paths, active = {}, false
   for line in output:gmatch("[^\r\n]+") do
@@ -16,12 +19,19 @@ local function parse(output)
   return nil, "No compiler include search list found"
 end
 
+---@param dialect string
+---@param variable string
 return function(dialect, variable)
   return {
     literal = true,
     prefer_installed = true,
+    ---Discover dependency sources from the project's local package metadata.
+    ---@param project table
     packages = function(project)
       local triplet = project.getenv("VCPKG_DEFAULT_TRIPLET")
+      ---Locate an installed include tree beneath an SDK root.
+      ---@param base slp.location
+      ---@param name string
       local function installed(base, name)
         if triplet then
           base.add(name .. "/" .. triplet .. "/include")
@@ -35,8 +45,15 @@ return function(dialect, variable)
     end,
     children = true,
     relative = true,
+    ---Add search roots appropriate to the platform and environment.
+    ---@param add function
+    ---@param platform string
+    ---@param getenv function
+    ---@param variants? function
     roots = function(add, platform, getenv, variants)
       local windows = platform == "Windows"
+      ---List candidate subdirectories for a toolchain installation.
+      ---@param name string
       local function list(name)
         local value = getenv(name) or ""
         for path in value:gmatch(windows and "[^;]+" or "[^:]+") do

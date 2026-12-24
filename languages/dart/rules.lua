@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Configure Dart declarations, string fields and package imports.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
   file_paths = {
@@ -15,6 +17,9 @@ return require("plugins.slp.scanners.language").build {
     env = { "DART_SDK/lib", "FLUTTER_ROOT/bin/cache/dart-sdk/lib" },
     files = { "?" },
     relative = true,
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       local package, path = spec:match("^package:([%w_]+)/(.+)$")
       if package then
@@ -49,6 +54,9 @@ return require("plugins.slp.scanners.language").build {
     comment = "///",
     header = true,
     ignore = "^[};]+$",
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
+    ---@param item table
     finish = function(tag, item)
       if tag.kind == "function" and tag.scope then tag.kind = "method" end
       if tag.inherits then

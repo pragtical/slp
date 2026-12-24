@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Scan RISC-V labels and assembler include directives.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 local Records = require "plugins.slp.scanners.records"
 
 local rules = require("plugins.slp.scanners.language").build {

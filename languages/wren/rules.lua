@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Configure Wren declarations and imported modules.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 return require("plugins.slp.scanners.language").build {
   file_paths = {
@@ -22,6 +24,8 @@ return require("plugins.slp.scanners.language").build {
   interface = {
     extension = "wren",
     comment = "//",
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.documentation then
         local prose, result = tag.documentation:match("^(.-)\n@return (%w+)$")

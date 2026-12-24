@@ -1,5 +1,7 @@
-local Imports = require "plugins.slp.imports"
-local Locals = require "plugins.slp.locals"
+---Parse C declarations, preprocessor directives and header imports.
+
+local Imports = require "plugins.slp.analysis.imports"
+local Locals = require "plugins.slp.analysis.locals"
 local braces = require "plugins.slp.scanners.braces"
 local assembly = require("plugins.slp.languages.assembly_x86.rules").inline
 
@@ -45,8 +47,12 @@ rules.embeddings = {
   { open = "'", close = "'", escape = "\\" },
 }
 
--- Normalized types omit pointer qualifiers. Read the original declarator
--- for a local or parameter, leaving aliases and inferred values undecided.
+---Normalized types omit pointer qualifiers. Read the original declarator
+---for a local or parameter, leaving aliases and inferred values undecided.
+---@param part table
+---@param query slp.query
+---@param index slp.index
+---@param receiver? string
 function rules.pointer_access(part, query, index, receiver)
   if not part or part.call or part.operator or part.indexes then return end
   local tag = query.visible[part.name]
@@ -99,9 +105,13 @@ rules.contexts = {
 
 rules.imports = { directive = Imports.from_headers(rules.contexts, true) }
 
--- The first parentheses in 'API void (create)(int)' enclose the name.
--- A star outside that group belongs to the result, one inside declares
--- a pointer to a function. Leave ordinary calls and initializers alone.
+---The first parentheses in 'API void (create)(int)' enclose the name.
+---A star outside that group belongs to the result, one inside declares
+---a pointer to a function. Leave ordinary calls and initializers alone.
+---@param s slp.scanner
+---@param token slp.token
+---@param previous? slp.token
+---@param class? slp.tag
 function rules.grouped_declarator(s, token, previous, class)
   if previous and previous.text == "=" then return end
   local pointer = s:peek(2).text == "*" or s:peek(2).text == "&"
@@ -129,8 +139,9 @@ function rules.grouped_declarator(s, token, previous, class)
   return name
 end
 
--- Keep pointer and reference qualifiers when comparing overloads. A header
--- can leave a parameter unnamed or give it a different name from the body.
+---Keep pointer and reference qualifiers when comparing overloads. A header
+---can leave a parameter unnamed or give it a different name from the body.
+---@param tag slp.tag
 function rules.signature_key(tag)
   if tag.signature:sub(-1) ~= ")" then return end
   local args = {}
@@ -148,12 +159,16 @@ function rules.signature_key(tag)
   return table.concat(args, ",")
 end
 
+---Scan brace scopes with C declarators and preprocessing rules.
+---@param s slp.scanner
 function rules.extract(s) braces.extract(s, { type_first = true }) end
 
 rules.interface = {
   extension = "h",
   comment = "///",
   ignore = "^}[%w_ ]*;$",
+  ---Describe the import needed to use this declaration.
+  ---@param name string
   requirement = function(name)
     local header = name .. ".h"
     return {
@@ -162,6 +177,9 @@ rules.interface = {
       alternatives = name ~= "threads" and { "c" .. name } or nil,
     }
   end,
+  ---Normalize the captured interface declaration before indexing it.
+  ---@param tag slp.tag
+  ---@param item table
   finish = function(tag, item)
     if item.receiver and item.signature then
       tag.typeref = item.receiver .. " (*)" .. item.signature

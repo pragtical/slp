@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Configure typed shader declarations and GLSL preprocessing.
+
+local Search = require "plugins.slp.libraries.importsearch"
 local c = require "plugins.slp.languages.c.rules"
 
 return require("plugins.slp.scanners.language").build {
@@ -12,6 +14,8 @@ return require("plugins.slp.scanners.language").build {
     extension = "glsl",
     comment = "///",
     ignore = "^[};]+$",
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "function" and tag.scope then tag.kind = "method" end
     end,

@@ -1,4 +1,6 @@
-local Imports = require "plugins.slp.imports"
+---Scan JavaScript declarations and project embedded template languages.
+
+local Imports = require "plugins.slp.analysis.imports"
 local braces = require "plugins.slp.scanners.braces"
 
 local rules = braces.build("JavaScript", {
@@ -22,8 +24,11 @@ rules.loops = {
   },
 }
 
--- JSX and tagged templates return to JavaScript inside expression holes.
--- Reject comparisons and type arguments before entering markup.
+---JSX and tagged templates return to JavaScript inside expression holes.
+---Reject comparisons and type arguments before entering markup.
+---@param text string
+---@param i integer
+---@param path? string
 local function jsx_start(text, i, path)
   if path and path:lower():match("%.ts$") then return false end
   if not text:find("^<[a-zA-Z_$>]", i) then return false end
@@ -33,6 +38,13 @@ local function jsx_start(text, i, path)
     or before:match("%f[%w_]return%s*$")
 end
 
+---Project embedded source ranges using the current file format.
+---@param spec table
+---@param text string
+---@param previous table
+---@param emit function
+---@param line integer
+---@param path? string
 local function embedded(spec, text, previous, emit, line, path)
   if path and path:lower():match("%.astro$") then
     if line == 1 and text:match("^%-%-%-%s*$") then return { front = true } end
@@ -179,6 +191,8 @@ rules.receiver_union = {
 
 local member = {
   members = "receiver",
+  ---Filter members for the active receiver and operator.
+  ---@param tag slp.tag
   allow = function(tag)
     return tag.kind ~= "constructor"
       and (tag.kind ~= "method" or tag.name ~= "constructor")
@@ -186,8 +200,13 @@ local member = {
 }
 
 rules.accessors = { ["."] = member, ["?."] = member }
--- An explicit object key introduces a property even when a binding with
--- the same spelling is visible in the surrounding scope.
+
+---An explicit object key introduces a property even when a binding with
+---the same spelling is visible in the surrounding scope.
+---@param lines string[]
+---@param line integer
+---@param col integer
+---@param name string
 function rules.reference_filter(lines, line, col, name)
   local text = lines[line]
   if not text:find("^%s*:", col + #name) then return end
@@ -209,9 +228,14 @@ rules.file_paths = {
     "%f[%w_$]from%s*",
     exclude = "[%.%w_$]$",
     trailing = "[);]+%s*$",
+    ---Set search roots and insertion rules for this path operand.
+    ---@param paths table
+    ---@param raw string
     configure = function(paths, _, _, raw)
       if raw:find("[:\\#?]") or raw:find("^@") then return false end
       if paths.directory == "" then
+        ---Make a sibling import relative and preserve a parent directory.
+        ---@param name string
         paths.rewrite = function(name)
           return name == "../" and name or "./" .. name
         end
@@ -225,10 +249,16 @@ rules.file_paths = {
 rules.imports = {
   binding = Imports.require_call,
   require = Imports.require_call,
+  ---Record the module or file named by this import form.
+  ---@param text string
+  ---@param add function
   export = function(text, add)
     local spec = text:match("^%s*export%s+%*%s+from%s*['\"]([^'\"]+)")
     if spec then add(spec, nil, nil, nil, true) end
   end,
+  ---Record the module or file named by this import form.
+  ---@param text string
+  ---@param add function
   import = function(text, add)
     local list, spec =
       text:match("^%s*import%s+(.+)%s+from%s*['\"]([^'\"]+)['\"]")
@@ -261,10 +291,15 @@ rules.factories =
   { createElement = { receiver = "document", type = "HTMLElement" } }
 rules.returns = { keyword = "return", stop = "^(.-)%s*[;}]" }
 rules.literals = { array = "Array", object = "Object" }
+
+---Extract declarations using JavaScript's brace and function conventions.
+---@param s slp.scanner
 function rules.extract(s) braces.extract(s, { property_methods = true }) end
 
--- Functions can also expose properties and methods on the function object.
--- In interfaces, a top-level assignment declares a member of that object.
+---Functions can also expose properties and methods on the function object.
+---In interfaces, a top-level assignment declares a member of that object.
+---@param s slp.scanner
+---@param token slp.token
 function rules.declaration(s, token)
   if not s.interface or #s.blocks > 0 or token.role ~= "name" then return end
   local i = 1
@@ -293,7 +328,8 @@ function rules.declaration(s, token)
   end
 end
 
--- Template strings and function expressions have language-specific syntax.
+---Template strings and function expressions have language-specific syntax.
+---@param text string
 function rules.argument_type(text)
   if text:sub(1, 1) == "`" then return "string" end
   if
@@ -326,6 +362,8 @@ rules.interpolation = {
 
 rules.interface = {
   extension = "d.ts",
+  ---Choose a collision-free interface file name for this declaration.
+  ---@param name string
   filename = function(name)
     -- Keep primitive types distinct from constructors on case-insensitive disks.
     if name == "number" or name == "boolean" or name == "string" then
@@ -337,6 +375,8 @@ rules.interface = {
   ignore = "^[};]+$",
   explicit_constructors = true,
   preserve_documentation = true,
+  ---Normalize the captured interface declaration before indexing it.
+  ---@param tag slp.tag
   finish = function(tag)
     if tag.kind == "constructor" and tag.documentation then
       local details = {}
@@ -348,15 +388,18 @@ rules.interface = {
       if next(details) then
         tag.documentation = tag.documentation:match("^(.-)\n@param ")
         tag.parameters = {}
-        require("plugins.slp.locals").parameters(tag.signature, function(text)
-          local name = text:match("^%.?%.?%.?([%w_$]+)")
-          if name then
-            table.insert(
-              tag.parameters,
-              { name = name, documentation = details[name] }
-            )
+        require("plugins.slp.analysis.locals").parameters(
+          tag.signature,
+          function(text)
+            local name = text:match("^%.?%.?%.?([%w_$]+)")
+            if name then
+              table.insert(
+                tag.parameters,
+                { name = name, documentation = details[name] }
+              )
+            end
           end
-        end)
+        )
       end
     end
     if tag.kind == "object" and tag.inherits then

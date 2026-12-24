@@ -1,7 +1,10 @@
-local Search = require "plugins.slp.importsearch"
+---Locate Julia package source directories within local depots.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 -- A depot can hold several trees of the same package. Match the version
 -- in its Project.toml and skip ambiguous trees.
+---@param project slp.package_root
 return function(project)
   local manifest = project.read("Manifest.toml")
     or project.read("JuliaManifest.toml")
@@ -17,6 +20,8 @@ return function(project)
       if path then project.add(path .. "/src") end
     end
   end
+  ---Register installed Julia package versions from one depot.
+  ---@param dir string
   local function depot(dir)
     local base = project.at(dir)
     if not base then return end

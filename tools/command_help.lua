@@ -1,9 +1,16 @@
--- Convert a captured help page into inert interface data. Recognize the
--- aligned columns used by argparse, Cobra, clap and similar CLI formatters.
+---Convert a captured help page into inert interface data. Recognize the
+---aligned columns used by argparse, Cobra, clap and similar CLI formatters.
+
 local Help = {}
 
+---Normalize whitespace in a captured help field.
+---@param text string
 local function field(text) return text:gsub("%s+", " "):match("^%s*(.-)%s*$") end
 
+---Attach a description to each alias of an option.
+---@param options table
+---@param labels string
+---@param description string
 local function add_options(options, labels, description)
   for part in labels:gmatch("[^,]+") do
     local flag = part:match("^%s*([%-/]%-?[%w_?][%w_%.%-]*)")
@@ -11,6 +18,9 @@ local function add_options(options, labels, description)
   end
 end
 
+---Extract option and subcommand records from a captured help page.
+---@param name string
+---@param page string
 function Help.parse(name, page)
   assert(
     #page <= 1024 * 1024 and not page:find("%z"),
@@ -18,6 +28,7 @@ function Help.parse(name, page)
   )
   local result = { options = {}, subcommands = {} }
   local commands, pending, last, usage_block, continuation
+  ---Flush the current option with all continuation lines.
   local function finish()
     if not last then return end
     local desc = field(table.concat(last.lines, " ")):gsub("^=%s+", "")
@@ -80,6 +91,11 @@ function Help.parse(name, page)
   return result
 end
 
+---Write sorted choices and any nested command groups.
+---@param lines string[]
+---@param kind string
+---@param group table
+---@param children? table
 local function entries(lines, kind, group, children)
   local names = {}
   for name in pairs(group) do
@@ -94,6 +110,10 @@ local function entries(lines, kind, group, children)
   end
 end
 
+---Render a command help page as a library interface.
+---@param name string
+---@param page table
+---@param children? table
 function Help.render(name, page, children)
   assert(name:match("^[%a][%w_%-%.]*$"), "Invalid command name")
   local lines = {

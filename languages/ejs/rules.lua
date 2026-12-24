@@ -1,3 +1,5 @@
+---Project JavaScript expressions from EJS templates.
+
 local js = require "plugins.slp.languages.javascript.rules"
 
 return require("plugins.slp.scanners.language").build {

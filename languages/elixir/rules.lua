@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Recognize Elixir module declarations and dependency imports.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 local Strings = require "plugins.slp.scanners.strings"
 
 local parse_import = Imports.literal("^%s*%w+%s+([%w_.]+)")
@@ -19,6 +21,9 @@ local spec = {
     unix = { "/usr/lib/elixir/lib/elixir", "/usr/local/lib/elixir/lib/elixir" },
     files = { "lib/?.ex", "?.ex" },
     relative = true,
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       local path = Search.dotted(spec)
       if path then return (path:gsub("(%l)(%u)", "%1_%2"):lower()) end

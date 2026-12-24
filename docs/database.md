@@ -290,7 +290,7 @@ project symbols.
 
 ## Schema
 
-[database.lua](../database.lua) defines the schema. SQLite's
+[database.lua](../index/database.lua) defines the schema. SQLite's
 `application_id` is `0x534c5044` and `user_version` is 1.
 
 | Table | Contents |
@@ -317,7 +317,7 @@ Use a read-only connection to inspect the saved snapshot. In Pragtical,
 the following query reports counts for each indexed language.
 
 ```lua
-local Database = require "plugins.slp.database"
+local Database = require "plugins.slp.index.database"
 local conn = assert(Database.connect(require("core").projects[1].path))
 for row in assert(conn:query([[
   SELECT language, count(*) AS files, sum(count) AS symbols

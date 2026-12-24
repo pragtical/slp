@@ -1,4 +1,8 @@
 -- mod-version:3.16
+
+---Register SLP with Pragtical and connect editor commands to the active
+---workspace.
+
 local core = require "core"
 local common = require "core.common"
 local config = require "core.config"
@@ -7,13 +11,13 @@ local keymap = require "core.keymap"
 local style = require "core.style"
 local DocView = require "core.docview"
 local StatusView = require "core.statusview"
-local Icons = require "plugins.slp.icons"
-local Languages = require "plugins.slp.languages"
-local Workspace = require "plugins.slp.workspace"
-local Database = require "plugins.slp.database"
-local Navigation = require "plugins.slp.navigation"
-local Hints = require "plugins.slp.hints"
-local Outline = require "plugins.slp.outline"
+local Icons = require "plugins.slp.ui.icons"
+local Languages = require "plugins.slp.protocol.languages"
+local Workspace = require "plugins.slp.index.workspace"
+local Database = require "plugins.slp.index.database"
+local Navigation = require "plugins.slp.ui.navigation"
+local Hints = require "plugins.slp.ui.hints"
+local Outline = require "plugins.slp.ui.outline"
 
 local outline
 
@@ -66,6 +70,8 @@ config.plugins.slp = common.merge({
       type = "toggle",
       default = false,
       description = "Keep document symbols in the right sidebar. When disabled, open them in a floating view.",
+      ---Move the outline when the dock setting changes.
+      ---@param docked boolean
       on_apply = function(docked)
         if outline then outline:set_docked(docked) end
       end,
@@ -107,11 +113,14 @@ outline = Outline(workspace, navigation)
 hints:install()
 core.add_thread(function() workspace:run() end)
 
+---Select an editable document view for commands requiring source text.
 local function editor()
   local view = core.active_view
   return view and view:is(DocView) and not view.doc.binary, view
 end
 
+---Open a picker for the references recorded in the active document.
+---@param view core.docview
 local function document_references(view)
   workspace:activate(view.doc)
   local file = workspace:document_file(view.doc)
@@ -122,15 +131,22 @@ local function document_references(view)
   end
 end
 
+---Choose automatic detection or a language override for the active document.
+---@param view core.docview
 local function select_language(view)
   local choices = Languages.list()
   table.insert(choices, 1, "Automatic")
   core.command_view:enter("Symbol rules for this document", {
     typeahead = false,
+    ---Filter the available languages without changing the active document.
+    ---@param text string
     suggest = function(text)
       return text == "" and choices or common.fuzzy_match(choices, text)
     end,
+    ---Require a listed language before applying an override.
+    ---@param item? table
     validate = function(_, item) return item ~= nil end,
+    ---@param item table
     submit = function(_, item)
       view.doc.slp_language = item.text ~= "Automatic" and item.text or nil
       workspace:activate(view.doc)
@@ -139,69 +155,95 @@ local function select_language(view)
 end
 
 command.add(editor, {
+  ---@param view core.docview
   ["slp:edit-definitions"] = function(view) libraries:edit(view.doc) end,
+  ---@param view core.docview
   ["slp:get-tags"] = function(view) libraries:request(view) end,
+  ---@param view core.docview
   ["slp:update-language-tags"] = function(view)
     libraries:request(view, "update")
   end,
+  ---@param view core.docview
   ["slp:remove-library"] = function(view) libraries:remove(view) end,
   ["slp:select-language"] = select_language,
+  ---@param view core.docview
   ["slp:goto-definition"] = function(view) navigation:definition(view.doc) end,
+  ---@param view core.docview
   ["slp:goto-implementation"] = function(view)
     navigation:definition(view.doc, "implementation")
   end,
+  ---@param view core.docview
   ["slp:goto-type-definition"] = function(view)
     navigation:definition(view.doc, "type")
   end,
+  ---@param view core.docview
   ["slp:toggle-declaration-implementation"] = function(view)
     navigation:project_query(view.doc, "toggle")
   end,
+  ---@param view core.docview
   ["slp:switch-header-source"] = function(view)
     navigation:project_query(view.doc, "file")
   end,
+  ---@param view core.docview
   ["slp:goto-definition-under-cursor"] = function(view)
     local mouse = core.root_view.mouse
     local line, col = view:resolve_screen_position(mouse.x, mouse.y)
     navigation:definition(view.doc, nil, line, col)
   end,
+  ---@param view core.docview
   ["slp:show-signature"] = function(view) hints:signature(view) end,
+  ---@param view core.docview
   ["slp:show-symbol-info"] = function(view) hints:info(view) end,
+  ---@param view core.docview
   ["slp:show-symbol-info-in-tab"] = function(view) hints:info(view, nil, true) end,
+  ---Open the document outline and focus its search field.
   ["slp:view-document-symbols"] = function() outline:open(outline.filter) end,
   ["slp:view-document-references"] = document_references,
+  ---@param view core.docview
   ["slp:find-references"] = function(view) navigation:project_query(view.doc) end,
+  ---@param view core.docview
   ["slp:preview-rename"] = function(view)
     navigation:project_query(view.doc, "rename")
   end,
+  ---@param view core.docview
   ["slp:find-calls"] = function(view)
     navigation:project_query(view.doc, "tagged")
   end,
+  ---@param view core.docview
   ["slp:view-call-hierarchy"] = function(view)
     navigation:project_query(view.doc, "hierarchy")
   end,
+  ---Give the outline keyboard focus.
   ["slp:focus-symbols-tree"] = function() outline:open(outline.tree) end,
 })
 
 command.add(
   function() return not outline.floating or outline:is_visible() or editor() end,
   {
+    ---Toggle the current outline presentation.
     ["slp:toggle-symbols-tree"] = function() outline:toggle() end,
   }
 )
 
 command.add(function() return #navigation.history > 0 end, {
+  ---Return to the previous source location.
   ["slp:go-back"] = function() navigation:back() end,
 })
 if hints.autocomplete then
   command.add(editor, {
+    ---@param view core.docview
     ["slp:complete"] = function(view) hints:complete(view, true) end,
   })
 end
+
+---Find the project root used by the database command.
 local function current_project()
   local project, opened = core.current_project()
   if opened then return project end
 end
 
+---Confirm the scope of database deletion before starting a worker.
+---@param all boolean
 local function confirm_delete(all)
   if workspace.deletion then return end
   local project = current_project()
@@ -232,23 +274,29 @@ local function confirm_delete(all)
 end
 
 command.add(nil, {
+  ---Ask before removing the active project index.
   ["slp:delete-current-project-symbol-database"] = function()
     confirm_delete(false)
   end,
+  ---Ask before removing every project index.
   ["slp:delete-all-symbol-databases"] = function() confirm_delete(true) end,
+  ---Reload language metadata and refresh active sessions.
   ["slp:reload-definitions"] = function()
     if libraries:reload() then
       workspace:rebuild()
       core.log("Reloaded SLP definitions")
     end
   end,
+  ---Search symbols across the active workspace.
   ["slp:find-workspace-symbol"] = function()
     navigation:pick("Workspace symbols")
   end,
+  ---Request a fresh scan for the language at the caret.
   ["slp:rebuild-index"] = function()
     local active, view = editor()
     workspace:rebuild_index(active and view.doc)
   end,
+  ---Report indexing progress and the number of known symbols.
   ["slp:status"] = function()
     if workspace.rebuild_request then
       return core.log("SLP · Detecting language for rebuild")
@@ -326,6 +374,10 @@ keymap.add {
 }
 if hints.autocomplete then keymap.add { ["ctrl+space"] = "slp:complete" } end
 local menu = {}
+
+---Add a labeled SLP command to the Tools menu.
+---@param name string
+---@param label? string
 local function item(name, label)
   local id = "slp:" .. name
   if command.map[id] then
@@ -346,6 +398,7 @@ item("show-symbol-info-in-tab", "Symbol Information in Tab")
 item("view-document-symbols", "Document Symbols...")
 item("find-workspace-symbol", "Find Workspace Symbol...")
 item("toggle-symbols-tree", "Symbols Tree")
+---Reflect the current tree visibility when the menu opens.
 menu[#menu].checked = function() return outline:is_visible() end
 item("focus-symbols-tree", "Focus Symbols Tree")
 item("select-language", "Select Language for Document...")
@@ -394,8 +447,11 @@ end
 core.status_view:add_item {
   name = "slp:symbols",
   alignment = StatusView.Item.RIGHT,
+  ---Show the shortcut only when the outline floats.
   predicate = function() return outline.floating and editor() end,
   command = "slp:view-document-symbols",
+  ---Look up the binding each time the icon is displayed.
+  ---@param item table
   get_item = function(item)
     local binding = keymap.get_binding(item.command)
     item.tooltip = binding and "Document Symbols (" .. binding .. ")"
@@ -408,12 +464,14 @@ core.status_view:add_item {
 core.status_view:add_item {
   name = "slp:library",
   alignment = StatusView.Item.RIGHT,
+  ---Show download progress only for the active language.
   predicate = function()
     local active, view = editor()
     if not active or view.doc.lsp_open then return false end
     local db = libraries:get(view.doc)
     return db and libraries.busy[db.language] ~= nil
   end,
+  ---Name the catalog being fetched.
   get_item = function()
     local active, view = editor()
     local language = active and libraries:language(view.doc)
@@ -425,6 +483,7 @@ core.status_view:add_item {
 core.status_view:add_item {
   name = "slp:index",
   alignment = StatusView.Item.RIGHT,
+  ---Keep idle workspaces out of the status bar.
   predicate = function()
     return workspace.deletion ~= nil
       or workspace.rebuild_request ~= nil
@@ -434,6 +493,7 @@ core.status_view:add_item {
       or navigation.request and navigation.request.visible
       or false
   end,
+  ---Describe the active operation or its most recent failure.
   get_item = function()
     if workspace.deletion then
       return { style.dim, "Deleting symbol databases…" }

@@ -1,3 +1,5 @@
+---Configure the data scanner for MARTe configuration files.
+
 return require("plugins.slp.scanners.language").build {
   record_blocks = { open = "{", close = "}" },
   records = {

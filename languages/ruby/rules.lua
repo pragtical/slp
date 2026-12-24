@@ -1,9 +1,14 @@
-local Search = require "plugins.slp.importsearch"
+---Describe Ruby declarations, imports and interpolated expressions.
+
+local Search = require "plugins.slp.libraries.importsearch"
 local Strings = require "plugins.slp.scanners.strings"
-local Imports = require "plugins.slp.imports"
+local Imports = require "plugins.slp.analysis.imports"
 
 local member = { members = "receiver" }
 local heredoc = [=[<<[%-%~]?(["'`]?)([%a_][%w_]*)%1%s*;?%s*$]=]
+
+---Find the matching terminator for a Ruby literal.
+---@param id string
 local function terminator(id) return "^%s*" .. id .. "%s*$" end
 
 local spec = {
@@ -18,6 +23,8 @@ local spec = {
       "%f[%w_]require%s*%(?%s*",
       reject = "#%{",
       trailing = "%)%s*$",
+      ---Set search roots and insertion rules for this path operand.
+      ---@param partial string
       configure = function(_, partial) return partial:find("^%.%.?/") ~= nil end,
     },
   },
@@ -25,6 +32,9 @@ local spec = {
     packages = require "plugins.slp.languages.ruby.gems",
     literal = Search.members("rb"),
     env = { "RUBYLIB" },
+    ---Add search roots appropriate to the platform and environment.
+    ---@param platform string
+    ---@param variants? function
     roots = function(_, platform, _, variants)
       if variants and platform ~= "Windows" then
         variants("/usr/local/lib/ruby", "^%d+%.%d+%.%d+$")
@@ -33,6 +43,9 @@ local spec = {
     end,
     files = { "?" },
     relative = true,
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       if spec:match("%.rb$") then return spec end
       return { spec .. ".rb", "lib/" .. spec .. ".rb" }
@@ -51,6 +64,8 @@ local spec = {
     extension = "rbs",
     comment = "#",
     ignore = "^end$",
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "class" and tag.name:find("::", 1, true) then
         local owner, name = tag.name:match("^(.*)::([%w_]+)$")
@@ -78,6 +93,9 @@ local spec = {
     skip = { ["nil"] = true },
   },
   static_scopes = { object = true },
+  ---Check whether this keyword introduces a type scope.
+  ---@param word string
+  ---@param s slp.scanner
   type_block = function(word, s)
     if word ~= "class" or s:peek().text ~= "<" then return end
     if s:peek(2).text == "<" and s:peek(3).text == "self" then
@@ -88,6 +106,8 @@ local spec = {
     end
   end,
   library_static = false,
+  ---Identify a type member from the source declaration.
+  ---@param tag slp.tag
   is_static = function(tag)
     if tag.declaration then
       return tag.declaration:match("def%s+[%w_]+%.") ~= nil
@@ -171,6 +191,10 @@ local delimiters = {
 Strings.paired(spec, { "%Q", "%W", "%x" }, delimiters, true)
 Strings.paired(spec, { "%q", "%w" }, delimiters, false)
 
+---Limit string completion to Ruby interpolation contexts.
+---@param doc core.doc
+---@param line integer
+---@param col integer
 function spec.string_context(doc, line, col)
   local quote, body = Strings.labelled(doc, line, col, heredoc, terminator)
   if quote == "'" or quote == false then return false end

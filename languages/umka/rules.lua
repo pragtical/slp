@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Configure Umka declarations and module requirements.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
   file_paths = { { "%f[%w_]import%s+", quotes = '"' } },
@@ -6,6 +8,9 @@ return require("plugins.slp.scanners.language").build {
     literal = Search.members("um"),
     files = { "?" },
     relative = true,
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       if spec:match("%.um$") then return spec end
       return spec .. ".um"
@@ -22,6 +27,8 @@ return require("plugins.slp.scanners.language").build {
   interface = {
     extension = "um",
     comment = "//",
+    ---Describe the import needed to use this declaration.
+    ---@param name string
     requirement = function(name)
       if name ~= "intrinsics" then
         return { module = name, statement = 'import "' .. name .. '.um"' }
@@ -42,6 +49,10 @@ return require("plugins.slp.scanners.language").build {
       { "property", "$name: $result" },
       { "constant", "$name = $result" },
     },
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
+    ---@param item table
+    ---@param stem string
     finish = function(tag, item, stem)
       if item.arguments then
         tag.scope = item.arguments:match("([%w_]+)$")

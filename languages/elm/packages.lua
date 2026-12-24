@@ -1,5 +1,8 @@
-local Search = require "plugins.slp.importsearch"
+---Translate Elm packages and module names into candidate source paths.
 
+local Search = require "plugins.slp.libraries.importsearch"
+
+---@param project slp.package_root
 return function(project)
   local config = Search.json(project.read("elm.json"))
   local deps = config.dependencies

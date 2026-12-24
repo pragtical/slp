@@ -1,5 +1,8 @@
+---Describe Javadoc tags, argument targets and usage examples.
+
 -- Javadoc, KDoc and Scaladoc share the name-first parameter syntax.
 -- Each package gets its own tag table for dialect-specific additions.
+---@param tags table
 return function(tags)
   tags = tags or {}
   tags.param = {

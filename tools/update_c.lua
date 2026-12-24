@@ -1,11 +1,15 @@
--- Rebuild the families of related C declarations in the main header stubs.
--- Inventory and type conventions follow WG14 N3220, clauses 7.3, 7.17,
--- 7.18 and 7.27. Keep the generated reference supplements separate.
+---Rebuild the families of related C declarations in the main header stubs.
+---Inventory and type conventions follow WG14 N3220, clauses 7.3, 7.17,
+---7.18 and 7.27. Keep the generated reference supplements separate.
+
 local dir = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(dir .. "generator.lua")
 local root = gen.languages .. "/c/libraries/stdlib/"
 local lines = {}
 
+---Append a documented declaration to the current header.
+---@param declaration string
+---@param summary string
 local function emit(declaration, summary)
   local line = "///"
   for word in summary:gmatch("%S+") do
@@ -20,6 +24,8 @@ local function emit(declaration, summary)
   lines[#lines + 1] = ""
 end
 
+---Emit the standard version macro for a header.
+---@param header string
 local function version(header)
   emit(
     "#define __STDC_VERSION_" .. header:upper() .. "_H__",
@@ -29,6 +35,8 @@ local function version(header)
   )
 end
 
+---Write the current header and prepare for the next one.
+---@param name string
 local function write(name)
   gen.write(root .. name .. ".h", table.concat(lines, "\n"))
   lines = {}
@@ -59,6 +67,7 @@ local complex = {
   proj = "Project onto the Riemann sphere. Infinite inputs map to positive real infinity with signed imaginary zero.",
 }
 
+---Emit complex number types, macros and operations.
 local function complex_header()
   version("complex")
   for _, item in ipairs {
@@ -119,6 +128,7 @@ local function complex_header()
   write("complex")
 end
 
+---Write the bit manipulation interfaces and type-specific variants.
 local function bits()
   version("stdbit")
   for _, order in ipairs { "LITTLE", "BIG" } do
@@ -216,6 +226,7 @@ local function bits()
   write("stdbit")
 end
 
+---Document the atomic types, constants and operations.
 local function atomics()
   version("stdatomic")
   local types = {
@@ -446,8 +457,14 @@ local function atomics()
   write("stdatomic")
 end
 
+---Emit type-generic mathematical functions.
 local function generic_math()
   version("tgmath")
+  ---Emit a function-like macro with its arguments and standard version.
+  ---@param name string
+  ---@param summary string
+  ---@param args? string
+  ---@param version? string
   local function macro(name, summary, args, version)
     emit(
       "#define " .. name .. "(" .. (args or "x") .. ")",
@@ -475,7 +492,7 @@ local function generic_math()
   end
   -- Common real-valued functions already have individual documentation
   -- in math.h. Add the dispatch rule to the same description.
-  local Scanner = require "plugins.slp.scanner"
+  local Scanner = require "plugins.slp.scanners.scanner"
   local Reader = require "plugins.slp.scanners.interface"
   local syntax = require("plugins.slp.languages.c.rules").interface
   local functions = {}

@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Organize TeX commands by section and resolve included files.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
   file_paths = {
@@ -11,6 +13,8 @@ return require("plugins.slp.scanners.language").build {
     },
   },
   import_search = Search.new {
+    ---Discover dependency sources from the project's local package metadata.
+    ---@param project table
     packages = function(project)
       project.add("texmf/tex/latex", nil, ".")
       local root = project.getenv("TEXMFHOME")
@@ -23,6 +27,9 @@ return require("plugins.slp.scanners.language").build {
     env = { "TEXINPUTS" },
   },
   imports = {
+    ---Record the module or file named by this import form.
+    ---@param text string
+    ---@param add function
     ["\\"] = function(text, add)
       local command, body = text:match("^%s*\\(%a+)%s*{([^}]+)}")
       if
@@ -42,17 +49,17 @@ return require("plugins.slp.scanners.language").build {
     {
       open = "\\begin%s*{minted}%s*%b[]%s*{([%w_+#%-]+)}",
       close = "\\end%s*{minted}",
-      resolve = require("plugins.slp.languages").resolve,
+      resolve = require("plugins.slp.protocol.languages").resolve,
     },
     {
       open = "\\begin%s*{minted}%s*{([%w_+#%-]+)}",
       close = "\\end%s*{minted}",
-      resolve = require("plugins.slp.languages").resolve,
+      resolve = require("plugins.slp.protocol.languages").resolve,
     },
     {
       open = "\\begin%s*{lstlisting}%s*%[[^%]]-language%s*=%s*([%w_+#%-]+)[^%]]*%]",
       close = "\\end%s*{lstlisting}",
-      resolve = require("plugins.slp.languages").resolve,
+      resolve = require("plugins.slp.protocol.languages").resolve,
     },
     {
       open = "\\begin%s*{luacode%*?}",
@@ -62,6 +69,8 @@ return require("plugins.slp.scanners.language").build {
   },
   prose = true,
   levels = {
+    ---Read the section name and its place in the outline.
+    ---@param text string
     section = function(text)
       local command = text:match("^\\(%a+)")
       return ({

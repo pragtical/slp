@@ -1,3 +1,5 @@
+---Index environment assignments by variable name.
+
 return require("plugins.slp.scanners.language").build {
   interpolation = {
     {

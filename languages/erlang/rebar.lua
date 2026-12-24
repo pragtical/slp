@@ -1,6 +1,10 @@
-local Search = require "plugins.slp.importsearch"
+---Locate Erlang application sources and headers in dependency trees.
 
--- include_lib uses the application name, while import uses a module.
+local Search = require "plugins.slp.libraries.importsearch"
+
+---include_lib uses the application name, while import uses a module.
+---@param base slp.location
+---@param path string
 local function applications(base, path)
   base.add(path)
   for _, app in ipairs(base.dirs(path)) do
@@ -14,10 +18,13 @@ local function applications(base, path)
   end
 end
 
+---@param project slp.package_root
 return function(project)
   applications(project, "apps")
   applications(project, "deps")
   applications(project, "_build/default/lib")
+  ---Collect application directories from an installed Erlang tree.
+  ---@param dir string
   local function installed(dir)
     local root = project.at(dir)
     if root then applications(root, "") end

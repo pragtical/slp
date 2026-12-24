@@ -1,7 +1,10 @@
-local Imports = require "plugins.slp.imports"
-local Search = require "plugins.slp.importsearch"
+---Describe Java imports, typed members and documentation targets.
 
--- Java @param carries a name and prose. Its type belongs to the declaration.
+local Imports = require "plugins.slp.analysis.imports"
+local Search = require "plugins.slp.libraries.importsearch"
+
+---Java @param carries a name and prose. Its type belongs to the declaration.
+---@param tag slp.tag
 local function javadoc(tag)
   if not tag.documentation then return end
   local summary = {}
@@ -22,6 +25,9 @@ local function javadoc(tag)
   tag.documentation = table.concat(summary, "\n\n")
 end
 
+---Collect declared exceptions for completion of documentation tags.
+---@param tag slp.tag
+---@param add function
 local function exceptions(tag, add)
   local list = tag.declaration
     and tag.declaration:match("%)%s*throws%s+([^;{]+)")
@@ -48,7 +54,12 @@ return require("plugins.slp.scanners.language").build {
     env = { "CLASSPATH", "JAVA_HOME/src" },
     files = { "?.java" },
     folders = { "?" },
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec) return Search.owners(Search.dotted(spec)) end,
+    ---Translate the import spelling into candidate dependency names.
+    ---@param spec string
     package_names = function(spec) return { Search.dotted(spec) } end,
     member = Search.members("java"),
   },
@@ -103,6 +114,9 @@ return require("plugins.slp.scanners.language").build {
   accessors = { ["."] = { members = "receiver" } },
   inferred_types = { var = true },
   imports = {
+    ---Record the module or file named by this import form.
+    ---@param text string
+    ---@param add function
     import = function(text, add)
       Imports.parse((text:gsub("^(%s*import%s+)static%s+", "%1")), add)
     end,

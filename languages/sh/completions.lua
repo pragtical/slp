@@ -1,10 +1,18 @@
+---Read installed command completion scripts as bounded, inert text.
+
 -- Read literal completion specifications as data. Never source scripts,
 -- run a command or expand a variable, even for a system installation.
 local Completions = {}
 local listed = "Listed by the installed shell completion."
 
+---Recover a literal word without evaluating shell expansions.
+---@param text string
 local function literal(text) return text:match("^['\"]?([%a][%w_%-]*)['\"]?$") end
 
+---Record a command choice and its optional description.
+---@param groups table
+---@param name string
+---@param description? string
 local function add(groups, name, description)
   local entry = groups[name]
   if not entry then
@@ -16,8 +24,10 @@ local function add(groups, name, description)
   return entry.options
 end
 
--- Zsh _arguments accepts exclusion groups, repeated switches, brace
--- alternatives and argument actions after a bracketed description.
+---Zsh _arguments accepts exclusion groups, repeated switches, brace
+---alternatives and argument actions after a bracketed description.
+---@param line string
+---@param options table
 local function argument(line, options)
   local prefix, help = line:match("^['\"]([^%[]-)%[([^%]]+)%]")
   if not prefix or help:find("[$`]") then return end
@@ -44,6 +54,11 @@ local fish_keys = {
   ["old-option"] = "o",
 }
 
+---Extract static options and subcommands from Fish completion declarations.
+---@param line string
+---@param name string
+---@param groups table
+---@param options table
 local function fish(line, name, groups, options)
   if line:find("[$`]") then return end
   local fields, flags = {}, {}
@@ -87,6 +102,8 @@ local function fish(line, name, groups, options)
   then
     return
   end
+  ---Copy parsed flags to the current command or subcommand.
+  ---@param dest table
   local function assign(dest)
     for _, flag in ipairs(flags) do
       dest[flag] = fields.d or listed
@@ -103,6 +120,9 @@ local function fish(line, name, groups, options)
   end
 end
 
+---Collect option spellings from literal command text.
+---@param text string
+---@param options table
 local function switches(text, options)
   if text:find("[$`]") then return end
   for word in text:gmatch("%S+") do
@@ -111,9 +131,13 @@ local function switches(text, options)
   end
 end
 
--- Bash completion generators commonly keep a quoted word list in OPTS,
--- split switch/verb arrays by argument type, or dispatch through a case
--- label for each command. Read only literal lists, never interpolations.
+---Bash completion generators commonly keep a quoted word list in OPTS,
+---split switch/verb arrays by argument type, or dispatch through a case
+---label for each command. Read only literal lists, never interpolations.
+---@param text string
+---@param name string
+---@param groups table
+---@param options table
 local function bash_lists(text, name, groups, options)
   local callback, pending, destination, selector
   local branches = {}
@@ -128,6 +152,8 @@ local function bash_lists(text, name, groups, options)
     end
   end
   if not callback then return end
+  ---Read a literal completion choice from the current list.
+  ---@param value string
   local function consume(value)
     local stop = value:find(pending.quote, 1, true)
     if stop then value = value:sub(1, stop - 1) end
@@ -213,6 +239,9 @@ local function bash_lists(text, name, groups, options)
   end
 end
 
+---Parse the supported completion file formats into a shared command record.
+---@param text string
+---@param name string
 function Completions.parse(text, name)
   local groups, arrays, current = {}, {}, nil
   local options, functions, target = {}, {}, nil
@@ -347,8 +376,13 @@ function Completions.parse(text, name)
   return groups, options
 end
 
+---Enumerate candidate completion files for an executable.
+---@param name string
+---@param executable? string
 local function paths(name, executable)
   local list, seen = {}, {}
+  ---Keep an eligible completion file in discovery order.
+  ---@param path string
   local function file(path)
     path = path:gsub("/", PATHSEP)
     if not seen[path] then
@@ -356,6 +390,8 @@ local function paths(name, executable)
       list[#list + 1] = path
     end
   end
+  ---Search the shared completion directories below this prefix.
+  ---@param dir string
   local function share(dir)
     if not dir or dir == "" then return end
     file(dir .. "/zsh/site-functions/_" .. name)
@@ -395,14 +431,19 @@ local function paths(name, executable)
   return list
 end
 
+---Combine choices while preserving descriptions already found.
+---@param into table
+---@param flags table
 local function merge(into, flags)
   for flag, desc in pairs(flags) do
     if not into[flag] or into[flag] == listed then into[flag] = desc end
   end
 end
 
--- Run all filesystem access and parsing on a worker. Even a single
--- installed completion can be several hundred kilobytes long.
+---Run all filesystem access and parsing on a worker. Even a single
+---installed completion can be several hundred kilobytes long.
+---@param name string
+---@param executable? string
 function Completions.read(name, executable)
   local groups, options = {}, {}
   local remaining = 1024 * 1024
@@ -441,6 +482,10 @@ function Completions.read(name, executable)
   end
 end
 
+---Read and parse completion files outside the editor thread.
+---@param id string
+---@param name string
+---@param executable? string
 local function worker(id, name, executable)
   local out = require("thread").get_channel(id)
   local ok, tag = pcall(
@@ -455,6 +500,11 @@ local function worker(id, name, executable)
 end
 
 local cache, count, running = {}, 0, 0
+
+---Look up cached choices or request a background scan.
+---@param name string
+---@param doc core.doc
+---@param executable? string
 function Completions.lookup(name, doc, executable)
   if not name:match("^[%w_][%w_%.%+%-]*$") then return end
   local now = system.get_time()

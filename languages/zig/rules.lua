@@ -1,7 +1,12 @@
-local Search = require "plugins.slp.importsearch"
+---Describe Zig imports, loop captures and embedded assembly.
+
+local Search = require "plugins.slp.libraries.importsearch"
 local assembly = require("plugins.slp.languages.assembly_x86.rules").inline
 local Loops = require "plugins.slp.scanners.loops"
 
+---Bind the named captures between pipes after a loop expression.
+---@param s slp.scanner
+---@param bind function
 local function captures(s, _, bind)
   if s:peek().text ~= "(" then return end
   local close = Loops.find(s, 2, ")")
@@ -33,6 +38,9 @@ return require("plugins.slp.scanners.language").build {
     unix = { "/usr/lib/zig", "/usr/local/lib/zig" },
     files = { "?" },
     relative = true,
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       if spec:match("%.zig$") then return spec end
       return {
@@ -60,6 +68,10 @@ return require("plugins.slp.scanners.language").build {
     comment = "///",
     header = true,
     ignore = "^[};]+$",
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
+    ---@param item table
+    ---@param stem string
     finish = function(tag, item, stem)
       local owner, name = stem:match("^(std[%w_%.]*)%.([%w_]+)$")
       if not tag.scope and name == tag.name then
@@ -91,6 +103,9 @@ return require("plugins.slp.scanners.language").build {
   },
   returns = { keyword = "return", stop = "^(.-)%s*[;}]" },
   imports = {
+    ---Record the module or file named by this import form.
+    ---@param text string
+    ---@param add function
     const = function(text, add)
       local name, spec =
         text:match('^%s*const%s+([%w_]+)%s*=%s*@import%s*%(%s*"([^"]+)"')
@@ -101,13 +116,21 @@ return require("plugins.slp.scanners.language").build {
   receiver_parameters = { self = true },
   accessors = {
     ["."] = {
+      ---Filter members for the active receiver and operator.
+      ---@param tag slp.tag
+      ---@param query slp.query
       allow = function(tag, query)
         return query.receiver_kind ~= "type"
           or tag.kind ~= "field" and tag.kind ~= "property"
       end,
+      ---Filter declarations for this form of access.
+      ---@param query slp.query
       members = function(_, query)
         if query.receiver_kind == "instance" then return "instance" end
       end,
+      ---Select the receiver arguments to add or omit at this call site.
+      ---@param tag slp.tag
+      ---@param query slp.query
       arguments = function(tag, query)
         if tag.receiver and query.receiver_kind == "instance" then
           return "remove"
@@ -116,6 +139,8 @@ return require("plugins.slp.scanners.language").build {
       end,
     },
   },
+  ---Identify a type member from the source declaration.
+  ---@param tag slp.tag
   is_static = function(tag)
     if tag.signature and not tag.library then
       return not tag.receiver

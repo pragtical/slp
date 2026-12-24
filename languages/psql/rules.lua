@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Configure PostgreSQL declarations and embedded procedure bodies.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 local rules = require("plugins.slp.scanners.language").build {
   file_paths = {
     {
@@ -32,6 +34,14 @@ local rules = require("plugins.slp.scanners.language").build {
       plv8 = "JavaScript",
       pllua = "Lua",
     },
+    ---Emit guest regions and carry unfinished delimiters to the next line.
+    ---@param spec table
+    ---@param text string
+    ---@param state? table
+    ---@param emit function
+    ---@param line integer
+    ---@param path? string
+    ---@param ahead function
     scan = function(spec, text, state, emit, line, path, ahead)
       local pos = 1
       if not state then
@@ -70,6 +80,10 @@ local rules = require("plugins.slp.scanners.language").build {
       { '"', '"', names = true },
     },
   },
+  ---Recognize a declaration that needs more context than the shared patterns.
+  ---@param s slp.scanner
+  ---@param t slp.token
+  ---@param text string
   declaration = function(s, t, text)
     if t.text == "\\" then
       local pos, name = text:match("^%s*\\set%s+()([%w_]+)")
@@ -94,6 +108,8 @@ local modifiers = {
   materialized = true,
 }
 
+---Extract SQL objects and references from the statement stream.
+---@param s slp.scanner
 function rules.extract(s)
   local selecting, depth = false, 0
   while s:peek() ~= s.eof do

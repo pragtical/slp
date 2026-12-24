@@ -1,8 +1,21 @@
--- SHA-256 for checking a pinned download on every Pragtical platform.
--- Keep additions and rotations within a word on both Lua and LuaJIT.
+---SHA-256 for checking a pinned download on every Pragtical platform.
+---Keep additions and rotations within a word on both Lua and LuaJIT.
+
 local band, bxor, rshift = bit.band, bit.bxor, bit.rshift
+
+---Keep the low 32 bits of a word.
+---@param x integer
 local function word(x) return band(x, 0xffffffff) end
+
+---Rotate a word to the right by the given number of bits.
+---@param x integer
+---@param n integer
 local function rotate(x, n) return word(bit.ror(x, n)) end
+
+---Combine three words with bitwise exclusive OR.
+---@param x integer
+---@param y integer
+---@param z integer
 local function xor3(x, y, z) return bxor(bxor(x, y), z) end
 
 local constants = {
@@ -72,6 +85,7 @@ local constants = {
   0xc67178f2,
 }
 
+---@param text string
 return function(text)
   local state = {
     0x6a09e667,

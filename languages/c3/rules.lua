@@ -1,8 +1,12 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Describe C3 modules, declarations, imports and static access.
 
--- C3 accepts several module paths in a single import. Parent imports also
--- expose the declarations of their submodules.
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
+
+---C3 accepts several module paths in a single import. Parent imports also
+---expose the declarations of their submodules.
+---@param text string
+---@param add function
 local function imports(text, add)
   local paths = text:match("^%s*import%s+([^;]+)")
   if not paths then return end
@@ -12,7 +16,9 @@ local function imports(text, add)
   end
 end
 
--- A submodule can be used by its short name when its parent is imported.
+---A submodule can be used by its short name when its parent is imported.
+---@param full string
+---@param query slp.query
 local function visible_module(full, query)
   if full == query.namespace or full == "std.core" then return true end
   local path = full:gsub("%.", "::")
@@ -22,6 +28,8 @@ local function visible_module(full, query)
   end
 end
 
+---Read the module required to make a declaration visible.
+---@param path string
 local function requirement(path)
   if path == "std" or path == "std::core" or path:find("^std::core::") then
     return
@@ -39,6 +47,9 @@ local function requirement(path)
   }
 end
 
+---Finish the declaration with its module and visibility information.
+---@param tag slp.tag
+---@param item table
 local function finish(tag, item)
   if item.kind == "module" then
     local path = item.module and item.module .. "::" .. item.name or item.name
@@ -118,8 +129,10 @@ for _, keyword in ipairs { "fn", "macro" } do
   end
 end
 
--- Skip an optional result type and distinguish a receiver from a module
--- qualifier. Leave the next declaration untouched on incomplete input.
+---Skip an optional result type and distinguish a receiver from a module
+---qualifier. Leave the next declaration untouched on incomplete input.
+---@param s slp.scanner
+---@param keyword slp.token
 local function callable_head(s, keyword)
   local nesting = 0
   for i = 1, 64 do
@@ -164,6 +177,8 @@ local function callable_head(s, keyword)
   end
 end
 
+---Recognize the start of a constant declaration.
+---@param s slp.scanner
 local function constant_head(s)
   for i = 2, 48 do
     local t = s:peek(i)

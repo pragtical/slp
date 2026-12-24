@@ -1,15 +1,21 @@
--- Section formats can attach a language label to a verbatim block.
-local Languages = require "plugins.slp.languages"
+---Section formats can attach a language label to a verbatim block.
+
+local Languages = require "plugins.slp.protocol.languages"
 local M = {}
 
+---Resolve a fence label through package aliases and registered language names.
+---@param label string
+---@param aliases? table
 function M.resolve(label, aliases)
   if not label then return end
   local key = label:lower()
   return aliases and aliases[key] or Languages.resolve(key)
 end
 
--- Use the same opener and closing pattern for the host's section scanner
--- and the embedded language. A shorter fence is part of the example.
+---Use the same opener and closing pattern for the host's section scanner
+---and the embedded language. A shorter fence is part of the example.
+---@param spec table
+---@param text string
 function M.open(spec, text)
   for _, pattern in ipairs(spec.fences) do
     local mark, label = text:match(pattern)
@@ -30,6 +36,14 @@ function M.open(spec, text)
   end
 end
 
+---Consume a fence boundary or forward its contents to the active guest.
+---@param spec table
+---@param text string
+---@param state? table
+---@param emit function
+---@param line integer
+---@param path? string
+---@param ... function
 function M.scan(spec, text, state, emit, line, path, ...)
   if state and state.close then
     local ending = text:match(state.close)

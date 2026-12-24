@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Scan typed HLSL declarations and preprocessor includes.
+
+local Search = require "plugins.slp.libraries.importsearch"
 local c = require "plugins.slp.languages.c.rules"
 local cpp = require "plugins.slp.languages.cpp.rules"
 
@@ -19,6 +21,8 @@ return require("plugins.slp.scanners.language").build {
     extension = "hlsl",
     comment = "///",
     ignore = "^[};]+$",
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "function" and tag.scope then tag.kind = "method" end
     end,

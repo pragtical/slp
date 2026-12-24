@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Describe Rust modules, local bindings and format arguments.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 local assembly = require("plugins.slp.languages.assembly_x86.rules").inline
 
 local capture = {
@@ -20,11 +22,16 @@ local capture = {
   assert_ne = true,
 }
 
+---Recognize a macro whose format string accepts captured identifiers.
+---@param before string
 local function format_macro(before)
   local name, args = before:match("([%w_]+)!%s*[%[({]([^;]*)$")
   return capture[name] and (args:match("^%s*r?#*$") or args:match(",%s*r?#*$"))
 end
 
+---Read a path introduced by a use declaration.
+---@param text string
+---@param add function
 local function imported(text, add)
   local spec, list = text:match("^%s*use%s+([%w_:]+)::%s*{([^}]+)}")
   if spec then
@@ -34,6 +41,9 @@ local function imported(text, add)
   end
 end
 
+---Determine the module path for a source declaration.
+---@param text string
+---@param add function
 local function module(text, add)
   local name = text:match("^%s*mod%s+([%w_]+)%s*;")
   if name then add(name, name) end
@@ -54,12 +64,17 @@ return require("plugins.slp.scanners.language").build {
     env = { "RUST_SRC_PATH" },
     files = { "?.rs", "?/mod.rs", "?/src/lib.rs" },
     relative = true,
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       local path = Search.qualified(spec):gsub("^self/", "")
       return Search.owners(path)
     end,
     probe = {
       args = { "--print", "sysroot" },
+      ---Read search roots from the configured tool's output.
+      ---@param output string
       parse = function(output)
         local path = output:match("^[^\r\n]+")
         if path then return { path .. "/lib/rustlib/src/rust/library" } end
@@ -86,6 +101,8 @@ return require("plugins.slp.scanners.language").build {
     comment = "///",
     header = true,
     ignore = "^[};]+$",
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "namespace" and tag.scope then tag.kind = "module" end
       if tag.kind == "method" and not tag.scope and tag.extra.requires then
@@ -116,6 +133,9 @@ return require("plugins.slp.scanners.language").build {
   imports = {
     use = imported,
     mod = module,
+    ---Record the module or file named by this import form.
+    ---@param text string
+    ---@param add function
     pub = function(text, add)
       local declaration = text:match("^%s*pub%s+(.+)")
       if not declaration then return end
@@ -125,6 +145,9 @@ return require("plugins.slp.scanners.language").build {
         module(declaration, add)
       end
     end,
+    ---Record the module or file named by this import form.
+    ---@param text string
+    ---@param add function
     extern = function(text, add)
       local crate = text:match("^%s*extern%s+crate%s+([%w_]+)")
       if crate then add(crate, text:match("%s+as%s+([%w_]+)") or crate) end
@@ -134,13 +157,16 @@ return require("plugins.slp.scanners.language").build {
   bases = { extends = true, implements = true },
   receiver_parameters = { self = true },
   display = { static = "::" },
-  -- An associated function is callable through a value only if its
-  -- first argument is a self parameter. Type::method takes it explicitly.
+  ---An associated function is callable through a value only if its
+  ---first argument is a self parameter. Type::method takes it explicitly.
+  ---@param tag slp.tag
   is_static = function(tag)
     if tag.signature then
       return not tag.signature:match("^%([^,)]*%f[%w_]self%f[^%w_]")
     end
   end,
+  ---Determine whether the expression denotes a value or a type.
+  ---@param part table
   receiver_kind = function(part)
     if part.name == "Self" then return "type" end
   end,
@@ -148,6 +174,8 @@ return require("plugins.slp.scanners.language").build {
     ["."] = {
       receiver = "instance",
       members = "instance",
+      ---Select the receiver arguments to add or omit at this call site.
+      ---@param tag slp.tag
       arguments = function(tag)
         if tag.signature:match("^%([^,)]*%f[%w_]self%f[^%w_]") then
           return "remove"
@@ -156,7 +184,10 @@ return require("plugins.slp.scanners.language").build {
     },
     ["::"] = {
       receiver = "type",
+      ---Filter members for the active receiver and operator.
+      ---@param tag slp.tag
       allow = function(tag) return tag.kind ~= "field" end,
+      ---Select the receiver arguments to add or omit at this call site.
       arguments = function() return "keep" end,
     },
   },

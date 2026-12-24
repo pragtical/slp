@@ -1,3 +1,5 @@
+---Index module metadata and dependency declarations in go.mod.
+
 return require("plugins.slp.scanners.language").build {
   record_blocks = { open = "(", close = ")" },
   records = {

@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Map Clojure definition forms and calls to symbols and signatures.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 return require("plugins.slp.scanners.language").build {
   file_paths = { { "%(%s*load%-file%s+", quotes = '"', trailing = "%)%s*$" } },
@@ -8,6 +10,9 @@ return require("plugins.slp.scanners.language").build {
     files = { "?.clj", "?.cljc", "?.cljs" },
     relative = true,
     env = { "CLASSPATH" },
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec) return Search.dotted((spec:gsub("%-", "_"))) end,
   },
   imports = {
@@ -21,12 +26,17 @@ return require("plugins.slp.scanners.language").build {
     separators = { ["."] = true },
     kinds = { "class" },
     trigger = "%s$",
+    ---Adapt the call signature to prefix notation for display.
+    ---@param tag slp.tag
     present = function(tag)
       local parameters = tag.signature:match("^%[(.-)%]$")
       if not parameters then return tag end
       local signature = "(" .. parameters:gsub("[,%s]+", ", ") .. ")"
       return setmetatable({ signature = signature }, { __index = tag })
     end,
+    ---Recognize a call and its argument boundary in prefix notation.
+    ---@param after string
+    ---@param opener integer
     call = function(_, after, opener)
       if opener ~= "(" then return end
       local finish = after:match("^%s*new%s+[%w_%.%-]+()%s")
@@ -48,6 +58,10 @@ return require("plugins.slp.scanners.language").build {
     extension = "clj",
     comment = ";;",
     ignore = "^[};]+$",
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
+    ---@param item table
+    ---@param stem string
     finish = function(tag, item, stem)
       if tag.kind == "module" or tag.scope then
         local mod = "clojure." .. stem

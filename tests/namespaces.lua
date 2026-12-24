@@ -1,13 +1,20 @@
+---Exercise namespace, receiver and type resolution across project files.
+
 local test = require "core.test"
 local Doc = require "core.doc"
-local Access = require "plugins.slp.access"
-local Index = require "plugins.slp.index"
-local Context = require "plugins.slp.context"
-local Counterpart = require "plugins.slp.counterpart"
-local Languages = require "plugins.slp.languages"
-local Scanner = require "plugins.slp.scanner"
-local Semantics = require "plugins.slp.semantics"
+local Access = require "plugins.slp.analysis.access"
+local Index = require "plugins.slp.index.symbols"
+local Context = require "plugins.slp.analysis.context"
+local Counterpart = require "plugins.slp.navigation.counterpart"
+local Languages = require "plugins.slp.protocol.languages"
+local Scanner = require "plugins.slp.scanners.scanner"
+local Semantics = require "plugins.slp.analysis.semantics"
 
+---Install a scanned project file and its reference information.
+---@param index slp.index
+---@param language string
+---@param path string|core.doc
+---@param source string
 local function add(index, language, path, source)
   local lines = Scanner.lines(source)
   local tags, refs, locals, imports = Scanner.scan(language, lines)
@@ -29,6 +36,10 @@ local function add(index, language, path, source)
   return { lines = lines, abs_filename = path, slp_language = language }
 end
 
+---Request suggestions at the end of the indicated line.
+---@param index slp.index
+---@param doc core.doc
+---@param line integer
 local function complete(index, doc, line)
   local col = #doc.lines[line]
   local query = Context.at(index, doc, line, col)
@@ -36,6 +47,10 @@ local function complete(index, doc, line)
   return index:complete("", doc.abs_filename, receiver, query), receiver, query
 end
 
+---Prepare a document with declarations and its matching live index.
+---@param index slp.index
+---@param language string
+---@param source string
 local function declaration_doc(index, language, source)
   local file = add(index, language, "example", source)
   local doc = Doc()
@@ -56,6 +71,7 @@ test.describe("Member access policies", function()
         { name = "options", typeref = "Options" },
       },
     }
+    ---@param ... any
     local function rank(...) return Semantics.call_rank(rules, tag, 3, { ... }) end
     test.is_nil(rank())
     test.ok(rank("Drawing") > rank(false))
@@ -74,6 +90,8 @@ test.describe("Member access policies", function()
       add(index, language, "bundle", source)
       local project = assert(next(index.names.build))
       local doc = add(index, language, "main", expression .. "\n")
+      ---@param path string
+      ---@param result string
       local function stub(path, result)
         add(library, language, path, source .. "\nclass " .. result .. " {}")
         for _, tag in ipairs(library.files[path].tags) do
@@ -82,6 +100,10 @@ test.describe("Member access policies", function()
         end
       end
       stub("api", "Panel")
+      ---Resolve the same call with different shadows and imports.
+      ---@param binding? table
+      ---@param preferred? integer
+      ---@param import? table
       local function lookup(binding, preferred, import)
         local col = #doc.lines[1]
         local query = Context.at(index, doc, 1, col, library)
@@ -134,6 +156,7 @@ test.describe("Member access policies", function()
       local query =
         { language = language, library = library, visible = {}, imports = {} }
       local index = { names = {} }
+      ---@param kind string
       local function check(kind)
         Access.bind(index, query, object, ".", object.name)
         test.equal(query.receiver_kind, kind, language)
@@ -147,6 +170,8 @@ test.describe("Member access policies", function()
   end)
 
   test.test("narrows only configured nullable receiver types", function()
+    ---@param language string
+    ---@param text string
     local function resolve(language, text)
       local rules = Languages.rules_for(language)
       return Semantics.receiver_type(rules.receiver_union, text)
@@ -291,6 +316,9 @@ namespace Site\Shared;
 class LocalType {}
 ]]
       )
+      ---@param prefix string
+      ---@param partial string
+      ---@param header? string
       local function lookup(prefix, partial, header)
         local doc = add(
           index,
@@ -674,8 +702,13 @@ $instance?->
 \
 ]]
       )
+      ---Compare completion and navigation for visible and hidden names.
+      ---@param line integer
+      ---@param wanted string
+      ---@param forbidden string
       local function check(line, wanted, forbidden)
         local items, receiver, query = complete(index, doc, line)
+        ---@param name string
         local function definitions(name)
           return Context.definitions(index, query, name, receiver)
         end
@@ -1134,6 +1167,8 @@ namespace UI { union Opaque { int value; }; }
 ]]
     )
     add(index, "C++", "panel.cpp", "namespace UI { struct Panel {}; }")
+    ---@param name string
+    ---@param line integer
     local function target(name, line)
       local query = Context.at(index, doc, line, #doc.lines[line])
       local matches = index:definitions(name, doc.abs_filename, nil, query)
@@ -1354,6 +1389,8 @@ function process(Client $api, \Domain\Payment $p) {
   } do
     test.test(case[1] .. " separates same-named classes by package", function()
       local lang, index = case[1], Index.new()
+      ---@param scope string
+      ---@param name string
       local function definition(scope, name)
         return scope
           .. "\nclass Box { public "
@@ -1637,7 +1674,7 @@ end
   test.test(
     "recognizes only operators declared by the active package",
     function()
-      local Languages = require "plugins.slp.languages"
+      local Languages = require "plugins.slp.protocol.languages"
       test.is_nil(Languages.accessor("PHP", "$card."))
       test.is_nil(Languages.accessor("PHP", "$card>"))
       test.is_nil(Languages.accessor("Lua", "obj->"))
@@ -1836,6 +1873,7 @@ create().
 end)
 
 test.describe("LuaCATS types", function()
+  ---@param source string
   local function inspect(source)
     local index = Index.new()
     local doc = add(index, "Lua", "types.lua", [=[
@@ -1855,6 +1893,8 @@ test.describe("LuaCATS types", function()
 
 ---@alias Either example.A | example.B
 ]=] .. "\n" .. source)
+    ---@param expr string
+    ---@param nth? integer
     return function(expr, nth)
       for i, line in ipairs(doc.lines) do
         if line == expr .. ".\n" then

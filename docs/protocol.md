@@ -40,7 +40,7 @@ declares `math.abs` with a native documentation comment.
 function math.abs(x) end
 ```
 
-The library reader produces these fields in the [`slp.tag` record](../index.lua).
+The library reader produces these fields in the [`slp.tag` record](../index/symbols.lua).
 
 ```lua
 {

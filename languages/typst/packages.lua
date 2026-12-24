@@ -1,5 +1,10 @@
+---Locate package entry points for Typst imports.
+
 -- Typst separates local packages from downloaded, versioned packages.
+---@param project slp.package_root
 return function(project)
+  ---Register the package cache below this directory.
+  ---@param path string
   local function packages(path)
     local root = project.at(path)
     if not root then return end
@@ -17,6 +22,9 @@ return function(project)
   end
   packages(project.getenv("TYPST_PACKAGE_PATH"))
   packages(project.getenv("TYPST_PACKAGE_CACHE_PATH"))
+  ---Resolve an environment override or its platform default.
+  ---@param variable string
+  ---@param fallback string
   local function base(variable, fallback)
     local root = project.getenv(variable)
       or project.home and project.home .. fallback

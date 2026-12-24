@@ -1,12 +1,17 @@
--- Print the language table using the same non-executing readers as the worker.
+---Print the language table using the same non-executing readers as the worker.
+
 local dir = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(dir .. "generator.lua")
-local Definitions = require "plugins.slp.definitions"
-local Documentation = require "plugins.slp.documentation"
-local Languages = require "plugins.slp.languages"
-local Interfaces = require "plugins.slp.interfaces"
-local Scanner = require "plugins.slp.scanner"
+local Definitions = require "plugins.slp.protocol.definitions"
+local Documentation = require "plugins.slp.protocol.documentation"
+local Languages = require "plugins.slp.protocol.languages"
+local Interfaces = require "plugins.slp.libraries.interfaces"
+local Scanner = require "plugins.slp.scanners.scanner"
 
+---Visit the interface files under a library root.
+---@param root string
+---@param language string
+---@param read function
 local function visit(root, language, read)
   for _, file in ipairs(assert(system.list_dir(root))) do
     local path = root .. "/" .. file
@@ -30,6 +35,9 @@ local function visit(root, language, read)
   end
 end
 
+---Compute the language catalog row and optional documentation diagnostics.
+---@param entry table
+---@param check? boolean
 local function row(entry, check)
   local spec = entry.spec
   local folder = entry.rule
@@ -53,6 +61,9 @@ local function row(entry, check)
       print(("%s:%d  %s"):format(path:sub(#gen.languages + 2), tag.line, label))
     end
   end)
+  ---Build a repository link relative to the documentation directory.
+  ---@param title string|integer
+  ---@param path string
   local function link(title, path)
     return ("[%s](../languages/%s/%s)"):format(title, folder, path)
   end
@@ -70,6 +81,9 @@ local function row(entry, check)
     declarations - documented
 end
 
+---Compare indexed declarations with an independent list of expected names.
+---@param entry table
+---@param path string
 local function check_inventory(entry, path)
   local include, result = gen.inventory(gen.read(path))
   local expected = result()

@@ -17,6 +17,7 @@ import (
 	"strings"
 )
 
+// symbol holds one public declaration and its directly owned members.
 type symbol struct {
 	Name        string            `json:"name"`
 	Kind        string            `json:"kind"`
@@ -27,11 +28,13 @@ type symbol struct {
 	Requires    map[string]string `json:"requires,omitempty"`
 }
 
+// summary joins the opening paragraph into one line for completion.
 func summary(text string) string {
 	s := strings.SplitN(text, "\n\n", 2)[0]
 	return strings.Join(strings.Fields(s), " ")
 }
 
+// describe reads a documentation group, allowing a missing comment.
 func describe(g *ast.CommentGroup) string { return summary(g.Text()) }
 
 var iotaWord = regexp.MustCompile(`\biota\b`)
@@ -71,6 +74,7 @@ func constantHelp(pkg, name, typ, value string) string {
 
 // An embedded field is selected by the unqualified type name, including
 // when the type is imported, instantiated or reached through a pointer.
+// embeddedName finds the identifier introduced by an embedded type.
 func embeddedName(expr ast.Expr) *ast.Ident {
 	switch t := expr.(type) {
 	case *ast.Ident:
@@ -87,6 +91,7 @@ func embeddedName(expr ast.Expr) *ast.Ident {
 	return nil
 }
 
+// main writes declarations from packages available on the selected target.
 func main() {
 	var records []*symbol
 	for _, path := range os.Args[1:] {

@@ -1,9 +1,16 @@
-local Search = require "plugins.slp.importsearch"
+---Recognize Pascal declarations and units named by uses clauses.
+
+local Search = require "plugins.slp.libraries.importsearch"
 local assembly = require("plugins.slp.languages.assembly_x86.rules").inline
 
 return require("plugins.slp.scanners.language").build {
   import_search = Search.new {
+    ---Discover dependency sources from the project's local package metadata.
+    ---@param project table
     packages = function(project)
+      ---Register source directories for the Pascal unit search.
+      ---@param base slp.location
+      ---@param prefix string
       local function sources(base, prefix)
         base.add(prefix .. "rtl/objpas")
         base.add(prefix .. "rtl/inc")
@@ -24,9 +31,15 @@ return require("plugins.slp.scanners.language").build {
     end,
     files = { "?.pas", "?.pp" },
     relative = true,
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec) return { spec, spec:lower() } end,
   },
   imports = {
+    ---Record the module or file named by this import form.
+    ---@param text string
+    ---@param add function
     ["uses"] = function(text, add)
       local units = text:match("^%s*%w+%s+([^;]+)")
       for part in (units or ""):gmatch("[^,]+") do

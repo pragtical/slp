@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Adapt Lua rules to Nelua declarations and module lookup.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 local lua = require "plugins.slp.languages.lua.rules"
 
 local rules = {}
@@ -10,6 +12,9 @@ end
 rules.embeddings = {
   {
     open = "##%[(=*)%[",
+    ---Derive the embedded language and closing pattern from the opening
+    ---delimiter.
+    ---@param equals string
     resolve = function(equals) return "Lua", "%]" .. equals .. "%]" end,
   },
   { open = "##", close = "\n", language = "Lua" },
@@ -39,6 +44,9 @@ rules.interface = {
   extension = "nelua",
   comment = "---",
   forms = forms,
+  ---Normalize the captured interface declaration before indexing it.
+  ---@param tag slp.tag
+  ---@param item table
   finish = function(tag, item)
     if item.result and item.result:match("^type%f[%W]") then
       tag.container = item.owner and item.owner .. "." .. tag.name or tag.name
@@ -60,6 +68,9 @@ rules.import_search = Search.new {
   unix = { "/usr/local/lib/nelua/lib", "/usr/lib/nelua/lib" },
   files = { "?.nelua", "?/init.nelua" },
   names = Search.dotted,
+  ---Add search roots appropriate to the platform and environment.
+  ---@param add function
+  ---@param getenv function
   roots = function(add, _, getenv)
     for template in (getenv("NELUA_PATH") or ""):gmatch("[^;]+") do
       add(template:match("^(.-)[/\\]%?") or template)

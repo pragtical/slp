@@ -1,3 +1,5 @@
+---Drive real Pragtical commands, edits, asynchronous updates and selections.
+
 local core = require "core"
 local common = require "core.common"
 local command = require "core.command"
@@ -8,6 +10,9 @@ local http = require "core.http"
 local slp = require "plugins.slp"
 local workspace = slp.workspace
 
+---Yield to the editor until the predicate succeeds or the timeout expires.
+---@param condition fun():any Wait for a truthy result.
+---@param timeout? number
 local function await(condition, timeout)
   local start = system.get_time()
   repeat
@@ -20,12 +25,17 @@ local function await(condition, timeout)
   until false
 end
 
+---Write an exact byte sequence to a project fixture.
+---@param path string
+---@param data string
 local function write(path, data)
   local f = assert(io.open(path, "wb"))
   f:write(data)
   f:close()
 end
 
+---Read back the contents of a saved fixture.
+---@param path string
 local function read(path)
   local f = assert(io.open(path, "rb"))
   local data = f:read("*a")
@@ -33,6 +43,8 @@ local function read(path)
   return data
 end
 
+---Close this editor view through its containing node.
+---@param view core.docview
 local function close(view)
   local root = core.root_view.root_node
   local node = root:get_node_for_view(view)
@@ -49,6 +61,8 @@ local function close(view)
   end
 end
 
+---Perform a registered SLP command and assert it was enabled.
+---@param name string
 local function run(name) test.ok(command.perform("slp:" .. name), name) end
 
 test.describe("Pragtical integration", function()
@@ -175,8 +189,8 @@ test.describe("Pragtical integration", function()
       test.is_nil(rawget(panel.tree.items[1], "tooltip"))
       test.contains(panel.tree.items[1].tooltip, "large.lua")
       test.is_nil(doc.slp_rows[9000].tokens)
-      local scanner = require "plugins.slp.scanner"
-      local rules = require("plugins.slp.languages").rules("Lua")
+      local scanner = require "plugins.slp.scanners.scanner"
+      local rules = require("plugins.slp.protocol.languages").rules("Lua")
       test.equal(scanner.caret(rules, doc, 9000, 5), "comment")
       test.equal(scanner.identifier(rules, doc, 17003, 11), "sample1")
       doc:insert(1, 1, "function unsavedEdit() end\n")
@@ -210,6 +224,7 @@ void assembly(void) { asm("nop"); }
       local view = core.root_view:open_doc(doc)
       local panel = slp.outline
       panel:set_docked(true)
+      ---Wait for the C outline to catch up with the current buffer.
       local function ready()
         panel:refresh()
         local state = workspace.open[doc]
@@ -239,7 +254,7 @@ void assembly(void) { asm("nop"); }
       test.ok(panel.tree.items == items)
       test.equal(following.data.line, offset + 7)
       test.contains(following.tooltip, "large.c:20007")
-      local context = require "plugins.slp.context"
+      local context = require "plugins.slp.analysis.context"
       local query = context.at(workspace.index, doc, line + 1, 3)
       test.ok(query.visible.added)
       test.ok(query.visible.value)
@@ -303,6 +318,7 @@ void assembly(void) { asm("nop"); }
         core.root_view:open_doc(doc)
         local panel = slp.outline
         panel:set_docked(true)
+        ---Wait for this language's outline to reflect the current edit.
         local function ready()
           panel:refresh()
           local state = workspace.open[doc]
@@ -404,7 +420,7 @@ void assembly(void) { asm("nop"); }
   test.test(
     "preserves the last good tag file when publication fails",
     function(ctx)
-      local storage = require "plugins.slp.storage"
+      local storage = require "plugins.slp.index.storage"
       local path = ctx.root .. PATHSEP .. "previous.tags"
       local missing = core.temp_filename(".part", ctx.root)
       write(path, "last good version")
@@ -691,7 +707,7 @@ void render() {
   test.test(
     "shows scope icons for inferred groups and the reported kind for their immediate parent",
     function(ctx)
-      local icons = require "plugins.slp.icons"
+      local icons = require "plugins.slp.ui.icons"
       local panel = slp.outline
       local items = panel.items {
         {
@@ -762,7 +778,7 @@ void render() {
   test.test(
     "keeps file locals visible in functions and restores shadowed names after blocks",
     function(ctx)
-      local scopes = require "plugins.slp.locals"
+      local scopes = require "plugins.slp.analysis.locals"
       local doc = ctx.doc
       doc:insert(
         1,
@@ -832,7 +848,7 @@ use(apiName);
         end
       )
       local file = workspace.index.files[path]
-      local scopes = require "plugins.slp.locals"
+      local scopes = require "plugins.slp.analysis.locals"
       test.equal(scopes.visible(file, doc, 6, 5).value.line, 5)
       test.equal(scopes.visible(file, doc, 8, 3).value.line, 3)
       local outside = scopes.visible(file, doc, 10, 1)
@@ -849,7 +865,7 @@ use(apiName);
   test.test(
     "restores enclosing parameters after a nested function closes",
     function(ctx)
-      local scopes = require "plugins.slp.locals"
+      local scopes = require "plugins.slp.analysis.locals"
       for ext, body in pairs {
         lua = [[local function outer(outerArg)
   local captured = outerArg
@@ -923,7 +939,7 @@ void render(client::Panel arg) {
         end
       )
       local scopes, file =
-        require "plugins.slp.locals", workspace.index.files[path]
+        require "plugins.slp.analysis.locals", workspace.index.files[path]
       local inside = scopes.visible(file, doc, 14, 12)
       test.ok(inside.inner and inside.panel and inside.n and inside.arg)
       local outside = scopes.visible(file, doc, 16, 3)
@@ -1054,7 +1070,7 @@ void render(client::Panel arg) {
   test.test(
     "ignores imports in comments, shadowed bindings and closed blocks",
     function(ctx)
-      local Context = require "plugins.slp.context"
+      local Context = require "plugins.slp.analysis.context"
       local doc = ctx.doc
       doc:insert(
         1,
@@ -1073,6 +1089,8 @@ end
 tools.run()
 ]=]
       )
+      ---Query the binding at the fixture's reference column.
+      ---@param line integer
       local function at(line) return Context.at(workspace.index, doc, line, 4) end
       test.is_nil(at(8).imports.tools)
       test.ok(at(10).imports.tools.paths[ctx.other])
@@ -1331,7 +1349,8 @@ function currentTask(string $inputValue) {
         end
       )
       local file = workspace.index.files[path]
-      local visible = require("plugins.slp.locals").visible(file, doc, 8, 9)
+      local visible =
+        require("plugins.slp.analysis.locals").visible(file, doc, 8, 9)
       test.ok(visible.localValue)
       test.ok(visible.inputValue)
       test.is_nil(visible.otherValue)
@@ -1352,6 +1371,7 @@ function currentTask(string $inputValue) {
     function(ctx)
       local libraries = workspace.libraries
       local offer = core.status_view:get_item("slp:library")
+      ---Check that catalog loading and tag downloads have both finished.
       local function ready()
         local db = libraries:get(ctx.doc)
         return db and not libraries.busy.Lua and not db.loading
@@ -1360,6 +1380,8 @@ function currentTask(string $inputValue) {
       test.not_ok(offer:predicate())
       local symbol = "firstLibraryMethod"
       local requests = {}
+      ---@param url string
+      ---@param options table
       http.get = function(url, _, options)
         requests[#requests + 1] = url
         if url == "https://devdocs.io/docs.json" then
@@ -1398,6 +1420,7 @@ function currentTask(string $inputValue) {
       symbol = "invalid name with spaces"
       run("update-language-tags")
       await(ready)
+      ---Fail if an invalid name reaches the download step.
       http.get = function() error("Unexpected network access") end
       workspace:rebuild()
       await(ready)
@@ -1475,6 +1498,8 @@ function currentTask(string $inputValue) {
     function(ctx)
       local libraries = workspace.libraries
       local downloads = 0
+      ---@param url string
+      ---@param options table
       http.get = function(url, _, options)
         if url == "https://devdocs.io/docs.json" then
           test.equal(downloads, 0)
@@ -1495,6 +1520,7 @@ function currentTask(string $inputValue) {
       test.equal(#core.command_view.suggestions, 1)
       test.contains(core.command_view.suggestions[1].text, "example.lua.tags")
       core.command_view:submit()
+      ---Check for an idle library before testing the picker.
       local function ready()
         local db = libraries:get(ctx.doc)
         return db and not libraries.busy.Lua and not db.loading
@@ -1512,6 +1538,8 @@ function currentTask(string $inputValue) {
     function(ctx)
       local libraries = workspace.libraries
       local downloads = {}
+      ---@param url string
+      ---@param options table
       http.get = function(url, _, options)
         if url == "https://devdocs.io/docs.json" then
           options.on_chunk(
@@ -1527,6 +1555,7 @@ function currentTask(string $inputValue) {
         end
         options.on_done(true, nil, nil, { status = 200 })
       end
+      ---Wait for asynchronous library operations to finish.
       local function ready()
         local db = libraries:get(ctx.doc)
         return db and not libraries.busy.Lua and not db.loading
@@ -1614,8 +1643,11 @@ function currentTask(string $inputValue) {
     end
   )
 
-  local Database = require "plugins.slp.database"
+  local Database = require "plugins.slp.index.database"
 
+  ---Count stored records independently of the live overlay.
+  ---@param ctx table
+  ---@param language string
   local function records(ctx, language)
     local conn =
       assert(Database.connect(ctx.root, false, nil, workspace.libraries.root))
@@ -1670,6 +1702,7 @@ function currentTask(string $inputValue) {
   test.test(
     "reports loading a saved index separately from parsing a changed file",
     function(ctx)
+      ---Rebuild and wait for the worker to publish its results.
       local function scan()
         workspace:rebuild()
         workspace:step()
@@ -1717,6 +1750,7 @@ function currentTask(string $inputValue) {
       doc:set_selection(2, 10)
       -- End the first query before the caret without relying on CPU speed.
       local map = workspace:regions(doc, "HTML")
+      ---Simulate a cold region lookup for one request.
       function map:at()
         self.at = nil
         return self.base
@@ -1735,6 +1769,7 @@ function currentTask(string $inputValue) {
       doc:set_selection(2, 10)
       workspace.maps[doc] = nil
       map = workspace:regions(doc, "HTML")
+      ---Hold the query open until an edit cancels it.
       function map:at() return self.base end
       run("rebuild-index")
       test.ok(workspace.rebuild_request)
@@ -1918,6 +1953,7 @@ class View { display(count: number) {} other() {} }
         other,
         '\239\187\191error("must not run")\r\nfunction cold() end\r\n'
       )
+      ---Rebuild and wait for the new workspace state.
       local function reload()
         workspace:rebuild()
         await(
@@ -2053,6 +2089,8 @@ class View { display(count: number) {} other() {} }
   test.test(
     "keeps overlays in memory and publishes a saved file while retaining its neighbors",
     function(ctx)
+      ---Check the persisted declaration after a save.
+      ---@param name string
       local function saved(name)
         local conn = assert(
           Database.connect(ctx.root, false, nil, workspace.libraries.root)
@@ -2145,6 +2183,9 @@ end
       end
     end
   )
+  ---Wait for the requested file to enter the live index.
+  ---@param path string
+  ---@param timeout? number
   local function ready_file(path, timeout)
     await(
       function()
@@ -2156,6 +2197,8 @@ end
     )
   end
 
+  ---Close the tab through its owning node.
+  ---@param tab table
   local function close_tab(tab)
     local root = core.root_view.root_node
     root:get_node_for_view(tab):remove_view(root, tab)
@@ -2187,6 +2230,8 @@ increment(5)
     close_tab(tab)
   end)
 
+  ---Wait for any asynchronous lookup started by the command.
+  ---@param name string
   local function project_command(name)
     run(name)
     await(function() return not slp.navigation.request end)
@@ -2275,6 +2320,9 @@ void outside() { Panel::render(1); }
       test.ok(slp.hints.floating_visible)
       test.equal(slp.hints.rows[1].text, "Panel::render(const Buffer& values)")
       slp.hints:hide_floating()
+      ---Verify the declaration location and optional jump back to the body.
+      ---@param expected integer
+      ---@param body? integer
       local function jump(expected, body)
         project_command("goto-definition")
         test.equal(core.active_view.doc.abs_filename, header)
@@ -2726,6 +2774,8 @@ function Widget:other() end
     "clicks the status icon, opens the kind dropdown and selects a symbol",
     function(ctx)
       local root, bar, panel = core.root_view, core.status_view, slp.outline
+      ---@param x number
+      ---@param y number
       local function click(x, y)
         root:on_mouse_moved(x, y, 0, 0)
         root:on_mouse_pressed("left", x, y, 1)
@@ -2939,6 +2989,7 @@ void launch(struct Task *task) {}
     end
   )
 
+  ---Index the displayed suggestions by their insertion text.
   local function suggestions()
     local names = {}
     for _, item in ipairs(slp.hints.autocomplete.map_manually.slp.items) do
@@ -3467,6 +3518,7 @@ View::add
       run("complete")
       test.contains(suggestions().addStyle.desc, [[Demo\UI\View · PHP method]])
       slp.hints.autocomplete.close()
+      ---Check the workspace result and its canonical owner.
       local function search()
         local results = workspace.index:search(name)
         test.equal(results[1].text, name .. "(string $path)")
@@ -3486,6 +3538,10 @@ View::add
     end
   )
 
+  ---Check the ordering of the two descriptions.
+  ---@param text string
+  ---@param library string
+  ---@param project string
   local function library_first(text, library, project)
     local first = text:find(library, 1, true)
     local second = text:find(project, 1, true)
@@ -3507,6 +3563,7 @@ function str_replace($search, $replace, $subject, &$count = null) {}
     core.root_view:open_doc(doc)
     ready_file(path)
     local ac = slp.hints.autocomplete
+    ---@param items table[]
     local function check(items)
       local count = 0
       for _, item in ipairs(items) do
@@ -3631,6 +3688,7 @@ function render($date) {
       ready_file(path)
       test.ok(workspace.index.files[other].reader)
       local ac = slp.hints.autocomplete
+      ---Reject inaccessible symbols in the current completion list.
       local function check()
         local items = suggestions()
         test.is_nil(items.databaseSecret)
@@ -4314,6 +4372,7 @@ local word="le"
     "completes a Lua annotation, live parameter and type in sequence",
     function(ctx)
       local doc = ctx.doc
+      ---@param value string
       local function type_text(value)
         for ch in value:gmatch(".") do
           core.root_view:on_text_input(ch)
@@ -4418,6 +4477,7 @@ fs.open()
         function() return not workspace.scan and workspace.index.files[api] end
       )
       local ac = slp.hints.autocomplete
+      ---@param line integer
       local function at(line)
         ac.close()
         doc:set_selection(line, #doc.lines[line])
@@ -4499,6 +4559,7 @@ options.plugins.report.
       workspace:rebuild()
       ready_file(path)
       local ac = slp.hints.autocomplete
+      ---@param line integer
       local function at(line)
         ac.close()
         doc:set_selection(line, #doc.lines[line])
@@ -4562,6 +4623,7 @@ table.
         end
       )
       local ac = slp.hints.autocomplete
+      ---@param line integer
       local function at(line)
         ac.close()
         doc:set_selection(line, #doc.lines[line])
@@ -4647,11 +4709,11 @@ cfg.views.localView.
         [[local core = require "core"
 local common = require "core.common"
 local process = require "process"
-local Interfaces = require "plugins.slp.interfaces"
-local Scanner = require "plugins.slp.scanner"
+local Interfaces = require "plugins.slp.libraries.interfaces"
+local Scanner = require "plugins.slp.scanners.scanner"
 local tools = common.dirname("tools/generator.lua")
 local root = common.dirname(tools)
-local storage = dofile(root .. "/storage.lua")
+local storage = dofile(root .. "/index/storage.lua")
 local generator = { tools = tools, languages = root .. "/languages" }
 function generator.main(fn)
   local nested = fn()
@@ -4669,6 +4731,7 @@ do
       core.root_view:open_doc(doc)
       local panel = slp.outline
       panel:set_docked(true)
+      ---@param rows table[]
       local function check(rows)
         local names = {}
         for _, row in ipairs(rows) do
@@ -4750,6 +4813,7 @@ void run() { throw("invalid input"); }
       local panel = slp.outline
       panel:set_docked(true)
       panel:refresh()
+      ---@param rows table[]
       local function check(rows)
         test.equal(#rows, 3)
         test.equal(rows[1].name, "throw")
@@ -4802,6 +4866,10 @@ class socket {
       test.is_nil(tags.timeout)
 
       local hints = slp.hints
+      ---Check tooltip visibility at an editor position.
+      ---@param line integer
+      ---@param col integer
+      ---@param visible boolean
       local function hover(line, col, visible)
         hints:hide_floating()
         local x, y = view:get_line_screen_position(line, col)
@@ -4855,6 +4923,8 @@ class socket {
         local doc = core.open_doc(path)
         core.root_view:open_doc(doc)
         ready_file(path)
+        ---@param line integer
+        ---@param start integer
         local function info(line, start)
           slp.hints:hide_floating()
           doc:set_selection(
@@ -5043,6 +5113,7 @@ echo $;
     ac.add { name = "slp_test_words", items = { paramExtra = "normal" } }
     doc:set_selection(11, (doc.lines[11]:find("OLD")))
     core.root_view:on_text_input("$")
+    ---Verify that the variable prefix restricts the suggestions.
     local function check()
       local items = suggestions()
       test.ok(items.fieldsets and items.parameters and items.localValue)
@@ -5176,6 +5247,9 @@ echo $_SERVER['RE'];
     local doc = core.open_doc(path)
     core.root_view:open_doc(doc)
     ready_file(path)
+    ---Complete immediately after the specified prefix.
+    ---@param line integer
+    ---@param prefix string
     local function at(line, prefix)
       local _, last = doc.lines[line]:find(prefix, 1, true)
       doc:set_selection(line, last + 1)
@@ -5221,6 +5295,7 @@ fn void demo(File fileHandle, String input)
     local doc = core.open_doc(path)
     core.root_view:open_doc(doc)
     ready_file(path)
+    ---@param line integer
     local function at(line)
       doc:set_selection(line, #doc.lines[line])
       run("complete")
@@ -5265,6 +5340,7 @@ buffer.Buffer.
     local doc = core.open_doc(path)
     core.root_view:open_doc(doc)
     ready_file(path)
+    ---@param line integer
     local function at(line)
       doc:set_selection(line, #doc.lines[line])
       run("complete")
@@ -5453,6 +5529,7 @@ class Factory {
       local doc = core.open_doc(path)
       core.root_view:open_doc(doc)
       ready_file(path)
+      ---@param n integer
       local function at(n)
         doc:set_selection(n, #doc.lines[n])
         run("complete")
@@ -5540,6 +5617,8 @@ class Form {
       local doc = core.open_doc(path)
       local view = core.root_view:open_doc(doc)
       ready_file(path)
+      ---@param source core.doc
+      ---@param line integer
       local function check(source, line)
         source:set_selection(line, #source.lines[line])
         core.root_view:on_text_input("add")
@@ -5680,6 +5759,8 @@ function send(Form $current) {
       run("complete")
       test.ok(suggestions().check)
       test.is_nil(suggestions().render)
+      ---Check both automatic and manually requested candidates.
+      ---@param name string
       local function offered(name)
         for _, map in ipairs { ac.map, ac.map_manually } do
           for _, item in ipairs(map.slp and map.slp.items or {}) do
@@ -5794,6 +5875,8 @@ class Output {
       core.root_view:open_doc(doc)
       ready_file(path)
       local ac = slp.hints.autocomplete
+      ---@param line integer
+      ---@param prefix string
       local function at(line, prefix)
         doc:set_selection(
           line,
@@ -5908,6 +5991,7 @@ string.dump(
             == doc:get_change_id()
         end
       )
+      ---@param line integer
       local function complete(line)
         doc:set_selection(line, #doc.lines[line])
         run("complete")
@@ -6149,6 +6233,7 @@ class Client {
       ready_file(path)
       doc:set_selection(5, #doc.lines[5])
       core.root_view:on_text_input("\\")
+      ---Check each candidate's role in the namespace.
       local function check_namespace()
         local items = suggestions()
         test.equal(items.LogBook.info, "Class")
@@ -6210,6 +6295,7 @@ function ModuleHelper() {}
       local doc = core.open_doc(path)
       core.root_view:open_doc(doc)
       ready_file(path)
+      ---@param text string
       local function complete(text)
         ac.close()
         local line = #doc.lines
@@ -6465,7 +6551,7 @@ new Extra
   )
 
   test.test("creates a valid personal vocabulary template", function(ctx)
-    local Definitions = require "plugins.slp.definitions"
+    local Definitions = require "plugins.slp.protocol.definitions"
     run("edit-definitions")
     test.equal(
       core.active_view.doc.abs_filename,
@@ -6482,7 +6568,7 @@ new Extra
   test.test(
     "loads definitions for a new language with no scanner and retains the last valid set",
     function(ctx)
-      local Definitions = require "plugins.slp.definitions"
+      local Definitions = require "plugins.slp.protocol.definitions"
       local path = ctx.root .. PATHSEP .. "app.exlang"
       write(path, "mat\ntru\n")
       local spec = {
@@ -6567,6 +6653,10 @@ function show() {
       test.contains(slp.hints.rows[1].parameter, "elementId")
       slp.hints:hide_floating()
 
+      ---Assert that only the appropriate receiver contributes suggestions.
+      ---@param line integer
+      ---@param wanted string
+      ---@param excluded? string
       local function check(line, wanted, excluded)
         slp.hints.autocomplete.close()
         doc:set_selection(line, #doc.lines[line])
@@ -6980,6 +7070,10 @@ function Tools:second() end
       test.equal(roots[2].childs[1].name, "Code block")
       test.is_nil(workspace.index.names.PROJECT)
       test.is_nil(workspace.index.names["Shell script"])
+      ---Verify the actual caret position after a tree click.
+      ---@param item table
+      ---@param line integer
+      ---@param col integer
       local function jump(item, line, col)
         panel.tree:on_item_click(item, "left")
         local n, c = doc:get_selection()
@@ -7085,6 +7179,8 @@ class System {
       local tree = slp.outline.document_items(file)
       test.equal(tree[1].name, "article#content")
       test.equal(tree[1].childs[2].childs[1].name, "sayHello")
+      ---@param line integer
+      ---@param marker string
       local function select_in(line, marker)
         slp.hints.autocomplete.close()
         doc:set_selection(line, (assert(doc.lines[line]:find(marker, 1, true))))
@@ -7370,6 +7466,7 @@ class System {
         local doc = core.open_doc(path)
         core.root_view:open_doc(doc)
         local ac = slp.hints.autocomplete
+        ---@param line integer
         local function complete(line)
           ac.close()
           doc:set_selection(line, #doc.lines[line])
@@ -7492,6 +7589,7 @@ div#sidemenu > ul.user li > a. {}
         local doc = core.open_doc(path)
         core.root_view:open_doc(doc)
         local ac = slp.hints.autocomplete
+        ---@param line integer
         local function at(line)
           ac.close()
           doc:set_selection(line, (assert(doc.lines[line]:find(" {", 1, true))))
@@ -7552,6 +7650,7 @@ div#sidemenu > ul.user li > a. {}
       doc:set_selection(1, #"<style>.panel ." + 1)
       workspace:activate(doc)
       ready_file(path)
+      ---Complete the selector at the same position after each change.
       local function current()
         slp.hints.autocomplete.close()
         doc:set_selection(1, #"<style>.panel ." + 1)
@@ -7625,6 +7724,7 @@ div#sidemenu > ul.user li > a. {}
         local doc = core.open_doc(path)
         core.root_view:open_doc(doc)
         local ac = slp.hints.autocomplete
+        ---@param n integer
         local function at(n)
           ac.close()
           doc:set_selection(n, (assert(cases[n]:find("¦"))))
@@ -7687,6 +7787,9 @@ div#sidemenu > ul.user li > a. {}
             test.ok(operators[op])
           end
         end
+        ---Check the source after accepting a completion.
+        ---@param n integer
+        ---@param expected string
         local function accept(n, expected)
           at(n)
           test.ok(command.perform("autocomplete:complete"))
@@ -7880,6 +7983,8 @@ div#sidemenu > ul.user li > a. {}
       local doc = core.open_doc(path)
       core.root_view:open_doc(doc)
       ready_file(path)
+      ---@param n integer
+      ---@param prefix string
       local function at(n, prefix)
         slp.hints.autocomplete.close()
         doc:set_selection(n, #prefix + 1)
@@ -8011,6 +8116,8 @@ get_option('with-im')
     end
   )
 
+  ---@param doc core.doc
+  ---@param line integer
   local function members_at(doc, line)
     doc:set_selection(line, #doc.lines[line])
     run("complete")
@@ -8411,6 +8518,7 @@ fieldset legend { color: #fff; }
       core.root_view:open_doc(doc)
       ready_file(path)
       doc:set_selection(2, 3)
+      ---@param text string
       local function type_value(text)
         core.root_view:on_text_input(text)
         return suggestions()
@@ -8458,13 +8566,11 @@ fieldset legend { color: #fff; }
   test.test(
     "opens the indexed interface at its real source positions",
     function()
-      local plugin = common.dirname(
-        system.absolute_path(
-          debug.getinfo(workspace.rebuild, "S").source:sub(2)
-        )
-      )
+      local plugin = require("plugins.slp.protocol.definitions").root
       local panel = slp.outline
       panel:set_docked(true)
+      ---Open a fixture relative to the plugin root.
+      ---@param relative string
       local function open(relative)
         local path = plugin
           .. PATHSEP
@@ -8478,6 +8584,7 @@ fieldset legend { color: #fff; }
           return panel.document == doc and panel.file and not workspace.scan
         end)
         local rows = {}
+        ---@param items? table[]
         local function visit(items)
           for _, row in ipairs(items or {}) do
             if row.name == "AnyList" then test.is_nil(rows.AnyList) end
@@ -8574,6 +8681,8 @@ fieldset legend { color: #fff; }
     end
   )
 
+  ---Wait for the requested completion to appear.
+  ---@param name string
   local function await_item(name)
     local ac = slp.hints.autocomplete
     await(
@@ -8970,7 +9079,7 @@ fieldset legend { color: #fff; }
     local doc = core.open_doc(path)
     core.root_view:open_doc(doc)
     ready_file(path)
-    local ctx_module = require "plugins.slp.context"
+    local ctx_module = require "plugins.slp.analysis.context"
     for row, text in ipairs(cases) do
       local col = text:find("|", 1, true)
       doc:set_selection(row, col)
@@ -9352,7 +9461,7 @@ fieldset legend { color: #fff; }
     test.not_ok(ac.is_open())
     run("complete")
     test.not_ok(ac.is_open())
-    local Context = require "plugins.slp.context"
+    local Context = require "plugins.slp.analysis.context"
     test.is_nil(Context.phrase(doc, 4, #doc.lines[4]))
     test.is_nil(Context.phrase(doc, 6, #doc.lines[6] - 2))
     test.is_nil(Context.phrase(doc, 1, #doc.lines[1]))
@@ -9649,6 +9758,7 @@ function External.helper() end
       local panel = slp.outline
       panel:set_docked(true)
       panel:refresh()
+      ---@param tree table[]
       local function compiler(tree)
         local build = tree[1].childs[1]
         test.equal(build.name, "build")
@@ -9671,7 +9781,8 @@ function External.helper() end
       ready_file(path)
       test.ok(workspace:stats().cached > 0)
       local disk = workspace.sessions.YAML.disk[path]
-      local restored = compiler(require("plugins.slp.outline").items(disk.tags))
+      local restored =
+        compiler(require("plugins.slp.ui.outline").items(disk.tags))
       test.equal(restored.data.col, col)
       test.equal(restored.data.scope, "jobs.build.config[1]")
       doc:insert(6, 1, "    - { name: other, cc: other }\n")
@@ -9683,7 +9794,7 @@ function External.helper() end
       panel:refresh()
       test.equal(#panel.tree.items[1].childs[1].childs[1].childs, 3)
       test.equal(
-        #require("plugins.slp.outline").items(disk.tags)[1].childs[1].childs[1].childs,
+        #require("plugins.slp.ui.outline").items(disk.tags)[1].childs[1].childs[1].childs,
         2
       )
     end
@@ -9718,7 +9829,7 @@ function External.helper() end
       ready_file(path)
       test.ok(workspace:stats().cached > 0)
       local disk = workspace.sessions.JSON.disk[path]
-      local tree = require("plugins.slp.outline").items(disk.tags)
+      local tree = require("plugins.slp.ui.outline").items(disk.tags)
       test.equal(tree[1].childs[2].childs[1].data.col, col)
     end
   )
@@ -9799,6 +9910,13 @@ typedef struct Metric { int width; } Metric;
       doc.slp_language = "C++"
       core.root_view:open_doc(doc)
       ready_file(header)
+      ---Check the destination and the exact cursor position restored by Go Back.
+      ---@param line integer
+      ---@param col integer
+      ---@param path string
+      ---@param target integer
+      ---@param column integer
+      ---@param action? string
       local function check(line, col, path, target, column, action)
         doc:set_selection(line, col)
         run(action or "goto-definition")
@@ -9846,6 +9964,9 @@ typedef struct Metric { int width; } Metric;
       doc.slp_language = "C++"
       core.root_view:open_doc(doc)
       ready_file(header)
+      ---@param origin core.doc
+      ---@param line integer
+      ---@param target integer
       local function check(origin, line, target)
         local n = origin.lines[line]:find(
           line == 2 and origin == doc and "shutdown" or "myfun"

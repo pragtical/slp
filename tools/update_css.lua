@@ -1,3 +1,5 @@
+---Generate property, pseudo-class and pseudo-element interfaces from CSS data.
+
 -- Run with pragtical run tools/update_css.lua [browsers.css-data.json]
 
 -- The CSS data from microsoft/vscode-custom-data used to generate
@@ -58,6 +60,7 @@ local descriptions = {
   ["window-drag"] = "Mark an area of a supporting application window as a drag handle. Keep interactive controls outside draggable regions.",
 }
 
+---Retrieve the pinned CSS data when the caller supplies no local copy.
 local function download()
   local http = require "core.http"
   local first = #core.threads + 1
@@ -65,6 +68,11 @@ local function download()
   http.get(url, {}, {
     timeout = 30,
     decode_json = false,
+    ---Retain the response body only for a successful download.
+    ---@param ok boolean
+    ---@param err? string
+    ---@param data? string
+    ---@param response? table
     on_done = function(ok, err, data, response)
       done = true
       if ok and response.status == 200 then
@@ -185,6 +193,8 @@ local identifier = assert(regex.compile([[^[\w-]+(?: [\w-]+|\(\))?$]]))
 local keyword =
   assert(regex.compile([[(?<![\w-])[a-zA-Z][a-zA-Z0-9-]*(?:\(\))?]]))
 
+---Convert a property and its value syntax into an interface record.
+---@param prop table
 local function property(prop)
   local name, syntax = prop.name, prop.syntax or ""
   -- Keep keywords and callable names in the value list, separate from documentation.
@@ -364,8 +374,14 @@ local additions = {
   ["::view-transition-group-children"] = "Select the wrapper containing nested transition groups for a named view transition.",
 }
 
+---Write the selector catalog with its documented usage forms.
+---@param data table
 local function selectors(data)
   local records = {}
+  ---Separate the pseudo selector's spelling from its colon prefix.
+  ---@param name string
+  ---@param description string
+  ---@param status? string
   local function add(name, description, status)
     local marker, spelling = name:match("^(::?)([%w%-]+)$")
     assert(spelling, name)

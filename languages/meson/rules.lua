@@ -1,5 +1,7 @@
-local Imports = require "plugins.slp.imports"
-local Search = require "plugins.slp.importsearch"
+---Track Meson assignments, calls and project options.
+
+local Imports = require "plugins.slp.analysis.imports"
+local Search = require "plugins.slp.libraries.importsearch"
 
 local rules = {
   file_paths = {
@@ -12,6 +14,8 @@ local rules = {
     { "%f[%w_]files%s*%(%s*", quotes = "'", trailing = "%)%s*$" },
   },
   import_search = Search.new {
+    ---Discover dependency sources from the project's local package metadata.
+    ---@param project table
     packages = function(project)
       project.add("subprojects", function(spec)
         if not spec:match("^[%w_.-]+$") then return end
@@ -78,6 +82,9 @@ rules.factories = {
   import = { pattern = "^%(%s*'([%w_]+)'", import = true },
 }
 
+---Read the name of an option from its invocation.
+---@param s slp.scanner
+---@param literal slp.token
 local function option(s, literal)
   local name = literal.text:match("^'([%w_%-]+)'$")
   if not name then return end
@@ -98,6 +105,8 @@ local function option(s, literal)
   end
 end
 
+---Extract Meson declarations and record calls with their inferred types.
+---@param s slp.scanner
 function rules.extract(s)
   while s:peek() ~= s.eof do
     local t = s:take()

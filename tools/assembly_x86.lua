@@ -1,6 +1,10 @@
--- NASM expands its macros to insns.xda and its condition codes to
--- insnsn.c. Cross-check the two outputs instead of counting source lines.
+---NASM expands its macros to insns.xda and its condition codes to
+---insnsn.c. Cross-check the two outputs instead of counting source lines.
+
 local dir = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
+
+---Split the operand or flag list into individual spellings.
+---@param words string
 local function list(words)
   local result = {}
   for key in words:gmatch("%S+") do
@@ -55,6 +59,10 @@ local actions = {
   CMPccXADD = "Compare, then conditionally add to memory as one atomic operation",
 }
 
+---Expand a template into the instruction forms enabled by the inventory.
+---@param template string
+---@param inventory table
+---@param docs table
 local function expand(template, inventory, docs)
   if not actions[template] then return { template:lower() } end
   local forms = {}
@@ -75,6 +83,9 @@ local internal = list([[
   ND NF NF_R NOAPX NOHLE NOP NOREX NWSIZE OPT OSIZE PROT SB SD SDWORD SIB SO SQ
   SW SX SY SZ ZU
 ]])
+
+---Translate encoding flags into processor and extension requirements.
+---@param flags string
 local function requirements(flags)
   local tags = {}
   for flag in flags:gmatch("[^,]+") do
@@ -147,6 +158,11 @@ local sizes = {
   ["256"] = "yword",
   ["512"] = "zword",
 }
+
+---Choose an example operand for the given encoding and machine mode.
+---@param spec string
+---@param index integer
+---@param mode string|integer
 local function operand(spec, index, mode)
   local base = spec:match("^[^|*?]+")
   local typ = kind[base]
@@ -185,6 +201,10 @@ local function operand(spec, index, mode)
   return typ, ex
 end
 
+---Render the assembly syntax for one instruction form.
+---@param name string
+---@param operands string
+---@param flags string
 local function syntax(name, operands, flags)
   local types, values = {}, {}
   local mode = flags:find("NOLONG") and 32 or 64
@@ -218,6 +238,9 @@ local function syntax(name, operands, flags)
   return args, example
 end
 
+---Group a mnemonic by instruction family and encoding flags.
+---@param name string
+---@param flags string
 local function family(name, flags)
   if flags:find("PSEUDO") then return "directives" end
   if flags:find("AMX") then return "tiles" end
@@ -239,6 +262,11 @@ local function family(name, flags)
   return "general"
 end
 
+---Combine instruction templates, inventory and documentation by mnemonic.
+---@param gen table
+---@param root string
+---@param inventory table
+---@param docs table
 local function collect(gen, root, inventory, docs)
   local records = {}
   for line in gen.read(root .. "/x86/insns.xda"):gmatch("[^\r\n]+") do
@@ -311,6 +339,10 @@ local widths = {
   d = "doublewords",
   q = "quadwords",
 }
+
+---Find a description for a mnemonic, including size-specific forms.
+---@param name string
+---@param docs table
 local function description(name, docs)
   local size = name:match("^k%a%a%a([bwdq])$")
   local bits = ({ b = 8, w = 16, d = 32, q = 64 })[size]
@@ -483,6 +515,9 @@ local function description(name, docs)
   end
 end
 
+---Read the maintained instruction summaries.
+---@param gen table
+---@param path string
 local function summaries(gen, path)
   local docs = {}
   for _, file in ipairs { "x86", "x86_64" } do
@@ -505,6 +540,13 @@ local function summaries(gen, path)
   return docs
 end
 
+---Add a supplemental instruction with its provider and usage example.
+---@param records table
+---@param name string
+---@param group string
+---@param args string
+---@param example string
+---@param provider string
 local function extra(records, name, group, args, example, provider)
   records[name] = {
     group = group,
@@ -515,6 +557,10 @@ local function extra(records, name, group, args, example, provider)
   }
 end
 
+---@param gen table
+---@param nasm string
+---@param opcodes string
+---@param iced string
 return function(gen, nasm, opcodes, iced)
   local inventory = {}
   for name in gen.read(nasm .. "/x86/insnsn.c"):gmatch('"([%w_]+)"') do

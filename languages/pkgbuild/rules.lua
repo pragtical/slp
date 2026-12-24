@@ -1,3 +1,5 @@
+---Use shell declaration and command rules in PKGBUILD files.
+
 local sh = require "plugins.slp.languages.sh.rules"
 
 return require("plugins.slp.scanners.language").build {

@@ -84,7 +84,7 @@ Trusted tools running inside Pragtical can use `Definitions.save` to validate
 and replace the personal definition file for a language.
 
 ```lua
-local Definitions = require "plugins.slp.definitions"
+local Definitions = require "plugins.slp.protocol.definitions"
 local ws = require("plugins.slp").workspace
 local spec = {
   version = 1,

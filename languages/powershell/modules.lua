@@ -1,6 +1,11 @@
-local Search = require "plugins.slp.importsearch"
+---Search installed PowerShell module directories for source files.
 
+local Search = require "plugins.slp.libraries.importsearch"
+
+---@param project slp.package_root
 return function(project)
+  ---Search a PowerShell module root for installed packages.
+  ---@param root string
   local function modules(root)
     local base = project.at(root)
     if not base then return end
@@ -11,6 +16,8 @@ return function(project)
         if dir:match("^%d+%.[%d.]+$") then versions[#versions + 1] = dir end
       end
       table.sort(versions, function(a, b)
+        ---Normalize case for a module lookup.
+        ---@param value string
         local function key(value)
           return (
             value:gsub(

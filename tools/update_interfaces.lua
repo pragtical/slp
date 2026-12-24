@@ -1,12 +1,21 @@
--- Read published source trees as text. No language runtime or project code
--- runs here. Keep output grouped by import or owner.
+---Read published source trees as text. No language runtime or project code
+---runs here. Keep output grouped by import or owner.
+
 local tools = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(tools .. "generator.lua")
 local common = require "core.common"
 local sources = {}
 
+---Trim whitespace at the edges of an extracted field.
+---@param s string
 local function clean(s) return s:match("^%s*(.-)%s*$") end
+
+---Collapse layout whitespace in a declaration.
+---@param s string
 local function compact(s) return clean((s:gsub("%s+", " "))) end
+
+---Split a source file into lines for lookahead.
+---@param source string
 local function lines(source)
   local result = {}
   for line in (source:gsub("\r", "") .. "\n"):gmatch("(.-)\n") do
@@ -15,6 +24,11 @@ local function lines(source)
   return result
 end
 
+---Visit matching source files under a directory.
+---@param dir string
+---@param suffix string
+---@param fn function
+---@param prefix? string
 local function each(dir, suffix, fn, prefix)
   local paths = assert(system.list_dir(dir))
   table.sort(paths)
@@ -31,6 +45,10 @@ local function each(dir, suffix, fn, prefix)
   end
 end
 
+---Choose useful declaration text when the source lacks a summary.
+---@param comment? string
+---@param text string
+---@param indent? string
 local function describe(comment, text, indent)
   indent = indent or ""
   local out = {}
@@ -40,12 +58,21 @@ local function describe(comment, text, indent)
   return table.concat(out, "\n")
 end
 
+---Append the documented entry to its output group.
+---@param out string|table
+---@param comment? string
+---@param doc? string
+---@param signature string
+---@param indent? string
 local function emit(out, comment, doc, signature, indent)
   indent = indent or ""
   assert(doc and clean(doc) ~= "", signature)
   out[#out + 1] = describe(comment, doc, indent) .. "\n" .. indent .. signature
 end
 
+---Write grouped declarations under the selected output directory.
+---@param path string
+---@param data string|table
 local function write(path, data)
   local dir = common.dirname(path)
   if not system.get_file_info(dir) then assert(common.mkdirp(dir)) end
@@ -67,6 +94,10 @@ local bend_notes = {
   ["Pair.snd"] = "Project the right value of the pair.",
   ["String.length"] = "Count the elements of a string. Use the result as a natural number.",
 }
+
+---Extract Bend declarations from its standard library.
+---@param root string
+---@param out string|table
 function sources.bend(root, out)
   local rows = lines(gen.read(root .. "/bend2/base.bend"))
   local groups, docs = {}, {}
@@ -167,8 +198,11 @@ function sources.bend(root, out)
     write(out .. name .. ".bend", data)
   end
 end
--- C-style documentation immediately above a declaration. Keep paragraph
--- breaks and examples, discard source attribution from the API summary.
+
+---C-style documentation immediately above a declaration. Keep paragraph
+---breaks and examples, discard source attribution from the API summary.
+---@param rows string[]
+---@param i integer
 local function above(rows, i)
   local doc = {}
   i = i - 1
@@ -188,6 +222,10 @@ local function above(rows, i)
   end
   return clean(table.concat(doc, "\n"))
 end
+
+---Select a usable description or the supplied fallback.
+---@param doc string
+---@param fallback string
 local function purpose(doc, fallback)
   if not doc:match("%a") or doc:sub(1, 1) == "@" then
     doc = clean(fallback .. "\n" .. doc)
@@ -195,6 +233,9 @@ local function purpose(doc, fallback)
   return doc
 end
 
+---Read Blade native registrations from the virtual machine source.
+---@param root string
+---@param out string|table
 local function blade_native(root, out)
   local vm = gen.read(root .. "/src/vm.c")
   local methods = {}
@@ -282,12 +323,16 @@ local function blade_native(root, out)
   end
 end
 
+---Combine Blade's native and source-level declarations.
+---@param root string
+---@param out string|table
 function sources.blade(root, out)
   blade_native(root, out)
   each(root .. "/libs", ".b", function(path, source)
     local module = path:sub(1, -3):gsub("/index$", ""):gsub("/", ".")
     local rows, data = lines(source), {}
     local in_class = false
+    ---End the preceding class before emitting a new declaration.
     local function close()
       if in_class then
         data[#data + 1] = "}"
@@ -363,6 +408,11 @@ function sources.blade(root, out)
     end
   end)
 end
+
+---Join a multiline Buzz function signature.
+---@param rows string[]
+---@param i integer
+---@param text string
 local function buzz_function(rows, i, text)
   local j = i
   while
@@ -385,6 +435,9 @@ local function buzz_function(rows, i, text)
     throws
 end
 
+---Collect exported Buzz objects, fields and functions by module.
+---@param root string
+---@param out string|table
 function sources.buzz(root, out)
   each(root .. "/src/lib", ".buzz", function(path, source)
     local module = assert(source:match("namespace (%w+);"))
@@ -510,6 +563,11 @@ function sources.buzz(root, out)
     write(out .. path, data)
   end)
 end
+
+---Gather consecutive documentation lines above a declaration.
+---@param rows string[]
+---@param i integer
+---@param prefix string
 local function preceding(rows, i, prefix)
   local doc = {}
   i = i - 1
@@ -520,6 +578,9 @@ local function preceding(rows, i, prefix)
   return clean(table.concat(doc, "\n"))
 end
 
+---Read declarations from Carbon's core library.
+---@param root string
+---@param out string|table
 function sources.carbon(root, out)
   each(root .. "/core", ".carbon", function(path, source)
     if path:match("%.impl%.carbon$") then return end
@@ -636,8 +697,11 @@ function sources.carbon(root, out)
     end
   end)
 end
--- Since CUE 0.18 the pkg.cue files are the public interfaces tested by
--- the SDK against each Go registration. Keep validator alternatives intact.
+
+---Since CUE 0.18 the pkg.cue files are the public interfaces tested by
+---the SDK against each Go registration. Keep validator alternatives intact.
+---@param root string
+---@param out string|table
 function sources.cue(root, out)
   each(root .. "/pkg", "pkg.cue", function(path, source)
     local module = assert(path:match("^(.-)/pkg%.cue$"))
@@ -693,6 +757,9 @@ function sources.cue(root, out)
     write(out .. module .. ".cue", data)
   end)
 end
+
+---Normalize the text of a Dart documentation fragment.
+---@param html string
 local function dart_plain(html)
   return compact(
     (
@@ -709,6 +776,10 @@ local function dart_plain(html)
   )
 end
 
+---Find the Dart description associated with a declaration.
+---@param html string
+---@param item table
+---@param fallback string
 local function dart_doc(html, item, fallback)
   local desc = html:match('<section class="desc markdown">(.-)</section>') or ""
   local doc = {}
@@ -738,6 +809,11 @@ end
 
 local dart_types =
   { [3] = "class", [5] = "enum", [6] = "extension", [7] = "extension type" }
+
+---Recover the documented signature and its containing type.
+---@param item table
+---@param html string
+---@param owner? string
 local function dart_signature(item, html, owner)
   local kind, name = item.kind, item.name
   local decl = html:match(
@@ -789,6 +865,9 @@ local function dart_signature(item, html, owner)
   return static .. result .. " " .. name .. ";"
 end
 
+---Build Dart library interfaces from the SDK documentation index.
+---@param root string
+---@param out string|table
 function sources.dart(root, out)
   local index =
     assert(require("core.json").decode(gen.read(root .. "/index.json")))
@@ -883,12 +962,21 @@ function sources.dart(root, out)
   assert(count == #index)
   print(count .. " Dart SDK entries")
 end
+
+---Collect public Fennel functions and their documentation.
+---@param root string
+---@param out string|table
 function sources.fennel(root, out)
   local path = root .. "/src/fennel/"
   local known = {}
   for name in gen.read(out .. "builtins.api"):gmatch("@function ([^%(]+)") do
     known[name] = true
   end
+  ---Add a documented form once, skipping previously collected built-ins.
+  ---@param data string[]
+  ---@param name string
+  ---@param args string
+  ---@param doc? string
   local function form(data, name, args, doc)
     if known[name] or not doc then return end
     known[name] = true
@@ -950,6 +1038,9 @@ function sources.fennel(root, out)
   end
 end
 
+---Read the native API declarations used by Lobster.
+---@param root string
+---@param out string|table
 function sources.lobster(root, out)
   local source = gen.read(root .. "/docs/builtin_functions_reference.html")
   for module, section in
@@ -990,6 +1081,10 @@ local tau_notes = {
   ["strings.Index"] = "Find the byte offset of the first match. Check for a negative result before slicing.",
   ["strings.TrimSpace"] = "Remove leading and trailing whitespace. Interior spaces are preserved.",
 }
+
+---Group Tau standard library declarations by module.
+---@param root string
+---@param out string|table
 function sources.tau(root, out)
   each(root .. "/stdlib", ".tau", function(path, source)
     if path:match("_test%.tau$") then return end
@@ -1038,6 +1133,9 @@ function sources.tau(root, out)
   end)
 end
 
+---Extract Umka declarations from its standard library source.
+---@param root string
+---@param out string|table
 function sources.umka(root, out)
   local language = gen.read(root .. "/doc/lang.md")
   local intrinsics =
@@ -1150,6 +1248,9 @@ function sources.umka(root, out)
   end
 end
 
+---Read the Nelua library's documented API.
+---@param root string
+---@param out string|table
 function sources.nelua(root, out)
   local text = gen.read(root .. "/docs/pages/libraries.md"):gsub("\r", "")
   local total = 0
@@ -1194,6 +1295,9 @@ function sources.nelua(root, out)
   assert(total == 422, "Unexpected Nelua library inventory: " .. total)
 end
 
+---Collect distinct GLSL built-in declarations.
+---@param root string
+---@param out string|table
 function sources.glsl(root, out)
   local seen = {}
   each(root .. "/gl4", ".xml", function(path, xml)
@@ -1207,6 +1311,8 @@ function sources.glsl(root, out)
       dart_plain(desc:match("<para>(.-)</para>") or ""):gsub("%$", "")
     if #summary < 12 or #summary > 720 then summary = purpose end
     if summary == "" then return end
+    ---Emit each distinct signature once.
+    ---@param signature string
     local function declare(signature)
       if not seen[signature] then
         seen[signature] = true
@@ -1260,6 +1366,9 @@ local hlsl_notes = {
   GetDimensions = "Write resource dimensions into output parameters. For mipmapped textures select the level first.",
   Gather = "Read the selected component from four neighboring texels in one operation.",
 }
+
+---Normalize shader type spellings for signature generation.
+---@param s string
 local function shader_types(s)
   return compact(
     s:gsub("%$match%b<>%s*", "")
@@ -1273,6 +1382,10 @@ local function shader_types(s)
       :gsub("uint_only", "uint")
   )
 end
+
+---Pair HLSL intrinsics with their usage descriptions.
+---@param root string
+---@param out string|table
 function sources.hlsl(root, out)
   local summary = {}
   for label, text, version in
@@ -1366,6 +1479,9 @@ local typst_names = {
   OutlineEntry = "outline.entry",
   SpotColorant = "colorant",
 }
+
+---Map a Typst implementation name to its public spelling.
+---@param name string
 local function typst_name(name)
   return typst_names[name]
     or name
@@ -1376,6 +1492,8 @@ local function typst_name(name)
       :lower()
 end
 
+---Convert the documented result to an interface type.
+---@param text string
 local function typst_result(text)
   if not text then return "none" end
   local inner = text:match("^%w*Result<([%w_]+)>") or text
@@ -1388,6 +1506,9 @@ local function typst_result(text)
   return typst_name(name)
 end
 
+---Recover positional and named arguments of a Typst call.
+---@param body string
+---@param element? boolean
 local function typst_args(body, element)
   local args, opts = {}, {}
   for line in (body .. "\n"):gmatch("([^\n]*)\n") do
@@ -1435,6 +1556,9 @@ local function typst_args(body, element)
   return "(" .. table.concat(args, ", ") .. ")"
 end
 
+---Extract Typst elements and functions from the source tree.
+---@param root string
+---@param out string|table
 function sources.typst(root, out)
   local src = root .. "/crates/typst-library/src"
   local exposed, groups = {}, {}
@@ -1549,6 +1673,9 @@ function sources.typst(root, out)
   end
 end
 
+---Read the built-in Inno Setup declarations.
+---@param root string
+---@param out string|table
 function sources.iss(root, out)
   local data = {}
   local document = gen.read(root .. "/ISHelp/isxfunc.xml")
@@ -1588,6 +1715,9 @@ function sources.iss(root, out)
     .. gen.read(root .. "/license.txt")
 end
 
+---Collect Tcl command usage and descriptions.
+---@param root string
+---@param out string|table
 function sources.tcl(root, out)
   local data = {}
   each(root .. "/doc", ".n", function(path, text)
@@ -1643,6 +1773,9 @@ local rescript_help = {
   ["Nullable.compare"] = "Order two nullable values. Pass a comparison function such as `Int.compare` for non-null payloads.",
 }
 
+---Extract public interfaces from ReScript packages.
+---@param root string
+---@param out string|table
 function sources.rescript(root, out)
   each(root .. "/packages/@rescript/runtime", ".resi", function(path, text)
     local owner = path:match("^Stdlib_([%w_]+)%.resi$")
@@ -1701,6 +1834,9 @@ function sources.rescript(root, out)
   return gen.read(root .. "/LICENSE.MIT")
 end
 
+---Collect Hare declarations by module and remove duplicates.
+---@param root string
+---@param out string|table
 function sources.hare(root, out)
   local modules, seen = {}, {}
   each(root, ".ha", function(path, text)
@@ -1789,6 +1925,9 @@ function sources.hare(root, out)
     .. gen.read(root .. "/COPYING")
 end
 
+---Convert Starlark reference entries into callable declarations.
+---@param root string
+---@param out string|table
 function sources.starlark(root, out)
   local docs = assert(
     gen
@@ -1877,6 +2016,9 @@ function sources.starlark(root, out)
   end
 end
 
+---Collect documentation preceding a Swift declaration.
+---@param rows string[]
+---@param i integer
 local function swift_docs(rows, i)
   local start = i
   while start > 1 and rows[start - 1]:match("^%s*[@#]") do
@@ -1893,6 +2035,9 @@ local function swift_docs(rows, i)
   return summary
 end
 
+---Group public Swift declarations by their enclosing type.
+---@param root string
+---@param out string|table
 function sources.swift(root, out)
   local owners, seen = {}, {}
   each(root .. "/stdlib/public/core", ".swift", function(path, text)
@@ -1997,6 +2142,9 @@ function sources.swift(root, out)
     .. gen.read(root .. "/LICENSE.txt")
 end
 
+---Extract Haxe compiler switches and their argument forms.
+---@param root string
+---@param out string|table
 function sources.haxe_args(root, out)
   local text = gen.read(root .. "/src/compiler/args.ml")
   local files = {}
@@ -2038,9 +2186,11 @@ function sources.haxe_args(root, out)
     .. gen.read(root .. "/COPYING")
 end
 
--- Match a documented implementation to the complete selector exported
--- in Foundation. Private methods and declarations on unrelated categories
--- can share the same first selector component.
+---Match a documented implementation to the complete selector exported
+---in Foundation. Private methods and declarations on unrelated categories
+---can share the same first selector component.
+---@param root string
+---@param out string|table
 function sources.objc(root, out)
   -- The Foundation XML marks designated initializers with an empty <init/>.
   local classes, notices = {}, {}
@@ -2048,6 +2198,8 @@ function sources.objc(root, out)
     ["NSThread-init"] = "Initialize a thread without starting it. Override `main` in a subclass and use `start` to launch it.",
     ["NSXMLDTD-initWithData:options:error:"] = "Parse a document type definition from the supplied bytes. On failure check the returned error before using the DTD.",
   }
+  ---Remove availability macros before extracting the selector.
+  ---@param text string
   local function selector(text)
     text = clean(
       text:gsub("%s+[A-Z][A-Z]_[_A-Z]+%b()", ""):gsub("%s+GS_UNAVAILABLE$", "")
@@ -2064,6 +2216,8 @@ function sources.objc(root, out)
     end
     return key, sign .. " " .. result .. name .. clean(rest) .. ";"
   end
+  ---Read declarations from headers or their implementation files.
+  ---@param header boolean
   local function read(header)
     local folder = header and "Headers/Foundation" or "Source"
     each(root .. "/" .. folder, header and ".h" or ".m", function(file, text)
@@ -2172,7 +2326,12 @@ function sources.objc(root, out)
     .. gen.read(root .. "/COPYING.LIB")
 end
 
+---Collect FreeFEM declarations from the reference source.
+---@param root string
+---@param out string|table
 function sources.edp(root, out)
+  ---Convert inline reStructuredText to a compact summary.
+  ---@param str string
   local function rst(str)
     return compact(
       str
@@ -2270,13 +2429,17 @@ function sources.edp(root, out)
     .. gen.read(root .. "/LICENSE")
 end
 
--- The LaTeX manual lists commands both as indexed section entries and
--- as table items (notably mathematical symbols). Keep case in names,
--- but split files by lower-case initial for case-insensitive filesystems.
+---The LaTeX manual lists commands both as indexed section entries and
+---as table items (notably mathematical symbols). Keep case in names,
+---but split files by lower-case initial for case-insensitive filesystems.
+---@param root string
+---@param out string|table
 function sources.tex(root, out)
   local text = gen.read(root .. "/latex2e.texi")
   local commands, section = {}, nil
   local rows = lines(text)
+  ---Strip manual formatting commands from the description.
+  ---@param str string
   local function plain(str)
     str = str
       :gsub("@BES%b{}", "")
@@ -2426,6 +2589,9 @@ function sources.tex(root, out)
     .. assert(text:match("(Copyright 2007.-)@comment end of License"))
 end
 
+---Extract the documented PICO-8 runtime calls.
+---@param root string
+---@param out string|table
 function sources.pico8(root, out)
   local text = gen.read(root .. "/server/src/parser/builtins.ts")
   local groups = {}
@@ -2467,6 +2633,9 @@ local lilypond_help = {
   graphvizReleaseCallbacks = "Stop recording grob events after exporting the graph. This clears the installed callbacks.",
 }
 
+---Read LilyPond definitions from the shipped source files.
+---@param root string
+---@param out string|table
 function sources.lilypond(root, out)
   each(root .. "/ly", ".ly", function(path, text)
     local data = {}
@@ -2510,15 +2679,23 @@ function sources.lilypond(root, out)
     .. gen.read(root .. "/COPYING")
 end
 
+---Remove XML markup and normalize spacing.
+---@param s string
 local function xml_text(s)
   return compact(
     s:gsub("<.->", ""):gsub("&lt;", "<"):gsub("&gt;", ">"):gsub("&amp;", "&")
   )
 end
 
--- Pascal's fpdoc XML stores documentation separately from RTL headers.
+---Pascal's fpdoc XML stores documentation separately from RTL headers.
+---@param root string
+---@param out string|table
 function sources.pascal(root, out)
   local src = root .. "/rtl-src/rtl/"
+  ---Collect the declarations documented in a single unit.
+  ---@param owner string
+  ---@param folder string
+  ---@param extension string
   local function unit(owner, folder, extension)
     local docs, seen, data = {}, {}, {}
     local xml = gen.read(root .. "/xml/" .. owner:lower() .. ".xml")
@@ -2588,6 +2765,9 @@ function sources.pascal(root, out)
     .. gen.read(src .. "COPYING.txt")
 end
 
+---Collect Scala library declarations by source module.
+---@param root string
+---@param out string|table
 function sources.scala(root, out)
   each(root .. "/src/library/scala", ".scala", function(path, text)
     if path:match("^runtime/") or path:match("^tools/") then return end
@@ -2692,6 +2872,12 @@ local rivet_help = {
   console_is_atty = "Check whether the file descriptor refers to a terminal.",
 }
 
+---Build a usage summary for a Rivet export.
+---@param name string
+---@param qualifier? string
+---@param args string
+---@param result string
+---@param docs table
 local function rivet_description(name, qualifier, args, result, docs)
   local doc = rivet_help[qualifier .. name] or rivet_help[name]
   if doc then return doc end
@@ -2721,6 +2907,9 @@ local function rivet_description(name, qualifier, args, result, docs)
   return text
 end
 
+---Index the public exports of the Rivet library.
+---@param root string
+---@param out string|table
 function sources.rivet(root, out)
   local exports = {}
   for _, library in ipairs { "core", "std" } do
@@ -2867,6 +3056,9 @@ local ring_notes = {
   randbytes = "Request the specified number of random bytes from the OpenSSL binding.",
 }
 
+---Extract Ring library declarations from the supplied distribution.
+---@param root string
+---@param out string|table
 function sources.ring(root, out)
   local base = root .. "/libraries/stdlib/"
   local raw = gen.read(base .. "stdlibcore.ring"):gsub("\r", "")

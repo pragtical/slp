@@ -1,9 +1,11 @@
+---Exercise option lookup, command context and executable discovery.
+
 local test = require "core.test"
 local Help = require "plugins.slp.tools.command_help"
-local Interfaces = require "plugins.slp.interfaces"
-local Scanner = require "plugins.slp.scanner"
-local Commands = require "plugins.slp.commands"
-local Languages = require "plugins.slp.languages"
+local Interfaces = require "plugins.slp.libraries.interfaces"
+local Scanner = require "plugins.slp.scanners.scanner"
+local Commands = require "plugins.slp.completion.commands"
+local Languages = require "plugins.slp.protocol.languages"
 
 test.describe("Command help", function()
   test.test(
@@ -171,12 +173,14 @@ complete -c other -s q
   end)
 
   test.test("uses PATH order and Windows extension priority", function()
-    local exe = require "plugins.slp.executables"
+    local exe = require "plugins.slp.completion.executables"
     local dirs, info = system.list_dir, system.get_file_info
     local found = {}
+    ---Stand in for a directory listing during executable discovery.
     system.list_dir = function()
       return { "APP.BAT", "app.exe", "noise.txt", "subdir.exe" }
     end
+    ---@param path string
     system.get_file_info = function(path)
       return { type = path:find("subdir") and "dir" or "file" }
     end

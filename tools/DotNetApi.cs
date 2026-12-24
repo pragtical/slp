@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Mono.Cecil;
 
+/// <summary>Exports C# declarations from reference assemblies and their XML documentation.</summary>
 class DotNetApi
 {
     static readonly Dictionary<string, string> Keywords = new Dictionary<string, string> {
@@ -24,11 +25,14 @@ class DotNetApi
     static readonly Regex Spaces = new Regex(@"\s+");
     static int count, documented;
 
+    /// <summary>Removes the metadata arity suffix of a generic type.</summary>
     static string Simple(string name) => name.Split((char)96)[0];
+    /// <summary>Spells a nested metadata name with source-level separators.</summary>
     static string Full(TypeReference t) => t.FullName.Replace('/', '.');
 
     // ECMA XML handles generic parameters, modifiers and array bounds
     // differently from C# source. Match the exact overload before formatting.
+    /// <summary>Formats a type for display or for matching an XML member identifier.</summary>
     static string Label(TypeReference t, bool xml = false)
     {
         if (t is GenericParameter param)
@@ -52,6 +56,7 @@ class DotNetApi
         return Keywords.TryGetValue(t.FullName, out var keyword) ? keyword : Simple(t.Name);
     }
 
+    /// <summary>Formats one parameter with its type, modifiers and default.</summary>
     static string Parameter(ParameterDefinition p)
     {
         var modifier = p.IsOut ? "out " : p.ParameterType.IsByReference ? (p.IsIn ? "in " : "ref ") :
@@ -67,6 +72,7 @@ class DotNetApi
         return result + " = " + literal.Replace("\r", "\\r").Replace("\n", "\\n");
     }
 
+    /// <summary>Extracts readable text from XML documentation elements.</summary>
     static string Prose(XElement element)
     {
         if (element == null) return "";
@@ -81,11 +87,13 @@ class DotNetApi
         return Spaces.Replace(copy.Value, " ").Trim();
     }
 
+    /// <summary>Escapes source text for an XML documentation comment.</summary>
     static string Escape(string text)
     {
         return text.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;");
     }
 
+    /// <summary>Writes the matching documentation or a usage example for this member.</summary>
     static void Comment(string indent, string id, string usage)
     {
         count++;
@@ -110,12 +118,14 @@ class DotNetApi
         }
     }
 
+    /// <summary>Formats a generic parameter list for a declaration.</summary>
     static string Arguments(IEnumerable<GenericParameter> parameters)
     {
         string names = String.Join(",", parameters.Select(p => p.Name));
         return names == "" ? "" : "<" + names + ">";
     }
 
+    /// <summary>Emits a type and its public declarations at the requested indentation.</summary>
     static void WriteType(TypeDefinition t, string indent)
     {
         string full = Full(t);
@@ -181,6 +191,7 @@ class DotNetApi
         Console.WriteLine(indent + "}");
     }
 
+    /// <summary>Pairs the reference assemblies with their manuals and writes the stubs.</summary>
     static void Main(string[] args)
     {
         foreach (string dll in Directory.GetFiles(args[0], "*.dll").OrderBy(x => x, StringComparer.Ordinal))

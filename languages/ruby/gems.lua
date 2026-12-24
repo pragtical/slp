@@ -1,7 +1,10 @@
-local Search = require "plugins.slp.importsearch"
+---Discover Ruby load paths from installed gem directories.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 -- A gem can export an unrelated require path. Restrict the search to
 -- installed specs in the bundle when there is a lockfile.
+---@param project slp.package_root
 return function(project)
   local lock = project.read("Gemfile.lock")
   local allowed = {}
@@ -9,6 +12,9 @@ return function(project)
     local name, version = line:match("^    ([%w_.-]+) %(([%w_.-]+)%)")
     if name then allowed[name .. "-" .. version] = true end
   end
+  ---Register a local gem source directory.
+  ---@param base slp.location
+  ---@param path string
   local function gems(base, path)
     for _, gem in ipairs(base.dirs(path)) do
       if not lock or allowed[gem] then
@@ -16,6 +22,9 @@ return function(project)
       end
     end
   end
+  ---Locate gems in the configured bundle tree.
+  ---@param base slp.location
+  ---@param path string
   local function bundle(base, path)
     for _, version in ipairs(base.dirs(path)) do
       gems(base, path .. "/" .. version .. "/gems")
@@ -32,6 +41,8 @@ return function(project)
       bundle(project, path .. "/ruby")
     end
   end
+  ---List installed versions from a gem directory.
+  ---@param dir string
   local function installed(dir)
     local base = project.at(dir)
     if base then gems(base, "gems") end

@@ -1,20 +1,35 @@
+---Parse LuaLS type expressions while retaining byte ranges for navigation.
+
 -- LuaCATS type expressions. Keep source spans for jumps in comments. Trees
 -- live only during a scan or lookup, never in the persistent index.
 local Types = {}
 local access =
   { public = true, private = true, protected = true, package = true }
 
+---Find the first non-space byte from the current position.
+---@param text string
+---@param pos? integer
 local function skip(text, pos) return text:match("^%s*()", pos) end
 
+---Consume a literal token if it occurs at the current position.
+---@param text string
+---@param pos? integer
+---@param token string
 local function take(text, pos, token)
   local start = skip(text, pos)
   if text:sub(start, start + #token - 1) == token then return start + #token end
 end
 
+---Read an identifier and its source span.
+---@param text string
+---@param pos? integer
 local function identifier(text, pos)
   return text:match("^([%a_\128-\255][%w_.\128-\255]*)()", pos)
 end
 
+---Read a quoted literal without interpreting its contents as a type.
+---@param text string
+---@param pos? integer
 local function quoted(text, pos)
   local mark = text:sub(pos, pos)
   if mark ~= "'" and mark ~= '"' and mark ~= "`" then return end
@@ -26,6 +41,9 @@ local function quoted(text, pos)
   end
 end
 
+---Parse a field key with optional visibility and optionality markers.
+---@param text string
+---@param pos? integer
 function Types.field(text, pos)
   local first = skip(text, pos)
   local name, stop = identifier(text, first)
@@ -48,6 +66,12 @@ function Types.field(text, pos)
     optional
 end
 
+---Create a type node with a half-open byte range and the original spelling.
+---@param text string
+---@param kind string
+---@param start integer
+---@param stop integer
+---@param value? table
 local function node(text, kind, start, stop, value)
   value = value or {}
   value.kind, value.start, value.stop = kind, start, stop
@@ -56,6 +80,13 @@ local function node(text, kind, start, stop, value)
 end
 
 local read
+
+---Parse a bounded list of elements up to the expected closing delimiter.
+---@param text string
+---@param pos? integer
+---@param depth integer
+---@param closer? string
+---@param kind? string
 local function list(text, pos, depth, closer, kind)
   local values = {}
   while pos <= #text and #values < 128 do
@@ -98,6 +129,10 @@ local function list(text, pos, depth, closer, kind)
   return values, closer and take(text, pos, closer) or pos
 end
 
+---Read a single type before applying suffixes and union operators.
+---@param text string
+---@param pos? integer
+---@param depth integer
 local function atom(text, pos, depth)
   local start = skip(text, pos)
   local c = text:sub(start, start)
@@ -185,6 +220,10 @@ local function atom(text, pos, depth)
   return value
 end
 
+---Parse a type expression within the nesting limit.
+---@param text string
+---@param pos integer
+---@param depth integer
 read = function(text, pos, depth)
   if depth > 18 or pos > #text then return end
   local value = atom(text, pos, depth)
@@ -211,15 +250,25 @@ read = function(text, pos, depth)
   return value
 end
 
+---Parse one type expression starting at the supplied byte position.
+---@param text string
+---@param pos? integer
 function Types.read(text, pos)
   if text and #text <= 4096 then return read(text, pos or 1, 0) end
 end
 
+---Read a list of types such as the results of a function.
+---@param text string
+---@param pos? integer
+---@param kind? string
 function Types.list(text, pos, kind)
   if #text > 4096 then return {} end
   return list(text, pos or 1, 0, nil, kind)
 end
 
+---Read the type name and generic parameters of a declaration.
+---@param text string
+---@param pos? integer
 function Types.header(text, pos)
   local flag, after = text:match("^%((%w+)%)%s*()", pos)
   local start = after or pos
@@ -233,10 +282,15 @@ function Types.header(text, pos)
   return name, start, flag, args, take(text, stop, ":") or skip(text, stop)
 end
 
+---Extract the trailing description after an annotation.
+---@param text string
+---@param stop integer
 function Types.detail(text, stop) return text:match("^%s*#?%s*(%S.-)%s*$", stop) end
 
--- Use the declaration parser for hover as well. A field name, modifier,
--- parameter name or word in the summary is never a type reference.
+---Use the declaration parser for hover as well. A field name, modifier,
+---parameter name or word in the summary is never a type reference.
+---@param text string
+---@param col integer
 function Types.at(text, col)
   local key, start = text:match("^%s*%-%-%-%s*@(%w+)%s+()")
   if not key then
@@ -245,11 +299,16 @@ function Types.at(text, col)
     if not start then return false end
     key = "type"
   end
+  ---Test whether the caret points inside this name.
+  ---@param name string
+  ---@param first integer
   local function within(name, first)
     if name and col >= first and col <= first + #name then
       return true, first, first + #name
     end
   end
+  ---Visit nested type expressions looking for the name at the caret.
+  ---@param v table
   local function visit(v)
     if not v or col < v.start or col > v.stop then return end
     if v.kind == "name" and within(v.name, v.start) then

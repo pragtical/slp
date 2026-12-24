@@ -1,6 +1,9 @@
-local Search = require "plugins.slp.importsearch"
+---Locate imported stylesheets in installed packages.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 -- Node packages can expose a stylesheet independently of their JS entry.
+---@param project slp.package_root
 return function(project)
   project.add("node_modules", function(spec, files)
     local path = spec:gsub("^pkg:", "")
@@ -16,6 +19,8 @@ return function(project)
     local fields = type(entry) == "table" and entry or {}
     local paths = {}
     local sass = files[1]:match("%.s[ac]ss$")
+    ---Add an eligible stylesheet entry from a dependency.
+    ---@param target table|string
     local function add(target)
       if
         type(target) == "string"

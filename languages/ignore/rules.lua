@@ -1,3 +1,5 @@
+---Complete literal path segments without consuming ignore-pattern syntax.
+
 local rules = require("plugins.slp.scanners.language").build {
   records = {
     { "pattern", "^()([^%c]+)" },
@@ -7,6 +9,8 @@ local rules = require("plugins.slp.scanners.language").build {
   comment = "#",
 }
 
+---Protect special pattern characters in a file name.
+---@param entry string
 local function escape(entry)
   local name = entry:gsub("([*?%[%]\\])", "\\%1")
   return (
@@ -16,11 +20,16 @@ local function escape(entry)
   )
 end
 
+---Format an entry for insertion into the current ignore pattern.
+---@param entry string
 local function format(entry)
   if entry == ".git/" or entry == ".git" then return end
   return escape(entry)
 end
 
+---Find the active path segment after any negation or directory marker.
+---@param text string
+---@param col integer
 function rules.word_range(text, col)
   if text:sub(1, 1) == "#" then return end
   local first = text:sub(1, 1) == "!" and 2 or 1
@@ -41,6 +50,9 @@ function rules.word_range(text, col)
     include_ignored = true,
     format = format,
   }
+  ---Keep the existing pattern prefix when accepting a path.
+  ---@param name string
+  ---@param tag slp.tag
   local function insert(name, tag) return name, nil, tag.kind == "directory" end
   local last = text:match("()[\r\n]*$")
   return first, last, "file", { paths = paths, insert = insert }

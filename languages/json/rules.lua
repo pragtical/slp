@@ -1,3 +1,5 @@
+---Use nested object and array boundaries to organize JSON keys.
+
 return require("plugins.slp.scanners.language").build {
   name = "JSON",
   style = "data",

@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Describe Jiyu declarations, imports and library interfaces.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 return require("plugins.slp.scanners.language").build {
   import_search = Search.new {
@@ -24,6 +26,10 @@ return require("plugins.slp.scanners.language").build {
       { "function", "func $name$args -> $result;" },
       { "function", "func $name$args;" },
     },
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
+    ---@param item table
+    ---@param stem string
     finish = function(tag, item, stem)
       tag.extra.requires =
         { module = stem, statement = '#import "' .. stem .. '";' }

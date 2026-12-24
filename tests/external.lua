@@ -1,11 +1,17 @@
+---Check installed-source discovery, caching and isolation from project edits.
+
 local core = require "core"
 local common = require "core.common"
 local test = require "core.test"
-local Languages = require "plugins.slp.languages"
-local External = require "plugins.slp.external"
-local Imports = require "plugins.slp.imports"
-local Index = require "plugins.slp.index"
+local Languages = require "plugins.slp.protocol.languages"
+local External = require "plugins.slp.libraries.external"
+local Imports = require "plugins.slp.analysis.imports"
+local Index = require "plugins.slp.index.symbols"
 
+---Collect a package's default roots for a simulated platform and environment.
+---@param language string
+---@param platform string
+---@param env table
 local function defaults(language, platform, env)
   local paths = {}
   local rule = Languages.rules(language).import_search

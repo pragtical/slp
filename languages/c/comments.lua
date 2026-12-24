@@ -1,3 +1,5 @@
+---Define Doxygen tag examples and the declarations they can document.
+
 -- Doxygen supports both command markers and optional parameter directions.
 return {
   -- A result type can occupy a separate line before the function name.

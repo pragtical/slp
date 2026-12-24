@@ -1,5 +1,6 @@
--- Offline generator for the manuals archived by DevDocs. Run one target at
--- a time so the largest reference books never occupy the same Lua state.
+---Offline generator for the manuals archived by DevDocs. Run one target at
+---a time so the largest reference books never occupy the same Lua state.
+
 local dir = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(dir .. "generator.lua")
 local common = require "core.common"
@@ -35,7 +36,13 @@ local versions = {
   },
   rust = { "rust", "Rust 1.100.1, the Rust Project contributors" },
 }
+
+---Collapse whitespace in a manual fragment.
+---@param text string
 local function clean(text) return (text:gsub("%s+", " "):match("^%s*(.-)%s*$")) end
+
+---Decode a page fragment and remove HTML markup.
+---@param text string
 local function plain(text)
   return clean(
     (text or "")
@@ -52,11 +59,18 @@ local function plain(text)
       :gsub("&#x2F;", "/")
   )
 end
+
+---Find a useful paragraph for a declaration.
+---@param fragment string
 local function paragraph(fragment)
   local text = plain(fragment and fragment:match("<p%f[^%a][^>]*>(.-)</p>"))
   if #text > 560 then text = text:match("^(.-%. )") or "" end
   return text
 end
+
+---Combine a summary with a usage example.
+---@param text string
+---@param usage? string
 local function doc(text, usage)
   if not text or #text < 10 or not text:find("%a") or text:match("^TODO") then
     return usage
@@ -64,6 +78,9 @@ local function doc(text, usage)
   return text
 end
 
+---Locate a manual entry and optional fragment within the archive.
+---@param db table
+---@param entry table
 local function page(db, entry)
   local key, anchor = entry.path:match("^([^#]+)#?(.*)$")
   local body = db[key]
@@ -72,8 +89,12 @@ local function page(db, entry)
   if start then return body:sub(start, start + 10000), anchor end
 end
 
+---Collect the generated files for a manual refresh.
 local function repo()
   local files = {}
+  ---Append a declaration block to its destination file.
+  ---@param path string
+  ---@param block string
   local function append(path, block)
     if not files[path] then files[path] = {} end
     files[path][#files[path] + 1] = block
@@ -81,6 +102,10 @@ local function repo()
   return append, files
 end
 
+---Extract Erlang module and function entries.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.erlang(entries, db, emit)
   local seen = {}
   for _, entry in ipairs(entries) do
@@ -147,10 +172,17 @@ function sources.erlang(entries, db, emit)
   end
 end
 
+---Read a named field from a manual definition list.
+---@param body string
+---@param name string
 local function field(body, name)
   return plain(body:match("<dt>" .. name .. ":</dt>%s*<dd>(.-)</dd>"))
 end
 
+---Document Fortran intrinsics from their reference pages.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.fortran(entries, db, emit)
   for _, entry in ipairs(entries) do
     local name = entry.name:match("^8%.%d+%. ([A-Z][A-Z_0-9]+)")
@@ -192,6 +224,10 @@ function sources.fortran(entries, db, emit)
   end
 end
 
+---Collect Nginx directives with their syntax.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.nginx(entries, db, emit)
   for _, entry in ipairs(entries) do
     local html = page(db, entry)
@@ -224,6 +260,10 @@ function sources.nginx(entries, db, emit)
   end
 end
 
+---Collect Apache directives usable in per-directory configuration.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.htaccess(entries, db, emit)
   for _, entry in ipairs(entries) do
     if entry.type == "Directives" then
@@ -258,6 +298,11 @@ function sources.htaccess(entries, db, emit)
     end
   end
 end
+
+---Attach a KDoc block to a declaration at the requested indentation.
+---@param comment string
+---@param signature? string
+---@param indent? string
 local function kdoc(comment, signature, indent)
   indent = indent or ""
   return indent
@@ -268,6 +313,10 @@ local function kdoc(comment, signature, indent)
     .. signature
 end
 
+---Read Groovy types and members from the manual.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.groovy(entries, db, emit)
   local seen = {}
   for _, entry in ipairs(entries) do
@@ -324,6 +373,10 @@ function sources.groovy(entries, db, emit)
   end
 end
 
+---Build Haskell interfaces from the indexed module pages.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.hs(entries, db, emit)
   -- The search index omits some re-exports and record selectors. Read
   -- their declaring module and enclosing type from the Haddock anchors.
@@ -423,6 +476,10 @@ function sources.hs(entries, db, emit)
   end
 end
 
+---Extract Julia names and signatures from manual entries.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.julia(entries, db, emit)
   local seen = {}
   for _, key in ipairs(gen.keys(db)) do
@@ -473,8 +530,17 @@ function sources.julia(entries, db, emit)
   end
 end
 
+---Collect Kotlin declarations with KDoc descriptions.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.kotlin(entries, db, emit)
   local seen = {}
+  ---Group declarations by package and owning type.
+  ---@param pkg string
+  ---@param owner? string
+  ---@param decl string
+  ---@param description string
   local function write(pkg, owner, decl, description)
     local filename = owner or "_functions"
     -- UUID and Uuid are different receivers on a case-insensitive disk.
@@ -637,6 +703,10 @@ function sources.kotlin(entries, db, emit)
   end
 end
 
+---Recover PostgreSQL usage forms and descriptions.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.psql(entries, db, emit)
   local seen = {}
   for _, key in ipairs(gen.keys(db)) do
@@ -683,8 +753,15 @@ function sources.psql(entries, db, emit)
     end
   end
 end
+
+---Convert a qualified Rust owner into a relative output path.
+---@param owner string
 local function rustpath(owner) return owner:gsub("::", "/") end
 
+---Collect Rust type pages and associated declarations.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.rust(entries, db, emit)
   local pages, types, aliases, paths = {}, {}, {}, {}
   -- Index each page's method anchors once. Large enums have thousands of
@@ -704,6 +781,8 @@ function sources.rust(entries, db, emit)
       types[path] = entry.name
     end
   end
+  ---Reuse the output path allocated to this type.
+  ---@param owner string
   local function filename(owner)
     if paths[owner] then return paths[owner] end
     local file = rustpath(owner) .. ".rs"
@@ -803,7 +882,13 @@ function sources.rust(entries, db, emit)
   end
 end
 
+---Read Sass functions with their module requirements.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.sass(entries, db, emit)
+  ---Format the module's Sass import hint.
+  ---@param module string
   local function requirement(module)
     return "\n---@requires sass:" .. module .. ' @use "sass:' .. module .. '";'
   end
@@ -822,6 +907,8 @@ function sources.sass(entries, db, emit)
 
   -- A block can combine several signatures, global aliases and a scoped
   -- name. Balanced argument lists also handle defaults that contain calls.
+  ---Extract signatures from a manual page.
+  ---@param page string
   local function declarations(page)
     local body =
       db[page]:gsub('<pre class="signature', '\n@entry<pre class="signature')
@@ -834,6 +921,9 @@ function sources.sass(entries, db, emit)
       local result = code:match("//=>%s*(.+)$")
       local variable = code:match("^(%w+%.%$[%w_%-]+)")
       local module_name = code:match("^(%w+%.[%w_%-]+)%(")
+      ---Split a qualified Sass name into its module and member.
+      ---@param qualified string
+      ---@param args? string
       local function add(qualified, args)
         local module, name = qualified:match("^(%w+)%.(.+)$")
         name = name or qualified
@@ -898,6 +988,10 @@ function sources.sass(entries, db, emit)
   declarations("modules")
 end
 
+---Generate Liquid filters and tags with argument hints.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.liquid(entries, db, emit)
   local arguments = {
     append = "value",
@@ -958,6 +1052,10 @@ function sources.liquid(entries, db, emit)
   end
 end
 
+---Extract commands and descriptions from the PowerShell manual.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.powershell(entries, db, emit)
   for _, entry in ipairs(entries) do
     local name = entry.name
@@ -1021,6 +1119,10 @@ function sources.powershell(entries, db, emit)
   end
 end
 
+---Collect Nix built-ins and their documented usage.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.nix(entries, db, emit)
   for _, entry in ipairs(entries) do
     if entry.type == "builtins" then
@@ -1051,6 +1153,10 @@ function sources.nix(entries, db, emit)
   end
 end
 
+---Extract command explanations from the shell reference.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.sh(entries, db, emit)
   local seen = {}
   for _, entry in ipairs(entries) do
@@ -1104,6 +1210,10 @@ function sources.sh(entries, db, emit)
   end
 end
 
+---Collect Make functions and special names.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.make(entries, db, emit)
   local seen = {}
   for _, key in ipairs(gen.keys(db)) do
@@ -1138,6 +1248,10 @@ function sources.make(entries, db, emit)
   end
 end
 
+---Read Perl built-ins from the manual's function index.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.perl(entries, db, emit)
   local body = assert(db.perlfunc)
   local seen = {}
@@ -1169,8 +1283,11 @@ function sources.perl(entries, db, emit)
   end
 end
 
--- Include packages shipped with the base distribution. Recommended
--- packages such as Matrix have independent versions and licenses.
+---Include packages shipped with the base distribution. Recommended
+---packages such as Matrix have independent versions and licenses.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.r(entries, db, emit)
   local packages = {
     base = true,
@@ -1244,6 +1361,10 @@ function sources.r(entries, db, emit)
   end
 end
 
+---Convert Haxe manual entries to documented declarations.
+---@param entries table[]
+---@param db table
+---@param emit function
 function sources.haxe(entries, db, emit)
   local seen = {}
   for _, entry in ipairs(entries) do
@@ -1351,9 +1472,10 @@ function sources.haxe(entries, db, emit)
   end
 end
 
--- The DevDocs database is a flat map of page names to HTML. Core JSON
--- repeatedly appends to the decoded string on each escape. Split this
--- particular wire format into pages to avoid quadratic work on long books.
+---The DevDocs database is a flat map of page names to HTML. Core JSON
+---repeatedly appends to the decoded string on each escape. Split this
+---particular wire format into pages to avoid quadratic work on long books.
+---@param raw string
 local function pages(raw)
   local result, offset = {}, 2
   local escapes = {
@@ -1411,6 +1533,8 @@ end
 gen.main(function(args)
   local key, src = args[1], args[2]
   local ref = assert(versions[key], "Expected a manual target")
+  ---Read one part of the cached reference.
+  ---@param part string
   local function load(part)
     local raw = gen.read(src .. "/" .. ref[1] .. "-" .. part)
     if part == "db" then return pages(raw) end

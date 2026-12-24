@@ -6,7 +6,7 @@ an isolated profile from the plugin root.
 ```sh
 (
   set -e
-  for file in *.lua scanners/*.lua languages/*/*.lua tests/*.lua tools/*.lua
+  for file in *.lua */*.lua languages/*/*.lua
   do
     luac -p "$file"
   done

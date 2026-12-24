@@ -1,3 +1,5 @@
+---Bind LuaLS annotations to declarations, lexical scopes and call signatures.
+
 local utf8 = require "utf8extra"
 local Types = require "plugins.slp.languages.lua.types"
 
@@ -13,11 +15,17 @@ local notes = {
   source = "Source",
 }
 
+---Append a repeated annotation to the list stored under its key.
+---@param t table
+---@param key string
+---@param value unknown
 local function append(t, key, value)
   t[key] = t[key] or {}
   table.insert(t[key], value)
 end
 
+---Collect the declared labels of function arguments.
+---@param args? table
 local function labels(args)
   if not args then return end
   local names = {}
@@ -27,6 +35,10 @@ local function labels(args)
   return names
 end
 
+---Locate the short name within a qualified annotation type.
+---@param token slp.token
+---@param name string
+---@param col integer
 local function declared_type(token, name, col)
   local short = name:match("([%w_\128-\255]+)$")
   if not short then return end
@@ -37,6 +49,11 @@ local function declared_type(token, name, col)
   }
 end
 
+---Parse a field's name, visibility, type and documentation.
+---@param doc table
+---@param s slp.scanner
+---@param token slp.token
+---@param pos integer
 local function field(doc, s, token, pos)
   local text = token.text
   local name, first, start, access, key, optional = Types.field(text, pos)
@@ -75,6 +92,9 @@ local function field(doc, s, token, pos)
   doc.continuation = item
 end
 
+---Extend the previous annotation with another alternative or description.
+---@param doc table
+---@param text string
 local function continuation(doc, text)
   local item = doc.continuation
   if not item then return end
@@ -92,7 +112,11 @@ local function continuation(doc, text)
   end
 end
 
--- Casts introduce a new binding from this line until the end of its block.
+---Casts introduce a new binding from this line until the end of its block.
+---@param s slp.scanner
+---@param token slp.token
+---@param text string
+---@param start integer
 local function cast(s, token, text, start)
   local name, pos = text:match("^([%w_]+)%s+()", start)
   if not name then return end
@@ -105,6 +129,9 @@ local function cast(s, token, text, start)
     end
   end
   local types, excluded = {}, {}
+  ---Apply one addition or removal to the cast type.
+  ---@param value? table
+  ---@param remove? boolean
   local function change(value, remove)
     if not value then return end
     if value.kind == "union" then
@@ -154,6 +181,10 @@ local function cast(s, token, text, start)
   end
 end
 
+---Apply a documentation token to the pending annotations for this scope.
+---@param doc table
+---@param s slp.scanner
+---@param token slp.token
 function Doc.consume(doc, s, token)
   local text = token.text
   if #text > 4096 then return doc end
@@ -298,6 +329,9 @@ function Doc.consume(doc, s, token)
   return doc
 end
 
+---Store annotation data on a symbol for later lookup.
+---@param tag slp.tag
+---@param info table
 local function metadata(tag, info)
   if info and next(info) then
     tag.extra = tag.extra or {}
@@ -312,6 +346,9 @@ local function metadata(tag, info)
   end
 end
 
+---Attach prose and parameter documentation to a declaration.
+---@param tag slp.tag
+---@param doc table
 local function document(tag, doc)
   tag.access = doc.access or tag.access
   if doc.notes then
@@ -322,6 +359,9 @@ local function document(tag, doc)
   metadata(tag, doc.info)
 end
 
+---Convert a function type into signature and return information.
+---@param tag slp.tag
+---@param fn table
 function Doc.function_type(tag, fn)
   tag.signature = fn.signature
   tag.parameters = {}
@@ -338,6 +378,11 @@ function Doc.function_type(tag, fn)
   metadata(tag, info)
 end
 
+---Attach pending annotations to the corresponding declared name.
+---@param doc table
+---@param s slp.scanner
+---@param tag slp.tag
+---@param i? integer
 function Doc.bind(doc, s, tag, i)
   local entry = doc.types and doc.types[i]
   if entry then
@@ -357,6 +402,11 @@ function Doc.bind(doc, s, tag, i)
   end
 end
 
+---Record an annotated class and its fields in the enclosing scope.
+---@param doc table
+---@param s slp.scanner
+---@param tag slp.tag
+---@param scope? string
 function Doc.class(doc, s, tag, scope)
   tag.type_name, tag.inherits = doc.class, doc.base or tag.inherits
   if doc.enum then tag.kind = "enum" end
@@ -389,6 +439,9 @@ function Doc.class(doc, s, tag, scope)
   return fields
 end
 
+---Flush declarations still pending at the end of the source.
+---@param doc table
+---@param s slp.scanner
 function Doc.finish(doc, s)
   local name = doc.class or doc.alias
   if name and doc.token then
@@ -408,6 +461,10 @@ function Doc.finish(doc, s)
   if doc.module then s:import(doc.line, doc.module) end
 end
 
+---Apply callable annotations to the function's arguments and results.
+---@param doc table
+---@param s slp.scanner
+---@param tag slp.tag
 function Doc.callable(doc, s, tag)
   if doc.results then
     tag.typeref = doc.results[1].typeref
@@ -429,6 +486,9 @@ function Doc.callable(doc, s, tag)
     end
   end
   local params = doc.params or {}
+  ---Associate documentation with the matching parameter slot.
+  ---@param name string
+  ---@param i? integer
   local function parameter(name, i)
     local param = params[name]
     if not param then return name end
@@ -470,8 +530,9 @@ function Doc.callable(doc, s, tag)
   end
 end
 
--- An overload describes the same source location. Keep one project
--- declaration and materialize the other signatures only for call hints.
+---An overload describes the same source location. Keep one project
+---declaration and materialize the other signatures only for call hints.
+---@param tag slp.tag
 function Doc.overloads(tag)
   local data = tag.extra and tag.extra.annotation
   if not data or not data.overloads or tag.interface then return end

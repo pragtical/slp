@@ -1,3 +1,5 @@
+---Index Apache configuration directives and sections.
+
 return require("plugins.slp.scanners.language").build {
   interpolation = {
     {

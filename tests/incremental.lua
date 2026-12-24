@@ -1,8 +1,13 @@
-local test = require "core.test"
-local Incremental = require "plugins.slp.incremental"
-local Index = require "plugins.slp.index"
-local Scanner = require "plugins.slp.scanner"
+---Compare incremental updates to fresh scans of the same document.
 
+local test = require "core.test"
+local Incremental = require "plugins.slp.scanners.incremental"
+local Index = require "plugins.slp.index.symbols"
+local Scanner = require "plugins.slp.scanners.scanner"
+
+---Prepare the first indexed snapshot of the sample document.
+---@param language string
+---@param lines string[]
 local function scan(language, lines)
   local path = "example"
   local rows, boundaries = {}, {}
@@ -37,6 +42,10 @@ local function scan(language, lines)
   }
 end
 
+---Apply an edit and check which existing records can be reused.
+---@param state table
+---@param lines string[]
+---@param stable? boolean
 local function update(state, lines, stable)
   local language = state.language
   local edit = Incremental.scan(state, lines)

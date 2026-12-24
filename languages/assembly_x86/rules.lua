@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Scan x86 labels and include operands and recognize inline assembly.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 local Records = require "plugins.slp.scanners.records"
 
 local parse_import = Imports.literal(
@@ -47,8 +49,14 @@ local rules = require("plugins.slp.scanners.language").build {
 rules.completion_site =
   Records.word_site("[%w_%.]", { "^%s*$", "^%s*[%w_%.$]+:%s*$" }, 2)
 
--- Inline assembly is often missing a target triple. Prefer an explicit
--- architecture or a target-specific path over the default instruction set.
+---Inline assembly is often missing a target triple. Prefer an explicit
+---architecture or a target-specific path over the default instruction set.
+---@param arch string
+---@param text string
+---@param first integer
+---@param last integer
+---@param line integer
+---@param path? string
 function rules.inline(arch, text, first, last, line, path)
   local target = arch or path and path:lower() or ""
   if target:match("riscv") or target:match("risc%-v") then

@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Configure Nix expressions and paths for the shared scanner.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 return require("plugins.slp.scanners.language").build {
   file_paths = {
@@ -7,10 +9,14 @@ return require("plugins.slp.scanners.language").build {
       "%f[%w_]import%s+",
       quotes = "",
       bare = "[%w_+./%-]*",
+      ---Set search roots and insertion rules for this path operand.
+      ---@param partial string
       configure = function(_, partial) return partial:find("^%.%.?/") ~= nil end,
     },
   },
   import_search = Search.new {
+    ---Discover dependency sources from the project's local package metadata.
+    ---@param project table
     packages = function(project)
       Search.paths(project.getenv("NIX_PATH"), project.platform, function(path)
         local name, root = path:match("^([%w_-]+)=(.+)$")
@@ -29,6 +35,9 @@ return require("plugins.slp.scanners.language").build {
     literal = Search.members("nix"),
     files = { "?" },
     relative = true,
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       if spec:match("%.nix$") then return spec end
       return spec .. "/default.nix"

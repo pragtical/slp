@@ -1,4 +1,6 @@
-local Imports = require "plugins.slp.imports"
+---Adapt Lua scanning and import lookup to Teal.
+
+local Imports = require "plugins.slp.analysis.imports"
 local lua = require "plugins.slp.languages.lua.rules"
 
 local rules = {}

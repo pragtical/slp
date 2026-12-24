@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Map Nim declarations and imports to source modules.
+
+local Search = require "plugins.slp.libraries.importsearch"
 local assembly = require("plugins.slp.languages.assembly_x86.rules").inline
 
 local routines = {}
@@ -20,6 +22,9 @@ return require("plugins.slp.scanners.language").build {
       "/usr/local/lib/nim/lib",
     },
     files = { "?.nim", "?/?.nim" },
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec) return { spec, (spec:gsub("^std/", "")) } end,
   },
   loops = {
@@ -40,8 +45,12 @@ return require("plugins.slp.scanners.language").build {
     extension = "nim",
     comment = "##",
     header = true,
+    ---Convert the captured module to its public import spelling.
+    ---@param mod string
     finish_import = function(mod) return "" .. mod end,
     ignore = "^[};]+$",
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "function" and tag.scope == "string" then
         tag.kind = "method"

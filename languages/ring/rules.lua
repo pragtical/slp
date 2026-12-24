@@ -1,5 +1,10 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Configure Ring declarations and expressions embedded in strings.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
+
+---Check whether the string supports formatted expressions.
+---@param before string
 local function formatted(before)
   local call = before:lower():match("([%w_]+)%s*%(%s*$")
   return call == "print" or call == "puts" or call == "qputs"
@@ -10,6 +15,8 @@ local each = { separators = { ["in"] = true } }
 return require("plugins.slp.scanners.language").build {
   file_paths = { { "^%s*load%s+", fold = true, quotes = '"' } },
   import_search = Search.new {
+    ---Discover dependency sources from the project's local package metadata.
+    ---@param project table
     packages = function(project)
       project.add("bin")
       project.add("bin/load")
@@ -44,6 +51,9 @@ return require("plugins.slp.scanners.language").build {
       { "function", "func $name $arguments" },
       { "function", "func $name" },
     },
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
+    ---@param item table
     finish = function(tag, item)
       if tag.kind == "function" then
         if tag.scope then tag.kind = "method" end
@@ -64,6 +74,9 @@ return require("plugins.slp.scanners.language").build {
           { "function", "func $name $arguments" },
           { "function", "func $name" },
         },
+        ---Classify functions declared inside an owner as methods.
+        ---@param tag slp.tag
+        ---@param item table
         finish = function(tag, item)
           if tag.kind == "function" then
             if tag.scope then tag.kind = "method" end

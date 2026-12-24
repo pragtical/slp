@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Resolve CSS selectors against project markup and complete property values.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 local Tree = require "plugins.slp.scanners.structured"
 
 local rules = {
@@ -18,6 +20,9 @@ local rules = {
     literal = true,
     files = { "?" },
     relative = true,
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       if not spec:find(":") then return spec end
     end,
@@ -56,8 +61,11 @@ local word_chars = "%w_%-\128-\255"
 local word = "[" .. word_chars .. "]"
 local component = "^([.#]?)(" .. word .. "+)()"
 
--- Parse both unfinished attribute tests at the caret and complete ones
--- earlier in a selector. Keep positions relative to this source string.
+---Parse both unfinished attribute tests at the caret and complete ones
+---earlier in a selector. Keep positions relative to this source string.
+---@param text string
+---@param start integer
+---@param quote? string
 local function end_quote(text, start, quote)
   local pos = start
   while pos <= #text do
@@ -68,6 +76,10 @@ local function end_quote(text, start, quote)
   end
 end
 
+---Read an attribute test, retaining incomplete names and values for
+---completion.
+---@param text string
+---@param pos integer
 local function attribute(text, pos)
   local first = text:match("^%[%s*()", pos)
   local name, stop = text:match("^(" .. word .. "*)()", first)
@@ -115,12 +127,15 @@ do
   insensitive[name] = true
 end
 
+---Build a value predicate for the comparison operator and case flag.
+---@param attr table
 local function matches(attr)
   local wanted, op = attr.value, attr.operator
   if not op then return end
   local fold = attr.flag:lower() == "i"
     or attr.flag == "" and insensitive[attr.name]
   if fold then wanted = wanted:lower() end
+  ---@param value string
   return function(value)
     if not value then return false end
     if fold then value = value:lower() end
@@ -138,7 +153,8 @@ local function matches(attr)
   end
 end
 
--- Delimiters in a quoted value belong to the value, even in a URL.
+---Delimiters in a quoted value belong to the value, even in a URL.
+---@param prefix string
 local function selector_head(prefix)
   local statement, first, pos, bracket = 1, 1, 1
   local depth = 0
@@ -171,6 +187,8 @@ local function selector_head(prefix)
     prefix:sub(statement, bracket and bracket - 1 or #prefix)
 end
 
+---Split a selector into compound steps and the combinators between them.
+---@param text string
 local function chain(text)
   local pos = text:find("%S")
   if not pos or #text - pos > 1024 then return end
@@ -209,8 +227,12 @@ local function chain(text)
   return steps
 end
 
--- The scanner stores selector names without their punctuation. Keep the
--- marker and any preceding compound selector outside the replacement span.
+---The scanner stores selector names without their punctuation. Keep the
+---marker and any preceding compound selector outside the replacement span.
+---@param prefix string
+---@param name string
+---@param suffix string
+---@param marker string
 local function selector(prefix, name, suffix, marker)
   if name:find("^%-?%d") or prefix:sub(-1) == "\\" then return false end
   local head, open, statement = selector_head(prefix)
@@ -230,8 +252,9 @@ local function selector(prefix, name, suffix, marker)
   return not element or steps ~= nil, steps
 end
 
--- Prefer portable spellings when the empty prefix also matches vendor
--- extensions. A typed prefix can still reach every entry in the catalog.
+---Prefer portable spellings when the empty prefix also matches vendor
+---extensions. A typed prefix can still reach every entry in the catalog.
+---@param tag slp.tag
 local function standard_priority(tag)
   return tag.name:sub(1, 1) == "-" and -30 or 0
 end
@@ -250,6 +273,12 @@ local selector_arguments = {
   selector = true,
 }
 
+---Offer pseudo-classes or pseudo-elements for the typed colon prefix.
+---@param prefix string
+---@param name string
+---@param suffix string
+---@param marker string
+---@param library? slp.index
 local function pseudo(prefix, name, suffix, marker, library)
   if prefix:sub(-1) == ":" or name:find("^%-?%d") then return false end
   local _, open, statement = selector_head(prefix)
@@ -278,6 +307,9 @@ local function pseudo(prefix, name, suffix, marker, library)
     {
       library = true,
       priority = standard_priority,
+      ---Adapt the selected spelling to the surrounding selector syntax.
+      ---@param spelling string
+      ---@param tag slp.tag
       insert = function(spelling, tag)
         if tag.declaration and tag.declaration:find("(", 1, true) then
           if suffix:sub(1, 1) == "(" then return spelling, #spelling + 1 end
@@ -328,15 +360,23 @@ rules.contexts = {
   },
 }
 
+---Offer each whitespace-separated word of a project attribute value.
+---@param value string
+---@param emit function
 local function project_words(value, emit)
   for pos, token in value:gmatch("()(%S+)") do
     emit(token, pos - 1)
   end
 end
 
+---Select the value spellings appropriate to this attribute operator.
+---@param op string
+---@param partial string
 local function project_value(op, partial)
   if op == "~=" then return project_words end
   local needle = partial:lower()
+  ---@param value string
+  ---@param emit function
   return function(value, emit)
     emit(value)
     if op == "|=" then
@@ -355,6 +395,9 @@ local function project_value(op, partial)
   end
 end
 
+---Quote or escape an attribute value for the current insertion site.
+---@param value string
+---@param quote? string
 local function insert_value(value, quote)
   if
     not quote
@@ -370,8 +413,12 @@ local function insert_value(value, quote)
   return delimiter .. value .. delimiter
 end
 
--- Reuse the HTML interfaces when there is no matching project element.
--- Never combine unrelated attributes from different elements.
+---Reuse the HTML interfaces when there is no matching project element.
+---Never combine unrelated attributes from different elements.
+---@param db table
+---@param partial string
+---@param element? string
+---@param key? string
 local function defaults(db, partial, element, key)
   if not db then return {} end
   local filter = { phrase = "attribute", imports = {}, preferred = {} }
@@ -420,23 +467,34 @@ local flags = {
 
 rules.context_library = "HTML"
 
--- The host editor may split a CSS identifier at every hyphen. Use the
--- guest spelling on both sides of the caret, including in markup.
+---The host editor may split a CSS identifier at every hyphen. Use the
+---guest spelling on both sides of the caret, including in markup.
+---@param text string
+---@param col integer
 local function identifier(text, col)
   local first = text:sub(1, col - 1):match("^.*[^" .. word_chars .. "]()") or 1
   local last = text:match("^" .. word .. "*()", col)
   return first, last
 end
 
+---Locate the start of a declaration in the current rule.
+---@param code string
 local function declaration_start(code) return code:match("^.*[{};]()") or 1 end
 
 local properties = { library = true, priority = standard_priority }
 
+---Return the byte range to replace for this selector or property.
+---@param text string
+---@param col integer
+---@param doc core.doc
+---@param line integer
+---@param syntax table
 function rules.word_range(text, col, doc, line, syntax)
   local inline = doc.slp_region == "declarations"
   local first, last = identifier(text, col)
   if inline or text:sub(first, last - 1):find("-", 1, true) then
-    local prefix = require("plugins.slp.scanner").prefix(syntax, doc, line, col)
+    local prefix =
+      require("plugins.slp.scanners.scanner").prefix(syntax, doc, line, col)
     local pos = prefix and declaration_start(prefix)
     if
       pos
@@ -459,7 +517,7 @@ function rules.word_range(text, col, doc, line, syntax)
   then
     return
   end
-  local scanner = require "plugins.slp.scanner"
+  local scanner = require "plugins.slp.scanners.scanner"
   local prefix = scanner.prefix(syntax, doc, line, col, false, true)
   if not prefix then return end
   local head, open, statement = selector_head(prefix)
@@ -493,12 +551,19 @@ function rules.word_range(text, col, doc, line, syntax)
       break
     end
   end
+  ---Capture the selector span with its semantic kind.
+  ---@param first integer
+  ---@param last integer
+  ---@param kind? string
   local function range(first, last, kind)
     if first and first <= caret and caret <= last and col > caret - first then
       return col + first - caret, col + last - caret, kind, steps
     end
   end
   if caret <= attr.last then
+    ---Supply known attribute names when the project has no matching tags.
+    ---@param db table
+    ---@param partial string
     steps.fallback = function(db, partial) return defaults(db, partial, element) end
     return range(attr.first, attr.last, "attribute")
   elseif head:match("^%s*[~|^$*]?$", attr.last) then
@@ -512,7 +577,11 @@ function rules.word_range(text, col, doc, line, syntax)
       name = attr.name,
       project = project_value(attr.operator, head:sub(attr.start)),
     }
+    ---@param name string
     steps.insert = function(name) return insert_value(name, attr.quote) end
+    ---Fall back to values declared for this element and attribute.
+    ---@param db table
+    ---@param partial string
     steps.fallback = function(db, partial)
       return defaults(db, partial, element, attr.name)
     end
@@ -535,16 +604,21 @@ rules.context_only = {
   pseudoElement = true,
 }
 rules.properties = { custom = "property" }
--- Keep identifiers searchable at their exact byte columns. A rule gets
--- one display row for its entire selector list, including bare elements,
--- combinators and pseudo-classes that have no individual project symbol.
+
+---Keep identifiers searchable at their exact byte columns. A rule gets
+---one display row for its entire selector list, including bare elements,
+---combinators and pseudo-classes that have no individual project symbol.
+---@param s slp.scanner
 function rules.extract(s)
   local stack, skipped, group = {}, 0, 0
   local parent, first, previous, names, pieces, size, property
+  ---Start a fresh selector after completing the previous rule.
   local function reset()
     first, previous, names, pieces, size, property = nil, nil, nil, nil, 0, nil
     group = 0
   end
+  ---Append a token to the current selector.
+  ---@param t slp.token
   local function append(t)
     if not first then
       first, pieces, size = t, {}, 0
@@ -579,6 +653,10 @@ function rules.extract(s)
       names[#names + 1] = t
     end
   end
+  ---Emit a selector symbol at its original source coordinates.
+  ---@param t slp.token
+  ---@param kind string
+  ---@param structural? boolean
   local function emit(t, kind, structural)
     local tag = Tree.emit(s, parent, t, kind, structural)
     if tag then
@@ -590,6 +668,8 @@ function rules.extract(s)
     end
     return tag
   end
+  ---Open a nested declaration block for this selector.
+  ---@param indent? integer
   local function open(indent)
     if #stack >= Tree.limit then
       skipped = skipped + 1
@@ -619,6 +699,8 @@ function rules.extract(s)
     stack[#stack + 1] = { tag = tag, parent = parent, indent = indent }
     parent = tag or parent
   end
+  ---Finish the current rule at its closing token.
+  ---@param t slp.token
   local function close(t)
     if skipped > 0 then
       skipped = skipped - 1
@@ -703,9 +785,19 @@ function rules.extract(s)
   end
 end
 
+---Identify the property and the value fragment being edited.
+---@param doc core.doc
+---@param line integer
+---@param col integer
+---@param values table
+---@param syntax table
 function rules.value_context(doc, line, col, values, syntax)
-  local code =
-    require("plugins.slp.scanner").prefix(syntax or rules, doc, line, col)
+  local code = require("plugins.slp.scanners.scanner").prefix(
+    syntax or rules,
+    doc,
+    line,
+    col
+  )
   if not code then return end
   local declaration = code:sub(declaration_start(code))
   if syntax and syntax.indented then
@@ -743,6 +835,10 @@ local box_forms = {
   { "top", "right", "bottom", "left" },
 }
 
+---Build a shorthand signature with the active component selected.
+---@param property string
+---@param parts string[]
+---@param current integer|false
 local function form(property, parts, current)
   local text = property .. ": "
   local start
@@ -754,6 +850,9 @@ local function form(property, parts, current)
   return { text = text, start = start, parameter = parts[current] }
 end
 
+---Restrict a value list without modifying the shared catalog.
+---@param values table
+---@param accept function
 local function filter(values, accept)
   local result = {}
   for _, value in ipairs(values) do
@@ -781,14 +880,18 @@ for kind, words in pairs(background_parts) do
   end
 end
 
+---Identify which component of a background layer a token can fill.
+---@param token string
 local function classify(token)
   if token:find("^[%+%-%.%d]") then return "length" end
   if token == "var()" or token == "env()" then return "unknown" end
   return roles[token] or "color"
 end
 
--- A position and its optional size are one component of an unordered
--- layer. A comma resets all component counts except the final color.
+---A position and its optional size are one component of an unordered
+---layer. A comma resets all component counts except the final color.
+---@param text string
+---@param values table
 local function background(text, values)
   local used, position, size = {}, {}, {}
   local after_slash, closed, previous, invalid = false, false
@@ -847,6 +950,8 @@ local function background(text, values)
     "clip",
     "color",
   }
+  ---Check whether another component of this kind fits the current layer.
+  ---@param value string
   local function available(value)
     if invalid then return false end
     if global[value] then return text:match("^%s*$") end
@@ -868,6 +973,9 @@ local function background(text, values)
     return not used[role]
   end
   local next_parts = {}
+  ---Advance through compatible components of a shorthand.
+  ---@param i integer
+  ---@param allowed boolean
   local function next_part(i, allowed)
     if allowed then next_parts[#next_parts + 1] = components[i] end
   end
@@ -901,6 +1009,11 @@ local function background(text, values)
   }
 end
 
+---Select the signature and remaining choices for a property value.
+---@param property string
+---@param text string
+---@param partial string
+---@param values table
 function rules.value_signature(property, text, partial, values)
   if not boxes[property] and property ~= "background" then return end
   -- Ignore separators in URLs, gradients, calc() and other nested functions.

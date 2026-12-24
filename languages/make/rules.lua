@@ -1,6 +1,11 @@
-local Search = require "plugins.slp.importsearch"
-local Embedding = require "plugins.slp.embedding"
+---Index Make targets, variable declarations and included files.
 
+local Search = require "plugins.slp.libraries.importsearch"
+local Embedding = require "plugins.slp.scanners.embedding"
+
+---Record literal operands of an include directive.
+---@param text string
+---@param add function
 local parse_import = function(text, add)
   local files = text:match("^%s*%-?s?include%s+([^#]+)")
   if files then
@@ -31,7 +36,18 @@ return require("plugins.slp.scanners.language").build {
     ["-"] = parse_import,
   },
   embeddings = {
+    ---Emit guest regions and carry unfinished delimiters to the next line.
+    ---@param spec table
+    ---@param text string
+    ---@param previous? table
+    ---@param emit function
+    ---@param line integer
+    ---@param path? string
     scan = function(spec, text, previous, emit, line, path)
+      ---Project the recipe range as shell code.
+      ---@param first integer
+      ---@param stop integer
+      ---@param language string
       local function shell(first, stop, language)
         local i = first
         while i < stop do

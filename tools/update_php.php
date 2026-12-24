@@ -20,7 +20,12 @@ $docs = [
     'strpos' => 'Find the byte offset of the first match. Compare with `!== false` because zero is a valid offset.',
 ];
 
-// Read the official English manual as data. Never resolve external entities.
+/**
+ * Extract text from a manual fragment. Treat the manual as data and
+ * never resolve external entities.
+ *
+ * @param DOMNode|null $node
+ */
 function plainText(?DOMNode $node): string {
     if (!$node) return '';
     $text = '';
@@ -39,6 +44,12 @@ function plainText(?DOMNode $node): string {
     return preg_replace('/\s+/u', ' ', $text);
 }
 
+/**
+ * Produce a length-limited summary safe to include in a PHPDoc block.
+ *
+ * @param DOMNode|null $node
+ * @param int $limit
+ */
 function summary(?DOMNode $node, int $limit = 320): string {
     $text = trim(plainText($node));
     if (strlen($text) > $limit) {
@@ -50,8 +61,12 @@ function summary(?DOMNode $node, int $limit = 320): string {
     return str_replace('*/', '* /', $text);
 }
 
-// The tokenizer appendix records spellings in a table, separate from
-// the constant descriptions used in the rest of the manual.
+/**
+ * Collect keyword spellings from the tokenizer appendix's table.
+ * The rest of the manual describes tokens by constant name.
+ *
+ * @param DOMXPath $x
+ */
 function tokenDescriptions(DOMXPath $x): array {
     $descriptions = [];
     $examples = [
@@ -82,6 +97,11 @@ function tokenDescriptions(DOMXPath $x): array {
     return $descriptions;
 }
 
+/**
+ * Read the local manual and group descriptions by declaration name.
+ *
+ * @param string $root
+ */
 function manual(string $root): array {
     $entries = [];
     foreach (['reference', 'language', 'appendices', 'features'] as $folder) {
@@ -150,6 +170,11 @@ function manual(string $root): array {
     return $entries;
 }
 
+/**
+ * Build documentation for the reflected class or callable.
+ *
+ * @param ReflectionFunctionAbstract|ReflectionClass $symbol
+ */
 function documentation(ReflectionFunctionAbstract|ReflectionClass $symbol): string {
     global $entries, $docs;
     $key = strtolower(($symbol instanceof ReflectionMethod ? $symbol->class.'::' : '').$symbol->name);
@@ -213,6 +238,12 @@ if (!isset($argv[1]) || !is_file($argv[1].'/bookinfo.xml')) {
 $entries = manual($argv[1]);
 if (count($entries) < 1000) throw new RuntimeException('Incomplete PHP manual');
 
+/**
+ * Render a signature with its modifiers and a suitable empty body.
+ *
+ * @param ReflectionFunctionAbstract $function
+ * @param bool $interface
+ */
 function declaration(ReflectionFunctionAbstract $function, bool $interface = false): string {
     $params = [];
     foreach ($function->getParameters() as $param) {
@@ -358,9 +389,15 @@ foreach (array_merge(get_declared_classes(), get_declared_interfaces()) as $key)
     $rows[$extension][$class->getNamespaceName()][$name] = documentation($class).$header.$body;
 }
 
-// The manual sometimes supplies only a link, type or XML cross-reference.
-// Carry local summaries forward for unchanged declarations, leaving all
-// parameter, type and link annotations to the current generator.
+/**
+ * Collect or restore summaries for matching declarations across refreshes.
+ * Some manual entries contain only a link, type or XML cross-reference.
+ * Keep the new parameter, type and link annotations when restoring prose.
+ *
+ * @param string $source
+ * @param array $summaries
+ * @param bool $collect
+ */
 function mergeSummaries(string $source, array &$summaries, bool $collect): string {
     $namespace = $owner = '';
     $lines = explode("\n", $source);

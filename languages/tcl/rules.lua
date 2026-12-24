@@ -1,7 +1,12 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Bind Tcl procedure arguments and iteration variables.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 local External = require "plugins.slp.languages.sh.completions"
 
+---Emit the variables introduced by each foreach variable list.
+---@param s slp.scanner
+---@param bind function
 local function foreach_targets(s, _, bind)
   if s:peek().role == "name" then
     bind(s:peek())
@@ -18,6 +23,9 @@ end
 
 local each = {
   targets = foreach_targets,
+  ---Check the text before the loop keyword to exclude unrelated uses.
+  ---@param s slp.scanner
+  ---@param head slp.token
   when = function(s, head)
     local prefix = s.lines[head.line]:sub(1, head.col - 1)
     return prefix:match("^%s*$") or prefix:match("[;{%[]%s*$")
@@ -74,6 +82,9 @@ return require("plugins.slp.scanners.language").build {
     open = "{",
     close = "}",
     separator = ";",
+    ---Attach the procedure's parameters before entering its body.
+    ---@param s slp.scanner
+    ---@param tag slp.tag
     prepare = function(s, tag)
       -- The first brace pair holds arguments. The body follows it.
       if

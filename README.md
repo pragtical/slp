@@ -14,6 +14,15 @@ for file patterns, keywords and operators. [Scriptable Lua rules](docs/rules.md)
 let you follow imports, infer types and tailor suggestions to the code
 at the cursor.
 
+## Features
+
+- Complete names, members and file paths as you type.
+- See function signatures, argument hints and Markdown documentation.
+- Search project symbols or browse a filterable document outline.
+- Jump to definitions and implementations, or switch between header and source files.
+- Trace callers and callees, find references and preview renames.
+- Get language-specific suggestions inside embedded code, such as CSS in HTML.
+
 ## Install
 
 Use a Pragtical build that supports module version 3.16 and includes native

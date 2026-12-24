@@ -430,7 +430,7 @@ and does not resolve merge keys or evaluate embedded scripts.
 
 Use a private syntax when a language needs its own tokens or scope rules.
 This minimal alternative recognizes functions and calls and pairs bodies
-with braces. It uses the native tokenizer through [scanner.lua](../scanner.lua).
+with braces. It uses the native tokenizer through [scanner.lua](../scanners/scanner.lua).
 It never registers the grammar with `core.syntax` or modifies highlighting.
 
 ```lua
@@ -566,7 +566,7 @@ with the same name, an alias and a shadowing parameter in the
 `rules.imports` maps a line's first token text or role to `true` for a
 simple import or to a function `function(text, add)`. The callback calls
 `add(spec, alias, name, default, forward)` for each binding. Reuse
-[the shared helpers](../imports.lua) for module lists, literal paths and
+[the shared helpers](../analysis/imports.lua) for module lists, literal paths and
 named imports. See [Python](../languages/python/rules.lua) for `from`,
 [JavaScript](../languages/javascript/rules.lua) for re-exports and
 [C](../languages/c/rules.lua) for includes. Call `s:import` directly for
@@ -615,11 +615,11 @@ For a single literal use `Imports.literal(pattern, ...)` as the parser in
 `imports`. The first matching pattern captures the exact source spelling.
 Use an anchored pattern and let the scanner discard comments and strings.
 
-Most packages can use [`Search.new`](../importsearch.lua). Pass its result as
+Most packages can use [`Search.new`](../libraries/importsearch.lua). Pass its result as
 `import_search` in the package rules or lexical builder.
 
 ```lua
-local Search = require "plugins.slp.importsearch"
+local Search = require "plugins.slp.libraries.importsearch"
 
 local search = Search.new {
   env = { "EXAMPLE_PATH", "EXAMPLE_HOME/src" },
@@ -770,7 +770,7 @@ import_search = {
   seconds and 128 KiB of output, and remembers the result for the language
   session. Failure leaves the other search directories available.
 
-The [worker](../external.lua) checks indexed project paths and known library
+The [worker](../libraries/external.lua) checks indexed project paths and known library
 spellings before searching installed files. It tries registered package
 locations, configured paths, probe results, `SLP_<PACKAGE>_PATH` and
 language defaults in that order.
@@ -1401,7 +1401,7 @@ regardless of case. For instance, PHP uses the following rule so that
 `namespace Site; use Other;` ends both contexts on the same line.
 
 ```lua
-local Imports = require "plugins.slp.imports"
+local Imports = require "plugins.slp.analysis.imports"
 
 rules.import_context =
   Imports.root_context("[;{}]", { use = true, namespace = true }, true)
@@ -1657,7 +1657,7 @@ module name. The example below handles `load('assets/icon.png')` and
 `require "lib.tool"` in a language with `.lua` modules.
 
 ```lua
-local Imports = require "plugins.slp.imports"
+local Imports = require "plugins.slp.analysis.imports"
 
 rules.file_paths = {
   {
@@ -1852,7 +1852,7 @@ handle both [include and use](https://en.wikibooks.org/wiki/OpenSCAD_User_Manual
 A minimal example for one directive follows.
 
 ```lua
-local Imports = require "plugins.slp.imports"
+local Imports = require "plugins.slp.analysis.imports"
 
 local contexts = {
   Imports.header("^%s*include%s*<()[^>\n]*()", { ["<"] = ">" }),
@@ -1909,7 +1909,7 @@ leading comments and recognizes summary lines, `@brief`, `@description`,
 JSDoc and Lua parameter forms are supported. Lua additionally handles
 `---@class` and `---@field` in its rules. Python reads a triple-quoted
 docstring after a declaration. The extraction limits are in
-[documentation.lua](../documentation.lua). Keep an explicit source type
+[documentation.lua](../protocol/documentation.lua). Keep an explicit source type
 when an annotation disagrees with it.
 
 Completion descriptions use `Documentation.code(language, text)` for
@@ -1928,7 +1928,7 @@ views can display it without Markdown formatting.
 
 ## Library scanning
 
-A declaration file goes through [interfaces.lua](../interfaces.lua) in the
+A declaration file goes through [interfaces.lua](../libraries/interfaces.lua) in the
 indexing worker. Use the regular scanner whenever it can read the
 declarations. Keep source line numbers and byte columns intact.
 

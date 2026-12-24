@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Describe Go package paths, receiver methods and call signatures.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
   import_search = Search.new {
@@ -6,6 +8,8 @@ return require("plugins.slp.scanners.language").build {
     env = { "GOPATH/src", "GOROOT/src", "HOME/go/src", "USERPROFILE/go/src" },
     unix = { "/usr/local/go/src", "/usr/lib/go/src" },
     folders = { "?" },
+    ---Check whether a file belongs to the imported module.
+    ---@param name string
     member = function(name)
       return name:match("%.go$")
         and not name:match("_test%.go$")
@@ -14,6 +18,9 @@ return require("plugins.slp.scanners.language").build {
     probe = {
       env = { GOTOOLCHAIN = "local", GOWORK = "off" },
       args = { "env", "GOROOT", "GOPATH" },
+      ---Read search roots from the configured tool's output.
+      ---@param output string
+      ---@param platform string
       parse = function(output, platform)
         local root, workspace = output:match("^([^\r\n]+)[\r\n]+([^\r\n]+)")
         if not root then return nil, "No Go source paths found" end
@@ -42,8 +49,14 @@ return require("plugins.slp.scanners.language").build {
     kinds = { "struct", "type", "union", "enum" },
   },
   embeddings = {
-    -- A cgo preamble must immediately precede import "C". Ordinary
-    -- documentation comments remain Go even when they mention C symbols.
+    ---A cgo preamble must immediately precede import "C". Ordinary
+    ---documentation comments remain Go even when they mention C symbols.
+    ---@param text string
+    ---@param state? table
+    ---@param emit function
+    ---@param line integer
+    ---@param path? string
+    ---@param ahead function
     scan = function(_, text, state, emit, line, path, ahead)
       local start = state and 1 or text:match("^%s*/%*()")
       if start then
@@ -75,11 +88,16 @@ return require("plugins.slp.scanners.language").build {
   },
   interface = {
     extension = "go",
+    ---Map an imported module name to a source file.
+    ---@param module string
     file_by_import = function(module) return (module:gsub("/", ".")) end,
     comment = "//",
     ignore = "^package builtin$",
     package = true,
     builtin = "package builtin",
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
+    ---@param item table
     finish = function(tag, item)
       if item.module then
         tag.extra.requires =
@@ -103,9 +121,15 @@ return require("plugins.slp.scanners.language").build {
   accessors = {
     ["."] = {
       classify = true,
+      ---Filter members for the active receiver and operator.
+      ---@param tag slp.tag
+      ---@param query slp.query
       allow = function(tag, query)
         return query.receiver_kind ~= "type" or tag.kind ~= "field"
       end,
+      ---Select the receiver arguments to add or omit at this call site.
+      ---@param tag slp.tag
+      ---@param query slp.query
       arguments = function(tag, query)
         if tag.implicit and query.receiver_kind == "type" then
           return "insert", tag.receiver .. " " .. tag.scope

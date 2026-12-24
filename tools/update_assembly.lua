@@ -1,11 +1,15 @@
--- Build offline reference cards from pinned local ISA inventories.
--- See docs/catalogs.md for the input versions and preparation commands.
+---Build offline reference cards from pinned local ISA inventories.
+---See docs/catalogs.md for the input versions and preparation commands.
+
 local dir = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(dir .. "generator.lua")
-local Interfaces = require "plugins.slp.interfaces"
-local Scanner = require "plugins.slp.scanner"
+local Interfaces = require "plugins.slp.libraries.interfaces"
+local Scanner = require "plugins.slp.scanners.scanner"
 local common = require "core.common"
 
+---Render the instruction inventory as grouped interface files.
+---@param name string
+---@param item table
 local function render(name, item)
   local syntax = name .. (item.args ~= "" and " " .. item.args or "")
   local text = assert(item.doc, name)
@@ -23,6 +27,10 @@ local function render(name, item)
   return table.concat(parts, "\n") .. "\n"
 end
 
+---Compare the generated instruction records with the checked-in catalog.
+---@param language string
+---@param files table
+---@param inventory table
 local function verify(language, files, inventory)
   local seen = {}
   for file, text in pairs(files) do

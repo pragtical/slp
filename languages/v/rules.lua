@@ -1,8 +1,12 @@
-local Search = require "plugins.slp.importsearch"
+---Map V modules and receiver methods to declarations.
+
+local Search = require "plugins.slp.libraries.importsearch"
 local assembly = require("plugins.slp.languages.assembly_x86.rules").inline
 
--- Importing a V module exposes its public declarations, not file-private
--- helpers. Keep the module scope shared with the bundled vlib interface.
+---Importing a V module exposes its public declarations, not file-private
+---helpers. Keep the module scope shared with the bundled vlib interface.
+---@param symbols table
+---@param lines string[]
 local function exports(symbols, lines)
   local result, module = {}
   for _, tag in ipairs(symbols) do
@@ -32,6 +36,9 @@ return require("plugins.slp.scanners.language").build {
       "HOME/.vmodules",
       "USERPROFILE/.vmodules",
     },
+    ---Add search roots appropriate to the platform and environment.
+    ---@param add function
+    ---@param getenv function
     roots = function(add, _, getenv)
       local dir = (getenv("VEXE") or ""):match("^(.*)[/\\][^/\\]+$")
       if dir then add(dir .. "/vlib") end
@@ -41,6 +48,8 @@ return require("plugins.slp.scanners.language").build {
     folders = { "?" },
     names = Search.dotted,
     interface = Search.members("vh"),
+    ---Check whether a file belongs to the imported module.
+    ---@param name string
     member = function(name)
       return name:match("%.vh?$") and not name:match("_test%.vh?$")
     end,
@@ -63,6 +72,10 @@ return require("plugins.slp.scanners.language").build {
     extension = "v",
     comment = "//",
     ignore = { ["}"] = true, ["pub:"] = true },
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
+    ---@param item table
+    ---@param stem string
     finish = function(tag, item, stem)
       if tag.kind == "module" then
         tag.extra.requires = { module = stem, statement = "import " .. stem }
@@ -87,6 +100,8 @@ return require("plugins.slp.scanners.language").build {
     },
   },
   accessors = { ["."] = { members = "receiver" } },
+  ---Identify a type member from the source declaration.
+  ---@param tag slp.tag
   is_static = function(tag)
     if tag.kind == "field" then return false end
     if tag.kind == "method" and tag.declaration then return not tag.implicit end

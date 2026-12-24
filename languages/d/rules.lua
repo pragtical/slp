@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Describe typed D declarations and module imports.
+
+local Search = require "plugins.slp.libraries.importsearch"
 local each = {
   open = "(",
   close = ")",
@@ -35,6 +37,8 @@ return require("plugins.slp.scanners.language").build {
     comment = "///",
     header = true,
     ignore = "^[};]+$",
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "function" and tag.scope then tag.kind = "method" end
     end,

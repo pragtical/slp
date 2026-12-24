@@ -1,5 +1,6 @@
--- Read public Python stub declarations without importing modules or running
--- version tests. Keep overloads from all branches of a conditional.
+---Read public Python stub declarations without importing modules or running
+---version tests. Keep overloads from all branches of a conditional.
+
 local tokenizer = require "tokenizer"
 
 local opening = { ["("] = true, ["["] = true, ["{"] = true }
@@ -15,10 +16,14 @@ local syntax = {
   symbols = {},
 }
 
--- Protect literals while joining multiline headers and separating arguments.
--- Commas, brackets and comment delimiters inside a string are data.
+---Protect literals while joining multiline headers and separating arguments.
+---Commas, brackets and comment delimiters inside a string are data.
+---@param text string
+---@param visit function
 local function headers(text, visit)
   local state, parts, strings, indent, depth = nil, {}, {}, 0, 0
+  ---Restore quoted text after splitting the surrounding expression.
+  ---@param s string
   local function restore(s)
     return (
       s:gsub("\1(%d+)\2", function(index) return strings[tonumber(index)] end)
@@ -70,7 +75,8 @@ local function headers(text, visit)
   end
 end
 
--- Split only at the outer level, skipping nested generics and calls.
+---Split only at the outer level, skipping nested generics and calls.
+---@param text string
 local function arguments(text)
   local parts, first, depth = {}, 1, 0
   for pos, char in text:gmatch("()([][(){},])") do
@@ -90,6 +96,9 @@ local function arguments(text)
   return parts
 end
 
+---Parse a typed module or class attribute and restore its original spelling.
+---@param header string
+---@param restore function
 local function attribute(header, restore)
   local name, hint = header:match("^([%a][%w_]*):%s*(.+)$")
   local value = header:match("^[%a][%w_]*[^=]*=(.+)$")
@@ -123,9 +132,14 @@ local function attribute(header, restore)
   return item
 end
 
+---@param text string
+---@param resolve? function
 return function(text, resolve)
   local records, imports, exports = {}, {}, {}
   local private, bases_from = {}, {}
+  ---Attach a declaration to its class or to the module.
+  ---@param owner? table
+  ---@param item table
   local function add(owner, item)
     local target = owner and owner.members or records
     target[#target + 1] = item

@@ -1,13 +1,17 @@
+---Test indexed references, call relationships and rename safety in the editor.
+
 local core = require "core"
 local common = require "core.common"
 local command = require "core.command"
 local config = require "core.config"
 local test = require "core.test"
 local slp = require "plugins.slp"
-local References = require "plugins.slp.references"
+local References = require "plugins.slp.navigation.references"
 
 local workspace = slp.workspace
 
+---Wait for an editor or worker condition with a bounded deadline.
+---@param condition fun():any Wait for a truthy result.
 local function await(condition)
   local deadline = system.get_time() + 8
   repeat
@@ -18,12 +22,17 @@ local function await(condition)
   until false
 end
 
+---Write a project fixture to disk before opening it.
+---@param path string
+---@param text string
 local function write(path, text)
   local f = assert(io.open(path, "wb"))
   assert(f:write(text))
   f:close()
 end
 
+---Wait for the workspace to publish the latest state of the document.
+---@param doc core.doc
 local function ready(doc)
   await(function()
     local file = workspace.index.files[doc.abs_filename]
@@ -34,6 +43,11 @@ local function ready(doc)
   end)
 end
 
+---Create and open the main fixture and optional companion source.
+---@param ctx table
+---@param extension string
+---@param text string
+---@param other? string
 local function open(ctx, extension, text, other)
   ctx.path = ctx.root .. PATHSEP .. "main." .. extension
   ctx.other = ctx.root .. PATHSEP .. "other." .. extension
@@ -47,6 +61,8 @@ local function open(ctx, extension, text, other)
   return doc
 end
 
+---Collect comparable source coordinates from a reference result.
+---@param result table
 local function positions(result)
   local matches = {}
   for _, file in ipairs(result.files) do
@@ -78,6 +94,7 @@ test.describe("Resolved project references", function()
     end
     if core.command_view:is_open() then core.command_view:exit() end
     local root = core.root_view.root_node
+    ---@param view table
     local function close(view)
       local node = root:get_node_for_view(view)
       if node then node:remove_view(root, view) end
@@ -102,10 +119,14 @@ test.describe("Resolved project references", function()
     common.rm(ctx.root, true)
   end)
 
+  ---@param doc core.doc
+  ---@param line integer
+  ---@param col integer
+  ---@param direction string
   local function calls(doc, line, col, direction)
     local result =
       assert(References.find(workspace, doc, line, col, "hierarchy"))
-    return require("plugins.slp.calls").collect(
+    return require("plugins.slp.navigation.calls").collect(
       workspace,
       result.indexes,
       result.target,
@@ -275,6 +296,7 @@ echo "visit()";
     end
   )
 
+  ---@param path string
   local function read(path)
     local f = assert(io.open(path, "rb"))
     local text = f:read("*a")
@@ -282,6 +304,8 @@ echo "visit()";
     return text
   end
 
+  ---@param ctx table
+  ---@param replacement string
   local function preview(ctx, replacement)
     test.ok(command.perform("slp:preview-rename"))
     test.ok(core.command_view:is_open())
@@ -351,13 +375,21 @@ echo "visit()";
   )
 
   -- Inject failures only during Apply, never while the editor is indexing.
+  ---@param view table
+  ---@param object table
+  ---@param key string
+  ---@param fault function
   local function failed_apply(view, object, key, fault)
     local original, saved = object[key], workspace.saved
     local notifications = {}
+    ---@param self slp.workspace
+    ---@param path string
+    ---@param host string
     workspace.saved = function(self, path, host)
       notifications[#notifications + 1] = read(path)
       saved(self, path, host)
     end
+    ---@param ... any
     object[key] = function(...) return fault(original, ...) end
     local ok, count, message = pcall(view.apply, view)
     object[key], workspace.saved = original, saved
@@ -469,6 +501,7 @@ echo "visit()";
           -- it has affected the file on disk.
           local proxy = {}
           for _, method in ipairs { "read", "seek", "write", "flush", "close" } do
+            ---@param ... any
             proxy[method] = function(_, ...)
               if method ~= operation then return handle[method](handle, ...) end
               if method == "write" then
@@ -609,6 +642,7 @@ echo "visit()";
     test.ok(not doc:is_dirty())
     view.list:toggle_check(3)
     local original = io.tmpfile
+    ---Simulate a temporary file failure.
     io.tmpfile = function() error("unexpected backup") end
     local ok, count = pcall(view.apply, view)
     io.tmpfile = original
@@ -937,6 +971,7 @@ class Second {}
 
   test.test("preserves an encoded caller during a disk rename", function(ctx)
     local encoding = require "encoding"
+    ---@param text string
     local function encode(text)
       return assert(
         encoding.convert(

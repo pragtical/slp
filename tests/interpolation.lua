@@ -1,8 +1,10 @@
+---Test expression boundaries inside string literals across language packages.
+
 local test = require "core.test"
-local Definitions = require "plugins.slp.definitions"
-local Languages = require "plugins.slp.languages"
-local Scanner = require "plugins.slp.scanner"
-local Interpolation = require "plugins.slp.interpolation"
+local Definitions = require "plugins.slp.protocol.definitions"
+local Languages = require "plugins.slp.protocol.languages"
+local Scanner = require "plugins.slp.scanners.scanner"
+local Interpolation = require "plugins.slp.completion.interpolation"
 
 -- Go beyond recognizing the marker. Exercise each scanner's real
 -- declaration syntax through the same binding lookup as the popup.
@@ -90,6 +92,9 @@ local cases = {
   wren = { [["%(na]], [["\%(na]] },
 }
 
+---Ask the language which interpolation context owns the insertion point.
+---@param rules table
+---@param text string
 local function at(rules, text)
   local doc = { lines = Scanner.lines(text) }
   local n = #doc.lines

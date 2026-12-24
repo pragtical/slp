@@ -1,11 +1,15 @@
-local Search = require "plugins.slp.importsearch"
+---Build package and file searches for JavaScript modules and dialects.
 
--- Read the static portions of a Node package entry. Never run a loader or
--- interpret an export expression supplied by the importing program.
+local Search = require "plugins.slp.libraries.importsearch"
+
+---Read the static portions of a Node package entry. Never run a loader or
+---interpret an export expression supplied by the importing program.
+---@param value unknown
 local function target(value)
   if type(value) == "string" then return value:gsub("^%./", "") end
 end
 
+---@param typed boolean
 return function(typed)
   local source = typed and Search.members("ts", "tsx", "mts", "cts")
     or Search.members("js", "mjs", "jsx", "cjs")
@@ -30,6 +34,8 @@ return function(typed)
       "?/index.cjs",
     }
 
+  ---Generate package and subpath candidates for an import.
+  ---@param spec string
   local function names(spec)
     if spec:find(":") then return end
     if typed and spec:match("%.js$") then spec = spec:sub(1, -4) end
@@ -40,8 +46,14 @@ return function(typed)
     return paths
   end
 
+  ---Read the module entry specified by a local manifest.
+  ---@param spec string
+  ---@param read function
   local function entry(spec, read)
     local targets = {}
+    ---Look up a field of the named package without loading its code.
+    ---@param name string
+    ---@param key? string
     local function manifest(name, key)
       local text = read(name .. "/package.json")
       if not text then return end
@@ -89,6 +101,8 @@ return function(typed)
 
   return Search.new {
     literal = source,
+    ---Discover dependency sources from the project's local package metadata.
+    ---@param project table
     packages = function(project) project.add("node_modules") end,
     env = { "NODE_PATH", "APPDATA/npm/node_modules", "HOME/.node_modules" },
     unix = {

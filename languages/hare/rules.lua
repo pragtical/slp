@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Describe Hare declarations and module paths.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
   import_search = Search.new {

@@ -1,4 +1,6 @@
-local Imports = require "plugins.slp.imports"
+---Share C declarations and include lookup with Objective-C.
+
+local Imports = require "plugins.slp.analysis.imports"
 local c = require "plugins.slp.languages.c.rules"
 
 local contexts = {
@@ -30,6 +32,8 @@ local rules = require("plugins.slp.scanners.language").build {
     ["."] = { members = "receiver" },
     ["->"] = { members = "instance", receiver = "instance" },
   },
+  ---Identify a type member from the source declaration.
+  ---@param tag slp.tag
   is_static = function(tag)
     local sign = tag.declaration and tag.declaration:match("^%s*([-+])")
     if sign then return sign == "+" end
@@ -66,9 +70,16 @@ end
 -- The C scanner consumes ordinary declarations and block delimiters. A
 -- selector has its return type before its name and parameters after colons.
 rules.incremental_declarations = true
+
+---Recognize the Objective-C declaration at the current token.
+---@param s slp.scanner
+---@param token slp.token
+---@param text string
 function rules.declaration(s, token, text)
   local scope, col, name, base =
     text:match("^%s*@(%a+)%s+()([%w_]+)%s*:?%s*([%w_]*)")
+  ---Emit a symbol for the Objective-C declaration form.
+  ---@param kind string
   local function tag(kind)
     return s:emit({ text = name, line = token.line, col = col }, kind)
   end
@@ -105,6 +116,8 @@ rules.interface = {
   extension = "h",
   comment = "///",
   header = true,
+  ---Describe the import needed to use this declaration.
+  ---@param name string
   requirement = function(name)
     if name == "Foundation" then
       return {
@@ -114,6 +127,9 @@ rules.interface = {
     end
   end,
   ignore = "^@end$",
+  ---Normalize the captured interface declaration before indexing it.
+  ---@param tag slp.tag
+  ---@param item table
   finish = function(tag, item)
     if tag.kind ~= "method" then return end
     local result = item.receiver:gsub("%s+_Nullable", "")

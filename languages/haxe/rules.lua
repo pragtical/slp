@@ -1,6 +1,10 @@
-local Search = require "plugins.slp.importsearch"
+---Configure Haxe declarations and installed library lookup.
 
--- A map iteration uses an arrow between the key and value.
+local Search = require "plugins.slp.libraries.importsearch"
+
+---A map iteration uses an arrow between the key and value.
+---@param s slp.scanner
+---@param bind function
 local function iteration_targets(s, _, bind)
   if s:peek().text ~= "(" or s:peek(2).role ~= "name" then return end
   bind(s:peek(2))
@@ -22,6 +26,9 @@ return require("plugins.slp.scanners.language").build {
     env = { "HAXE_STD_PATH" },
     unix = { "/usr/share/haxe/std", "/usr/local/share/haxe/std" },
     files = { "?.hx" },
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec) return Search.owners(Search.dotted(spec)) end,
   },
   loops = {
@@ -42,6 +49,9 @@ return require("plugins.slp.scanners.language").build {
     extension = "hx",
     block = { "/**", "*/", true },
     ignore = "^[};]+$",
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
+    ---@param item table
     finish = function(tag, item)
       if item.arguments then
         tag.signature = "<" .. item.arguments .. ">" .. tag.signature

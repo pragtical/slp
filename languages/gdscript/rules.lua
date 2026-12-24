@@ -1,5 +1,10 @@
-local Search = require "plugins.slp.importsearch"
+---Resolve GDScript classes, script resources and load expressions.
 
+local Search = require "plugins.slp.libraries.importsearch"
+
+---Recognize a literal script resource path.
+---@param text string
+---@param add function
 local function resource(text, add)
   local name, value = text:match("^%s*%w+%s+([%w_]+)%s*:?=%s*(.*)")
   value = value or text:match("^%s*(.*)")
@@ -16,6 +21,9 @@ return require("plugins.slp.scanners.language").build {
       "%f[%w_]load%s*%(%s*",
       "^%s*extends%s+",
       trailing = "%)%s*$",
+      ---Set search roots and insertion rules for this path operand.
+      ---@param paths table
+      ---@param partial string
       configure = function(paths, partial)
         if partial:sub(1, 6) == "res://" then
           paths.rooted = true
@@ -26,6 +34,8 @@ return require("plugins.slp.scanners.language").build {
     },
   },
   import_search = Search.new {
+    ---Discover dependency sources from the project's local package metadata.
+    ---@param project table
     packages = function(project)
       project.add("addons", function(spec)
         local addon = spec:match("^res://addons/(.+%.gd)$")
@@ -35,6 +45,9 @@ return require("plugins.slp.scanners.language").build {
     literal = true,
     files = { "?" },
     relative = true,
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       local path = spec:gsub("^res://", "")
       if path:match("%.gd$") then return path end
@@ -56,6 +69,8 @@ return require("plugins.slp.scanners.language").build {
     extension = "gd",
     comment = "##",
     ignore = "^[};]+$",
+    ---Classify functions declared inside an owner as methods.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.kind == "constant" then tag.signature = nil end
       if tag.kind == "signal" then tag.typeref = "Signal" end

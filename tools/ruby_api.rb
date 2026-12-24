@@ -2,6 +2,10 @@
 require "rbs"
 require "json"
 
+# Extract the first prose paragraph suitable for a completion popup.
+#
+# @param comment [RBS::AST::Comment, nil]
+# @return [String, nil]
 def description(comment)
   return unless comment
 
@@ -18,6 +22,14 @@ def description(comment)
   nil
 end
 
+# Convert one overload, resolving self and instance results to their owner.
+#
+# @param owner [String]
+# @param name [Symbol, String]
+# @param type [RBS::MethodType]
+# @param comment [String, nil]
+# @param shared [Boolean] Whether this is a singleton method.
+# @return [Hash, nil]
 def method_entry(owner, name, type, comment, shared)
   sig = type.to_s.sub(/^\[.*?\] /, "")
   return unless sig.start_with?("(")

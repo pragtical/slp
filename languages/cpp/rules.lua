@@ -1,4 +1,6 @@
-local Imports = require "plugins.slp.imports"
+---Extend the C grammar with C++ namespaces, templates and overloads.
+
+local Imports = require "plugins.slp.analysis.imports"
 local c = require "plugins.slp.languages.c.rules"
 
 local symbols = {
@@ -41,8 +43,12 @@ local instance = {
   valid_receiver = c.pointer_access,
 }
 
--- A direct initializer may have a declarator between the type and the
--- argument list. Only shift the lookup if that token really names a type.
+---A direct initializer may have a declarator between the type and the
+---argument list. Only shift the lookup if that token really names a type.
+---@param before string
+---@param opener integer
+---@param index slp.index
+---@param library? slp.index
 local function constructor_call(before, _, opener, index, library)
   if opener ~= "(" and opener ~= "{" then return end
   for _, factory in ipairs { "make_unique", "make_shared" } do
@@ -94,6 +100,11 @@ comments.skip = { "^%s*template%s*%b<>%s*$", c.doc_comments.skip[1] }
 comments.tags.tparam = {
   "Describe a template parameter by name.",
   "/// @tparam T The element type.\ntemplate<class T> struct List {};",
+  ---Offer names from the declaration following the comment.
+  ---@param tag slp.tag
+  ---@param add function
+  ---@param tags slp.tag[]
+  ---@param source string[]
   target = function(tag, add, tags, source)
     local parameters = source[1]:match("^%s*template%s*(%b<>)")
     if not parameters then return end
@@ -139,6 +150,9 @@ return {
     direct = true,
     call = constructor_call,
     trigger = "{",
+    ---Resolve the name relative to its declaring scope.
+    ---@param name string
+    ---@param tag slp.tag
     qualify = function(name, tag)
       if tag.scope then return tag.scope:gsub("%.", "::") .. "::" .. name end
     end,
@@ -148,9 +162,13 @@ return {
     extension = "hpp",
     comment = "///",
     ignore = "^[};]+$",
+    ---Describe the import needed to use this declaration.
+    ---@param name string
     requirement = function(name)
       return { module = name, statement = "#include <" .. name .. ">" }
     end,
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
     finish = function(tag)
       if
         tag.kind == "method"
@@ -173,8 +191,12 @@ return {
   generics = true,
   bases = { [":"] = true },
   type_first = true,
-  -- A visibility macro can occur between the class keyword and its name.
-  -- Keep ordinary elaborated declarations such as 'struct Point origin;'.
+  ---A visibility macro can occur between the class keyword and its name.
+  ---Keep ordinary elaborated declarations such as 'struct Point origin;'.
+  ---@param kind string
+  ---@param word string
+  ---@param name string
+  ---@param after string
   type_modifier = function(kind, word, name, after)
     if kind ~= "class" and kind ~= "struct" then return end
     if name == "final" and (after == "{" or after == ":") then
@@ -207,6 +229,10 @@ return {
   -- The owner in a qualified name is a type or namespace, even when
   -- the call was written through an object or pointer.
   display = {
+    ---Render the qualified name for display while keeping the lookup key
+    ---unchanged.
+    ---@param tag slp.tag
+    ---@param scope? string
     format = function(tag, scope) return scope .. "::" .. tag.name end,
   },
   accessors = {
@@ -246,6 +272,10 @@ return {
     cu = true,
     ino = true,
   },
+  ---Recover the qualified owner before an out-of-line definition.
+  ---@param line string
+  ---@param col integer
+  ---@param scope? string
   callable_scope = function(line, col, scope)
     local owner = line:sub(1, col - 1):match("([%w_:]+)::%s*$")
     if owner then

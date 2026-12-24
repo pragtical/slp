@@ -1,8 +1,16 @@
-local Search = require "plugins.slp.importsearch"
+---Search source packages for the classes named by Java imports.
 
--- Static coordinates only. Never evaluate build files or follow a repository
--- URL supplied by the project.
+local Search = require "plugins.slp.libraries.importsearch"
+
+---Static coordinates only. Never evaluate build files or follow a repository
+---URL supplied by the project.
+---@param project slp.package_root
+---@param add function
 local function dependencies(project, add)
+  ---Resolve a dependency from its group, artifact and version.
+  ---@param group string
+  ---@param name string
+  ---@param version string
   local function coordinate(group, name, version)
     if
       group
@@ -56,13 +64,17 @@ local function dependencies(project, add)
   end
 end
 
+---@param language string
 return function(language)
   local accept = language == "clojure" and Search.members("clj", "cljc", "cljs")
     or Search.members(language == "kotlin" and "kt" or language)
+  ---@param project slp.package_root
   return function(project)
     if language == "java" then
       local jdk = project.at(project.getenv("JAVA_HOME"))
       if jdk then
+        ---Map a qualified module name to a source path.
+        ---@param name string
         local function module_path(name)
           return name:match("^[^/]+%.[^/]+/(.*)$") or name
         end
@@ -83,6 +95,9 @@ return function(language)
       local suffix = "/" .. name .. "/" .. version
       if seen[group .. suffix] then return end
       seen[group .. suffix] = true
+      ---Look for source archives in the dependency cache.
+      ---@param cache slp.location
+      ---@param path string
       local function sources(cache, path)
         local extracted = path .. "/" .. name .. "-" .. version .. "-sources"
         cache.add(extracted)

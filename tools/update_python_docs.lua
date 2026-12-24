@@ -1,12 +1,17 @@
--- Fill missing docstrings from the matching CPython library reference.
--- Neither the CPython checkout nor the generated stubs are executed.
+---Fill missing docstrings from the matching CPython library reference.
+---Neither the CPython checkout nor the generated stubs are executed.
+
 local dir = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(dir .. "generator.lua")
-local Definitions = require "plugins.slp.definitions"
-local Languages = require "plugins.slp.languages"
-local Interfaces = require "plugins.slp.interfaces"
-local Scanner = require "plugins.slp.scanner"
+local Definitions = require "plugins.slp.protocol.definitions"
+local Languages = require "plugins.slp.protocol.languages"
+local Interfaces = require "plugins.slp.libraries.interfaces"
+local Scanner = require "plugins.slp.scanners.scanner"
 
+---Read the first prose paragraph after a group of reference signatures.
+---@param lines string[]
+---@param start integer
+---@param indent integer
 local function summary(lines, start, indent)
   -- An RST directive can have several signatures, followed by an empty
   -- line and an indented paragraph. Don't include examples or directives.
@@ -55,6 +60,9 @@ local function summary(lines, start, indent)
   return text
 end
 
+---Collect API documentation from one reference file.
+---@param path string
+---@param docs table
 local function reference(path, docs)
   local lines = Scanner.lines(gen.read(path))
   local module, owner, depth
@@ -99,9 +107,12 @@ local function reference(path, docs)
   end
 end
 
--- The reference uses instance names (such as loop.run_forever) while
--- Typeshed declares the method on its class. Read the first paragraph of
--- matching CPython class and function docstrings without importing modules.
+---The reference uses instance names (such as loop.run_forever) while
+---Typeshed declares the method on its class. Read the first paragraph of
+---matching CPython class and function docstrings without importing modules.
+---@param lib string
+---@param module string
+---@param docs table
 local function implementation(lib, module, docs)
   local stem = lib .. module:gsub("%.", "/")
   local path = stem .. ".py"
@@ -151,6 +162,11 @@ local function implementation(lib, module, docs)
   end
 end
 
+---Format a usage example for a module or class member.
+---@param module string
+---@param owner? string
+---@param tag table
+---@param line string
 local function usage(module, owner, tag, line)
   local name = tag.name
   local path = module == "builtins" and "" or module .. "."
@@ -255,9 +271,15 @@ local function usage(module, owner, tag, line)
   return help .. " The annotated result is `" .. result .. "`."
 end
 
+---Fill missing declaration summaries from matching reference entries.
+---@param file string
+---@param source string
+---@param docs table
 local function enrich(file, source, docs)
   local module = file:sub(1, -5)
   local short = module:match("[^.]+$")
+  ---Parse the candidate interface using the same scanner as the indexer.
+  ---@param text string
   local function scan(text)
     return Interfaces.scan("Python", file, Scanner.lines(text), nil, "bundled")
   end

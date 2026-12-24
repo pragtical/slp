@@ -1,8 +1,12 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Track Python indentation, imports, class members and formatted strings.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 local rules = {
   import_search = Search.new {
+    ---Discover dependency sources from the project's local package metadata.
+    ---@param project table
     packages = function(project)
       for _, env in ipairs { ".venv", "venv" } do
         project.add(env .. "/Lib/site-packages")
@@ -14,8 +18,15 @@ local rules = {
       "VIRTUAL_ENV/Lib/site-packages",
       "CONDA_PREFIX/Lib/site-packages",
     },
+    ---Add search roots appropriate to the platform and environment.
+    ---@param add function
+    ---@param platform string
+    ---@param getenv function
+    ---@param variants? function
     roots = function(add, platform, getenv, variants)
       if platform == "Windows" or not variants then return end
+      ---Add package directories for the interpreter prefix.
+      ---@param prefix string
       local function packages(prefix)
         if prefix then
           variants(prefix .. "/lib", "^python3%.%d+t?$", "/site-packages")
@@ -30,6 +41,9 @@ local rules = {
       add("/usr/lib/python3/dist-packages")
     end,
     files = { "?.pyi", "?.py", "?/__init__.pyi", "?/__init__.py" },
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       if spec:match("^[%w_][%w_%.]*$") then return Search.dotted(spec) end
     end,
@@ -53,6 +67,9 @@ local rules = {
         ["]"] = true,
         ["*"] = true,
       },
+      ---Check the text before the loop keyword to exclude unrelated uses.
+      ---@param s slp.scanner
+      ---@param head slp.token
       when = function(s, head)
         local before = s.lines[head.line]:sub(1, head.col - 1)
         return before:match("^%s*$") or before:match("^%s*async%s+$")
@@ -63,6 +80,8 @@ local rules = {
     kinds = { "class" },
     method = "__init__",
     direct = true,
+    ---Select the receiver arguments to add or omit at this call site.
+    ---@param tag slp.tag
     arguments = function(tag)
       if tag.receiver then return "remove" end
     end,
@@ -86,6 +105,9 @@ local rules = {
   },
   imports = {
     import = true,
+    ---Record the module or file named by this import form.
+    ---@param text string
+    ---@param add function
     from = function(text, add)
       local spec, list =
         text:match("^%s*from%s+([%w_.]+)%s+import%s+%(?([%w_,%s*]+)")
@@ -112,6 +134,8 @@ local rules = {
   },
 }
 
+---Collect declarations, local bindings and references by indentation level.
+---@param s slp.scanner
 function rules.extract(s)
   local line, indent, depth = 0, 0, 0
   while s:peek() ~= s.eof do
@@ -142,7 +166,7 @@ function rules.extract(s)
           if s:peek().role == "name" then tag.typeref = s:take().text end
         end
         if s:peek().text == ":" then
-          require("plugins.slp.documentation").docstring(
+          require("plugins.slp.protocol.documentation").docstring(
             tag,
             s.lines,
             s:peek().line + 1
@@ -199,6 +223,9 @@ rules.receiver_union = { separator = "|", skip = { None = true } }
 rules.accessors = {
   ["."] = {
     classify = true,
+    ---Select the receiver arguments to add or omit at this call site.
+    ---@param tag slp.tag
+    ---@param query slp.query
     arguments = function(tag, query)
       if not tag.receiver or tag.implicit then return end
       if tag.receiver == "cls" or query.receiver_kind == "instance" then
@@ -211,9 +238,15 @@ rules.accessors = {
 
 rules.receivers = { super = "base" }
 rules.keyword_separator, rules.keyword_suffix = "=", "="
+
+---Read a named argument from a Python call.
+---@param text string
 function rules.keyword_name(text) return text:match("^([%a_][%w_]*)") end
 
 rules.instance_fields = "."
+
+---Recognize string prefixes that enable formatted expressions.
+---@param before string
 local function formatted(before)
   local prefix = (before:match("([%w_]+)$") or ""):lower()
   return prefix:match("^[ft]r?$") or prefix:match("^r[ft]$")
@@ -232,13 +265,19 @@ rules.interface = {
   extension = "pyi",
   block = { '"""', '"""' },
   module_file = true,
+  ---Map an imported module name to a source file.
+  ---@param module string
   file_by_import = function(module) return module end,
+  ---Derive the import name from the interface file stem.
+  ---@param stem string
   finish_file = function(stem)
     if stem == "builtins" or stem:find("^%u") then return end
     return { module = stem, statement = "import " .. stem }
   end,
   ignore = "^%.%.%.$",
   after = true,
+  ---Classify functions declared inside an owner as methods.
+  ---@param tag slp.tag
   finish = function(tag)
     if tag.kind == "coroutine" then tag.kind = "function" end
     if

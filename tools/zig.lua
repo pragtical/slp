@@ -1,22 +1,32 @@
--- Refresh the public std namespace from Zig's installed source tree. Parse
--- the published interfaces only. Imports in examples and tests are private.
+---Refresh the public std namespace from Zig's installed source tree. Parse
+---the published interfaces only. Imports in examples and tests are private.
+
 local common = require "core.common"
-local Scanner = require "plugins.slp.scanner"
+local Scanner = require "plugins.slp.scanners.scanner"
 local Reader = require "plugins.slp.scanners.interface"
-local Documentation = require "plugins.slp.documentation"
+local Documentation = require "plugins.slp.protocol.documentation"
 local syntax = require("plugins.slp.languages.zig.rules").interface
 
+---Trim surrounding whitespace.
+---@param s string
 local function trim(s) return s:match("^%s*(.-)%s*$") end
 
+---Normalize spacing in Zig signatures.
+---@param s string
 local function compact(s)
   return trim(s:gsub("%s+", " "):gsub("%(%s+", "("):gsub(",%s*%)", ")"))
 end
 
+---Keep documentation with a usable summary.
+---@param text string
 local function comment(text)
   if not Documentation.has_summary(text) then return end
   return trim(text)
 end
 
+---Read source lines for declaration scanning.
+---@param gen table
+---@param path string
 local function source(gen, path)
   local lines = Scanner.lines(gen.read(path))
   for i, row in ipairs(lines) do
@@ -25,8 +35,10 @@ local function source(gen, path)
   return lines
 end
 
--- Zig's SDK uses zig fmt. A nested type body is indented by four spaces.
--- Limit extraction to its direct public declarations and fields.
+---Zig's SDK uses zig fmt. A nested type body is indented by four spaces.
+---Limit extraction to its direct public declarations and fields.
+---@param rows string[]
+---@param index integer
 local function members(rows, index)
   local body = {}
   for i = index + 1, #rows do
@@ -36,6 +48,8 @@ local function members(rows, index)
   end
 end
 
+---Gather the introductory notes for a module.
+---@param rows string[]
 local function heading(rows)
   local notes = {}
   for _, row in ipairs(rows) do
@@ -46,6 +60,9 @@ local function heading(rows)
   return comment(table.concat(notes, "\n"))
 end
 
+---Recover existing documentation for declarations being regenerated.
+---@param gen table
+---@param out string
 local function previous(gen, out)
   local docs = {}
   for _, file in ipairs(system.list_dir(out)) do
@@ -63,6 +80,9 @@ local function previous(gen, out)
   return docs
 end
 
+---Join a declaration spread across multiple source lines.
+---@param rows string[]
+---@param index integer
 local function signature(rows, index)
   local source = ""
   for j = index, math.min(index + 60, #rows) do
@@ -74,6 +94,11 @@ local function signature(rows, index)
   end
 end
 
+---Write a documented and indented Zig declaration.
+---@param lines string[]
+---@param indent string
+---@param note string
+---@param declaration string
 local function emit(lines, indent, note, declaration)
   lines[#lines + 1] = ""
   for text in (trim(note) .. "\n"):gmatch("(.-)\n") do
@@ -82,13 +107,22 @@ local function emit(lines, indent, note, declaration)
   lines[#lines + 1] = indent .. declaration
 end
 
+---@param gen table
 return function(gen)
   local root = assert(gen.run("zig", "env"):match('%.std_dir = "([^"]+)"'))
   local out = gen.languages .. "/zig/libraries/stdlib"
   local docs = previous(gen, out)
   local active, files = {}, {}
+  ---Start each interface with its standard library import.
   local function output() return { 'const std = @import("std");' } end
   local scan
+  ---Walk nested declarations and imports while tracking active source files.
+  ---@param path string
+  ---@param owner string
+  ---@param data string[]
+  ---@param indent string
+  ---@param rows string[]
+  ---@param container? string
   function scan(path, owner, data, indent, rows, container)
     if not container then active[path] = true end
     local notes = {}

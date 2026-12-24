@@ -1,14 +1,21 @@
--- Join clang's public header map with cppreference declarations. Keep the
--- curated examples in the parent directory, separate from derived data.
+---Join clang's public header map with cppreference declarations. Keep the
+---curated examples in the parent directory, separate from derived data.
+
 local dir = debug.getinfo(1, "S").source:match("^@(.+[/\\])") or "./"
 local gen = dofile(dir .. "generator.lua")
 local common = require "core.common"
 local root = gen.languages .. "/cpp/libraries/stdlib/reference"
+
+---Save a generated interface under the library directory.
+---@param file string
+---@param text string
 local function write(file, text)
   if not system.get_file_info(root) then assert(common.mkdirp(root)) end
   gen.write(root .. "/" .. file, text)
 end
 
+---Strip page markup and normalize escaped text.
+---@param s string
 local function plain(s)
   return (
     s:gsub("<.->", "")
@@ -25,6 +32,8 @@ local function plain(s)
   )
 end
 
+---Look up the reference synopsis for a header or symbol.
+---@param path string
 local function synopsis(path)
   if not path or path == "" then return end
   local base = path:gsub("%*", "_star")
@@ -58,10 +67,18 @@ local function synopsis(path)
   end
 end
 
+---Join a C++ declaration name to its optional owner.
+---@param owner string
+---@param name string
 local function qualified(owner, name)
   return owner == "" and name or owner .. "::" .. name
 end
 
+---Indent documentation to match the declaration's scope.
+---@param depth integer
+---@param doc string
+---@param path? string
+---@param signature? string
 local function describe(depth, doc, path, signature)
   local prefix = string.rep("  ", depth)
   local link = path
@@ -70,6 +87,9 @@ local function describe(depth, doc, path, signature)
   return prefix .. "/// " .. doc .. link .. "\n" .. prefix .. signature
 end
 
+---Collect distinct overloads for a name from its reference page.
+---@param page? table
+---@param name string
 local function overloads(page, name)
   local seen, out = {}, {}
   for _, form in ipairs(page and page.forms or {}) do
@@ -89,12 +109,15 @@ local function overloads(page, name)
   return out
 end
 
--- C compatibility headers are also visible in C++ via the C catalog.
--- Index them once and retain the curated interfaces for existing names.
+---C compatibility headers are also visible in C++ via the C catalog.
+---Index them once and retain the curated interfaces for existing names.
+---@param input string
+---@param pages table
+---@param inc string
 local function c_headers(input, pages, inc)
   local Reader = require "plugins.slp.scanners.interface"
   local syntax = require("plugins.slp.languages.c.rules").interface
-  local Scanner = require "plugins.slp.scanner"
+  local Scanner = require "plugins.slp.scanners.scanner"
   local path = gen.languages .. "/c/libraries/stdlib"
   local known, entries, groups = {}, {}, {}
   for _, file in ipairs(system.list_dir(path)) do
@@ -137,6 +160,8 @@ local function c_headers(input, pages, inc)
     SIGSEGV = "Invalid access to storage. Returning from the handler for a hardware fault is undefined.",
     SIGTERM = "A termination request sent to the program.",
   }
+  ---Visit the header tree in stable order.
+  ---@param dir string
   local function read(dir)
     local files = system.list_dir(dir)
     table.sort(files)
@@ -294,6 +319,10 @@ gen.main(function(args)
   local xml = gen.read(src .. "/cppreference-doxygen-web.tag.xml")
   local pages = src .. "/reference/en/"
   local symbols, headers = {}, {}
+  ---Group declarations by qualified name and declaring header.
+  ---@param owner? string
+  ---@param name string
+  ---@param header string
   local function add(owner, name, header)
     local key = qualified(owner, name)
     if not symbols[key] then
@@ -374,6 +403,10 @@ gen.main(function(args)
     end
   end
   local count, calls = 0, 0
+  ---Render a declaration and its nested members.
+  ---@param item table
+  ---@param depth integer
+  ---@param out string[]
   local function render(item, depth, out)
     local page = item.path and synopsis(pages .. item.path)
     local forms = overloads(page, item.name)

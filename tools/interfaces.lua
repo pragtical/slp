@@ -1,12 +1,17 @@
--- Render SDK declarations as native stubs or LuaDoc-style annotations.
+---Render SDK declarations as native stubs or LuaDoc-style annotations.
+
 local Writer = {}
 
+---Spell one parameter with its type, default and optionality.
+---@param p table
 local function parameter(p)
   local default = p.default == "" and "..." or p.default
   local label = p.label or p.name .. ": " .. p.typeref
   return label .. (default and " = " .. default or "")
 end
 
+---Use the original signature when available or assemble one from parameters.
+---@param item table
 local function call_signature(item)
   if item.signature or not item.parameters then return item.signature end
   local labels = {}
@@ -16,10 +21,15 @@ local function call_signature(item)
   return "(" .. table.concat(labels, ", ") .. ")"
 end
 
--- SDKs can nest types and reuse the same member under different owners.
--- Resolve the scope and import for each occurrence without changing the input.
+---SDKs can nest types and reuse the same member under different owners.
+---Resolve the scope and import for each occurrence without changing the input.
+---@param declarations table
 function Writer.flatten(declarations)
   local entries = {}
+  ---Propagate the containing name and import requirement into nested declarations.
+  ---@param items table[]
+  ---@param scope? string
+  ---@param requirement? table
   local function visit(items, scope, requirement)
     for _, item in ipairs(items) do
       local requires = item.requires or requirement
@@ -50,8 +60,13 @@ function Writer.flatten(declarations)
   return entries
 end
 
+---Write interface records as documentation annotation blocks.
+---@param entries table
 function Writer.annotations(entries)
   local lines = {}
+  ---Emit a single annotation when the field has a value.
+  ---@param key string
+  ---@param value? string
   local function field(key, value)
     if value then lines[#lines + 1] = "---@" .. key .. " " .. value end
   end
@@ -98,6 +113,10 @@ function Writer.annotations(entries)
   return table.concat(lines, "\n")
 end
 
+---Emit a summary using the target language's documentation delimiters.
+---@param syntax table
+---@param text string
+---@param write function
 local function documentation(syntax, text, write)
   if not text or text == "" then return end
   if syntax.xml then
@@ -124,6 +143,9 @@ local function documentation(syntax, text, write)
   end
 end
 
+---Apply the declaration template for this symbol kind.
+---@param syntax table
+---@param tag table
 local function render(syntax, tag)
   local values = {
     name = tag.name,
@@ -158,11 +180,17 @@ local function render(syntax, tag)
   error("No declaration for " .. tag.kind .. " " .. tag.name)
 end
 
+---Write declarations in owner order with matching scope delimiters.
+---@param syntax table
+---@param entries table
 function Writer.source(syntax, entries)
   local lines, stack = {}, {}
+  ---Indent a declaration at the current nesting depth.
+  ---@param line string
   local function write(line)
     lines[#lines + 1] = (("  "):rep(#stack) .. line):gsub("%s+$", "")
   end
+  ---Close the innermost container and restore the outer indentation.
   local function close()
     local top = table.remove(stack)
     if top.close ~= "" then write(top.close) end
@@ -227,8 +255,10 @@ function Writer.source(syntax, entries)
   return table.concat(lines, "\n") .. "\n"
 end
 
--- Group related declarations without conflating identically named types
--- in separate packages. Owners always precede their members.
+---Group related declarations without conflating identically named types
+---in separate packages. Owners always precede their members.
+---@param syntax table
+---@param entries table
 function Writer.files(syntax, entries)
   local groups, files = {}, {}
   for _, tag in ipairs(entries) do

@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Describe Tau declarations and module import forms.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 return require("plugins.slp.scanners.language").build {
   file_paths = {
@@ -11,6 +13,9 @@ return require("plugins.slp.scanners.language").build {
   },
   import_search = Search.new { files = { "?.tau" }, relative = true },
   imports = {
+    ---Record the module or file named by this import form.
+    ---@param text string
+    ---@param add function
     ["name"] = function(text, add)
       local alias, spec =
         text:match('^%s*([%w_]+)%s*=%s*import%s*%(%s*"([^"]+)"')
@@ -26,6 +31,9 @@ return require("plugins.slp.scanners.language").build {
       { "function", "$name = fn$args {}" },
       { "constant", "$name = $result" },
     },
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
+    ---@param item table
     finish = function(tag, item)
       if item.module then
         tag.extra.requires = {

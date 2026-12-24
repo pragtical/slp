@@ -1,8 +1,10 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
-local Access = require "plugins.slp.access"
+---Configure PowerShell commands, variable access and module imports.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
+local Access = require "plugins.slp.analysis.access"
 local External = require "plugins.slp.languages.sh.completions"
-local Languages = require "plugins.slp.languages"
+local Languages = require "plugins.slp.protocol.languages"
 
 local variables = {
   variable = true,
@@ -11,6 +13,9 @@ local variables = {
   literal = true,
 }
 
+---Decide which variable declarations are visible to this query.
+---@param tag slp.tag
+---@param query slp.query
 local function visible(tag, query)
   if tag.name:lower() ~= "this" then return true end
   local owner = query.owner
@@ -41,6 +46,9 @@ return require("plugins.slp.scanners.language").build {
     files = { "?" },
     relative = true,
     env = { "PSModulePath" },
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       if spec:match("%.psm?1$") then return spec end
       return { spec .. "/" .. spec .. ".psm1", spec .. ".psm1" }
@@ -72,10 +80,17 @@ return require("plugins.slp.scanners.language").build {
       ["("] = true,
       ["{"] = true,
     },
+    ---Extract the invoked command from its argument list.
+    ---@param args string[]
     command = function(args)
       local name = args[1]:lower()
       return name == "cd" and "set-location" or name
     end,
+    ---Offer switches applicable to this invocation and its existing arguments.
+    ---@param tag slp.tag
+    ---@param doc core.doc
+    ---@param used table
+    ---@param offer function
     options = function(tag, doc, used, offer)
       for name in (tag.signature or ""):gmatch("%$([%w_]+)") do
         offer(
@@ -86,6 +101,7 @@ return require("plugins.slp.scanners.language").build {
       end
     end,
   },
+  ---Choose the syntax identifier used in Markdown examples.
   code_fence = function() return "ps1" end,
   construction = {
     patterns = { "%f[%w_]new%-object%s+", "%f[%w_]new%-object%s+%-typename%s+" },
@@ -100,6 +116,8 @@ return require("plugins.slp.scanners.language").build {
     comment = "#",
     ignore = "^[};]+$",
     block = { "<#", "#>" },
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.documentation then
         tag.typeref = tag.typeref or tag.documentation:match("%.OUTPUTS\n(.+)")
@@ -130,10 +148,18 @@ return require("plugins.slp.scanners.language").build {
   static_modifiers = { static = true },
   display = {
     static = "::",
+    ---Render the qualified name for display while keeping the lookup key
+    ---unchanged.
+    ---@param tag slp.tag
+    ---@param scope? string
+    ---@param operator string
     format = function(tag, scope, operator)
       if operator == "::" then return "[" .. scope .. "]::" .. tag.name end
     end,
   },
+  ---Extract the receiver expression preceding the access operator.
+  ---@param prefix string
+  ---@param operator string
   receiver_expression = function(prefix, operator)
     if operator == "::" then
       if prefix:match("%$[%w_]+%s*$") then return end
@@ -184,6 +210,10 @@ return require("plugins.slp.scanners.language").build {
   functions = "function filter",
   fold = true,
   function_line = "^%s*%b[]%s*[%w_]+%s*%(",
+  ---Recognize a declaration that needs more context than the shared patterns.
+  ---@param s slp.scanner
+  ---@param token slp.token
+  ---@param text string
   declaration = function(s, token, text)
     local typ, col, name = text:match("^%s*%[([%w_.]+)%]%s*%$()([%w_]+)")
     if not name then

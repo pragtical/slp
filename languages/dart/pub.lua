@@ -1,7 +1,10 @@
-local Search = require "plugins.slp.importsearch"
+---Map Dart package URIs to sources using local package metadata.
 
--- Pub writes file: URIs for cached packages and paths relative to .dart_tool
--- for local ones. A URI can select a subtree of a known root only.
+local Search = require "plugins.slp.libraries.importsearch"
+
+---Pub writes file: URIs for cached packages and paths relative to .dart_tool
+---for local ones. A URI can select a subtree of a known root only.
+---@param uri string
 local function folder(uri)
   local value = uri:gsub(
     "%%(%x%x)",
@@ -10,6 +13,7 @@ local function folder(uri)
   return (value:gsub("/+$", ""))
 end
 
+---@param project slp.package_root
 return function(project)
   local cache = project.getenv("PUB_CACHE")
   if not cache then
@@ -60,7 +64,10 @@ return function(project)
       end
     end
   end
+  ---Resolve package names using the local URI mapping.
+  ---@param paths table
   local function mapper(paths)
+    ---@param spec string
     return function(spec)
       local name, file = spec:match("^package:([%w_]+)/(.+%.dart)$")
       if paths[name] then return { paths[name] .. "/" .. file } end

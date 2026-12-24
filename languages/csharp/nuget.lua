@@ -1,12 +1,19 @@
-local Search = require "plugins.slp.importsearch"
+---Find source files in locally available NuGet packages.
+
+local Search = require "plugins.slp.libraries.importsearch"
 
 -- NuGet may ship source in contentFiles alongside compiled assemblies.
 -- Use the resolved version, even for a transitive PackageReference.
+---@param project slp.package_root
 return function(project)
   local cache = project.at(
     project.getenv("NUGET_PACKAGES")
       or project.home and project.home .. "/.nuget/packages"
   )
+  ---Locate the requested package version and its source files.
+  ---@param name string
+  ---@param version string
+  ---@param files table
   local function package(name, version, files)
     if
       not name

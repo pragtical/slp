@@ -1,4 +1,6 @@
-local Search = require "plugins.slp.importsearch"
+---Describe Odin source imports and package declarations.
+
+local Search = require "plugins.slp.libraries.importsearch"
 local assembly = require("plugins.slp.languages.assembly_x86.rules").inline
 
 return require("plugins.slp.scanners.language").build {
@@ -15,6 +17,9 @@ return require("plugins.slp.scanners.language").build {
     env = { "ODIN_ROOT" },
     folders = { "?" },
     relative = true,
+    ---Translate the import spelling into source paths relative to each search
+    ---root.
+    ---@param spec string
     names = function(spec)
       local collection, path = spec:match("^([%w_]+):(.+)$")
       if collection then return { collection .. "/" .. path, path } end
@@ -47,6 +52,8 @@ return require("plugins.slp.scanners.language").build {
     extension = "odin",
     comment = "//",
     header = true,
+    ---Convert the captured module to its public import spelling.
+    ---@param mod string
     finish_import = function(mod) return "core:" .. mod end,
     ignore = "^[};]+$",
     forms = {

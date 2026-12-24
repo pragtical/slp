@@ -1,5 +1,7 @@
-local Search = require "plugins.slp.importsearch"
-local Imports = require "plugins.slp.imports"
+---Configure Gravity declarations with the shared code scanner.
+
+local Search = require "plugins.slp.libraries.importsearch"
+local Imports = require "plugins.slp.analysis.imports"
 
 return require("plugins.slp.scanners.language").build {
   file_paths = { { "^%s*#%s*include%s*", quotes = '"' } },
@@ -34,6 +36,8 @@ return require("plugins.slp.scanners.language").build {
       { "property", "static var $name;", static = true },
       { "property", "var $name;" },
     },
+    ---Normalize the captured interface declaration before indexing it.
+    ---@param tag slp.tag
     finish = function(tag)
       if tag.documentation then
         local summary, result = tag.documentation:match("^(.-)\n@return (%w+)$")

@@ -1,5 +1,8 @@
--- Read the simple string fields Cargo writes in [[package]] sections. Do
--- not guess a version from the contents or timestamps of a shared cache.
+---Resolve locally available Cargo dependency sources and aliases.
+
+---Read the simple string fields Cargo writes in [[package]] sections. Do
+---not guess a version from the contents or timestamps of a shared cache.
+---@param text string
 local function locked(text)
   local packages, name, version = {}
   for line in text:gmatch("[^\r\n]+") do
@@ -22,6 +25,9 @@ local function locked(text)
   return packages
 end
 
+---Read the package name used by a renamed dependency.
+---@param text string
+---@param packages table
 local function renamed(text, packages)
   local dependencies = false
   for line in text:gmatch("[^\r\n]+") do
@@ -37,13 +43,17 @@ local function renamed(text, packages)
   end
 end
 
+---@param project slp.package_root
 return function(project)
   local lock = project.read("Cargo.lock")
   if not lock then return end
   local packages = locked(lock)
   if not next(packages) then return end
   renamed(project.read("Cargo.toml") or "", packages)
+  ---Find source roots for packages in the vendor directory.
+  ---@param vendor boolean
   local function targets(vendor)
+    ---@param spec string
     return function(spec)
       local crate = packages[spec:match("^([%w_]+)")]
       if not crate then return end

@@ -1,3 +1,5 @@
+---Configure the tape scanner for Brainfuck loops.
+
 return require("plugins.slp.scanners.language").build {
   name = "Brainfuck",
   style = "tape",

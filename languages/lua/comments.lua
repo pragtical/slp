@@ -1,3 +1,5 @@
+---Define LuaLS annotation examples and completion targets.
+
 -- LuaCATS examples use the same syntax that the scanner reads.
 return {
   lines = { "---" },
