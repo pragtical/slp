@@ -16,6 +16,7 @@ local DocComments = require "plugins.slp.doccomments"
 local Icons = require "plugins.slp.icons"
 local Index = require "plugins.slp.index"
 local Headers = require "plugins.slp.headers"
+local Paths = require "plugins.slp.paths"
 local Locals = require "plugins.slp.locals"
 local Languages = require "plugins.slp.languages"
 
@@ -630,24 +631,15 @@ local function keyword_items(index, doc, library, rules, partial)
   if next(items) then return items end
 end
 
--- A first lookup can arrive between batches, including when entering an
--- embedded language. Retry once after all library files are visible.
-local function await_library(hints, view, db, manual, line, caret, commands)
+-- Retry only at the original caret. Return nil from ready while waiting,
+-- false to cancel, or true to publish a new completion list.
+local function retry_completion(hints, view, db, manual, line, caret, ready)
   local workspace, doc = hints.workspace, view.doc
-  if
-    not commands
-    and (
-      not workspace.scan
-      or not db.interfaces[1]
-      or workspace.scan.interfaces_ready
-    )
-  then
-    return
-  end
   local request, change, path = {}, doc:get_change_id(), doc.abs_filename
   hints.waiting = request
   local deadline = system.get_time() + 2
   core.add_thread(function()
+    local retry
     repeat
       coroutine.yield(0.03)
       if hints.waiting ~= request then return end
@@ -667,19 +659,37 @@ local function await_library(hints, view, db, manual, line, caret, commands)
         hints.waiting = nil
         return
       end
-    until commands and not commands.loading
-      or not commands
-        and (not workspace.scan or workspace.scan.interfaces_ready)
+      retry = ready()
+    until retry ~= nil
     hints.waiting = nil
-    if commands then
-      if commands.tag or commands == workspace.commands then
-        hints:complete(view, manual)
-      end
-    elseif next(db.index.readers) and not hints.autocomplete.is_open() then
-      hints:complete(view, manual)
-    end
+    if retry then hints:complete(view, manual) end
   end)
   return true
+end
+
+-- A first lookup can arrive between batches, including when entering an
+-- embedded language. Retry once after all library files are visible.
+local function await_library(hints, view, db, manual, line, caret, commands)
+  local workspace = hints.workspace
+  if
+    not commands
+    and (
+      not workspace.scan
+      or not db.interfaces[1]
+      or workspace.scan.interfaces_ready
+    )
+  then
+    return
+  end
+  return retry_completion(hints, view, db, manual, line, caret, function()
+    if commands then
+      if not commands.loading then
+        return commands.tag or commands == workspace.commands
+      end
+    elseif not workspace.scan or workspace.scan.interfaces_ready then
+      return next(db.index.readers) ~= nil and not hints.autocomplete.is_open()
+    end
+  end)
 end
 
 -- Autocomplete has one row per insertion text. Keep both descriptions on
@@ -726,6 +736,20 @@ function Hints:complete(view, manual)
   end
   local property, values, signature, value_start, value_stop =
     value_context(db, rules, doc, line, caret, partial)
+  local listing
+  if groups and groups.paths and db then
+    listing =
+      Paths.request(self.workspace, doc.abs_filename, groups.paths, partial)
+    if listing and listing.loading then
+      retry_completion(self, view, db, manual, line, caret, function()
+        if self.workspace.paths ~= listing then return false end
+        if not listing.loading then return true end
+      end)
+      ac.close()
+      self.empty_exclusive = true
+      return
+    end
+  end
   if
     db
     and (groups and groups.library or property and not values and not phrase)
@@ -856,9 +880,15 @@ function Hints:complete(view, manual)
     or Context.at(index, doc, line, start, db and db.index)
   query.automatic = not manual
   local receiver
-  -- Binding lists require the lexical context, but no receiver lookup
-  -- or fallback rows from the editor's general word completion.
-  if site and site.names then exclusive = true end
+  -- Binding lists and closed sets of choices use the lexical context
+  -- without receiver lookup or fallback rows from word completion.
+  if
+    site and site.names
+    or groups and (groups.exclusive or groups.paths)
+    or signature and signature.exclusive
+  then
+    exclusive = true
+  end
   if not phrase and not exclusive then
     receiver = Context.receiver(
       index,
@@ -913,7 +943,14 @@ function Hints:complete(view, manual)
     items = keywords
   elseif phrase then
     query.phrase, query.groups = phrase, groups
-    if groups and groups.choices then
+    if groups and groups.paths then
+      if groups.project then
+        for name, item in pairs(index:complete(partial, path, nil, query)) do
+          if groups.project(item.tag) then items[name] = item end
+        end
+      end
+      Paths.complete(items, partial, groups.paths, listing)
+    elseif groups and groups.choices then
       for name, help in pairs(groups.choices) do
         if name:sub(1, #partial):lower() == partial:lower() then
           items[name] = { tag = { kind = phrase }, desc = help }
@@ -953,13 +990,17 @@ function Hints:complete(view, manual)
     end
     for i, value in ipairs(signature and signature.choices or values) do
       if value:sub(1, #partial):lower() == partial:lower() then
+        local description = values.descriptions and values.descriptions[value]
+        local detail = description
+            and "\n\n" .. Documentation.markdown(description)
+          or ""
         items[value] = {
           tag = { kind = "value" },
           desc = Documentation.code(
             language,
             signature and signature.format and signature.format(value)
               or property .. ": " .. value
-          ) .. help,
+          ) .. detail .. help,
           rank = 500 - i - (value:sub(1, 1) == "-" and 200 or 0),
         }
       end
@@ -1087,9 +1128,9 @@ function Hints:complete(view, manual)
         if core.active_view ~= view or view.doc.lines[line] ~= original then
           return false
         end
-        local replacement, offset
+        local replacement, offset, again
         if groups and groups.insert then
-          replacement, offset = groups.insert(name, item.tag)
+          replacement, offset, again = groups.insert(name, item.tag)
         elseif query.construction then
           replacement = Construction.insert(name, item.tag, query)
         end
@@ -1101,6 +1142,19 @@ function Hints:complete(view, manual)
           view.doc:text_input(replacement)
         end
         if offset then view.doc:set_selection(line, start + offset) end
+        if again and db then
+          -- Autocomplete closes the current popup after onselect returns.
+          local row, col = view.doc:get_selection()
+          retry_completion(
+            self,
+            view,
+            db,
+            manual,
+            row,
+            col,
+            function() return true end
+          )
+        end
         return true
       end
     end

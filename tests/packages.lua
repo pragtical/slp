@@ -49,6 +49,7 @@ local folded = {
   autohotkey_v1 = { "class @ {}", "class" },
   batch = { "set @=1", "variable" },
   cmake = { "function(@)\nendfunction()", "function" },
+  editorconfig = { "@ = true", "property" },
   fortran = { "type :: @\nend type", "type" },
   iss = { "procedure @();\nbegin\nend;", "function" },
   pascal = { "procedure @();\nbegin\nend;", "function" },
@@ -281,6 +282,11 @@ local summaries = {
     { "make", nil, "empty map", "(map[K]T)" },
   },
   diff = { { "rename from", nil, "original path" } },
+  editorconfig = {
+    { "root", nil, "parent" },
+    { "indent_size", nil, "columns" },
+    { "spelling_language", nil, "spell-checking" },
+  },
   ejs = { { "include", nil, "partial" } },
   eex = {
     { "<%!--", nil, "template comment" },
@@ -544,6 +550,22 @@ test.describe("Language packages", function()
     if system.get_file_info(libraries.root) then
       common.rm(libraries.root, true)
     end
+  end)
+
+  test.test("selects EditorConfig only for its own filename", function()
+    for _, path in ipairs {
+      ".editorconfig",
+      "src/.editorconfig",
+      "src\\.editorconfig",
+    } do
+      test.equal(
+        Languages.detect({ abs_filename = path, syntax = { name = "INI" } }),
+        "EditorConfig"
+      )
+      test.not_ok(Languages.matches("INI", path))
+    end
+    test.equal(Languages.detect({ abs_filename = "project.ini" }), "INI")
+    test.not_ok(Languages.matches("EditorConfig", "sample.editorconfig"))
   end)
 
   for _, entry in ipairs(catalog.entries) do
@@ -827,6 +849,7 @@ test.describe("Language packages", function()
   end
   for _, case in ipairs {
     { "INI", "[server]", "server" },
+    { "EditorConfig", "[*.lua]\nindent_size = 2", "*.lua" },
     { "Markdown", "## Getting started", "Getting started" },
     { "HTML", '<div id="results">', "results" },
     { "XML", '<entry id="item"/>', "item" },

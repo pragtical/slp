@@ -9,6 +9,11 @@ local Flow = require "plugins.slp.flow"
 local Groups = require "plugins.slp.groups"
 local Headers = require "plugins.slp.headers"
 
+---@class slp.values
+---@field [integer] string
+---@field examples? string[]
+---@field descriptions? table<string,string> Markdown help by insertion text
+
 ---@class slp.tag
 ---@field name string
 ---@field outline? table|false Display spelling and position, or false for another name on the same row
@@ -49,6 +54,7 @@ local Headers = require "plugins.slp.headers"
 ---@field category? string
 ---@field documentation? string
 ---@field examples? string[]
+---@field values? slp.values
 ---@field alias? string
 ---@field container? string
 ---@field user? boolean

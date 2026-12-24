@@ -1537,6 +1537,11 @@ The step list also accepts optional named fields for the completion site.
   `source`, the final lookup uses the requested kind and name directly.
 - `choices` maps fixed spellings to Markdown descriptions. When present
   it replaces completion lookup with a prefix match on these choices.
+- `exclusive = true` keeps ordinary editor words and syntax suggestions
+  out of this popup, even if no candidates match. By default the editor
+  can fill remaining rows with those suggestions.
+- `paths` requests [relative path completion](#relative-path-completion)
+  for this range. Path lists are exclusive by default.
 - `fallback(catalog, partial)` returns a name-to-item map for an empty
   completion with no known parent. Each item supplies a `tag` with a
   `kind`, and optionally `desc` and `rank`. Set `rules.context_library` to
@@ -1553,6 +1558,8 @@ The step list also accepts optional named fields for the completion site.
   result gives the caret's zero-based byte offset from the start of the
   replacement on the current line. By default the caret follows the text.
   CSS uses this to place the caret inside functional pseudo-selectors.
+  Return `true` as a third result to request another completion at the
+  new caret after insertion. By default the popup closes.
 
 See [CSS attribute selectors](embedding.md#complete-attribute-selectors)
 for an example combining these settings.
@@ -1626,6 +1633,11 @@ The choices narrow the popup. Omit the callback to keep the original list.
 Return an optional `format(value)` function in this table to render the
 selected value as a complete expression in the description. It leaves
 the accepted text alone. The default shows `property: value`.
+Set `exclusive = true` on the returned table to suppress unrelated word
+suggestions, just as for a context group. For example,
+[EditorConfig](../languages/editorconfig/rules.lua) shows `key = value`
+with [per-value descriptions](libraries.md#formats-without-declarations).
+Use `rows = {}` when the popup alone provides enough guidance.
 [CMake](../languages/cmake/rules.lua) uses the current call and earlier
 arguments to show the complete command. Both callbacks are available
 through `scanners.language.build`.
@@ -1635,6 +1647,54 @@ For a type-first brace scanner, `type_suffixes` is an optional set of
 single-character type modifiers. A declaration such as
 `socket@ accept(int64 timeout)` uses `type_suffixes = { ["@"] = true }`
 in AngelScript. The scanner looks past the modifier for the return type.
+
+### Relative path completion
+
+Return a `paths` table on the fourth result of `word_range` to offer
+directory entries. The range should cover the destination, including the
+path before the caret and any filename suffix to replace. Leave delimiters
+outside it. For a language that accepts literal relative paths, a callback
+can finish with the following code.
+
+```lua
+local partial = text:sub(first, col - 1)
+local directory = partial:match("^.*/") or ""
+return first, last, "file", {
+  paths = { directory = directory },
+  insert = function(name, tag)
+    return name, nil, tag.kind == "directory"
+  end,
+}
+```
+
+- `directory` is the decoded directory relative to the document. Use
+  `""` for its own folder and `/` between components on every platform.
+  Omit the field to skip the filesystem lookup. `prefix` is the text
+  prepended to each suggestion and defaults to `directory`, so include
+  the trailing slash when completing a child.
+- Set `parents = true` to allow `../` within the open project. By default
+  the document's folder is the upper limit. Standalone files always use
+  that limit. Absolute paths, symlinks and ignored entries are excluded.
+- `format(entry, is_directory)` returns a spelling and optional Markdown
+  description. The entry is a single name with a trailing slash for a
+  directory. Return nil to skip it. The default preserves the entry.
+  [Markdown](../languages/md/rules.lua) encodes special characters in link
+  destinations and uses `insert` to preserve closing delimiters.
+- `patterns(entries, offer)` can contribute additional choices before the
+  files. It receives the raw array of names, possibly empty, and calls
+  `offer(leaf, kind, description, rank)` without the path prefix. Omit the
+  callback for files and directories alone.
+- On the same table as `paths`, supply `project(tag)` to include indexed
+  symbols of the requested kind when the callback returns true. By default
+  the list has no project symbols. [EditorConfig](../languages/editorconfig/rules.lua)
+  includes other sections and derives glob patterns from file extensions.
+
+The worker examines one directory at a time and caches its entries for
+three seconds. It checks up to 2,048 names per request. In larger folders
+a more specific prefix starts a narrower lookup. The popup receives up to
+100 filesystem and pattern suggestions. A late reply can update only the
+unchanged document at the original caret. Omitting `paths` leaves the
+ordinary symbol lookup unchanged.
 
 ### Command invocations
 

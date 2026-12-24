@@ -105,7 +105,10 @@ local function tag_for(reader, row, file)
       row.options, row.subcommands = extra.options, extra.subcommands
       row.outline_scope = extra.outline_scope
       row.constructible = extra.constructible
-      if row.values then row.values.examples = extra.examples end
+      if row.values then
+        row.values.examples = extra.examples
+        row.values.descriptions = extra.value_docs
+      end
       row.extra = (extra.annotation or extra.optional)
           and { annotation = extra.annotation, optional = extra.optional }
         or nil

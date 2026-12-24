@@ -2,7 +2,7 @@
 
 Try these examples in a project with the relevant declarations or imports.
 Use **Ctrl+Space** to request completion and **Alt+D** to follow a name.
-The [language catalog](languages.md) lists all 121 packages and their
+The [language catalog](languages.md) lists all 122 packages and their
 coverage. See the [user guide](usage.md) for shortcuts and settings.
 
 ## C and C++
@@ -183,3 +183,54 @@ The tree also groups HTML and XML elements, Markdown headings, INI and
 TOML sections and configuration blocks. Static IDs and classes help
 distinguish repeated HTML elements. Nginx, Caddyfile and `.htaccess`
 blocks show their arguments.
+
+### Markdown links
+
+In a saved Markdown file, type `[Guide](` or `![Logo](` to browse files
+beside the document. Choose a folder to see its contents. Use `../` to
+move up within the open project. Reference definitions such as
+`[guide]: docs/` use the same suggestions.
+
+For a file named `Quick start.md`, accepting the suggestion produces
+`[Guide](Quick%20start.md)`. Inside angle brackets, the result is
+`[Guide](<Quick start.md>)`. You can also complete the filename in an
+existing link and keep its fragment, query or title. The lookup only
+reads local directories and skips ignored entries and symbolic links.
+
+### EditorConfig
+
+Open a file named `.editorconfig`. Press **Ctrl+Space** before the first
+section to see `root`, then try the same shortcut inside a section.
+The Symbols tree groups each section's properties under its file pattern.
+
+Start a section with `[` to reuse an indexed section or choose a glob,
+folder or file. Paths start beside the current `.editorconfig`. Choosing
+`src/` leaves the caret before `]` and shows the next choices. If
+`src/main.lua` exists, try `[src/*.lua]` for Lua files directly inside
+`src` or `[src/**/*.lua]` to include subdirectories. Without a slash,
+`[*.lua]` applies at any depth. These follow the
+[EditorConfig glob rules](https://spec.editorconfig.org/#glob-expressions).
+
+```ini
+root = true
+
+[*.{js,ts}]
+indent_style = space
+indent_size = 2
+charset = utf-8
+
+[*.md]
+trim_trailing_whitespace = false
+```
+
+After `indent_style = `, the popup explains `space`, `tab` and `unset`.
+Type `charset = utf-` to narrow the list to Unicode encodings. For
+`indent_size`, `tab_width` and `spelling_language`, suggestions are examples.
+You can type other widths and language codes. SLP documents the
+[standard properties](https://spec.editorconfig.org/#supported-pairs).
+Your editor's EditorConfig plugin determines which settings it applies.
+
+For a tool-specific key, add a [personal interface](libraries.md#formats-without-declarations)
+under `USERDIR/slp/libraries/editorconfig/<package>/`. Use `@property`
+for section keys and `@value` for each suggested setting. Run
+**Reload Language Definitions** to pick up the file.

@@ -7,7 +7,6 @@ return {
     "%.conf$",
     "%.inf$",
     "%.cfg$",
-    "/%.editorconfig$",
     "%.theme$",
     "%.dockitem$",
     "%.desktop$",

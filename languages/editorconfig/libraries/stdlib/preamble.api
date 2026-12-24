@@ -1,0 +1,8 @@
+--- Stop looking for parent `.editorconfig` files at this directory.
+--- Put `root = true` before the first section at the top of a project.
+--- Matching sections in this file and in subdirectories still apply.
+---@directive root
+---@syntax root = true
+---@value true # Stop at this file when searching parent directories.
+---@value false # Continue searching parent directories. This is the default.
+---@value unset # Clear an earlier `root` setting in this preamble.

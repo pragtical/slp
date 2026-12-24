@@ -45,7 +45,7 @@ register(
 register(
   10,
   "literal",
-  "module submodule package namespace library schema group scope"
+  "module submodule package namespace library schema group scope directory"
 )
 register(11, "literal", "type typedef subtype alias template typeparameter")
 register(12, "literal", "interface trait protocol")

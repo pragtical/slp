@@ -459,6 +459,7 @@ function M.build(spec)
     "factories",
     "returns",
     "contexts",
+    "word_range",
     "commands",
     "loops",
     "construction",

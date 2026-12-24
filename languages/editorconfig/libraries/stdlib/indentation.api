@@ -1,0 +1,29 @@
+--- Choose how to indent new lines. Use `space` for spaces only or `tab` to
+--- fill indentation with tabs and any remaining columns with spaces.
+--- Set `indent_size` separately to control the depth of each level.
+---@property indent_style
+---@syntax indent_style = space
+---@value space # Indent with spaces. For example, `indent_size = 2` adds two spaces per level.
+---@value tab # Use hard tabs where possible and spaces for the remaining columns.
+---@value unset # Remove an earlier indentation style and use the editor's default.
+
+--- Set the number of columns per indentation level. Use a whole number
+--- or `tab` to follow the tab width. For example, `indent_size = 4` with
+--- `indent_style = tab` and `tab_width = 2` uses two tabs per level.
+---@property indent_size
+---@syntax indent_size = 4
+---@value 2 # Indent by two columns per level.
+---@value 4 # Indent by four columns per level.
+---@value 8 # Indent by eight columns per level.
+---@value tab # Follow `tab_width` if specified, otherwise use the editor's tab width.
+---@value unset # Clear the indentation size inherited from an earlier rule.
+
+--- Set the width of a hard tab in columns using a whole number.
+--- A numeric `indent_size` normally supplies this value. Specify both
+--- when the display width of a tab differs from one indentation level.
+---@property tab_width
+---@syntax tab_width = 8
+---@value 2 # Place tab stops every two columns.
+---@value 4 # Place tab stops every four columns.
+---@value 8 # Place tab stops every eight columns.
+---@value unset # Clear the explicit width so the indentation size or editor can supply it.

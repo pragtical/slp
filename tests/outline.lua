@@ -377,6 +377,11 @@ input/**/.field { width: calc(100% - }
     { "Diff", "+++ a\n@@ -1 +1 @@ fix\n+++ b", "a(fix) b" },
     { "INI", "key=1\n[a.b]\nx=1\n[b]\nx=2", "key a.b(x) b(x)" },
     {
+      "EditorConfig",
+      "root = true\n # [ignored]\n[lib/[!ab]*.{c,h}]\n  Indent_Size = 2\n; fake = no\n[*.md]\ncustom.key = x#y;z",
+      "root lib/[!ab]*.{c,h}(Indent_Size) *.md(custom.key)",
+    },
+    {
       "TOML",
       "[a]\nx=1\n[a.b]\ny=2\n[[pkg]]\nz=3\n[[pkg]]\nz=4",
       "a(x a.b(y)) pkg(z) pkg(z)",

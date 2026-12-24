@@ -324,7 +324,7 @@ includes the package and the number of unmatched occurrences.
 
 The 93 comparisons below cover 267,557 reference entries. This includes
 4,037 instruction names. The [grammar checks](#grammar-and-template-checks)
-cover the other 28 packages. See the [source notes](library-sources.md)
+cover the other 29 packages. See the [source notes](library-sources.md)
 for compiler and manual snapshots. Keep reference files outside the
 checkout and count repeated names separately. Each row describes the
 specific API surface checked. Matching names does not establish that
@@ -453,7 +453,7 @@ identify the scope of individual inputs.
 ### Grammar and template checks
 
 For formats and language constructs, compare the named forms in the
-corresponding specification. These 28 inventories check 329 tokens and
+corresponding specification. These 29 inventories check 338 tokens and
 templates separately from function and member inventories. Each row
 identifies the forms covered. Runtime APIs inherited from another package
 are checked with their provider.
@@ -463,6 +463,7 @@ are checked with their provider.
 | Brainfuck | All commands from the [language reference](https://www.brainfuck.org/brainfuck.html) | 8 |
 | Diff | [Git patch](https://git-scm.com/docs/diff-format) extended header names | 11 |
 | Dotenv | [Dotenv](https://nodejs.org/api/environment_variables.html) assignment, quoting, comment and export tokens | 5 |
+| EditorConfig | All keys in [EditorConfig 0.17.2](https://spec.editorconfig.org/#supported-pairs), including the preamble directive. Numeric widths and spelling locales have representative suggestions. | 9 |
 | EEx | [EEx tag forms](https://hexdocs.pm/eex/EEx.html) and delimiters | 6 |
 | EJS | [EJS](https://ejs.co/) standard delimiters and include helper | 11 |
 | ERB | [ERB](https://docs.ruby-lang.org/en/3.3/ERB.html) tag delimiters, escapes and explicit trim mode | 8 |

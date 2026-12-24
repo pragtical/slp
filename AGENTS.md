@@ -283,6 +283,11 @@ line lengths in a temporary file and commit with `git commit -F <file>`.
   Check ranking, deduplication, overloads, active arguments and hover text.
   Completion should respect the receiver and context even with an empty
   prefix. Test acceptance in the middle of a word and at its end.
+- Use [relative path completion](docs/rules.md#relative-path-completion)
+  for file destinations. Keep delimiters, escaping and patterns in the
+  language package. Let `paths.lua` handle directory reads on a worker.
+  Check [directory acceptance and cancellation](docs/testing.md#relative-path-completion)
+  with both Markdown links and EditorConfig sections.
 - `navigation.lua` handles source jumps, implementations and history.
   Check same-name symbols in different files. An asynchronous jump must
   respect cancellation and the current caret. `outline.lua` owns the Symbols

@@ -1,0 +1,14 @@
+--- Select one spell-checking language in editors that support this setting.
+--- Use a two-letter ISO 639 language code, optionally followed by a hyphen
+--- and a two-letter ISO 3166 territory code. For example, use `en-GB` for
+--- British English. This setting does not change the file encoding.
+---@property spelling_language
+---@syntax spelling_language = en-GB
+---@value en # Use English spelling without specifying a territory.
+---@value en-GB # Check spelling using British English.
+---@value en-US # Check spelling using American English.
+---@value es # Use Spanish spelling without specifying a territory.
+---@value fr # Use French spelling without specifying a territory.
+---@value de # Use German spelling without specifying a territory.
+---@value pt-BR # Check spelling using Brazilian Portuguese.
+---@value unset # Clear the earlier spell-checking language preference.

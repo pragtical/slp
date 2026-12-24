@@ -1,0 +1,37 @@
+--- Choose the line separator used when saving matching files. For example,
+--- use `end_of_line = lf` in a `[*.sh]` section for shell scripts.
+---@property end_of_line
+---@syntax end_of_line = lf
+---@value lf # Use a line feed (`\n`), common on Unix and macOS.
+---@value crlf # Use a carriage return followed by a line feed (`\r\n`), common on Windows.
+---@value cr # Use a carriage return (`\r`). Pragtical's EditorConfig plugin ignores this legacy format.
+---@value unset # Clear an earlier line separator preference.
+
+--- Choose the character encoding for matching files. Use `utf-8` for
+--- ordinary Unicode text. Reserve a byte order mark for tools that
+--- require one. This setting is independent of `spelling_language`.
+---@property charset
+---@syntax charset = utf-8
+---@value utf-8 # Save Unicode text as UTF-8 without a byte order mark.
+---@value utf-8-bom # Add a UTF-8 byte order mark. EditorConfig discourages this unless a reader requires it.
+---@value utf-16be # Encode Unicode text using big-endian UTF-16 code units.
+---@value utf-16le # Encode Unicode text using little-endian UTF-16 code units.
+---@value latin1 # Use ISO-8859-1. Characters outside its repertoire cannot be encoded.
+---@value unset # Clear the encoding preference from earlier matching sections.
+
+--- Control whether to remove spaces and tabs at the ends of lines on save.
+--- Set this to `false` under `[*.md]` to preserve Markdown hard line breaks.
+---@property trim_trailing_whitespace
+---@syntax trim_trailing_whitespace = true
+---@value true # Remove whitespace immediately before line breaks when saving.
+---@value false # Preserve trailing whitespace, including deliberate Markdown hard breaks.
+---@value unset # Let the editor decide whether to trim line endings.
+
+--- Control whether a nonempty file ends in a line break after saving.
+--- Use `true` for source files consumed by line-oriented tools.
+--- An empty file stays empty.
+---@property insert_final_newline
+---@syntax insert_final_newline = true
+---@value true # Ensure a nonempty file ends with a newline.
+---@value false # Ensure the saved file has no newline at the end.
+---@value unset # Clear the final newline preference from earlier matching sections.

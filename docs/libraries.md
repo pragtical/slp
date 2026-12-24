@@ -204,6 +204,21 @@ Use `@syntax` for the complete declaration shown in a Markdown code block
 when a name and a parenthesized parameter list cannot express the grammar.
 The short name remains the text inserted by completion.
 
+For a single-token value, append ` # ` and a Markdown description to
+explain that choice. The popup inserts only the spelling before the
+separator. A plain `@value` still supplies the entire line as a candidate.
+For example, [EditorConfig](../languages/editorconfig/libraries/stdlib/indentation.api)
+documents the meaning of `tab` separately for each property.
+
+```text
+--- Choose how to indent each new line.
+---@property indent_style
+---@syntax indent_style = space
+---@value space # Indent with spaces.
+---@value tab # Fill indentation with tabs and use spaces for the remainder.
+---@value unset # Clear any earlier `indent_style` preference.
+```
+
 ```lua
 --- Copy a general-purpose register.
 ---@instruction mv

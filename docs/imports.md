@@ -164,9 +164,9 @@ shows installed file counts and whether a search limit was reached. Turn off
 
 ## Source layouts
 
-Of the 121 language packages, 89 record source imports. All 89 accept
+Of the 122 language packages, 89 record source imports. All 89 accept
 configured roots. Of these, 72 also have automatic lookup locations and
-56 use a project or package layout rule. The remaining 32 packages
+56 use a project or package layout rule. The remaining 33 packages
 do not currently record source imports. Embedded languages use their own
 rules for imports within the regions they own.
 

@@ -48,6 +48,29 @@ that the warning names the affected file, its recovery copy contains the
 original bytes and rollback continues for the other files. The SQLite
 tests check occurrence retrieval and cascade deletion.
 
+## Relative path completion
+
+[Editor tests](../tests/editor.lua) exercise the same [directory lookup](rules.md#relative-path-completion)
+in EditorConfig and Markdown. For a manual check, create `src/main.lua`,
+`docs/Quick start.md`, `.editorconfig` and `README.md` in a disposable
+project.
+
+- Type `[sr` in `.editorconfig` and accept `src/`. The caret should stay
+  inside the brackets. Accept `src/*.lua` and check for a single closing
+  bracket. Try again with the closing bracket already present. Verify that
+  another section's glob is available and the current partial header does
+  not displace the directory.
+- Type `[Guide](docs/Qu` in `README.md`. Accept the file and check for
+  `[Guide](docs/Quick%20start.md)`. In the guide, complete `../src/` in a
+  link. Moving up again from the project root should produce no files.
+  Check that a link title, an external URL and inline code never trigger
+  directory suggestions.
+- Include an empty directory, an ignored directory and a symlink to
+  another folder. Only the empty directory should appear. For a larger
+  check, add more than 2,048 files and type a prefix specific to the last
+  filename. Move the caret while the worker is reading the folder and
+  verify that the popup stays closed at the new position.
+
 ## Installed imports
 
 [Resolver tests](../tests/external.lua) exercise platform path lists, tool

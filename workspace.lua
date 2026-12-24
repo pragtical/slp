@@ -97,6 +97,7 @@ local function remove_scratch(session)
 end
 
 function Workspace:rebuild(force)
+  self.paths = nil
   if force then self.commands = nil end
   if self.worker then
     self.worker.stop:push(true)

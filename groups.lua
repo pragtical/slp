@@ -86,6 +86,9 @@ end
 -- Nil leaves ordinary project lookup available for an unknown root.
 -- An empty result below a known group must stay empty.
 function Groups.lookup(index, query, text, exact)
+  -- A context can customize ordinary declarations without selecting
+  -- occurrences contributed by another language.
+  if query.groups.project then return end
   local parents
   local source = query.groups.source
   for _, step in ipairs(query.groups) do

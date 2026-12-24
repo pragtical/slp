@@ -62,6 +62,7 @@ local cases = {
     "void tick(AppState app) {\n  app.",
   },
   diff = { "+++ wake" },
+  editorconfig = { "[wake]" },
   edp = { "func real wake(real x) { return x; }" },
   eex = markup,
   ejs = markup,
@@ -247,11 +248,15 @@ rescript rust sass scala swift typescript typst v wren]]
 comment(
   "#",
   nil,
-  [[assembly_riscv awk bend blade caddyfile cmake elixir env fstab
+  [[assembly_riscv awk bend blade caddyfile cmake editorconfig elixir env fstab
 gdscript graphql haxe_args htaccess ignore julia make meson nginx nim nix perl
 php pkgbuild po powershell python r ruby sh ssh_config starlark tau tcl toml yaml]]
 )
-comment(";", nil, "assembly_x86 autohotkey_v1 c7 clojure fe fennel ini iss")
+comment(
+  ";",
+  nil,
+  "assembly_x86 autohotkey_v1 c7 clojure editorconfig fe fennel ini iss"
+)
 comment("%", nil, "erlang gabc lilypond tex")
 comment("--", nil, "elm hs lua moon nelua pico8 psql teal")
 comment("<!--", "-->", "eex ejs erb heex html liquid md xml")

@@ -82,6 +82,7 @@ inference and completions need feature-specific examples. See
 | [D](../languages/d/definitions.lua) | [Typed](../languages/d/rules.lua) | 1245 | [1131](../languages/d/libraries/) | 1136/1136 | — |
 | [Dart](../languages/dart/definitions.lua) | [Typed](../languages/dart/rules.lua) | 13037 | [4526](../languages/dart/libraries/) | 12983/12983 | — |
 | [Diff](../languages/diff/definitions.lua) | [Sections](../languages/diff/rules.lua) | 27 | [0](../languages/diff/libraries/) | 16/16 | — |
+| [EditorConfig](../languages/editorconfig/definitions.lua) | [Data](../languages/editorconfig/rules.lua) | 9 | [0](../languages/editorconfig/libraries/) | 9/9 | — |
 | [EJS](../languages/ejs/definitions.lua) | [Markup](../languages/ejs/rules.lua) | 11 | [1](../languages/ejs/libraries/) | 11/11 | HTML, JavaScript |
 | [Elixir](../languages/elixir/definitions.lua) | [Code](../languages/elixir/rules.lua) | 1363 | [1238](../languages/elixir/libraries/) | 1311/1311 | — |
 | [Elixir Template](../languages/eex/definitions.lua) | [Markup](../languages/eex/rules.lua) | 6 | [0](../languages/eex/libraries/) | 6/6 | HTML, Elixir |

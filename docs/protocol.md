@@ -228,6 +228,19 @@ including parameter types, results and usage. Use the language's native
 syntax where possible. For formats without suitable declarations, use the
 [`.api` annotation format](libraries.md#formats-without-declarations).
 
+For property completion the worker stores `@value` spellings in order
+in `extra.values` and optional Markdown descriptions in `extra.value_docs`.
+The SQLite reader exposes the array as `tag.values` and the descriptions
+as `tag.values.descriptions[spelling]`. Language rules can narrow these
+[choices at the caret](rules.md#context-sensitive-completion) without
+changing the stored list.
+
+For [relative path completion](rules.md#relative-path-completion), a
+language supplies the destination range, directory and spelling rules.
+A worker lists the directory on demand. The list stays in memory briefly
+and creates no symbol records. A package can combine these choices with
+indexed declarations, as EditorConfig does for section names.
+
 The indexing worker reads stubs as text and stores symbols in a separate
 library index. It never executes the stubs. Packages can also [map a public
 import name to a stub](rules.md#library-scanning). For example, Alt+D on

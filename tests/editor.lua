@@ -8505,6 +8505,294 @@ fieldset legend { color: #fff; }
   )
 
   test.test(
+    "limits EditorConfig keys to the preamble or a section",
+    function(ctx)
+      local path = ctx.root .. PATHSEP .. ".editorconfig"
+      write(path, "# [ignored]\n\n[lib/[ab]*.lua]\n  \n; note\n\n")
+      local doc = core.open_doc(path)
+      core.root_view:open_doc(doc)
+      ready_file(path)
+      test.equal(workspace.language, "EditorConfig")
+      local ac = slp.hints.autocomplete
+      doc:set_selection(2, 1)
+      run("complete")
+      local items = suggestions()
+      test.ok(items.root)
+      test.is_nil(items.indent_style)
+      test.contains(items.root.desc, "parent")
+      test.ok(command.perform("autocomplete:complete"))
+      core.root_view:on_text_input(" = ")
+      items = suggestions()
+      test.ok(items["true"] and items["false"] and items.unset)
+      test.is_nil(items.space)
+      ac.close()
+      doc:set_selection(4, 3)
+      run("complete")
+      items = suggestions()
+      test.is_nil(items.root)
+      for _, name in ipairs {
+        "indent_style",
+        "indent_size",
+        "tab_width",
+        "charset",
+        "end_of_line",
+        "insert_final_newline",
+        "trim_trailing_whitespace",
+        "spelling_language",
+      } do
+        test.ok(items[name], name)
+      end
+      core.root_view:on_text_input("indent_st")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[4], "  indent_style\n")
+      core.root_view:on_text_input(" = ")
+      items = suggestions()
+      test.ok(items.tab and items.space and items.unset)
+      test.contains(items.space.desc, "indent_style = space")
+      test.contains(items.tab.desc, "hard tabs")
+      test.is_nil(items["true"])
+      test.is_nil(items.charset)
+      core.root_view:on_text_input("sp")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[4], "  indent_style = space\n")
+      for _, row in ipairs { 1, 3, 5 } do
+        ac.close()
+        doc:set_selection(row, #doc.lines[row])
+        run("complete")
+        test.not_ok(ac.is_open())
+      end
+      doc:set_selection(6, 1)
+      core.root_view:on_text_input("root = ")
+      test.not_ok(ac.is_open())
+      local ini = ctx.root .. PATHSEP .. "ordinary.ini"
+      write(ini, "[files]\nind\n")
+      doc = core.open_doc(ini)
+      core.root_view:open_doc(doc)
+      ready_file(ini)
+      test.equal(workspace.language, "INI")
+      test.is_nil(workspace.libraries:get(doc).values.indent_style)
+    end
+  )
+
+  local function await_item(name)
+    local ac = slp.hints.autocomplete
+    await(
+      function()
+        return ac.is_open() and ac.map_manually.slp and suggestions()[name]
+      end
+    )
+    return suggestions()
+  end
+
+  test.test(
+    "completes EditorConfig sections with globs and paths",
+    function(ctx)
+      local path = ctx.root .. PATHSEP .. ".editorconfig"
+      local src = ctx.root .. PATHSEP .. "src" .. PATHSEP
+      assert(common.mkdirp(src .. "nested"))
+      write(src .. "main.lua", "")
+      write(src .. "item[0].js", "")
+      write(src .. ".editorconfig", "[assets/*.{js,ts}]\n")
+      write(path, "[lib/[ab]*.c]\n\n  [srOLD]  \n\n\n[sr]\n")
+      local doc = core.open_doc(path)
+      core.root_view:open_doc(doc)
+      ready_file(path)
+      local ac = slp.hints.autocomplete
+      doc:set_selection(2, 1)
+      core.root_view:on_text_input("[")
+      local items = await_item("src/")
+      test.ok(items["*"] and items["*.lua"] and items["program.lua"])
+      test.ok(items["lib/[ab]*.c"] and items["assets/*.{js,ts}"])
+      test.is_nil(items[".git/"])
+      test.is_nil(items[".editorconfig"])
+      test.is_nil(items.indent_size)
+      doc:set_selection(6, 4)
+      run("complete")
+      test.is_nil(suggestions().sr)
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[6], "[src/]\n")
+      doc:set_selection(2, 2)
+      core.root_view:on_text_input("lib/")
+      await_item("lib/[ab]*.c")
+      core.root_view:on_text_input("[a")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[2], "[lib/[ab]*.c]\n")
+
+      doc:set_selection(3, 6)
+      run("complete")
+      await_item("src/")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[3], "  [src/]  \n")
+      test.equal(select(2, doc:get_selection()), 8)
+      items = await_item("src/main.lua")
+      test.ok(items["src/nested/"] and items["src/item\\[0\\].js"])
+      test.ok(items["src/*"] and items["src/*.lua"] and items["src/**/*.lua"])
+      test.is_nil(items["program.lua"])
+      local cached = workspace.paths
+      core.root_view:on_text_input("**/*.l")
+      test.equal(workspace.paths, cached)
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[3], "  [src/**/*.lua]  \n")
+      test.equal(select(2, doc:get_selection()), 17)
+      doc:set_selection(4, 1)
+      core.root_view:on_text_input("[/src/mai")
+      await_item("/src/main.lua")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[4], "[/src/main.lua]\n")
+      doc:set_selection(5, 1)
+      core.root_view:on_text_input("[../")
+      test.not_ok(ac.is_open())
+    end
+  )
+
+  test.test(
+    "completes Markdown paths in links, images and references",
+    function(ctx)
+      local docs = ctx.root .. PATHSEP .. "docs" .. PATHSEP
+      local path = docs .. "page.md"
+      assert(common.mkdirp(docs .. "art work"))
+      write(docs .. "art work" .. PATHSEP .. "new (2).png", "")
+      write(docs .. "quick start.md", "")
+      write(docs .. "api.md", "")
+      write(
+        path,
+        table.concat({
+          "# Guide",
+          "",
+          "![Image]()",
+          "[link]: ../pro",
+          '[API](./apOLD#section "Title")',
+          "[link](<quick >)",
+          "[guide]:",
+          "  qui",
+          "",
+        }, "\n")
+      )
+      local doc = core.open_doc(path)
+      core.root_view:open_doc(doc)
+      ready_file(path)
+      doc:set_selection(2, 1)
+      core.root_view:on_text_input("[Guide](")
+      local items = await_item("quick%20start.md")
+      test.ok(items["../"] and items["art%20work/"])
+      test.is_nil(items["program.lua"])
+      test.is_nil(items["*.md"])
+      test.is_nil(items.Guide)
+      core.root_view:on_text_input("qui")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[2], "[Guide](quick%20start.md)\n")
+      doc:set_selection(3, #doc.lines[3] - 1)
+      core.root_view:on_text_input("art")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[3], "![Image](art%20work/)\n")
+      await_item("art%20work/new%20%282%29.png")
+      core.root_view:on_text_input("new")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[3], "![Image](art%20work/new%20%282%29.png)\n")
+      test.equal(select(2, doc:get_selection()), #doc.lines[3])
+      for _, case in ipairs {
+        { 4, "\n", "../program.lua", "[link]: ../program.lua" },
+        { 5, "OLD", "./api.md", '[API](./api.md#section "Title")' },
+        { 6, ">", "quick start.md", "[link](<quick start.md>)" },
+        { 8, "\n", "quick%20start.md", "  quick%20start.md" },
+      } do
+        local row, stop, name, expected = table.unpack(case)
+        doc:set_selection(row, (doc.lines[row]:find(stop, 1, true)))
+        run("complete")
+        await_item(name)
+        test.ok(command.perform("autocomplete:complete"))
+        test.equal(doc.lines[row], expected .. "\n")
+      end
+    end
+  )
+
+  test.test("limits Markdown paths to local destinations", function(ctx)
+    local path = ctx.root .. PATHSEP .. "guide.md"
+    local cases = {
+      "[link](https://example.com/|)",
+      "[link](mailto:user|)",
+      "[link](#|)",
+      "[link](guide.md#sec|)",
+      "[link](//example.com/|)",
+      "[link](/|)",
+      '[link](guide.md "ti|")',
+      "`[inline](|)`",
+      "<!-- [hidden](|) -->",
+      "\\[escaped](|)",
+      "ordinary (|)",
+      "[link](|)",
+      "[link](../|)",
+    }
+    write(path, (table.concat(cases, "\n"):gsub("|", "")) .. "\n")
+    local doc = core.open_doc(path)
+    core.root_view:open_doc(doc)
+    ready_file(path)
+    local ctx_module = require "plugins.slp.context"
+    for row, text in ipairs(cases) do
+      local col = text:find("|", 1, true)
+      doc:set_selection(row, col)
+      local projection = workspace:context(doc, row, col)
+      if row <= #cases - 2 then
+        test.is_nil(ctx_module.phrase(projection, row, col), text)
+      end
+    end
+    -- A worker reply must not reopen the list at a different caret.
+    doc:set_selection(#cases - 1, 8)
+    run("complete")
+    doc:set_selection(1, 1)
+    await(function() return not slp.hints.waiting end)
+    local ac = slp.hints.autocomplete
+    test.not_ok(ac.is_open())
+    doc:set_selection(#cases, 11)
+    run("complete")
+    test.not_ok(ac.is_open())
+  end)
+
+  test.test("completes EditorConfig values using the whole token", function(ctx)
+    local path = ctx.root .. PATHSEP .. ".editorconfig"
+    write(
+      path,
+      "indent_style = \n[*]\nCHARSET = utf-16le\n" .. string.rep("\n", 6)
+    )
+    local doc = core.open_doc(path)
+    core.root_view:open_doc(doc)
+    ready_file(path)
+    local ac = slp.hints.autocomplete
+    doc:set_selection(1, #doc.lines[1])
+    run("complete")
+    test.not_ok(ac.is_open())
+    doc:set_selection(3, #"CHARSET = utf-" + 1)
+    run("complete")
+    local items = suggestions()
+    test.ok(
+      items["utf-8"]
+        and items["utf-8-bom"]
+        and items["utf-16be"]
+        and items["utf-16le"]
+    )
+    test.is_nil(items.latin1)
+    test.contains(items["utf-8-bom"].desc, "byte order mark")
+    core.root_view:on_text_input("8-b")
+    test.ok(command.perform("autocomplete:complete"))
+    test.equal(doc.lines[3], "CHARSET = utf-8-bom\n")
+    for i, case in ipairs {
+      { "indent_size=", "tab", "space", "tab_width" },
+      { "tab_width = ", "4", "tab", "columns" },
+      { "end_of_line=cr", "crlf", "lf", "Windows" },
+      { "spelling_language = en-", "en-GB", "es", "British" },
+      { "insert_final_newline = f", "false", "true", "newline" },
+      { "trim_trailing_whitespace = ", "false", "space", "Markdown" },
+    } do
+      ac.close()
+      doc:set_selection(i + 3, 1)
+      core.root_view:on_text_input(case[1])
+      items = suggestions()
+      test.contains(items[case[2]].desc, case[4])
+      test.is_nil(items[case[3]])
+    end
+  end)
+
+  test.test(
     "suggests and accepts CMake visibility after the target",
     function(ctx)
       local path = ctx.root .. PATHSEP .. "CMakeLists.txt"

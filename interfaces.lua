@@ -75,7 +75,12 @@ local function attribute(tag, key, value)
   elseif key == "example" then
     append(extra, "examples", value)
   elseif key == "value" then
-    append(extra, "values", value)
+    local spelling, description = value:match("^(%S+)%s+#%s+(.+)$")
+    append(extra, "values", spelling or value)
+    if description then
+      extra.value_docs = extra.value_docs or {}
+      extra.value_docs[spelling] = description
+    end
   elseif key == "param" or key == "kwarg" then
     local label, default = value:match("^(.-) = (.*)$")
     label = label or value
