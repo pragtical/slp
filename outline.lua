@@ -1,6 +1,8 @@
 local core = require "core"
 local command = require "core.command"
+local config = require "core.config"
 local keymap = require "core.keymap"
+local style = require "core.style"
 local Icons = require "plugins.slp.icons"
 local DocView = require "core.docview"
 local utf8 = require "utf8extra"
@@ -13,9 +15,8 @@ local Index = require "plugins.slp.index"
 
 local Outline = Widget:extend()
 
--- A single declaration can introduce several searchable names. Keep the
--- outline and document picker on the same row and jump target, while the
--- index retains every identifier at its own source position.
+-- Show one row per declaration while the index retains each searchable
+-- identifier at its own source position.
 function Outline.symbols(tags, locals)
   local rows
   for i, tag in ipairs(tags) do
@@ -286,13 +287,11 @@ local function prepare(items, kinds, state, parent, checkpoint)
     if checkpoint then checkpoint() end
     item.order = i
     item.kind = item.data and item.data.kind or item.kind
-    if kinds then
-      kinds[item.kind] = (kinds[item.kind] or 0) + 1
-      local key = item.kind .. ":" .. item.name
-      counts[key] = (counts[key] or 0) + 1
-      item.id = parent .. "\0" .. key .. "\0" .. counts[key]
-      if state and state.collapsed[item.id] then item.expanded = false end
-    end
+    kinds[item.kind] = (kinds[item.kind] or 0) + 1
+    local key = item.kind .. ":" .. item.name
+    counts[key] = (counts[key] or 0) + 1
+    item.id = parent .. "\0" .. key .. "\0" .. counts[key]
+    if state and state.collapsed[item.id] then item.expanded = false end
     if item.childs then
       prepare(item.childs, kinds, state, item.id, checkpoint)
     end
@@ -313,25 +312,25 @@ local function by_position(a, b) return a.order < b.order end
 
 -- Rank a branch by its best matching descendant. Keep filtering separate
 -- from sorting so context rows and their children never move apart.
-local function order_items(items, mode, text, kind, picker)
+local function order_items(items, mode, text, kind)
   local best = -math.huge
   for _, item in ipairs(items) do
     local value
     if not kind or kind == item.kind then
       if text == "" then
         value = 0
-      elseif picker and item.data then
-        value = system.fuzzy_match(Index.label(item.data), text)
-          or system.fuzzy_match(Index.detail(item.data), text)
       else
         value = system.fuzzy_match(item.label, text)
           or item.kind and system.fuzzy_match(item.kind, text)
+        if not value and item.data and item.data.scope then
+          value = system.fuzzy_match(Index.label(item.data), text)
+        end
       end
     end
     item.matched = value ~= nil
     item.score = value or -math.huge
     if item.childs then
-      local child = order_items(item.childs, mode, text, kind, picker)
+      local child = order_items(item.childs, mode, text, kind)
       item.score = math.max(item.score, child)
     end
     if mode == "name" and not item.folded then
@@ -348,31 +347,6 @@ local function order_items(items, mode, text, kind, picker)
   end
   items.sorted = mode == "name" or mode == "fuzzy" and text ~= ""
   return best
-end
-
-function Outline.picker(file, mode)
-  local roots = Outline.document_items(file)
-  if #roots == 0 then return {} end
-  prepare(roots)
-  return function(text)
-    order_items(roots, mode, text, nil, true)
-    local results = {}
-    local function collect(items)
-      for _, item in ipairs(items) do
-        local tag = item.data
-        if tag and item.matched then
-          results[#results + 1] = {
-            text = Index.label(tag),
-            info = Index.detail(tag),
-            tag = tag,
-          }
-        end
-        if item.childs and item.score > -math.huge then collect(item.childs) end
-      end
-    end
-    collect(roots)
-    return results
-  end
 end
 
 function Outline:remember()
@@ -394,6 +368,7 @@ function Outline:remember()
     text = self.filter:get_text(),
     kind = self.kinds:get_selected_data(),
     collapsed = collapsed,
+    floating = self.floating,
     selected = tree.selected_item and tree.selected_item.id,
     scroll_x = tree.scroll.to.x,
     scroll_y = tree.scroll.to.y,
@@ -443,15 +418,17 @@ function Outline:restore(state, items, kinds)
   tree.items = items
   self.kind_counts = kinds
   set_kinds(self.kinds, kinds, state and state.kind)
-  local text = state and state.text or ""
-  if self.filter:get_text() ~= text then self.filter:set_text(text) end
   self.syncing = false
-  self:apply_filter(text)
+  self:apply_filter(self.filter:get_text())
   if #tree.items == 0 then
     tree.items = {
       { name = "", label = self.phase and self.phase .. "…" or "No symbols" },
     }
-  elseif state then
+  elseif
+    state
+    and state.floating == self.floating
+    and state.text == self.filter:get_text()
+  then
     tree.scroll.to.x, tree.scroll.x = state.scroll_x, state.scroll_x
     tree.scroll.to.y, tree.scroll.y = state.scroll_y, state.scroll_y
     if state.selected then
@@ -580,12 +557,46 @@ function Outline:cycle(step)
   self:swap_active_child(controls[(pos - 1 + step) % #controls + 1])
 end
 
+-- From the filter, cycle through jump targets in their displayed order.
+-- Parent rows kept only for context are still reachable from the tree.
+local function matching_row(tree, step)
+  local first, first_y, previous, previous_y
+  for item, _, y in tree:each_item() do
+    if item.data and item.matched ~= false then
+      if step == 0 or step > 0 and previous == tree.selected_item then
+        return item, y
+      end
+      if step < 0 and item == tree.selected_item and previous then
+        return previous, previous_y
+      end
+      if not first then
+        first, first_y = item, y
+      end
+      previous, previous_y = item, y
+    end
+  end
+  if step < 0 then return previous, previous_y end
+  return first, first_y
+end
+
+function Outline:move_match(step)
+  local tree = self.tree
+  local item, y = matching_row(tree, step)
+  tree:set_selection(item)
+  if item then
+    local top = y - tree.position.y
+    local bottom = top + tree:get_item_height()
+    local offset = math.min(0, top) + math.max(0, bottom - tree.size.y)
+    tree.scroll.y = math.max(0, tree.scroll.y + offset)
+    tree.scroll.to.y = tree.scroll.y
+  end
+  core.redraw = true
+end
+
 function Outline:new(workspace, jump)
   Outline.super.new(self, nil, false)
   self.workspace, self.name = workspace, "SLP Symbols"
-  self.border.width = 0
   self.panel_width = 260 * SCALE
-  self:set_size(self.panel_width)
   self.filter =
     TextBox(self, "", "Filter symbols or kinds", { clearable = true })
   self.kinds = SelectBox(self, "Symbol kind")
@@ -606,20 +617,28 @@ function Outline:new(workspace, jump)
   self.tree.get_item_icon = function(_, item, active, hovered)
     return Icons.tree(item.data or item, active or hovered)
   end
-  self:hide()
-  core.root_view
-    :get_active_node_default()
-    :split("right", self, { x = true }, true)
-  if workspace.options.show_symbols then self:show() end
+  self:set_docked(workspace.options.show_symbols)
   command.add(function() return self:focused() end, {
     ["slp-tree:unfocus"] = function() self:unfocus() end,
     ["slp-tree:cycle-focus"] = function() self:cycle(1) end,
     ["slp-tree:cycle-back"] = function() self:cycle(-1) end,
   })
+  command.add(function() return core.active_view == self.filter.textview end, {
+    ["slp-tree:next"] = function() self:move_match(1) end,
+    ["slp-tree:previous"] = function() self:move_match(-1) end,
+    ["slp-tree:select"] = function()
+      local item = self.tree.selected_item
+      if item and item.data then self.tree:on_item_click(item, "left") end
+    end,
+  })
   keymap.add {
     ["escape"] = "slp-tree:unfocus",
     ["tab"] = "slp-tree:cycle-focus",
     ["shift+tab"] = "slp-tree:cycle-back",
+    ["down"] = "slp-tree:next",
+    ["up"] = "slp-tree:previous",
+    ["return"] = "slp-tree:select",
+    ["keypad enter"] = "slp-tree:select",
   }
 end
 
@@ -633,11 +652,20 @@ function Outline:apply_filter(text)
   )
   self.tree.scroll.to.x, self.tree.scroll.x = 0, 0
   self.tree.scroll.to.y, self.tree.scroll.y = 0, 0
+  if
+    self.floating
+    or text ~= ""
+    or kind
+    or core.active_view == self.filter.textview
+  then
+    self:move_match(0)
+  end
   self.line = nil
   core.redraw = true
 end
 
 function Outline:unfocus()
+  if self.floating then return self:hide() end
   if not self:focused() then return end
   if self.kinds.list_container:is_visible() then
     self.kinds.list_container:hide()
@@ -650,22 +678,117 @@ function Outline:unfocus()
   end
 end
 
-function Outline:toggle(focus)
-  if self:is_visible() and not focus then
-    self:remember()
+function Outline:reset()
+  self:remember()
+  self.tree:clear()
+  self.source, self.document, self.file, self.build = nil, nil, nil, nil
+  self.phase, self.line, self.col = nil, nil, nil
+end
+
+-- The editor can also dismiss an owned floating view when its document closes.
+function Outline:on_floating_visibility_changed(visible)
+  Outline.super.on_floating_visibility_changed(self, visible)
+  if not visible then
+    self.floating_options.owner = nil
+    self.floating_previous_focus, self.prev_view = nil, nil
+    self:swap_active_child()
+    self:reset()
+  end
+end
+
+function Outline:hide()
+  if not self.floating then
     self:unfocus()
-    self:hide()
-    self.tree:clear()
-    self.source, self.document, self.file, self.build = nil, nil, nil, nil
-  else
-    self:show()
-    self:refresh()
-    if focus then
-      self:swap_active_child(self.tree)
-      if not self.tree.selected_item then self.tree:move_selection(1) end
+    self:reset()
+  end
+  Outline.super.hide(self)
+  core.redraw = true
+end
+
+function Outline:set_docked(docked)
+  local root = core.root_view
+  local node = root.root_node:get_node_for_view(self)
+  if docked then
+    if self.floating then self:hide() end
+    self.defer_draw = false
+    self:set_floating(false)
+    self.border.width = 0
+    if not node then
+      root:get_active_node_default():split("right", self, { x = true }, true)
     end
+    self:show()
+    self:set_size(self.panel_width)
+  elseif not self.floating then
+    if node then
+      self:hide()
+      local active = core.active_view
+      node:remove_view(root.root_node, self)
+      core.set_active_view(active)
+    end
+    self.defer_draw = true
+    self.border.width = style.divider_size
+    self:set_floating(true, {
+      dismiss_on_escape = true,
+      dismiss_on_outside_click = true,
+      dismiss_on_owner_click = true,
+      consume_outside_click = false,
+    })
   end
   core.redraw = true
+end
+
+function Outline:update_floating()
+  local root = core.root_view
+  -- Match CommandView's width and row count. Keep the size stable as the
+  -- user filters so the search box stays in one place.
+  local rows = config.max_visible_commands * self.tree:get_item_height()
+  local controls = self.filter:get_height() + self.kinds:get_height()
+  local width = math.min(800 * SCALE, root.size.x - 2 * style.padding.x)
+  local height = math.min(
+    rows + controls + 2 * (style.padding.y + self.border.width),
+    root.size.y - 2 * style.padding.y
+  )
+  local w, h = math.max(1, width), math.max(1, height)
+  self:set_floating_bounds(
+    root.position.x + (root.size.x - w) / 2,
+    root.position.y + (root.size.y - h) / 2,
+    w,
+    h
+  )
+  Outline.super.update_floating(self)
+end
+
+function Outline:open(control)
+  local view = core.active_view
+  if view and view:is(DocView) and not view.doc.binary then
+    self.workspace:activate(view.doc)
+    if self.floating then
+      self.floating_options.owner = view
+      self.floating_previous_focus = view
+    end
+  elseif self.floating then
+    return
+  end
+  self:show()
+  if self.floating then
+    self.kinds:update_size_position()
+    self:update_floating()
+  end
+  -- Lay out the rows before revealing the selection for the first time.
+  self:update()
+  if control then
+    self:swap_active_child(control)
+    if control == self.filter then
+      self.filter.textview.doc:set_selection(1, math.huge, 1, 1)
+    end
+    if not self.tree.selected_item then self:move_match(0) end
+  end
+  core.redraw = true
+end
+
+function Outline:toggle()
+  if self:is_visible() then return self:hide() end
+  self:open(self.floating and self.filter or nil)
 end
 
 function Outline:refresh()
@@ -702,6 +825,14 @@ function Outline:refresh()
   end
   if self.file ~= file or self.document ~= doc or self.phase ~= phase then
     self:remember()
+    -- Restore the filter before a sliced build starts. Keep any edits the
+    -- user makes while the document is still being scanned.
+    if self.document ~= doc then
+      local state = self.states[doc]
+      self.syncing = true
+      self.filter:set_text(state and state.text or "")
+      self.syncing = false
+    end
     self.file, self.document, self.line = file, doc, nil
     self.phase = phase
     if file then
@@ -724,7 +855,9 @@ function Outline:refresh()
   elseif self.order ~= self.workspace.options.symbols_order then
     self:apply_filter(self.filter:get_text())
   end
-  if not file or view ~= self.source then return end
+  -- Only the sidebar follows the editor caret. The floating tree starts
+  -- at the first match, even before focus moves into the filter.
+  if self.floating or not file or view ~= self.source then return end
   local line, col = doc:get_selection()
   local structured = self.structured
   if line == self.line and (not structured or col == self.col) then return end
@@ -749,6 +882,11 @@ function Outline:refresh()
       end
     end
   end
+  if not current or not current.matched then
+    if self.filter:get_text() ~= "" or self.kinds:get_selected_data() then
+      return
+    end
+  end
   self.tree:set_selection(current, top)
 end
 
@@ -762,14 +900,23 @@ function Outline:update()
   if not self:is_visible() then return false end
   -- Opening a file before the first frame can lay out a zero-width root
   -- and overwrite the locked node's size. Keep the requested width.
-  if self.size.x ~= self.panel_width then self:set_size(self.panel_width) end
-  self.filter:set_size(self:get_width())
-  local height = self.filter:get_height()
-  self.kinds:set_position(0, height)
-  self.kinds:set_size(self:get_width())
-  height = height + self.kinds:get_height()
-  self.tree:set_position(0, height)
-  self.tree:set_size(self:get_width(), math.max(0, self:get_height() - height))
+  if not self.floating and self.size.x ~= self.panel_width then
+    self:set_size(self.panel_width)
+  end
+  local width = self.size.x
+  self.filter:set_size(width)
+  self.kinds:set_size(width)
+  -- The select box computes its font-dependent height on its first update.
+  if self.perform_update_size_position then
+    self.kinds:update_size_position()
+  end
+  local filter_height = self.filter:get_height()
+  local tree_height =
+    math.max(0, self.size.y - filter_height - self.kinds:get_height())
+  self.tree:set_position(0, 0)
+  self.tree:set_size(width, tree_height)
+  self.filter:set_position(0, tree_height)
+  self.kinds:set_position(0, tree_height + filter_height)
   if not Outline.super.update(self) then return false end
   self:refresh()
   return true

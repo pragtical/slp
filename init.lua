@@ -7,6 +7,7 @@ local keymap = require "core.keymap"
 local style = require "core.style"
 local DocView = require "core.docview"
 local StatusView = require "core.statusview"
+local Icons = require "plugins.slp.icons"
 local Languages = require "plugins.slp.languages"
 local Workspace = require "plugins.slp.workspace"
 local Database = require "plugins.slp.database"
@@ -25,12 +26,12 @@ config.plugins.slp = common.merge({
   external_imports = true,
   import_paths = {},
   import_tools = {},
-  show_symbols = true,
+  show_symbols = false,
   symbols_order = "document",
   libraries = {},
   registry = {},
   config_spec = {
-    name = "SLP",
+    name = "Scriptable Language Protocol",
     {
       label = "Update delay",
       path = "update_delay",
@@ -60,18 +61,18 @@ config.plugins.slp = common.merge({
       default = true,
     },
     {
-      label = "Show Symbols Panel",
+      label = "Show Symbols in Right Panel",
       path = "show_symbols",
       type = "toggle",
-      default = true,
-      description = "Show the current document's symbols in the right sidebar at startup.",
-      on_apply = function(visible)
-        if outline and visible ~= outline:is_visible() then outline:toggle() end
+      default = false,
+      description = "Keep document symbols in the right sidebar. When disabled, open them in a floating view.",
+      on_apply = function(docked)
+        if outline then outline:set_docked(docked) end
       end,
     },
     {
       label = "Symbol Order",
-      description = "Order siblings in the Symbols panel and Document Symbols picker.",
+      description = "Order siblings in the document symbols tree.",
       path = "symbols_order",
       type = "selection",
       default = "document",
@@ -111,18 +112,13 @@ local function editor()
   return view and view:is(DocView) and not view.doc.binary, view
 end
 
-local function document_symbols(view, references)
+local function document_references(view)
   workspace:activate(view.doc)
   local file = workspace:document_file(view.doc)
   if not file then
     core.log("SLP has no index for this document yet")
-  elseif references then
-    navigation:pick("Document references", file.references)
   else
-    navigation:pick(
-      "Document symbols",
-      Outline.picker(file, workspace.options.symbols_order)
-    )
+    navigation:pick("Document references", file.references)
   end
 end
 
@@ -171,10 +167,8 @@ command.add(editor, {
   ["slp:show-signature"] = function(view) hints:signature(view) end,
   ["slp:show-symbol-info"] = function(view) hints:info(view) end,
   ["slp:show-symbol-info-in-tab"] = function(view) hints:info(view, nil, true) end,
-  ["slp:view-document-symbols"] = function(view) document_symbols(view) end,
-  ["slp:view-document-references"] = function(view)
-    document_symbols(view, true)
-  end,
+  ["slp:view-document-symbols"] = function() outline:open(outline.filter) end,
+  ["slp:view-document-references"] = document_references,
   ["slp:find-references"] = function(view) navigation:project_query(view.doc) end,
   ["slp:preview-rename"] = function(view)
     navigation:project_query(view.doc, "rename")
@@ -185,8 +179,15 @@ command.add(editor, {
   ["slp:view-call-hierarchy"] = function(view)
     navigation:project_query(view.doc, "hierarchy")
   end,
-  ["slp:focus-symbols-tree"] = function() outline:toggle(true) end,
+  ["slp:focus-symbols-tree"] = function() outline:open(outline.tree) end,
 })
+
+command.add(
+  function() return not outline.floating or outline:is_visible() or editor() end,
+  {
+    ["slp:toggle-symbols-tree"] = function() outline:toggle() end,
+  }
+)
 
 command.add(function() return #navigation.history > 0 end, {
   ["slp:go-back"] = function() navigation:back() end,
@@ -244,7 +245,6 @@ command.add(nil, {
   ["slp:find-workspace-symbol"] = function()
     navigation:pick("Workspace symbols")
   end,
-  ["slp:toggle-symbols-tree"] = function() outline:toggle() end,
   ["slp:rebuild-index"] = function()
     local active, view = editor()
     workspace:rebuild_index(active and view.doc)
@@ -390,6 +390,20 @@ if config.plugins.contextmenu ~= false then
     { text = "Document Symbols", command = "slp:view-document-symbols" },
   })
 end
+
+core.status_view:add_item {
+  name = "slp:symbols",
+  alignment = StatusView.Item.RIGHT,
+  predicate = function() return outline.floating and editor() end,
+  command = "slp:view-document-symbols",
+  get_item = function(item)
+    local binding = keymap.get_binding(item.command)
+    item.tooltip = binding and "Document Symbols (" .. binding .. ")"
+      or "Document Symbols"
+    local icon, font, color = Icons.tree { kind = "symbol" }
+    return { color, font, icon }
+  end,
+}
 
 core.status_view:add_item {
   name = "slp:library",

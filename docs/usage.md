@@ -51,20 +51,33 @@ in both C and C++ project scans.
 
 ## Symbols panel
 
-The Symbols panel opens on the right by default. Type to filter it or
-choose a kind from **All kinds**. Matching children keep their parents
-visible. Select a symbol to jump. Use **Tab** and **Shift+Tab** to cycle
-through the tree and filters. **Escape** returns to the editor.
+Press **Alt+S** or click the tag icon in the status bar to open the
+current document's floating Symbols tree. The first time you open it,
+the tree starts at the top regardless of the caret position. Hover over
+the icon to see the current shortcut for **Document Symbols**.
 
-Each open document remembers its filters, collapsed branches, selection
-and scroll position. **Settings → Plugins → SLP → Symbol Order** controls
-the panel and **Document Symbols** picker. Choose **Document** for source
-order, **Name** for alphabetical order or **Fuzzy** to rank branches by
-their best match while filtering. Children stay under their parents.
+The text filter at the bottom has focus when the tree opens. Type to
+search, then use **Up** and **Down** to cycle through matches without
+leaving the filter. Press **Enter** to jump or click a symbol. Use
+**All kinds** to limit results to one kind. Parents stay visible for
+context, and the arrow keys skip them unless they also match.
+**Tab** and **Shift+Tab** cycle through the tree and filters. Press
+**Escape** or click outside to dismiss the floating view.
 
-The panel and **Document Symbols** include file-level locals such as Lua
-imports. Locals inside functions and blocks remain available for completion
-in their scope.
+To keep the tree on the right, enable **Show Symbols in Right Panel**
+under **Settings → Plugins → Scriptable Language Protocol**. This hides
+the status icon. The panel follows the caret as you edit.
+**Alt+S** opens the panel if needed and focuses its
+filter. Jumping to a symbol or pressing **Escape** leaves the panel open.
+
+Each open document remembers its filters and collapsed branches.
+Reopening the same layout also restores the selection and scroll
+position. **Symbol Order** applies to both layouts. Choose
+**Document** for source order, **Name** for alphabetical order or **Fuzzy**
+to rank branches by their best match while filtering.
+
+The tree includes file-level locals such as Lua imports. Locals inside
+functions and blocks remain available for completion in their scope.
 
 ## Completion and signature help
 
@@ -243,14 +256,15 @@ SLP keeps one [SQLite database per project root](database.md) under
 
 ## Settings
 
-Use **Settings → Plugins → SLP** or set options in your user configuration.
-These are the defaults. The update delay is in seconds.
+Use **Settings → Plugins → Scriptable Language Protocol** or set options
+in your user configuration. These are the defaults. The update delay is
+in seconds.
 
 ```lua
 local config = require "core.config"
 config.plugins.slp.project_index = true
 config.plugins.slp.external_imports = true
-config.plugins.slp.show_symbols = true
+config.plugins.slp.show_symbols = false -- true docks the tree on the right
 config.plugins.slp.symbols_order = "document" -- "document", "name" or "fuzzy"
 config.plugins.slp.update_delay = 0.12
 config.plugins.slp.autocomplete = true

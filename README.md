@@ -26,9 +26,9 @@ Use a Pragtical build that supports module version 3.16 and includes native
 3. Restart Pragtical and open a source file in your project. SLP indexes
    matching files in the background.
 
-Press **Ctrl+Space** for completion or **Alt+D** to jump to a definition.
-Open **Tools → SLP** for the Symbols tree, call hierarchy, reference search
-and rename preview.
+Press **Ctrl+Space** for completion, **Alt+D** to jump to a definition
+or **Alt+S** to search the document's symbols. Open **Tools → SLP** for
+call hierarchy, reference search and rename preview.
 
 ## Documentation
 

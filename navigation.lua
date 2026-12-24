@@ -122,7 +122,7 @@ end
 
 function Navigation:pick(title, tags)
   local workspace = self.workspace
-  if type(tags) == "table" and #tags == 0 then
+  if tags and #tags == 0 then
     core.log(
       workspace.scan and "SLP is still indexing"
         or "SLP found no matching symbols"
@@ -132,7 +132,6 @@ function Navigation:pick(title, tags)
   local prompt = core.command_view
   local serial, ready, searching = 0, nil, false
   local function suggest(text)
-    if type(tags) == "function" then return tags(text) end
     serial = serial + 1
     if ready then return ready end
     local index = workspace.index

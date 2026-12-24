@@ -171,7 +171,7 @@ A grammar with a custom `declaration` callback uses a full scan unless
 it sets [`incremental_declarations`](rules.md#context-sensitive-completion)
 to confirm the callback can restart at those boundaries.
 
-The Symbols panel and document picker sort copies of the outline, leaving
+Both layouts of the Symbols tree sort a copy of the outline, leaving
 the scanner's source order intact. Markdown tabs and completion descriptions
 share the same declaration, documentation, parameter and example fields.
 The [documentation rules](rules.md#documentation-completion) can use

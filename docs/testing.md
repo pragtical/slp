@@ -128,10 +128,13 @@ int total(void) { return convert(1) + convert(2); }
    one callee, `factor`. Expand `total` and select each site. Their lines
    match and their columns differ. Try a recursive call and verify that
    the tree stops expanding that path.
-4. Choose **Function** in the source file's kind dropdown. Type `fac` in
-   the filter. Switch to the header and back. Only the source file should
-   retain those filters. Test name order, fuzzy order, keyboard focus,
-   collapse, scrolling and hiding the panel.
+4. Press **Alt+S** and type `fac` directly into the focused filter. Use
+   **Down** and **Enter** to jump. Click the status bar's tag icon to reopen
+   the tree. Choose **Function** in the kind dropdown, then dismiss the tree
+   with **Escape**. Switch to the header and back. Only the source file
+   should retain those filters. Enable **Show Symbols in Right Panel** and
+   check that the icon disappears and **Alt+S** focuses the docked filter.
+   Test name order, fuzzy order, collapse, scrolling and hiding the panel.
 5. Add a second body behind a different conditional directive. Save,
    wait for indexing and toggle from the header. Check that the picker
    distinguishes both locations. Move the caret during a cold lookup
@@ -291,9 +294,10 @@ as you type. These timings measure synchronous input handling. Measure
 frame times separately when investigating rendering.
 
 For a large single file, open a disposable copy of the SQLite amalgamation
-with the Symbols panel visible. Compare a cold start and a second open in
-the same profile. Record when the worker publishes the file, when its live
-scan finishes and when the tree appears. With the dummy display, call
+with **Show Symbols in Right Panel** enabled. Compare a cold start and a
+second open in the same profile. Record when the worker publishes the
+file, when its live scan finishes and when the tree appears. With the
+dummy display, call
 `slp.outline:refresh()` at regular intervals while yielding to the editor.
 Time the refreshes separately from opening the document. Check that the
 panel stays responsive while the saved symbols are available and the live
@@ -415,8 +419,8 @@ editor tests also check navigation and SQLite reuse with JSON and YAML.
 
 For stylesheets, place `fieldset {}`, `fieldset legend {}` and
 `fieldset.closed legend, fieldset.closed > div {}` on separate lines.
-Check for three rows in both the Symbols panel and **View Document
-Symbols**. Filter for `closed`, click the result and verify that the
+Check for three rows in both floating and docked layouts.
+Filter for `closed`, click the result and verify that the
 caret jumps to the start of the third rule. Nest the rule under
 `@media screen` and repeat. Verify that the project still finds both
 occurrences of the class at their individual columns.

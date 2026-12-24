@@ -343,7 +343,7 @@ several identifiers share a declaration, give the first tag an
 `outline = { name = display_text, line = line, col = col }` table.
 Set `outline = false` on any remaining tags that share that row. Only
 `name` is required. The optional position overrides the jump target in
-the Symbols panel and document picker. The tag's original range end,
+the Symbols tree in either layout. The tag's original range end,
 depth and kind still apply. These display overrides are built for open
 buffers. Project lookup and SQLite use the individual identifiers.
 

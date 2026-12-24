@@ -1,6 +1,7 @@
 local core = require "core"
 local common = require "core.common"
 local command = require "core.command"
+local keymap = require "core.keymap"
 local config = require "core.config"
 local test = require "core.test"
 local http = require "core.http"
@@ -105,7 +106,8 @@ test.describe("Pragtical integration", function()
     workspace.libraries.root, http.get = ctx.previous_root, ctx.http_get
     workspace.options.libraries = ctx.local_libraries
     if core.command_view:is_open() then core.command_view:exit() end
-    if slp.outline:is_visible() then slp.outline:toggle() end
+    slp.outline:set_docked(false)
+    if slp.outline:is_visible() then slp.outline:hide() end
     slp.hints:hide_floating()
     slp.hints.autocomplete.close()
     slp.hints.autocomplete.map.slp = nil
@@ -158,7 +160,7 @@ test.describe("Pragtical integration", function()
       local doc = core.open_doc(path)
       local view = core.root_view:open_doc(doc)
       local panel = slp.outline
-      if not panel:is_visible() then panel:toggle() end
+      panel:set_docked(true)
       -- Refresh before the first buffer tick, with a warm project index.
       panel:refresh()
       test.equal(workspace:document_file(doc), saved)
@@ -207,7 +209,7 @@ void assembly(void) { asm("nop"); }
       local doc = core.open_doc(path)
       local view = core.root_view:open_doc(doc)
       local panel = slp.outline
-      if not panel:is_visible() then panel:toggle() end
+      panel:set_docked(true)
       local function ready()
         panel:refresh()
         local state = workspace.open[doc]
@@ -300,7 +302,7 @@ void assembly(void) { asm("nop"); }
         local doc = core.open_doc(path)
         core.root_view:open_doc(doc)
         local panel = slp.outline
-        if not panel:is_visible() then panel:toggle() end
+        panel:set_docked(true)
         local function ready()
           panel:refresh()
           local state = workspace.open[doc]
@@ -348,23 +350,50 @@ void assembly(void) { asm("nop"); }
   end
 
   test.test(
-    "applies the default-visible Symbols Panel setting without stealing focus",
+    "opts into the right panel and switches back without stealing focus",
     function(ctx)
+      test.equal(
+        config.plugins.slp.config_spec.name,
+        "Scriptable Language Protocol"
+      )
       local option
       for _, spec in ipairs(workspace.options.config_spec) do
         if spec.path == "show_symbols" then option = spec end
       end
-      test.ok(option.default)
+      local panel, root = slp.outline, core.root_view.root_node
+      local item = core.status_view:get_item("slp:symbols")
+      test.not_ok(option.default)
+      test.not_ok(workspace.options.show_symbols)
+      test.is_nil(root:get_node_for_view(panel))
+      test.ok(item:predicate())
       option.on_apply(true)
-      test.ok(slp.outline:is_visible())
-      slp.outline.size.x = 0
-      slp.outline:update()
-      test.ok(slp.outline:get_width() > 0)
+      test.ok(panel:is_visible())
+      test.not_ok(panel.floating)
+      test.not_ok(item:predicate())
+      test.equal(core.active_view, ctx.view)
+      local node = root:get_node_for_view(panel)
+      test.ok(node.locked.x)
+      panel.size.x = 0
+      panel:update()
+      test.ok(panel:get_width() > 0)
       option.on_apply(true)
-      test.ok(slp.outline:is_visible())
+      test.equal(root:get_node_for_view(panel), node)
+      run("view-document-symbols")
+      test.equal(core.active_view, panel.filter.textview)
+      test.ok(keymap.on_key_pressed("escape"))
+      test.ok(panel:is_visible())
+      test.equal(core.active_view, ctx.view)
       option.on_apply(false)
-      test.not_ok(slp.outline:is_visible())
-      test.ok(core.active_view == ctx.view)
+      test.not_ok(panel:is_visible())
+      test.is_nil(root:get_node_for_view(panel))
+      test.ok(item:predicate())
+      test.equal(core.active_view, ctx.view)
+      run("view-document-symbols")
+      test.ok(panel.floating_visible)
+      option.on_apply(true)
+      test.not_ok(panel.floating_visible)
+      test.ok(panel:is_visible())
+      test.equal(core.active_view, ctx.view)
     end
   )
 
@@ -2501,6 +2530,216 @@ caller()
   )
 
   test.test(
+    "opens floating document symbols with the filter focused and jumps from it",
+    function(ctx)
+      local path = ctx.root .. PATHSEP .. "symbols.lua"
+      write(
+        path,
+        [[local Widget = {}
+function Widget:alpha() end
+function Widget:alpine() end
+function Widget:other() end
+]]
+      )
+      local doc = core.open_doc(path)
+      local view = core.root_view:open_doc(doc)
+      ready_file(path)
+      local panel = slp.outline
+      test.not_ok(panel:is_visible())
+      local modifier = PLATFORM == "Mac OS X" and "left option" or "left alt"
+      keymap.on_key_pressed(modifier)
+      local opened = keymap.on_key_pressed("s")
+      keymap.on_key_released(modifier)
+      test.ok(opened)
+      test.ok(panel.floating_visible)
+      test.equal(panel.floating_options.owner, view)
+      test.equal(core.active_view, panel.filter.textview)
+      test.not_ok(core.command_view:is_open())
+      panel:update()
+      test.equal(panel.filter:get_bottom(), panel.kinds:get_position().y)
+      core.root_view:on_text_input("alp")
+      test.equal(panel.tree.selected_item.name, "alpha")
+      test.ok(keymap.on_key_pressed("up"))
+      test.equal(panel.tree.selected_item.name, "alpine")
+      test.ok(keymap.on_key_pressed("down"))
+      test.equal(panel.tree.selected_item.name, "alpha")
+      test.ok(keymap.on_key_pressed("down"))
+      test.equal(panel.tree.selected_item.name, "alpine")
+      test.equal(panel.filter:get_text(), "alp")
+      test.equal(core.active_view, panel.filter.textview)
+      test.ok(keymap.on_key_pressed("return"))
+      test.not_ok(panel:is_visible())
+      test.equal(core.active_view, view)
+      local line, col = doc:get_selection()
+      test.equal(line, 3)
+      test.equal(col, 17)
+      run("view-document-symbols")
+      test.equal(panel.filter:get_text(), "alp")
+      core.root_view:on_text_input("Widget:other")
+      test.equal(panel.filter:get_text(), "Widget:other")
+      test.equal(panel.tree.selected_item.name, "other")
+      core.root_view:on_text_input("Missing")
+      test.ok(keymap.on_key_pressed("down"))
+      test.is_nil(panel.tree.selected_item)
+      test.ok(keymap.on_key_pressed("return"))
+      test.equal(core.active_view, panel.filter.textview)
+      test.ok(keymap.on_key_pressed("escape"))
+      test.not_ok(panel.floating_visible)
+      test.equal(core.active_view, view)
+      test.equal(doc:get_selection(), 3)
+    end
+  )
+
+  test.test(
+    "starts floating symbols at the top even when the caret is at the end",
+    function(ctx)
+      local path = ctx.root .. PATHSEP .. "long.lua"
+      local rows = {}
+      for i = 1, 80 do
+        rows[i] = "function item" .. i .. "() end\n"
+      end
+      write(path, table.concat(rows))
+      local doc = core.open_doc(path)
+      core.root_view:open_doc(doc)
+      ready_file(path)
+      doc:set_selection(80, 11)
+      run("view-document-symbols")
+      local panel, tree = slp.outline, slp.outline.tree
+      panel:update()
+      test.equal(tree.selected_item.name, "item1")
+      test.equal(tree.scroll.y, 0)
+      test.equal(tree.scroll.to.y, 0)
+      test.ok(keymap.on_key_pressed("up"))
+      test.equal(tree.selected_item.name, "item80")
+      test.ok(tree.scroll.y > 0)
+      test.ok(keymap.on_key_pressed("down"))
+      test.equal(tree.selected_item.name, "item1")
+      test.ok(keymap.on_key_pressed("escape"))
+      test.equal(doc:get_selection(), 80)
+      panel:set_docked(true)
+      panel:update()
+      test.equal(tree.selected_item.name, "item80")
+      panel:set_docked(false)
+      run("view-document-symbols")
+      test.equal(tree.selected_item.name, "item1")
+      test.equal(tree.scroll.to.y, 0)
+    end
+  )
+
+  test.test(
+    "shows the current document symbols binding on the status icon",
+    function(ctx)
+      local item = core.status_view:get_item("slp:symbols")
+      test.ok(item:predicate())
+      test.equal(item.command, "slp:view-document-symbols")
+      local binding = keymap.get_binding(item.command)
+      local styled = item:get_item()
+      test.ok(#styled > 0)
+      test.contains(item.tooltip, binding)
+      keymap.unbind(binding, item.command)
+      item:get_item()
+      local unbound = item.tooltip
+      keymap.add { ["shift+f9"] = item.command }
+      item:get_item()
+      local remapped = item.tooltip
+      keymap.unbind("shift+f9", item.command)
+      keymap.add { [binding] = item.command }
+      test.equal(unbound, "Document Symbols")
+      test.contains(remapped, "shift+f9")
+      test.ok(command.perform(item.command))
+      local panel = slp.outline
+      test.equal(core.active_view, panel.filter.textview)
+      test.ok(panel.floating_visible)
+      panel:update()
+      local x, y, w, h = panel:get_floating_bounds()
+      test.ok(w > 0 and h > 0)
+      core.root_view:dismiss_floating_outside("press", "left", x - 2, y)
+      test.not_ok(panel:is_visible())
+      test.equal(core.active_view, ctx.view)
+    end
+  )
+
+  test.test(
+    "clicks the status icon, opens the kind dropdown and selects a symbol",
+    function(ctx)
+      local root, bar, panel = core.root_view, core.status_view, slp.outline
+      local function click(x, y)
+        root:on_mouse_moved(x, y, 0, 0)
+        root:on_mouse_pressed("left", x, y, 1)
+        root:on_mouse_released("left", x, y)
+      end
+      local view = root:open_doc(core.open_doc(ctx.other))
+      ready_file(ctx.other)
+      -- Expire any inline log message so the next click hits the icon.
+      bar.message, bar.message_timeout = nil, 0
+      root.root_node:update_layout()
+      bar:update_active_items()
+      local x, width = bar:get_item_visible_area(bar:get_item("slp:symbols"))
+      test.ok(width > 0)
+      click(x + width / 2, bar.position.y + bar.size.y / 2)
+      test.equal(core.active_view, panel.filter.textview)
+      panel:update()
+      local kinds = panel.kinds
+      test.equal(kinds:get_bottom(), panel.size.y)
+      click(kinds.position.x + 10, kinds.position.y + 5)
+      test.ok(kinds.list_container:is_visible())
+      test.ok(keymap.on_key_pressed("escape"))
+      test.not_ok(kinds.list_container:is_visible())
+      test.ok(panel.floating_visible)
+      for item, left, top, w, h in panel.tree:each_item() do
+        if item.name == "calculateArea" then
+          click(left + w / 2, top + h / 2)
+          break
+        end
+      end
+      test.equal(core.active_view, view)
+      test.equal(view.doc:get_selection(), 2)
+      test.not_ok(panel.floating_visible)
+    end
+  )
+
+  test.test(
+    "keeps typed filters while waiting for a floating document outline",
+    function(ctx)
+      local path = ctx.root .. PATHSEP .. "pending.lua"
+      write(path, "function first() end\nfunction pendingResult() end\n")
+      local doc = core.open_doc(path)
+      local view = core.root_view:open_doc(doc)
+      run("view-document-symbols")
+      core.root_view:on_text_input("pend")
+      ready_file(path)
+      local panel = slp.outline
+      panel:refresh()
+      test.equal(panel.filter:get_text(), "pend")
+      test.equal(panel.tree.selected_item.name, "pendingResult")
+      panel.tree:on_item_click(panel.tree.selected_item, "left")
+      test.equal(core.active_view, view)
+      test.equal(doc:get_selection(), 2)
+      test.not_ok(panel.floating_visible)
+    end
+  )
+
+  test.test(
+    "keeps both symbol filters below the tree when the panel resizes",
+    function()
+      local panel = slp.outline
+      panel:set_docked(true)
+      local height = panel:get_height()
+      for _, rows in ipairs { 12, 5 } do
+        panel:set_size(nil, rows * panel.tree:get_item_height())
+        panel:update()
+        test.equal(panel.tree:get_position().y, 0)
+        test.ok(panel.tree:get_height() > 0)
+        test.equal(panel.tree:get_bottom(), panel.filter:get_position().y)
+        test.equal(panel.filter:get_bottom(), panel.kinds:get_position().y)
+        test.equal(panel.kinds:get_bottom(), panel:get_height())
+      end
+      panel:set_size(nil, height)
+      panel:update()
+    end
+  )
+
+  test.test(
     "keeps sorted symbols, kind filtering and state scoped to each document",
     function(ctx)
       local path = ctx.root .. PATHSEP .. "ui.lua"
@@ -2517,7 +2756,7 @@ local other = 12
       doc:set_selection(2, 19)
       ready_file(path)
       local panel = slp.outline
-      if not panel:is_visible() then panel:toggle() end
+      panel:set_docked(true)
       panel:refresh()
       local tree = panel.tree
       local widget = tree:query_item("Widget")
@@ -2527,14 +2766,9 @@ local other = 12
       test.equal(widget.childs[1].name, "alpha")
       test.equal(tree.selected_item.name, "zebra")
       run("view-document-symbols")
-      local prompt = core.command_view
-      prompt:update_suggestions("")
-      local found = {}
-      for _, item in ipairs(prompt.suggestions) do
-        found[#found + 1] = item.tag.name
-      end
-      test.contains(table.concat(found, " "), "alpha zebra")
-      prompt:exit()
+      test.equal(core.active_view, panel.filter.textview)
+      test.equal(widget.childs[2].name, "zebra")
+      panel:unfocus()
       tree:toggle_expand(false, widget)
       run("focus-symbols-tree")
       test.ok(command.perform("slp-tree:cycle-focus"))
@@ -4371,7 +4605,7 @@ do
       local doc = core.open_doc(path)
       core.root_view:open_doc(doc)
       local panel = slp.outline
-      if not panel:is_visible() then panel:toggle() end
+      panel:set_docked(true)
       local function check(rows)
         local names = {}
         for _, row in ipairs(rows) do
@@ -4397,13 +4631,12 @@ do
       local line, col = doc:get_selection()
       test.equal(line, 8)
       test.equal(col, 7)
-      -- The temporary path can also match the query in every row's details.
       workspace.options.symbols_order = "fuzzy"
       run("view-document-symbols")
-      local prompt = core.command_view
-      prompt:update_suggestions("Interfaces")
-      test.equal(prompt.suggestions[1].tag.line, 4)
-      prompt:exit()
+      core.root_view:on_text_input("Interfaces")
+      test.equal(panel.tree.selected_item.data.line, 4)
+      test.ok(keymap.on_key_pressed("return"))
+      test.equal(doc:get_selection(), 4)
     end
   )
 
@@ -4452,7 +4685,7 @@ void run() { throw("invalid input"); }
       core.root_view:open_doc(doc)
       ready_file(path)
       local panel = slp.outline
-      if not panel:is_visible() then panel:toggle() end
+      panel:set_docked(true)
       panel:refresh()
       local function check(rows)
         test.equal(#rows, 3)
@@ -6661,7 +6894,7 @@ function Tools:second() end
       core.root_view:open_doc(doc)
       ready_file(path)
       local panel = slp.outline
-      if not panel:is_visible() then panel:toggle() end
+      panel:set_docked(true)
       panel:refresh()
       local roots = panel.tree.items
       test.equal(#roots, 2)
@@ -8066,7 +8299,7 @@ fieldset legend { color: #fff; }
       core.root_view:open_doc(doc)
       ready_file(path)
       local panel = slp.outline
-      if not panel:is_visible() then panel:toggle() end
+      panel:set_docked(true)
       panel:refresh()
       local rows = panel.tree.items
       test.equal(#rows, 4)
@@ -8084,11 +8317,11 @@ fieldset legend { color: #fff; }
       panel:refresh()
       test.equal(panel.tree.selected_item, rows[3])
       run("view-document-symbols")
-      local prompt = core.command_view
-      prompt:update_suggestions("closed > div")
-      test.equal(#prompt.suggestions, 1)
-      test.equal(prompt.suggestions[1].text, title)
-      prompt:exit()
+      core.root_view:on_text_input("closed > div")
+      test.equal(panel.tree.selected_item.label, title)
+      test.not_ok(rows[2].visible)
+      panel.filter:set_text("")
+      panel:unfocus()
       workspace:rebuild()
       ready_file(path)
       test.ok(workspace:stats().cached > 0)
@@ -8168,7 +8401,7 @@ fieldset legend { color: #fff; }
         )
       )
       local panel = slp.outline
-      if not panel:is_visible() then panel:toggle() end
+      panel:set_docked(true)
       local function open(relative)
         local path = plugin
           .. PATHSEP
@@ -8765,7 +8998,7 @@ function External.helper() end
         ready_file(path)
         if pass == 2 then test.ok(workspace:stats().cached > 0) end
         doc:set_selection(8, 5)
-        if not panel:is_visible() then panel:toggle() end
+        panel:set_docked(true)
         panel:refresh()
         local db, private, implicit = table.unpack(panel.tree.items)
         test.equal(db.data.name, "db")
@@ -8820,7 +9053,7 @@ function External.helper() end
       core.root_view:open_doc(doc)
       ready_file(path)
       local panel = slp.outline
-      if not panel:is_visible() then panel:toggle() end
+      panel:set_docked(true)
       panel:refresh()
       local function compiler(tree)
         local build = tree[1].childs[1]
@@ -8872,7 +9105,7 @@ function External.helper() end
       core.root_view:open_doc(doc)
       ready_file(path)
       local panel = slp.outline
-      if not panel:is_visible() then panel:toggle() end
+      panel:set_docked(true)
       panel:refresh()
       local array = panel.tree.items[1]
       test.equal(array.name, "items")
@@ -8925,7 +9158,7 @@ int query(void) { return run(QUERY); }
         if pass == 2 then workspace:rebuild() end
         ready_file(path)
         if pass == 2 then test.ok(workspace:stats().cached > 0) end
-        if not panel:is_visible() then panel:toggle() end
+        panel:set_docked(true)
         panel:refresh()
         local roots = panel.tree.items
         test.equal(#roots, 4)

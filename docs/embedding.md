@@ -22,7 +22,7 @@ short tags such as `<? echo` are disabled.
 
 Completion, signature help, symbol information, definitions and indexed
 calls use the language at the requested position. Hover uses the pointer
-position. The Symbols panel and document picker combine the results. Jumps
+position. The Symbols tree combines the results from all regions. Jumps
 and edits use the original file and columns. Syntax highlighting belongs to
 Pragtical's syntax plugins and is independent of SLP.
 
