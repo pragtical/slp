@@ -245,6 +245,8 @@ indexed declarations, as EditorConfig does for section names.
 The `imports` rules still determine navigation for a complete import.
 Packages using `modules` also look up filenames published with the
 project index. Header and module candidates have separate inventories.
+When a package is checked out separately, its [named entry point](rules.md#imports-and-context)
+can establish the public import prefix for navigation and module completion.
 
 The indexing worker reads stubs as text and stores symbols in a separate
 library index. It never executes the stubs. Packages can also [map a public

@@ -471,8 +471,13 @@ function Index:replace(path, file, checkpoint)
   end
   if self.forward_cache then
     -- Adding or removing a module can change any suffix match. Editing
-    -- an existing file only changes the imports originating in that file.
-    if not old or not file or old.language ~= file.language then
+    -- a package entry can also change the prefix used by other files.
+    if
+      not old
+      or not file
+      or old.language ~= file.language
+      or Imports.package_entry(path, file)
+    then
       self.forward_cache = nil
     else
       self.forward_cache.edges[path] = nil

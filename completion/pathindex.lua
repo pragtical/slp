@@ -3,6 +3,7 @@
 
 local core = require "core"
 local common = require "core.common"
+local Imports = require "plugins.slp.analysis.imports"
 local Languages = require "plugins.slp.protocol.languages"
 
 local PathIndex = {}
@@ -120,7 +121,18 @@ end
 ---@param rank integer
 ---@param file? slp.file
 ---@param kind string
-function PathIndex.collect(items, index, path, partial, key, rank, file, kind)
+---@param package_dir? string Indexed directory behind the public module prefix
+function PathIndex.collect(
+  items,
+  index,
+  path,
+  partial,
+  key,
+  rank,
+  file,
+  kind,
+  package_dir
+)
   local root = index.roots[key or false]
   if not root then return end
   local origin = key and common.dirname(path)
@@ -194,7 +206,16 @@ function PathIndex.collect(items, index, path, partial, key, rank, file, kind)
 
   local folder = partial:match("^.*/") or ""
   if folder ~= "" then
-    if group(folder, partial:sub(#folder + 1), rank + 10) then return end
+    local start = partial:sub(#folder + 1)
+    if group(folder, start, rank + 10) then return end
+    local bucket = package_dir and index.folders[package_dir]
+    if
+      bucket
+      and bucket.root == root
+      and offer(bucket, folder, start, rank)
+    then
+      return
+    end
   elseif origin and index.folders[origin] then
     if offer(index.folders[origin], "", partial, rank + 10) then return end
   end
@@ -278,6 +299,11 @@ function PathIndex.complete_modules(
   end
   if not project or partial == "" then return end
   local prefix = paths.directory .. partial:sub(#paths.prefix + 1)
+  local root, alias = Imports.package_root(index, path, prefix)
+  local package_dir
+  if root and #paths.directory > #alias then
+    package_dir = root .. paths.directory:sub(#alias + 1, -2):gsub("/", PATHSEP)
+  end
   local matches = {}
   PathIndex.collect(
     matches,
@@ -287,7 +313,8 @@ function PathIndex.complete_modules(
     project.path,
     130,
     file,
-    "module"
+    "module",
+    package_dir
   )
   for spelling, item in pairs(matches) do
     local folder, leaf = spelling:match("^(.-)([^/]+)$")

@@ -300,6 +300,69 @@ test.describe("Symbol index", function()
     end
   )
 
+  for _, case in ipairs {
+    { "Lua", "init.lua", "lua" },
+    { "Fennel", "init.fnl", "fnl" },
+    { "MoonScript", "init.moon", "moon" },
+    { "Python", "__init__.py", "py" },
+    { "JavaScript", "index.js", "js", "/" },
+    { "TypeScript", "index.ts", "ts", "/" },
+    { "Rust", "mod.rs", "rs", "::" },
+  } do
+    local language, entry, extension, separator = table.unpack(case)
+    test.test("resolves a qualified checkout in " .. language, function()
+      local index = Index.new()
+      local join = separator or "."
+      local prefix = "vendor" .. join .. "widget"
+      local spec = prefix .. join .. "ui" .. join .. "panel"
+      ---Install a file under the same artificial workspace on every platform.
+      ---@param name string
+      ---@param imports? table[]
+      local function add(name, imports)
+        local path = name:gsub("/", PATHSEP)
+        index:replace(path, {
+          path = path,
+          language = language,
+          tags = {},
+          imports = imports,
+          references = {},
+        })
+        return path
+      end
+      local root = add("src/widget/" .. entry, { { spec = spec, line = 1 } })
+      local client = add("src/widget/other/client." .. extension, {
+        { spec = spec, line = 1, forward = true },
+      })
+      local target = add("src/widget/ui/panel." .. extension)
+      local duplicate = add("src/widget/tests/ui/panel." .. extension)
+      local outside = add("src/main." .. extension, {
+        { spec = "widget" .. join .. "other" .. join .. "client", line = 1 },
+      })
+      local matches = Imports.resolve(index, root, spec)
+      test.ok(matches[target])
+      test.is_nil(matches[duplicate])
+      test.ok(Imports.resolve(index, client, spec)[target])
+      test.ok(Imports.resolve(index, client, prefix)[root])
+      test.is_nil(next(Imports.resolve(index, outside, spec)))
+      test.is_nil(next(Imports.resolve(index, client, "other.widget.ui.panel")))
+      test.is_nil(
+        next(Imports.resolve(index, client, "./vendor/widget/ui/panel"))
+      )
+
+      local exact = add("src/vendor/widget/ui/panel." .. extension)
+      matches = Imports.resolve(index, client, spec)
+      test.ok(matches[exact])
+      test.is_nil(matches[target])
+      index:replace(exact, nil)
+      local _, preferred = Imports.collect(index, index.files[outside], 2, {})
+      test.equal(preferred[target], 2)
+      add("src/widget/" .. entry, {})
+      test.is_nil(next(Imports.resolve(index, client, spec)))
+      local _, updated = Imports.collect(index, index.files[outside], 2, {})
+      test.is_nil(updated[target])
+    end)
+  end
+
   test.test(
     "only the importing file contributes an alias for a resolved module",
     function()

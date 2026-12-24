@@ -590,9 +590,18 @@ selection. Interactive lookups only use indexed paths. The indexing worker
 can also [locate installed source](#installed-library-search) for unresolved
 imports. It never evaluates an import or executes imported code.
 
+For a standalone checkout, the installation path can have extra directories.
+Suppose `widget/init.lua` imports `vendor.widget.ui.panel`. If no indexed
+path matches the full name, SLP can resolve it to `widget/ui/panel.lua`.
+The enclosing directory must match a component of the import and its named
+entry point must import through that prefix. Other files inside `widget`
+can then use the same prefix for navigation and module completion.
+Explicit relative paths and literal filenames keep their usual meaning.
+
 SLP caches the immediate targets of forwarded imports in memory. A source
-edit invalidates that file's entries. Adding or removing a module clears
-the cache because it can change which suffix matches. A custom
+edit invalidates that file's entries. Adding or removing a module or
+editing a package entry point clears the cache because these changes
+can affect imports in other files. A custom
 `module_paths` resolver bypasses this cache. Each lookup still computes
 its own visible names, preferred paths and transitive imports.
 

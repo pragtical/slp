@@ -8854,6 +8854,36 @@ fieldset legend { color: #fff; }
     end
   )
 
+  test.test("opens and completes imports in a standalone package", function(ctx)
+    local root = ctx.root .. PATHSEP .. "widget" .. PATHSEP
+    local ui = root .. "ui" .. PATHSEP
+    assert(common.mkdirp(ui))
+    local path, target = root .. "init.lua", ui .. "hints.lua"
+    write(
+      path,
+      'local Hints = require "vendor.widget.ui.hints"\n'
+        .. 'local Panel = require "vendor.widget.ui.pa"\n'
+    )
+    write(target, "local Hints = {}\nfunction Hints.show() end\nreturn Hints\n")
+    write(ui .. "panel.lua", "return {}\n")
+    local doc = core.open_doc(path)
+    core.root_view:open_doc(doc)
+    workspace:rebuild()
+    ready_file(path)
+    test.ok(workspace.index.files[target].reader)
+    doc:set_selection(1, doc.lines[1]:find("hints") + 1)
+    run("goto-definition")
+    test.equal(core.active_view.doc.abs_filename, target)
+    test.equal(core.active_view.doc:get_selection(), 1)
+    run("go-back")
+    test.equal(core.active_view.doc, doc)
+    doc:set_selection(2, #doc.lines[2] - 1)
+    run("complete")
+    await_item("vendor.widget.ui.panel")
+    test.ok(command.perform("autocomplete:complete"))
+    test.equal(doc.lines[2], 'local Panel = require "vendor.widget.ui.panel"\n')
+  end)
+
   test.test(
     "completes Lua module paths outside the script directory",
     function(ctx)

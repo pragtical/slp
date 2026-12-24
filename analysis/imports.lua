@@ -79,6 +79,74 @@ end
 ---@field line integer
 ---@field paths table<string,boolean>
 
+---Only named entry points can establish a package prefix for other files.
+---@param path string|core.doc
+---@param file slp.file
+function Imports.package_entry(path, file)
+  if type(path) ~= "string" or file.library or file.external then return end
+  local entries = Languages.rules_for(file.language).directory_modules
+  if type(entries) == "table" then
+    local stem = common.basename(path):gsub("%.[^.]+$", "")
+    return entries[stem]
+  end
+end
+
+---A package can be checked out outside the namespace used at installation.
+---Only infer a prefix for an enclosing package whose entry point imports
+---through that prefix. Keep the remaining path relative to that exact root.
+---@param index slp.index
+---@param path string|core.doc
+---@param suffix string Module components separated by slashes
+---@return string? root Native directory of the enclosing package
+---@return string? prefix Public name up to and including the package
+function Imports.package_root(index, path, suffix)
+  local file = index.files[path]
+  if type(path) ~= "string" or not file or file.library or file.external then
+    return
+  end
+  local entries = Languages.rules_for(file.language).directory_modules
+  if type(entries) ~= "table" or suffix:find("^[/%.]") then return end
+  local origin = PATHSEP .. path
+  for start, name in suffix:gmatch("/()([^/]+)") do
+    if origin:find(PATHSEP .. name .. PATHSEP, 1, true) then
+      local prefix = suffix:sub(1, start + #name - 1)
+      for target in pairs(index.modules[name] or {}) do
+        local entry = index.files[target]
+        local dir = common.dirname(target)
+        if
+          dir
+          and entry.language == file.language
+          and common.basename(dir) == name
+          and common.path_belongs_to(path, dir)
+          and Imports.package_entry(target, entry)
+        then
+          for _, ref in ipairs(entry.imports or {}) do
+            local spec = ref.spec:gsub("::", "/"):gsub("[.\\]", "/")
+            if spec:sub(1, #prefix + 1) == prefix .. "/" then
+              return dir, prefix
+            end
+          end
+        end
+      end
+    end
+  end
+end
+
+---Match a module file either directly or through a named directory entry.
+---@param target string
+---@param file slp.file
+---@param literal? boolean
+local function module_names(target, file, literal)
+  local full = target:gsub("\\", "/")
+  -- Literal includes can be extensionless. A sibling named x.h is
+  -- never evidence for an include of x, even in the same directory.
+  if literal then return full, full end
+  local bare = full:gsub("%.[^./]+$", "")
+  local folder, name = bare:match("^(.*)/([^/]+)$")
+  if not Languages.directory_module(file.language, name) then folder = nil end
+  return full, bare, folder
+end
+
 ---Import strings are hints about indexed files, never paths to read or run.
 ---Prefer an exact relative match, then a matching module suffix.
 ---@param index slp.index
@@ -115,15 +183,8 @@ function Imports.resolve(index, path, spec, language)
   local tail = "/" .. suffix
   local origin = type(path) == "string" and path:gsub("\\", "/")
   for target in pairs(index.modules[stem] or {}) do
-    local full = target:gsub("\\", "/")
-    -- Literal includes can be extensionless. A sibling named x.h is
-    -- never evidence for an include of x, even in the same directory.
-    local bare = literal and full or full:gsub("%.[^./]+$", "")
-    local folder, name = bare:match("^(.*)/([^/]+)$")
     local file = index.files[target]
-    if literal or not Languages.directory_module(file.language, name) then
-      folder = nil
-    end
+    local full, bare, folder = module_names(target, file, literal)
     local rank = 0
     if
       local_path
@@ -147,6 +208,23 @@ function Imports.resolve(index, path, spec, language)
       best, paths = rank, {}
     end
     if rank > 0 and rank == best then paths[target] = true end
+  end
+  if
+    not next(paths)
+    and not literal
+    and not spec:find("^%.")
+    and index.modules[stem]
+  then
+    local root, prefix = Imports.package_root(index, path, suffix)
+    if root then
+      local expected = root:gsub("\\", "/") .. suffix:sub(#prefix + 1)
+      for target in pairs(index.modules[stem]) do
+        local full, bare, folder = module_names(target, index.files[target])
+        if full == expected or bare == expected or folder == expected then
+          paths[target] = true
+        end
+      end
+    end
   end
   -- A package can map an import to a differently named installed file.
   -- Preserve relative and suffix matches when both spellings are usable.
