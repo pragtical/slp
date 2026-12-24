@@ -58,11 +58,15 @@ the icon to see the current shortcut for **Document Symbols**.
 
 The text filter at the bottom has focus when the tree opens. Type to
 search, then use **Up** and **Down** to cycle through matches without
-leaving the filter. Press **Enter** to jump or click a symbol. Use
+leaving the filter. Each step scrolls the editor to the symbol and
+highlights its name. The arrow keys also preview symbols when the tree
+rows have focus. Press **Enter** or click a symbol to keep the jump.
+**Go Back** returns to where you started, skipping the previews. Use
 **All kinds** to limit results to one kind. Parents stay visible for
 context, and the arrow keys skip them unless they also match.
 **Tab** and **Shift+Tab** cycle through the tree and filters. Press
-**Escape** or click outside to dismiss the floating view.
+**Escape** or click outside to dismiss the floating view. Canceling
+a preview restores your selections and scroll position.
 
 To keep the tree on the right, enable **Show Symbols in Right Panel**
 under **Settings → Plugins → Scriptable Language Protocol**. This hides

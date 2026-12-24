@@ -91,6 +91,12 @@ local function destination(tag)
   return tag
 end
 
+function Navigation.position(doc, tag)
+  local line = math.min(tag.line, #doc.lines)
+  local col = tag.col or Context.column(doc.lines[line], tag.name)
+  return doc:sanitize_position(line, col)
+end
+
 function Navigation:jump(tag, back)
   local doc = document(tag.path, self.workspace.installed)
   if not doc then
@@ -108,8 +114,7 @@ function Navigation:jump(tag, back)
   end
   local view = core.root_view:open_doc(doc)
   if tag.switch_file then return end
-  local line = math.min(tag.line, #doc.lines)
-  local col = tag.col or Context.column(doc.lines[line], tag.name)
+  local line, col = Navigation.position(doc, tag)
   doc:set_selection(line, col)
   view:scroll_to_line(line, true, true, col)
   core.redraw = true

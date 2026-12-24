@@ -593,8 +593,69 @@ function Outline:move_match(step)
   core.redraw = true
 end
 
-function Outline:new(workspace, jump)
+-- Doc:set_selection replaces the selection array. Keep the original array
+-- intact, including secondary carets, and never overwrite a later edit or
+-- a new selection made outside the tree.
+function Outline:cancel_preview()
+  local saved = self.preview
+  if not saved then return end
+  self.preview = nil
+  local doc, scroll = saved.view.doc, saved.view.scroll
+  if
+    doc.selections ~= saved.highlight or doc:get_change_id() ~= saved.change
+  then
+    return
+  end
+  doc.selections, doc.last_selection = saved.selections, saved.last
+  scroll.x, scroll.y = saved.x, saved.y
+  scroll.to.x, scroll.to.y = saved.to_x, saved.to_y
+  core.redraw = true
+end
+
+function Outline:preview_selected()
+  self:cancel_preview()
+  local item, view = self.tree.selected_item, self.source
+  local tag = item and item.data
+  if not tag or not view or view.doc ~= self.document then return end
+  local doc, scroll = view.doc, view.scroll
+  local line, col = self.navigation.position(doc, tag)
+  local text = doc.lines[line]
+  local stop = text:sub(col, col + #tag.name - 1) == tag.name
+      and col + #tag.name
+    or text:match("^[%w_\128-\255]+()", col)
+    or col
+  self.preview = {
+    view = view,
+    change = doc:get_change_id(),
+    selections = doc.selections,
+    last = doc.last_selection,
+    x = scroll.x,
+    y = scroll.y,
+    to_x = scroll.to.x,
+    to_y = scroll.to.y,
+  }
+  view:ensure_line_visible(line)
+  doc:set_selection(line, col, line, stop)
+  self.preview.highlight = doc.selections
+  view:scroll_to_make_visible(line, col, true)
+  if self.floating then
+    -- Leave context above the symbol without centering it behind the tree.
+    local _, y = view:get_line_screen_position(line, col)
+    local height = view:get_line_height()
+    local room = self.position.y - self.border.width - view.position.y
+    if y + height > view.position.y + room then
+      local top = math.max(0, math.min(2 * height, (room - height) / 2))
+      scroll.to.y = scroll.y + y - view.position.y - top
+      view:clamp_scroll_position()
+      scroll.y = scroll.to.y
+    end
+  end
+  core.redraw = true
+end
+
+function Outline:new(workspace, navigation)
   Outline.super.new(self, nil, false)
+  self.navigation = navigation
   self.workspace, self.name = workspace, "SLP Symbols"
   self.panel_width = 260 * SCALE
   self.filter =
@@ -612,7 +673,7 @@ function Outline:new(workspace, jump)
       return
     end
     self:unfocus()
-    jump(item.data)
+    navigation:jump(item.data)
   end
   self.tree.get_item_icon = function(_, item, active, hovered)
     return Icons.tree(item.data or item, active or hovered)
@@ -623,9 +684,25 @@ function Outline:new(workspace, jump)
     ["slp-tree:cycle-focus"] = function() self:cycle(1) end,
     ["slp-tree:cycle-back"] = function() self:cycle(-1) end,
   })
+  local function move(step)
+    if core.active_view == self.tree then
+      self.tree:move_selection(step)
+    else
+      self:move_match(step)
+    end
+    self:preview_selected()
+  end
+  command.add(
+    function()
+      return core.active_view == self.filter.textview
+        or core.active_view == self.tree
+    end,
+    {
+      ["slp-tree:next"] = function() move(1) end,
+      ["slp-tree:previous"] = function() move(-1) end,
+    }
+  )
   command.add(function() return core.active_view == self.filter.textview end, {
-    ["slp-tree:next"] = function() self:move_match(1) end,
-    ["slp-tree:previous"] = function() self:move_match(-1) end,
     ["slp-tree:select"] = function()
       local item = self.tree.selected_item
       if item and item.data then self.tree:on_item_click(item, "left") end
@@ -644,6 +721,7 @@ end
 
 function Outline:apply_filter(text)
   if self.syncing then return end
+  self:cancel_preview()
   local kind = self.kinds:get_selected_data()
   self.order = self.workspace.options.symbols_order
   order_items(self.tree.items, self.order, text, kind)
@@ -665,6 +743,7 @@ function Outline:apply_filter(text)
 end
 
 function Outline:unfocus()
+  self:cancel_preview()
   if self.floating then return self:hide() end
   if not self:focused() then return end
   if self.kinds.list_container:is_visible() then
@@ -679,6 +758,7 @@ function Outline:unfocus()
 end
 
 function Outline:reset()
+  self:cancel_preview()
   self:remember()
   self.tree:clear()
   self.source, self.document, self.file, self.build = nil, nil, nil, nil
@@ -792,6 +872,7 @@ function Outline:toggle()
 end
 
 function Outline:refresh()
+  if self.preview and not self:focused() then self:cancel_preview() end
   local view = core.active_view
   if view and view:is(DocView) and not view.doc.binary then
     self.source = view

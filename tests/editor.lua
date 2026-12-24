@@ -2557,14 +2557,20 @@ function Widget:other() end
       test.not_ok(core.command_view:is_open())
       panel:update()
       test.equal(panel.filter:get_bottom(), panel.kinds:get_position().y)
+      doc:set_selection(4, 6)
       core.root_view:on_text_input("alp")
       test.equal(panel.tree.selected_item.name, "alpha")
+      test.equal(doc:get_selection(), 4)
       test.ok(keymap.on_key_pressed("up"))
       test.equal(panel.tree.selected_item.name, "alpine")
+      test.equal(doc:get_selection(), 3)
+      test.equal(doc:get_selection_text(), "alpine")
       test.ok(keymap.on_key_pressed("down"))
       test.equal(panel.tree.selected_item.name, "alpha")
+      test.equal(doc:get_selection(), 2)
       test.ok(keymap.on_key_pressed("down"))
       test.equal(panel.tree.selected_item.name, "alpine")
+      test.equal(#slp.navigation.history, 0)
       test.equal(panel.filter:get_text(), "alp")
       test.equal(core.active_view, panel.filter.textview)
       test.ok(keymap.on_key_pressed("return"))
@@ -2573,6 +2579,10 @@ function Widget:other() end
       local line, col = doc:get_selection()
       test.equal(line, 3)
       test.equal(col, 17)
+      test.not_ok(doc:has_selection())
+      test.equal(#slp.navigation.history, 1)
+      test.equal(slp.navigation.history[1].line, 4)
+      test.equal(slp.navigation.history[1].col, 6)
       run("view-document-symbols")
       test.equal(panel.filter:get_text(), "alp")
       core.root_view:on_text_input("Widget:other")
@@ -2600,9 +2610,13 @@ function Widget:other() end
       end
       write(path, table.concat(rows))
       local doc = core.open_doc(path)
-      core.root_view:open_doc(doc)
+      local view = core.root_view:open_doc(doc)
       ready_file(path)
-      doc:set_selection(80, 11)
+      doc:set_selection(2, 3, 2, 7)
+      doc:add_selection(80, 11)
+      local selections = doc.selections
+      view:scroll_to_line(80, false, true)
+      local original_y = view.scroll.y
       run("view-document-symbols")
       local panel, tree = slp.outline, slp.outline.tree
       panel:update()
@@ -2611,11 +2625,25 @@ function Widget:other() end
       test.equal(tree.scroll.to.y, 0)
       test.ok(keymap.on_key_pressed("up"))
       test.equal(tree.selected_item.name, "item80")
+      test.equal(doc:get_selection_text(), "item80")
+      local _, y = view:get_line_screen_position(80, 10)
+      if panel.position.y - view.position.y >= view:get_line_height() then
+        test.ok(
+          y >= view.position.y
+            and y + view:get_line_height() <= panel.position.y
+        )
+      end
       test.ok(tree.scroll.y > 0)
       test.ok(keymap.on_key_pressed("down"))
       test.equal(tree.selected_item.name, "item1")
+      test.equal(doc:get_selection(), 1)
+      test.equal(view.scroll.y, 0)
       test.ok(keymap.on_key_pressed("escape"))
       test.equal(doc:get_selection(), 80)
+      test.same(doc.selections, selections)
+      test.equal(doc.last_selection, 2)
+      test.equal(view.scroll.y, original_y)
+      test.equal(#slp.navigation.history, 0)
       panel:set_docked(true)
       panel:update()
       test.equal(tree.selected_item.name, "item80")
@@ -2623,6 +2651,37 @@ function Widget:other() end
       run("view-document-symbols")
       test.equal(tree.selected_item.name, "item1")
       test.equal(tree.scroll.to.y, 0)
+    end
+  )
+
+  test.test(
+    "previews symbols from the docked tree without losing keyboard focus",
+    function(ctx)
+      local path = ctx.root .. PATHSEP .. "arrows.lua"
+      write(path, "function first() end\nfunction second() end\n")
+      local doc = core.open_doc(path)
+      local view = core.root_view:open_doc(doc)
+      ready_file(path)
+      doc:set_selection(1, 3)
+      local panel = slp.outline
+      panel:set_docked(true)
+      run("focus-symbols-tree")
+      test.ok(keymap.on_key_pressed("down"))
+      test.equal(doc:get_selection(), 2)
+      test.equal(doc:get_selection_text(), "second")
+      test.equal(core.active_view, panel.tree)
+      test.ok(keymap.on_key_pressed("escape"))
+      test.equal(core.active_view, view)
+      test.equal(doc:get_selection(), 1)
+      test.ok(panel:is_visible())
+      run("view-document-symbols")
+      core.root_view:on_text_input("second")
+      test.ok(keymap.on_key_pressed("down"))
+      test.equal(doc:get_selection(), 2)
+      core.root_view:on_text_input("missing")
+      test.equal(doc:get_selection(), 1)
+      test.is_nil(panel.tree.selected_item)
+      test.equal(#slp.navigation.history, 0)
     end
   )
 

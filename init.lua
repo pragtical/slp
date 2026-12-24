@@ -103,7 +103,7 @@ local workspace = Workspace.new(config.plugins.slp)
 local libraries = workspace.libraries
 local navigation = Navigation.new(workspace)
 local hints = Hints(workspace)
-outline = Outline(workspace, function(tag) navigation:jump(tag) end)
+outline = Outline(workspace, navigation)
 hints:install()
 core.add_thread(function() workspace:run() end)
 

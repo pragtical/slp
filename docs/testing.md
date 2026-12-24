@@ -128,10 +128,13 @@ int total(void) { return convert(1) + convert(2); }
    one callee, `factor`. Expand `total` and select each site. Their lines
    match and their columns differ. Try a recursive call and verify that
    the tree stops expanding that path.
-4. Press **Alt+S** and type `fac` directly into the focused filter. Use
-   **Down** and **Enter** to jump. Click the status bar's tag icon to reopen
-   the tree. Choose **Function** in the kind dropdown, then dismiss the tree
-   with **Escape**. Switch to the header and back. Only the source file
+4. Press **Alt+S** and type `fac` directly into the focused filter. Press
+   **Down** and check that the editor highlights `factor` while the filter
+   keeps focus. **Escape** should restore the original selections and scroll
+   position. Repeat and press **Enter** to keep the jump. **Go Back** should
+   return directly to the original position. Click the status bar's tag icon
+   to reopen the tree. Choose **Function** in the kind dropdown, then press
+   **Escape** to dismiss it. Switch to the header and back. Only the source file
    should retain those filters. Enable **Show Symbols in Right Panel** and
    check that the icon disappears and **Alt+S** focuses the docked filter.
    Test name order, fuzzy order, collapse, scrolling and hiding the panel.
