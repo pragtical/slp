@@ -62,6 +62,25 @@ local function foreach_targets(s, _, bind)
 end
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "%f[%w_]include%s*%(%s*",
+      quotes = '"',
+      bare = "[%w_+./%-]*",
+      fold = true,
+      reject = "%$",
+      trailing = "%)%s*$",
+    },
+    {
+      "%f[%w_]add_subdirectory%s*%(%s*",
+      quotes = '"',
+      bare = "[%w_+./%-]*",
+      fold = true,
+      directories = true,
+      reject = "%$",
+      trailing = "%)%s*$",
+    },
+  },
   import_search = Search.new {
     packages = function(project)
       project.add("cmake")

@@ -2,6 +2,9 @@ local Search = require "plugins.slp.importsearch"
 local Imports = require "plugins.slp.imports"
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    { "^%s*%-include%s*%(%s*", quotes = '"', trailing = "%)%.%s*$" },
+  },
   import_search = Search.new {
     packages = require "plugins.slp.languages.erlang.rebar",
     literal = Search.members("hrl"),

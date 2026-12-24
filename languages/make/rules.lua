@@ -11,6 +11,14 @@ local parse_import = function(text, add)
 end
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "^%s*%-?include%s+",
+      "^%s*sinclude%s+",
+      quotes = "",
+      bare = "[%w_+./%-]*",
+    },
+  },
   import_search = Search.new {
     unix = { "/usr/local/include", "/usr/gnu/include", "/usr/include" },
     literal = true,

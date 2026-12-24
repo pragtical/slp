@@ -8,6 +8,16 @@ local parse_import = Imports.literal(
 )
 
 return require("plugins.slp.scanners.language").build {
+  directory_modules = { init = true },
+  file_paths = {
+    lua.file_paths[1],
+    {
+      "%f[%w_]require%s*%(?%s*",
+      exclude = "[.\\]$",
+      trailing = "%)%s*$",
+      modules = Imports.module_paths(".", ".moon", ".lua"),
+    },
+  },
   import_search = Search.new {
     packages = require "plugins.slp.languages.lua.rocks",
     files = { "?.moon", "?/init.moon" },

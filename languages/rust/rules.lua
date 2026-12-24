@@ -40,6 +40,15 @@ local function module(text, add)
 end
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "%f[%w_]include!%s*%(%s*",
+      "%f[%w_]include_str!%s*%(%s*",
+      "%f[%w_]include_bytes!%s*%(%s*",
+      quotes = '"',
+      trailing = "[);]+%s*$",
+    },
+  },
   import_search = Search.new {
     packages = require "plugins.slp.languages.rust.cargo",
     env = { "RUST_SRC_PATH" },

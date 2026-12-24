@@ -2,6 +2,13 @@ local Search = require "plugins.slp.importsearch"
 local Imports = require "plugins.slp.imports"
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "%f[%w_]import%s*%(?%s*",
+      quotes = '"',
+      modules = Imports.module_paths("/", ".ms"),
+    },
+  },
   import_search = Search.new {
     env = { "MS_IMPORT_PATH" },
     packages = function(project) project.add("lib") end,

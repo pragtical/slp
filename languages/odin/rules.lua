@@ -2,6 +2,15 @@ local Search = require "plugins.slp.importsearch"
 local assembly = require("plugins.slp.languages.assembly_x86.rules").inline
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "^%s*import%s+[%w_]*%s*",
+      quotes = '"',
+      reject = ":",
+      directories = true,
+    },
+    { "^%s*foreign%s+import%s+[%w_]*%s*", quotes = '"', reject = ":" },
+  },
   import_search = Search.new {
     env = { "ODIN_ROOT" },
     folders = { "?" },

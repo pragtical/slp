@@ -3,6 +3,16 @@ local Imports = require "plugins.slp.imports"
 local Tree = require "plugins.slp.scanners.structured"
 
 local rules = {
+  file_paths = {
+    { "@import%s*", fold = true },
+    {
+      "%f[%w_%-]url%s*%(%s*",
+      fold = true,
+      bare = "[%w_+./%-]*",
+      trailing = "%)%s*;?%s*$",
+      reject = "[#?]",
+    },
+  },
   import_search = Search.new {
     packages = require "plugins.slp.languages.css.packages",
     literal = true,

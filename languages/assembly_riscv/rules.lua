@@ -3,6 +3,7 @@ local Imports = require "plugins.slp.imports"
 local Records = require "plugins.slp.scanners.records"
 
 local rules = require("plugins.slp.scanners.language").build {
+  file_paths = { { "^%s*%.include%s+", quotes = '"' } },
   import_search = Search.new {
     literal = true,
     files = { "?" },

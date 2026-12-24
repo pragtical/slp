@@ -198,6 +198,30 @@ end
 
 rules.import_search = require("plugins.slp.languages.javascript.search")(false)
 
+-- A bare specifier names a package. When accepting a local entry at the
+-- start of an import, make its relative spelling explicit.
+rules.file_paths = {
+  {
+    "%f[%w_$]require%s*%(%s*",
+    "%f[%w_$]require%.resolve%s*%(%s*",
+    "%f[%w_$]import%s*%(%s*",
+    "%f[%w_$]import%s*",
+    "%f[%w_$]from%s*",
+    exclude = "[%.%w_$]$",
+    trailing = "[);]+%s*$",
+    configure = function(paths, _, _, raw)
+      if raw:find("[:\\#?]") or raw:find("^@") then return false end
+      if paths.directory == "" then
+        paths.rewrite = function(name)
+          return name == "../" and name or "./" .. name
+        end
+      elseif not paths.directory:find("^%.%.?/") then
+        return false
+      end
+    end,
+  },
+}
+
 rules.imports = {
   binding = Imports.require_call,
   require = Imports.require_call,

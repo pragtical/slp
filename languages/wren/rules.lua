@@ -1,6 +1,14 @@
 local Search = require "plugins.slp.importsearch"
+local Imports = require "plugins.slp.imports"
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "^%s*import%s+",
+      quotes = '"',
+      modules = Imports.module_paths("/", ".wren"),
+    },
+  },
   import_search = Search.new { files = { "?.wren" }, relative = true },
   imports = { ["import"] = true },
   loops = {

@@ -50,11 +50,25 @@ tests check occurrence retrieval and cascade deletion.
 
 ## Relative path completion
 
-[Editor tests](../tests/editor.lua) exercise the same [directory lookup](rules.md#relative-path-completion)
-in EditorConfig and Markdown. For a manual check, create `src/main.lua`,
+[Path tests](../tests/paths.lua) check each package's syntax, spelling
+and exclusions. Add a sample for each new `file_paths` rule. Test indexed
+module names with a second file outside the script's directory, a duplicate
+target and an explicit relative path. [Editor tests](../tests/editor.lua)
+exercise the same [directory lookup](rules.md#relative-path-completion)
+through typed input. For a manual check, create `src/main.lua`,
 `docs/Quick start.md`, `.editorconfig` and `README.md` in a disposable
 project.
 
+- In PHP complete `include 'src/ma` and `require_once(__DIR__ . '/src/ma')`.
+  Check that the closer occurs once and surrounding text survives.
+  A quoted example in a comment should stay quiet.
+- Add `data/core/init.lua` and `data/core/view.lua` and complete
+  `require "cor` in `src/main.lua`. Accept `core.view` and check that
+  **Alt+D** opens the right file. A `dofile` with the same prefix should
+  only list paths relative to the script.
+- In `.gitignore` complete `!/src/ma`. Include a file with brackets in
+  its name and check that accepting it escapes the brackets. Switch to
+  Markdown in the same directory and confirm ignored entries stay hidden.
 - Type `[sr` in `.editorconfig` and accept `src/`. The caret should stay
   inside the brackets. Accept `src/*.lua` and check for a single closing
   bracket. Try again with the closing bracket already present. Verify that

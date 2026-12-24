@@ -2,6 +2,16 @@ local Search = require "plugins.slp.importsearch"
 local Imports = require "plugins.slp.imports"
 
 return require("plugins.slp.scanners.language").build {
+  directory_modules = { init = true },
+  file_paths = {
+    {
+      "%(require%s+",
+      "%(require%-macros%s+",
+      quotes = '"',
+      modules = Imports.module_paths(".", ".fnl", ".lua"),
+    },
+    { "%(dofile%s+", "%(loadfile%s+", quotes = '"' },
+  },
   import_search = Search.new {
     packages = require "plugins.slp.languages.lua.rocks",
     files = { "?.fnl", "?/init.fnl" },

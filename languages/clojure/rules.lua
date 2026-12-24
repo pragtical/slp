@@ -2,6 +2,7 @@ local Search = require "plugins.slp.importsearch"
 local Imports = require "plugins.slp.imports"
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = { { "%(%s*load%-file%s+", quotes = '"', trailing = "%)%s*$" } },
   import_search = Search.new {
     packages = require("plugins.slp.languages.java.packages")("clojure"),
     files = { "?.clj", "?.cljc", "?.cljs" },

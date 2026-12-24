@@ -7,6 +7,20 @@ local heredoc = [=[<<[%-%~]?(["'`]?)([%a_][%w_]*)%1%s*;?%s*$]=]
 local function terminator(id) return "^%s*" .. id .. "%s*$" end
 
 local spec = {
+  file_paths = {
+    {
+      "%f[%w_]require_relative%s*%(?%s*",
+      "%f[%w_]load%s*%(?%s*",
+      reject = "#%{",
+      trailing = "%)%s*$",
+    },
+    {
+      "%f[%w_]require%s*%(?%s*",
+      reject = "#%{",
+      trailing = "%)%s*$",
+      configure = function(_, partial) return partial:find("^%.%.?/") ~= nil end,
+    },
+  },
   import_search = Search.new {
     packages = require "plugins.slp.languages.ruby.gems",
     literal = Search.members("rb"),

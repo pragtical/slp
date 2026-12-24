@@ -283,6 +283,12 @@ line lengths in a temporary file and commit with `git commit -F <file>`.
   Check ranking, deduplication, overloads, active arguments and hover text.
   Completion should respect the receiver and context even with an empty
   prefix. Test acceptance in the middle of a word and at its end.
+- Declare [literal import operands](docs/rules.md#import-operands) with
+  `file_paths`. Use `modules` when imports can also name indexed project
+  modules. Keep explicit relative paths local and navigation independent
+  of incomplete strings. Reuse `paths.lua` for directory listings and
+  `pathindex.lua` for project lookups. Check each affected package in
+  `tests/paths.lua` and exercise acceptance and jumps in `tests/editor.lua`.
 - Use [relative path completion](docs/rules.md#relative-path-completion)
   for file destinations. Keep delimiters, escaping and patterns in the
   language package. Let `paths.lua` handle directory reads on a worker.

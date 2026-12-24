@@ -2,6 +2,11 @@ local Search = require "plugins.slp.importsearch"
 local css = require "plugins.slp.languages.css.rules"
 
 local rules = {
+  file_paths = {
+    css.file_paths[1],
+    css.file_paths[2],
+    { "@use%s+", "@forward%s+", reject = "#%{" },
+  },
   import_search = Search.new {
     packages = require "plugins.slp.languages.css.packages",
     literal = Search.members("sass", "scss", "css"),

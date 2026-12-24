@@ -7,6 +7,7 @@ for key, value in pairs(lua) do
   if key ~= "embeddings" then rules[key] = value end
 end
 
+rules.file_paths = { { "^%s*#include%s+", quotes = "", bare = "[%w_+./%-]*" } }
 rules.imports = {}
 for key, parser in pairs(lua.imports) do
   rules.imports[key] = parser

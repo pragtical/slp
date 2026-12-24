@@ -343,6 +343,47 @@ rules.imports = {
   include = include,
   include_once = include,
 }
+
+-- Treat the slash after __DIR__ as the join between the two operands.
+-- An ordinary leading slash denotes an absolute path instead.
+local function literal_path(_, _, quote, raw)
+  return not raw:find("[:\\]") and (quote ~= '"' or not raw:find("%$"))
+end
+
+local function joined_path(paths, partial, quote, raw)
+  if not literal_path(paths, partial, quote, raw) then return false end
+  paths.prefix = paths.directory
+  if partial:sub(1, 1) == "/" then
+    paths.directory = paths.prefix:sub(2)
+  else
+    paths.rewrite = function(name) return "/" .. name end
+  end
+end
+
+local function file_name(entry, quote)
+  if quote == '"' and entry:find("%$") then return end
+  return entry
+end
+
+local function include_paths(configure)
+  return {
+    fold = true,
+    exclude = "[$%w_>:\\]$",
+    trailing = "[);]+%s*$",
+    configure = configure,
+    format = file_name,
+  }
+end
+
+local relative, joined = include_paths(literal_path), include_paths(joined_path)
+for word in pairs(rules.imports) do
+  local head = "%f[%w_]" .. word .. "%f[^%w_]%s*%(?%s*"
+  relative[#relative + 1] = head
+  joined[#joined + 1] = head .. "__dir__%s*%.%s*"
+  joined[#joined + 1] = head .. "dirname%s*%(%s*__file__%s*%)%s*%.%s*"
+end
+rules.file_paths = { relative, joined }
+
 rules.doc_comments = require "plugins.slp.languages.php.comments"
 rules.comment_types = {
   leaders = { "^%s*/%*%*+%s*@", "^%s*%*%s*@", "^%s*@" },

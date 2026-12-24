@@ -10,6 +10,21 @@ local function resource(text, add)
 end
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "%f[%w_]preload%s*%(%s*",
+      "%f[%w_]load%s*%(%s*",
+      "^%s*extends%s+",
+      trailing = "%)%s*$",
+      configure = function(paths, partial)
+        if partial:sub(1, 6) == "res://" then
+          paths.rooted = true
+          paths.prefix = paths.directory
+          paths.directory = paths.prefix:sub(7)
+        end
+      end,
+    },
+  },
   import_search = Search.new {
     packages = function(project)
       project.add("addons", function(spec)

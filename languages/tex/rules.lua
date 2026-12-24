@@ -1,6 +1,15 @@
 local Search = require "plugins.slp.importsearch"
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "\\input%s*",
+      "\\include%s*",
+      quotes = "",
+      delimiters = { ["{"] = "}" },
+      reject = "[\\%%]",
+    },
+  },
   import_search = Search.new {
     packages = function(project)
       project.add("texmf/tex/latex", nil, ".")

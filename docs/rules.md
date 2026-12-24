@@ -578,6 +578,8 @@ Use `directory_modules` to identify package entry points. A table such as
 Set it to `true` when all source files in a directory contribute to the
 package. For quoted imports, mark the path token as `literal` so **Go to
 Definition** can distinguish it from a binding with the same spelling.
+Declare [import operands](#import-operands) to offer candidates while
+the user is still typing a path.
 
 SLP checks the path relative to the importing file first. Explicit relative
 paths stay local. For other imports, SLP also matches module suffixes and
@@ -1648,6 +1650,74 @@ single-character type modifiers. A declaration such as
 `socket@ accept(int64 timeout)` uses `type_suffixes = { ["@"] = true }`
 in AngelScript. The scanner looks past the modifier for the return type.
 
+### Import operands
+
+Use `file_paths` when a statement or call takes a literal filename or a
+module name. The example below handles `load('assets/icon.png')` and
+`require "lib.tool"` in a language with `.lua` modules.
+
+```lua
+local Imports = require "plugins.slp.imports"
+
+rules.file_paths = {
+  {
+    "%f[%w_]load%s*%(%s*",
+    exclude = "[.:]$",
+    trailing = "%)%s*$",
+  },
+  {
+    "%f[%w_]require%s*%(?%s*",
+    exclude = "[.:]$",
+    modules = Imports.module_paths(".", ".lua"),
+  },
+}
+```
+
+Each numbered string is a Lua pattern for the code immediately before
+the opening delimiter. Include any optional whitespace. The matcher
+checks the current line and can match a call starting on the preceding
+line when the operand begins with punctuation. It skips introducers in
+comments and strings. The first matching rule supplies the replacement
+range for completion only. The normal `word_range` and `contexts` rules
+still apply elsewhere. Keep `imports` for navigation and use
+[header paths](#header-paths) for a language's include search.
+
+- `quotes` lists the allowed one-byte quote characters. The default
+  accepts both single and double quotes. Use `quotes = ""` to turn them
+  off. `delimiters = { ["{"] = "}" }` adds a pair of delimiters.
+- `bare` is a Lua pattern for an unquoted operand, without anchors or
+  captures. For example, `"[%w_+./%-]*"` accepts a partial path after
+  `source `, including an empty one. Quoted operands take precedence.
+  Set `backslash = true` and allow backslashes in `bare` to preserve
+  Windows-style paths when the user types that separator.
+- `fold = true` lowercases the text for the introducer match only.
+  `exclude` is a pattern on the preceding text, usually ending in `$`.
+  `reject` skips matching operand text or candidate entries, for example
+  interpolation syntax. `trailing` matches punctuation to keep outside an
+  unfinished string. Accepting a suggestion supplies a missing closer.
+- `directories = true` offers only directories and finishes the operand
+  without adding a slash. Otherwise, selecting a directory continues
+  completion inside it. `format(entry, marker)` can return an insertion
+  spelling and optional description or nil to omit an entry. The marker
+  is the opening character or an empty string for a bare path.
+- `configure(paths, partial, marker, raw)` can adjust the
+  [directory options](#relative-path-completion) for this lookup or return
+  false to decline. `partial` ends at the caret. `raw` includes the
+  remaining text up to the delimiter. Set `paths.rewrite(name)` to return
+  a different spelling on acceptance. [PHP](../languages/php/rules.lua)
+  uses this to join a path to `__DIR__`. [JavaScript](../languages/javascript/rules.lua)
+  adds `./` to a local filename when needed.
+- Use `modules = Imports.module_paths(separator, suffix, ...)` in place
+  of `configure` to combine local entries, indexed project modules and
+  imports from the current document. Put longer suffixes first, such as
+  `".d.tl", ".tl"`. The helper removes the matching extension and joins
+  directory names with the separator. A typed slash selects slash syntax.
+  `directory_modules` supplies package entry points such as `init.lua`.
+  A project containing `data/core/init.lua` and `data/core/view.lua`
+  can therefore offer `core` and `core.view` for `cor`. Explicit `./` and
+  `../` paths stay local. Using the helper as `configure` only applies
+  the spelling rules, as in [Liquid](../languages/liquid/rules.lua).
+
 ### Relative path completion
 
 Return a `paths` table on the fourth result of `word_range` to offer
@@ -1674,7 +1744,13 @@ return first, last, "file", {
   the trailing slash when completing a child.
 - Set `parents = true` to allow `../` within the open project. By default
   the document's folder is the upper limit. Standalone files always use
-  that limit. Absolute paths, symlinks and ignored entries are excluded.
+  that limit. `parent` changes the displayed parent spelling. Set
+  `rooted = true` to resolve `directory` from the project root, as for
+  GDScript's `res://`. Absolute paths and symlinks are excluded.
+- Ignored entries are excluded by default. Set `include_ignored = true`
+  for an [ignore file](../languages/ignore/rules.lua) so the user can
+  name entries already hidden by the editor. The cache distinguishes
+  filtered and unfiltered lists.
 - `format(entry, is_directory)` returns a spelling and optional Markdown
   description. The entry is a single name with a trailing slash for a
   directory. Return nil to skip it. The default preserves the entry.

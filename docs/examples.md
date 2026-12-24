@@ -184,6 +184,48 @@ TOML sections and configuration blocks. Static IDs and classes help
 distinguish repeated HTML elements. Nginx, Caddyfile and `.htaccess`
 blocks show their arguments.
 
+### Local imports
+
+Save the document first so SLP knows which directory to list. With
+`lib/bootstrap.php` next to your PHP script, type `require_once 'li`
+and accept `lib/`. The next list includes `lib/bootstrap.php`. Press
+**Ctrl+Space** to reopen the list inside an existing path. SLP keeps
+the closing quote, parentheses and the rest of the statement.
+
+```php
+include 'lib/bootstrap.php';
+require_once(__DIR__ . '/lib/bootstrap.php');
+```
+
+All four PHP include forms support literal paths, including paths joined
+to `__DIR__` or `dirname(__FILE__)`. A plain relative path starts beside
+the document for completion. [PHP's runtime search](https://www.php.net/manual/en/function.include.php)
+can also use `include_path` and the working directory.
+
+Other languages use their own spellings. In JavaScript or TypeScript,
+accepting `helper.js` in `import('./hel')` produces `import('./helper.js')`.
+SLP adds `./` when you accept a local name without a prefix. In Lua,
+`require "lib.mo` offers `lib.module` for `lib/module.lua`, while
+`dofile "lib/mo` offers `lib/module.lua`. For `require "cor`, SLP also
+looks for indexed modules elsewhere in the project. With
+`data/core/init.lua` and `data/core/view.lua`, the list includes `core`
+and `core.view`. Meson's `subdir` offers just folders. See
+[import operands](rules.md#import-operands) for the rules.
+
+### Ignore files
+
+In `.gitignore`, press **Ctrl+Space** on an empty line or type the start
+of a filename. SLP also lists entries hidden by the editor's ignore
+settings. Selecting a directory adds `/` and opens its contents.
+
+The starting directory is the one containing the ignore file, even
+inside a subdirectory. Completion preserves an initial `!`, `/` or `**/`.
+For example, typing `!/build/ke` can complete to `!/build/keep.txt`.
+Literal glob characters in a name are escaped. SLP lists real directory
+entries without evaluating the [Git ignore patterns](https://git-scm.com/docs/gitignore#_pattern_format).
+In particular, Git needs the parent directory to remain visible for a
+negated pattern to re-include a file.
+
 ### Markdown links
 
 In a saved Markdown file, type `[Guide](` or `![Logo](` to browse files

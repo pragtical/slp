@@ -1,4 +1,5 @@
 local Search = require "plugins.slp.importsearch"
+local Imports = require "plugins.slp.imports"
 local lua = require "plugins.slp.languages.lua.rules"
 
 local rules = {}
@@ -46,6 +47,14 @@ rules.interface = {
   end,
 }
 
+rules.file_paths = {
+  {
+    "%f[%w_]require%s*%(?%s*",
+    exclude = "[.:]$",
+    trailing = "%)%s*$",
+    modules = Imports.module_paths(".", ".nelua"),
+  },
+}
 rules.import_search = Search.new {
   packages = require "plugins.slp.languages.lua.rocks",
   unix = { "/usr/local/lib/nelua/lib", "/usr/lib/nelua/lib" },

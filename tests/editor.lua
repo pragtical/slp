@@ -8585,6 +8585,247 @@ fieldset legend { color: #fff; }
   end
 
   test.test(
+    "completes PHP import paths and preserves the statement",
+    function(ctx)
+      local path = ctx.root .. PATHSEP .. "app.php"
+      local folder = ctx.root .. PATHSEP .. "lib" .. PATHSEP
+      assert(common.mkdirp(folder .. "more"))
+      write(folder .. "bootstrap.php", "<?php\nfunction startApp() {}\n")
+      write(folder .. "two words.inc", "")
+      write(
+        path,
+        table.concat({
+          "<?php",
+          "",
+          "require_once(__DIR__ . '/lib/boOLD'); // load",
+          'INCLUDE_ONCE "lib/tw";',
+          "require(",
+          "  'lib/bo');",
+          "include dirname(__FILE__) . '/lib/bo';",
+          "",
+          "",
+        }, "\n")
+      )
+      local doc = core.open_doc(path)
+      core.root_view:open_doc(doc)
+      ready_file(path)
+      doc:set_selection(2, 1)
+      core.root_view:on_text_input("include 'li")
+      await_item("lib/")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[2], "include 'lib/'\n")
+      local items = await_item("lib/bootstrap.php")
+      test.ok(items["lib/more/"] and items["lib/two words.inc"])
+      test.is_nil(items["startApp"])
+      core.root_view:on_text_input("bo")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[2], "include 'lib/bootstrap.php'\n")
+      for _, case in ipairs {
+        {
+          3,
+          "OLD",
+          "/lib/bootstrap.php",
+          "require_once(__DIR__ . '/lib/bootstrap.php'); // load",
+        },
+        { 4, '";', "lib/two words.inc", 'INCLUDE_ONCE "lib/two words.inc";' },
+        { 6, "')", "lib/bootstrap.php", "  'lib/bootstrap.php');" },
+        {
+          7,
+          "';",
+          "/lib/bootstrap.php",
+          "include dirname(__FILE__) . '/lib/bootstrap.php';",
+        },
+      } do
+        local row, stop, name, expected = table.unpack(case)
+        doc:set_selection(row, (doc.lines[row]:find(stop, 1, true)))
+        run("complete")
+        await_item(name)
+        test.ok(command.perform("autocomplete:complete"))
+        test.equal(doc.lines[row], expected .. "\n")
+      end
+      doc:set_selection(8, 1)
+      core.root_view:on_text_input("require __DIR__ . '")
+      await_item("lib/")
+      core.root_view:on_text_input("li")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[8], "require __DIR__ . '/lib/'\n")
+      await_item("/lib/bootstrap.php")
+      slp.hints.autocomplete.close()
+      doc:set_selection(2, 18)
+      await(
+        function()
+          return workspace.index.files[path].change_id == doc:get_change_id()
+        end
+      )
+      run("goto-definition")
+      await(
+        function()
+          return core.active_view.doc.abs_filename == folder .. "bootstrap.php"
+        end
+      )
+    end
+  )
+
+  test.test(
+    "completes .gitignore file operands including hidden files",
+    function(ctx)
+      local root = ctx.root .. PATHSEP
+      local path = root .. ".gitignore"
+      assert(common.mkdirp(root .. "node_modules"))
+      for _, name in ipairs { ".git", ".pragtical" } do
+        if not system.get_file_info(root .. name) then
+          assert(common.mkdirp(root .. name))
+        end
+      end
+      write(root .. "node_modules" .. PATHSEP .. "keep.txt", "")
+      write(root .. "item[0].o", "")
+      write(root .. "#literal", "")
+      write(root .. "!important", "")
+      write(path, "\n\n# comment\n\n\n")
+      local doc = core.open_doc(path)
+      core.root_view:open_doc(doc)
+      ready_file(path)
+      doc:set_selection(1, 1)
+      run("complete")
+      local items = await_item("node_modules/")
+      test.ok(items[".pragtical/"] and items["item\\[0\\].o"])
+      test.ok(items["\\#literal"] and items["\\!important"])
+      test.is_nil(items[".git/"])
+      core.root_view:on_text_input("!/node_")
+      await_item("/node_modules/")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[1], "!/node_modules/\n")
+      await_item("/node_modules/keep.txt")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[1], "!/node_modules/keep.txt\n")
+      doc:set_selection(2, 1)
+      core.root_view:on_text_input("**/item")
+      await_item("**/item\\[0\\].o")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[2], "**/item\\[0\\].o\n")
+      doc:set_selection(3, 10)
+      run("complete")
+      test.not_ok(slp.hints.autocomplete.is_open())
+      doc:set_selection(4, 1)
+      core.root_view:on_text_input("ite")
+      await_item("item\\[0\\].o")
+      local unfiltered = workspace.paths
+      write(root .. "guide.md", "[see]()\n")
+      local guide = core.open_doc(root .. "guide.md")
+      core.root_view:open_doc(guide)
+      ready_file(root .. "guide.md")
+      guide:set_selection(1, 7)
+      run("complete")
+      items = await_item("program.lua")
+      test.not_ok(unfiltered == workspace.paths)
+      test.is_nil(items[".pragtical/"])
+    end
+  )
+
+  test.test(
+    "completes JavaScript import paths with a relative prefix",
+    function(ctx)
+      local path = ctx.root .. PATHSEP .. "app.js"
+      write(ctx.root .. PATHSEP .. "helper.js", "export const value = 1\n")
+      write(path, "const x = require('')\n")
+      local doc = core.open_doc(path)
+      core.root_view:open_doc(doc)
+      ready_file(path)
+      doc:set_selection(1, 20)
+      core.root_view:on_text_input("hel")
+      await_item("helper.js")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[1], "const x = require('./helper.js')\n")
+    end
+  )
+
+  test.test(
+    "completes Lua module paths outside the script directory",
+    function(ctx)
+      local root = ctx.root .. PATHSEP
+      local src = root .. "data" .. PATHSEP .. "core" .. PATHSEP
+      local path = root .. "plugin" .. PATHSEP .. "app.lua"
+      assert(common.mkdirp(src))
+      assert(common.mkdirp(common.dirname(path)))
+      write(src .. "init.lua", "return {}\n")
+      write(src .. "common.lua", "return {}\n")
+      write(src .. "view.lua", "return {}\n")
+      write(src .. "visible.js", "export const value = 2\n")
+      write(
+        path,
+        table.concat({
+          'local core = require "core"',
+          'local common = require "core.common"',
+          'local config = require "core.config"',
+          'local Object = require "core.object"',
+          'local View = require "cor"',
+          "local nextView = require('core.vi')",
+          "",
+        }, "\n")
+      )
+      local doc = core.open_doc(path)
+      core.root_view:open_doc(doc)
+      workspace:rebuild()
+      ready_file(path)
+      test.ok(workspace.index.files[src .. "view.lua"].reader)
+      -- Keep the old import cached while editing a different line.
+      workspace.options.update_delay = 10
+      doc:insert(4, #doc.lines[4] - 1, "2")
+      doc:set_selection(5, #doc.lines[5] - 1)
+      run("complete")
+      local items = await_item("core")
+      test.ok(items["core.common"] and items["core.view"])
+      test.ok(items["core.config"])
+      test.is_nil(items["core.object"])
+      test.is_nil(items["cor"])
+      test.is_nil(items["core.visible"])
+      test.is_nil(items["core.view.lua"])
+      slp.hints.autocomplete.close()
+      workspace.options.update_delay = 0
+      core.root_view:on_text_input("e.v")
+      await_item("core.view")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[5], 'local View = require "core.view"\n')
+      doc:set_selection(6, #doc.lines[6] - 2)
+      run("complete")
+      await_item("core.view")
+      test.ok(command.perform("autocomplete:complete"))
+      test.equal(doc.lines[6], "local nextView = require('core.view')\n")
+      await(
+        function()
+          return workspace.index.files[path].change_id == doc:get_change_id()
+        end
+      )
+      doc:set_selection(5, #doc.lines[5] - 2)
+      run("goto-definition")
+      await(
+        function() return core.active_view.doc.abs_filename == src .. "view.lua" end
+      )
+    end
+  )
+
+  test.test("completes Lua module paths with dotted names", function(ctx)
+    local path = ctx.root .. PATHSEP .. "app.lua"
+    local lib = ctx.root .. PATHSEP .. "lib" .. PATHSEP
+    assert(common.mkdirp(lib))
+    write(lib .. "module.lua", "return {}\n")
+    write(lib .. "other.txt", "")
+    write(path, "\n")
+    local doc = core.open_doc(path)
+    core.root_view:open_doc(doc)
+    ready_file(path)
+    doc:set_selection(1, 1)
+    core.root_view:on_text_input('require "li')
+    await_item("lib.")
+    test.ok(command.perform("autocomplete:complete"))
+    test.equal(doc.lines[1], 'require "lib."\n')
+    local items = await_item("lib.module")
+    test.is_nil(items["lib.other.txt"])
+    test.ok(command.perform("autocomplete:complete"))
+    test.equal(doc.lines[1], 'require "lib.module"\n')
+  end)
+
+  test.test(
     "completes EditorConfig sections with globs and paths",
     function(ctx)
       local path = ctx.root .. PATHSEP .. ".editorconfig"
@@ -8597,6 +8838,8 @@ fieldset legend { color: #fff; }
       local doc = core.open_doc(path)
       core.root_view:open_doc(doc)
       ready_file(path)
+      -- Complete a second header before the first edit is reindexed.
+      workspace.options.update_delay = 10
       local ac = slp.hints.autocomplete
       doc:set_selection(2, 1)
       core.root_view:on_text_input("[")
@@ -8620,7 +8863,7 @@ fieldset legend { color: #fff; }
 
       doc:set_selection(3, 6)
       run("complete")
-      await_item("src/")
+      test.is_nil(await_item("src/").sr)
       test.ok(command.perform("autocomplete:complete"))
       test.equal(doc.lines[3], "  [src/]  \n")
       test.equal(select(2, doc:get_selection()), 8)

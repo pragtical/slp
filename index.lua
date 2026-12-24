@@ -8,6 +8,7 @@ local Commands = require "plugins.slp.commands"
 local Flow = require "plugins.slp.flow"
 local Groups = require "plugins.slp.groups"
 local Headers = require "plugins.slp.headers"
+local PathIndex = require "plugins.slp.pathindex"
 
 ---@class slp.values
 ---@field [integer] string
@@ -102,8 +103,8 @@ function Index.new()
     interface_modules = {},
     interface_aliases = {},
     external_modules = {},
-    headers = {},
-    header_roots = {},
+    headers = PathIndex.new(),
+    module_files = PathIndex.new(),
     types = {},
     namespaces = {},
     count = 0,
@@ -292,6 +293,17 @@ local function link_module(index, path, file, add)
   end
 end
 
+-- Publish filenames with the existing project batches. Literal paths keep
+-- their physical base even when the same package also imports named modules.
+local function module_source(file)
+  if not file or file.library or file.external then return end
+  local operands = Languages.rules_for(file.language).file_paths
+  if not operands then return end
+  for _, spec in ipairs(operands) do
+    if spec.modules then return true end
+  end
+end
+
 -- A library can split a module between a primary file and additional
 -- declarations in subdirectories. Prefer the primary file on a direct jump.
 function Index:interface_paths(spec)
@@ -378,6 +390,9 @@ function Index:replace(path, file, checkpoint)
     end
   end
   Headers.replace(self, path, file)
+  if type(path) == "string" then
+    PathIndex.replace(self.module_files, path, file, module_source(file))
+  end
   if old then
     link_module(self, path, old, false)
     if old.reader then

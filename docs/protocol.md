@@ -236,10 +236,15 @@ as `tag.values.descriptions[spelling]`. Language rules can narrow these
 changing the stored list.
 
 For [relative path completion](rules.md#relative-path-completion), a
-language supplies the destination range, directory and spelling rules.
+language declares [`file_paths`](rules.md#import-operands) for literal
+operands or returns a destination range and `paths` from `word_range`
+for other syntax. The package controls the directory and spelling.
 A worker lists the directory on demand. The list stays in memory briefly
 and creates no symbol records. A package can combine these choices with
 indexed declarations, as EditorConfig does for section names.
+The `imports` rules still determine navigation for a complete import.
+Packages using `modules` also look up filenames published with the
+project index. Header and module candidates have separate inventories.
 
 The indexing worker reads stubs as text and stores symbols in a separate
 library index. It never executes the stubs. Packages can also [map a public

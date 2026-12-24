@@ -2,6 +2,16 @@ local Search = require "plugins.slp.importsearch"
 local Imports = require "plugins.slp.imports"
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "^%s*#include%s*,?%s+",
+      "^%s*#includeagain%s*,?%s+",
+      quotes = "",
+      backslash = true,
+      bare = "[%w_+./\\%-]*",
+      fold = true,
+    },
+  },
   import_search = Search.new {
     literal = Search.members("ahk"),
     files = { "?", "?.ahk", "Lib/?.ahk" },

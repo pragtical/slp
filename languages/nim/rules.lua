@@ -10,6 +10,7 @@ end
 routines[#routines + 1] = { "function", "proc $name$args: $result" }
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = { { "^%s*include%s+", "^%s*import%s+", quotes = '"' } },
   import_search = Search.new {
     packages = require "plugins.slp.languages.nim.nimble",
     env = { "NIM_LIB_PREFIX/lib" },

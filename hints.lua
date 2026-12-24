@@ -16,6 +16,7 @@ local DocComments = require "plugins.slp.doccomments"
 local Icons = require "plugins.slp.icons"
 local Index = require "plugins.slp.index"
 local Headers = require "plugins.slp.headers"
+local PathIndex = require "plugins.slp.pathindex"
 local Paths = require "plugins.slp.paths"
 local Locals = require "plugins.slp.locals"
 local Languages = require "plugins.slp.languages"
@@ -724,12 +725,17 @@ function Hints:complete(view, manual)
   local first, last, phrase, groups
   if
     rules
-    and (rules.contexts or rules.word_range)
+    and (rules.contexts or rules.word_range or rules.file_paths)
     and #doc.selections == 4
     and not doc:has_selection()
   then
-    first, last, phrase, groups =
-      Context.phrase(doc, line, caret, db and db.index)
+    if rules.file_paths then
+      first, last, phrase, groups = Paths.context(rules, doc, line, caret)
+    end
+    if not first then
+      first, last, phrase, groups =
+        Context.phrase(doc, line, caret, db and db.index)
+    end
     if phrase then
       partial, start = doc.lines[line]:sub(first, caret - 1), first
     end
@@ -950,6 +956,17 @@ function Hints:complete(view, manual)
         end
       end
       Paths.complete(items, partial, groups.paths, listing)
+      if groups.paths.module_reference then
+        PathIndex.complete_modules(
+          items,
+          index,
+          path,
+          line,
+          partial,
+          groups.paths,
+          rules
+        )
+      end
     elseif groups and groups.choices then
       for name, help in pairs(groups.choices) do
         if name:sub(1, #partial):lower() == partial:lower() then

@@ -2,6 +2,15 @@ local Imports = require "plugins.slp.imports"
 local Search = require "plugins.slp.importsearch"
 
 local rules = {
+  file_paths = {
+    {
+      "%f[%w_]subdir%s*%(%s*",
+      quotes = "'",
+      directories = true,
+      trailing = "%)%s*$",
+    },
+    { "%f[%w_]files%s*%(%s*", quotes = "'", trailing = "%)%s*$" },
+  },
   import_search = Search.new {
     packages = function(project)
       project.add("subprojects", function(spec)

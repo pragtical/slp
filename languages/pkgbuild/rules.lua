@@ -1,6 +1,7 @@
 local sh = require "plugins.slp.languages.sh.rules"
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = sh.file_paths,
   import_search = sh.import_search,
   loops = sh.loops,
   commands = sh.commands,

@@ -6,6 +6,16 @@ local parse_import =
   Imports.literal('^%s*@?[Cc][Aa][Ll][Ll]%s+"?([%w_./\\\\%-]+)')
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "^%s*@?call%s+",
+      fold = true,
+      quotes = '"',
+      backslash = true,
+      bare = "[%w_+./\\%-]*",
+      reject = "[%%!]",
+    },
+  },
   import_search = Search.new {
     env = { "PATH" },
     literal = true,

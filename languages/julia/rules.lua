@@ -6,6 +6,14 @@ local function module_import(text, add)
 end
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "%f[%w_]include%s*%(%s*",
+      quotes = '"',
+      trailing = "%)%s*$",
+      reject = "%$",
+    },
+  },
   import_search = Search.new {
     packages = require "plugins.slp.languages.julia.depot",
     env = { "JULIA_LOAD_PATH", "HOME/.julia/dev", "USERPROFILE/.julia/dev" },

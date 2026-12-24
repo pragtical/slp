@@ -1,6 +1,14 @@
 local Search = require "plugins.slp.importsearch"
+local Imports = require "plugins.slp.imports"
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "%f[%w_]import%s*%(%s*",
+      quotes = '"',
+      modules = Imports.module_paths("/", ".tau"),
+    },
+  },
   import_search = Search.new { files = { "?.tau" }, relative = true },
   imports = {
     ["name"] = function(text, add)

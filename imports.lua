@@ -200,6 +200,38 @@ function Imports.source(text, add)
   if path then add(path) end
 end
 
+-- Turn a local source path into a module name without evaluating search
+-- paths or loading the module. Try compound suffixes before shorter ones.
+function Imports.module_paths(separator, ...)
+  local suffixes = { ... }
+  return function(paths, partial, quote)
+    if partial:find("[:\\]") then return false end
+    local join = partial:find("/", 1, true) and "/" or separator
+    local pattern = join:gsub("(%W)", "%%%1")
+    local prefix = partial:match("^.*" .. pattern) or ""
+    paths.separator = join
+    paths.prefix = prefix
+    paths.directory = prefix:gsub(pattern, "/")
+    paths.parents = join == "/"
+    paths.format = function(entry, directory)
+      if entry:find(quote, 1, true) or entry:find("[:\\%c]") then return end
+      local name
+      if directory then
+        name = entry:sub(1, -2)
+      else
+        for _, suffix in ipairs(suffixes) do
+          if entry:sub(-#suffix) == suffix then
+            name = entry:sub(1, -#suffix - 1)
+            break
+          end
+        end
+      end
+      if not name or name == "" or name:find(separator, 1, true) then return end
+      return name .. (directory and join or "")
+    end
+  end
+end
+
 function Imports.using(text, add)
   local scope = text:match("^%s*using%s+namespace%s+([%w_:]+)")
     or text:match("^%s*using%s+([%w_.]+)%s*;")

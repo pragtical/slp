@@ -19,6 +19,7 @@ local rules = {
   reference_filter = js.reference_filter,
   embeddings = js.embeddings,
   imports = js.imports,
+  file_paths = js.file_paths,
   symbols = {},
 }
 for k, v in pairs(js.symbols) do

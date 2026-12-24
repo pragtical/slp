@@ -1,6 +1,16 @@
 local Search = require "plugins.slp.importsearch"
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "^%s*import%s+",
+      quotes = '"',
+      reject = ":",
+      format = function(entry)
+        if entry:match("/$") or entry:match("%.buzz$") then return entry end
+      end,
+    },
+  },
   import_search = Search.new {
     env = { "BUZZ_PATH/lib/buzz", "BUZZ_PATH/lib", "BUZZ_PATH" },
     unix = { "/usr/local/lib/buzz", "/usr/lib/buzz" },

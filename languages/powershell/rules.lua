@@ -25,6 +25,16 @@ local parse_import = Imports.literal(
 )
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "^%s*%.%s+",
+      "^%s*import%-module%s+",
+      fold = true,
+      backslash = true,
+      bare = "[%w_+./\\%-]*",
+      reject = "%$",
+    },
+  },
   import_search = Search.new {
     packages = require "plugins.slp.languages.powershell.modules",
     literal = Search.members("psm1", "ps1"),

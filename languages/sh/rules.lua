@@ -108,6 +108,9 @@ local heredoc = [=[<<%-?%s*(["'\\]?)([%w_]+)["']?%s*$]=]
 local function terminator(id) return "^\t*" .. id .. "%s*$" end
 
 local rules = require("plugins.slp.scanners.language").build {
+  file_paths = {
+    { "^%s*source%s+", "^%s*%.%s+", bare = "[%w_+./%-]*", reject = "[$`]" },
+  },
   import_search = Search.new {
     packages = function(project)
       local script = Search.members("sh", "bash", "zsh", "ksh")

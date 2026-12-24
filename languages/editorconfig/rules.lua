@@ -114,8 +114,13 @@ local function section_context(text, first, col, doc, line)
   -- An automatically paired closing bracket makes even a partial name a
   -- declaration. Keep it from outranking the directory being typed.
   local function project(tag)
-    return (tag.path ~= doc.abs_filename or tag.line ~= line)
-      and tag.name:sub(-1) ~= "/"
+    if tag.name:sub(-1) == "/" then return false end
+    if tag.path ~= doc.abs_filename then return true end
+    if tag.line == line then return false end
+    -- A previous completion can have changed this header since the last
+    -- symbol scan. An obsolete exact match would win over a longer path.
+    local _, current = (doc.lines[tag.line] or ""):match(section)
+    return current == tag.name
   end
   local function insert(name, tag)
     local more = tag.kind == "directory"

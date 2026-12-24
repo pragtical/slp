@@ -2,6 +2,14 @@ local Search = require "plugins.slp.importsearch"
 local Imports = require "plugins.slp.imports"
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "%f[%w_]import%s+",
+      quotes = "",
+      bare = "[%w_+./%-]*",
+      configure = function(_, partial) return partial:find("^%.%.?/") ~= nil end,
+    },
+  },
   import_search = Search.new {
     packages = function(project)
       Search.paths(project.getenv("NIX_PATH"), project.platform, function(path)

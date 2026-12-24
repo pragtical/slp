@@ -3,8 +3,135 @@
 local core = require "core"
 local common = require "core.common"
 local thread = require "thread"
+local Scanner = require "plugins.slp.scanner"
 
 local Paths = {}
+
+-- Match only the operand. In particular, an import reference under the
+-- caret still belongs to the language's normal navigation rules.
+local function operand(spec, text, start, col, doc)
+  local marker = text:sub(start, start)
+  local close = spec.delimiters and spec.delimiters[marker]
+  local quotes = spec.quotes or [["']]
+  if marker ~= "" and quotes:find(marker, 1, true) then close = marker end
+  local first, last, closed = start
+  if close then
+    first = start + 1
+    if first > col then return end
+    last = text:find(close, first, true)
+    closed = last ~= nil
+    if not last then
+      last = spec.trailing and text:find(spec.trailing, first)
+        or text:find("[\r\n]", first)
+        or #text + 1
+    end
+  elseif spec.bare then
+    marker = ""
+    last = text:match("^" .. spec.bare .. "()", first)
+  end
+  if not last or col < first or col > last then return end
+  local raw = text:sub(first, last - 1)
+  if spec.reject and raw:find(spec.reject) then return end
+  local partial = text:sub(first, col - 1)
+  local function format(entry, directory)
+    if entry:find("[\\%c]") then return end
+    if close and entry:find(close, 1, true) then return end
+    if not close and not entry:match("^" .. spec.bare .. "$") then return end
+    if spec.reject and entry:find(spec.reject) then return end
+    if spec.directories then return directory and entry:sub(1, -2) end
+    if spec.format then return spec.format(entry, marker) end
+    return entry
+  end
+  local paths = {
+    directory = partial:match("^.*/") or "",
+    parents = not spec.directories,
+    format = format,
+  }
+  if spec.backslash and partial:find("\\", 1, true) then
+    paths.prefix = partial:match("^.*[/\\]") or ""
+    paths.directory = paths.prefix:gsub("\\", "/")
+    paths.parent = "..\\"
+    paths.format = function(entry, directory)
+      local name, help = format(entry, directory)
+      if name then return (name:gsub("/$", "\\")), help end
+    end
+  end
+  local configure = spec.modules or spec.configure
+  if configure and configure(paths, partial, marker, raw) == false then
+    return
+  end
+  if spec.modules then
+    -- A cached import can outlive its spelling between buffer scans.
+    paths.module_reference = function(ref)
+      local source = doc.lines[ref.line]
+      if not source or #source >= 4096 then return false end
+      for quote in quotes:gmatch(".") do
+        if source:find(quote .. ref.spec .. quote, 1, true) then return true end
+      end
+      return false
+    end
+  end
+  if paths.directory:find("^/") or paths.directory:find("[:\\%c]") then
+    return
+  end
+  local function insert(name, tag)
+    if paths.rewrite then name = paths.rewrite(name) end
+    local more = tag.kind == "directory" and not spec.directories
+    local suffix = close or ""
+    local offset = #name + (more and 0 or #suffix)
+    return closed and name or name .. suffix, offset, more
+  end
+  return first, last, "file", { paths = paths, insert = insert }
+end
+
+local function match_operand(rules, doc, line, col, previous)
+  local text = doc.lines[line]
+  local source = previous .. text
+  local folded
+  for _, spec in ipairs(rules.file_paths) do
+    if spec.fold and not folded then folded = source:lower() end
+    for _, pattern in ipairs(spec) do
+      local pos = 1
+      while pos <= col + #previous do
+        local start, stop = (spec.fold and folded or source):find(pattern, pos)
+        if not start or stop >= col + #previous then break end
+        if stop >= #previous and (previous == "" or start <= #previous) then
+          local first, last, kind, groups =
+            operand(spec, text, stop + 1 - #previous, col, doc)
+          if
+            first
+            and not (
+              spec.exclude and source:sub(1, start - 1):find(spec.exclude)
+            )
+          then
+            local row = previous == "" and line or line - 1
+            local role = Scanner.caret(rules, doc, row, start)
+            if
+              role ~= "literal"
+              and role ~= "comment"
+              and role ~= "annotation"
+            then
+              return first, last, kind, groups
+            end
+          end
+        end
+        if pattern:sub(1, 1) == "^" then break end
+        pos = math.max(start + 1, stop + 1)
+      end
+    end
+  end
+end
+
+function Paths.context(rules, doc, line, col)
+  if not rules.file_paths then return end
+  local text = doc.lines[line]
+  if #text >= 4096 then return end
+  local first, last, kind, groups = match_operand(rules, doc, line, col, "")
+  if first then return first, last, kind, groups end
+  if line > 1 and #doc.lines[line - 1] < 4096 and text:find("^%s*%p") then
+    return match_operand(rules, doc, line, col, doc.lines[line - 1])
+  end
+end
 
 local function worker(id, root, directory, ignore, needle)
   local out = require("thread").get_channel(id)
@@ -12,10 +139,16 @@ local function worker(id, root, directory, ignore, needle)
     local match_ignore = require("core.common").match_ignore_rule
     local relative = ""
     local function kind(name)
-      if name == "." or name == ".." or name == ".pragtical" then return end
+      if name == "." or name == ".." or (ignore and name == ".pragtical") then
+        return
+      end
       local path = relative .. name
       local info = system.get_file_info(root .. PATHSEP .. path)
-      if info and not info.symlink and not match_ignore(path, info, ignore) then
+      if
+        info
+        and not info.symlink
+        and (not ignore or not match_ignore(path, info, ignore))
+      then
         return info.type
       end
     end
@@ -66,8 +199,10 @@ local function location(filename, spec)
   local project = core.find_project(filename)
   local root = project and project.path or folder
   local parts = {}
-  for part in folder:sub(#root + 2):gmatch("[^" .. PATHSEP .. "]+") do
-    parts[#parts + 1] = part
+  if not spec.rooted then
+    for part in folder:sub(#root + 2):gmatch("[^" .. PATHSEP .. "]+") do
+      parts[#parts + 1] = part
+    end
   end
   for part in directory:gmatch("[^/]+") do
     if part == ".." then
@@ -92,6 +227,7 @@ function Paths.request(workspace, filename, spec, partial)
     current
     and current.root == root
     and current.directory == directory
+    and current.include_ignored == spec.include_ignored
     and (not current.prefix or needle:sub(1, #current.prefix) == current.prefix)
     and (not current.limited or needle == current.prefix)
     and (current.loading or system.get_time() < current.expires)
@@ -106,14 +242,19 @@ function Paths.request(workspace, filename, spec, partial)
     id,
     root,
     directory,
-    core.get_ignore_file_rules(),
+    not spec.include_ignored and core.get_ignore_file_rules() or false,
     needle
   )
   if not job then
     core.warn("SLP directory search failed: %s", err)
     return
   end
-  local state = { root = root, directory = directory, loading = true }
+  local state = {
+    root = root,
+    directory = directory,
+    include_ignored = spec.include_ignored,
+    loading = true,
+  }
   workspace.paths = state
   core.add_thread(function()
     while workspace.paths == state do
@@ -153,7 +294,12 @@ function Paths.complete(items, partial, spec, listing)
   end
   if spec.patterns then spec.patterns(entries, offer) end
   if spec.parents and listing and listing.directory ~= "" then
-    offer("../", "directory", "Continue in the parent directory.", 120)
+    offer(
+      spec.parent or "../",
+      "directory",
+      "Continue in the parent directory.",
+      120
+    )
   end
   for _, entry in ipairs(entries) do
     if count >= 100 then break end

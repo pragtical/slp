@@ -19,6 +19,14 @@ local each = {
 }
 
 local spec = {
+  file_paths = {
+    {
+      "%f[%w_]require%s*%(?%s*",
+      "%f[%w_]do%s+",
+      reject = "[$@]",
+      trailing = "[);]+%s*$",
+    },
+  },
   import_search = Search.new {
     packages = function(project) project.add("local/lib/perl5") end,
     env = {

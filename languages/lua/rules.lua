@@ -27,6 +27,20 @@ comments.tags.field.target = function(tag, add, tags)
 end
 
 local rules = {
+  file_paths = {
+    {
+      "%f[%w_]dofile%s*%(?%s*",
+      "%f[%w_]loadfile%s*%(?%s*",
+      exclude = "[.:]$",
+      trailing = "%)%s*$",
+    },
+    {
+      "%f[%w_]require%s*%(?%s*",
+      exclude = "[.:]$",
+      trailing = "%)%s*$",
+      modules = Imports.module_paths(".", ".lua"),
+    },
+  },
   import_search = require("plugins.slp.languages.lua.search") {
     "?.lua",
     "?/init.lua",

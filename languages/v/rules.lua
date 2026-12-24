@@ -21,6 +21,9 @@ local function exports(symbols, lines)
 end
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    { "%$embed_file%s*%(%s*", trailing = "%)%s*$", reject = "[$@]" },
+  },
   import_search = Search.new {
     exports = exports,
     env = {

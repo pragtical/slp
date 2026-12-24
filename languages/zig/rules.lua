@@ -18,6 +18,14 @@ local function captures(s, _, bind)
 end
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "@import%s*%(%s*",
+      "@embedFile%s*%(%s*",
+      quotes = '"',
+      trailing = "[);]+%s*$",
+    },
+  },
   import_search = Search.new {
     packages = require "plugins.slp.languages.zig.packages",
     literal = Search.members("zig"),

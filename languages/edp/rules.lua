@@ -9,6 +9,7 @@ end
 conditionals["elseif"] = "branch"
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = { { "^%s*include%s+", quotes = '"' } },
   import_search = Search.new {
     env = { "FF_INCLUDEPATH" },
     unix = { "/usr/local/lib/ff++/idp", "/usr/lib/ff++/idp" },

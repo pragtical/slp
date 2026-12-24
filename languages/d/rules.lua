@@ -9,6 +9,9 @@ local each = {
 }
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    { "%f[%w_]import%s*%(%s*", quotes = '"', trailing = "[);]+%s*$" },
+  },
   import_search = Search.new {
     packages = require "plugins.slp.languages.d.dub",
     unix = { "/usr/local/include/d", "/usr/include/d" },

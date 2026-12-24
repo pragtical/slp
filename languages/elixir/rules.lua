@@ -5,6 +5,14 @@ local Strings = require "plugins.slp.scanners.strings"
 local parse_import = Imports.literal("^%s*%w+%s+([%w_.]+)")
 
 local spec = {
+  file_paths = {
+    {
+      "%f[%w_]Code%.require_file%s*%(?%s*",
+      "%f[%w_]Code%.compile_file%s*%(?%s*",
+      quotes = '"',
+      reject = "#%{",
+    },
+  },
   import_search = Search.new {
     packages = require "plugins.slp.languages.elixir.mix",
     env = { "ELIXIR_HOME/lib/elixir" },

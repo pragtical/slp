@@ -19,6 +19,7 @@ Start with [installation](../README.md#install), then open the
 | Complete command options and subcommands or import help from a trusted program | [Command help](libraries.md#command-help) and [command rules](rules.md#command-invocations) |
 | Find installed headers, packages and modules or configure a tool | [Installed library guide](imports.md) and [import search rules](rules.md#installed-library-search) |
 | Complete and navigate LuaLS types, fields and return values | [Lua annotations](lua.md) |
+| Complete local files in imports or ignore patterns | [Local imports](examples.md#local-imports) and [ignore files](examples.md#ignore-files) |
 | Complete sections, properties and values in `.editorconfig` | [EditorConfig](examples.md#editorconfig) |
 | Complete local Markdown links and images | [Markdown links](examples.md#markdown-links) |
 | Understand project indexing, cache reuse and the SQLite schema | [Project symbol database](database.md) |
@@ -30,7 +31,7 @@ Start with [installation](../README.md#install), then open the
 | --- | --- |
 | Understand how language definitions, symbols and stubs fit together | [Scriptable Language Protocol](protocol.md) |
 | Configure file associations, operators and vocabulary | [Language definitions](definitions.md) |
-| Offer files and folders in a language package | [Relative path completion](rules.md#relative-path-completion) |
+| Offer files and folders in a language package | [Import operands](rules.md#import-operands) and [relative path completion](rules.md#relative-path-completion) |
 | Write library stubs with overloads, import hints, Markdown help and value choices | [Library interfaces](libraries.md) |
 | Regenerate compiler and manual interfaces | [Library sources](library-sources.md) |
 | Offer documentation tags, examples and names from the next declaration | [Documentation completion](rules.md#documentation-completion) |

@@ -5,6 +5,13 @@ local package_import =
   Imports.literal("^%s*%w+%s*%(%s*['\"]?([%w_.]+)['\"]?%s*[),]")
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "%f[%w_.]source%s*%(%s*",
+      "%f[%w_.]sys%.source%s*%(%s*",
+      trailing = "%)%s*$",
+    },
+  },
   import_search = Search.new {
     packages = function(project)
       for _, version in ipairs(project.dirs("renv/library")) do

@@ -2,6 +2,18 @@ local Search = require "plugins.slp.importsearch"
 local Imports = require "plugins.slp.imports"
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "^%s*",
+      quotes = "",
+      bare = "[%w_+./%-]*",
+      reject = "^%-",
+      configure = function(_, partial) return partial ~= "" end,
+      format = function(entry)
+        if entry:match("/$") or entry:match("%.hxml$") then return entry end
+      end,
+    },
+  },
   import_search = Search.new {
     packages = require "plugins.slp.languages.haxe.haxelib",
     literal = true,

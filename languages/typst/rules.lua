@@ -2,6 +2,7 @@ local Search = require "plugins.slp.importsearch"
 local Imports = require "plugins.slp.imports"
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = { { "#import%s+", "#include%s+", quotes = '"', reject = "^@" } },
   import_search = Search.new {
     packages = require "plugins.slp.languages.typst.packages",
     literal = true,

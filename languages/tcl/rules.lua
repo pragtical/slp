@@ -25,6 +25,15 @@ local each = {
 }
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "^%s*source%s+",
+      quotes = '"',
+      delimiters = { ["{"] = "}" },
+      bare = "[%w_+./%-]*",
+      reject = "[$%[]",
+    },
+  },
   import_search = Search.new {
     literal = true,
     files = { "?" },

@@ -1,6 +1,14 @@
 local Search = require "plugins.slp.importsearch"
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = {
+    {
+      "%f[%w_]import%s+",
+      "%f[%w_]export%s+",
+      "%f[%w_]part%s+",
+      reject = "[$:]",
+    },
+  },
   import_search = Search.new {
     packages = require "plugins.slp.languages.dart.pub",
     literal = Search.members("dart"),

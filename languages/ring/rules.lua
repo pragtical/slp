@@ -8,6 +8,7 @@ end
 local each = { separators = { ["in"] = true } }
 
 return require("plugins.slp.scanners.language").build {
+  file_paths = { { "^%s*load%s+", fold = true, quotes = '"' } },
   import_search = Search.new {
     packages = function(project)
       project.add("bin")

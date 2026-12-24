@@ -8,6 +8,9 @@ local parse_import = Imports.literal(
 )
 
 local rules = require("plugins.slp.scanners.language").build {
+  file_paths = {
+    { "^%s*[%%%.]?include%s+", fold = true, bare = "[%w_+./%-]*" },
+  },
   import_search = Search.new {
     literal = true,
     files = { "?" },
