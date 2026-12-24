@@ -221,8 +221,8 @@ positions, including repeated calls on a single line. Conditional labels in
 
 ## Delete symbol databases
 
-Use the command palette or **Tools → SLP**. Confirm the operation
-in Pragtical's dialog or press Escape to cancel.
+Use the command palette or **Tools → Scriptable Language Protocol**.
+Confirm the operation in Pragtical's dialog or press Escape to cancel.
 
 - **Delete Current Project Symbol Database** removes all languages for
   the project reported by Pragtical for the active document. The dialog

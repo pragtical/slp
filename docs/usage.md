@@ -22,7 +22,8 @@ definitions or library stubs, run **Reload Language Definitions**.
 
 ## Shortcuts
 
-Open **Tools → SLP** or use the command palette for the full command list.
+Open **Tools → Scriptable Language Protocol** or use the command palette
+for the full command list.
 Keep Pragtical's Autocomplete plugin enabled for **Complete**.
 
 | Action | Default shortcut |
@@ -292,8 +293,9 @@ SLP also follows imports into [installed libraries](imports.md), including
 
 Bundled libraries work offline. To add extra names and signatures, open a
 source file and run **SLP: Get Tags** from the command palette or
-choose **Tools → SLP → Get Tags**. The picker lists matching DevDocs
-versions, Geany tag files and any sources configured for the active language.
+choose **Tools → Scriptable Language Protocol → Get Tags**. The picker
+lists matching DevDocs versions, Geany tag files and any sources configured
+for the active language.
 The command fetches catalog metadata. Choose a source to download it, or
 cancel to leave your installations unchanged.
 

@@ -27,8 +27,9 @@ Use a Pragtical build that supports module version 3.16 and includes native
    matching files in the background.
 
 Press **Ctrl+Space** for completion, **Alt+D** to jump to a definition
-or **Alt+S** to search the document's symbols. Open **Tools → SLP** for
-call hierarchy, reference search and rename preview.
+or **Alt+S** to search the document's symbols. Open
+**Tools → Scriptable Language Protocol** for call hierarchy, reference
+search and rename preview.
 
 ## Documentation
 

@@ -369,7 +369,7 @@ item(
 )
 item("delete-all-symbol-databases", "Delete All Symbol Databases...")
 core.menu_view:register({ "tools" }, {
-  { id = "slp", text = "SLP", items = menu },
+  { id = "slp", text = config.plugins.slp.config_spec.name, items = menu },
 }, "slp")
 
 if config.plugins.contextmenu ~= false then

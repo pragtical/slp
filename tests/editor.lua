@@ -349,13 +349,17 @@ void assembly(void) { asm("nop"); }
     )
   end
 
+  test.test("shows the full plugin name in Tools and Settings", function()
+    local name = "Scriptable Language Protocol"
+    test.equal(config.plugins.slp.config_spec.name, name)
+    local menu = core.menu_view.registrations.slp.entries[1]
+    test.equal(menu.id, "slp")
+    test.equal(menu.text, name)
+  end)
+
   test.test(
     "opts into the right panel and switches back without stealing focus",
     function(ctx)
-      test.equal(
-        config.plugins.slp.config_spec.name,
-        "Scriptable Language Protocol"
-      )
       local option
       for _, spec in ipairs(workspace.options.config_spec) do
         if spec.path == "show_symbols" then option = spec end
