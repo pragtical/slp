@@ -51,18 +51,21 @@ config.plugins.slp = common.merge({
       path = "autocomplete",
       type = "toggle",
       default = true,
+      description = "Suggest completions as you type. When disabled, use the Complete command.",
     },
     {
       label = "Automatic signature help",
       path = "signature_help",
       type = "toggle",
       default = true,
+      description = "Show function parameters and highlight the current argument as you type a call.",
     },
     {
       label = "Mouse hover",
       path = "mouse_hover",
       type = "toggle",
       default = true,
+      description = "Show symbol information when you pause the pointer over a name.",
     },
     {
       label = "Show Symbols in Right Panel",

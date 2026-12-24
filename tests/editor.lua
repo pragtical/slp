@@ -373,6 +373,12 @@ void assembly(void) { asm("nop"); }
     test.equal(menu.text, name)
   end)
 
+  test.test("describes every option in Settings", function()
+    for _, option in ipairs(config.plugins.slp.config_spec) do
+      test.match(option.description or "", "%S", option.path)
+    end
+  end)
+
   test.test(
     "opts into the right panel and switches back without stealing focus",
     function(ctx)
