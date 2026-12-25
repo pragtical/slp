@@ -1,5 +1,6 @@
 ---Parse C declarations, preprocessor directives and header imports.
 
+local Access = require "plugins.slp.analysis.access"
 local Imports = require "plugins.slp.analysis.imports"
 local Locals = require "plugins.slp.analysis.locals"
 local braces = require "plugins.slp.scanners.braces"
@@ -85,6 +86,7 @@ rules.reference_imports = { macro = true }
 rules.type_first = true
 local instance =
   { receiver = "instance", valid_receiver = rules.pointer_access }
+rules.allow_bare = Access.explicit_members
 rules.accessors = { ["."] = instance, ["->"] = instance }
 rules.revision = 1
 rules.conditionals = require "plugins.slp.languages.c.conditionals"

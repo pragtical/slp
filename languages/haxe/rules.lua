@@ -1,5 +1,6 @@
 ---Configure Haxe declarations and installed library lookup.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 
 ---A map iteration uses an arrow between the key and value.
@@ -107,6 +108,7 @@ return require("plugins.slp.scanners.language").build {
   constructors = { "^new%s+([%w_.]+)" },
   package_keyword = "package",
   doc_comments = require("plugins.slp.languages.java.comments") {},
+  allow_bare = Access.implicit_members,
   name = "Haxe",
   style = "code",
   comment = "//",

@@ -1,5 +1,6 @@
 ---Describe Ruby declarations, imports and interpolated expressions.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local Strings = require "plugins.slp.scanners.strings"
 local Imports = require "plugins.slp.analysis.imports"
@@ -166,6 +167,7 @@ local spec = {
       },
     },
   },
+  allow_bare = Access.implicit_members,
   name = "Ruby",
   style = "code",
   literals = {

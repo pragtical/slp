@@ -60,7 +60,31 @@ in the project.
 | `{ item: T, next?: { name: string } }` | Named fields and nested records |
 | `fun(key: string, flag?: boolean): T` | The signature and result of a typed function or field |
 | `Box<T>`, `fun<T>(value: T): T` | Type arguments from a specialization or call |
-| `"auto" \| "manual"` | Literal argument choices, including completion inside quotes |
+| `"auto" \| "manual"` | Literal choices in arguments and comparisons, including inside quotes |
+
+## Completing comparisons
+
+With the caret between the quotes in `if type(value) == "" then`, SLP
+offers the eight [standard Lua type names](https://www.lua.org/manual/5.5/manual.html#pdf-type).
+Choose `nil` here to insert the string `"nil"`. The same lookup works with
+`~=`, annotated variables and the first result of a call.
+
+Declare alternatives in your own code with a literal union, an alias or
+an enum. For example, typing `re` between the quotes below offers `ready`
+with its description.
+
+```lua
+---@alias State
+---| '"ready"' # The next job can start.
+---| '"busy"' # A job is still running.
+
+---@return State
+function queue.state() end
+
+if queue.state() == "" then
+  queue.start()
+end
+```
 
 A plain `table` value keeps its own fields. The functions of the global
 `table` library do not become methods on every Lua table.
@@ -71,7 +95,7 @@ A plain `table` value keeps its own fields. The functions of the global
 | --- | --- |
 | `@class`, `@field` | Index standalone and bound classes, bases, optional fields, typed indexes, methods and field documentation. An `(exact)` declaration filters later undeclared field writes on the same binding. |
 | `@private`, `@protected`, `@package` | Limit member visibility to the class, its descendants or the declaring file as appropriate. The same scopes and `public` can precede a field name. |
-| `@alias`, `@enum` | Follow aliases. Suggest literal alternatives, multiline `---\|` entries with descriptions, enum values and `(key)` names at argument sites. |
+| `@alias`, `@enum` | Follow aliases. Suggest literal alternatives, multiline `---\|` entries with descriptions, enum values and `(key)` names in arguments and comparisons. |
 | `@param`, `@vararg`, `@return` | Attach argument types and help, optional parameters and separate positional results. Prefer `@param ...` for variadic arguments. |
 | `@type`, `@cast`, `@as` | Type a declaration, refine a binding as of a particular line, or assert an expression type with an inline long comment. Casts accept replacement, addition and subtraction. |
 | `@generic` | Bind class, alias, method and function type variables. Explicit parameter bounds and backtick captures can identify a result type. |

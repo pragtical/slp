@@ -1,5 +1,6 @@
 ---Describe Zig imports, loop captures and embedded assembly.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local assembly = require("plugins.slp.languages.assembly_x86.rules").inline
 local Loops = require "plugins.slp.scanners.loops"
@@ -166,6 +167,7 @@ return require("plugins.slp.scanners.language").build {
       },
     },
   },
+  allow_bare = Access.implicit_members,
   name = "Zig",
   style = "code",
   comment = "//",

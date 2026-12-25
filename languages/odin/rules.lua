@@ -1,5 +1,6 @@
 ---Describe Odin source imports and package declarations.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local assembly = require("plugins.slp.languages.assembly_x86.rules").inline
 
@@ -68,6 +69,7 @@ return require("plugins.slp.scanners.language").build {
   imports = { import = true },
   directory_modules = true,
   package_keyword = "package",
+  allow_bare = Access.explicit_members,
   name = "Odin",
   style = "code",
   comment = "//",

@@ -1,5 +1,6 @@
 ---Describe Scala declarations and module lookup.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
@@ -93,6 +94,7 @@ return require("plugins.slp.scanners.language").build {
       "/** @example parse(input) */",
     },
   },
+  allow_bare = Access.implicit_members,
   name = "Scala",
   style = "code",
   comment = "//",

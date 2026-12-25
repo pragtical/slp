@@ -109,8 +109,13 @@ An unconditional reassignment replaces those choices.
 
 ## Symbol documentation
 
-Use **Alt+A** to inspect a symbol or **Alt+Shift+A** to keep its Markdown
-documentation open in a tab. The tab includes available overloads,
+Hover over a name or press **Alt+A** to inspect its signature, documented
+return type and description. When the editor has a syntax for the document,
+SLP uses its colors for code in the popup. For example, inspecting Lua's
+`type` shows the same names offered in [comparisons](lua.md#completing-comparisons).
+
+Use **Alt+Shift+A** to keep the Markdown documentation open in a tab.
+The tab includes available overloads,
 parameter help, examples, imports and source locations. Invoking the command
 again on the same declaration refreshes its tab. These tabs last until
 closed or until Pragtical exits.

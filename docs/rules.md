@@ -1476,6 +1476,18 @@ for an import's full name, including the original name of an alias. Both
 use dots as separators. Member operators, variable prefixes, import paths
 and inferred namespace segments keep their own rules.
 
+Use `Access.explicit_members` from [analysis/access.lua](../analysis/access.lua)
+when fields and methods require a receiver. It also accepts the member at
+its declaration and through a matching import. For languages with an
+implicit receiver, `Access.implicit_members` also checks the caller's type,
+its ancestors and opened scopes. Both helpers work with `allow_bare` in
+completion, symbol information, navigation and signature help.
+
+For example, in [Lua](../languages/lua/rules.lua) a field named `type`
+in a table cannot shadow the global `type(value)` call. The lookup for
+`math.type(value)` uses the qualified receiver. A local function named
+`type` takes precedence from its declaration onward.
+
 For example, [PHP](../languages/php/rules.lua) follows the
 [PHP name resolution rules](https://www.php.net/manual/en/language.namespaces.rules.php)
 for a bare function. Inside `namespace App`, `date()` can call a function
@@ -1921,14 +1933,18 @@ docstring after a declaration. The extraction limits are in
 [documentation.lua](../protocol/documentation.lua). Keep an explicit source type
 when an annotation disagrees with it.
 
-Completion descriptions use `Documentation.code(language, text)` for
-source snippets. It returns a fenced Markdown block with the lowercased
-language name and replaces spaces with hyphens. Pragtical's MarkdownView
-selects a highlighter by extension or syntax name. A package can implement
-`rules.code_fence(text)` to return a different identifier for a snippet.
-Return nil for the default. The [PHP rules](../languages/php/rules.lua)
-use `phps` for bare declarations and `php` for source starting with an
-opening tag. Both paths preserve the source exactly.
+Use `rules.code_fence(text)` to choose the syntax for standalone code in
+completion descriptions, documentation tabs, hover, symbol information
+and parameter hints. The callback receives the snippet and returns a
+file extension, or nil for the default language identifier. For example,
+the [PHP rules](../languages/php/rules.lua) select `phps` for a bare signature
+and `php` for a declaration that starts with an opening tag. The `phps`
+grammar starts directly in PHP mode, so the popup can show the original
+declaration without inserting `<?php`.
+
+`Documentation.code(language, text)` wraps the source in a Markdown fence.
+Floating hints use the same identifier to look up an editor syntax and
+fall back to the document's syntax if the editor has no matching extension.
 
 Keep prose, parameter lists and source locations outside the fence.
 Pass prose from source comments through `Documentation.markdown(text)`

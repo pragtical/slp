@@ -1,5 +1,6 @@
 ---Describe C# members, namespace imports and interpolated strings.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local Imports = require "plugins.slp.analysis.imports"
 local c = require "plugins.slp.languages.c.rules"
@@ -315,6 +316,7 @@ return require("plugins.slp.scanners.language").build {
       },
     },
   },
+  allow_bare = Access.implicit_members,
   name = "C#",
   style = "typed",
   comment = "//",

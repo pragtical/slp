@@ -576,9 +576,23 @@ void render() {
     end
   )
 
+  ---Use a global declaration for tests of unqualified completion and fallback
+  ---words. Member completion has its own receiver and replacement range.
+  ---@param ctx table
+  local function global_area(ctx)
+    write(ctx.other, "function calculateArea(w,h) return w * h end\n")
+    workspace:rebuild()
+    await(
+      function()
+        return not workspace.scan and workspace.index.names.calculateArea
+      end
+    )
+  end
+
   test.test(
     "distinguishes SLP completions from text even with Hide Info enabled",
     function(ctx)
+      global_area(ctx)
       local ac = slp.hints.autocomplete
       local normal = ac.icons.normal
       ctx.doc:set_selection(1, 1)
@@ -586,8 +600,8 @@ void render() {
       core.root_view:on_text_input("calculateAr")
       local item = ac.map.slp.items[1]
       test.equal(item.text, "calculateArea")
-      test.equal(item.info, "Method")
-      test.contains(ac.icons[item.icon].char, "Method")
+      test.equal(item.info, "Function")
+      test.contains(ac.icons[item.icon].char, "Function")
       test.ok(ac.icons[item.icon].char ~= normal.char)
       test.ok(config.plugins.autocomplete.hide_info)
       ac.close()
@@ -605,6 +619,7 @@ void render() {
   test.test(
     "orders tagged completions before shorter words and keeps word fallbacks",
     function(ctx)
+      global_area(ctx)
       local ac = slp.hints.autocomplete
       ac.add {
         name = "slp_test_words",
@@ -632,6 +647,7 @@ void render() {
   test.test(
     "retains an exact automatic match with metadata and accepts it without editing",
     function(ctx)
+      global_area(ctx)
       local ac = slp.hints.autocomplete
       ac.add {
         name = "slp_test_words",
@@ -643,14 +659,14 @@ void render() {
       core.root_view:on_text_input("a")
       local item = ac.map.slp.items[1]
       test.equal(item.text, "calculateArea")
-      test.equal(item.info, "Method")
+      test.equal(item.info, "Function")
       test.contains(item.desc, "library file.lua")
       local before = ctx.doc:get_change_id()
       test.ok(command.perform("autocomplete:complete"))
       test.equal(ctx.doc:get_change_id(), before)
       test.not_ok(ac.is_open())
       run("complete")
-      test.equal(ac.map_manually.slp.items[1].info, "Method")
+      test.equal(ac.map_manually.slp.items[1].info, "Function")
       test.ok(command.perform("autocomplete:complete"))
       test.equal(ctx.doc:get_change_id(), before)
     end
@@ -3004,6 +3020,208 @@ void launch(struct Task *task) {}
     return names
   end
 
+  test.test("completes literal results in Lua comparisons", function(ctx)
+    write(
+      ctx.other,
+      [=[---@alias Side
+---| '"left"' # Left edge
+---| '"right"' # Right edge
+---@return Side
+function currentSide() end
+---@return "ready" | "busy", "unrelated"
+function status() end
+---@enum(key) Mode
+Mode = { FIXED = 1, FLEXIBLE = 2 }
+---@return Mode
+function currentMode() end
+]=]
+    )
+    local doc = ctx.doc
+    doc:insert(
+      1,
+      1,
+      [=[if type(options) == "" then end
+if type(options)~='ta' then end
+if math.type(coerce(")")) == "" then end
+if io.type(handle) == "cl" then end
+if coroutine.status(co) ~= "" then end
+if currentSide() == "" then end
+if status() == "" then end
+---@type Side
+local side
+if side ~= "" then end
+local kind = type(options)
+if kind == "" then end
+if type(options) ==
+local unrelated = ""
+if tostring(options) == "" then end
+-- type(options) == ""
+local function type(v) end
+if type(options) == "" then end
+if currentMode() == "" then end
+local prose = 'type(options) == "'
+if math.type(value) ==
+if io.type(file) == "closed file" then end
+]=]
+    )
+    workspace:rebuild()
+    await(
+      function()
+        return not workspace.scan
+          and workspace.index.files[ctx.other]
+          and workspace.index.files[ctx.path].buffer
+          and workspace.libraries:get(doc)
+      end
+    )
+    local ac = slp.hints.autocomplete
+    ---Open the native menu inside a string or at an unquoted comparison.
+    ---@param line integer
+    local function complete(line)
+      ac.close()
+      local caret = doc.lines[line]:find("[\"'] then")
+        or doc.lines[line]:find("[\"']%s*$")
+        or #doc.lines[line]
+      doc:set_selection(line, caret)
+      run("complete")
+      if ac.map_manually.slp then return suggestions() end
+      return {}
+    end
+    local choices = complete(1)
+    for _, name in ipairs {
+      "nil",
+      "number",
+      "string",
+      "boolean",
+      "table",
+      "function",
+      "thread",
+      "userdata",
+    } do
+      test.ok(choices[name], name)
+    end
+    test.is_nil(choices.leaf)
+    test.is_nil(choices.widget)
+    test.is_nil(choices.float)
+    test.is_nil(choices.file)
+    test.ok(complete(2)["table"])
+    test.ok(command.perform("autocomplete:complete"))
+    test.equal(doc.lines[2], "if type(options)~='table' then end\n")
+    choices = complete(3)
+    test.ok(choices.integer and choices.float)
+    test.is_nil(choices["table"])
+    test.ok(complete(4)["closed file"])
+    test.ok(complete(5).suspended)
+    test.contains(complete(6).left.desc, "Left edge")
+    test.ok(complete(7).ready)
+    test.is_nil(suggestions().unrelated)
+    test.ok(complete(10).right)
+    test.ok(complete(12).number)
+    test.ok(complete(13)['"number"'])
+    for _, row in ipairs { 14, 15, 16, 18 } do
+      test.is_nil(complete(row).number)
+    end
+    test.ok(complete(19).FIXED)
+    test.is_nil(complete(20).number)
+    test.ok(complete(21)["nil"])
+    ac.close()
+    doc:set_selection(22, assert(doc.lines[22]:match("()osed file")))
+    run("complete")
+    test.ok(command.perform("autocomplete:complete"))
+    test.equal(doc.lines[22], 'if io.type(file) == "closed file" then end\n')
+    local first = assert(doc.lines[1]:find('""'))
+    doc:remove(1, first, 1, first + 2)
+    doc:set_selection(1, first)
+    core.root_view:on_text_input('"')
+    test.ok(suggestions().table)
+  end)
+
+  test.test("keeps table members out of Lua global call hints", function(ctx)
+    write(
+      ctx.other,
+      [=[---@alias core.node.type "leaf" | "hsplit" | "vsplit"
+DiffView = {}
+---@enum plugins.diffview.view.type
+DiffView.type = { TEXT = "text", BINARY = "binary" }
+]=]
+    )
+    local doc = ctx.doc
+    doc:insert(
+      1,
+      1,
+      [[local options = {
+  type = true,
+}
+local Widget = {}
+function Widget.type(widget) end
+local name = type
+local kind = Widget.type
+local function type(custom) end
+local shadow = type
+local mode = DiffView.type
+---@type core.node.type
+local node
+]]
+    )
+    workspace:rebuild()
+    await(
+      function()
+        return not workspace.scan
+          and workspace.index.files[ctx.other]
+          and workspace.index.files[ctx.path].change_id == doc:get_change_id()
+          and workspace.libraries:get(doc)
+      end
+    )
+    doc:set_selection(6, #doc.lines[6] - 2)
+    run("show-symbol-info")
+    local rows = slp.hints.rows
+    test.equal(rows[1].text, "type(v: any)")
+    test.contains(rows[2].text, '"nil"')
+    local text = {}
+    for _, row in ipairs(rows) do
+      text[#text + 1] = row.text
+    end
+    local popup = table.concat(text, " ")
+    test.contains(popup, '"userdata"')
+    test.contains(popup, "Lua type name")
+    test.contains(rows[#rows].text, "Built-ins")
+    ctx.view:invalidate_visual_lines(1)
+    local x, y = ctx.view:get_line_screen_position(6, #doc.lines[6] - 2)
+    slp.hints:info(ctx.view, { x = x, y = y + 1 })
+    test.equal(slp.hints.mode, "hover")
+    test.equal(slp.hints.rows[2].text, rows[2].text)
+    run("show-symbol-info-in-tab")
+    local tab = core.active_view
+    test.contains(tab:get_text(), '"userdata"')
+    test.contains(tab:get_text(), "Lua type name")
+    core.root_view:open_doc(doc)
+    close_tab(tab)
+    doc:set_selection(6, #doc.lines[6] - 4, 6, #doc.lines[6])
+    run("show-symbol-info")
+    test.equal(slp.hints.rows[1].text, "type(v: any)")
+    doc:set_selection(6, #doc.lines[6])
+    core.root_view:on_text_input("(")
+    test.equal(slp.hints.mode, "signature")
+    test.ok(slp.hints.floating_visible)
+    test.equal(slp.hints.rows[1].parameter, "v: any")
+    core.root_view:on_text_input("options)")
+    doc:set_selection(2, 4)
+    run("show-symbol-info")
+    test.equal(slp.hints.rows[1].text, "options.type")
+    doc:set_selection(7, #doc.lines[7])
+    core.root_view:on_text_input("(")
+    test.equal(slp.hints.rows[1].parameter, "widget")
+    core.root_view:on_text_input("options)")
+    doc:set_selection(9, #doc.lines[9])
+    core.root_view:on_text_input("(")
+    test.equal(slp.hints.rows[1].parameter, "custom")
+    doc:set_selection(10, #doc.lines[10] - 1)
+    run("show-symbol-info")
+    test.equal(slp.hints.rows[1].text, "DiffView.type")
+    doc:set_selection(11, #doc.lines[11] - 2)
+    run("show-symbol-info")
+    test.equal(slp.hints.rows[1].text, "core.node.type")
+  end)
+
   test.test(
     "indexes a Maven source JAR and jumps to a clean buffer",
     function(ctx)
@@ -3473,6 +3691,49 @@ class Main {}
       run("go-back")
     end)
   end
+
+  test.test(
+    "highlights standalone signatures using the package code fence",
+    function(ctx)
+      local syntax = require "core.syntax"
+      -- Simulate an editor that starts in markup, with a separate code syntax.
+      syntax.add {
+        name = "Standalone test",
+        files = { "%.phps$" },
+        patterns = {
+          { pattern = "%$[%w_]+", type = "variable" },
+          { pattern = "[%w_]+%f[(]", type = "function" },
+          { pattern = "[%w_]+", type = "symbol" },
+        },
+      }
+      local rows
+      local ok, err = pcall(function()
+        slp.hints:display(ctx.view, 1, 1, {
+          {
+            language = "PHP",
+            kind = "method",
+            name = "printStats",
+            scope = "Jaris.Site",
+            signature = '(string $from="")',
+            typeref = "void",
+            path = "Site.php",
+            line = 852,
+          },
+        }, "hover")
+        rows = slp.hints.rows
+      end)
+      table.remove(syntax.items)
+      test.ok(ok, err)
+      test.equal(rows[1].text, [[Jaris\Site::printStats(string $from="")]])
+      test.contains(rows[1].result, "void")
+      local colors = {}
+      for _, kind, token in require("core.tokenizer").each_token(rows[1].tokens) do
+        colors[token:match("%S+")] = kind
+      end
+      test.equal(colors.printStats, "function")
+      test.equal(colors["$from"], "variable")
+    end
+  )
 
   test.test(
     "uses namespace and member operators consistently in PHP help",

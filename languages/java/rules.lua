@@ -1,5 +1,6 @@
 ---Describe Java imports, typed members and documentation targets.
 
+local Access = require "plugins.slp.analysis.access"
 local Imports = require "plugins.slp.analysis.imports"
 local Search = require "plugins.slp.libraries.importsearch"
 
@@ -127,6 +128,7 @@ return require("plugins.slp.scanners.language").build {
   constructors = { "^new%s+([%w_.]+)" },
   package_keyword = "package",
   doc_comments = comments,
+  allow_bare = Access.implicit_members,
   name = "Java",
   style = "typed",
   comment = "//",

@@ -1,5 +1,6 @@
 ---Recognize Kotlin type blocks and named call arguments.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local Locals = require "plugins.slp.analysis.locals"
 
@@ -195,6 +196,7 @@ return require("plugins.slp.scanners.language").build {
       "/** @sample examples.parse */",
     },
   },
+  allow_bare = Access.implicit_members,
   name = "Kotlin",
   style = "code",
   comment = "//",

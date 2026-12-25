@@ -468,6 +468,9 @@ end
 function Doc.callable(doc, s, tag)
   if doc.results then
     tag.typeref = doc.results[1].typeref
+    if doc.results[1].details then
+      doc.info.result_details = doc.results[1].details
+    end
     if tag.typeref:find("{", 1, true) then
       doc.info.location =
         { line = doc.results[1].line, col = doc.results[1].col }

@@ -1,5 +1,6 @@
 ---Configure typed shader declarations and GLSL preprocessing.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local c = require "plugins.slp.languages.c.rules"
 
@@ -35,6 +36,7 @@ return require("plugins.slp.scanners.language").build {
   reference_roles = c.reference_roles,
   reference_imports = c.reference_imports,
   doc_comments = c.doc_comments,
+  allow_bare = Access.explicit_members,
   name = "GLSL",
   style = "typed",
   control = "return if else do switch while for sizeof case discard",

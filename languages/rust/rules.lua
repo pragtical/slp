@@ -1,5 +1,6 @@
 ---Describe Rust modules, local bindings and format arguments.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local Imports = require "plugins.slp.analysis.imports"
 local assembly = require("plugins.slp.languages.assembly_x86.rules").inline
@@ -156,6 +157,7 @@ return require("plugins.slp.scanners.language").build {
   generics = true,
   bases = { extends = true, implements = true },
   receiver_parameters = { self = true },
+  allow_bare = Access.explicit_members,
   display = { static = "::" },
   ---An associated function is callable through a value only if its
   ---first argument is a self parameter. Type::method takes it explicitly.

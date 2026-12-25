@@ -65,7 +65,7 @@ function io.tmpfile() end
 ---**Lua 5.1–5.5**
 ---Distinguish open files, closed files and other values.
 ---@param file any
----@return string?
+---@return "file" | "closed file" | nil
 function io.type(file) end
 
 ---**Lua 5.1–5.5**

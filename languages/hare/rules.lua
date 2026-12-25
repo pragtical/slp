@@ -1,5 +1,6 @@
 ---Describe Hare declarations and module paths.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
@@ -24,6 +25,7 @@ return require("plugins.slp.scanners.language").build {
     },
   },
   imports = { use = true },
+  allow_bare = Access.explicit_members,
   name = "Hare",
   style = "code",
   comment = "//",

@@ -312,8 +312,8 @@ function rules.prepare_interface(lines, comments)
   end
 end
 
----Pragtical's .php syntax starts in HTML. Bare declarations can go
----straight to the PHP Source syntax registered for .phps files.
+---Pragtical's .php syntax starts in HTML. Use PHP Source for standalone
+---signatures and return types in both Markdown and floating hints.
 ---@param text string
 function rules.code_fence(text)
   if not text:match("^%s*<%?") then return "phps" end
@@ -598,13 +598,7 @@ end
 ---@param query slp.query
 ---@param binding? slp.binding
 function rules.allow_bare(tag, query, binding)
-  if object_member(tag) then
-    -- Keep symbol information available on the declaration itself.
-    return tag.path == query.path
-      and tag.line == query.line
-      and tag.col ~= nil
-      and tag.col + #tag.name == query.col
-  end
+  if object_member(tag) then return Access.at_declaration(tag, query) end
   if tag.kind ~= "function" and tag.kind ~= "constant" then return true end
   if binding then
     local full = tag.scope and tag.scope .. "." .. tag.name or tag.name

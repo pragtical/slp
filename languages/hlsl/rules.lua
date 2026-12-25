@@ -1,5 +1,6 @@
 ---Scan typed HLSL declarations and preprocessor includes.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local c = require "plugins.slp.languages.c.rules"
 local cpp = require "plugins.slp.languages.cpp.rules"
@@ -46,6 +47,7 @@ return require("plugins.slp.scanners.language").build {
   reference_imports = c.reference_imports,
   inferred_types = { auto = true },
   doc_comments = c.doc_comments,
+  allow_bare = Access.implicit_members,
   name = "HLSL",
   style = "typed",
   comment = "//",

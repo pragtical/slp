@@ -1,5 +1,6 @@
 ---Map Nim declarations and imports to source modules.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local assembly = require("plugins.slp.languages.assembly_x86.rules").inline
 
@@ -82,6 +83,7 @@ return require("plugins.slp.scanners.language").build {
   },
   returns = { keyword = "return" },
   imports = { import = true },
+  allow_bare = Access.explicit_members,
   name = "Nim",
   style = "code",
   comment = "#",

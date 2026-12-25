@@ -1,5 +1,6 @@
 ---Resolve GDScript classes, script resources and load expressions.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 
 ---Recognize a literal script resource path.
@@ -136,6 +137,7 @@ return require("plugins.slp.scanners.language").build {
       },
     },
   },
+  allow_bare = Access.implicit_members,
   name = "GDScript",
   style = "code",
   comment = "#",

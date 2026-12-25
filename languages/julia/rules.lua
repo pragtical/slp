@@ -1,5 +1,6 @@
 ---Describe Julia module imports and local include paths.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local Imports = require "plugins.slp.analysis.imports"
 
@@ -80,6 +81,7 @@ return require("plugins.slp.scanners.language").build {
   imports = { using = module_import, import = module_import },
   function_line = "%)%s*=",
   expression_body = "=",
+  allow_bare = Access.explicit_members,
   name = "Julia",
   style = "code",
   comment = "#",

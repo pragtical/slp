@@ -591,9 +591,18 @@ function Index.missing_import(tag, query)
   return true
 end
 
+---Present a callable's result separately from its source location.
+---@param tag slp.tag
+---@return string?
+function Index.result_type(tag)
+  if not tag.signature or not tag.typeref then return end
+  return Access.type_name(tag.language, tag.typeref:gsub("^unknown:", ""))
+end
+
 ---Format the symbol's signature or declaration for the current query.
 ---@param tag slp.tag
-local function symbol_detail(tag)
+---@param type_shown? boolean
+local function symbol_detail(tag, type_shown)
   local spec = Languages.rules_for(tag.language).commands
   local kind = spec and Commands.applicable(spec, tag) and "command" or tag.kind
   local text = (tag.language or "") .. " " .. kind
@@ -603,7 +612,7 @@ local function symbol_detail(tag)
   if tag.extra and tag.extra.condition then
     text = text .. " · " .. tag.extra.condition
   end
-  if tag.typeref then
+  if tag.typeref and not type_shown then
     local typeref = tag.typeref:gsub("^unknown:", "")
     text = text .. " · " .. Access.type_name(tag.language, typeref)
   end
@@ -627,9 +636,10 @@ end
 ---Combine type, visibility, owner and source information for display.
 ---@param tag slp.tag
 ---@param query? slp.query
+---@param type_shown? boolean
 ---@return string
-function Index.detail(tag, query)
-  local text = symbol_detail(tag)
+function Index.detail(tag, query, type_shown)
+  local text = symbol_detail(tag, type_shown)
   if tag.requires then
     text = text
       .. " · "
@@ -663,6 +673,13 @@ function Index.description(tag, query)
         or Index.label(tag, query)
     ),
   }
+  local result = Index.result_type(tag)
+  if
+    result and not (tag.declaration and tag.declaration:find(result, 1, true))
+  then
+    parts[#parts + 1] = "**Returns**\n\n"
+      .. Documentation.code(language, result)
+  end
   local summary, details
   if tag.examples and tag.declaration and tag.documentation then
     -- Keep a short example visible above long lists of alternative forms.
@@ -687,7 +704,9 @@ function Index.description(tag, query)
     parts[#parts + 1] = Documentation.markdown(table.concat(params, "\n"))
   end
 
-  local detail = symbol_detail(tag) .. " · " .. Index.location(tag)
+  local detail = symbol_detail(tag, result ~= nil)
+    .. " · "
+    .. Index.location(tag)
   if tag.declaration and tag.scope and not qualified then
     local _, scope = Access.qualified(tag, query)
     if scope then detail = scope .. " · " .. detail end
@@ -1066,7 +1085,7 @@ function Index:imported(binding, query)
       matches[tag] = true
     end
   end
-  if matches then return sorted_tags(matches, nil, nil, nil, query) end
+  if matches then return sorted_tags(matches, nil, nil, nil, query, binding) end
 end
 
 ---Keep the ranked declaration's scope and type family. A header can expose

@@ -1,5 +1,6 @@
 ---Describe Groovy imports, members and interpolated expressions.
 
+local Access = require "plugins.slp.analysis.access"
 local Imports = require "plugins.slp.analysis.imports"
 local Search = require "plugins.slp.libraries.importsearch"
 
@@ -119,6 +120,7 @@ return require("plugins.slp.scanners.language").build {
     },
     version = { "Record a class or interface version.", "/** @version 1.2 */" },
   },
+  allow_bare = Access.implicit_members,
   name = "Groovy",
   style = "typed",
   comment = "//",

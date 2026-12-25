@@ -1,5 +1,6 @@
 ---Scan JavaScript declarations and project embedded template languages.
 
+local Access = require "plugins.slp.analysis.access"
 local Imports = require "plugins.slp.analysis.imports"
 local braces = require "plugins.slp.scanners.braces"
 
@@ -199,6 +200,7 @@ local member = {
   end,
 }
 
+rules.allow_bare = Access.explicit_members
 rules.accessors = { ["."] = member, ["?."] = member }
 
 ---An explicit object key introduces a property even when a binding with

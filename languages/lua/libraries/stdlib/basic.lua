@@ -188,9 +188,11 @@ function tonumber(e, base) end
 function tostring(v) end
 
 ---**Lua 5.1–5.5**
----Get the Lua type name of a value.
+---Get the Lua type name of a value. The result is always a string, even
+---for `nil`. Use `type(value) == "table"` before reading table fields.
+---Use `math.type` in Lua 5.3+ to distinguish integers from floats.
 ---@param v any
----@return string
+---@return "nil" | "number" | "string" | "boolean" | "table" | "function" | "thread" | "userdata"
 function type(v) end
 
 ---**Lua 5.4–5.5**

@@ -5,6 +5,8 @@
 local Types = require "plugins.slp.languages.lua.types"
 local Doc = require "plugins.slp.languages.lua.annotations"
 local Locals = require "plugins.slp.analysis.locals"
+local Languages = require "plugins.slp.protocol.languages"
+local Scanner = require "plugins.slp.scanners.scanner"
 
 local Resolve = {}
 
@@ -527,14 +529,14 @@ function Resolve.assignment(text, tag, rhs)
   return rhs, slot
 end
 
----Contextual enum and literal choices are valid only at the start of an
----argument. In particular, quoted prose elsewhere stays quiet.
+---Expand a value type into literal and enum choices, retaining any
+---documentation attached to the individual alternatives.
 ---@param index slp.index
 ---@param query slp.query
----@param parameter string|table
+---@param typeref? string
 ---@param tag slp.tag
 ---@param offer function
-local function literals(index, query, parameter, tag, offer)
+local function literals(index, query, typeref, tag, offer)
   local seen = {}
   ---Follow the type expression within the expansion limit.
   ---@param v? table
@@ -553,8 +555,14 @@ local function literals(index, query, parameter, tag, offer)
       offer(
         v.name,
         v.kind == "literal" and v.text:match("^['\"]"),
-        data and data.details and data.details[v.text]
+        data
+          and (
+            data.details and data.details[v.text]
+            or data.result_details and data.result_details[v.text]
+          )
       )
+    elseif v.kind == "name" and v.name == "nil" then
+      offer(v.name, false)
     elseif v.kind == "name" and not seen[v.name] then
       seen[v.name] = true
       local def = declaration(index, query, v.name)
@@ -592,7 +600,7 @@ local function literals(index, query, parameter, tag, offer)
       end
     end
   end
-  visit(Types.read(parameter.typeref), tag, 0)
+  visit(Types.read(typeref), tag, 0)
 end
 
 ---Find type names matching the unfinished annotation.
@@ -633,7 +641,64 @@ local function annotation_site(index, library, left)
   end
 end
 
----Offer annotation types or literal arguments in eligible Lua contexts.
+---Recover a trailing call and the byte just after its callee. Mask
+---parentheses in strings before walking backwards through nested calls.
+---@param language string
+---@param text string
+local function operand(language, text)
+  local stop = text:match("^.*%S()")
+  if not stop then return end
+  local call
+  if text:sub(stop - 1, stop - 1) == ")" then
+    local mask = Scanner.call_mask(language, text:sub(1, stop - 1))
+    local first = mask:reverse():match("^%b)(()")
+    if not first then return end
+    local open = stop - first + 1
+    call = text:sub(open, stop - 1)
+    stop = text:sub(1, open - 1):match("^.*%S()")
+  end
+  if stop and text:sub(stop - 1, stop - 1):find("[%w_]") then
+    return stop - 1, call
+  end
+end
+
+---Resolve the expression being compared, including a local initialized
+---from a call. Look back through one assignment in the same live document.
+---@param index slp.index
+---@param doc core.doc
+---@param line integer
+---@param text string
+---@param library? slp.index
+---@return slp.tag[]?
+---@return slp.query?
+---@return string? call
+local function compared(index, doc, line, text, library)
+  local Context = require "plugins.slp.analysis.context"
+  local language = Languages.detect(doc)
+  local col, call = operand(language, text)
+  if not col then return end
+  local name, _, _, receiver, _, query =
+    Context.symbol(index, doc, line, col, library)
+  if not name or not query then return end
+  local tag = not receiver and query.visible[name]
+  if tag and not call and not tag.typeref and tag.line and tag.line < line then
+    local raw = doc.lines[tag.line] or ""
+    if #raw <= 512 and raw:match("^%s*local%s+[%w_]+%s*=") then
+      local at, init = operand(query.language, raw)
+      if at and init then
+        name, _, _, receiver, _, query =
+          Context.symbol(index, doc, tag.line, at, library)
+        if not name or not query then return end
+        tag, call = not receiver and query.visible[name], init
+      end
+    end
+  end
+  local tags = tag and { tag }
+    or Context.definitions(index, query, name, receiver)
+  return tags, query, call
+end
+
+---Offer annotation types or literal values for arguments and comparisons.
 ---@param rules table
 ---@param index slp.index
 ---@param doc core.doc
@@ -644,27 +709,43 @@ end
 function Resolve.completion_site(rules, index, doc, line, col, library, blocked)
   local left = doc.lines[line]:sub(math.max(1, col - 512), col - 1)
   if blocked and left:match("^%s*%-%-%-") and #left == col - 1 then
-    local Scanner = require "plugins.slp.scanners.scanner"
     local role = Scanner.caret(rules, doc, line, col)
     if role == "annotation" then
       return annotation_site(index, library, left)
     end
     return
   end
-  local quote, partial = left:match("[(,]%s*(['\"]?)([%w_%-]*)$")
-  if not quote or (quote ~= "") ~= blocked then return end
-  if blocked then
-    local Scanner = require "plugins.slp.scanners.scanner"
-    if Scanner.caret(rules, doc, line, col) ~= "literal" then return end
+  local pos, quote, partial = left:match("()[=~]=%s*(['\"]?)([%w_ %-]*)$")
+  if not pos then
+    quote, partial = left:match("[(,]%s*(['\"]?)([%w_%-]*)$")
   end
-  local Context = require "plugins.slp.analysis.context"
-  local name, receiver, argument, query = Context.call(index, doc, library)
-  if not name then return end
-  local local_tag = not receiver and query.visible[name]
-  local tags = local_tag and { local_tag }
-    or Context.definitions(index, query, name, receiver)
+  if not quote or (quote ~= "") ~= blocked then return end
+  if quote == "" and partial:find("%s") then return end
+  if blocked and Scanner.caret(rules, doc, line, col) ~= "literal" then
+    return
+  end
+  local tags, query, argument, call
+  if pos then
+    if
+      #left ~= col - 1 or Scanner.caret(rules, doc, line, pos) == "literal"
+    then
+      return
+    end
+    tags, query, call =
+      compared(index, doc, line, left:sub(1, pos - 1), library)
+  else
+    local Context = require "plugins.slp.analysis.context"
+    local name, receiver
+    name, receiver, argument, query = Context.call(index, doc, library)
+    if name then
+      local local_tag = not receiver and query.visible[name]
+      tags = local_tag and { local_tag }
+        or Context.definitions(index, query, name, receiver)
+    end
+  end
+  if not tags then return end
   local items = {}
-  ---Render a literal argument for the active quote context.
+  ---Render a literal for the active quote context.
   ---@param value string
   ---@param string_value? boolean
   ---@param detail? string
@@ -678,9 +759,23 @@ function Resolve.completion_site(rules, index, doc, line, col, library, blocked)
     items[value] =
       { tag = { kind = "value" }, rank = 500, desc = detail or value }
   end
-  ---Consider the literals accepted by one call signature.
+  ---Select the compared result or the active argument of a signature.
   ---@param tag slp.tag
   local function choices(tag)
+    if not argument then
+      local data = info(tag)
+      local text = tag.typeref
+      if call and data then
+        local part = { call = call, operator = query.operator }
+        local overload = data.overloads and variant(tag, data, part, 1, query)
+        text = overload
+          or substitute(text, infer_args(query, part, tag, data, {}))
+      end
+      if text and (call or not tag.signature) then
+        literals(index, query, text, tag, offer)
+      end
+      return
+    end
     local params = tag.parameters
     if params then
       local pos = argument
@@ -693,19 +788,28 @@ function Resolve.completion_site(rules, index, doc, line, col, library, blocked)
         or params[#params]
           and params[#params].name == "..."
           and params[#params]
-      if param then literals(index, query, param, tag, offer) end
+      if param then literals(index, query, param.typeref, tag, offer) end
     end
   end
   for _, tag in ipairs(tags) do
     choices(tag)
-    for _, other in ipairs(Doc.overloads(tag) or {}) do
-      choices(other)
+    if argument then
+      for _, other in ipairs(Doc.overloads(tag) or {}) do
+        choices(other)
+      end
     end
   end
   if next(items) then
+    local suffix = doc.lines[line]:match("^([%w_ %-]*)", col)
+    local stop = quote ~= ""
+        and suffix
+        and doc.lines[line]:sub(col + #suffix, col + #suffix) == quote
+        and col + #suffix
+      or nil
     return {
       partial = partial,
-      ---Offer the literal values accepted at this argument position.
+      stop = stop,
+      ---Return the alternatives allowed by this expression.
       keys = function() return items end,
     }
   end

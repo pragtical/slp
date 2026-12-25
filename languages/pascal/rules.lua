@@ -1,5 +1,6 @@
 ---Recognize Pascal declarations and units named by uses clauses.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local assembly = require("plugins.slp.languages.assembly_x86.rules").inline
 
@@ -70,6 +71,7 @@ return require("plugins.slp.scanners.language").build {
       { "function", "procedure $name$args;" },
     },
   },
+  allow_bare = Access.explicit_members,
   name = "Pascal",
   style = "code",
   comment = "//",

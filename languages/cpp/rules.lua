@@ -1,5 +1,6 @@
 ---Extend the C grammar with C++ namespaces, templates and overloads.
 
+local Access = require "plugins.slp.analysis.access"
 local Imports = require "plugins.slp.analysis.imports"
 local c = require "plugins.slp.languages.c.rules"
 
@@ -216,6 +217,7 @@ return {
     end
   end,
   doc_comments = comments,
+  allow_bare = Access.implicit_members,
   name = "C++ symbols",
   literals = { integer = "int", float = "double", boolean = "bool" },
   patterns = patterns,

@@ -146,7 +146,7 @@ function math.tointeger(x) end
 ---**Lua 5.3–5.5**
 ---Identify an integer or float. Other types produce nil.
 ---@param x any
----@return string?
+---@return "integer" | "float" | nil
 function math.type(x) end
 
 ---**Lua 5.3–5.5**

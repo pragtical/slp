@@ -31,6 +31,7 @@ end
 rules.exports, rules.returns, rules.factories =
   js.exports, js.returns, js.factories
 rules.literals = js.literals
+rules.allow_bare = js.allow_bare
 rules.static_modifiers, rules.library_static, rules.accessors =
   js.static_modifiers, js.library_static, js.accessors
 rules.interpolation = js.interpolation

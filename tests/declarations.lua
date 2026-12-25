@@ -949,6 +949,73 @@ local function check_construction(ctx, language, mode, example)
 end
 
 test.describe("Project declarations", function()
+  -- Use the same owner specimens as qualified completion. A field or method
+  -- with the same spelling must leave the built-in callable visible.
+  local member_examples = {
+    moon = "class AppState\n  wake: (value) => value",
+    fortran = "type :: AppState\n  integer :: wake\nend type AppState",
+  }
+  for _, language in ipairs(Languages.list()) do
+    local key = Languages.settings(language).rule
+    local case = cases[key]
+    local source = member_examples[key] or case and case[2] and case[1]
+    if source and Languages.rules_for(language).allow_bare then
+      test.test(
+        language .. " keeps unrelated members out of free calls",
+        function()
+          local index, library = Index.new(), Index.new()
+          add(index, language, "owner", source .. "\n")
+          local doc = add(index, language, "client", "wake(\n")
+          catalog(library, language, {
+            { name = "wake", kind = "function", signature = "(input)" },
+            {
+              name = "wake",
+              kind = "method",
+              scope = "Other",
+              signature = "()",
+            },
+          }, "Built-ins")
+          local query = Context.at(index, doc, 1, 1, library)
+          Context.receiver(index, doc, 1, 1, library, query)
+          local matches = Context.definitions(index, query, "wake")
+          test.equal(#matches, 1)
+          test.equal(matches[1].signature, "(input)")
+          test.is_nil(index:complete("wak", "client", nil, query).wake)
+          local members = index:definitions("wake", "client", "AppState", query)
+          test.ok(members[1])
+          query.path = "owner"
+          query.line = members[1].line
+          query.col = members[1].col + #members[1].name
+          test.ok(index:definitions("wake", "owner", nil, query)[1])
+        end
+      )
+    end
+  end
+
+  test.test("retains an implicit receiver and inherited members", function()
+    local index = Index.new()
+    local doc = add(
+      index,
+      "Java",
+      "Worker.java",
+      [[class Parent {
+  int inspect(int n) { return n; }
+}
+class Worker extends Parent {
+  int run() { return inspect(1); }
+}
+class Outside {
+  int inspect(int other) { return other; }
+}
+]]
+    )
+    local query = Context.at(index, doc, 5, 23)
+    Context.receiver(index, doc, 5, 23, nil, query)
+    local members = index:definitions("inspect", "Worker.java", nil, query)
+    test.equal(#members, 1)
+    test.equal(members[1].scope, "Parent")
+  end)
+
   test.after_each(function(ctx)
     if ctx.writer then ctx.writer:close() end
     if ctx.reader then ctx.reader:close() end

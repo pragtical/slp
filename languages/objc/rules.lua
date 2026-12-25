@@ -1,5 +1,6 @@
 ---Share C declarations and include lookup with Objective-C.
 
+local Access = require "plugins.slp.analysis.access"
 local Imports = require "plugins.slp.analysis.imports"
 local c = require "plugins.slp.languages.c.rules"
 
@@ -46,6 +47,7 @@ local rules = require("plugins.slp.scanners.language").build {
   enum_kind = "enum",
   inferred_types = { auto = true },
   doc_comments = c.doc_comments,
+  allow_bare = Access.implicit_members,
   name = "Objective-C",
   style = "typed",
   control = "return if else do switch while for sizeof case",

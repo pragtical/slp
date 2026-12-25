@@ -22,6 +22,74 @@ local type_kinds = {
 local member_kinds =
   { method = true, property = true, field = true, prototype = true }
 
+---Keep a member visible on its own declaration without offering its name
+---at unrelated positions. Symbol lookups use the end of the identifier.
+---@param tag slp.tag
+---@param query slp.query
+function Access.at_declaration(tag, query)
+  return tag.path == query.path
+    and tag.line == query.line
+    and tag.col ~= nil
+    and tag.col + #tag.name == query.col
+end
+
+---Some scanners retain the source kind for fields of a record or object.
+---@param tag slp.tag
+local function scoped_member(tag)
+  return tag.scope
+    and (
+      member_kinds[tag.kind]
+      or tag.scope_kind == "type" and (tag.kind == "object" or tag.kind == "record")
+      or tag.scope_kind == "struct" and tag.kind == "variable"
+    )
+end
+
+---A named import can introduce a member under a local alias. Inspecting
+---the original declaration also works without a receiver.
+---@param tag slp.tag
+---@param query slp.query
+---@param binding? slp.binding|false
+local function directly_visible(tag, query, binding)
+  if binding then
+    return binding.qualified == Imports.qualified_name(tag)
+      or binding.name ~= nil
+        and binding.paths[tag.path]
+        and tag.scope_kind == "module"
+  end
+  return Access.at_declaration(tag, query)
+end
+
+---Restrict unqualified lookup to declarations usable without a receiver.
+---@param tag slp.tag
+---@param query slp.query
+---@param binding? slp.binding|false
+function Access.explicit_members(tag, query, binding)
+  return not scoped_member(tag) or directly_visible(tag, query, binding)
+end
+
+---A free name can also refer to the current type or an inherited member.
+---Leave module declarations to the package's namespace and import rules.
+---@param tag slp.tag
+---@param query slp.query
+---@param binding? slp.binding|false
+function Access.implicit_members(tag, query, binding)
+  if not scoped_member(tag) then return true end
+  if tag.scope_kind == "namespace" or tag.scope_kind == "module" then
+    return true
+  end
+  if query.scope == tag.scope or query.opened and query.opened[tag.scope] then
+    return true
+  end
+  if
+    query.scope
+    and query.index
+    and query.index:can_access_protected(query, tag.scope)
+  then
+    return true
+  end
+  return directly_visible(tag, query, binding)
+end
+
 ---The declaration can share a line with earlier methods. Inspect only
 ---modifiers preceding this identifier, never a return type or method body.
 ---@param tag slp.tag

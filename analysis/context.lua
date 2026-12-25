@@ -14,6 +14,7 @@ local Semantics = require "plugins.slp.analysis.semantics"
 local Context = {}
 
 ---@class slp.query
+---@field index? slp.index Project index for resolving the caller's base types
 ---@field language? string
 ---@field included? table
 ---@field path string|core.doc
@@ -88,6 +89,7 @@ function Context.at(index, doc, line, col, library)
   local imports, preferred, included, opened =
     Imports.collect(index, file, line, visible, col, library)
   return {
+    index = index,
     doc = doc,
     path = path,
     line = line,
@@ -193,6 +195,7 @@ function Context.library_query(query)
     or rules.namespace_completion
     or rules.qualify
   return {
+    index = query.index,
     doc = rules.commands and query.doc,
     included = query.included,
     phrase = query.phrase,
@@ -1262,6 +1265,8 @@ function Context.symbol(index, doc, line, col, library)
     and (not selected or Languages.accessor(query.language, text, first - 1))
   then
     query.receiver = Context.receiver(index, doc, line, first, library, query)
+  elseif selected and not phrase then
+    query.allow_bare = rules.allow_bare
   end
   return name, first, last, query.receiver, nil, query
 end

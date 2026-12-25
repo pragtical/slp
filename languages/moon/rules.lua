@@ -35,6 +35,7 @@ return require("plugins.slp.scanners.language").build {
     },
   },
   accessors = { ["."] = lua.accessors["."], ["\\"] = lua.accessors[":"] },
+  allow_bare = lua.allow_bare,
   ---Identify the arrow form that binds the enclosing receiver.
   ---@param s slp.scanner
   arrow_receiver = function(s)

@@ -1,5 +1,6 @@
 ---Configure Dart declarations, string fields and package imports.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
@@ -147,6 +148,7 @@ return require("plugins.slp.scanners.language").build {
       },
     },
   },
+  allow_bare = Access.implicit_members,
   name = "Dart",
   style = "typed",
   extra_patterns = {

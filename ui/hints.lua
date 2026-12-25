@@ -6,6 +6,8 @@ local common = require "core.common"
 local command = require "core.command"
 local config = require "core.config"
 local style = require "core.style"
+local syntax = require "core.syntax"
+local tokenizer = require "core.tokenizer"
 local View = require "core.view"
 local DocView = require "core.docview"
 local RootView = require "core.rootview"
@@ -63,10 +65,33 @@ function Hints:display(view, line, col, tags, mode, argument, spans, query)
   ---@param text string
   ---@param font renderer.font
   ---@param color renderer.color
-  local function add(text, font, color)
-    rows[#rows + 1] = { text = text, font = font, color = color }
+  ---@param divider? boolean
+  local function add(text, font, color, divider)
+    local row = { text = text, font = font, color = color, divider = divider }
+    rows[#rows + 1] = row
     width = math.max(width, font:get_width(text))
     height = height + font:get_height() + style.padding.y / 2
+    if divider then height = height + style.padding.y end
+    return row
+  end
+  ---Tokenize once at layout time. Keep the whole row for measuring the
+  ---active argument even when it spans several syntax tokens.
+  ---@param text string
+  ---@param language? string
+  ---@param color renderer.color
+  ---@return table
+  local function code(text, language, color)
+    local row = add(text, style.code_font, color)
+    if #text <= 1024 then
+      local key = Documentation.code_language(language, text)
+      local grammar = syntax.get("snippet." .. key)
+      if grammar == syntax.plain_text_syntax then grammar = view.doc.syntax end
+      if grammar then
+        local tokens, _, resume = tokenizer.tokenize(grammar, text)
+        if not resume and #tokens > 2 then row.tokens = tokens end
+      end
+    end
+    return row
   end
   if mode == "values" then
     for _, row in ipairs(tags.rows) do
@@ -101,34 +126,48 @@ function Hints:display(view, line, col, tags, mode, argument, spans, query)
       if span then span.start = #title - #tag.signature + span.start end
       title = title .. "    ·    argument " .. argument
     end
-    add(title, style.code_font, style.accent)
+    local language = tag.language or query and query.language
+    local header = code(title, language, style.accent)
     if span then
-      rows[#rows].parameter = span.text
-      rows[#rows].offset =
-        style.code_font:get_width(title:sub(1, span.start - 1))
+      header.parameter = span.text
+      header.offset = style.code_font:get_width(title:sub(1, span.start - 1))
     end
-    if
+    local result
+    if mode ~= "signature" then result = Index.result_type(tag) end
+    if result and #title + #result < 68 then
+      header.result = " → " .. result
+      width = math.max(width, header.font:get_width(title .. header.result))
+    elseif result then
+      local text = "→ " .. result
+      while #text > 72 do
+        local split = text:sub(1, 72):match("^.*()%s")
+        if not split or split < 20 then break end
+        code(text:sub(1, split - 1), language, style.text)
+        text = "  " .. text:sub(split + 1)
+      end
+      code(text, language, style.text)
+    elseif
       mode ~= "signature"
       and tag.declaration
       and not tag.signature
       and tag.declaration ~= title
     then
-      add(tag.declaration, style.code_font, style.text)
+      code(tag.declaration, language, style.text)
     end
     local doc = span and span.documentation or tag.documentation
     if doc and i == 1 then
       local count, row = 0, ""
       for word in Documentation.plain(doc):gmatch("%S+") do
         if #row + #word > 78 and row ~= "" then
-          add(row, style.font, style.text)
+          add(row, style.font, style.text, count == 0)
           count, row = count + 1, ""
           if count == 4 then break end
         end
         row = row == "" and word or row .. " " .. word
       end
-      if row ~= "" then add(row, style.font, style.text) end
+      if row ~= "" then add(row, style.font, style.text, count == 0) end
     end
-    add(Index.detail(tag, query), style.font, style.dim)
+    add(Index.detail(tag, query, result ~= nil), style.font, style.dim)
   end
   if #tags > 3 then
     add("+" .. (#tags - 3) .. " more definitions", style.font, style.text)
@@ -201,6 +240,16 @@ function Hints:draw()
   )
   y = y + style.padding.y
   for _, row in ipairs(self.rows) do
+    if row.divider then
+      renderer.draw_rect(
+        x + style.padding.x,
+        y,
+        w - 2 * style.padding.x,
+        SCALE,
+        style.divider
+      )
+      y = y + style.padding.y
+    end
     if row.parameter then
       local left, width =
         x + style.padding.x + row.offset, row.font:get_width(row.parameter)
@@ -213,7 +262,23 @@ function Hints:draw()
         style.accent
       )
     end
-    renderer.draw_text(row.font, row.text, x + style.padding.x, y, row.color)
+    local left = x + style.padding.x
+    if row.tokens then
+      for _, kind, text in tokenizer.each_token(row.tokens) do
+        left = renderer.draw_text(
+          row.font,
+          text,
+          left,
+          y,
+          style.syntax[kind] or row.color
+        )
+      end
+    else
+      left = renderer.draw_text(row.font, row.text, left, y, row.color)
+    end
+    if row.result then
+      renderer.draw_text(row.font, row.result, left, y, style.text)
+    end
     y = y + row.font:get_height() + style.padding.y / 2
   end
 end

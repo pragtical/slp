@@ -1,5 +1,6 @@
 ---Scan Lua tables, module exports and lexical bindings with LuaLS annotations.
 
+local Access = require "plugins.slp.analysis.access"
 local Resolve = require "plugins.slp.languages.lua.resolve"
 local Types = require "plugins.slp.languages.lua.types"
 local Doc = require "plugins.slp.languages.lua.annotations"
@@ -146,6 +147,38 @@ local rules = {
     ["return"] = "return",
   },
 }
+
+---A table key needs its owner even inside a method of that table. Functions
+---exported through the global environment are also visible by name.
+---@param tag slp.tag
+---@param query slp.query
+---@param binding? slp.binding|false
+function rules.allow_bare(tag, query, binding)
+  if
+    tag.access == "local"
+    and query.line
+    and query.col
+    and tag.path == query.path
+  then
+    return tag.line < query.line
+      or tag.line == query.line and (tag.col or 1) <= query.col
+  end
+  if tag.scope == "_G" or tag.scope == "_ENV" then return true end
+  -- A qualified annotation or nested table also has a short index key.
+  if
+    tag.scope
+    and (
+      tag.kind == "enum"
+      or tag.kind == "module"
+      or tag.kind == "class"
+      or tag.kind == "type"
+      or tag.kind == "function" and tag.scope_kind == "module"
+    )
+  then
+    return Access.at_declaration(tag, query)
+  end
+  return Access.explicit_members(tag, query, binding)
+end
 
 ---A record constructor can bind a key and read a local of the same name.
 ---@param lines string[]

@@ -1,5 +1,6 @@
 ---Describe typed D declarations and module imports.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local each = {
   open = "(",
@@ -66,6 +67,7 @@ return require("plugins.slp.scanners.language").build {
   receivers = { this = "owner", super = "base" },
   constructors = { "^new%s+([%w_.]+)" },
   package_keyword = "module",
+  allow_bare = Access.implicit_members,
   name = "D",
   style = "typed",
   extra_patterns = {

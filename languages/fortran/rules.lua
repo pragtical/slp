@@ -1,5 +1,6 @@
 ---Configure Fortran scopes, declarations and included source files.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local Imports = require "plugins.slp.analysis.imports"
 
@@ -43,6 +44,7 @@ return require("plugins.slp.scanners.language").build {
     "^[Tt][Yy][Pp][Ee]%s*%(%s*([%w_]+)%s*%)[^:]*::%s*()([%w_]+)",
     "^([%w_]+)[^:]*::%s*()([%w_]+)",
   },
+  allow_bare = Access.explicit_members,
   name = "Fortran",
   style = "code",
   comment = "!",

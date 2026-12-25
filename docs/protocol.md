@@ -60,6 +60,11 @@ The library reader produces these fields in the [`slp.tag` record](../index/symb
 
 Typing `math.` selects members of the `math` scope. At `math.abs(`, signature
 help uses the parameter list. The outer `typeref` describes the result.
+Hover and **Symbol Information** present a callable's `typeref` next to or
+below the signature. Keep literal unions intact so the package can also
+offer [comparison choices](lua.md#completing-comparisons). Use
+[`code_fence`](rules.md#documentation) for a declaration that needs a
+different highlighting context from the surrounding document.
 Navigation uses the source path and the one-based line and byte column of
 `abs` in the stub. If a project also declares `math.abs`, the completion
 row shows library help first and retains the project declaration. Matching
@@ -119,7 +124,10 @@ unrestricted by spelling. [`sigil_bindings`](rules.md#variable-completion-after-
 selects which bindings to offer after each prefix in code. A prefix on
 a member still uses the accessor policy. For unqualified declarations,
 [`allow_bare`](rules.md#bare-declarations) can check the candidate's scope
-and named import before the index ranks it.
+and named import before the index ranks it. The same check applies to a
+selected identifier and to the function name used for argument help.
+Packages can share the explicit and implicit receiver policies in
+[analysis/access.lua](../analysis/access.lua).
 
 [Iteration rules](rules.md#iteration-variables) identify names introduced
 in loop headers. A target can write to the enclosing scope or declare a

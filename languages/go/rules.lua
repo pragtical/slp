@@ -1,5 +1,6 @@
 ---Describe Go package paths, receiver methods and call signatures.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 
 return require("plugins.slp.scanners.language").build {
@@ -150,6 +151,7 @@ return require("plugins.slp.scanners.language").build {
   functions = "func",
   blocks = "braces",
   receiver_list = true,
+  allow_bare = Access.explicit_members,
   trailing_types = true,
   raw_strings = true,
 }

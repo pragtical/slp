@@ -34,9 +34,10 @@ function coroutine.resume(co, ...) end
 function coroutine.running() end
 
 ---**Lua 5.1–5.5**
----Get the coroutine state, such as `"suspended"` or `"dead"`.
+---Check whether a coroutine can resume with `coroutine.status(co) == "suspended"`.
+---A coroutine waiting for another coroutine it resumed has status `"normal"`.
 ---@param co thread
----@return string
+---@return "running" | "suspended" | "normal" | "dead"
 function coroutine.status(co) end
 
 ---**Lua 5.1–5.5**

@@ -77,14 +77,21 @@ function M.markdown(text)
   return (text:gsub("!%[", "["):gsub("<[Ii][Mm][Gg]%s", "&lt;img "))
 end
 
----MarkdownView resolves a fence by file extension or syntax name. Keep
----source verbatim, including image-like literals and embedded delimiters.
+---Use the package's standalone syntax in Markdown and floating code rows.
+---@param language? string
+---@param text string
+---@return string
+function M.code_language(language, text)
+  local select_fence = Languages.rules_for(language).code_fence
+  local info = select_fence and select_fence(text) or language or ""
+  return (info:lower():gsub("[%s`~]+", "-"))
+end
+
+---Keep source verbatim, including image-like literals and embedded delimiters.
 ---@param language? string
 ---@param text string
 function M.code(language, text)
-  local select_fence = Languages.rules_for(language).code_fence
-  local info = select_fence and select_fence(text) or language or ""
-  info = info:lower():gsub("[%s`~]+", "-")
+  local info = M.code_language(language, text)
   local length = 3
   if text:find("`", 1, true) then
     -- Pragtical counts consecutive backticks and tildes in a closing fence.

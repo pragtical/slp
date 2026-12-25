@@ -1,5 +1,6 @@
 ---Configure AngelScript types, object members and namespace access.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local Imports = require "plugins.slp.analysis.imports"
 
@@ -105,6 +106,7 @@ return require("plugins.slp.scanners.language").build {
   receivers = { this = "owner", super = "base" },
   constructors = { "^new%s+([%w_.]+)" },
   doc_comments = require "plugins.slp.languages.c.comments",
+  allow_bare = Access.implicit_members,
   name = "AngelScript",
   style = "typed",
   -- The SDK registers throw as an ordinary function alongside getExceptionInfo.

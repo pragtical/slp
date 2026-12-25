@@ -1,5 +1,6 @@
 ---Configure Swift declarations and string interpolation with raw delimiters.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 
 ---Derive the matching interpolation delimiters from the literal prefix.
@@ -140,6 +141,7 @@ return require("plugins.slp.scanners.language").build {
       },
     },
   },
+  allow_bare = Access.implicit_members,
   name = "Swift",
   conditionals = {
     marker = "#",

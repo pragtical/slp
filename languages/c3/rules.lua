@@ -1,5 +1,6 @@
 ---Describe C3 modules, declarations, imports and static access.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local Imports = require "plugins.slp.analysis.imports"
 
@@ -255,6 +256,7 @@ return require("plugins.slp.scanners.language").build {
       ensure = { "Check a condition on return.", "<* @ensure return >= 0 *>" },
     },
   },
+  allow_bare = Access.explicit_members,
   name = "C3",
   style = "typed",
   package_keyword = "module",

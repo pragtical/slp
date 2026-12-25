@@ -1,5 +1,6 @@
 ---Track Python indentation, imports, class members and formatted strings.
 
+local Access = require "plugins.slp.analysis.access"
 local Search = require "plugins.slp.libraries.importsearch"
 local Imports = require "plugins.slp.analysis.imports"
 
@@ -220,6 +221,7 @@ rules.returns = { keyword = "return", patterns = { "^([%u][%w_.]*)%s*%b()$" } }
 rules.directory_modules = { __init__ = true }
 rules.receiver_parameters = { self = true, cls = true }
 rules.receiver_union = { separator = "|", skip = { None = true } }
+rules.allow_bare = Access.explicit_members
 rules.accessors = {
   ["."] = {
     classify = true,
