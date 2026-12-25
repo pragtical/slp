@@ -9,6 +9,7 @@ local function parameter(keyword)
       .. keyword
       .. " {string} text - Text to parse. */\nfunction parse(text) {}",
     target = "parameter",
+    param_pattern = "^([%w_$]+)%s+%-?%s*(.+)",
     prefixes = { "%s+%b{}%s+%[?", "%s+%[?" },
   }
 end

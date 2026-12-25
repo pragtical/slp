@@ -79,6 +79,9 @@ return require("plugins.slp.scanners.language").build {
   },
   doc_comments = {
     lines = { "#'" },
+    ---Remove the remaining roxygen comment marker after the line leader.
+    ---@param text string
+    normalize = function(text) return text:gsub("^'%s*", "") end,
     markers = { "@" },
     word = "[%w_.]+",
     tags = {
@@ -86,10 +89,17 @@ return require("plugins.slp.scanners.language").build {
         "Document a named argument.",
         "#' @param text A character vector of input lines.",
         target = "parameter",
+        param_pattern = "^([%w_.]+)%s+(.+)",
       },
       returns = {
         "Describe the result, its type and shape.",
         "#' @returns An integer vector of line lengths.",
+        summary = "Returns",
+      },
+      ["return"] = {
+        "Document the result.",
+        "#' @return The number of lines.",
+        summary = "Returns",
       },
       examples = {
         "Show runnable examples.",

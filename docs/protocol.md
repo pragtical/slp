@@ -65,6 +65,16 @@ below the signature. Keep literal unions intact so the package can also
 offer [comparison choices](lua.md#completing-comparisons). Use
 [`code_fence`](rules.md#documentation) for a declaration that needs a
 different highlighting context from the surrounding document.
+
+Each documented entry in `parameters` supplies its `name`, optional
+`typeref` and `documentation`. Hover and symbol information list these
+in call order. Signature help uses the entry under the active argument.
+The [documentation reader](../protocol/documentation.lua) preserves the
+return description as a `**Returns**` paragraph in `documentation` so it
+survives SQLite lookups alongside the summary. Typed comments retain the
+documented result in that paragraph. This lets the popup show a complete
+union such as `string|int|false` even when receiver lookup records one type.
+
 Navigation uses the source path and the one-based line and byte column of
 `abs` in the stub. If a project also declares `math.abs`, the completion
 row shows library help first and retains the project declaration. Matching

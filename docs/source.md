@@ -60,6 +60,9 @@ members and constructors are valid.
 - [Editor hints](../ui/hints.lua) use `Index:complete` for symbol suggestions.
   The [completion providers](../completion/) handle special contexts such as
   doc tags, interpolations, command options and file paths.
+  [Hint layout](../ui/hintlayout.lua) wraps signatures, descriptions and
+  locations to the available width while preserving token colors and the
+  active parameter across line breaks.
 - [Navigation](../ui/navigation.lua) handles jumps and history.
   [Counterpart matching](../navigation/counterpart.lua) pairs declarations
   with implementations and headers with sources.

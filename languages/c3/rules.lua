@@ -238,16 +238,27 @@ return require("plugins.slp.scanners.language").build {
   doc_comments = {
     blocks = { { "<*", "*>" } },
     markers = { "@" },
+    ---Remove contract delimiters and the quotation marks around prose.
+    ---@param text string
+    normalize = function(text)
+      return text
+        :gsub("^<%*%s*", "")
+        :gsub("%s*%*>$", "")
+        :gsub('^(@param.-:%s*)"([^"]*)"$', "%1%2")
+        :gsub('^(@return%s+)"([^"]*)"$', "%1%2")
+    end,
     tags = {
       param = {
         "Describe an argument and optionally specify its direction.",
         '<* @param [in] text : "The input to split." *>',
         target = "parameter",
+        param_pattern = "^([%w_]+)%s*:%s*(.*)",
         prefixes = { "%s*%b[]%s+", "%s+" },
       },
       ["return"] = {
         "Describe a successful result.",
         '<* @return "The number of lines." *>',
+        summary = "Returns",
       },
       require = {
         "Check a precondition at the call site.",

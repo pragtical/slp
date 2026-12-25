@@ -1933,6 +1933,15 @@ docstring after a declaration. The extraction limits are in
 [documentation.lua](../protocol/documentation.lua). Keep an explicit source type
 when an annotation disagrees with it.
 
+Attach each argument description to the corresponding
+`tag.parameters[i].documentation`. A package with a custom documentation
+reader can put return prose in a separate `**Returns**` paragraph in
+`tag.documentation`. SLP shows this paragraph below the parameter list
+in symbol information and hover. The shared reader recognizes typed result
+tags such as `@return array List of field references.` and
+`@returns {string} The display name.` For a prose-only tag, set
+[`summary = "Returns"`](#documentation-completion).
+
 Use `rules.code_fence(text)` to choose the syntax for standalone code in
 completion descriptions, documentation tabs, hover, symbol information
 and parameter hints. The callback receives the snippet and returns a
@@ -2153,12 +2162,21 @@ pattern then captures the name from each argument. See the
 | --- | --- |
 | `target` | Use `"parameter"` for the declared arguments in source order, `"name"` for the declaration itself or `"result"` for its type. Omit it for tags with no argument suggestions. |
 | `prefixes` | Ordered Lua patterns without captures, matched at the start of the text after the tag. The first match is preserved. The default is `%s+`. Use `{ "%s+%b{}%s+", "%s+" }` for an optional braced type. |
-| `param_pattern` | When parsing a comment, match the text after the prefix and capture the parameter name and its description. Use this when the type comes from the declaration. Without the pattern the scanner reads typed documentation as usual. |
+| `param_pattern` | When reading an argument without an explicit braced type, match the text after the prefix and capture the parameter name and description. Use this when the type comes from the declaration. Braced types go through the typed reader. |
 | `summary` | Add the tag's text to the Markdown summary under this bold label. For example, Doxygen's `@return` describes the result in prose. Omitting this option keeps the ordinary type and tag handling. |
 | `word` | Pattern for the entire argument to replace, including the suffix after the caret. Defaults to the package's `doc_comments.word` or `[%w_]+`. |
 | `sigil` | Prefix the parameter name with a literal symbol such as `$` in PHP. The user can type the prefix or omit it. |
 | `repeatable` | Allow a reference to a name already documented elsewhere in the same comment. By default, tags sharing a target skip those names. |
 | `fallback` | With no matches, let the package's `completion_site` try its other rules. By default an argument slot with no matches stays empty. |
+
+If the comment format uses different delimiters, define
+`doc_comments.normalize(text, state)` in the package's rules. It receives
+each line after comment leader removal and returns the text to parse.
+The state table starts empty for each declaration. For example,
+[Swift](../languages/swift/rules.lua) tracks a group of parameter bullets
+while [C#](../languages/csharp/rules.lua) reads XML elements. Without this
+callback the shared reader uses the original line. Tag completion still
+uses the spelling in the source.
 
 Set `doc_comments.vararg` to a literal such as `...` to suggest it when
 present in a signature. For richer targets, define

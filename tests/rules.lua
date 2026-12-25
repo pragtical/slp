@@ -1218,6 +1218,29 @@ function separate() {}
     end
   )
 
+  test.test(
+    "binds parameter prose from package-specific comment formats",
+    function()
+      for language, source in pairs {
+        ["C#"] = '/// <summary>Split a line.</summary>\n/// <param name="text">\n/// The input.\n/// </param>\npublic int split(string text) {}',
+        Swift = "/// - Parameters:\n///   - text: The input.\n///   - count: Maximum parts.\nfunc split(_ text: String, count: Int) {}",
+        ["Objective-C"] = "@interface Lines\n/// @param text The input.\n- (void)split:(NSString *)text;\n@end",
+        C3 = '<*\n @param [in] text : "The input."\n*>\nfn int split(char* text) {}',
+        Blade = "/** @param string text The input. */\ndef split(text) {}",
+        Ruby = "# @param [String] text The input.\ndef split(text)\nend",
+        R = "#' @param text The input.\nsplit <- function(text) {}",
+        TypeScript = "/** @param text - The input. */\nfunction split(text: string): void {}",
+      } do
+        local tag = assert(parse(language, source).split, language)
+        test.equal(tag.parameters[1].name, "text", language)
+        test.equal(tag.parameters[1].documentation, "The input.", language)
+        if language == "Swift" then
+          test.equal(tag.parameters[2].documentation, "Maximum parts.")
+        end
+      end
+    end
+  )
+
   test.test("preserves untyped documentation in Markdown help", function()
     for language, source in pairs {
       C = "/// @param[in] seconds Duration in seconds.\n/// @return The result.\nint convert(int seconds);",

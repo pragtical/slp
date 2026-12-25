@@ -109,16 +109,23 @@ An unconditional reassignment replaces those choices.
 
 ## Symbol documentation
 
-Hover over a name or press **Alt+A** to inspect its signature, documented
-return type and description. When the editor has a syntax for the document,
-SLP uses its colors for code in the popup. For example, inspecting Lua's
-`type` shows the same names offered in [comparisons](lua.md#completing-comparisons).
+Hover over a name or press **Alt+A** to inspect its signature, return type
+and description. The popup lists documented parameters in declaration
+order, followed by the return description. While typing a call, signature
+help focuses on the current argument.
 
-Use **Alt+Shift+A** to keep the Markdown documentation open in a tab.
-The tab includes available overloads,
-parameter help, examples, imports and source locations. Invoking the command
-again on the same declaration refreshes its tab. These tabs last until
-closed or until Pragtical exits.
+SLP uses the editor's syntax colors for code in the popup when available.
+For example, inspecting Lua's `type` shows the same names offered in
+[comparisons](lua.md#completing-comparisons).
+
+Popups wrap long signatures and descriptions when the window is narrow.
+Use the mouse wheel over a tall popup to scroll its contents. Parameter
+help scrolls to the active argument as you type.
+
+Use **Alt+Shift+A** to keep the full Markdown help in a tab. The tab includes available
+overloads, parameter help, examples, imports and source locations.
+Invoking the command again on the same declaration refreshes its tab.
+These tabs last until closed or until Pragtical exits.
 
 Autocomplete displays declarations and imports in Markdown code blocks
 with syntax highlighting when the editor has a matching syntax. Source

@@ -266,6 +266,17 @@ return require("plugins.slp.scanners.language").build {
     lines = { "///" },
     blocks = { { "/**", "*/", "^%*?%s*" } },
     markers = { "<" },
+    ---Convert XML elements in source comments to the shared argument and
+    ---result tokens. A single element can span several comment lines.
+    ---@param text string
+    normalize = function(text)
+      return text
+        :gsub("</?summary>", "")
+        :gsub('^<param%s+name="([%w_]+)">%s*', "@param %1 ")
+        :gsub("^<returns>%s*", "@returns ")
+        :gsub("</param>", "")
+        :gsub("</returns>", "")
+    end,
     inline = true,
     skip = { "^%s*%b[]%s*$" },
     tags = {
@@ -281,7 +292,8 @@ return require("plugins.slp.scanners.language").build {
         "Describe one parameter by name.",
         '/// <param name="text">The input to split.</param>',
         target = "parameter",
-        prefixes = { [=[%s+name%s*=%s*["']]=] },
+        prefixes = { [=[%s+name%s*=%s*["']]=], "%s+" },
+        param_pattern = "^([%w_]+)%s*(.*)",
       },
       paramref = {
         "Refer to a parameter in documentation.",
@@ -297,6 +309,7 @@ return require("plugins.slp.scanners.language").build {
       returns = {
         "Describe the return value.",
         "/// <returns>The number of lines.</returns>",
+        summary = "Returns",
       },
       value = {
         "Describe the value of a property.",

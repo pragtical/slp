@@ -599,6 +599,18 @@ function Index.result_type(tag)
   return Access.type_name(tag.language, tag.typeref:gsub("^unknown:", ""))
 end
 
+---Format a parameter as a lexical binding, including any required sigil.
+---@param tag slp.tag
+---@param param table
+---@return string
+function Index.parameter_name(tag, param)
+  return Access.qualified {
+    kind = "parameter",
+    language = tag.language,
+    name = param.name,
+  }
+end
+
 ---Format the symbol's signature or declaration for the current query.
 ---@param tag slp.tag
 ---@param type_shown? boolean
@@ -673,21 +685,23 @@ function Index.description(tag, query)
         or Index.label(tag, query)
     ),
   }
-  local result = Index.result_type(tag)
+  local prose, returns, documented_type =
+    Documentation.sections(tag.documentation)
+  local result = documented_type or Index.result_type(tag)
   if
-    result and not (tag.declaration and tag.declaration:find(result, 1, true))
+    result
+    and not returns
+    and not (tag.declaration and tag.declaration:find(result, 1, true))
   then
     parts[#parts + 1] = "**Returns**\n\n"
       .. Documentation.code(language, result)
   end
   local summary, details
-  if tag.examples and tag.declaration and tag.documentation then
+  if tag.examples and tag.declaration and prose then
     -- Keep a short example visible above long lists of alternative forms.
-    summary, details = tag.documentation:match("^([^\n]+)\n\n(.+)$")
+    summary, details = prose:match("^([^\n]+)\n\n(.+)$")
   end
-  if tag.documentation then
-    parts[#parts + 1] = Documentation.markdown(summary or tag.documentation)
-  end
+  if prose then parts[#parts + 1] = Documentation.markdown(summary or prose) end
   if tag.examples then
     parts[#parts + 1] =
       Documentation.code(language, table.concat(tag.examples, "\n"))
@@ -697,11 +711,19 @@ function Index.description(tag, query)
   for _, param in ipairs(tag.parameters or {}) do
     local text = param.documentation
     if text and text ~= "" then
-      params[#params + 1] = "- `" .. param.name .. "`  " .. text
+      params[#params + 1] = "- `"
+        .. Index.parameter_name(tag, param)
+        .. "`  "
+        .. text
     end
   end
   if #params > 0 then
     parts[#parts + 1] = Documentation.markdown(table.concat(params, "\n"))
+  end
+  if returns then
+    local heading = result and "**Returns** `" .. result .. "` — "
+      or "**Returns** "
+    parts[#parts + 1] = Documentation.markdown(heading .. returns)
   end
 
   local detail = symbol_detail(tag, result ~= nil)

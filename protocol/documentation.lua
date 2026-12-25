@@ -116,6 +116,27 @@ function M.plain(text)
   )
 end
 
+---Separate the result paragraph emitted by documentation readers. Keep
+---following sections such as exceptions in the ordinary symbol prose.
+---@param text? string
+---@return string? summary
+---@return string? result
+---@return string? documented_type
+function M.sections(text)
+  if not text then return end
+  local before, result = ("\n" .. text):match("^(.-)\n%*%*Returns%*%*%s+(.+)")
+  if not before then return text end
+  local detail, rest = result:match("^(.-)\n(%*%*.+)$")
+  if not rest then
+    detail, rest = result:match("^(.-)\n\n(.+)$")
+  end
+  local summary = before:sub(2)
+  if rest then summary = summary .. "\n\n" .. rest end
+  detail = detail or result
+  local typeref, prose = detail:match("^`([^`]+)` — (.+)$")
+  return summary:match("^%s*(.-%S)%s*$"), prose or detail, typeref
+end
+
 local comment_leaders = {
   "^/%*+!?()",
   "^///?!?()",
@@ -170,9 +191,12 @@ function M.attach(tag, lines, params, doc_line, spec)
   while first > 1 and last - first < 30 and lines[first - 1] do
     first = first - 1
   end
-  local description, parameter = {}, nil
+  local normalize = spec and spec.normalize
+  local state = normalize and {}
+  local description, parameter, result = {}, nil, nil
   for i = first, last do
     local text = lines[i]:gsub("</?p>", ""):gsub("<code>(.-)</code>", "`%1`")
+    if normalize then text = normalize(text, state) end
     -- Reuse the completion prefixes when a tag contains prose without
     -- a type. Preserve the first word of the parameter description.
     local command, rest = text:match("^[@\\](%a+)(.*)$")
@@ -180,11 +204,11 @@ function M.attach(tag, lines, params, doc_line, spec)
     local value = rest and rest:match("^%s+(.+)")
     local field = value and command
     if command then parameter = nil end
-    if entry and entry.param_pattern then
+    if entry and entry.param_pattern and not (value and value:find("^{")) then
       local body = M.slot(entry, rest)
       if body then
         local key, detail = body:match(entry.param_pattern)
-        if key and detail and detail ~= "" then
+        if key and detail then
           params[tag] = params[tag] or {}
           parameter = { documentation = detail }
           params[tag][key] = parameter
@@ -203,7 +227,13 @@ function M.attach(tag, lines, params, doc_line, spec)
         typeref, key, detail = value:match("^{([^}]+)}%s+%$?([%w_]+)%s*(.*)")
       end
       if not key then
-        typeref, key, detail = value:match("^(%S+)%s+%$([%w_]+)%s*(.*)")
+        typeref, key, detail = value:match("^(%S+)%s+&?%.*%$([%w_]+)%s*(.*)")
+      end
+      if not key and entry and entry.sigil then
+        local name, tail = value:match("^(%S+)%s*(.*)")
+        if name:sub(1, #entry.sigil) == entry.sigil then
+          key, detail = name:sub(#entry.sigil + 1), tail
+        end
       end
       if not key then
         key, typeref, detail = value:match("^([%w_]+)%??%s+(%S+)%s*(.*)")
@@ -214,12 +244,21 @@ function M.attach(tag, lines, params, doc_line, spec)
           { typeref = typeref, documentation = detail:gsub("^%-%s*", "") }
         params[tag][key] = parameter
       end
-    elseif
-      field == "return"
-      or field == "returns"
-      or field == "type"
-      or field == "var"
-    then
+    elseif field == "return" or field == "returns" then
+      local typeref, detail = value:match("^{([^}]+)}%s*(.*)")
+      if not typeref then
+        typeref, detail = value:match("^(%S+)%s*(.*)")
+      end
+      tag.typeref = tag.typeref or typeref
+      if
+        detail
+        and (value:sub(1, 1) == "{" or entry and entry.target == "result")
+      then
+        result =
+          { typeref = typeref, documentation = detail:gsub("^%-%s*", "") }
+        parameter = result
+      end
+    elseif field == "type" or field == "var" then
       tag.typeref = tag.typeref
         or value:match("^{([^}]+)}")
         or value:match("^(%S+)")
@@ -235,6 +274,13 @@ function M.attach(tag, lines, params, doc_line, spec)
         description[#description + 1] = text
       end
     end
+  end
+  if result and result.documentation ~= "" then
+    local heading = "**Returns** "
+    if not result.typeref:find("`", 1, true) then
+      heading = heading .. "`" .. result.typeref .. "` — "
+    end
+    description[#description + 1] = heading .. result.documentation
   end
   if #description > 0 then
     tag.documentation = utf8.clean(table.concat(description, "\n"):sub(1, 1600))

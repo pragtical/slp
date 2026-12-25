@@ -20,6 +20,7 @@ local Documentation = require "plugins.slp.protocol.documentation"
 local DocComments = require "plugins.slp.completion.doccomments"
 local Icons = require "plugins.slp.ui.icons"
 local Index = require "plugins.slp.index.symbols"
+local Layout = require "plugins.slp.ui.hintlayout"
 local PathIndex = require "plugins.slp.completion.pathindex"
 local Paths = require "plugins.slp.completion.paths"
 local Locals = require "plugins.slp.analysis.locals"
@@ -29,7 +30,10 @@ local Languages = require "plugins.slp.protocol.languages"
 ---@field workspace slp.workspace
 ---@field autocomplete? table
 ---@field doc? core.doc
----@field rows? table
+---@field rows? table Logical rows before wrapping
+---@field lines? table[] Wrapped rows with precomputed vertical positions
+---@field content_height? number
+---@field hover_end? integer Exclusive column of the hovered word
 ---@field mode? string
 ---@field line? integer
 ---@field col? integer
@@ -60,7 +64,7 @@ end
 ---@param spans? table
 ---@param query? slp.query
 function Hints:display(view, line, col, tags, mode, argument, spans, query)
-  local rows, width, height = {}, 0, style.padding.y
+  local rows = {}
   ---Append a styled segment to the hint.
   ---@param text string
   ---@param font renderer.font
@@ -69,9 +73,6 @@ function Hints:display(view, line, col, tags, mode, argument, spans, query)
   local function add(text, font, color, divider)
     local row = { text = text, font = font, color = color, divider = divider }
     rows[#rows + 1] = row
-    width = math.max(width, font:get_width(text))
-    height = height + font:get_height() + style.padding.y / 2
-    if divider then height = height + style.padding.y end
     return row
   end
   ---Tokenize once at layout time. Keep the whole row for measuring the
@@ -93,26 +94,52 @@ function Hints:display(view, line, col, tags, mode, argument, spans, query)
     end
     return row
   end
+  ---Keep each note on its own line, even when the summary is long.
+  ---@param tag slp.tag
+  ---@param active? table
+  ---@param summary? string
+  ---@param returns? string
+  ---@param result? string
+  local function documentation(tag, active, summary, returns, result)
+    local font = style.font
+    local divider = true
+    ---Keep the note intact so it can reflow when the editor is resized.
+    ---@param text? string
+    ---@param label? string
+    local function note(text, label)
+      if not text or text == "" then return end
+      local body = Documentation.plain(text):gsub("%s+", " ")
+      if label then body = label .. " — " .. body end
+      add(body, font, style.text, divider).label = label
+      divider = false
+    end
+    if mode == "signature" then
+      note(active and active.documentation or tag.documentation)
+      return
+    end
+    note(summary)
+    for _, param in ipairs(tag.parameters or {}) do
+      if param.documentation and param.documentation ~= "" then
+        local name = Index.parameter_name(tag, param)
+        local type_name = param.typeref and param.typeref .. " " or ""
+        note(param.documentation, "@param " .. type_name .. name)
+      end
+    end
+    if returns then
+      local label = result and #result < 36 and "@return " .. result
+        or "@return"
+      note(returns, label)
+    end
+  end
   if mode == "values" then
     for _, row in ipairs(tags.rows) do
       add(row.text, style.code_font, style.accent)
       if row.parameter then
         rows[#rows].parameter = row.parameter
-        rows[#rows].offset =
-          style.code_font:get_width(row.text:sub(1, row.start - 1))
+        rows[#rows].start = row.start
       end
     end
-    if tags.help then
-      local line_text = ""
-      for word in tags.help:gmatch("%S+") do
-        if #line_text + #word > 72 then
-          add(line_text, style.font, style.text)
-          line_text = ""
-        end
-        line_text = line_text == "" and word or line_text .. " " .. word
-      end
-      if line_text ~= "" then add(line_text, style.font, style.text) end
-    end
+    if tags.help then add(tags.help, style.font, style.text) end
   end
   for i = 1, math.min(3, #tags) do
     local tag = tags[i]
@@ -130,22 +157,22 @@ function Hints:display(view, line, col, tags, mode, argument, spans, query)
     local header = code(title, language, style.accent)
     if span then
       header.parameter = span.text
+      header.start = span.start
       header.offset = style.code_font:get_width(title:sub(1, span.start - 1))
     end
-    local result
-    if mode ~= "signature" then result = Index.result_type(tag) end
-    if result and #title + #result < 68 then
+    local summary, returns, result
+    if mode ~= "signature" then
+      summary, returns, result = Documentation.sections(tag.documentation)
+      result = result or Index.result_type(tag)
+    end
+    if
+      result
+      and style.code_font:get_width(result)
+        < style.code_font:get_width("M") * 60
+    then
       header.result = " → " .. result
-      width = math.max(width, header.font:get_width(title .. header.result))
     elseif result then
-      local text = "→ " .. result
-      while #text > 72 do
-        local split = text:sub(1, 72):match("^.*()%s")
-        if not split or split < 20 then break end
-        code(text:sub(1, split - 1), language, style.text)
-        text = "  " .. text:sub(split + 1)
-      end
-      code(text, language, style.text)
+      code("→ " .. result, language, style.text)
     elseif
       mode ~= "signature"
       and tag.declaration
@@ -154,19 +181,7 @@ function Hints:display(view, line, col, tags, mode, argument, spans, query)
     then
       code(tag.declaration, language, style.text)
     end
-    local doc = span and span.documentation or tag.documentation
-    if doc and i == 1 then
-      local count, row = 0, ""
-      for word in Documentation.plain(doc):gmatch("%S+") do
-        if #row + #word > 78 and row ~= "" then
-          add(row, style.font, style.text, count == 0)
-          count, row = count + 1, ""
-          if count == 4 then break end
-        end
-        row = row == "" and word or row .. " " .. word
-      end
-      if row ~= "" then add(row, style.font, style.text, count == 0) end
-    end
+    if i == 1 then documentation(tag, span, summary, returns, result) end
     add(Index.detail(tag, query, result ~= nil), style.font, style.dim)
   end
   if #tags > 3 then
@@ -189,13 +204,70 @@ function Hints:display(view, line, col, tags, mode, argument, spans, query)
   self.line, self.col = view.doc:get_selection()
   self.change = view.doc:get_change_id()
   self.scroll_x, self.scroll_y = view.scroll.x, view.scroll.y
-  self:set_floating_bounds(
-    x,
-    y,
-    width + style.padding.x * 2,
-    height + style.padding.y / 2
-  )
+  self:reflow(x, y)
   self:show_floating()
+end
+
+---Use the editor's current viewport, including in split or tiled windows.
+---Keep a long popup scrollable and the active argument in view.
+---@param x number
+---@param y number
+function Hints:reflow(x, y)
+  local root = core.root_view
+  local width, height = root.size.x, root.size.y
+  if width <= 0 or height <= 0 then
+    width, height = system.get_window_size(core.window)
+  end
+  self.viewport_width, self.viewport_height = root.size.x, root.size.y
+  self.scale, self.code_size = SCALE, style.code_font:get_size()
+  local max_width =
+    math.min(width - 2 * style.padding.x, math.max(260 * SCALE, width * 0.65))
+  local limit = math.max(1, math.floor(max_width - 2 * style.padding.x))
+  local lines, w, h, active = Layout.measure(self.rows, limit)
+  local anchor = self.floating_options.anchor.target()
+  local available = height
+  if anchor then
+    local above = anchor.y - root.position.y
+    available = math.max(above, height - above - anchor.h) - style.padding.y
+  end
+  local max_height = math.max(1, math.min(available, height * 0.55))
+  if h > max_height then
+    local available_width = math.max(1, limit - style.scrollbar_size)
+    if w > available_width + 2 * style.padding.x then
+      lines, w, h, active = Layout.measure(self.rows, available_width)
+    end
+    w = w + style.scrollbar_size
+  end
+  self.lines, self.content_height = lines, h
+  self.scrollable = h > max_height
+  self.floating_options.interactive = self.scrollable
+  self.floating_options.anchor.gap = self.scrollable and 0 or style.padding.y
+  self:set_floating_bounds(x, y, math.min(w, width), math.min(h, max_height))
+  self.scroll.to.y = active and math.max(0, active - max_height / 2) or 0
+  self:clamp_scroll_position()
+  self.scroll.y = self.scroll.to.y
+  self:update_scrollbar()
+end
+
+---Expose the full content height to the editor's scrollbar.
+---@return number
+function Hints:get_scrollable_size() return self.content_height or 0 end
+
+---Scroll the hint without changing the document under it.
+---@param y number
+function Hints:on_mouse_wheel(y)
+  self.scroll.to.y = self.scroll.to.y - y * config.mouse_wheel_scroll
+  self:clamp_scroll_position()
+  core.redraw = true
+  return true
+end
+
+---Dismiss a hover when the pointer moves from the hint to another view.
+function Hints:on_mouse_left()
+  Hints.super.on_mouse_left(self)
+  if self.mode == "hover" and self.floating_visible then
+    self:hide_floating()
+  end
 end
 
 ---Refresh the floating view and dismiss requests whose source position
@@ -215,13 +287,26 @@ function Hints:update()
     )
   then
     self:hide_floating()
+    return
   end
+  local size = core.root_view.size
+  if
+    self.viewport_width ~= size.x
+    or self.viewport_height ~= size.y
+    or self.scale ~= SCALE
+    or self.code_size ~= style.code_font:get_size()
+  then
+    self:reflow(self.position.x, self.position.y)
+    core.root_view:place_floating_view(self)
+  end
+  Hints.super.update(self)
 end
 
 ---Synchronize popup state after the editor changes floating visibility.
 ---@param visible boolean
 function Hints:on_floating_visibility_changed(visible)
   if not visible then
+    self.hover_end = nil
     self.floating_options.owner = nil
     self.floating_options.anchor = nil
   end
@@ -238,49 +323,71 @@ function Hints:draw()
     h - 2 * SCALE,
     style.background3
   )
-  y = y + style.padding.y
-  for _, row in ipairs(self.rows) do
-    if row.divider then
-      renderer.draw_rect(
-        x + style.padding.x,
-        y,
-        w - 2 * style.padding.x,
-        SCALE,
-        style.divider
-      )
-      y = y + style.padding.y
-    end
-    if row.parameter then
-      local left, width =
-        x + style.padding.x + row.offset, row.font:get_width(row.parameter)
-      renderer.draw_rect(left, y, width, row.font:get_height(), style.selection)
-      renderer.draw_rect(
-        left,
-        y + row.font:get_height(),
-        width,
-        SCALE,
-        style.accent
-      )
-    end
-    local left = x + style.padding.x
-    if row.tokens then
-      for _, kind, text in tokenizer.each_token(row.tokens) do
-        left = renderer.draw_text(
-          row.font,
-          text,
+  local top = y - math.floor(self.scroll.y)
+  core.push_clip_rect(x + SCALE, y + SCALE, w - 2 * SCALE, h - 2 * SCALE)
+  for _, row in ipairs(self.lines) do
+    local line_y = top + row.y
+    if line_y >= y + h then break end
+    if line_y + row.font:get_height() + style.padding.y > y then
+      local y = line_y
+      if row.divider then
+        renderer.draw_rect(
+          x + style.padding.x,
+          y,
+          w - 2 * style.padding.x,
+          SCALE,
+          style.divider
+        )
+        y = y + style.padding.y
+      end
+      if row.parameter then
+        local left, width =
+          x + style.padding.x + row.offset, row.font:get_width(row.parameter)
+        renderer.draw_rect(
           left,
           y,
-          style.syntax[kind] or row.color
+          width,
+          row.font:get_height(),
+          style.selection
+        )
+        renderer.draw_rect(
+          left,
+          y + row.font:get_height(),
+          width,
+          SCALE,
+          style.accent
         )
       end
-    else
-      left = renderer.draw_text(row.font, row.text, left, y, row.color)
+      local left = x + style.padding.x
+      if row.label then
+        left = renderer.draw_text(row.font, row.label, left, y, style.accent)
+        renderer.draw_text(
+          row.font,
+          row.text:sub(#row.label + 1),
+          left,
+          y,
+          row.color
+        )
+      elseif row.tokens then
+        for _, kind, text in tokenizer.each_token(row.tokens) do
+          left = renderer.draw_text(
+            row.font,
+            text,
+            left,
+            y,
+            style.syntax[kind] or row.color
+          )
+        end
+      else
+        left = renderer.draw_text(row.font, row.text, left, y, row.color)
+      end
+      if row.result then
+        renderer.draw_text(row.font, row.result, left, y, style.text)
+      end
     end
-    if row.result then
-      renderer.draw_text(row.font, row.result, left, y, style.text)
-    end
-    y = y + row.font:get_height() + style.padding.y / 2
   end
+  core.pop_clip_rect()
+  if self.scrollable then self:draw_scrollbar() end
 end
 
 ---Match an actual library declaration, not a vocabulary word, an inferred
@@ -480,6 +587,7 @@ function Hints:info(view, mouse, in_tab)
       nil,
       query
     )
+    self.hover_end = mouse and stop or nil
   elseif not mouse then
     core.log("SLP could not find a definition here")
   end
@@ -1493,6 +1601,19 @@ function Hints.install(hints)
   ---@param y integer
   ---@param ... unknown
   function DocView:on_mouse_moved(x, y, ...)
+    -- Let the pointer travel from the symbol into a scrollable popup.
+    if
+      hints.hover_end
+      and hints.scrollable
+      and hints.floating_options.owner == self
+    then
+      local rect = hints.floating_options.anchor.target()
+      if rect and y >= rect.y and y < rect.y + rect.h and x >= rect.x then
+        local line = self:resolve_screen_position(x, y)
+        local right = self:get_line_screen_position(line, hints.hover_end)
+        if x <= right then return moved(self, x, y, ...) end
+      end
+    end
     if
       self:is(DocView)
       and core.active_view == self
@@ -1512,7 +1633,9 @@ function Hints.install(hints)
   ---@param ... unknown
   function DocView:on_mouse_left(...)
     hints.pending = nil
-    if hints.mode == "hover" then hints:hide_floating() end
+    if hints.mode == "hover" and core.root_view.overlapping_view ~= hints then
+      hints:hide_floating()
+    end
     return left(self, ...)
   end
 

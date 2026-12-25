@@ -104,9 +104,13 @@ function rules.declaration(s, token, text)
       method.typeref = result == "instancetype" and method.scope or result
       local params = {}
       for typ, arg in tail:gmatch(":%s*%(([^)]+)%)%s*([%w_]+)") do
+        local doc = s.param_docs[method] and s.param_docs[method][arg]
         method.parameters = method.parameters or {}
-        method.parameters[#method.parameters + 1] =
-          { name = arg, typeref = typ }
+        method.parameters[#method.parameters + 1] = {
+          name = arg,
+          typeref = typ,
+          documentation = doc and doc.documentation,
+        }
         params[#params + 1] = typ .. " " .. arg
       end
       method.signature = "(" .. table.concat(params, ", ") .. ")"

@@ -55,6 +55,11 @@ return require("plugins.slp.scanners.language").build {
   doc_comments = {
     blocks = { { "/**", "*/", "^%*?%s*" } },
     markers = { "@" },
+    ---Preserve the type that comes before the argument name.
+    ---@param text string
+    normalize = function(text)
+      return text:gsub("^@param%s+([^%s{]+)%s+", "@param {%1} ")
+    end,
     tags = {
       param = {
         "Describe an argument after its type.",
@@ -65,6 +70,7 @@ return require("plugins.slp.scanners.language").build {
       ["return"] = {
         "Document the type and meaning of the result.",
         "/** @return list The lines of input. */",
+        target = "result",
       },
       type = { "Document the stored type.", "/** @type string */" },
     },

@@ -117,11 +117,32 @@ return require("plugins.slp.scanners.language").build {
     lines = { "///" },
     blocks = { { "/**", "*/", "^%*?%s*" } },
     markers = { "- " },
+    ---Read individual and grouped parameter bullets using the internal
+    ---argument name shared by the declaration and documentation.
+    ---@param text string
+    ---@param state table
+    normalize = function(text, state)
+      if text == "- Parameters:" then
+        state.group = true
+        return ""
+      end
+      local name, detail = text:match("^%- ([%w_]+):%s*(.*)")
+      if name == "Returns" or name == "Throws" or name == "Note" then
+        state.group = nil
+        return "@" .. name .. " " .. detail
+      end
+      if name and state.group then
+        return "@Parameter " .. name .. ": " .. detail
+      end
+      if text:match("^%- ") then state.group = nil end
+      return text:gsub("^%- Parameter ", "@Parameter ")
+    end,
     tags = {
       Parameter = {
         "Document one parameter using its internal name.",
         "/// - Parameter text: The input to split.",
         target = "parameter",
+        param_pattern = "^([%w_]+):%s*(.+)",
       },
       Parameters = {
         "Group multiple parameter descriptions.",
@@ -130,14 +151,17 @@ return require("plugins.slp.scanners.language").build {
       Returns = {
         "Describe the value returned.",
         "/// - Returns: The number of lines.",
+        summary = "Returns",
       },
       Throws = {
         "Describe errors the caller must handle.",
         "/// - Throws: ReadError if the path cannot be opened.",
+        summary = "Throws",
       },
       Note = {
         "Highlight a usage detail.",
         "/// - Note: Empty lines are retained.",
+        summary = "Note",
       },
     },
   },

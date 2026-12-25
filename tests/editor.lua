@@ -3692,6 +3692,160 @@ class Main {}
     end)
   end
 
+  test.test("reflows symbol and argument help on window resize", function(ctx)
+    local style = require "core.style"
+    local panel, root = slp.hints, core.root_view
+    local saved_x, saved_y = root.size.x, root.size.y
+    local align = 'align: string | "left" | "center" | "right"'
+    local args = "(font: renderer.font, color: renderer.color, text: string, "
+      .. align
+      .. ", x: number, y: number, w: number, h: number)"
+    local tag = {
+      language = "Lua",
+      kind = "method",
+      name = "draw_text",
+      scope = "common",
+      signature = args,
+      typeref = "number",
+      path = ctx.path,
+      line = 1,
+      documentation = "Draw text. " .. ("界é"):rep(96),
+      parameters = { { name = "align", documentation = "Align the text." } },
+    }
+    ---Check physical lines, including words wider than the viewport.
+    local function bounds()
+      local x, y, w, h = panel:get_floating_bounds()
+      test.ok(x >= root.position.x and y >= root.position.y)
+      test.ok(x + w <= root.position.x + root.size.x + 1)
+      test.ok(y + h <= root.position.y + root.size.y + 1)
+      local lines = {}
+      for _, row in ipairs(panel.lines) do
+        local text = row.text .. (row.result or "")
+        test.ok(row.font:get_width(text) <= w - 2 * style.padding.x + 1, text)
+        test.ok(text:uisvalid(), text)
+        lines[#lines + 1] = text
+      end
+      return table.concat(lines, " ")
+    end
+    local ok, err = pcall(function()
+      root.size.x, root.size.y = 420, 214
+      panel:display(ctx.view, 1, 1, { tag }, "info")
+      local body = bounds()
+      test.contains(body, "common.draw_text")
+      test.contains(body, "h: number)")
+      test.contains(body, "Align the text.")
+      test.contains(body:gsub(" +", ""), ("界é"):rep(96))
+      test.ok(panel.scrollable)
+      panel:on_mouse_wheel(-1)
+      test.ok(panel.scroll.to.y > 0)
+      local narrow = #panel.lines
+      root.size.x, root.size.y = 1500, 900
+      panel:update()
+      bounds()
+      test.ok(#panel.lines < narrow)
+      test.equal(panel.scroll.to.y, 0)
+      root.size.x, root.size.y = 380, 180
+      local active = { text = align, start = assert(args:find(align, 1, true)) }
+      panel:display(ctx.view, 1, 1, { tag }, "signature", 4, { [tag] = active })
+      test.contains(bounds(), "argument 4")
+      local pieces = {}
+      for _, row in ipairs(panel.lines) do
+        if row.parameter then
+          pieces[#pieces + 1] = row.parameter
+          test.ok(
+            row.offset + row.font:get_width(row.parameter) <= panel.size.x
+          )
+        end
+      end
+      test.ok(#pieces > 1)
+      test.equal(table.concat(pieces, " "), align)
+      test.ok(panel.scroll.y > 0)
+    end)
+    root.size.x, root.size.y = saved_x, saved_y
+    panel:hide_floating()
+    test.ok(ok, err)
+  end)
+
+  test.test("shows parameter and result help in symbol popups", function(ctx)
+    for ext, source in pairs {
+      php = [[<?php
+class Forms {
+  /**
+   * Get matching fields.
+   * @param string $type The field type.
+   * @param array $fieldset Reference to the fieldsets array.
+   * @return array|false List of field references.
+   */
+  static function getFieldsByType(string $type, array &$fieldset): array|false {}
+}
+]],
+      lua = [[---Get matching fields.
+---@param kind string The field type.
+---@param fields table Reference to the fieldsets array.
+---@return table # List of field references.
+function getFieldsByType(kind, fields) end
+]],
+      js = [[/**
+ * Get matching fields.
+ * @param {string} kind - The field type.
+ * @param {object} fields - Reference to the fieldsets array.
+ * @returns {Array} List of field references.
+ */
+function getFieldsByType(kind, fields) {}
+]],
+      c = [[/**
+ * Get matching fields.
+ * @param kind The field type.
+ * @param fields Reference to the fieldsets array.
+ * @return List of field references.
+ */
+int getFieldsByType(int kind, int *fields) { return 0; }
+]],
+    } do
+      local path = ctx.root .. PATHSEP .. "fields." .. ext
+      write(path, source)
+      local doc = core.open_doc(path)
+      local view = core.root_view:open_doc(doc)
+      ready_file(path)
+      local _, newlines = source:match("^(.-)getFieldsByType"):gsub("\n", "")
+      local line = newlines + 1
+      local col = assert(doc.lines[line]:find("getFieldsByType", 1, true)) + 3
+      doc:set_selection(line, col)
+      run("show-symbol-info")
+      ---Read the popup independently of the theme's wrap width.
+      local function popup()
+        local lines = {}
+        for _, row in ipairs(slp.hints.rows) do
+          lines[#lines + 1] = row.text
+        end
+        return table.concat(lines, " ")
+      end
+      local body = popup()
+      test.contains(body, "Get matching fields.")
+      test.contains(body, "@param")
+      test.contains(body, "The field type.")
+      test.contains(body, "Reference to the fieldsets array.")
+      test.contains(body, "@return")
+      test.contains(body, "List of field references.")
+      if ext == "php" then
+        test.contains(body, "@param string $type")
+        test.contains(body, "@param array $fieldset")
+        test.contains(body, "@return array|false")
+      end
+      local x, y = view:get_line_screen_position(line, col)
+      slp.hints:info(view, { x = x, y = y + 1 })
+      test.equal(slp.hints.mode, "hover")
+      test.equal(popup(), body)
+      run("show-symbol-info-in-tab")
+      local tab = core.active_view
+      test.contains(tab:get_text(), "The field type.")
+      test.contains(tab:get_text(), "Reference to the fieldsets array.")
+      test.contains(tab:get_text(), "List of field references.")
+      if ext == "php" then test.contains(tab:get_text(), "array|false") end
+      close_tab(tab)
+    end
+  end)
+
   test.test(
     "highlights standalone signatures using the package code fence",
     function(ctx)

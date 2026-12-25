@@ -137,11 +137,20 @@ local spec = {
   doc_comments = {
     lines = { "#" },
     markers = { "@" },
+    ---YARD allows the argument type on either side of its name.
+    ---@param text string
+    normalize = function(text)
+      return text
+        :gsub("^@param%s+%[([^%]]+)%]%s+", "@param {%1} ")
+        :gsub("^@param%s+([%w_]+)%s+%[([^%]]+)%]%s*", "@param {%2} %1 ")
+        :gsub("^@return%s+%[([^%]]+)%]", "@return {%1}")
+    end,
     tags = {
       param = {
         "Describe a parameter with an optional type list.",
         "# @param [String] text The input to split.",
         target = "parameter",
+        param_pattern = "^([%w_]+)%s+(.+)",
         prefixes = { "%s+%b[]%s+", "%s+" },
       },
       ["return"] = {
